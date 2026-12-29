@@ -1,6 +1,6 @@
 # Ancient Warfare 2 for Minecraft 1.20.1
 
-A Forge port of the friendlier-NPC fork of Ancient Warfare 2. **Early development:** the research system with its two benches and the building tools work so far. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
+A Forge port of the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction and faction NPCs work. Trading, workers, automation, vehicles and world generation do not exist yet. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
 
 Needs Forge 47.4 or newer for 1.20.1. JEI is optional.
 

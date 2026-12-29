@@ -128,7 +128,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 19, "expected 19 gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 20, "expected 20 gated recipes, got " + recipes.size());
 		for (ResearchRecipe recipe : recipes) {
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), recipe.getId() + " needs unknown research " + recipe.research());
 			check(helper, recipe.getIngredients().stream().allMatch(i -> i.isEmpty() || i.getItems().length > 0), recipe.getId() + " has an ingredient nothing matches");

@@ -126,5 +126,6 @@
   "item.ancientwarfarenpc.shield_witchbane_2": "Witchbane Shield",
   "item.ancientwarfarenpc.shield_buffloka": "Buffloka Shield",
   "message.ancientwarfarenpc.no_trade_yet": "Trading with NPCs is not ported yet",
-  "commands.ancientwarfarenpc.standing": "%s and %s: %s"
+  "commands.ancientwarfarenpc.standing": "%s and %s: %s",
+  "item.ancientwarfarenpc.food_bundle": "Food Bundle"
 }

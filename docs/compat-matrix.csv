@@ -14,11 +14,11 @@ Aethersteel-v5.5-1.20.1.jar.disabled,aethersteel,,disabled,unverified,mod,,disab
 aethersteelinaether-1.0.3.jar.disabled,aethersteelinaether,,disabled,unverified,mod,,disabled,,,,,not applicable,
 AetherVillages-1.20.1-1.0.7-forge.jar.disabled,aether_villages,,disabled,unverified,mod,,disabled,,,,,not applicable,
 afterwear-1.2.1+1.20.1-forge.jar,afterwear,1.2.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-AI-Improvements-1.20-0.5.2.jar,aiimprovements,0.5.2,yes,unverified,mod,Untested,coexistence,M7,NPC AI regression test,None,,not tested,
+AI-Improvements-1.20-0.5.2.jar,aiimprovements,0.5.2,yes,unverified,mod,Loads together,coexistence,M7,NPC AI regression test,None,/awtest on a dedicated server,passed,
 AirHop-v8.0.2-1.20.1-Forge.jar,airhop,8.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 alexsmobs-1.22.9.jar,alexsmobs,1.22.9,yes,unverified,mod,Datapack compatibility,data mapping,M5,Targeting lists,Mob category,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 alexsmobsdelight-1.1.0.jar,alexsmobsdelight,1.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-alltheleaks-1.1.4+1.20.1-forge.jar,alltheleaks,1.1.4+1.20.1-forge,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+alltheleaks-1.1.4+1.20.1-forge.jar,alltheleaks,1.1.4+1.20.1-forge,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 almostunified-forge-1.20.1-0.11.0.jar,almostunified,1.20.1-0.11.0,yes,unverified,mod,Untested,data mapping,M2,"Shared tags, including AW steel",None,,not tested,"AW steel is in forge:ingots/steel, so it will be unified; preferred steel should stay a pack choice"
 AmbientSounds_FORGE_v6.3.11_mc1.20.1.jar,ambientsounds,6.3.11,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 amendments-1.20-2.2.6.jar,amendments,1.20-2.2.6,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
@@ -54,8 +54,8 @@ beekeeperhut-forge-mc1.20.1-2.0.1.jar,beekeeperhut,2.0.1,yes,unverified,mod,Unte
 bellsandwhistles-0.4.5-1.20.x-Create6.0+.jar,bellsandwhistles,0.4.3-1.20.x,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 berserker_rpg-forge-3.1.3+1.20.1.jar,berserker_rpg,3.1.3,yes,unverified,mod,Untested,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
 BetterAnimationsCollection-v8.0.1-1.20.1-Forge.jar,betteranimationscollection,8.0.1,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-betterchunkloading-1.20.1-5.4.jar,betterchunkloading,1.20.1-5.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-bettercombat-forge-1.9.0+1.20.1.jar,bettercombat,1.9.0+1.20.1,yes,unverified,mod,Untested,direct API integration,M5,Weapon reach and cadence for NPCs,Vanilla reach,,not tested,WeaponRegistry.getAttributes(ItemStack) is server-side; the attack system itself is for players only
+betterchunkloading-1.20.1-5.4.jar,betterchunkloading,1.20.1-5.4,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+bettercombat-forge-1.9.0+1.20.1.jar,bettercombat,1.9.0+1.20.1,yes,unverified,mod,Loads together,direct API integration,M5,Weapon reach and cadence for NPCs,Vanilla reach,/awtest on a dedicated server,passed,WeaponRegistry.getAttributes(ItemStack) is server-side; the attack system itself is for players only
 BetterCompatibilityChecker-forge-4.0.8+mc1.20.1.jar,bcc,4.0.8,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 betterdays-1.20.1-3.3.4.5-FORGE.jar,betterdays,3.3.4.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 BetterF3-7.0.2-Forge-1.20.1.jar,betterf3,7.0.2,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -70,7 +70,7 @@ biomespawnpoint-1.20.1-3.0.jar,biomespawnpoint,3.0,yes,unverified,mod,Untested,c
 biomespy-1.3.3-all.jar,biomespy,1.3.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 BlockRunner-v8.0.4-1.20.1-Forge.jar,blockrunner,8.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 blueprint-1.20.1-7.1.5.jar,blueprint,7.1.5,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-Bookshelf-Forge-1.20.1-20.2.15.jar,bookshelf,20.2.15,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+Bookshelf-Forge-1.20.1-20.2.15.jar,bookshelf,20.2.15,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 born_in_chaos_[Forge]1.20.1_1.7.5.jar,born_in_chaos_v1,1.7.5,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 borninconfig-FORGE.jar,borninconfiguration,4.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 boslm-1.20.1-1.1.0.jar,boslm,1.20.1-1.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -83,7 +83,7 @@ Bountiful-6.0.4+1.20.1-forge.jar,bountiful,6.0.4+1.20.1,yes,unverified,mod,Untes
 brick_and_mortar-forge-1.20.1-1.2.2.jar,brick_and_mortar,1.2.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 bronze_tools-1.0.0.jar,bronze_tools,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 buildersaddition-1.20.1-20230928a.jar,buildersaddition,1.20.1-20230928a,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-carryon-forge-1.20.1-2.1.2.7.jar,carryon,2.1.2.7,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+carryon-forge-1.20.1-2.1.2.7.jar,carryon,2.1.2.7,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 catalogue-forge-1.20.1-1.8.0.jar,catalogue,1.8.0,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 caupona-1.20.1-0.4.10.jar,caupona,1.20.1-0.4.10,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 caverns_and_chasms-1.20.1-2.1.3.jar,caverns_and_chasms,2.1.3,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
@@ -92,7 +92,7 @@ charcoal_pit-1.20.1-3.12.0.jar,charcoal_pit,3.12.0,yes,unverified,mod,Untested,c
 charmofundying-forge-6.5.0+1.20.1.jar,charmofundying,6.5.0+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 chestdna-forge-1.20.1-1.05.jar,chestdna,1.05,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 chipped-forge-1.20.1-3.0.7.jar,chipped,3.0.7,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-chunksending-1.20.1-4.1.jar,chunksending,1.20.1-4.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+chunksending-1.20.1-4.1.jar,chunksending,1.20.1-4.1,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 chunksmith-4.8.0+1.20.1-forge.jar.disabled,chunksmith,,disabled,unverified,mod,,disabled,,,,,not applicable,
 Chunky-1.3.146.jar,chunky,1.3.146,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 citadel-2.6.3-1.20.1.jar,citadel,2.6.3,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
@@ -101,8 +101,8 @@ clayworks-1.20.1-3.0.4.jar,clayworks,3.0.4,yes,unverified,mod,Untested,coexisten
 clockwork-forge-1.20.1-1.1.8.jar,clockwork,1.1.8,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 cloth-config-11.1.136-forge.jar,cloth_config,11.1.136,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 cluttered-[Forge]-3.0.3-1.20.1.jar,cluttered,3.0.3-1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-cofh_core-1.20.1-11.0.2.56.jar,cofh_core,11.0.2,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
-collective-1.20.1-8.68.jar,collective,8.68,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+cofh_core-1.20.1-11.0.2.56.jar,cofh_core,11.0.2,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+collective-1.20.1-8.68.jar,collective,8.68,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 collectors_caravan-10.0.1.jar,collectors_caravan,10.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 colorwheel-forge-1.3.2-mc1.20.1.jar,colorwheel,1.3.2+mc1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 combatroll-forge-1.3.3+1.20.1.jar,combatroll,1.3.3+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -115,10 +115,10 @@ CompletionistsIndex-v8.0.0-1.20.1-Forge.jar,completionistsindex,8.0.0,yes,unveri
 configured-forge-1.20.1-2.2.3.jar,configured,2.2.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 ConfiguredDefaults-v8.0.4-1.20.1-Forge.jar,,,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 connectiblechains-forge-1.20.1-2.2.5.jar,connectiblechains,2.2.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-connectivity-1.20.1-7.7.jar,connectivity,1.20.1-7.7,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+connectivity-1.20.1-7.7.jar,connectivity,1.20.1-7.7,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 cookingforblockheads-forge-1.20.1-16.0.15.jar,cookingforblockheads,16.0.15,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Corgilib-Forge-1.20.1-4.0.3.6.jar,corgilib,4.0.3.6,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
-corpse-forge-1.20.1-1.0.23.jar,corpse,1.20.1-1.0.23,yes,unverified,mod,Untested,coexistence,M5,Player deaths only,None,,not tested,
+corpse-forge-1.20.1-1.0.23.jar,corpse,1.20.1-1.0.23,yes,unverified,mod,Loads together,coexistence,M5,Player deaths only,None,/awtest on a dedicated server,passed,
 corpsecurioscompat-1.20.1-Forge-4.2.0.jar,corpsecurioscompat,4.2.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 cosmeticarmorreworked-1.20.1-v1a.jar,cosmeticarmorreworked,1.20.1-v1a,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 cosmeticcorpsecompat-1.20.1-Forge-4.0.1.jar,cosmeticcorpsecompat,4.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -145,7 +145,7 @@ createtransmission-1.2.2+forge-create6-1.20.1.jar,createtransmission,1.2.2+forge
 CreativeCore_FORGE_v2.12.40_mc1.20.1.jar,creativecore,2.12.40,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 crittersandcompanions-forge-1.20.1-2.7.1.jar,crittersandcompanions,2.7.1,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 culturaldelights-0.16.7.jar,culturaldelights,0.16.6,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-cupboard-1.20.1-4.2.jar,cupboard,1.20.1-4.2,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+cupboard-1.20.1-4.2.jar,cupboard,1.20.1-4.2,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 curios-forge-5.14.1+1.20.1.jar,curios,5.14.1+1.20.1,yes,unverified,mod,Tested coexistence,coexistence,M5,No NPC slots planned,None,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 CustomWindowTitle-Forge-1.20+v1.2.0.jar,customwindowtitle,1.2.0,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 CutThrough-v8.0.2-1.20.1-Forge.jar,cutthrough,8.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -167,7 +167,7 @@ DistantHorizons-3.3.3-1.20.1-fabric-forge.jar.disabled,distanthorizons,,disabled
 DistinguishedPotions-v8.0.2-1.20.1-Forge.jar,distinguishedpotions,8.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 doaddonfluids-forge-1.3.0.jar,doaddonfluids,1.3.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 DragN_Bettas-1.20.1-1.3.jar,bettas,1.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-DragNs_Crop_Overhaul-1.20.1-1.2.1.jar,dragncrops,1.2,yes,unverified,mod,Untested,data mapping,M3,Crop and seed definitions,Skip unknown crops,,not tested,273 blockstates in jar
+DragNs_Crop_Overhaul-1.20.1-1.2.1.jar,dragncrops,1.2,yes,unverified,mod,Loads together,data mapping,M3,Crop and seed definitions,Skip unknown crops,/awtest on a dedicated server,passed,273 blockstates in jar
 DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar,dragnlivestock,3.9,yes,unverified,mod,Datapack compatibility,data mapping,M3,Animal farm species and drops,Vanilla animals,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 DragNs_LO_Scraps__Extras-1.20.1-1.1.1.jar.disabled,dragnloextras,,disabled,unverified,mod,,disabled,,,,,not applicable,
 DragNs_Permafrost-1.20.1-1.5.3.jar,permafrost,1.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -183,7 +183,7 @@ Dungeon Crawl-1.20.1-2.3.15.jar,dungeoncrawl,2.3.15,yes,unverified,mod,Untested,
 dungeons-and-taverns-3.0.3.f[Forge].jar,mr_dungeons_andtaverns,3.0.3.f,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 dwarfs_tyranny-1.0.8f-forge-1.20.1.jar,dwarfs_tyranny,1.0.8f,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 DynamicTrees_Vinery_MuddyCompatUpdate-1.1.6.jar,dtvinery,1.1.6,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-DynamicTrees-1.20.1-1.4.11.jar,dynamictrees,1.20.1-1.4.11,yes,unverified,mod,Untested,direct API integration,M3,Tree farm felling and planting,Skip its trees and say so,,not tested,Jar staged; API not reviewed yet
+DynamicTrees-1.20.1-1.4.11.jar,dynamictrees,1.20.1-1.4.11,yes,unverified,mod,Loads together,direct API integration,M3,Tree farm felling and planting,Skip its trees and say so,/awtest on a dedicated server,passed,Jar staged; API not reviewed yet
 DynamicTrees-Soils-Compat-1.20.1-1.1.0.jar,dtsoilscompat,1.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 DynamicTreesAddonLib-1.20.1-0.1.0-BETA5.jar,dtaddon_lib,1.20.1-0.1.0-BETA5,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 DynamicTreesAether-1.20.1-1.3.3.jar.disabled,dtaether,,disabled,unverified,mod,,disabled,,,,,not applicable,
@@ -198,7 +198,7 @@ DynamicTreesRU-1.20.1-1.0.1.jar,dtru,1.20.1-1.0.1,yes,unverified,mod,Untested,co
 DynamicTreesTheTwilightForest-1.20.1-2.2.0.jar,dttwilightforest,1.20.1-2.2.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 easy_npc_bundle-forge-1.20.1-7.17.1.jar,easy_npc_bundle,7.17.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 easy_npc_config_ui-forge-1.20.1-7.17.1.jar,easy_npc_config_ui,7.17.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-easy_npc-forge-1.20.1-7.17.1.jar,easy_npc,7.17.1,yes,unverified,mod,Untested,data mapping,M5,Targeting policy,Neutral,,not tested,
+easy_npc-forge-1.20.1-7.17.1.jar,easy_npc,7.17.1,yes,unverified,mod,Loads together,data mapping,M5,Targeting policy,Neutral,/awtest on a dedicated server,passed,
 easy-npc-dialogue-immersion-forge-1.20.1-0.3.2.jar,easynpcdialogueimmersion,0.3.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 EasyAnvils-v8.0.2-1.20.1-Forge.jar,easyanvils,8.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 EasyMagic-v8.0.1-1.20.1-Forge.jar,easymagic,8.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -221,9 +221,9 @@ ensorcellation-1.20.1-5.0.2.24.jar,ensorcellation,5.0.2,yes,unverified,mod,Untes
 entity_model_features-3.3.12-1.20.1-forge.jar,entity_model_features,3.3.12,yes,client,mod,Untested,coexistence,M7,Rendering regression test,None,,not tested,
 entity_texture_features-7.2.6-1.20.1-forge.jar,entity_texture_features,7.2.6,yes,client,mod,Untested,coexistence,M7,Rendering regression test,None,,not tested,
 entityculling-forge-1.11.3-mc1.20.1.jar,entityculling,1.11.3,yes,client,mod,Untested,coexistence,M7,Vehicles must report correct bounds,None,,not tested,
-EntityLootDrops-2.9.5.jar,entitylootdrops,2.9.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+EntityLootDrops-2.9.5.jar,entitylootdrops,2.9.5,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 environmental-1.20.1-4.1.2.jar,environmental,4.1.2,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-epic-knights-1.20.1-forge-10.15.jar,magistuarmory,10.15,yes,unverified,mod,Untested,data mapping,M5,NPC equipment roles,Vanilla gear,,not tested,
+epic-knights-1.20.1-forge-10.15.jar,magistuarmory,10.15,yes,unverified,mod,Loads together,data mapping,M5,NPC equipment roles,Vanilla gear,/awtest on a dedicated server,passed,
 epic-knights-addon-1.20.x-forge-2.6.jar,magistuarmoryaddon,2.6,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 epic-knights-antique-legacy-1.20.x-forge-1.13.jar,antiquelegacy,1.13,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 epic-knights-dark-ages-1.20.x-forge-1.1.jar,darkagesarmory,1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -250,29 +250,29 @@ FarmersDelight-1.20.1-1.3.4.jar,farmersdelight,1.20.1-1.3.4,yes,unverified,mod,D
 farmersdragn-1.1.jar,farmersdragn,1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 FarmersStructures-1.0.4-1.20.jar,farmers_structures,1.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 fast-ip-ping-v1.0.12-mc1.20.4-forge.jar,fastipping,1.0.12,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-FastSuite-1.20.1-5.1.2.jar,fastsuite,5.1.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+FastSuite-1.20.1-5.1.2.jar,fastsuite,5.1.2,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 faunify-forge-1.20.1-1.3.3.jar,faunify,1.3.3,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 fc_x_ru-forge-1.0.0.jar,fc_x_ru,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-ferritecore-6.0.1-forge.jar,ferritecore,6.0.1,yes,unverified,mod,Untested,coexistence,M7,Load regression test,None,,not tested,
+ferritecore-6.0.1-forge.jar,ferritecore,6.0.1,yes,unverified,mod,Loads together,coexistence,M7,Load regression test,None,/awtest on a dedicated server,passed,
 fetzisdisplays-forge-1.1.1-1.20.1.jar,fetzisdisplays,1.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 fieldguide-1.24.1-1.20.1-forge.jar,fieldguide,1.24.1+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 firelight-forge-1.0.2+mc1.20.1.jar,firelight,1.0.2+mc1.20.1,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 fish_n_ships-forge-1.20.1-1.1.1.jar,fish_n_ships,1.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-foodspoilage-1.0.10.jar,foodspoil,1.0.0,yes,unverified,mod,Untested,direct API integration,M3,Keep freshness when NPCs and warehouses move food,Copy item data unchanged,,not tested,FoodData helpers found; jar is named 1.0.10 but declares version 1.0.0
+foodspoilage-1.0.10.jar,foodspoil,1.0.0,yes,unverified,mod,Loads together,direct API integration,M3,Keep freshness when NPCs and warehouses move food,Copy item data unchanged,/awtest on a dedicated server,passed,FoodData helpers found; jar is named 1.0.10 but declares version 1.0.0
 Forge 1.20.1 Minecraft Middle Ages 0.0.5.jar,days_in_the_middle_ages,0.0.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Forge-Version-sereneseasonsplus-1.20.1-5.1.4.jar,sereneseasonsplus,5.1.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 ForgeEndertech-1.20.1-11.1.11.2-build.2374.jar,forgeendertech,11.1.11.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Forgematica-0.1.13-mc1.20.1.jar,forgematica,0.1.13-mc1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-forgivingworld-1.20.1-4.7.jar,forgivingworld,1.20.1-4.7,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+forgivingworld-1.20.1-4.7.jar,forgivingworld,1.20.1-4.7,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 forgottenruins-forge-1.20.1-0.0.14.jar,forgottenruins,0.0.14,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 fowlplay-1.2.3+1.20.1-forge.jar,fowlplay,1.2.3,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 fragmentum-5.4.0+1.20.1-forge.jar,fragmentum,5.4.0,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 framework-forge-1.20.1-0.8.0.jar,framework,0.8.0,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 friendsandfoes-forge-5.0.4+mc1.20.1.jar,friendsandfoes,5.0.4,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-ftb-chunks-forge-2001.3.8.jar,ftbchunks,2001.3.8,yes,unverified,mod,Untested,direct API integration,M3,"Permission checks for workers, quarries, builders and sieges",No claim checks when absent,,not tested,"shouldPreventInteraction returns ""allowed"" for anything that is not a ServerPlayer, so AW must check as the owner; FAKE_PLAYERS policy also applies"
+ftb-chunks-forge-2001.3.8.jar,ftbchunks,2001.3.8,yes,unverified,mod,Loads together,direct API integration,M3,"Permission checks for workers, quarries, builders and sieges",No claim checks when absent,/awtest on a dedicated server,passed,"shouldPreventInteraction returns ""allowed"" for anything that is not a ServerPlayer, so AW must check as the owner; FAKE_PLAYERS policy also applies"
 ftb-essentials-forge-2001.2.4.jar,ftbessentials,2001.2.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-ftb-library-forge-2001.2.13.jar,ftblibrary,2001.2.13,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-ftb-teams-forge-2001.3.2.jar,ftbteams,2001.3.2,yes,unverified,mod,Untested,direct API integration,M3,"Team, ally and owner identity (replaces FTBLib)",Vanilla scoreboard teams,,not tested,"API read from jar: TeamManager.getTeamForPlayerID, arePlayersInSameTeam, TeamRank.ALLY; events for join, leave, delete"
+ftb-library-forge-2001.2.13.jar,ftblibrary,2001.2.13,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+ftb-teams-forge-2001.3.2.jar,ftbteams,2001.3.2,yes,unverified,mod,Loads together,direct API integration,M3,"Team, ally and owner identity (replaces FTBLib)",Vanilla scoreboard teams,/awtest on a dedicated server,passed,"API read from jar: TeamManager.getTeamForPlayerID, arePlayersInSameTeam, TeamRank.ALLY; events for join, leave, delete"
 ftb-ultimine-forge-2001.1.8.jar,ftbultimine,2001.1.8,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 ftbxaerocompat-forge-1.1.3.jar.disabled,ftbxaerocompat,,disabled,unverified,mod,,disabled,,,,,not applicable,
 fusion-1.3.16-forge-mc1.20.1.jar,fusion,1.3.16,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -288,7 +288,7 @@ goblins_tyranny-forge-1.20.1-1.2.5.jar,goblins_tyranny,1.2.5,yes,unverified,mod,
 gogplus-1.20.1-0.2.34.jar,gogplus,0.2.34,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 gpumemleakfix-1.20.1-1.8.jar,gpumemleakfix,1.20.1-1.8,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 GrimoireOfGaia4-1.20.1-4.0.0-alpha.12.jar,grimoireofgaia,4.0.0-alpha.12,yes,unverified,mod,Datapack compatibility,data mapping,M5,"Targeting lists, template entities",Mob category,,"server start and building placement, not in the full pack",141 templates use its entities under 1.12 IDs; 2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-guardvillagers-1.20.1-1.6.19.jar,guardvillagers,1.20.1-1.6.19,yes,unverified,mod,Untested,data mapping,M5,Targeting and reputation policy,Treated as villagers,,not tested,Guard entity exposes owner and player reputation
+guardvillagers-1.20.1-1.6.19.jar,guardvillagers,1.20.1-1.6.19,yes,unverified,mod,Loads together,data mapping,M5,Targeting and reputation policy,Treated as villagers,/awtest on a dedicated server,passed,Guard entity exposes owner and player reputation
 handcrafted-forge-1.20.1-3.0.6.jar,handcrafted,3.0.6,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 hapi-forge-1.20.1-1.1.3.jar,hapi,1.1.3,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 hauntedharvest-1.20-3.2.0.jar,hauntedharvest,1.20-3.2.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -305,10 +305,10 @@ Iceberg-1.20.1-forge-1.1.25.jar,iceberg,1.1.25,yes,client,library,Untested,coexi
 IllagerInvasion-v8.0.7-1.20.1-Forge.jar,illagerinvasion,8.0.7,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 illagerstructures-forge-1.20.1-0.0.3.jar,illagerstructures,0.0.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 immersive_aircraft-1.5.0+1.20.1-forge.jar,immersive_aircraft,1.5.0+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-immersive_optimization-forge-1.20.1-0.2.0.jar,immersive_optimization,0.2.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+immersive_optimization-forge-1.20.1-0.2.0.jar,immersive_optimization,0.2.0,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 immersive_weathering-1.20.1-2.0.5-forge.jar,immersive_weathering,1.20.1-2.0.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 immersivearmorhud-forge-1.0.1-1.20.1.jar.disabled,immersivearmorhud,,disabled,unverified,mod,,disabled,,,,,not applicable,
-ImmersiveEngineering-1.20.1-10.2.0-183.jar,immersiveengineering,1.20.1-10.2.0-183,yes,unverified,mod,Untested,shared standard,M4,Forge Energy and item handlers,AW torque works alone,,not tested,
+ImmersiveEngineering-1.20.1-10.2.0-183.jar,immersiveengineering,1.20.1-10.2.0-183,yes,unverified,mod,Loads together,shared standard,M4,Forge Energy and item handlers,AW torque works alone,/awtest on a dedicated server,passed,
 immersivefixes-1.8.0.jar,immersivefixes,1.8.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 immersiveoverlays-1.8.7-1.20.1-forge.jar,immersiveoverlays,1.8.7+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 immersivepaintings-exposure-1.0.0.jar.disabled,immersivepaintings_exposure,,disabled,unverified,mod,,disabled,,,,,not applicable,
@@ -316,12 +316,12 @@ ImmersivePetroleum-1.20.1-4.3.1-36b.jar,immersivepetroleum,4.3.0-36,yes,unverifi
 ImmersivePosts-1.20.1-4.3.0-15.jar,immersiveposts,4.3.0-15,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 improved-village-placement-1.1.2.jar,improved_village_placement,1.1.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Incendium_1.20.x_v5.3.5.jar,incendium,5.3.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-incontrol-1.20-9.5.1.jar,incontrol,1.20-9.5.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+incontrol-1.20-9.5.1.jar,incontrol,1.20-9.5.1,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 irons_artifice-1.20.1-1.2.0.jar,irons_artifice,1.20.1-1.2.0,yes,unverified,mod,Untested,coexistence,M5,Gun mod; not Iron's Spells,None,,not tested,"Easy to confuse with irons_spellbooks, a separate mod"
 irons_lib-1.20.1-2.4.0.jar,irons_lib,1.20.1-2.4.0,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 irons_spellbooks-1.20.1-3.16.5.jar,irons_spellbooks,,no: added after 2026-12-06,unverified,mod,Datapack compatibility,direct API integration,M5,Faction spellcasters (first provider; replaces EBWizardry),"Spell Engine, then built-in caster",,"server start and building placement, not in the full pack","Any mob can cast through api.entity.IMagicEntity; DamageSources.isFriendlyFireBetween exists; needs playeranimator, geckolib, curios, irons_lib, all present at accepted versions. All Rights Reserved: compile against it only; 2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone"
 item-descriptions-2.5.4+1.20.1-forge.jar,item_descriptions,2.5.4+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-Jade-1.20.1-Forge-11.13.3.jar,jade,11.13.3+forge,yes,unverified,mod,Untested,direct API integration,M6,"Status tooltips, permission filtered",None,,not tested,"IWailaPlugin, IServerDataProvider confirmed"
+Jade-1.20.1-Forge-11.13.3.jar,jade,11.13.3+forge,yes,unverified,mod,Loads together,direct API integration,M6,"Status tooltips, permission filtered",None,/awtest on a dedicated server,passed,"IWailaPlugin, IServerDataProvider confirmed"
 jade-farmers-delight-compat-1.20.1-forge-1.0.1.jar,jadefarmersdelight,1.0.1,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 JadeAddons-1.20.1-Forge-5.5.1.jar,jadeaddons,5.5.1+forge,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Jadens-Nether-Expansion-2.3.5.jar,netherexp,2.3.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -335,14 +335,14 @@ JustEnoughResources-1.20.1-1.4.0.247.jar,jeresources,1.4.0.247,yes,unverified,mo
 kaleidoscopecookery-1.6.0-forge+mc1.20.1.jar,kaleidoscope_cookery,1.6.0-forge+mc1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar,kaleidoscope_tavern,1.2.0-forge+mc1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Kambrik-6.1.1+1.20.1-forge.jar,kambrik,6.1.1+1.20.1,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
-Kiwi-1.20.1-Forge-11.10.3.jar,kiwi,11.10.3+forge,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+Kiwi-1.20.1-Forge-11.10.3.jar,kiwi,11.10.3+forge,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 kleiders_custom_renderer-7.4.1-forge-1.20.1.jar,kleiders_custom_renderer,7.4.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 knightlib-forge-1.20.1-2.0.5.jar,knightlib,2.0.5,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 konkrete_forge_1.8.0_MC_1.20-1.20.1.jar,konkrete,1.8.0,yes,client,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 kotlinforforge-4.12.0-all.jar,,,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 kubejs_easynpc-1.0.0.jar,kubejs_easynpc,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 kubejs-create-forge-2001.3.0-build.8.jar,kubejs_create,2001.3.0-build.8,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-kubejs-forge-2001.6.5-build.26.jar,kubejs,2001.6.5-build.26,yes,unverified,mod,Untested,direct API integration,M6,"Events for goals, trades, factions, structures",Datapacks,,not tested,KubeJSPlugin and EventGroup confirmed
+kubejs-forge-2001.6.5-build.26.jar,kubejs,2001.6.5-build.26,yes,unverified,mod,Loads together,direct API integration,M6,"Events for goals, trades, factions, structures",Datapacks,/awtest on a dedicated server,passed,KubeJSPlugin and EventGroup confirmed
 kubejs-immersive-engineering-2001.5.29-build.23.jar,kubejs_immersive_engineering,2001.5.29-build.23,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 kubejsbotanypots-1.2.2.jar,kubejsbotanypots,1.2.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 kubejsdelight-1.20.1-1.1.5.jar,kubejsdelight,1.1.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -374,7 +374,7 @@ libtooltips-2.3.2-FORGE-1.20.1.jar,libtooltips,2.3.2-FORGE-1.20.1,yes,unverified
 LiquidFuels-Forge-1.20.1-1.0.0.jar,liquidfuels,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 lithosphere 1.6 17.06.2025 (1.20 - 1.20.4).jar.disabled,,,disabled,unverified,mod,,disabled,,,,,not applicable,
 lithosphere-1.8.2.jar,mr_lithosphere,1.8.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-lithostitched-forge-1.20.1-1.4.11.jar,lithostitched,1.4.11,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+lithostitched-forge-1.20.1-1.4.11.jar,lithostitched,1.4.11,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 littleMaidMob-Elsa_Chloe_Beverly-1.0.jar,,,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 LivingWind-Forge-1.20.1-v1.4.0.1.jar,livingwind,1.4.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 lmft-1.0.4+1.20.1-forge.jar,lmft,1.0.4+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -387,14 +387,14 @@ lne_wizards-forge-1.2.1+1.20.1.jar,lne_wizards,1.2.1,yes,unverified,mod,Untested
 loot_journal-forge-1.20.1-6.2.2.jar,loot_journal,6.2.2,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 lootintegrations_ati-1.3.jar,lootintegrations_ati,1.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 lootintegrations_dnt-2.7.jar,lootintegrations_dnt,1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-lootintegrations_iceandfire-1.3.jar,lootintegrations_iceandfire,1.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_iceandfire-1.3.jar,lootintegrations_iceandfire,1.3,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 lootintegrations_moog-2.2.jar,lootintegrations_moog,1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 lootintegrations_valhelsia-1.2.jar,lootintegrations_valhelsia,1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-lootintegrations_vanilla-1.8.jar,lootintegrations_vanilla,1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_vanilla-1.8.jar,lootintegrations_vanilla,1,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 lootintegrations_yungs-1.6.jar,lootintegrations_yungs,1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-lootintegrations-1.20.1-4.7.jar,lootintegrations,1.20.1-4.7,yes,unverified,mod,Untested,data mapping,M6,Extra loot,Normal loot,,not tested,
-lootjs-forge-1.20.1-2.13.1.jar,lootjs,1.20.1-2.13.1,yes,unverified,mod,Untested,shared standard,M6,Loot tables use the standard path,Normal loot,,not tested,
-lootr-forge-1.20-0.7.35.94.jar,lootr,0.7.35.94,yes,unverified,mod,Untested,coexistence,M6,AW loot chests stay AW blocks,Normal loot,,not tested,
+lootintegrations-1.20.1-4.7.jar,lootintegrations,1.20.1-4.7,yes,unverified,mod,Loads together,data mapping,M6,Extra loot,Normal loot,/awtest on a dedicated server,passed,
+lootjs-forge-1.20.1-2.13.1.jar,lootjs,1.20.1-2.13.1,yes,unverified,mod,Loads together,shared standard,M6,Loot tables use the standard path,Normal loot,/awtest on a dedicated server,passed,
+lootr-forge-1.20-0.7.35.94.jar,lootr,0.7.35.94,yes,unverified,mod,Loads together,coexistence,M6,AW loot chests stay AW blocks,Normal loot,/awtest on a dedicated server,passed,
 luckys_armory-0.4.0.2-forge-1.20.1.jar,luckys_armory,0.4.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Luminous Nether V1.3.4 - Forge 1.20.1.jar.disabled,luminous_nether,,disabled,unverified,mod,,disabled,,,,,not applicable,
 Luminous Overworld V1.5.52 - Forge 1.20.1.jar.disabled,luminousworld,,disabled,unverified,mod,,disabled,,,,,not applicable,
@@ -419,19 +419,19 @@ midnightlib-forge-1.9.2+1.20.1.jar,midnightlib,1.9.2,yes,unverified,library,Unte
 MindfulDarkness-v8.0.3-1.20.1-Forge.jar,mindfuldarkness,8.0.3,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 miners_delight-1.20.1-1.4.5-backport.jar,miners_delight,1.20.1-1.4.5-backport,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 MobLassos-v8.0.1-1.20.1-Forge.jar,moblassos,8.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-modernfix-forge-5.27.91+mc1.20.1.jar,modernfix,5.27.91+mc1.20.1,yes,unverified,mod,Untested,coexistence,M7,Load regression test,None,,not tested,
+modernfix-forge-5.27.91+mc1.20.1.jar,modernfix,5.27.91+mc1.20.1,yes,unverified,mod,Loads together,coexistence,M7,Load regression test,None,/awtest on a dedicated server,passed,
 modernworldcreation_forge_2.0.2_MC_1.20.1.jar,modernworldcreation,2.0.2,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 modonomicon-1.20.1-forge-1.79.3.jar,modonomicon,1.79.3,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 monobank-1.20.1-1.1.5.jar,monobank,1.1.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 monolib-forge-1.20.1-4.1.2.jar,monolib,4.1.2,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 MoogsEndStructures-universal-1.20-2.1.0.jar,mes,2.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 MoogsNetherStructures-universal-1.20-3.1.0.jar,mns,3.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-MoogsStructureLib-forge-1.20-3.4.2.jar,moogs_structures,3.4.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+MoogsStructureLib-forge-1.20-3.4.2.jar,moogs_structures,3.4.2,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 MoogsVoyagerStructures-universal-1.20-5.1.3.jar,mvs,5.1.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 moonlight-1.20-2.16.38B-forge.jar,moonlight,1.20-2.16.38B,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 more_relics-forge-1.3.1+1.20.1.jar,more_relics,1.3.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 more_rpg_library-forge-2.7.3+1.20.1.jar,more_rpg_classes,2.7.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-morejs-forge-1.20.1-0.10.1.jar,morejs,0.10.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+morejs-forge-1.20.1-0.10.1.jar,morejs,0.10.1,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 MouseTweaks-forge-mc1.20.1-2.25.1.jar,mousetweaks,2.25.1,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 mrpgc_skill_tree-forge-1.3.0+1.20.1.jar,mrpgc_skill_tree,1.3.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 MyServerIsCompatible-1.20-1.0.jar,myserveriscompatible,1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -440,7 +440,7 @@ nature-workshop-1.0.1-1.20.1-forge.jar,natureworkshop,1.0.1,yes,unverified,mod,U
 natures_delight-1.13.1-1.20.1.jar,natures_delight,1.13.1-1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 natures_spirit-2.2.5-1.20.1.jar,natures_spirit,2.2.5-1.20.1,yes,unverified,mod,Datapack compatibility,data mapping,M2,Biome tags for settlements,Vanilla biomes,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 NaturesCompass-1.20.1-1.12.0-forge.jar,naturescompass,1.20.1-1.12.0-forge,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-Neruina-2.1.2-forge+1.20.1.jar,neruina,2.1.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+Neruina-2.1.2-forge+1.20.1.jar,neruina,2.1.2,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 NetherChested-v8.0.4-1.20.1-Forge.jar,netherchested,8.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 netherportalfix-forge-1.20-13.0.1.jar,netherportalfix,13.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 nffgirls-1.20.1-0.2.34.jar,nffgirls,0.2.34,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -450,7 +450,7 @@ NoChatReports-FORGE-1.20.1-v2.2.3.jar,nochatreports,1.20.1-v2.2.3,yes,unverified
 nohostilesaroundcampfire-1.20.1-8.0.jar,nohostilesaroundcampfire,8.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Not Enough Recipe Book-FORGE-0.4.1+1.20.1.jar,nerb,0.4.1,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Nullscape_1.20.x_v1.2.8.jar,nullscape,1.2.8,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-numismaticoverhaul-1.20.1-2.0.2.jar,numismaticoverhaul,2.0.2,yes,unverified,mod,Untested,direct API integration,M6,Optional coin prices for traders,Item trades,,not tested,"CurrencyHelper, CurrencyConverter and CurrencyResolver under tallestred.numismaticoverhaul"
+numismaticoverhaul-1.20.1-2.0.2.jar,numismaticoverhaul,2.0.2,yes,unverified,mod,Loads together,direct API integration,M6,Optional coin prices for traders,Item trades,/awtest on a dedicated server,passed,"CurrencyHelper, CurrencyConverter and CurrencyResolver under tallestred.numismaticoverhaul"
 O123456789-forge-1.0.3+1.20.1.jar,o123456789,1.0.3+1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 obscure_api-18.jar,obscure_api,18,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 OctoLib-FORGE-0.5.0.1+1.20.1.jar,octolib,0.5.0.1,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -473,15 +473,15 @@ Paraglider-forge-20.1.3.jar,paraglider,20.1.3,yes,unverified,mod,Untested,coexis
 particlerain-4.0.3-1.20.1-forge.jar,particlerain,4.0.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 particular-1.20.1-Forge-1.5.7.jar,particular,1.5.7,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Patchouli-1.20.1-85-FORGE.jar,patchouli,1.20.1-85-FORGE,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-Pehkui-3.8.2+1.20.1-forge.jar,pehkui,3.8.2+1.20.1-forge,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+Pehkui-3.8.2+1.20.1-forge.jar,pehkui,3.8.2+1.20.1-forge,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 perspective_api-1.5.0-beta+forge-1.20.1.jar,perspective_api,1.5.0-beta+forge-1.20.1,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 petrichor-forge-1.20.1-1.6.0.jar,petrichor,1.6.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 pikafishing-0.0.4-mc1.20.1-forge.jar,pikafishing,0.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 pioneer-2.0.0-a1.jar.disabled,pioneer,,disabled,unverified,mod,,disabled,,,,,not applicable,
-Placebo-1.20.1-8.6.3.jar,placebo,8.6.3,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+Placebo-1.20.1-8.6.3.jar,placebo,8.6.3,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 Platform-forge-1.20.1-1.4.2.jar,platform,1.4.2,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 player-animation-lib-forge-1.0.2-rc1+1.20.jar,playeranimator,1.0.2-rc1+1.20,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-polymorph-forge-0.49.11+1.20.1.jar,polymorph,0.49.11+1.20.1,yes,unverified,mod,Untested,coexistence,M4,Recipe conflicts in the Engineering Bench,First match wins,,not tested,AW bench is not a Polymorph-aware menu yet
+polymorph-forge-0.49.11+1.20.1.jar,polymorph,0.49.11+1.20.1,yes,unverified,mod,Loads together,coexistence,M4,Recipe conflicts in the Engineering Bench,First match wins,/awtest on a dedicated server,passed,AW bench is not a Polymorph-aware menu yet
 polytone-1.20-3.5.26.jar,polytone,1.20-3.5.26,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 ponderjs-1.20.1-2.1.0.jar,ponderjs,2.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 portablewardrobearmorswap-1.0.2.5-forge-1.20.1.jar,portablewardrobearmorswap,1.0.2.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -498,7 +498,7 @@ ranged_weapon_api-forge-2.3.4+1.20.1.jar,ranged_weapon_api,2.3.4+1.20.1,yes,unve
 realmrpg_quests-0.1.1-forge-1.20.1.jar,realmrpg_quests,0.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 realmrpg_skeletons-1.1.0-forge-1.20.1.jar,realmrpg_skeletons,1.1.0,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 redeco-1.14.1-forge-1.20.1.jar,redeco,1.14.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-refinedstorage-1.12.4.jar,refinedstorage,1.12.4,yes,unverified,mod,Untested,shared standard,M4,Item handler access through interfaces,Skip block,,not tested,
+refinedstorage-1.12.4.jar,refinedstorage,1.12.4,yes,unverified,mod,Loads together,shared standard,M4,Item handler access through interfaces,Skip block,/awtest on a dedicated server,passed,
 refurbished_furniture-forge-1.20.1-1.0.20.jar,refurbished_furniture,1.0.20,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 RegionsUnexploredForge-0.5.6+1.20.1.jar,regions_unexplored,0.5.6,yes,unverified,mod,Tested coexistence,data mapping,M2,Biome tags for settlements,Vanilla biomes,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 reliable_advancements-forge-1.20.1-4.1.0.jar,reliable_advancements,4.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -509,7 +509,7 @@ relics-forge-1.4.0+1.20.1.jar,relics_rpgs,1.4.0,yes,unverified,mod,Untested,coex
 resourcefulconfig-forge-1.20.1-2.1.3.jar,resourcefulconfig,2.1.3,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 resourcefullib-forge-1.20.1-2.1.29.jar,resourcefullib,2.1.29,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 ResourcePackOverrides-v8.0.3-1.20.1-Forge.jar,resourcepackoverrides,8.0.3,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-rhino-forge-2001.2.3-build.10.jar,rhino,2001.2.3-build.10,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+rhino-forge-2001.2.3-build.10.jar,rhino,2001.2.3-build.10,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 rice-delight-forge-1.20.1-2.0.0.jar,rice_delight,1.20.1-0.0.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 richs_races_wood_elves-1.0.0-forge-1.20.1.jar,richs_races_wood_elves,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 roadarchitect-1.6.1-forge+1.20.1.jar.disabled,roadarchitect,,disabled,unverified,mod,,disabled,,,,,not applicable,
@@ -534,11 +534,11 @@ ShippingBin-forge-1.20.1-5.jar,shippingbin,5,yes,unverified,mod,Untested,coexist
 shortstacks-1.2.3.jar,shortstacks,1.2.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 shutterup-forge-1.20.1-1.2.1.jar,shutterup,1.2.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 simpleraces-1.0.2-forge-1.20.1.jar,simpleraces,1.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-SkeletonAIFix-v20.1.1-1.20.1-Forge.jar,skeletonaifix,20.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+SkeletonAIFix-v20.1.1-1.20.1-Forge.jar,skeletonaifix,20.1.1,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 skill_tree-forge-1.6.2+1.20.1.jar,skill_tree_rpgs,1.6.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 SmartBrainLib-forge-1.20.1-1.15.jar,smartbrainlib,1.15,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 smoothboot(reloaded)-mc1.20.1-0.0.4.jar,smoothboot,0.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-smoothchunk-1.20.1-4.4.jar,smoothchunk,1.20.1-4.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+smoothchunk-1.20.1-4.4.jar,smoothchunk,1.20.1-4.4,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 SnowRealMagic-1.20.1-Forge-10.7.0.jar,snowrealmagic,10.7.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 sodiumdynamiclights-forge-1.0.10-1.20.1.jar,sodiumdynamiclights,1.0.9,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 sodiumextras-forge-1.0.7-1.20.1.jar,sodiumextras,1.0.6,yes,client,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -547,24 +547,24 @@ solapplepie-1.20.1-2.3.0.jar,solapplepie,1.20.1-2.3.0,yes,unverified,mod,Unteste
 solcarrot-1.20.1-1.15.1.jar.disabled,solcarrot,,disabled,unverified,mod,,disabled,,,,,not applicable,
 SomeMoreBlocks@forge-1.20.1-1.0.7-bp.jar,somemoreblocks,1.0.7-bp,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 sootychimneys-forge-1.20.1-1.3.4.jar,sootychimneys,1.3.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-sophisticatedbackpacks-1.20.1-3.26.17.2231.jar,sophisticatedbackpacks,3.26.17.2231,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-sophisticatedcore-1.20.1-1.5.17.2435.jar,sophisticatedcore,1.5.17.2435,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
-sophisticatedstorage-1.20.1-1.5.10.2204.jar,sophisticatedstorage,1.5.10.2204,yes,unverified,mod,Untested,shared standard,M4,Item handler access for couriers and warehouses,Skip block,,not tested,
+sophisticatedbackpacks-1.20.1-3.26.17.2231.jar,sophisticatedbackpacks,3.26.17.2231,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+sophisticatedcore-1.20.1-1.5.17.2435.jar,sophisticatedcore,1.5.17.2435,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+sophisticatedstorage-1.20.1-1.5.10.2204.jar,sophisticatedstorage,1.5.10.2204,yes,unverified,mod,Loads together,shared standard,M4,Item handler access for couriers and warehouses,Skip block,/awtest on a dedicated server,passed,
 sophisticatedstoragecreateintegration-1.20.1-0.1.26.245.jar,sophisticatedstoragecreateintegration,0.1.26.245,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 sound-physics-remastered-forge-1.20.1-1.5.1.jar,sound_physics_remastered,1.20.1-1.5.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 spacecatasb-20.17.1.jar,spacecatasb,20.17.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-spark-1.10.53-forge.jar,spark,1.10.53,yes,unverified,mod,Untested,coexistence,M7,Used for profiling,None,,not tested,
-sparsestructures-forge-1.20.1-3.0.jar,sparsestructures,3.0,yes,unverified,mod,Untested,coexistence,M2,Spacing applies if AW uses structure sets,None,,not tested,"Pack factor is 1.75, so converted settlements would be spread further unless given their own factor"
+spark-1.10.53-forge.jar,spark,1.10.53,yes,unverified,mod,Loads together,coexistence,M7,Used for profiling,None,/awtest on a dedicated server,passed,
+sparsestructures-forge-1.20.1-3.0.jar,sparsestructures,3.0,yes,unverified,mod,Loads together,coexistence,M2,Spacing applies if AW uses structure sets,None,/awtest on a dedicated server,passed,"Pack factor is 1.75, so converted settlements would be spread further unless given their own factor"
 spartanaether-1.20.1-1.1.1.jar.disabled,spartanaether,,disabled,unverified,mod,,disabled,,,,,not applicable,
 spartanfire-1.20.1-2.1.0.jar,spartanfire,2.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-SpartanShields-1.20.1-forge-3.1.1.jar,spartanshields,3.1.1,yes,unverified,mod,Untested,data mapping,M5,NPC shields,Vanilla shields,,not tested,
+SpartanShields-1.20.1-forge-3.1.1.jar,spartanshields,3.1.1,yes,unverified,mod,Loads together,data mapping,M5,NPC shields,Vanilla shields,/awtest on a dedicated server,passed,
 spartantoolkit-1.20.1-1.6.1.jar,spartantoolkit,1.20.1-1.6.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 spartantwilight-1.20.1-3.1.1.jar,spartantwilight,1.20.1-3.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-SpartanWeaponry-1.20.1-forge-3.2.1-all.jar,spartanweaponry,3.2.1,yes,unverified,mod,Untested,data mapping,M5,"NPC equipment roles, thrown weapons",Vanilla gear,,not tested,
+SpartanWeaponry-1.20.1-forge-3.2.1-all.jar,spartanweaponry,3.2.1,yes,unverified,mod,Loads together,data mapping,M5,"NPC equipment roles, thrown weapons",Vanilla gear,/awtest on a dedicated server,passed,
 spartanweaponryaquaculture-0.2-1.20.1.jar,spartanweaponryaquaculture,0.2-1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-spear-backport-forge-1.4.7-1.20.1.jar,spears,1.4.7,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-spell_engine-forge-1.10.10+1.20.1.jar,spell_engine,1.10.10+1.20.1,yes,unverified,mod,Untested,direct API integration,M5,Faction spellcasters using pack spells (second provider),Built-in caster,,not tested,Jar staged; needs a check that non-player casters work
-spell_power-forge-1.6.1+1.20.1.jar,spell_power,1.6.1+1.20.1,yes,unverified,mod,Untested,shared standard,M5,Spell strength attributes,Fixed values,,not tested,
+spear-backport-forge-1.4.7-1.20.1.jar,spears,1.4.7,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
+spell_engine-forge-1.10.10+1.20.1.jar,spell_engine,1.10.10+1.20.1,yes,unverified,mod,Loads together,direct API integration,M5,Faction spellcasters using pack spells (second provider),Built-in caster,/awtest on a dedicated server,passed,Jar staged; needs a check that non-player casters work
+spell_power-forge-1.6.1+1.20.1.jar,spell_power,1.6.1+1.20.1,yes,unverified,mod,Loads together,shared standard,M5,Spell strength attributes,Fixed values,/awtest on a dedicated server,passed,
 spelunkery-1.20.1-0.3.16-forge.jar,spelunkery,1.20.1-0.3.16,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 starcatcher_delight-3.2.1-FORGE-1.20.1.jar,starcatcher_delight,3.2.1-FORGE-1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 starcatcher-3.3.10-FORGE-1.20.1.jar,starcatcher,3.3.10-FORGE-1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -573,11 +573,11 @@ Steam_Rails-1.7.3+forge-mc1.20.1.jar,railways,1.7.3+forge-mc1.20.1,yes,unverifie
 steampowered-1.20.1-3.1.0.jar,steampowered,1.20.1-3.1.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 Stoneworks-v8.0.0-1.20.1-Forge.jar,stoneworks,8.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 stonezone-1.20-2.9.13-forge.jar.disabled,stonezone,,disabled,unverified,mod,,disabled,,,,,not applicable,
-StorageDrawers-forge-1.20.1-12.15.1.jar,storagedrawers,12.15.1,yes,unverified,mod,Untested,shared standard,M4,Item handler access; respect locked drawers,Skip block,,not tested,
+StorageDrawers-forge-1.20.1-12.15.1.jar,storagedrawers,12.15.1,yes,unverified,mod,Loads together,shared standard,M4,Item handler access; respect locked drawers,Skip block,/awtest on a dedicated server,passed,
 StreamsReflowing-1.20.1-forge-2.15.2.jar,streamsreflowing,2.15.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 structure_layout_optimizer-forge-1.0.11.jar,structure_layout_optimizer,1.0.11,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 structure_pool_api-forge-1.2.1+1.20.1.jar,structure_pool_api,1.2.1+1.20.1,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
-structureessentials-1.20.1-5.1.jar,structureessentials,1.20.1-5.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+structureessentials-1.20.1-5.1.jar,structureessentials,1.20.1-5.0,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 summoningrituals-forge-1.20.1-2.0.9.jar,summoningrituals,1.20.1-2.0.9,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 supplementaries-1.20-3.1.44-forge.jar,supplementaries,1.20-3.1.44,yes,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 suppsquared-1.20-1.1.29.jar,suppsquared,1.20-1.1.29,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -595,7 +595,7 @@ theurgy_kubejs-1.20.1-1.1.0.jar,theurgy_kubejs,1.1.0,yes,unverified,mod,Untested
 theurgy-1.20.1-1.31.0.jar,theurgy,1.31.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 thief-1.20.1-1.2.2-forge.jar.disabled,thief,,disabled,unverified,mod,,disabled,,,,,not applicable,
 ThinAir-v8.1.7-1.20.1-Forge.jar,thinair,8.1.7,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
-threadtweak-1.20.1-Forge-1.0.0.jar,threadtweak,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+threadtweak-1.20.1-Forge-1.0.0.jar,threadtweak,1.0.0,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 tombstone-1.20.1-9.1.5.jar.disabled,tombstone,,disabled,unverified,mod,,disabled,,,,,not applicable,
 toms_storage-1.20-1.7.1.jar,toms_storage,1.7.1,yes,unverified,mod,Untested,shared standard,M4,Item handler access,Skip block,,not tested,
 tonicore-forge-1.20.1-1.0.3.jar.disabled,tonicore,,disabled,unverified,library,,disabled,,,,,not applicable,
@@ -618,7 +618,7 @@ UniversalEnchants-v8.0.0-1.20.1-Forge.jar,universalenchants,8.0.0,yes,unverified
 valarian_conquest-4.2.2-forge-1.20.1.jar.disabled,valarian_conquest,,disabled,unverified,mod,,disabled,,,,,not applicable,
 valhelsia_core-forge-1.20.1-1.1.2.jar,valhelsia_core,1.1.2,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 valhelsia_furniture-forge-1.20.1-1.1.3.jar,valhelsia_furniture,1.1.3,yes,unverified,mod,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-valhelsia_structures-forge-1.20.1-1.1.2.jar,valhelsia_structures,1.20.1-1.1.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
+valhelsia_structures-forge-1.20.1-1.1.2.jar,valhelsia_structures,1.20.1-1.1.2,yes,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 valkyrienskies-120-2.4.11.jar.disabled,valkyrienskies,,disabled,unverified,mod,,disabled,,,,,not applicable,
 Vanilla-Backport-X-Farmer's-Delight-Compat-1.20.1.jar,vanilla_backport_x_farmer_s_delight_compat_1_20,1.20.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 VanillaBackport-forge-1.20.1-1.2.2.jar,vanillabackport,1.2.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -636,7 +636,7 @@ warp-portals-1.4.0.jar,mr_warp_portals,1.4.0,yes,unverified,mod,Untested,coexist
 warriors_of_past_epoch_[Forge]_1.20.1_1.4.jar,warriorsofpastepoch,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 waybound-forge-0.1.1+1.20.1.jar,waybound,0.1.1,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 waystones-forge-1.20.1-14.1.21.jar,waystones,14.1.21,yes,unverified,mod,Datapack compatibility,data mapping,M6,Optional waystones in settlements,No waystone,,"server start and building placement, not in the full pack",10 templates use old waystones; 2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-weaponleveling-1.20.1-3.2.0-forge.jar,weaponleveling,3.2.0,yes,unverified,mod,Untested,data mapping,M5,Pack script sorts AW mobs into XP tiers,None,,not tested,"farmland_weapon_leveling.js sorts by mob category and health, so AW civilians need a non-monster category"
+weaponleveling-1.20.1-3.2.0-forge.jar,weaponleveling,3.2.0,yes,unverified,mod,Loads together,data mapping,M5,Pack script sorts AW mobs into XP tiers,None,/awtest on a dedicated server,passed,"farmland_weapon_leveling.js sorts by mob category and health, so AW civilians need a non-monster category"
 weaponmaster_ydm-forge-1.20.1-4.2.3.jar,weaponmaster_ydm,4.2.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 wine-cabinet-compat-1.0.3.jar,dreamdawn,1.0.3,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 wishlist-0.1.1-forge1.20.1.jar,wishlist,,no: added after 2026-12-06,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -646,7 +646,7 @@ wonderoussea-1.0.4-forge-1.20.1.jar,wonderoussea,1.0.0,yes,unverified,mod,Untest
 woodworks-1.20.1-3.0.2.jar,woodworks,3.0.2,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 wope_steel_addon-1.1.0.jar,wope_steel_addon,1.0.0,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 world_preview-forge-1.20.1-1.3.1.jar.disabled,world_preview,,disabled,unverified,mod,,disabled,,,,,not applicable,
-worldedit-mod-7.2.15.jar,worldedit,7.2.15+6463-5ca4dff,yes,unverified,mod,Untested,coexistence,M2,None planned,None,,not tested,
+worldedit-mod-7.2.15.jar,worldedit,7.2.15+6463-5ca4dff,yes,unverified,mod,Loads together,coexistence,M2,None planned,None,/awtest on a dedicated server,passed,
 WunderLib-20.0.1.jar,wunderlib,20.0.1,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
 xaerominimap-forge-1.20.1-26.6.0.jar.disabled,xaerominimap,,disabled,unverified,mod,,disabled,,,,,not applicable,
 XaeroPlus-2.37.2+forge-1.20.1-WM1.47.0-MM26.6.0.jar.disabled,xaeroplus,,disabled,unverified,mod,,disabled,,,,,not applicable,
@@ -654,7 +654,7 @@ xaeroworldmap-forge-1.20.1-1.47.0.jar.disabled,xaeroworldmap,,disabled,unverifie
 XC-Jumps-1.3-1.20.1.jar.disabled,xcjumps,,disabled,unverified,mod,,disabled,,,,,not applicable,
 xmxw-2.8.0+1.20.1-forge.jar.disabled,xmxw,,disabled,unverified,mod,,disabled,,,,,not applicable,
 yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar,yet_another_config_lib_v3,3.6.6+1.20.1-forge,yes,unverified,library,Tested coexistence,coexistence,M7,,,,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-YungsApi-1.20-Forge-4.0.6.jar,yungsapi,1.20-Forge-4.0.6,yes,unverified,library,Untested,coexistence,M7,,,,not tested,Not assessed individually
+YungsApi-1.20-Forge-4.0.6.jar,yungsapi,1.20-Forge-4.0.6,yes,unverified,library,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,In the 153-jar server of 2026-12-29 in which all 74 tests passed. Nothing specific to this mod was checked
 YungsBetterDungeons-1.20-Forge-4.0.4.jar,betterdungeons,1.20-Forge-4.0.4,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 YungsBetterEndIsland-1.20-Forge-2.0.6.jar,betterendisland,1.20-Forge-2.0.6,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
 YungsBetterJungleTemples-1.20-Forge-2.0.5.jar,betterjungletemples,1.20-Forge-2.0.5,yes,unverified,mod,Untested,coexistence,M7,,,,not tested,Not assessed individually
@@ -674,5 +674,5 @@ mobs_of_mythology-forge-3.1.0.jar,mobs_of_mythology,3.1.0,no: added after 2026-1
 mowziesmobs-1.8.2.jar,mowziesmobs,1.8.2,no: added after 2026-12-06,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 mythsandlegends-1.1.0.jar,mythsandlegends,1.1.0,no: added after 2026-12-06,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
 naturalist-2.0.9-forge-1.20.1.jar,naturalist,2.0.9,no: added after 2026-12-06,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone
-savage_and_ravage-1.20.1-6.0.1.jar,,,no: added after 2026-12-06,unverified,mod,Untested,coexistence,M7,,,,not tested,Adds illagers and griefers; not used by rules yet
+savage_and_ravage-1.20.1-6.0.1.jar,,,no: added after 2026-12-06,unverified,mod,Loads together,coexistence,M7,,,/awtest on a dedicated server,passed,Adds illagers and griefers; not used by rules yet
 the-orcs-1.0-FORGE-1.20.x.jar,theorcs,,no: added after 2026-12-06,unverified,mod,Datapack compatibility,data mapping,M2,Stand-ins for blocks or creatures of old templates,"Vanilla, see docs/replacement-matrix.csv",,"server start and building placement, not in the full pack",2026-12-29: one of 84 pack jars started together on a dedicated server; converted buildings placed and undone

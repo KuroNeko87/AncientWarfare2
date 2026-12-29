@@ -1,10 +1,10 @@
 {
-  "comment": "A berserker, and where Bosses'Rise is installed two frozen skeletons with him. Creatures of missing mods simply stay away.",
+  "comment": "A berserker, and where Bosses'Rise is installed two soul skeletons with him. Creatures of missing mods simply stay away.",
   "pools": [
     {
       "entries": [
         {
-          "entity": "block_factorys_bosses:frozen_skeleton",
+          "entity": "block_factorys_bosses:soul_skeleton",
           "count": 2,
           "total": 2
         },

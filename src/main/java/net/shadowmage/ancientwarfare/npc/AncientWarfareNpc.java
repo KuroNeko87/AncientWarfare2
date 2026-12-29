@@ -52,6 +52,7 @@ public class AncientWarfareNpc {
 			"vampire_boss", "vampire_bride", "zombie");
 
 	public static final Map<NpcRole, RegistryObject<EntityType<FactionNpc>>> PEOPLE = new EnumMap<>(NpcRole.class);
+	public static final RegistryObject<Item> FOOD_BUNDLE = ITEMS.register("food_bundle", () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(15).saturationMod(1.0F).meat().build())));
 	public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties()));
 
 	static {

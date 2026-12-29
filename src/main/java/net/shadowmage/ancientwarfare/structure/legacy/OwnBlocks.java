@@ -32,7 +32,7 @@ final class OwnBlocks {
 	private OwnBlocks() {}
 
 	static boolean handles(String name) {
-		return name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(name));
+		return name.equals(NAMESPACE + "structure_scanner_block") || name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(name));
 	}
 
 	static boolean recordedByMainBlock(AwsTemplate.Rule rule) {
@@ -54,6 +54,10 @@ final class OwnBlocks {
 			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
 		}
 		if (block.equals("gate_proxy")) { // the gate brings its own
+			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
+		}
+		if (block.equals("structure_scanner_block")) {
+			note.accept("a scanner its builder forgot left out");
 			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
 		}
 		switch (block) {
@@ -189,6 +193,7 @@ final class OwnBlocks {
 			out = states.entity(out);
 			LegacyConverter.attributes(out);
 		} else {
+			LegacyConverter.names(out);
 			items.accept(out);
 			if (id.startsWith("ancientwarfarenpc:")) {
 				LegacyConverter.attributes(out);

@@ -27,7 +27,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
 | Research Book | Partly ported | `gatedRecipeNeedsResearch` | Binding works. The book's own overview screen is not ported |
 | Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
-| Gated recipes | 11 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | Others wait for their items. Counted ingredients in recipes are not supported yet (goals support them) |
+| Gated recipes | 20 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | Others wait for their items. Counted ingredients in recipes are not supported yet (goals support them) |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
 | Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
@@ -56,12 +56,34 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 |---|---|---|---|
 | Structure Scanner | Ported, tested | `exportedDatapackPlacesTheSameBuilding`, client run | Writes structure NBT and a datapack in place of `.aws`. The scanner block is not ported |
 | Structure Builder (creative) | Ported, tested | `everyTurnAndMirrorKeepsTheEntrance`, client run | Now also mirrors, moves, undoes, and shows any structure in any datapack |
-| Old templates | Converter ported, tested | `legacyVillageConverts`, `legacyDoorsPlantsAndVinesKeepTheirShape`, all 1,471 on a server | 240 need nothing that is missing. 1,231 use AW blocks or creatures that are not ported |
+| Old templates | Converter ported, tested | `legacyVillageConverts`, `legacyDoorsPlantsAndVinesKeepTheirShape`, all 1,471 on a server | See [structure-inventory.md](structure-inventory.md) for what they still lack |
 | Template mod requirements | Replaced | `statusesAndConditions`, `replacementsArePlacedAndReported` | The old loader skipped a template if a mod was missing. Now rules pick a stand-in |
 | Foundation under buildings (`fill`) | Partly ported | `foundationFillsTheGap` | Leveling, borders and biome block swaps are kept as data only |
-| Survival construction, drafting station | Not started | | Costs can be calculated |
-| Advanced spawner, loot chest, gates, coffins, totems, flags, furniture | Not started | | Kept in converted files, left empty when placed |
+| Survival construction, drafting station | Ported, tested | `siteTakesMaterialsAndNeverMakesTreasure`, `siteRespectsProtection`, client run, FTB Chunks claim on a server | The site takes materials while it builds; in 1.12 the station took them beforehand. A plan costs paper |
+| Large buildings | New, tested | `overTimeGivesTheSameAsAtOnce`, a 4.2 million block island across a server restart | 1.12 placed everything in one tick |
+| Gates and drawbridge | Ported, tested | `gatesBlockOpenAndBreak`, `drawbridgeCanBeWalkedOn`, `gatesTurnWithTheirBuilding`, `factionGatesKnowTheirFriends`, client run | See changes below. The gate's own screen is not ported |
+| Sound block | Ported | Conversion only; needs ears | No settings screen. What a player has already heard is forgotten when they leave |
+| Advanced spawner | Ported, tested | `EncounterGameTests`, also in the 153-jar server | Old settings work unchanged; datapack encounters add the rest. No settings screen, `/aw encounter` instead |
+| Loot chest, basket, urn, gravestone, coffins | Ported, tested | `EncounterGameTests`, client run | Per-player loot, refill, Lootr handover |
+| Furniture, flags, totems, coins | Ported, tested | Client run | Statue is missing; a figure on a stake is not shown |
+| Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
 | World generation, territories, towns | Not started | | Old settings are kept under `worldgen` |
+
+### Deliberate changes to gates
+
+- **A gate belongs to its faction.** It opens for friends of the faction and for whoever has taken the building. In 1.12 nobody but creative players could use it.
+- **Guards open their own gates** and close them again (`gates.guards_open_gates`).
+- **Seven items instead of one with numbers.** Click two corners; the second click builds. In 1.12 a third click did.
+- Sneaking with an empty hand takes one's own gate down. In 1.12 its screen had a button.
+
+## NPCs
+
+| Feature | State | Notes |
+|---|---|---|
+| 44 factions, 15 roles, equipment, skins, voices, standings | Ported, tested | Datapack files. `archerShootsAndPriestHeals`, `enemiesFightAndFriendsDoNot`, client pictures |
+| Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
+| Trading, bard songs, siege engines, dialogue | Not started | Trade lists are kept in the data |
+| Player-owned NPCs, workers, orders, town hall | Not started | |
 
 ## Behaviour this fork added (since upstream `446b7db2c`)
 
@@ -70,11 +92,11 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Fork feature | Where | State |
 |---|---|---|
 | NPC dialogue, including lizardmen | `NPCDialogue`, `dialogue.json` | Not started; becomes a test fixture in M5 |
-| Four factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Not started |
+| Four factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Standings ported as data; the rest of the behaviour is not compared yet |
 | Nemesis factions | `AWCoreStatics`, `NpcFaction` | Not started |
 | Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Not started |
 | Stealing from unwatched chests, highlighted witnesses | `ConquerHelper`, `EventHandler` | Not started |
-| Claiming structures with few defenders left | `ConquerHelper` | Not started |
+| Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
 | Faction blacklist for generation | `WorldGenStructureManager` | Not started |
 | Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
 | NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Not started |
@@ -97,7 +119,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 
 ## Data still to convert
 
-- **Settings:** 163 rows in `config-map.csv`; 4 ported. In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
+- **Settings:** 163 rows in `config-map.csv`; 11 ported. In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
 - **Templates:** all 1,471 are listed in `template-inventory.csv` with size, territory and the other mods they need.
 - **Loot:** 36 compatibility chest tables. Better Animals Plus, ExplorerCraft, Gems++, Growthcraft and ZAWA are not in the pack, and Biomes O' Plenty is disabled.
 

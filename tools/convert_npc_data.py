@@ -80,6 +80,8 @@ for f in sorted((src / "textures/items/npc").glob("*.png")):
     if not SKIP.search(f.stem) and not re.search("instrument|spawner", f.stem):
         (out / "textures/item").mkdir(parents=True, exist_ok=True); shutil.copyfile(f, out / "textures/item" / f.name)
 shutil.copyfile(src / "textures/items/npc/coin.png", out / "textures/item/coin.png")
+shutil.copyfile(src / "textures/items/npc/food_bundle.png", out / "textures/item/food_bundle.png")
+write(out / "models/item/food_bundle.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/food_bundle"}})
 write(out / "models/item/coin.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/coin"}})
 for role in "soldier soldier_elite archer archer_elite cavalry mounted_archer leader leader_elite priest spellcaster siege_engineer bard trader civilian_female civilian_male".split():
     write(out / f"models/item/faction_{role}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})

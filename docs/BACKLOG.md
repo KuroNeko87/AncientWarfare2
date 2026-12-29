@@ -5,8 +5,10 @@ Order weighs gameplay value, what other work depends on, and risk. Each mileston
 | # | Milestone | Why here | Main risks |
 |---|---|---|---|
 | M1 | Research slice | Done, see `PORT_STATUS.md` | |
-| **M2** | **Building authoring round trip** | Done except survival construction, see below | Costs of modded blocks |
-| **M2b** | **Structure blocks: advanced spawner, loot chest, then furniture** | 1,231 of 1,471 templates wait for them, and creature rules reach most mobs only through the spawner | Spawner data holds NPCs that do not exist yet |
+| M2 | Building authoring round trip | Done | |
+| M2b | Structure blocks, encounters, loot, gates, construction | Done except statue and settings screens | |
+| M2c | Faction NPCs (brought forward from M5) | Done except trading, bards, siege engines, dialogue | Targeting cost in large battles |
+| **M2d** | **Trading** | Next: 47 buildings lack only this | Coin exploits |
 | M3 | Workers, farms, claims, seasons and food | First thing players will feel | Claims do not stop NPCs by themselves |
 | M4 | Torque, warehouses, storage and Create | Needs workers | Item duplication and energy loops |
 | M5 | Factions, dialogue, combat and spells | Largest fork-specific part | Double hits; non-player spell casting |
@@ -15,18 +17,17 @@ Order weighs gameplay value, what other work depends on, and risk. Each mileston
 
 The integration framework (per-provider auto/on/off, status command, settings screen) starts in M3 with FTB Teams and FTB Chunks, its first real users.
 
-## Left from M2
+## Left from the structure module
 
-- Survival construction: a builder block that takes materials over time and survives a restart. The cost calculation exists and already refuses blocks without an item.
-- Placing in steps instead of all at once, which also lifts the 4 million block limit.
-- JSON Schema files, and the three example datapacks: watchtower, faction farm, modular fortified settlement.
-- Jigsaw and modular settlements. Markers already work in vanilla jigsaw pieces, by design but untested.
-- World generation from the kept `worldgen` settings, with the pack's 1.75 spacing applied once.
-- Marker kinds for gates, beds and guard posts. A settings screen for the compat config.
+- World generation from the kept `worldgen` settings, with the pack's 1.75 spacing applied once. Towns and territories.
+- Settings screens for spawner, loot chest, sound block and gate. Commands exist for the first two.
+- Statues, and figures on stakes.
+- Undo for buildings placed over time.
+- JSON Schema files. Jigsaw pieces are untested. Marker kinds for gates, beds and guard posts.
 
 ## Not started from the compatibility directive
 
-`faction-integrations.md` (M5) and `performance-baseline.md` (needs NPCs to measure) are not written, because there is nothing real to put in them yet. 537 jars in `compat-matrix.csv` are still untested.
+`faction-integrations.md` is not written, because there is nothing real to put in it yet. 470 jars in `compat-matrix.csv` are still untested.
 
 ## Facts that shape later milestones
 

@@ -201,6 +201,7 @@ public final class LegacyConverter {
 			clean(nbt);
 			if (!nbt.isEmpty()) {
 				nbt.putBoolean(BuildingResolver.LEGACY, true);
+				names(nbt);
 				items(nbt);
 			}
 			return new Converted(state, nbt.isEmpty() ? null : nbt);
@@ -244,6 +245,17 @@ public final class LegacyConverter {
 		}
 		items(tag);
 		return tag;
+	}
+
+	/** Names were plain text before 1.13. Minecraft's own upgrade only knows its own creatures. */
+	static void names(CompoundTag nbt) {
+		String name = nbt.getString("CustomName");
+		if (!name.isEmpty() && !name.startsWith("{") && !name.startsWith("\"")) {
+			nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name)));
+		} else if (nbt.contains("CustomName") && name.isEmpty()) {
+			nbt.remove("CustomName");
+		}
+		nbt.getList("Passengers", Tag.TAG_COMPOUND).forEach(t -> names((CompoundTag) t));
 	}
 
 	static void clean(CompoundTag nbt) {
@@ -465,6 +477,7 @@ public final class LegacyConverter {
 			} else {
 				foreign.add(id);
 				nbt.putBoolean(BuildingResolver.LEGACY, true);
+				names(nbt);
 				items(nbt);
 			}
 			ListTag rotation = new ListTag();

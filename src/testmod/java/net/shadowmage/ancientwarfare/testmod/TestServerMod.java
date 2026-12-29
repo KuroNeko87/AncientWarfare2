@@ -71,6 +71,7 @@ public class TestServerMod {
 					name = StringArgumentType.getString(c, "name");
 					return 1;
 				}))))
+				.then(Commands.literal("creatures").then(Commands.argument("namespace", StringArgumentType.word()).executes(c -> creatures(StringArgumentType.getString(c, "namespace")))))
 				.then(Commands.literal("site").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> site(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))));
 		MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityLeaveLevelEvent event) -> {
 			if (event.getEntity() instanceof net.minecraft.world.entity.Mob mob && !(mob instanceof net.minecraft.world.entity.ambient.Bat) && !event.getLevel().isClientSide() && mob.getPersistentData().contains("aw_encounter")) {
@@ -152,5 +153,21 @@ public class TestServerMod {
 		catch (java.io.IOException e) {
 			throw new IllegalStateException(e);
 		}
+	}
+
+	/** Base health, attack and armor of everything a mod adds. */
+	private static int creatures(String namespace) {
+		int count = 0;
+		for (var type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES) {
+			var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(type);
+			if (id.getNamespace().equals(namespace) && net.minecraft.world.entity.ai.attributes.DefaultAttributes.hasSupplier(type)) {
+				@SuppressWarnings("unchecked") var values = net.minecraft.world.entity.ai.attributes.DefaultAttributes.getSupplier((net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity>) type);
+				var attack = net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;
+				System.out.println("AWCREATURE " + id + " health " + values.getBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) + " attack " + (values.hasAttribute(attack) ? values.getBaseValue(attack) : 0) + " armor "
+						+ values.getBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) + " size " + type.getWidth() + "x" + type.getHeight());
+				count++;
+			}
+		}
+		return count;
 	}
 }

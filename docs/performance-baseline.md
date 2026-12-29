@@ -1,0 +1,21 @@
+# Performance baseline
+
+Measured on 2026-12-29 on a dedicated server with 151 of the pack's jars plus Ancient Warfare and its tests, 5 GB heap, in a cloud container that is slower than a gaming PC. Flat world, natural spawning off, 2,209 chunks kept loaded. Times are for a whole server tick; 50 ms is the limit for 20 ticks a second. Compare runs with each other, not with your PC.
+
+| Situation | Mean | Median | 95 % | Entities | Faction NPCs |
+|---|---|---|---|---|---|
+| Empty world, nobody on | 3.8 ms | 1.8 ms | 4.2 ms | 0 | 0 |
+| *Empire village and earl's castle* placed (1.0 million blocks, 411 spawners), nobody near | 5.3 ms | 5.1 ms | 8.3 ms | 35 | 7 |
+| The same with four players inside | 14.3 ms | 13.6 ms | 22.4 ms | 131 | 24 |
+| 200 soldiers of two hostile factions summoned at once, four players on | 35.7 ms | 34.4 ms | 55.6 ms | 368 | 142 |
+| The same a minute later | 19.7 ms | 17.6 ms | 27.0 ms | 306 | 86 |
+
+What it says:
+
+- Sleeping spawners cost little. 411 of them with nobody near are within 3.5 ms of an empty world, and that includes everything else in the building.
+- A large battle is expensive. 142 fighting NPCs bring this machine near its limit. NPC targeting is the first thing to look at if sieges become common.
+- Placing the castle over time took 15 seconds at the default 4,096 blocks a tick. The largest single tick was not recorded.
+
+Not measured: a client, the full pack, several settlements at once, normal terrain, workers and vehicles (not ported).
+
+To repeat: `gradlew gametestJar`, put both jars on a server, then `/awtest player <pos>` for a stand-in player and `/awtest measure <ticks> <name>`. The result is printed in the log.

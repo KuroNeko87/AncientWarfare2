@@ -282,8 +282,8 @@ def settlement():
     p.json("aw_encounters/jarl.json", {"pools": [{"entries": [npc("leader.elite", "norska", total=1, rank="boss", name="Jarl", boss_bar=True, attributes={"minecraft:generic.max_health": 120}), npc("soldier.elite", "norska", count=2, total=1)]}],
            "activation": {"player_range": 12, "ignore_friends": True}, "limits": {"alive": 5}, "spawn": {"range": 2}, "scaling": {"health_per_player": 0.5, "count_per_player": 0.5}, "rearm": {"mode": "never"},
            "reward": {"experience": 150, "loot_table": "minecraft:chests/village/village_weaponsmith"}})
-    p.json("aw_encounters/champion.json", {"comment": "A berserker, and where Bosses'Rise is installed two frozen skeletons with him. Creatures of missing mods simply stay away.",
-           "pools": [{"entries": [{"entity": "block_factorys_bosses:frozen_skeleton", "count": 2, "total": 2}, npc("soldier.elite", "norska", total=1, name="Berserker")]}],
+    p.json("aw_encounters/champion.json", {"comment": "A berserker, and where Bosses'Rise is installed two soul skeletons with him. Creatures of missing mods simply stay away.",
+           "pools": [{"entries": [{"entity": "block_factorys_bosses:soul_skeleton", "count": 2, "total": 2}, npc("soldier.elite", "norska", total=1, name="Berserker")]}],
            "activation": {"player_range": 12, "ignore_friends": True}, "spawn": {"range": 2}, "rearm": {"mode": "never"}})
     p.json("aw_loot/household.json", {"pools": [[{"table": "minecraft:chests/village/village_taiga_house"}]]})
     p.json("aw_loot/treasury.json", {"pools": [[{"table": "ancientwarfare:chests/castle_treasury_high_value", "weight": 1, "difficulties": ["hard"]}, {"table": "minecraft:chests/village/village_weaponsmith", "weight": 2}]], "per_player": True})
