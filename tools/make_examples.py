@@ -70,7 +70,7 @@ class Building:
         for i, half in enumerate(("lower", "upper")): self.set(x, y + i, z, f"{wood}_door[facing={facing},half={half}]")
 
     def spawner(self, x, y, z, encounter):
-        self.set(x, y, z, AW + "advanced_spawner", {"id": AW + "advanced_spawner_tile", "encounter": encounter})
+        self.set(x, y, z, AW + "advanced_spawner[transparent=true]", {"id": AW + "advanced_spawner_tile", "encounter": encounter})
 
     def chest(self, x, y, z, facing, plan):
         self.set(x, y, z, f"{AW}advanced_loot_chest[facing={facing}]", {"id": AW + "advanced_loot_chest_tile", "lootSettings": {"plan": plan}})
@@ -237,8 +237,9 @@ def settlement():
     gate = Building(M, 11, 5); wall(gate, 0, M - 1, 1)
     for x in (1, 8): tower(gate, x, 1, 3, 8); gate.fill((x + 1, 1, 2), (x + 1, 7, 2), "ladder[facing=south]"); gate.set(x + 1, 8, 2, "oak_trapdoor[half=top]"); gate.set(x + 1, 1, 1, "air"); gate.set(x + 1, 2, 1, "air")
     gate.fill((4, 1, 1), (7, 4, 3), "air"); gate.fill((4, 0, 0), (7, 0, 4), "cobblestone")
-    for x in range(4, 8): gate.set(x, 4, 3, "iron_bars[east=true,west=true]")
     for x in (3, 8): gate.set(x, 3, 4, "wall_torch[facing=south]")
+    # Corners are kept relative to the gate's own place, the middle of its lowest row.
+    gate.entity(6, 1, 2.5, AW + "aw_gate", gate="vertical_iron", a=[-1.5, 0.5, 0.0], b=[1.5, 3.5, 0.0], facing="south", faction="norska")
     gate.spawner(6, 6, 2, "aw_settlement:gate_guard"); gate.air(1)
     p.building("gate", gate, (6, 1, 4), title="Settlement: Gate", category="fortification", **common)
 

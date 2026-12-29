@@ -137,7 +137,7 @@ for f in sorted(old.rglob("*.json")):
         q = {"name": f"{p['name']}_{i}" if sum(x["name"] == p["name"] for x in j["pools"]) > 1 else p["name"], "rolls": p["rolls"], **({"bonus_rolls": p["bonus_rolls"]} if "bonus_rolls" in p else {})}
         q["entries"] = [x for x in (entry(e, rel) for e in p["entries"]) if x]; foreign += sum(x["type"] == "ancientwarfare:item" for x in q["entries"])
         if q["entries"]: pools.append(q)
-    write(target / rel, {"type": "minecraft:chest", "pools": pools}); count += 1
+    write(target / rel, {"type": "minecraft:entity" if str(rel).startswith("entities") else "minecraft:chest", "pools": pools}); count += 1
 for n, t in parts.items(): write(target / "chests/parts" / f"{n}.json", t)
 
 # ---- drops of the structure blocks

@@ -1,7 +1,7 @@
 # Datapack reference
 
 Files with an unknown or misspelt key are rejected with a message in the log. After `/reload`, a set with any error is not used and the previous one stays.
-Both file types accept Forge `conditions`.
+All file types accept Forge `conditions`. Working examples of everything here are in `examples/`.
 
 ## `data/<namespace>/aw_buildings/<name>.json`
 
@@ -33,7 +33,7 @@ Optional. Any structure can be previewed and placed by its own ID without this f
 | `foundation` | none | Fills down to solid ground, at most 64 blocks. Without `block`, the building's lowest layer continues |
 | `biome_palettes` | none | Swaps block IDs by biome at the entrance. States that still exist carry over |
 | `loot_table` | none | Used when a container's own loot table is missing and no rule covers it |
-| `construction.enabled` | `false` | Saved, not used yet |
+| `construction.enabled` | `false` | Players may draw a plan of it at a drafting station and build it from materials |
 | `required_mods` | `[]` | Written by the exporter for information. A missing mod does not block the building; replacement rules decide |
 | `worldgen` | none | Written by the converter, not used yet |
 
@@ -89,3 +89,68 @@ What uses the rules today: blocks, creatures, spawner contents, items in contain
 ## Choices repeat
 
 A random choice depends only on the world seed, the place of the entrance, the original ID and, with `"per": "block"`, the position in the building. Placing the same building at the same place always gives the same result.
+
+A server can change how often a choice is made, or switch it off, without a datapack: `weights` in `ancientwarfare-compat-server.toml`, as `"replacement=weight"` or `"original>replacement=weight"`. Haunted Guard and Bone Knight are listed there from the start.
+
+## `data/<namespace>/aw_encounters/<name>.json`
+
+What an Advanced Spawner does. Give a spawner in a building the NBT `{encounter: "<namespace>:<name>"}`, or use `/aw encounter set`. Spawners from old templates keep their recorded settings and need no file.
+
+```json
+{
+  "pools": [
+    {"weight": 3, "entries": [
+      {"entity": "ancientwarfarenpc:faction.soldier", "faction": "empire", "weight": 4, "cost": 1},
+      {"entity": "ancientwarfarenpc:faction.leader", "faction": "empire", "cost": 5, "total": 1, "rank": "elite", "name": "Captain",
+       "equipment": {"mainhand": "minecraft:diamond_sword", "head": {"item": "minecraft:golden_helmet", "drop_chance": 0.1}},
+       "spells": [{"spell": "irons_spellbooks:fireball", "level": 2, "cooldown": 100}],
+       "attributes": {"minecraft:generic.max_health": 60}}
+    ]}
+  ],
+  "budget": {"points": 8, "per_player": 3, "difficulty": {"easy": 0.7, "hard": 1.5}},
+  "activation": {"player_range": 16, "ignore_friends": true},
+  "rearm": {"mode": "cooldown", "cooldown": 48000}
+}
+```
+
+| Key | |
+|---|---|
+| `pools` | Each round picks one by `weight`. Limit a pool with `difficulties`, `min_players`, `max_players` |
+| `entries` | Without a budget all entries of the pool come, each `count` times (a number or `[min, max]`). With one, they are bought by `weight` and `cost` until it is spent |
+| `total` | How many of this entry may ever come before the spawner has to rearm |
+| `rank` | `normal`, `elite` or `boss`; counts towards conquest. `boss_bar` shows a bar |
+| `faction`, `name`, `nbt`, `equipment`, `spells`, `attributes` | For each creature. Spells need Iron's Spells 'n Spellbooks and are ignored without it |
+| `budget` | `points`, `per_player` for each further player, and a factor by `difficulty` |
+| `activation` | `player_range`, `line_of_sight`, `redstone`, `max_light`, `creative_players`, `ignore_friends` (friends of the faction do not wake it) |
+| `timing` | `delay` between rounds and `first_delay`, in ticks, a number or a range |
+| `limits` | `alive` from this spawner; `nearby` creatures within `nearby_range` |
+| `spawn` | `range`, `y_offset` |
+| `scaling` | `count_per_player`, `health_per_player`, `damage_per_player` for each player after the first |
+| `rearm` | `never`, or `cooldown` with ticks |
+| `conquest` | `resistance` a waiting spawner adds; `ends_when_conquered` |
+| `reward` | `experience` and `loot_table` when everything is beaten |
+
+A creature whose mod is missing goes through the replacement rules. If nothing stands in for it, it stays away and is not used up.
+
+## `data/<namespace>/aw_loot/<name>.json`
+
+What a loot chest, basket, urn, gravestone or coffin gives. In a building: `{lootSettings: {plan: "<namespace>:<name>"}}`, or `/aw loot set`.
+
+```json
+{
+  "pools": [
+    [{"table": "minecraft:chests/simple_dungeon", "weight": 3, "rolls": 2}, {"weight": 1}],
+    [{"table": "ancientwarfare:chests/castle_treasury_high_value", "difficulties": ["hard"], "min_distance_from_spawn": 2000}]
+  ],
+  "per_player": true,
+  "refill": 168000
+}
+```
+
+One choice from every pool is rolled. A choice without a `table` is nothing. Choices can also be limited by `factions`. `trap` and `message` use the 1.12.2 fields. Tables run through Minecraft's normal loot code, so global loot modifiers, LootJS and Loot Integrations apply. With Lootr installed, chests without a trap or message become vanilla chests that Lootr takes over.
+
+In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` is an item that may be missing: it goes through the replacement rules, and steps aside if nothing stands in.
+
+## `data/<namespace>/aw_factions/<name>.json`
+
+The 44 factions, and any you add. `_defaults.json` holds what all share. The built-in files in `data/ancientwarfarenpc/aw_factions` are the best reference; they carry standings, equipment and traits for each of the 15 roles, voices and looks. What a faction hunts or spares outside its own kind is in the entity tags `ancientwarfarenpc:targets/hostile` and `targets/friendly`.

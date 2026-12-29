@@ -1,5 +1,30 @@
 package net.shadowmage.ancientwarfare.testmod;
 
+import com.mojang.authlib.GameProfile;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.Direction;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
+import net.shadowmage.ancientwarfare.structure.building.Buildings;
+import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlockEntity;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -15,7 +40,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLLoader;
 
 import net.shadowmage.ancientwarfare.gametest.BuildingGameTests;
+import net.shadowmage.ancientwarfare.gametest.ConstructionGameTests;
 import net.shadowmage.ancientwarfare.gametest.EncounterGameTests;
+import net.shadowmage.ancientwarfare.gametest.GateGameTests;
 import net.shadowmage.ancientwarfare.gametest.ResearchGameTests;
 
 import java.util.ArrayList;
@@ -29,14 +56,22 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, EncounterGameTests.class, ResearchGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, ResearchGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
 		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> {
 			tracker = new MultipleTestTracker(GameTestRunner.runTests(new ArrayList<>(GameTestRegistry.getAllTestFunctions()), new BlockPos(0, -59, 0), Rotation.NONE,
 					c.getSource().getLevel(), GameTestTicker.SINGLETON, 8));
 			return tracker.getTotalCount();
-		})));
+		})
+				.then(Commands.literal("player").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> join(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))
+				.then(Commands.literal("measure").then(Commands.argument("ticks", IntegerArgumentType.integer(20)).then(Commands.argument("name", StringArgumentType.word()).executes(c -> {
+					times = new long[IntegerArgumentType.getInteger(c, "ticks")];
+					measured = 0;
+					name = StringArgumentType.getString(c, "name");
+					return 1;
+				}))))
+				.then(Commands.literal("site").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> site(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))));
 		MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityLeaveLevelEvent event) -> {
 			if (event.getEntity() instanceof net.minecraft.world.entity.Mob mob && !(mob instanceof net.minecraft.world.entity.ambient.Bat) && !event.getLevel().isClientSide() && mob.getPersistentData().contains("aw_encounter")) {
 				System.out.println("AWLEFT " + mob + " " + mob.getRemovalReason() + " health " + mob.getHealth() + " tick " + mob.tickCount + " by " + java.util.Arrays.stream(Thread.currentThread().getStackTrace()).skip(3).limit(9)
@@ -44,6 +79,14 @@ public class TestServerMod {
 			}
 		});
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.START) {
+				started = System.nanoTime();
+			} else if (times != null) {
+				times[measured++] = System.nanoTime() - started;
+				if (measured == times.length) {
+					report(event.getServer());
+				}
+			}
 			if (event.phase == TickEvent.Phase.END && !SharedConstants.IS_RUNNING_IN_IDE) {
 				GameTestTicker.SINGLETON.tick();
 				if (tracker != null && tracker.isDone()) {
@@ -52,5 +95,62 @@ public class TestServerMod {
 				}
 			}
 		});
+	}
+
+	private long started;
+	private long[] times;
+	private int measured;
+	private String name;
+
+	private void report(MinecraftServer server) {
+		java.util.Arrays.sort(times);
+		int npcs = 0;
+		int entities = 0;
+		for (Entity e : server.overworld().getAllEntities()) {
+			entities++;
+			npcs += e instanceof net.shadowmage.ancientwarfare.npc.entity.FactionNpc ? 1 : 0;
+		}
+		System.out.printf("AWMEASURE %s: mean %.2f ms, median %.2f, 95%% %.2f, max %.2f over %d ticks; %d entities, %d faction npcs, %d players, %d chunks%n", name, java.util.Arrays.stream(times).average().orElse(0) / 1e6,
+				times[times.length / 2] / 1e6, times[times.length * 95 / 100] / 1e6, times[times.length - 1] / 1e6, times.length, entities, npcs, server.getPlayerCount(), server.overworld().getChunkSource().getLoadedChunksCount());
+		times = null;
+	}
+
+	/** Somebody standing there who cannot be hurt. */
+	private static int join(ServerLevel level, BlockPos pos) {
+		ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "crowd" + level.getServer().getPlayerCount()));
+		Connection connection = new Connection(PacketFlow.SERVERBOUND);
+		new EmbeddedChannel(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, player);
+		player.setGameMode(GameType.SURVIVAL);
+		player.setInvulnerable(true);
+		player.setNoGravity(true);
+		player.teleportTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+		return 1;
+	}
+
+	/** A construction site of a stranger; says after five seconds what became of it. */
+	private static int site(ServerLevel level, BlockPos pos) {
+		try {
+			var building = Buildings.all().get(new ResourceLocation("aw_watchtower", "watchtower"));
+			level.setBlock(pos.east(), Blocks.CHEST.defaultBlockState(), 3);
+			ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(pos.east());
+			for (int i = 0; i < 27; i++) {
+				chest.setItem(i, new ItemStack(i < 9 ? Items.COBBLESTONE : i < 20 ? Items.STONE_BRICKS : Items.OAK_PLANKS, 64));
+			}
+			level.setBlock(pos, AWStructureRegistries.CONSTRUCTION_SITE.get().defaultBlockState(), 3);
+			ConstructionSiteBlockEntity site = (ConstructionSiteBlockEntity) level.getBlockEntity(pos);
+			site.begin(FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("stranger".getBytes()), "stranger")), new BuildPlan(level, building, ConstructionSiteBlockEntity.spot(level, building, pos, Direction.NORTH, Mirror.NONE)));
+			level.getServer().tell(new net.minecraft.server.TickTask(0, () -> {}));
+			new java.util.Timer(true).schedule(new java.util.TimerTask() {
+				@Override
+				public void run() {
+					level.getServer().execute(() -> System.out.println("AWSITE " + pos.toShortString() + ": " + site.status() + ", " + site.percent() + " %, cobblestone left " + chest.countItem(Items.COBBLESTONE)));
+				}
+			}, 5000L);
+			return 1;
+		}
+		catch (java.io.IOException e) {
+			throw new IllegalStateException(e);
+		}
 	}
 }

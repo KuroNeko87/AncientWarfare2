@@ -15,7 +15,39 @@ To start over, sneak and right-click with the scanner.
 
 The **Structure Builder** lists every building and every vanilla, modded or datapack structure. Pick one, click a block to see it there, turn, mirror or move it in the screen, then press **Place** (or sneak and right-click). **Undo** takes back up to five placements. It leaves alone every place where something was built or stored since. Undo history ends when the server stops.
 
-The preview does not draw chests, banners, signs or fluids. They are still placed.
+Everything that will be missing or replaced is listed as soon as the preview appears, with the missing things first. If anything would be missing, **Place** asks once more before it builds.
+
+The preview does not draw chests, banners, signs or fluids. They are still placed. Of a building that is too large to be placed at once it shows only the outline.
+
+## Large buildings
+
+Up to `authoring.instant_volume` (250,000 blocks, counting air) a building appears at once and can be undone. Anything larger goes up piece by piece, `authoring.blocks_per_tick` blocks at a time, in a queue for each dimension. The queue is saved with the world and carries on after a restart. `/aw structure jobs` shows it, `/aw structure jobs cancel` stops the first one and leaves what stands. **These cannot be undone.**
+
+## Building in survival
+
+1. Tick **Allow survival construction** when exporting, or set `"construction": {"enabled": true}`. Old templates marked for survival have it already.
+2. Make a **Drafting Station** (needs the Construction research). It lists those buildings, their cost, and what will be left out. **Draw plan** takes one sheet of paper (`ancientwarfarestructure:plan_paper` tag).
+3. Use the plan on the ground. The first click shows the building, the second one on the same spot starts it. The building stands a few blocks behind the site, its entrance towards you.
+4. Put containers against the **Construction Site**. It takes one block's cost at a time from them, and puts what it digs up into them. Any mod's container with an item handler works, so hoppers and pipes can feed it.
+5. Use the site to see its progress, what it waits for and the materials still needed, or to pause it. Break it to stop: the plan drops, what stands stays, and a new site in the same place goes on without charging for blocks that are there.
+
+What it never does:
+
+- It works in the name of the player who placed it and asks other mods for every block, so claims hold. If it is refused, it waits and takes nothing.
+- It does not dig away containers or unbreakable blocks. It waits until somebody has.
+- It leaves out loot chests, spawners, operator blocks (`ancientwarfarestructure:not_constructible` tag), blocks without an item, creatures and gates, and it builds chests empty. Materials cannot become treasure.
+
+Water, fire and the second half of doors, beds and large furniture are free. Grass, paths and farmland cost dirt. Settings: `[construction]` in `ancientwarfare-structure-server.toml`.
+
+## Example datapacks
+
+`examples/` holds three packs to copy into `datapacks`, made by `tools/make_examples.py`:
+
+| Pack | Shows |
+|---|---|
+| `aw_watchtower` | One building with foundation, biome palettes, three encounters, own loot, a flag to take it over |
+| `aw_faction_farm` | People and animals, night raiders, a crop from an optional mod with a replacement, loot for each player |
+| `aw_settlement` | Modules on a 12-block grid (wall, gate, corner tower, house, great hall) and two functions that put them together: `/function aw_settlement:small` and `large`. A module's entrance is its anchor, so turned pieces line up |
 
 ## What an export leaves out
 
@@ -35,12 +67,13 @@ Anything longer than 48 blocks in any direction is cut into 48-block pieces auto
 | `/aw structure preview <id> <pos>` | Show it to yourself |
 | `/aw structure place <id> <pos> [rotation] [mirror]` | The entrance lands on `pos` |
 | `/aw structure undo` | |
+| `/aw structure jobs [cancel]` | Large buildings going up in this dimension |
 | `/aw structure export` | Export the held scanner's selection |
 | `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4) |
 
 ## Not in this version
 
-- Survival construction. The `construction` setting is saved, and the cost can be calculated, but no block or worker builds yet.
+- Workers. A construction site builds by itself; NPCs cannot carry materials or build yet.
 - World generation. Converted templates keep their old settings under `worldgen`, unused.
 - Gates, beds and guard posts as marker kinds. They come with the NPC and structure modules.
 - Moving the corners from the screen. Select again instead.
