@@ -3,6 +3,7 @@ package net.shadowmage.ancientwarfare.structure.legacy;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
 import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.nbt.NbtUtils;
 import com.google.gson.JsonArray;
@@ -88,6 +89,7 @@ public final class LegacyConverter {
 		});
 		template.entities().forEach(this::entity);
 		fillParts();
+		turnVines();
 	}
 
 	/** Totems and coffins were recorded only by their main block; the rest of them is added here, over whatever was recorded in its place. */
@@ -115,6 +117,96 @@ public final class LegacyConverter {
 					}
 				});
 			}
+		}
+	}
+
+	private static final List<String> SIDES = List.of("north", "east", "south", "west");
+
+	private Converted at(BlockPos pos) {
+		Vec3i size = template.size();
+		if (pos.getX() < 0 || pos.getY() < 0 || pos.getZ() < 0 || pos.getX() >= size.getX() || pos.getY() >= size.getY() || pos.getZ() >= size.getZ()) {
+			return null;
+		}
+		Converted extra = added.isEmpty() ? null : added.get(pos);
+		return extra != null ? extra : rules.get((int) template.ruleAt(pos.getX(), pos.getY(), pos.getZ()));
+	}
+
+	/** Blocks of other mods get the benefit of the doubt. */
+	private static boolean holds(@Nullable Converted block) {
+		String name = block == null ? "minecraft:air" : block.state.getString("Name");
+		ResourceLocation id = ResourceLocation.tryParse(name);
+		return !name.equals("minecraft:air") && (id == null || !BuiltInRegistries.BLOCK.containsKey(id)
+				|| Block.isShapeFullBlock(BuiltInRegistries.BLOCK.get(id).defaultBlockState().getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)));
+	}
+
+	private static Set<String> sides(@Nullable Converted block) {
+		if (block == null || !block.state.getString("Name").equals("minecraft:vine")) {
+			return Set.of();
+		}
+		CompoundTag p = block.state.getCompound("Properties");
+		return SIDES.stream().filter(s -> p.getString(s).equals("true")).collect(java.util.stream.Collectors.toSet());
+	}
+
+	private boolean hangs(BlockPos pos, String side) {
+		return holds(at(pos.relative(Direction.byName(side)))) || sides(at(pos.above())).contains(side);
+	}
+
+	private static Set<String> turned(Set<String> sides, int turns) {
+		return sides.stream().map(s -> SIDES.get((SIDES.indexOf(s) + turns) % 4)).collect(java.util.stream.Collectors.toSet());
+	}
+
+	/**
+	 * Some templates were scanned by a version that turned vines once too often, so that they float beside their trunk. A vine that has nothing to
+	 * hold on to as recorded is turned if it then fits; from the top down, because vines hang on vines.
+	 */
+	private void turnVines() {
+		Set<Integer> vines = new java.util.HashSet<>();
+		rules.forEach((n, c) -> {
+			if (!sides(c).isEmpty() && !c.state.getCompound("Properties").getString("up").equals("true")) {
+				vines.add(n);
+			}
+		});
+		if (vines.isEmpty()) {
+			return;
+		}
+		Vec3i size = template.size();
+		List<BlockPos> loose = new ArrayList<>();
+		int[] fits = new int[4];
+		for (int y = size.getY() - 1; y >= 0; y--) {
+			for (int z = 0; z < size.getZ(); z++) {
+				for (int x = 0; x < size.getX(); x++) {
+					if (vines.contains((int) template.ruleAt(x, y, z))) {
+						BlockPos pos = new BlockPos(x, y, z);
+						loose.add(pos);
+						Set<String> sides = sides(at(pos));
+						for (int turns = 1; turns < 4; turns++) {
+							fits[turns] += turned(sides, turns).stream().allMatch(s -> holds(at(pos.relative(Direction.byName(s))))) ? 1 : 0;
+						}
+					}
+				}
+			}
+		}
+		List<Integer> order = java.util.stream.Stream.of(1, 3, 2).sorted(java.util.Comparator.comparingInt((Integer t) -> -fits[t])).toList();
+		int count = 0;
+		for (BlockPos pos : loose) {
+			Set<String> sides = sides(at(pos));
+			if (sides.stream().anyMatch(s -> hangs(pos, s))) {
+				continue;
+			}
+			for (int turns : order) {
+				Set<String> now = turned(sides, turns);
+				if (now.stream().allMatch(s -> hangs(pos, s))) {
+					Map<String, String> properties = new HashMap<>();
+					SIDES.forEach(s -> properties.put(s, String.valueOf(now.contains(s))));
+					properties.put("up", "false");
+					added.put(pos, new Converted(LegacyStates.state("minecraft:vine", properties), null));
+					count++;
+					break;
+				}
+			}
+		}
+		if (count > 0) {
+			notes.merge("vine turned to where it fits", count, Integer::sum);
 		}
 	}
 

@@ -511,6 +511,28 @@ public class BuildingGameTests {
 		h.succeed();
 	}
 
+	/** Trunk at the west, vines recorded a quarter off; the last one has nothing on any side and stays as it was. */
+	@GameTest(template = EMPTY)
+	public static void legacyVinesHangOnTheirTrunk(GameTestHelper h) throws Exception {
+		String rule = "rule:\nplugin=%s\nnumber=%d\ndata:\nJSON:{blockState:{blockName:\"minecraft:%s\",properties:{%s}}}\n:enddata\n:endrule\n";
+		String vine = "east:\"false\",south:\"false\",north:\"true\",west:\"false\",up:\"false\"";
+		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=4,3,1\noffset=0,0,0\n:endheader\nlayer: 0\n0,2,0,2\n:endlayer\nlayer: 1\n0,2,0,0\n:endlayer\nlayer: 2\n1,2,0,0\n:endlayer\n"
+				+ String.format(rule, "vanillaBlocks", 1, "planks", "variant:\"oak\"") + String.format(rule, "vine", 2, "vine", vine);
+		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), rl("awtest:v"), h.getLevel().getServer().getFixerUpper());
+		ListTag palette = result.nbt().getList("palette", Tag.TAG_COMPOUND);
+		Map<BlockPos, String> at = new HashMap<>();
+		result.nbt().getList("blocks", Tag.TAG_COMPOUND).forEach(t -> {
+			CompoundTag s = palette.getCompound(((CompoundTag) t).getInt("state"));
+			properties(s).forEach((k, v) -> {
+				if (v.equals("true")) {
+					at.merge(TemplateBuilder.pos((CompoundTag) t), k, String::concat);
+				}
+			});
+		});
+		check(at.equals(Map.of(new BlockPos(1, 2, 0), "west", new BlockPos(1, 1, 0), "west", new BlockPos(1, 0, 0), "west", new BlockPos(3, 0, 0), "north")), "vines: " + at);
+		h.succeed();
+	}
+
 	private static Map<String, String> properties(CompoundTag state) {
 		Map<String, String> out = new HashMap<>();
 		CompoundTag p = state.getCompound("Properties");
