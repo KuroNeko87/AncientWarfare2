@@ -98,6 +98,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	private final CompoundTag kept = new CompoundTag();
 	private boolean customEquipment;
 	private boolean mountGiven;
+	private int mountSearch;
 
 	public FactionNpc(EntityType<? extends FactionNpc> type, Level level, NpcRole role) {
 		super(type, level);
@@ -373,6 +374,8 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 			if (role.mounted() && !mountGiven) {
 				mountGiven = true;
 				mount();
+			} else if (mountSearch > 0) {
+				findMount();
 			}
 			if (tickCount % 600 == 0) {
 				revenge.values().removeIf(until -> until < level().getGameTime());
@@ -399,7 +402,21 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		steed.getPersistentData().putBoolean("aw_mount", true);
 		if (level().addFreshEntity(steed)) {
 			startRiding(steed);
+			return;
 		}
+		mountSearch = 20;
+	}
+
+	/** Livestock mods refuse the ordinary horse and put one of their own in its place, at once or a moment later. */
+	private void findMount() {
+		mountSearch--;
+		level().getEntitiesOfClass(AbstractHorse.class, getBoundingBox().inflate(3.0D), h -> h.tickCount <= 20 && !h.isVehicle()).stream().findFirst().ifPresent(horse -> {
+			mountSearch = 0;
+			horse.setTamed(true);
+			horse.setPersistenceRequired();
+			horse.getPersistentData().putBoolean("aw_mount", true);
+			startRiding(horse);
+		});
 	}
 
 	@Override

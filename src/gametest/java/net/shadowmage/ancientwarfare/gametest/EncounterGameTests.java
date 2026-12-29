@@ -39,6 +39,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
@@ -58,6 +59,7 @@ import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer.Spot;
 import net.shadowmage.ancientwarfare.structure.building.BuildingResolver;
 import net.shadowmage.ancientwarfare.structure.building.TemplateBuilder;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
@@ -107,6 +109,13 @@ public class EncounterGameTests {
 		return player;
 	}
 
+	private static String why(GameTestHelper h, ServerPlayer player, BlockPos at) {
+		return " [player " + player.isAlive() + " " + player.gameMode.getGameModeForPlayer() + " at " + h.relativePos(player.blockPosition()).toShortString() + " in level " + h.getLevel().players().contains(player)
+				+ ", block " + h.getBlockState(at) + (h.getBlockEntity(at) instanceof AdvancedSpawnerBlockEntity be ? " left " + be.remaining() + " data " + be.saveWithoutMetadata() : "") + ", ticking "
+				+ h.getLevel().isPositionEntityTicking(h.absolutePos(at)) + ", near "
+				+ h.getLevel().getEntitiesOfClass(LivingEntity.class, new AABB(h.absolutePos(at)).inflate(6)).stream().map(e -> e.getType().toShortString() + " " + e.getPersistentData()).toList() + "]";
+	}
+
 	private static void leave(ServerPlayer player) {
 		player.server.getPlayerList().remove(player);
 	}
@@ -131,7 +140,8 @@ public class EncounterGameTests {
 	}
 
 	private static <T extends LivingEntity> List<T> mobs(GameTestHelper h, Class<T> type) {
-		return h.getLevel().getEntitiesOfClass(type, new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(8, 8, 8))).inflate(3), e -> e.getPersistentData().contains(EncounterMobs.TAG));
+		return h.getLevel().getEntitiesOfClass(type, new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(8, 8, 8))).inflate(3), e -> e.getPersistentData().contains(EncounterMobs.TAG)
+				&& (EncounterMobs.mark(e).getCompound("spawner").isEmpty() || new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(10, 9, 10))).inflate(1).contains(NbtUtils.readBlockPos(EncounterMobs.mark(e).getCompound("spawner")).getCenter())));
 	}
 
 	private static int items(GameTestHelper h, net.minecraft.world.item.Item item) {
@@ -143,13 +153,13 @@ public class EncounterGameTests {
 	public static void oldGuardWaitsForAPlayerAndComesOnce(GameTestHelper h) {
 		spawner(h, MID, settings("minecraft:zombie", 1, 1, 1, "", "CustomName:'{\"text\":\"Bob\"}',HandItems:[{id:\"minecraft:stone_axe\",Count:1b},{}],UUID:[I;1,2,3,4]"));
 		h.runAfterDelay(40, () -> {
-			check(mobs(h, Mob.class).isEmpty(), "spawned without a player");
+			check(mobs(h, Mob.class).isEmpty(), "spawned without a player: " + mobs(h, Mob.class) + h.getLevel().players().stream().map(p -> h.relativePos(p.blockPosition()).toShortString()).toList());
 			h.assertBlockPresent(AWStructureRegistries.ADVANCED_SPAWNER.get(), MID);
 			ServerPlayer player = player(h, MID.offset(2, 0, 0));
 			h.runAfterDelay(60, () -> {
 				List<Mob> mobs = mobs(h, Mob.class);
 				leave(player);
-				check(mobs.size() == 1, "expected one guard, got " + mobs.size());
+				check(mobs.size() == 1, "expected one guard, got " + mobs.size() + why(h, player, MID));
 				Mob mob = mobs.get(0);
 				check(mob.getCustomName() != null && mob.getCustomName().getString().equals("Bob") && mob.getMainHandItem().is(Items.STONE_AXE), "recorded name or weapon missing");
 				check(!mob.getUUID().equals(new UUID(0x100000002L, 0x300000004L)), "recorded UUID used again");
@@ -179,7 +189,7 @@ public class EncounterGameTests {
 		h.runAfterDelay(40, () -> {
 			leave(player);
 			List<Mob> mobs = mobs(h, Mob.class);
-			check(mobs.size() == 1, "no guard: " + mobs.size());
+			check(mobs.size() == 1, "no guard: " + mobs.size() + why(h, player, MID));
 			mobs.get(0).setNoActionTime(700);
 			mobs.get(0).discard();
 			h.runAfterDelay(3, () -> {
@@ -254,10 +264,10 @@ public class EncounterGameTests {
 		ServerPlayer second = player(h, MID.offset(-2, 0, 0));
 		h.runAfterDelay(30, () -> {
 			List<Mob> mobs = mobs(h, Mob.class);
-			check(mobs.size() == 1 && mobs.get(0).isPersistenceRequired(), "expected one lasting boss, got " + mobs.size());
+			check(mobs.size() == 1 && mobs.get(0).isPersistenceRequired(), "expected one lasting boss, got " + mobs.size() + why(h, player, MID));
 			h.assertBlockPresent(AWStructureRegistries.ADVANCED_SPAWNER.get(), MID);
 			mobs.forEach(EncounterMobs::remove);
-			h.runAfterDelay(60, () -> {
+			h.runAfterDelay(45, () -> {
 				int n = mobs(h, Mob.class).size();
 				leave(player);
 				leave(second);
@@ -325,6 +335,18 @@ public class EncounterGameTests {
 
 	@GameTest(template = EMPTY)
 	public static void sharedChestFillsOnce(GameTestHelper h) {
+		AWStructureConfig.PerPlayer before = AWStructureConfig.LOOT_PER_PLAYER.get();
+		AWStructureConfig.LOOT_PER_PLAYER.set(AWStructureConfig.PerPlayer.NEVER);
+		try {
+			sharedChest(h);
+		}
+		finally {
+			AWStructureConfig.LOOT_PER_PLAYER.set(before);
+		}
+		h.succeed();
+	}
+
+	private static void sharedChest(GameTestHelper h) {
 		loot(h, MID, AWStructureRegistries.ADVANCED_LOOT_CHEST.get(), "{hasLoot:1b,lootTableName:\"awtest:diamond\",lootRolls:5}");
 		ServerPlayer a = player(h, MID.offset(1, 0, 0));
 		ServerPlayer b = player(h, MID.offset(-1, 0, 0));
@@ -340,7 +362,6 @@ public class EncounterGameTests {
 		leave(b);
 		h.destroyBlock(MID);
 		check(items(h, Items.DIAMOND) == 0, "breaking the empty chest gave loot");
-		h.succeed();
 	}
 
 	@GameTest(template = EMPTY)
@@ -552,7 +573,7 @@ public class EncounterGameTests {
 		h.runAfterDelay(40, () -> {
 			leave(player);
 			List<FactionNpc> npcs = mobs(h, FactionNpc.class);
-			check(npcs.size() == 1, "came: " + npcs.size());
+			check(npcs.size() == 1, "came: " + npcs.size() + why(h, player, MID));
 			FactionNpc npc = npcs.get(0);
 			check(npc.faction().equals("undead") && npc.getMainHandItem().is(Items.DIAMOND_AXE) && npc.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "wrong faction or gear");
 			check(npc.getMaxHealth() == npc.traits().health() && npc.getMobType() == net.minecraft.world.entity.MobType.UNDEAD, "not made to its faction's measure: " + npc.getMaxHealth());
@@ -568,7 +589,7 @@ public class EncounterGameTests {
 		});
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 300)
+	@GameTest(batch = "enemiesFightAndFriendsDoNot", template = EMPTY, timeoutTicks = 300)
 	public static void enemiesFightAndFriendsDoNot(GameTestHelper h) {
 		FactionNpc a = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(2, 1, 2));
 		FactionNpc friend = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(2, 1, 7));
@@ -581,17 +602,22 @@ public class EncounterGameTests {
 		});
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 300)
+	@GameTest(batch = "archerShootsAndPriestHeals", template = EMPTY, timeoutTicks = 300)
 	public static void archerShootsAndPriestHeals(GameTestHelper h) {
 		FactionNpc archer = npc(h, NpcRole.ARCHER_ELITE, "elf", new BlockPos(1, 1, 1));
 		FactionNpc priest = npc(h, NpcRole.PRIEST, "elf", new BlockPos(1, 1, 4));
 		FactionNpc hurt = npc(h, NpcRole.CIVILIAN_MALE, "elf", new BlockPos(1, 1, 7));
 		hurt.setHealth(2.0F);
 		Mob dummy = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(8, 1, 1));
+		h.onEachTick(() -> {
+			if (hurt.isDeadOrDying()) {
+				h.fail("civilian died of " + hurt.getLastDamageSource() + " by " + (hurt.getLastDamageSource() == null ? null : hurt.getLastDamageSource().getDirectEntity()) + " health " + hurt.getHealth());
+			}
+		});
 		dummy.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
 		h.succeedWhen(() -> {
 			check(dummy.getHealth() < dummy.getMaxHealth() || !dummy.isAlive(), "zombie not hit");
-			check(hurt.getHealth() > 2.0F, "civilian not healed: " + hurt + " " + priest + " " + priest.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList() + " at " + priest.distanceTo(hurt));
+			check(hurt.getHealth() > 2.0F, "civilian not healed: " + (hurt.getLastDamageSource() == null ? "" : hurt.getLastDamageSource() + " by " + hurt.getLastDamageSource().getEntity() + " ") + hurt.getCombatTracker().getDeathMessage().getString() + hurt + " " + priest + " " + priest.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList() + " at " + priest.distanceTo(hurt));
 			List.of(archer, priest, hurt, dummy).forEach(net.minecraft.world.entity.Entity::discard);
 		});
 	}
@@ -621,12 +647,68 @@ public class EncounterGameTests {
 	public static void riderGetsOneMount(GameTestHelper h) {
 		FactionNpc rider = npc(h, NpcRole.CAVALRY, "empire", MID);
 		h.runAfterDelay(30, () -> {
-			check(rider.getVehicle() instanceof net.minecraft.world.entity.animal.horse.Horse, "rides " + rider.getVehicle());
+			check(rider.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse, "rides " + rider.getVehicle());
 			CompoundTag saved = rider.saveWithoutId(new CompoundTag());
 			check(saved.getBoolean("mountGiven"), "would get another mount after loading");
 			var horse = rider.getVehicle();
 			rider.discard();
 			check(horse.isRemoved(), "horse stays behind");
+			h.succeed();
+		});
+	}
+
+	// ---- with other mods; these pass at once when the mod is missing
+
+	@GameTest(template = EMPTY, timeoutTicks = 400)
+	public static void spellcasterUsesIronsSpells(GameTestHelper h) {
+		if (!ModList.get().isLoaded("irons_spellbooks")) {
+			h.succeed();
+			return;
+		}
+		AdvancedSpawnerBlockEntity be = spawner(h, new BlockPos(1, 1, 1), settings("minecraft:skeleton", 1, 1, 1, "", ""));
+		be.configure(new ResourceLocation("awtest:wizard"), new CompoundTag());
+		ServerPlayer player = player(h, new BlockPos(1, 1, 3));
+		Mob dummy = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(8, 1, 8));
+		h.runAfterDelay(20, () -> {
+			leave(player);
+			mobs(h, Mob.class).forEach(m -> m.setTarget(dummy));
+		});
+		h.succeedWhen(() -> {
+			check(!mobs(h, Mob.class).isEmpty(), "no wizard");
+			mobs(h, Mob.class).forEach(m -> m.setTarget(dummy));
+			check(dummy.getHealth() < dummy.getMaxHealth(), "no spell hit");
+			dummy.discard();
+			mobs(h, Mob.class).forEach(EncounterMobs::remove);
+		});
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 200)
+	public static void plainChestsGoToLootrAndOthersStay(GameTestHelper h) {
+		if (!ModList.get().isLoaded("lootr")) {
+			h.succeed();
+			return;
+		}
+		TemplateBuilder b = new TemplateBuilder(new Vec3i(3, 1, 1));
+		CompoundTag chest = NbtUtils.writeBlockState(AWStructureRegistries.ADVANCED_LOOT_CHEST.get().defaultBlockState());
+		b.block(BlockPos.ZERO, chest, snbt("{lootSettings:{hasLoot:1b,lootTableName:\"awtest:diamond\",lootRolls:1}}"));
+		b.block(new BlockPos(2, 0, 0), chest, snbt("{lootSettings:{hasLoot:1b,lootTableName:\"awtest:diamond\",lootRolls:2}}"));
+		BuildingPlacer.place(h.getLevel(), BuildingResolver.resolve(building(""), b.build(), ReplacementContext.NONE), new Spot(h.absolutePos(MID), Rotation.NONE, Mirror.NONE), null);
+		h.assertBlockPresent(AWStructureRegistries.ADVANCED_LOOT_CHEST.get(), MID.offset(2, 0, 0));
+		ServerPlayer x = player(h, MID.offset(1, 0, 2));
+		ServerPlayer y = player(h, MID.offset(-1, 0, 2));
+		h.runAfterDelay(100, () -> {
+			String id = BuiltInRegistries.BLOCK.getKey(h.getBlockState(MID).getBlock()).toString();
+			check(id.startsWith("lootr:"), "Lootr did not take over: " + id);
+			for (BlockPos at : List.of(MID, MID.offset(2, 0, 0))) {
+				int want = at.equals(MID) ? 1 : 2;
+				for (ServerPlayer p : List.of(x, y)) {
+					use(h, p, at);
+					check(inMenu(p, Items.DIAMOND) == want, "at " + at + ": " + inMenu(p, Items.DIAMOND) + " instead of " + want);
+					p.closeContainer();
+				}
+			}
+			leave(x);
+			leave(y);
 			h.succeed();
 		});
 	}

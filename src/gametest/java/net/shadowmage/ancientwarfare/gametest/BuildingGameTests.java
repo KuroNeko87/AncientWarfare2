@@ -161,9 +161,9 @@ public class BuildingGameTests {
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:empty"), c).status() == Status.REMOVED, "removal not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:unknown"), c).status() == Status.UNRESOLVED, "unknown block not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarestructure:gate_proxy"), c).status() == Status.PENDING, "unported AW block not reported as such");
-		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:pig")), "plain rule");
+		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:bat")), "plain rule");
 		ReplacementContext coven = new ReplacementContext(0, BlockPos.ZERO, null, "", "coven", 0, null, null, "");
-		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:sheep")), "faction rule with higher priority");
+		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:axolotl")), "faction rule with higher priority");
 		check(Replacements.resolve(ReplacementType.ITEM, rl("awtest:sword_of_testing"), c).id().equals(rl("minecraft:iron_sword")), "wildcard");
 		check(Replacements.resolve(ReplacementType.LOOT_TABLE, rl("minecraft:chests/simple_dungeon"), c).status() == Status.KEPT, "vanilla loot table missing");
 		check(Replacements.resolve(ReplacementType.BIOME, rl("minecraft:plains"), c).status() == Status.KEPT, "vanilla biome missing");
@@ -215,8 +215,8 @@ public class BuildingGameTests {
 		check(barrel.getItem(5).isEmpty(), "uncovered item appeared");
 		check(((ChestBlockEntity) h.getBlockEntity(ORIGIN.south())).getItem(0).is(Items.IRON_SWORD), "item in a kept chest not replaced");
 		h.assertBlockPresent(Blocks.AIR, ORIGIN.east(2));
-		h.assertEntityPresent(EntityType.PIG, ORIGIN.offset(1, 1, 1));
-		var pig = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Pig.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN)).inflate(3)).get(0);
+		h.assertEntityPresent(EntityType.BAT, ORIGIN.offset(1, 1, 1));
+		var pig = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ambient.Bat.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN)).inflate(3)).get(0);
 		check(pig.getCustomName() != null && pig.getHealth() <= pig.getMaxHealth(), "replacement kept foreign stats or lost its name");
 		String all = String.join("\n", r.report().lines());
 		check(all.contains("awtest:unknown_beast") && all.contains("awtest:empty") && all.contains("awtest:nothing"), "something vanished without a report:\n" + all);
@@ -289,16 +289,16 @@ public class BuildingGameTests {
 		b.block(new BlockPos(0, 0, 0), state("minecraft:stone"), null);
 		b.block(new BlockPos(1, 0, 0), state("minecraft:barrel"), snbt("{id:\"minecraft:barrel\",Items:[{Slot:0b,id:\"minecraft:bread\",Count:1b}]}"));
 		b.block(new BlockPos(2, 0, 0), state("minecraft:barrel"), snbt("{id:\"minecraft:barrel\"}"));
-		b.entity(1.5, 1, 0.5, snbt("{id:\"minecraft:pig\"}"));
+		b.entity(1.5, 1, 0.5, snbt("{id:\"minecraft:bat\"}"));
 		place(h, CORNER, b.build(), who);
-		h.assertEntityPresent(EntityType.PIG, ORIGIN.offset(1, 1, 0));
+		h.assertEntityPresent(EntityType.BAT, ORIGIN.offset(1, 1, 0));
 		((BarrelBlockEntity) h.getBlockEntity(ORIGIN.east(2))).setItem(0, new ItemStack(Items.EMERALD));
 		int[] n = BuildingPlacer.undo(h.getLevel(), who);
 		check(n != null && n[0] == 2 && n[1] == 1, "undo counts: " + java.util.Arrays.toString(n));
 		check(h.getBlockEntity(ORIGIN) instanceof ChestBlockEntity c && c.getItem(0).getCount() == 3, "old chest contents lost");
 		h.assertBlockPresent(Blocks.GRASS_BLOCK, ORIGIN.east());
 		check(((BarrelBlockEntity) h.getBlockEntity(ORIGIN.east(2))).getItem(0).is(Items.EMERALD), "undo removed a player's items");
-		h.assertEntityNotPresent(EntityType.PIG);
+		h.assertEntityNotPresent(EntityType.BAT);
 		place(h, CORNER, b.build(), who);
 		h.setBlock(ORIGIN, Blocks.AIR); // mined out: comes back as it was before the building
 		check(BuildingPlacer.undo(h.getLevel(), who) != null && h.getBlockEntity(ORIGIN) instanceof ChestBlockEntity, "a removed block was not put back");
@@ -382,7 +382,7 @@ public class BuildingGameTests {
 		h.assertBlockPresent(Blocks.AIR, ORIGIN.east());
 		h.runAfterDelay(5, () -> {
 			h.assertBlockPresent(Blocks.AIR, ORIGIN.east(2));
-			List<?> sheep = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Sheep.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN.east(2))).inflate(2));
+			List<?> sheep = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.axolotl.Axolotl.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN.east(2))).inflate(2));
 			check(sheep.size() == 1, "marker should spawn exactly one creature through the faction rule, got " + sheep.size());
 			sheep.forEach(s -> ((net.minecraft.world.entity.Entity) s).discard());
 			delete(pack);

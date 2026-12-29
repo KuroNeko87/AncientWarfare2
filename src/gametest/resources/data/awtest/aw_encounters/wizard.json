@@ -1,0 +1,5 @@
+{
+  "pools": [{"entries": [{"entity": "minecraft:husk", "total": 1, "attributes": {"minecraft:generic.movement_speed": 0},
+    "spells": [{"spell": "irons_spellbooks:magic_missile", "level": 3, "cooldown": 40}, {"spell": "ebwizardry:fireball", "level": 1, "cooldown": 60}]}]}],
+  "activation": {"player_range": 6}, "timing": {"delay": 10}, "spawn": {"range": 0}
+}

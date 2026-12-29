@@ -132,6 +132,12 @@ public final class EncounterMobs {
 		if (!entry.name().isEmpty()) {
 			entity.setCustomName(Component.translatable(entry.name()));
 		}
+		Map<EquipmentSlot, ItemStack> gear = new java.util.EnumMap<>(EquipmentSlot.class);
+		if (entity instanceof LivingEntity living) {
+			for (EquipmentSlot slot : EquipmentSlot.values()) {
+				gear.put(slot, living.getItemBySlot(slot).copy());
+			}
+		}
 		CompoundTag mark = new CompoundTag();
 		mark.putString("rank", entry.rank().name());
 		mark.putString("faction", entry.faction());
@@ -163,6 +169,14 @@ public final class EncounterMobs {
 		entity.getPersistentData().put(TAG, mark);
 		if (!level.addFreshEntity(entity)) {
 			return new Outcome(null, false, false);
+		}
+		if (entity instanceof LivingEntity living && (!entry.equipment().isEmpty() || same && entry.nbt().contains("HandItems"))) {
+			equip(living, entry); // some mods hand out weapons of their own when a creature enters the world
+			gear.forEach((slot, stack) -> {
+				if (!entry.equipment().containsKey(slot)) {
+					living.setItemSlot(slot, stack);
+				}
+			});
 		}
 		if (entity instanceof Mob mob) {
 			mob.spawnAnim();

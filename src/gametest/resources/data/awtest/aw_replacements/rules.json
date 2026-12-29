@@ -8,7 +8,7 @@
     {"original": "awtest:chest", "type": "block", "replacements": ["minecraft:barrel"], "fallback": "minecraft:stone"},
     {"original": "awtest:plant", "type": "block", "pick": "first", "replacements": ["minecraft:sugar_cane"], "fallback": "minecraft:moss_carpet"},
     {"original": "awtest:sword*", "type": "item", "replacements": ["minecraft:iron_sword"], "fallback": "minecraft:stick"},
-    {"original": "awtest:beast", "type": "entity", "replacements": ["minecraft:pig"], "fallback": "minecraft:cow"},
-    {"original": "awtest:beast", "type": "entity", "priority": 5, "when": {"factions": ["cov*"]}, "replacements": ["minecraft:sheep"], "fallback": "minecraft:cow"}
+    {"original": "awtest:beast", "type": "entity", "replacements": ["minecraft:bat"], "fallback": "minecraft:squid"},
+    {"original": "awtest:beast", "type": "entity", "priority": 5, "when": {"factions": ["cov*"]}, "replacements": ["minecraft:axolotl"], "fallback": "minecraft:squid"}
   ]
 }

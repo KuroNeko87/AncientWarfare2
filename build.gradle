@@ -14,6 +14,8 @@ sourceSets {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
+    // Entry point for running those tests in a finished server, see gametestJar.
+    testmod { compileClasspath += sourceSets.gametest.output + sourceSets.gametest.compileClasspath }
 }
 
 minecraft {
@@ -85,3 +87,12 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst { delete file('run/gameTestServer/world') }
 }
+
+// The tests as a mod of their own, to run them in a server with other mods. Never publish it.
+tasks.register('gametestJar', Jar) {
+    from sourceSets.gametest.output, sourceSets.testmod.output
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('testlibs')
+}
+reobf { gametestJar { libraries.from(sourceSets.main.compileClasspath, sourceSets.main.output) } }
+tasks.named('gametestJar') { finalizedBy 'reobfGametestJar' }

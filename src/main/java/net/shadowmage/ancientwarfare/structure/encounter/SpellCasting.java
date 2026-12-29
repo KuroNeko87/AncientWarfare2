@@ -180,6 +180,8 @@ public final class SpellCasting {
 		private final Method countDown;
 		private final Method resetCasting;
 		private final Constructor<?> magicData;
+		private final Constructor<?> synced;
+		private final Method setSynced;
 		private final Object fromMob;
 		private final Object none;
 
@@ -202,6 +204,9 @@ public final class SpellCasting {
 			countDown = data.getMethod("handleCastDuration");
 			resetCasting = data.getMethod("resetCastingState");
 			magicData = data.getConstructor(boolean.class);
+			Class<?> shared = Class.forName("io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData");
+			synced = shared.getConstructor(LivingEntity.class);
+			setSynced = data.getMethod("setSyncedData", shared);
 			fromMob = source.getField("MOB").get(null);
 		}
 
@@ -237,6 +242,7 @@ public final class SpellCasting {
 			try {
 				Object spell = spell(id);
 				Object data = magicData.newInstance(true);
+				setSynced.invoke(data, synced.newInstance(caster));
 				if (!(boolean) precheck.invoke(spell, caster.level(), level, caster, data)) {
 					return null;
 				}
