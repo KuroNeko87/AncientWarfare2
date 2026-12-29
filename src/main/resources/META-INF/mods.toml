@@ -30,3 +30,17 @@ mandatory=false
 versionRange="[15.20,16)"
 ordering="AFTER"
 side="CLIENT"
+
+[[mods]]
+modId="ancientwarfarestructure"
+version="${mod_version}"
+displayName="Ancient Warfare 2: Structures"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 port by KuroNeko87"
+description='''Record, preview, place and share buildings. Part of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfarestructure]]
+modId="ancientwarfare"
+mandatory=true
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"

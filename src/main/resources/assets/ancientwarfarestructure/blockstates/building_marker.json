@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "kind=loot": {
+      "model": "ancientwarfarestructure:block/building_marker_loot"
+    },
+    "kind=entity": {
+      "model": "ancientwarfarestructure:block/building_marker_entity"
+    }
+  }
+}

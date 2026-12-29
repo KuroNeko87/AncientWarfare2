@@ -1,0 +1,133 @@
+package net.shadowmage.ancientwarfare.structure.item;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.shadowmage.ancientwarfare.structure.building.BuildingExporter;
+import net.shadowmage.ancientwarfare.structure.client.StructureClient;
+import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
+
+import javax.annotation.Nullable;
+import java.util.List;
+
+/** Selects an area: corner, corner, entrance. Then a screen names and exports it. The selection lives on the item. */
+public class StructureScannerItem extends Item {
+	public static final String FROM = "from";
+	public static final String TO = "to";
+	public static final String ENTRANCE = "entrance";
+	private static final String FACING = "facing";
+	private static final String DIMENSION = "dimension";
+	private static final String SETTINGS = "settings";
+
+	public StructureScannerItem(Properties properties) {
+		super(properties);
+	}
+
+	@Nullable
+	public static BlockPos get(ItemStack stack, String key) {
+		return stack.getTagElement(key) == null ? null : NbtUtils.readBlockPos(stack.getTagElement(key));
+	}
+
+	public static Direction facing(ItemStack stack) {
+		Direction facing = stack.hasTag() ? Direction.byName(stack.getTag().getString(FACING)) : null;
+		return facing == null || facing.getAxis().isVertical() ? Direction.SOUTH : facing;
+	}
+
+	/** 0 to 3 of: corner, corner, entrance. */
+	public static int step(ItemStack stack) {
+		return get(stack, FROM) == null ? 0 : get(stack, TO) == null ? 1 : get(stack, ENTRANCE) == null ? 2 : 3;
+	}
+
+	public static CompoundTag settings(ItemStack stack) {
+		return stack.hasTag() ? stack.getTag().getCompound(SETTINGS) : new CompoundTag();
+	}
+
+	public static void saveSettings(ItemStack stack, CompoundTag settings) {
+		stack.getOrCreateTag().put(SETTINGS, settings);
+	}
+
+	public static boolean inDimension(ItemStack stack, Level level) {
+		return stack.hasTag() && stack.getTag().getString(DIMENSION).equals(level.dimension().location().toString());
+	}
+
+	/** Null until all three points are set and the name is a valid id. */
+	@Nullable
+	public static BuildingExporter.Request request(ItemStack stack) {
+		CompoundTag s = settings(stack);
+		ResourceLocation id = ResourceLocation.tryParse(s.getString("id"));
+		if (step(stack) < 3 || id == null || !s.getString("id").contains(":")) {
+			return null;
+		}
+		return new BuildingExporter.Request(get(stack, FROM), get(stack, TO), get(stack, ENTRANCE), facing(stack), id, s.getString("title"), s.getString("author"),
+				s.getString("category"), s.getString("faction"), s.getBoolean("entities"), s.getBoolean("contents"), s.getBoolean("construction"),
+				s.getBoolean("vanilla"), s.getBoolean("overwrite"));
+	}
+
+	public static void setPoint(ItemStack stack, Level level, String key, BlockPos pos, Direction facing) {
+		CompoundTag tag = stack.getOrCreateTag();
+		tag.put(key, NbtUtils.writeBlockPos(pos));
+		tag.putString(DIMENSION, level.dimension().location().toString());
+		if (key.equals(ENTRANCE)) {
+			tag.putString(FACING, facing.getName());
+		}
+	}
+
+	public static void clear(ItemStack stack) {
+		List.of(FROM, TO, ENTRANCE, FACING, DIMENSION).forEach(stack::removeTagKey);
+	}
+
+	@Override
+	public InteractionResult useOn(UseOnContext context) {
+		Player player = context.getPlayer();
+		ItemStack stack = context.getItemInHand();
+		if (player == null || player.isSecondaryUseActive() || step(stack) == 3) {
+			return InteractionResult.PASS; // handled by use()
+		}
+		if (!context.getLevel().isClientSide && AWStructureNetwork.allowed(player)) {
+			if (!inDimension(stack, context.getLevel())) {
+				clear(stack);
+			}
+			int step = step(stack);
+			// Corners are the clicked blocks; the entrance is the open space where a visitor would stand.
+			BlockPos pos = step < 2 ? context.getClickedPos() : context.getClickedPos().relative(context.getClickedFace());
+			setPoint(stack, context.getLevel(), step == 0 ? FROM : step == 1 ? TO : ENTRANCE, pos, context.getHorizontalDirection().getOpposite());
+			player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.scanner.set_" + step, pos.toShortString()), true);
+		}
+		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+	}
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (player.isSecondaryUseActive()) {
+			if (!level.isClientSide) {
+				clear(stack);
+				player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.scanner.cleared"), true);
+			}
+		} else if (step(stack) == 3 && level.isClientSide) {
+			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> StructureClient.openScanner(hand, stack));
+		}
+		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.scanner.step_" + step(stack)).withStyle(ChatFormatting.GRAY));
+		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.scanner.clear").withStyle(ChatFormatting.DARK_GRAY));
+	}
+}

@@ -50,6 +50,19 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 - Anyone who can open a Research Bench can change the queue of the book inside, as in 1.12.
 - Old worlds are not converted.
 
+## Structures
+
+| Feature | State | Tests | Notes |
+|---|---|---|---|
+| Structure Scanner | Ported, tested | `exportedDatapackPlacesTheSameBuilding`, client run | Writes structure NBT and a datapack in place of `.aws`. The scanner block is not ported |
+| Structure Builder (creative) | Ported, tested | `everyTurnAndMirrorKeepsTheEntrance`, client run | Now also mirrors, moves, undoes, and shows any structure in any datapack |
+| Old templates | Converter ported, tested | `legacyVillageConverts`, `legacyDoorsPlantsAndVinesKeepTheirShape`, all 1,471 on a server | 240 need nothing that is missing. 1,231 use AW blocks or creatures that are not ported |
+| Template mod requirements | Replaced | `statusesAndConditions`, `replacementsArePlacedAndReported` | The old loader skipped a template if a mod was missing. Now rules pick a stand-in |
+| Foundation under buildings (`fill`) | Partly ported | `foundationFillsTheGap` | Leveling, borders and biome block swaps are kept as data only |
+| Survival construction, drafting station | Not started | | Costs can be calculated |
+| Advanced spawner, loot chest, gates, coffins, totems, flags, furniture | Not started | | Kept in converted files, left empty when placed |
+| World generation, territories, towns | Not started | | Old settings are kept under `worldgen` |
+
 ## Behaviour this fork added (since upstream `446b7db2c`)
 
 1,590 files changed: 55 Java files (2 new), and 1,494 template files, nearly all renames. These must survive the port:

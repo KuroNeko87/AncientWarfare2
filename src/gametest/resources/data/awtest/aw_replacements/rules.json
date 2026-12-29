@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {"original": "awtest:flower", "type": "block", "per": "block", "replacements": [{"block": "minecraft:poppy", "weight": 60}, {"block": "minecraft:cornflower", "weight": 30}, {"block": "minecraft:allium", "weight": 10}, {"block": "notinstalled:rose", "weight": 9000}], "fallback": "minecraft:dandelion"},
+    {"original": "awtest:gone", "type": "block", "replacements": [{"block": "notinstalled:thing", "required_mod": "notinstalled"}], "fallback": "minecraft:gold_block"},
+    {"original": "awtest:empty", "type": "block", "fallback": "none"},
+    {"original": "awtest:slab", "type": "block", "replacements": [{"block": "minecraft:oak_slab", "property_map": {"half": {"top": {"type": "top"}}}}], "fallback": "minecraft:stone"},
+    {"original": "awtest:long_table", "type": "block", "pick": "first", "replacements": [{"block": "minecraft:red_bed", "any_facing": true, "properties": {"part": "foot"}, "extra": [{"offset": [0, 0, 1], "properties": {"part": "head"}}]}], "fallback": "minecraft:lectern"},
+    {"original": "awtest:chest", "type": "block", "replacements": ["minecraft:barrel"], "fallback": "minecraft:stone"},
+    {"original": "awtest:plant", "type": "block", "pick": "first", "replacements": ["minecraft:sugar_cane"], "fallback": "minecraft:moss_carpet"},
+    {"original": "awtest:sword*", "type": "item", "replacements": ["minecraft:iron_sword"], "fallback": "minecraft:stick"},
+    {"original": "awtest:beast", "type": "entity", "replacements": ["minecraft:pig"], "fallback": "minecraft:cow"},
+    {"original": "awtest:beast", "type": "entity", "priority": 5, "when": {"factions": ["cov*"]}, "replacements": ["minecraft:sheep"], "fallback": "minecraft:cow"}
+  ]
+}

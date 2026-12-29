@@ -72,15 +72,15 @@ public class ClientSmoke {
 		}
 	}
 
-	private static void check(boolean ok, String what) {
+	static void check(boolean ok, String what) {
 		LOG.info("AW SMOKE {} {}", ok ? "ok  " : "FAIL", what);
 	}
 
-	private static void shot(Minecraft mc, String name) {
+	static void shot(Minecraft mc, String name) {
 		Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
 	}
 
-	private static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> action) {
+	static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> action) {
 		mc.getSingleplayerServer().execute(() -> action.accept(mc.getSingleplayerServer().getPlayerList().getPlayers().get(0)));
 	}
 
@@ -169,10 +169,15 @@ public class ClientSmoke {
 			}
 			case 465 -> shot(mc, "4_jei");
 			case 480 -> {
-				LOG.info("AW SMOKE DONE");
-				mc.stop();
+				mc.setScreen(null);
+				BuildingSmoke.reset();
 			}
-			default -> {}
+			default -> {
+				if (t > 480 && BuildingSmoke.step(mc, t - 480)) {
+					LOG.info("AW SMOKE DONE");
+					mc.stop();
+				}
+			}
 		}
 	}
 }

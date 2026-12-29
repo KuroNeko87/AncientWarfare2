@@ -79,3 +79,8 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Tests change server settings for a moment. Without a fresh world, a value saved at the wrong time would carry into the next run.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete file('run/gameTestServer/world') }
+}

@@ -1,6 +1,6 @@
 # Ancient Warfare 2 for Minecraft 1.20.1
 
-A Forge port of the friendlier-NPC fork of Ancient Warfare 2. **Early development:** only the research system and its two benches work so far. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
+A Forge port of the friendlier-NPC fork of Ancient Warfare 2. **Early development:** the research system with its two benches and the building tools work so far. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
 
 Needs Forge 47.4 or newer for 1.20.1. JEI is optional.
 
@@ -21,6 +21,10 @@ Install Java 17, then run `gradlew build`. The jar is written to `build/libs`.
 ```
 
 Gated recipes use the vanilla format with type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless`, plus a `"research"` field. `/reload` applies changes. If a file has an error, it is logged and the previous goals stay active.
+
+## Making buildings
+
+See [docs/building-authoring.md](docs/building-authoring.md) for recording and sharing buildings, [docs/datapack-reference.md](docs/datapack-reference.md) for the file formats, and [docs/compatibility-framework.md](docs/compatibility-framework.md) for what happens to content of missing mods.
 
 ## Credits and license
 

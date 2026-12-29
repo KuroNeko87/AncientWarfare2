@@ -5,7 +5,8 @@ Order weighs gameplay value, what other work depends on, and risk. Each mileston
 | # | Milestone | Why here | Main risks |
 |---|---|---|---|
 | M1 | Research slice | Done, see `PORT_STATUS.md` | |
-| **M2** | **Building authoring round trip** | A core deliverable, and it sets the format 1,471 old templates convert to | Buildings over 48 blocks need tiling; no free loot from modded blocks |
+| **M2** | **Building authoring round trip** | Done except survival construction, see below | Costs of modded blocks |
+| **M2b** | **Structure blocks: advanced spawner, loot chest, then furniture** | 1,231 of 1,471 templates wait for them, and creature rules reach most mobs only through the spawner | Spawner data holds NPCs that do not exist yet |
 | M3 | Workers, farms, claims, seasons and food | First thing players will feel | Claims do not stop NPCs by themselves |
 | M4 | Torque, warehouses, storage and Create | Needs workers | Item duplication and energy loops |
 | M5 | Factions, dialogue, combat and spells | Largest fork-specific part | Double hits; non-player spell casting |
@@ -14,17 +15,18 @@ Order weighs gameplay value, what other work depends on, and risk. Each mileston
 
 The integration framework (per-provider auto/on/off, status command, settings screen) starts in M3 with FTB Teams and FTB Chunks, its first real users.
 
-## M2: building authoring
+## Left from M2
 
-1. Read any `StructureTemplate` by ID for creative preview. No AW file needed.
-2. `data/<ns>/aw_buildings/<name>.json` with only `template` and `construction.enabled` required. Reload keeps the last good set, as research goals already do.
-3. Selection tool and export form. Writes a ready datapack (format 15) to a dedicated export folder, with safe names and no silent overwrite. Players, owners, UUIDs, private inventories and command data are left out.
-4. Ghost preview, rotate, mirror, test placement, and undo that skips changed blocks.
-5. Survival construction. Blocked when a cost cannot be worked out safely.
-6. Commands with the same abilities for dedicated servers.
-7. Tests: every rotation and mirror, bad data, interrupted building, save and reload, export from one world into another.
+- Survival construction: a builder block that takes materials over time and survives a restart. The cost calculation exists and already refuses blocks without an item.
+- Placing in steps instead of all at once, which also lifts the 4 million block limit.
+- JSON Schema files, and the three example datapacks: watchtower, faction farm, modular fortified settlement.
+- Jigsaw and modular settlements. Markers already work in vanilla jigsaw pieces, by design but untested.
+- World generation from the kept `worldgen` settings, with the pack's 1.75 spacing applied once.
+- Marker kinds for gates, beds and guard posts. A settings screen for the compat config.
 
-Then convert a small fixture set, including `CovenMushroomVillage`, before any bulk conversion.
+## Not started from the compatibility directive
+
+`faction-integrations.md` (M5) and `performance-baseline.md` (needs NPCs to measure) are not written, because there is nothing real to put in them yet. 537 jars in `compat-matrix.csv` are still untested.
 
 ## Facts that shape later milestones
 
