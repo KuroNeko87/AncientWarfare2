@@ -26,7 +26,7 @@
   ],
   "activation": {
     "player_range": 12,
-    "ignore_friends": true
+    "ignore_friends": false
   },
   "limits": {
     "alive": 5

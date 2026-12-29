@@ -57,6 +57,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 37 | Spears are one-handed in Better Combat | Its own spear needs both hands and would switch off the shield that about 20 faction roles, and players, carry with a spear | The standard two-handed spear | Port |
 | 38 | Range with Better Combat: half a block less than the reach in 1.12.2, but never less than its own weapon of that kind | It gives a sword 2.5 where the game gives 3, so lengths stay in proportion | The values of its presets | Port |
 | 39 | Better Combat and playerAnimator are compiled against, from Modrinth's Maven, and never shipped. Unknown versions switch the animations off and say so in the log | The mod must start with any version of them | Shipping them; copying their code | Port |
+| 40 | With Better Combat, NPCs have a slowest pace, a shortest wind-up and a pause after a blocked blow, all settings | Measured with a real client: a player who struck after each blow of a captain blocked 5 of the next 29, because Better Combat holds the shield down after a swing and the shield then needs 5 ticks. With the three values he blocked 13 of 13 | The pace of the weapon as in 1.12.2 (still there without Better Combat); only a slower pace, which was not enough (1 of 19); less damage | Port, after the owner's test |
+| 41 | The guards of the example buildings are there for neutral players too. In old buildings, spawners behave as recorded | The Empire is neutral at first, so the tower looked empty but for its captain | Making the Empire hostile in the example | Port |
 
 ## Working on it
 

@@ -120,7 +120,8 @@ public final class MeleeAction {
 		swing = usable.get(step % usable.size());
 		combo++;
 		interval = Math.max(profile.minInterval(), (int) Math.round(20.0D / (withHand(this::speed) * (dual ? 1.2D : 1.0D))));
-		windup = Math.max(1, (int) Math.round(interval * swing.windup()));
+		interval = Math.max(AWNpcConfig.MIN_INTERVAL.get(), interval);
+		windup = Math.min(interval, Math.max(AWNpcConfig.MIN_WINDUP.get(), (int) Math.round(interval * swing.windup())));
 		untilNext = interval;
 		untilStrike = windup;
 		face(target);
@@ -159,7 +160,11 @@ public final class MeleeAction {
 			AttributeInstance attack = npc.getAttribute(Attributes.ATTACK_DAMAGE);
 			attack.addTransientModifier(new AttributeModifier(SWING, "Swing", swing.damage() * spread - 1.0D, AttributeModifier.Operation.MULTIPLY_TOTAL));
 			try {
-				hit.forEach(npc::doHurtTarget);
+				for (LivingEntity e : hit) {
+					if (!npc.doHurtTarget(e) && e == enemy && e.isBlocking()) {
+						untilNext += AWNpcConfig.BLOCKED_PAUSE.get(); // off balance, which is the moment to strike back
+					}
+				}
 			} finally {
 				attack.removeModifier(SWING);
 			}

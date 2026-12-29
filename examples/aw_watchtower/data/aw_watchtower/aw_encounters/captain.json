@@ -26,7 +26,7 @@
   ],
   "activation": {
     "player_range": 10,
-    "ignore_friends": true
+    "ignore_friends": false
   },
   "spawn": {
     "range": 1

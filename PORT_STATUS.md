@@ -27,10 +27,12 @@ Trading and the protection of faction chests and blocks (M2d in `docs/BACKLOG.md
 
 | Check | Result |
 |---|---|
-| `gradlew runGameTestServer`, alone and with `-PwithBetterCombat` | 80 of 80 passed both times |
-| The same 80 tests inside a dedicated server with 151 of the pack's jars (`/awtest`) | 80 of 80 passed. Needs about 5 GB of memory; with 3 GB the server ran out |
+| `gradlew runGameTestServer`, alone and with `-PwithBetterCombat` | 83 of 83 passed both times |
+| The same 83 tests inside a dedicated server with 151 of the pack's jars (`/awtest`) | 83 of 83 passed. Needs about 5 GB of memory; with 3 GB the server ran out |
 | `gradlew runClient -Psmoke=combat`, with and without Better Combat | Pictures looked at: stances, blows, both hands, riding, left-handed. Next to a player doing the same swing, an NPC looks the same |
 | First test in game by the owner, alpha 1, Forge 47.4.32, Windows | Started, played and stopped without errors. All three example packs placed. Found: torch on the farm's door, animals out of their pen, three silent sounds; fixed in alpha 2 |
+| Second test, alpha 2, with Better Combat, playerAnimator and Cloth Config | No errors. Found: the shield never stopped a blow, guards missing. Both explained from the saved world and fixed in alpha 3 |
+| Duel of a real client with a captain, Better Combat, 380 ticks each | Only blocking: all blows stopped. Striking after each blocked blow: 13 of 13 stopped (alpha 2: 5 of 29). Attacking without regard: 1 of 19 stopped |
 | `gradlew runClient -PwithJei -Psmoke` | All checks passed; 29 pictures looked at: benches, tools, furniture, coffins, people, examples, drafting, construction, gates |
 | All 1,471 templates on a clean Forge 47.4.28 server | 1,471 converted, 0 failed, about 6 minutes, 0 blocks or creatures without a rule. In 1,327 nothing of Ancient Warfare is left out (240 at the start of the day) |
 | 16 random converted buildings placed and undone there | All 16 restored completely. The earlier leftovers were fire pits that fell off hoppers and into them; fixed |

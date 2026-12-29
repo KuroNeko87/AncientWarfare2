@@ -1,5 +1,5 @@
 {
-  "comment": "A patrol, and on hard also a squad with a priest.",
+  "comment": "They stand guard for everybody and only fight whoever the Empire dislikes or who strikes one of them. A patrol, and on hard also a squad with a priest.",
   "pools": [
     {
       "weight": 3,
@@ -40,7 +40,7 @@
   ],
   "activation": {
     "player_range": 16,
-    "ignore_friends": true
+    "ignore_friends": false
   },
   "limits": {
     "alive": 6

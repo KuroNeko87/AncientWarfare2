@@ -100,6 +100,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	private boolean customEquipment;
 	private boolean mountGiven;
 	private int mountSearch;
+	private int mountTries = 5;
 
 	public FactionNpc(EntityType<? extends FactionNpc> type, Level level, NpcRole role) {
 		super(type, level);
@@ -233,13 +234,18 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 
 	// ---- friend and foe
 
+	/** Whether this NPC is after the player for a deed. */
+	public boolean hunts(Player player) {
+		return revenge.getOrDefault(player.getUUID(), 0L) > level().getGameTime();
+	}
+
 	public boolean isEnemy(LivingEntity other) {
 		if (other == this || role.way == NpcRole.Way.NONE) {
 			return false;
 		}
 		if (other instanceof Player player) {
 			return !player.getAbilities().invulnerable && level() instanceof ServerLevel server
-					&& (revenge.getOrDefault(player.getUUID(), 0L) > level().getGameTime() || Standings.of(server.getServer()).hostile(player.getUUID(), faction()));
+					&& (hunts(player) || Standings.of(server.getServer()).hostile(player.getUUID(), faction()));
 		}
 		Faction faction = Factions.get(faction());
 		if (other instanceof FactionNpc npc) {
@@ -456,11 +462,15 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		mountSearch--;
 		level().getEntitiesOfClass(AbstractHorse.class, getBoundingBox().inflate(3.0D), h -> h.tickCount <= 20 && !h.isVehicle()).stream().findFirst().ifPresent(horse -> {
 			mountSearch = 0;
+			mountTries = 0;
 			horse.setTamed(true);
 			horse.setPersistenceRequired();
 			horse.getPersistentData().putBoolean("aw_mount", true);
 			startRiding(horse);
 		});
+		if (mountSearch == 0 && --mountTries > 0 && !isPassenger()) {
+			mount(); // Livestock Overhaul removes three of ten new horses to keep their number down
+		}
 	}
 
 	@Override

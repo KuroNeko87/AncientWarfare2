@@ -165,11 +165,11 @@ public class CombatGameTests {
 		h.succeed();
 	}
 
-	/** The weapon gives the pace, as in 1.12.2: 1.6 blows a second with a sword, one with a spear. */
+	/** The weapon gives the pace, as in 1.12.2: 1.6 blows a second with a sword, one with a spear. Better Combat slows the sword down, or no shield could stop it. */
 	@GameTest(batch = "blowsKeepTheirPace", template = EMPTY, timeoutTicks = 260)
 	public static void blowsKeepTheirPace(GameTestHelper h) {
 		String[] weapons = {"minecraft:iron_sword", "ancientwarfarenpc:iron_spear"};
-		int[] pace = {12, 20};
+		int[] pace = {BETTER_COMBAT ? 20 : 12, 20};
 		List<Runnable> checks = new ArrayList<>();
 		for (int n = 0; n < 2; n++) {
 			FactionNpc npc = soldier(h, new BlockPos(2 + n * 5, 1, 3), weapons[n], "minecraft:air");

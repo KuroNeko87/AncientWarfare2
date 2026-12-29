@@ -90,7 +90,12 @@ class CombatSmoke {
 			case 126 -> ClientSmoke.shot(mc, "34_second_blow_lands");
 			case 175 -> ClientSmoke.shot(mc, "35_weapons_again");
 			default -> {
-				return t > 180 && twins(mc, t - 180);
+				if (t > 180 && !compared) {
+					compared = twins(mc, t - 180);
+					comparedAt = t;
+				} else if (t > 180) {
+					return duel(mc, t - comparedAt);
+				}
 			}
 		}
 		return false;
@@ -143,6 +148,107 @@ class CombatSmoke {
 		private static void play(Minecraft mc, String animation) {
 			((net.bettercombat.client.animation.PlayerAttackAnimatable) mc.player).playAttackAnimation(animation, net.bettercombat.logic.AnimatedHand.TWO_HANDED, 40.0F, 0.25F);
 		}
+	}
+
+	private static boolean compared;
+	private static int comparedAt;
+	private static final int ROUND = 400;
+	private static FactionNpc captain;
+	private static float health;
+	private static int wear;
+	private static int blocked;
+	private static int hurt;
+	private static int raise;
+
+	/** A player with sword and shield against a captain: only blocking, and strike after every blow with the shield up in between. The first three rounds with the pace of the weapon. */
+	private static boolean duel(Minecraft mc, int t) {
+		int round = t / ROUND;
+		if (round >= 6) {
+			mc.options.keyUse.setDown(false);
+			return true;
+		}
+		boolean strikes = round % 3 == 1;
+		boolean both = round % 3 == 2;
+		if (t % ROUND == 1) {
+			mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+			mc.options.keyUse.setDown(false);
+			boolean slow = round >= 3;
+			ClientSmoke.server(mc, p -> {
+				net.shadowmage.ancientwarfare.npc.config.AWNpcConfig.MIN_INTERVAL.set(slow ? 20 : 1);
+				net.shadowmage.ancientwarfare.npc.config.AWNpcConfig.MIN_WINDUP.set(slow ? 8 : 1);
+				p.serverLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, p.server);
+				p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Slime.class, p.getBoundingBox().inflate(200)).forEach(e -> e.discard());
+				net.shadowmage.ancientwarfare.npc.config.AWNpcConfig.BLOCKED_PAUSE.set(slow ? 10 : 0);
+				p.server.setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+				p.setGameMode(GameType.SURVIVAL);
+				p.teleportTo(p.serverLevel(), home.getX() + 120.5D, home.getY(), home.getZ() + 0.5D, 0, 0);
+				p.setItemSlot(EquipmentSlot.MAINHAND, item("minecraft:iron_sword"));
+				p.setItemSlot(EquipmentSlot.OFFHAND, item("minecraft:shield"));
+				p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+				p.setHealth(1000);
+				if (captain != null) {
+					captain.discard();
+				}
+				captain = AncientWarfareNpc.PEOPLE.get(NpcRole.LEADER).get().create(p.serverLevel());
+				captain.setCustomEquipment();
+				captain.join("empire");
+				captain.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+				captain.setHealth(1000);
+				captain.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1); // as between the walls of a tower
+				p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+				captain.setItemSlot(EquipmentSlot.MAINHAND, item("minecraft:diamond_sword"));
+				captain.setItemSlot(EquipmentSlot.OFFHAND, item("ancientwarfarenpc:iron_shield"));
+				captain.moveTo(home.getX() + 120.5D, home.getY(), home.getZ() + 3.5D, 180, 0);
+				p.serverLevel().addFreshEntity(captain);
+				health = 1000;
+				wear = 0;
+				blocked = 0;
+				hurt = 0;
+			});
+			raise = 0;
+		} else if (t % ROUND > 20) {
+			var seen = mc.level.getEntity(captain.getId());
+			if (seen != null) {
+				mc.player.lookAt(EntityAnchorArgument.Anchor.EYES, seen.getEyePosition());
+			}
+			ClientSmoke.server(mc, p -> {
+				captain.setTarget(p);
+				int now = p.getOffhandItem().getDamageValue();
+				if (now > wear) {
+					blocked++;
+					raise = -1;
+				} else if (p.getHealth() < health - 1) {
+					hurt++;
+					raise = -1;
+				}
+				wear = now;
+				health = p.getHealth();
+			});
+			if (both) {
+				if (t % 20 == 0) { // strikes whenever the sword is ready, the other button held down all the time
+					mc.options.keyUse.setDown(false);
+					mc.gameMode.releaseUsingItem(mc.player); // tells the server too
+					net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+				} else {
+					mc.options.keyUse.setDown(true);
+				}
+			} else if (strikes && raise == -1) { // a blow has just come: strike back, then behind the shield again
+				raise = 3;
+				mc.options.keyUse.setDown(false);
+				mc.gameMode.releaseUsingItem(mc.player); // tells the server too
+			} else if (raise > 0) {
+				if (--raise == 1) {
+					net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+				}
+			} else {
+				mc.options.keyUse.setDown(true);
+			}
+			if (t % ROUND == ROUND - 1) {
+				ClientSmoke.server(mc, p -> ClientSmoke.check(true, "duel " + (both ? "attacking all the time" : strikes ? "striking after a blow" : "only blocking") + ", pace " + net.shadowmage.ancientwarfare.npc.config.AWNpcConfig.MIN_INTERVAL.get()
+						+ ": blows " + captain.melee().blows + " blocked " + blocked + " hurt " + hurt + ", captain lost " + (1000 - captain.getHealth())));
+			}
+		}
+		return false;
 	}
 
 	private static void blow(Minecraft mc) {

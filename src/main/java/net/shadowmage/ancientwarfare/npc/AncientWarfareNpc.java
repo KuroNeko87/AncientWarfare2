@@ -129,7 +129,9 @@ public class AncientWarfareNpc {
 		TABS.register(bus);
 		bus.addListener((EntityAttributeCreationEvent event) -> PEOPLE.values().forEach(type -> event.put(type.get(), FactionNpc.attributes().build())));
 		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, AWNpcConfig.SPEC, "ancientwarfare-npc-server.toml");
-		EncounterMobs.setHostility((player, faction) -> Standings.of(player.server).hostile(player.getUUID(), faction));
+		// Whoever strikes one of them also meets those who have not come out yet.
+		EncounterMobs.setHostility((player, faction) -> Standings.of(player.server).hostile(player.getUUID(), faction) || !player.level().getEntitiesOfClass(FactionNpc.class,
+				player.getBoundingBox().inflate(AWNpcConfig.ALARM_RANGE.get()), npc -> npc.isAlive() && npc.faction().equals(faction) && npc.hunts(player)).isEmpty());
 	}
 
 	public static Stream<Item> items() {

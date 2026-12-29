@@ -1,0 +1,4 @@
+{
+  "pools": [{"entries": [{"entity": "ancientwarfarenpc:faction.soldier", "faction": "empire", "count": 2, "total": 2}]}],
+  "activation": {"player_range": 12, "ignore_friends": true}, "timing": {"delay": 10}, "spawn": {"range": 1}
+}

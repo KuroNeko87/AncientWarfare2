@@ -1,5 +1,5 @@
 {
-  "comment": "Archers on the roof. More of them on harder difficulties and for larger groups.",
+  "comment": "Two archers on the roof. On hard and against larger groups there can be better ones among them.",
   "pools": [
     {
       "entries": [
@@ -28,10 +28,10 @@
   },
   "activation": {
     "player_range": 40,
-    "ignore_friends": true
+    "ignore_friends": false
   },
   "limits": {
-    "alive": 6
+    "alive": 2
   },
   "spawn": {
     "range": 2

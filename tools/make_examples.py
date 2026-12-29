@@ -162,16 +162,16 @@ def watchtower():
     b.air(1)
     p.building("watchtower", b, (4, 1, 8), title="Imperial Watchtower", author="Ancient Warfare 2", category="military", faction="empire", tier=1, construction={"enabled": True},
                foundation={"depth": 12, "block": "minecraft:cobblestone"}, biome_palettes=[COLD, DRY])
-    p.json("aw_encounters/lookouts.json", {"comment": "Archers on the roof. More of them on harder difficulties and for larger groups.",
+    p.json("aw_encounters/lookouts.json", {"comment": "Two archers on the roof. On hard and against larger groups there can be better ones among them.",
            "pools": [{"entries": [npc("archer", "empire", 4, cost=1), npc("archer.elite", "empire", cost=3)]}], "budget": {"points": 2, "per_player": 1, "difficulty": {"easy": 0.75, "hard": 1.5}},
-           "activation": {"player_range": 40, "ignore_friends": True}, "limits": {"alive": 6}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}})
-    p.json("aw_encounters/garrison.json", {"comment": "A patrol, and on hard also a squad with a priest.",
+           "activation": {"player_range": 40, "ignore_friends": False}, "limits": {"alive": 2}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}})
+    p.json("aw_encounters/garrison.json", {"comment": "They stand guard for everybody and only fight whoever the Empire dislikes or who strikes one of them. A patrol, and on hard also a squad with a priest.",
            "pools": [{"weight": 3, "entries": [npc("soldier", "empire", count=[2, 3], total=1)]}, {"weight": 2, "difficulties": ["hard"], "entries": [npc("soldier.elite", "empire", count=2, total=1), npc("priest", "empire", total=1)]}],
-           "activation": {"player_range": 16, "ignore_friends": True}, "limits": {"alive": 6}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}})
+           "activation": {"player_range": 16, "ignore_friends": False}, "limits": {"alive": 6}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}})
     p.json("aw_encounters/captain.json", {"comment": "Once only. Beating him counts for more towards taking the tower.",
            "pools": [{"entries": [npc("leader", "empire", total=1, rank="elite", name="Captain of the Watch", attributes={"minecraft:generic.max_health": 60},
                                       equipment={"mainhand": "minecraft:diamond_sword", "head": {"item": "minecraft:golden_helmet", "drop_chance": 0.1}})]}],
-           "activation": {"player_range": 10, "ignore_friends": True}, "spawn": {"range": 1}, "scaling": {"health_per_player": 0.25}, "rearm": {"mode": "never"}, "reward": {"experience": 50}})
+           "activation": {"player_range": 10, "ignore_friends": False}, "spawn": {"range": 1}, "scaling": {"health_per_player": 0.25}, "rearm": {"mode": "never"}, "reward": {"experience": 50}})
     p.json("aw_loot/armoury.json", {"pools": [[{"table": "aw_watchtower:chests/armoury", "rolls": 1}], [{"table": "minecraft:chests/simple_dungeon", "weight": 1}, {"weight": 2}]]})
     p.json("loot_tables/chests/armoury.json", {"type": "minecraft:chest", "pools": [{"rolls": {"min": 3, "max": 5}, "entries": [
         {"type": "minecraft:item", "name": "minecraft:arrow", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"min": 8, "max": 24}}]},
@@ -283,17 +283,17 @@ def settlement():
     hall.chest(12, 1, 2, "west", "aw_settlement:treasury"); hall.spawner(4, 1, 3, "aw_settlement:jarl"); hall.spawner(10, 1, 3, "aw_settlement:champion"); hall.flag(3, 1, 7, "norska"); hall.air(1)
     p.building("hall", hall, (7, 1, 10), title="Settlement: Great hall", category="military", tier=2, **common)
 
-    guard = {"activation": {"player_range": 32, "ignore_friends": True}, "limits": {"alive": 4}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}}
+    guard = {"activation": {"player_range": 32, "ignore_friends": False}, "limits": {"alive": 4}, "spawn": {"range": 2}, "rearm": {"mode": "cooldown", "cooldown": 48000}, "conquest": {"ends_when_conquered": True}}
     p.json("aw_encounters/gate_guard.json", {"pools": [{"entries": [npc("soldier", "norska", count=[1, 2], total=1), npc("archer", "norska", count=[1, 2], total=1)]}], **guard})
     p.json("aw_encounters/tower_guard.json", {"pools": [{"entries": [npc("archer", "norska", count=2, total=1)]}], **guard})
     p.json("aw_encounters/townsfolk.json", {"pools": [{"entries": [npc("civilian.male", "norska", total=1), npc("civilian.female", "norska", total=1)]}],
            "activation": {"player_range": 32, "creative_players": True, "ignore_friends": False}, "spawn": {"range": 1}, "rearm": {"mode": "never"}})
     p.json("aw_encounters/jarl.json", {"pools": [{"entries": [npc("leader.elite", "norska", total=1, rank="boss", name="Jarl", boss_bar=True, attributes={"minecraft:generic.max_health": 120}), npc("soldier.elite", "norska", count=2, total=1)]}],
-           "activation": {"player_range": 12, "ignore_friends": True}, "limits": {"alive": 5}, "spawn": {"range": 2}, "scaling": {"health_per_player": 0.5, "count_per_player": 0.5}, "rearm": {"mode": "never"},
+           "activation": {"player_range": 12, "ignore_friends": False}, "limits": {"alive": 5}, "spawn": {"range": 2}, "scaling": {"health_per_player": 0.5, "count_per_player": 0.5}, "rearm": {"mode": "never"},
            "reward": {"experience": 150, "loot_table": "minecraft:chests/village/village_weaponsmith"}})
     p.json("aw_encounters/champion.json", {"comment": "A berserker, and where Bosses'Rise is installed two soul skeletons with him. Creatures of missing mods simply stay away.",
            "pools": [{"entries": [{"entity": "block_factorys_bosses:soul_skeleton", "count": 2, "total": 2}, npc("soldier.elite", "norska", total=1, name="Berserker")]}],
-           "activation": {"player_range": 12, "ignore_friends": True}, "spawn": {"range": 2}, "rearm": {"mode": "never"}})
+           "activation": {"player_range": 12, "ignore_friends": False}, "spawn": {"range": 2}, "rearm": {"mode": "never"}})
     p.json("aw_loot/household.json", {"pools": [[{"table": "minecraft:chests/village/village_taiga_house"}]]})
     p.json("aw_loot/treasury.json", {"pools": [[{"table": "ancientwarfare:chests/castle_treasury_high_value", "weight": 1, "difficulties": ["hard"]}, {"table": "minecraft:chests/village/village_weaponsmith", "weight": 2}]], "per_player": True})
 

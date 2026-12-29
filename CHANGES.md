@@ -82,9 +82,11 @@ The columns say whether the change is in this port yet. Its own release notes fo
 **NPCs**
 - 1.12.2 had one entity type per role with a faction inside, and so has this port. Factions are datapack files.
 - Casters use Iron's Spells 'n Spellbooks when it is there. Electroblob's Wizardry does not exist for 1.20.1.
-- Mounts from livestock mods that replace the vanilla horse are used.
+- Mounts from livestock mods that replace the vanilla horse are used. A rider whose horse such a mod takes away gets another try, up to five.
 - Every change of standing can be scaled or switched off.
 - With Better Combat installed, NPCs that fight hand to hand swing weapons as it does for players: its stances, animations, swing sounds, reach and damage of each swing, a short wind-up, and wide swings that hit every enemy in them but no bystanders. Two one-handed weapons take turns, each with its own damage. This works with weapons of every mod that Better Combat knows. `use_better_combat` in `ancientwarfare-npc-server.toml` turns it off.
+- So that a shield is of use against them, NPCs with Better Combat strike at most once in 20 ticks, wind up for at least 8, and need 10 more ticks after a blow that a shield has stopped. That mod keeps a player's shield down after every own swing, which 1.12.2 did not. Settings: `better_combat_min_interval`, `better_combat_min_windup`, `better_combat_blocked_pause`.
+- Guards that only come out for enemies of their faction also come for a stranger who strikes one of them nearby.
 - Without it, NPCs hit as in 1.12.2: at the pace of their weapon (12 ticks with a sword, 20 with a spear, 50 with the giant club), from about 2.5 blocks between the bodies and further with long weapons, and they stand still while in reach. The first alpha hit every 20 ticks with any weapon and had to be much closer. `melee_reach_modifier` is back.
 - What a weapon does on a hit also counts for NPCs, as in 1.12.2: ice spears slow and tire, death scythes wither, clubs shove and break through shields, swords wear out. In the first alpha this was missing, and the club's effects were missing for players too.
 - All 28 weapons have a Better Combat entry (`data/ancientwarfarenpc/weapon_attributes`). Spears and lances are one-handed there, so that they go with a shield.
@@ -133,7 +135,8 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-29 | after `f699069c3`, alpha 2 | From the first test in game: the torch of the example farm hung on the door, its animals could step over the fence from a hay bale, and dying barbarians were silent. New: Better Combat for NPCs on the code of Bannerhost, entries for all weapons. Corrected: pace, reach and weapon effects of NPCs |
+| 2026-12-29 | after `5ef32e985`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
+| 2026-12-29 | `5ef32e985`, alpha 2 | From the first test in game: the torch of the example farm hung on the door, its animals could step over the fence from a hay bale, and dying barbarians were silent. New: Better Combat for NPCs on the code of Bannerhost, entries for all weapons. Corrected: pace, reach and weapon effects of NPCs |
 | 2026-12-29 | `9bfee9f3d` to `f699069c3` | Change record, decision log and comparison with the Remastered port. No change to the mod |
 | 2026-12-29 | `a0636f0cc`, `1ff3ef55e` | Food bundle. Names of converted creatures of other mods no longer get lost |
 | 2026-12-29 | `ef32c2e40`, `15bc64e2e` | Large buildings over time, survival construction, gates, sound blocks, replacement weights, example packs. Undo no longer leaves fire pits behind |

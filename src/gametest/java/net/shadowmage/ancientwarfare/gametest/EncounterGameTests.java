@@ -642,6 +642,92 @@ public class EncounterGameTests {
 		h.succeed();
 	}
 
+	/** Somebody behind a raised shield who looks at the attacker takes nothing, and has time to strike back. */
+	@GameTest(batch = "shieldsStopBlows", template = EMPTY, timeoutTicks = 500)
+	public static void shieldsStopBlows(GameTestHelper h) {
+		String[] arms = {"minecraft:diamond_sword", "ancientwarfarenpc:iron_spear", "ancientwarfarenpc:iron_halberd"};
+		int each = 150;
+		ServerPlayer player = player(h, new BlockPos(7, 1, 7));
+		player.setInvulnerable(false);
+		int[] state = {-1, 0};
+		FactionNpc[] npc = {null};
+		List<Long> blocked = new java.util.ArrayList<>();
+		h.onEachTick(() -> {
+			int turn = (int) (h.getTick() / each);
+			if (turn >= arms.length) {
+				if (npc[0] != null) {
+					npc[0].discard();
+					npc[0] = null;
+					leave(player);
+					h.succeed();
+				}
+				return;
+			}
+			if (turn != state[0]) {
+				if (npc[0] != null) {
+					npc[0].discard();
+				}
+				state[0] = turn;
+				blocked.clear();
+				npc[0] = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(7, 1, 10));
+				npc[0].setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(arms[turn]))));
+				player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+				player.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+				state[1] = 0;
+			}
+			npc[0].setTarget(h.getTick() % each > 10 ? player : null); // a shield needs a moment to work
+			player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc[0].getEyePosition());
+			player.doTick();
+			check(player.getHealth() >= player.getMaxHealth(), arms[turn] + " went through the shield in tick " + h.getTick() % each + ", " + player.getLastDamageSource() + ", blocking " + player.isBlocking());
+			int wear = player.getOffhandItem().getDamageValue();
+			if (wear > state[1]) {
+				state[1] = wear;
+				blocked.add(h.getTick());
+				int n = blocked.size();
+				check(n < 2 || !net.minecraftforge.fml.ModList.get().isLoaded("bettercombat") || blocked.get(n - 1) - blocked.get(n - 2) >= 30, "no time to strike back: " + blocked);
+			}
+			if (h.getTick() % each == each - 1) {
+				check(blocked.size() >= 2, arms[turn] + " was blocked only at " + blocked);
+			}
+		});
+	}
+
+	/** Guards that only come for enemies also come for a stranger who strikes one of them. */
+	@GameTest(batch = "strikingOneCallsTheOthers", template = EMPTY, timeoutTicks = 200)
+	public static void strikingOneCallsTheOthers(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(7, 1, 7));
+		player.setInvulnerable(false);
+		AdvancedSpawnerBlockEntity spawner = encounter(h, new BlockPos(3, 1, 3), "awtest:guards_for_enemies");
+		FactionNpc captain = npc(h, NpcRole.LEADER, "empire", new BlockPos(10, 1, 10));
+		captain.setNoAi(true);
+		h.runAfterDelay(60, () -> {
+			check(mobs(h, FactionNpc.class).isEmpty(), "they came for a stranger who did nothing");
+			captain.hurt(h.getLevel().damageSources().playerAttack(player), 1.0F);
+			spawner.restart();
+		});
+		h.runAfterDelay(61, () -> h.succeedWhen(() -> {
+			check(mobs(h, FactionNpc.class).size() == 2, "they do not help the captain: " + mobs(h, FactionNpc.class).size());
+			mobs(h, FactionNpc.class).forEach(net.minecraft.world.entity.Entity::discard);
+			captain.discard();
+			leave(player);
+		}));
+	}
+
+	/** Everybody the example tower is said to have is there, also for somebody the Empire has nothing against. */
+	@GameTest(batch = "exampleGuardsAreThere", template = EMPTY, timeoutTicks = 200)
+	public static void exampleGuardsAreThere(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(7, 1, 7));
+		encounter(h, new BlockPos(3, 1, 3), "aw_watchtower:garrison");
+		encounter(h, new BlockPos(9, 1, 3), "aw_watchtower:captain");
+		encounter(h, new BlockPos(3, 1, 9), "aw_watchtower:lookouts");
+		h.succeedWhen(() -> {
+			var there = mobs(h, FactionNpc.class).stream().map(n -> n.role().key().replace(".elite", "")).distinct().toList();
+			check(there.containsAll(List.of("soldier", "leader", "archer")), "only these came: " + there);
+			mobs(h, FactionNpc.class).forEach(net.minecraft.world.entity.Entity::discard);
+			leave(player);
+		});
+	}
+
 	@GameTest(template = EMPTY, timeoutTicks = 100)
 	public static void standingDecidesWhoIsAttacked(GameTestHelper h) {
 		ServerPlayer player = player(h, new BlockPos(7, 1, 7));
@@ -666,14 +752,13 @@ public class EncounterGameTests {
 	@GameTest(template = EMPTY, timeoutTicks = 100)
 	public static void riderGetsOneMount(GameTestHelper h) {
 		FactionNpc rider = npc(h, NpcRole.CAVALRY, "empire", MID);
-		h.runAfterDelay(30, () -> {
+		h.succeedWhen(() -> {
 			check(rider.getVehicle() instanceof net.minecraft.world.entity.animal.horse.AbstractHorse, "rides " + rider.getVehicle());
 			CompoundTag saved = rider.saveWithoutId(new CompoundTag());
 			check(saved.getBoolean("mountGiven"), "would get another mount after loading");
 			var horse = rider.getVehicle();
 			rider.discard();
 			check(horse.isRemoved(), "horse stays behind");
-			h.succeed();
 		});
 	}
 

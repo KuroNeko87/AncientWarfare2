@@ -121,7 +121,7 @@ What an Advanced Spawner does. Give a spawner in a building the NBT `{encounter:
 | `rank` | `normal`, `elite` or `boss`; counts towards conquest. `boss_bar` shows a bar |
 | `faction`, `name`, `nbt`, `equipment`, `spells`, `attributes` | For each creature. Spells need Iron's Spells 'n Spellbooks and are ignored without it |
 | `budget` | `points`, `per_player` for each further player, and a factor by `difficulty` |
-| `activation` | `player_range`, `line_of_sight`, `redstone`, `max_light`, `creative_players`, `ignore_friends` (friends of the faction do not wake it) |
+| `activation` | `player_range`, `line_of_sight`, `redstone`, `max_light`, `creative_players`, `ignore_friends` (it stays asleep for everybody the faction does not attack, neutral players included, until they strike one of its members nearby. Set it to false for guards that should be there to be seen. An encounter with a single creature ignores this) |
 | `timing` | `delay` between rounds and `first_delay`, in ticks, a number or a range |
 | `limits` | `alive` from this spawner; `nearby` creatures within `nearby_range` |
 | `spawn` | `range`, `y_offset` |
