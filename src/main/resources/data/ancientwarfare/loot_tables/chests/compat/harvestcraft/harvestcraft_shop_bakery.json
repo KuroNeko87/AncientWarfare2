@@ -1,0 +1,325 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 7,
+    "max": 9
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:chaoscookieitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:buttercookieitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:sugarcookieitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:softpretzelitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:croissantitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:cookie",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:biscuititem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:sugar",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:honeybreaditem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:raisincookiesitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:lavendershortbreaditem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:cinnamonbreaditem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:festivalbreaditem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:peanutbuttercookiesitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:saltitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:bread",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:egg",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 6,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"copper\"}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"silver\"}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ingrediants",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:flouritem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 5,
+        "max": 15
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:doughitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 5,
+        "max": 10
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

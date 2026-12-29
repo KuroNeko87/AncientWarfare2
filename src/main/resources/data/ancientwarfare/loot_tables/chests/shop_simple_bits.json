@@ -1,0 +1,143 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 5
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:bowl",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:string",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:feather",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:leather",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:flint",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:stick",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coins",
+   "rolls": {
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"copper\"}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"silver\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

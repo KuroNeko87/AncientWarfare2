@@ -1,0 +1,31 @@
+{
+ "variants": {
+  "facing=north,visible=true": {
+   "model": "ancientwarfarestructure:block/wooden_throne",
+   "y": 180
+  },
+  "facing=north,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "facing=south,visible=true": {
+   "model": "ancientwarfarestructure:block/wooden_throne"
+  },
+  "facing=south,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "facing=west,visible=true": {
+   "model": "ancientwarfarestructure:block/wooden_throne",
+   "y": 90
+  },
+  "facing=west,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "facing=east,visible=true": {
+   "model": "ancientwarfarestructure:block/wooden_throne",
+   "y": 270
+  },
+  "facing=east,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  }
+ }
+}

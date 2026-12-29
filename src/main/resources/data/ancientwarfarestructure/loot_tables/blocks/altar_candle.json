@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "ancientwarfarestructure:altar_candle",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "color",
+         "target": "BlockEntityTag.color",
+         "op": "replace"
+        },
+        {
+         "source": "flameColor",
+         "target": "BlockEntityTag.flameColor",
+         "op": "replace"
+        },
+        {
+         "source": "flameSmoke",
+         "target": "BlockEntityTag.flameSmoke",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

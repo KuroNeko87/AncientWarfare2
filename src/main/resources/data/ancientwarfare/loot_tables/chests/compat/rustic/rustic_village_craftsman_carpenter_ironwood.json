@@ -1,0 +1,126 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:fence_gate_ironwood",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:fence_ironwood",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:stairs_ironwood",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:ironwood_door",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:ironwood_slab_item",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:table_ironwood",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:chair_ironwood",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "coins",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "ancientwarfare:entities/mounted_archer"
+    }
+   ]
+  },
+  {
+   "name": "bones",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:bone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:looting_enchant",
+       "count": 0,
+       "limit": 3
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "name": "stray_drops",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "minecraft:entities/stray"
+    }
+   ]
+  }
+ ]
+}

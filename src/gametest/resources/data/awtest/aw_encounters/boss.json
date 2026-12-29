@@ -1,0 +1,8 @@
+{
+  "pools": [{"entries": [{"entity": "minecraft:ravager", "total": 1, "rank": "boss"}]}],
+  "activation": {"player_range": 6},
+  "timing": {"delay": 10},
+  "spawn": {"range": 0},
+  "rearm": {"mode": "cooldown", "cooldown": 40},
+  "reward": {"experience": 20}
+}

@@ -1,0 +1,101 @@
+{
+ "parent": "ancientwarfarestructure:block/totem_part_base",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 0
+   },
+   "model": "ancientwarfarestructure:item/totem_part/base"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 1
+   },
+   "model": "ancientwarfarestructure:item/totem_part/mid"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 2
+   },
+   "model": "ancientwarfarestructure:item/totem_part/mid_alt"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 3
+   },
+   "model": "ancientwarfarestructure:item/totem_part/top"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 4
+   },
+   "model": "ancientwarfarestructure:item/totem_part/wings"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 5
+   },
+   "model": "ancientwarfarestructure:item/totem_part/irminsul_base"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 6
+   },
+   "model": "ancientwarfarestructure:item/totem_part/irminsul_mid"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 7
+   },
+   "model": "ancientwarfarestructure:item/totem_part/irminsul_top"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 8
+   },
+   "model": "ancientwarfarestructure:item/totem_part/irminsul_side"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 9
+   },
+   "model": "ancientwarfarestructure:item/totem_part/elephant_left"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 10
+   },
+   "model": "ancientwarfarestructure:item/totem_part/elephant_right"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 11
+   },
+   "model": "ancientwarfarestructure:item/totem_part/elephant_body"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 12
+   },
+   "model": "ancientwarfarestructure:item/totem_part/xoltec_idol_body_left"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 13
+   },
+   "model": "ancientwarfarestructure:item/totem_part/xoltec_idol_body_right"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 14
+   },
+   "model": "ancientwarfarestructure:item/totem_part/xoltec_idol_head_left"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 15
+   },
+   "model": "ancientwarfarestructure:item/totem_part/xoltec_idol_head_right"
+  }
+ ]
+}

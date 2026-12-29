@@ -1,0 +1,53 @@
+{
+ "parent": "ancientwarfarestructure:block/gravestone_1_1",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 0
+   },
+   "model": "ancientwarfarestructure:item/gravestone/1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 1
+   },
+   "model": "ancientwarfarestructure:item/gravestone/2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 2
+   },
+   "model": "ancientwarfarestructure:item/gravestone/3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 3
+   },
+   "model": "ancientwarfarestructure:item/gravestone/4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 4
+   },
+   "model": "ancientwarfarestructure:item/gravestone/5"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 5
+   },
+   "model": "ancientwarfarestructure:item/gravestone/6"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 6
+   },
+   "model": "ancientwarfarestructure:item/gravestone/7"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 7
+   },
+   "model": "ancientwarfarestructure:item/gravestone/8"
+  }
+ ]
+}

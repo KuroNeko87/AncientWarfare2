@@ -2,10 +2,33 @@ package net.shadowmage.ancientwarfare.structure.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public final class AWStructureConfig {
 	public static final ForgeConfigSpec SPEC;
 	public static final ForgeConfigSpec.IntValue MAX_VOLUME;
 	public static final ForgeConfigSpec.IntValue PERMISSION_LEVEL;
+	public static final ForgeConfigSpec.IntValue BLOCKS_PER_TICK;
+	public static final ForgeConfigSpec.IntValue SPAWNER_INTERVAL;
+	public static final ForgeConfigSpec.IntValue SPAWNER_CHECKS;
+	public static final ForgeConfigSpec.IntValue SPAWNER_SPAWNS;
+	public static final ForgeConfigSpec.IntValue LEGACY_REARM;
+	public static final ForgeConfigSpec.DoubleValue COUNT_PER_PLAYER;
+	public static final ForgeConfigSpec.DoubleValue HEALTH_PER_PLAYER;
+	private static final Map<String, ForgeConfigSpec.DoubleValue> HEALTH = new HashMap<>();
+	private static final Map<String, ForgeConfigSpec.DoubleValue> DAMAGE = new HashMap<>();
+	public static final ForgeConfigSpec.IntValue CONQUEST_THRESHOLD;
+	public static final ForgeConfigSpec.IntValue NORMAL_RESISTANCE;
+	public static final ForgeConfigSpec.IntValue ELITE_RESISTANCE;
+	public static final ForgeConfigSpec.IntValue BOSS_RESISTANCE;
+	public static final ForgeConfigSpec.EnumValue<PerPlayer> LOOT_PER_PLAYER;
+	public static final ForgeConfigSpec.BooleanValue LOOTR_HANDOVER;
+	public static final ForgeConfigSpec.BooleanValue LOOT_TRAPS;
+
+	/** Whether each player finds their own loot in Ancient Warfare containers. */
+	public enum PerPlayer { AUTO, ALWAYS, NEVER }
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -13,9 +36,43 @@ public final class AWStructureConfig {
 		MAX_VOLUME = b.comment("Largest building, in blocks including air, that can be recorded, previewed or placed at once.")
 				.defineInRange("max_volume", 4_000_000, 1, 64_000_000);
 		PERMISSION_LEVEL = b.comment("Operator level needed to record, export, preview, place and undo buildings.").defineInRange("permission_level", 2, 1, 4);
+		BLOCKS_PER_TICK = b.comment("Blocks placed per tick while a large building goes up. Lower it if the server lags during placement.").defineInRange("blocks_per_tick", 4096, 16, 1_000_000);
+		b.pop();
+		b.comment("Advanced spawners. The defaults repeat 1.12.2.").push("spawners");
+		SPAWNER_INTERVAL = b.comment("Ticks between searches for spawners near players.").defineInRange("search_interval", 5, 1, 100);
+		SPAWNER_CHECKS = b.comment("Most spawners worked on per tick, per dimension. The rest wait for the next tick.").defineInRange("checks_per_tick", 32, 1, 10_000);
+		SPAWNER_SPAWNS = b.comment("Most creatures spawned per tick, per dimension. A single wave may go over it.").defineInRange("spawns_per_tick", 24, 1, 10_000);
+		LEGACY_REARM = b.comment("Ticks until a used-up spawner of an old building starts again, except single guards. 0: never, as in 1.12.2. 24000 is one day.",
+				"Spawners with an encounter file use the setting in that file.").defineInRange("rearm_old_spawners", 0, 0, Integer.MAX_VALUE);
+		COUNT_PER_PLAYER = b.comment("Share of extra creatures per additional player nearby. 0.5 means half as many again. Single guards and bosses stay single.").defineInRange("extra_count_per_player", 0.0D, 0.0D, 10.0D);
+		HEALTH_PER_PLAYER = b.comment("Share of extra health per additional player nearby.").defineInRange("extra_health_per_player", 0.0D, 0.0D, 10.0D);
+		b.push("difficulty");
+		for (String d : List.of("easy", "normal", "hard")) {
+			HEALTH.put(d, b.defineInRange(d + "_health", 1.0D, 0.1D, 100.0D));
+			DAMAGE.put(d, b.defineInRange(d + "_damage", 1.0D, 0.0D, 100.0D));
+		}
+		b.pop(2);
+		b.comment("Claiming a building. Each living defender and each unused spawner adds its resistance; the total must stay below the threshold.").push("conquest");
+		CONQUEST_THRESHOLD = b.defineInRange("threshold", 5, 1, 100_000);
+		NORMAL_RESISTANCE = b.defineInRange("normal", 1, 0, 1000);
+		ELITE_RESISTANCE = b.defineInRange("elite", 2, 0, 1000);
+		BOSS_RESISTANCE = b.defineInRange("boss", 5, 0, 1000);
+		b.pop();
+		b.push("loot");
+		LOOT_PER_PLAYER = b.comment("AUTO: each player gets their own loot if Lootr is installed.").defineEnum("per_player", PerPlayer.AUTO);
+		LOOTR_HANDOVER = b.comment("Turn loot chests without traps or messages into vanilla chests when a building is placed, so that Lootr takes them over completely.").define("hand_chests_to_lootr", true);
+		LOOT_TRAPS = b.comment("Allow potion traps and creatures in loot containers.").define("traps", true);
 		b.pop();
 		SPEC = b.build();
 	}
 
 	private AWStructureConfig() {}
+
+	public static double healthFactor(String difficulty) {
+		return HEALTH.containsKey(difficulty) ? HEALTH.get(difficulty).get() : 1.0D;
+	}
+
+	public static double damageFactor(String difficulty) {
+		return DAMAGE.containsKey(difficulty) ? DAMAGE.get(difficulty).get() : 1.0D;
+	}
 }

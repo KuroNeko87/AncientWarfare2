@@ -1,0 +1,8 @@
+{
+  "pools": [
+    [{"table": "awtest:diamond", "weight": 1, "rolls": 2}],
+    [{"table": "awtest:emerald", "difficulties": ["hard"]}, {"weight": 1}]
+  ],
+  "per_player": true,
+  "refill": 100
+}

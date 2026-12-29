@@ -1,0 +1,86 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "farm_tools",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "bonus_rolls": 1,
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:sickle"
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:scythe"
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:pitchfork"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:water_bucket"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:bucket"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_hoe"
+    }
+   ]
+  },
+  {
+   "name": "main",
+   "rolls": {
+    "min": 2,
+    "max": 8
+   },
+   "bonus_rolls": {
+    "min": 1,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:cabbageitem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "harvestcraft:cabbageseeditem",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

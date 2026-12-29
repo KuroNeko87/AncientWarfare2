@@ -1,31 +1,77 @@
 package net.shadowmage.ancientwarfare.structure;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootTableReference;
 import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
+import net.shadowmage.ancientwarfare.structure.command.EncounterCommand;
 import net.shadowmage.ancientwarfare.structure.command.StructureCommand;
+import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
+import net.shadowmage.ancientwarfare.structure.encounter.Encounters;
+import net.shadowmage.ancientwarfare.structure.encounter.SpawnerScheduler;
+import net.shadowmage.ancientwarfare.structure.loot.LootPlans;
+
+import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
 public final class StructureEvents {
+	private static final Map<String, String> ADDED_LOOT = Map.of("chests/abandoned_mineshaft", "abandoned_mineshaft", "chests/desert_pyramid", "desert_pyramid", "chests/igloo_chest", "igloo_chest",
+			"chests/jungle_temple", "jungle_temple", "chests/simple_dungeon", "simple_dungeon", "chests/stronghold_corridor", "stronghold_corridor",
+			"chests/village/village_weaponsmith", "village_blacksmith");
+
 	private StructureEvents() {}
 
 	@SubscribeEvent
 	public static void addReloadListeners(AddReloadListenerEvent event) {
 		event.addListener(new Buildings(event.getConditionContext()));
+		event.addListener(new Encounters(event.getConditionContext()));
+		event.addListener(new LootPlans(event.getConditionContext()));
+	}
+
+	/**
+	 * Some dungeon chests of the game also hold Ancient Warfare items, as before. What is added stands in
+	 * data/ancientwarfare/loot_tables/chests/inject, where a datapack can empty or change it.
+	 */
+	@SubscribeEvent
+	public static void addToVanillaLoot(LootTableLoadEvent event) {
+		if (event.getName().getNamespace().equals("minecraft") && ADDED_LOOT.containsKey(event.getName().getPath())) {
+			event.getTable().addPool(LootPool.lootPool().name("ancientwarfare").add(LootTableReference.lootTableReference(
+					new ResourceLocation("ancientwarfare", "chests/inject/" + ADDED_LOOT.get(event.getName().getPath())))).build());
+		}
 	}
 
 	@SubscribeEvent
 	public static void registerCommands(RegisterCommandsEvent event) {
 		StructureCommand.register(event.getDispatcher());
+		EncounterCommand.register(event.getDispatcher());
 	}
 
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event) {
 		Buildings.clear();
 		BuildingPlacer.clearUndo();
+		Encounters.clear();
+		LootPlans.clear();
+		SpawnerScheduler.clear();
+		EncounterMobs.clear();
+	}
+
+	@SubscribeEvent
+	public static void levelTick(TickEvent.LevelTickEvent event) {
+		if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level) {
+			SpawnerScheduler.tick(level);
+			if (level.getGameTime() % 10 == 0) {
+				EncounterMobs.tickBars(level);
+			}
+		}
 	}
 }

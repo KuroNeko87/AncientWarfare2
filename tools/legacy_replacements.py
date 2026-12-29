@@ -9,6 +9,7 @@ usage: legacy_replacements.py <registry.json> <templates.json> <foreign.json> <p
 registry.json holds the ids read from the current mod jars. The script stops if a target is in neither the jars nor the port.
 """
 import collections
+import pathlib
 import csv
 import json
 import os
@@ -529,6 +530,15 @@ iceandfire:hydra_cave = iceandfire:chest/hydra_cave | minecraft:chests/simple_du
 iceandfire:cyclops_cave = iceandfire:chest/cyclops_cave | minecraft:chests/simple_dungeon | Renamed
 iceandfire:gorgon = | minecraft:chests/simple_dungeon |
 advanced-fishing:* = | minecraft:gameplay/fishing |
+ancientwarfare:inject/chests/simple_dungeon = | ancientwarfare:chests/inject/simple_dungeon | Recorded under a name that never existed; the table meant is clear
+ancientwarfare:inject/chests/village_blacksmith = | ancientwarfare:chests/inject/village_blacksmith | As above
+ancientwarfare:inject/chests/abandoned_mineshaft = | ancientwarfare:chests/inject/abandoned_mineshaft | As above
+ancientwarfare:inject/chests/desert_pyramid = | ancientwarfare:chests/inject/desert_pyramid | As above
+ancientwarfare:inject/chests/jungle_temple = | ancientwarfare:chests/inject/jungle_temple | As above
+ancientwarfare:inject/chests/stronghold_corridor = | ancientwarfare:chests/inject/stronghold_corridor | As above
+ancientwarfare:chests/bap_village_farm_goose = | ancientwarfare:chests/compat/betteranimalsplus/betteranimalsplus_village_farm_goose | Old name
+ancientwarfare:chests/rustic_village_farm_wine = | ancientwarfare:chests/compat/rustic/rustic_village_farm_wine | Old name
+ancientwarfare:chests/rustic_village_farm_aloe_vera = | ancientwarfare:chests/compat/rustic/rustic_village_farm_aloe_vera | Old name
 minecraft:chests/village_blacksmith = | minecraft:chests/village/village_weaponsmith | Renamed by Mojang in 1.14
 """
 
@@ -567,7 +577,8 @@ def main():
     foreign = json.load(open(foreign))
     blocks = set(reg["blocks"]) | {"minecraft:air", "minecraft:light"}
     entities = {ns + ":" + p for ns, v in reg["ents"].items() for p in v} | set(reg.get("dumped", []))
-    known = {"block": blocks, "entity": entities, "item": set(reg["items"]), "loot_table": set(reg["loot"])}
+    own = pathlib.Path(port) / "src/main/resources/data/ancientwarfare/loot_tables"
+    known = {"block": blocks, "entity": entities, "item": set(reg["items"]), "loot_table": set(reg["loot"]) | {f"ancientwarfare:{f.relative_to(own).with_suffix('').as_posix()}" for f in own.rglob("*.json")}}
     problems, rows = [], []
     counts = {"block": foreign["b"], "entity": foreign["e"], "item": dict(tpl["items"]), "loot_table": dict(tpl["loot"])}
 

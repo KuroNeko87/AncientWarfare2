@@ -1,0 +1,8 @@
+{
+ "parent": "ancientwarfarestructure:block/advanced_spawner",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "ancientwarfarestructure:block/advanced_spawner",
+  "all": "ancientwarfarestructure:block/advanced_spawner"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "ancientwarfarestructure:decorative_flag",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "name",
+         "target": "BlockEntityTag.name",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

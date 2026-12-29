@@ -112,6 +112,51 @@
       "fallback": "minecraft:gameplay/fishing"
     },
     {
+      "original": "ancientwarfare:inject/chests/simple_dungeon",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/simple_dungeon"
+    },
+    {
+      "original": "ancientwarfare:inject/chests/village_blacksmith",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/village_blacksmith"
+    },
+    {
+      "original": "ancientwarfare:inject/chests/abandoned_mineshaft",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/abandoned_mineshaft"
+    },
+    {
+      "original": "ancientwarfare:inject/chests/desert_pyramid",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/desert_pyramid"
+    },
+    {
+      "original": "ancientwarfare:inject/chests/jungle_temple",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/jungle_temple"
+    },
+    {
+      "original": "ancientwarfare:inject/chests/stronghold_corridor",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/inject/stronghold_corridor"
+    },
+    {
+      "original": "ancientwarfare:chests/bap_village_farm_goose",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/compat/betteranimalsplus/betteranimalsplus_village_farm_goose"
+    },
+    {
+      "original": "ancientwarfare:chests/rustic_village_farm_wine",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/compat/rustic/rustic_village_farm_wine"
+    },
+    {
+      "original": "ancientwarfare:chests/rustic_village_farm_aloe_vera",
+      "type": "loot_table",
+      "fallback": "ancientwarfare:chests/compat/rustic/rustic_village_farm_aloe_vera"
+    },
+    {
       "original": "minecraft:chests/village_blacksmith",
       "type": "loot_table",
       "fallback": "minecraft:chests/village/village_weaponsmith"

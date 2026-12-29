@@ -1,0 +1,286 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_oak"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_oak"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_oak",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_oak",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_spruce"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_spruce"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_spruce",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_spruce",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_birch"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_birch"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_birch",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_birch",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_jungle"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_jungle"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_jungle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_jungle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_acacia"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_acacia"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_acacia",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_acacia",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_top_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "leg_northeast": "true",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "leg_northwest": "true",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "leg_southeast": "true",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_dark_oak",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "leg_southwest": "true",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/table_leg_dark_oak",
+    "y": 180
+   }
+  }
+ ]
+}

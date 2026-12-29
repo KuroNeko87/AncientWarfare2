@@ -1,0 +1,84 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:apiary",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:honeycomb",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 6,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 6,
+     "name": "rustic:bee",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "rustic:beeswax",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "rustic:beehive",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

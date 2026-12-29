@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,part=bottom": {
+   "model": "ancientwarfarestructure:block/golden_throne_bottom",
+   "y": 180
+  },
+  "facing=north,part=top": {
+   "model": "ancientwarfarestructure:block/golden_throne_top",
+   "y": 180
+  },
+  "facing=south,part=bottom": {
+   "model": "ancientwarfarestructure:block/golden_throne_bottom"
+  },
+  "facing=south,part=top": {
+   "model": "ancientwarfarestructure:block/golden_throne_top"
+  },
+  "facing=west,part=bottom": {
+   "model": "ancientwarfarestructure:block/golden_throne_bottom",
+   "y": 90
+  },
+  "facing=west,part=top": {
+   "model": "ancientwarfarestructure:block/golden_throne_top",
+   "y": 90
+  },
+  "facing=east,part=bottom": {
+   "model": "ancientwarfarestructure:block/golden_throne_bottom",
+   "y": 270
+  },
+  "facing=east,part=top": {
+   "model": "ancientwarfarestructure:block/golden_throne_top",
+   "y": 270
+  }
+ }
+}

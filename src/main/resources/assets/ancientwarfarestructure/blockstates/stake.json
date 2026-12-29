@@ -1,0 +1,133 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "part": "bottom",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "on_fire": "true",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/fire_floor0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "part": "top",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "part": "bottom",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "on_fire": "true",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/fire_floor0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "part": "top",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "part": "bottom",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "on_fire": "true",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/fire_floor0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "part": "top",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "part": "bottom",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "on_fire": "true",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "minecraft:block/fire_floor0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "part": "top",
+    "visible": "true"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/stake_top",
+    "y": 270
+   }
+  }
+ ]
+}

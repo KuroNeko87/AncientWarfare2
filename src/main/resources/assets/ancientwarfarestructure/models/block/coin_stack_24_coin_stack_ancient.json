@@ -1,0 +1,8 @@
+{
+ "parent": "ancientwarfarestructure:block/coin_stack_24",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "0": "ancientwarfarestructure:block/ancient_stack",
+  "particle": "ancientwarfarestructure:block/ancient_stack"
+ }
+}

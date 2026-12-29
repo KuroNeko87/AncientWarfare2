@@ -160,7 +160,7 @@ public class BuildingGameTests {
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), c).status() == Status.FALLBACK, "fallback not used");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:empty"), c).status() == Status.REMOVED, "removal not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:unknown"), c).status() == Status.UNRESOLVED, "unknown block not reported");
-		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarestructure:advanced_spawner"), c).status() == Status.PENDING, "unported AW block not reported as such");
+		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarestructure:gate_proxy"), c).status() == Status.PENDING, "unported AW block not reported as such");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:pig")), "plain rule");
 		ReplacementContext coven = new ReplacementContext(0, BlockPos.ZERO, null, "", "coven", 0, null, null, "");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:sheep")), "faction rule with higher priority");
@@ -530,6 +530,20 @@ public class BuildingGameTests {
 		check(names.keySet().stream().anyMatch(n -> n.endsWith("_bed")) && names.keySet().stream().anyMatch(n -> n.endsWith("_wall_banner")), "beds or banners: " + names.keySet());
 		check(names.keySet().stream().noneMatch(n -> n.contains("%")), "made-up names: " + names.keySet());
 		check(names.keySet().stream().anyMatch(n -> n.startsWith("ancientwarfarestructure:")), "content that is not ported yet must stay in the file");
+		int[] spawners = new int[1];
+		for (Tag t : result.nbt().getList("blocks", Tag.TAG_COMPOUND)) {
+			CompoundTag block = (CompoundTag) t;
+			CompoundTag nbt = block.getCompound("nbt");
+			switch (palette.getCompound(block.getInt("state")).getString("Name")) {
+				case "ancientwarfarestructure:advanced_spawner" -> {
+					spawners[0]++;
+					check(!nbt.contains(BuildingResolver.LEGACY) && !nbt.getCompound("spawnerSettings").getList("spawnGroups", Tag.TAG_COMPOUND).isEmpty(), "spawner lost its settings: " + nbt);
+				}
+				case "ancientwarfarestructure:protection_flag" -> check(nbt.getString("name").equals("coven"), "flag lost its faction: " + nbt);
+				default -> {}
+			}
+		}
+		check(spawners[0] >= 51, "only " + spawners[0] + " spawners");
 		h.succeed();
 	}
 }

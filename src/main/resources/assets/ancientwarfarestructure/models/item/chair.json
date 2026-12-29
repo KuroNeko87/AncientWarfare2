@@ -1,0 +1,41 @@
+{
+ "parent": "ancientwarfarestructure:block/chair_oak",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 0
+   },
+   "model": "ancientwarfarestructure:item/chair/oak"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 1
+   },
+   "model": "ancientwarfarestructure:item/chair/spruce"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 2
+   },
+   "model": "ancientwarfarestructure:item/chair/birch"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 3
+   },
+   "model": "ancientwarfarestructure:item/chair/jungle"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 4
+   },
+   "model": "ancientwarfarestructure:item/chair/acacia"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 5
+   },
+   "model": "ancientwarfarestructure:item/chair/dark_oak"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "parent": "ancientwarfarestructure:block/stool_oak",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 0
+   },
+   "model": "ancientwarfarestructure:item/stool/oak"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 1
+   },
+   "model": "ancientwarfarestructure:item/stool/spruce"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 2
+   },
+   "model": "ancientwarfarestructure:item/stool/birch"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 3
+   },
+   "model": "ancientwarfarestructure:item/stool/jungle"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 4
+   },
+   "model": "ancientwarfarestructure:item/stool/acacia"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 5
+   },
+   "model": "ancientwarfarestructure:item/stool/dark_oak"
+  }
+ ]
+}

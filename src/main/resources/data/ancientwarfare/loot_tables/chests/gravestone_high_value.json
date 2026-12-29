@@ -1,0 +1,1595 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 18,
+     "name": "minecraft:bone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 18,
+     "name": "minecraft:rotten_flesh",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:bone_meal",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:flint",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:stick",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:water\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:arrow",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:skeleton_skull",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:leather",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "weapons",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 15
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Pickaxe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Pickaxe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Pickaxe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Enchanted Diamond Pickaxe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Axe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Axe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Axe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Enchanted Diamond Axe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Hoe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Hoe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Hoe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Enchanted Diamond Hoe\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Shovel\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Shovel\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:diamond_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Shovel\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Enchanted Diamond Shovel\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Pickaxe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Hoe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Shovel\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:golden_pickaxe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Tarnished Golden Pickaxe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:golden_hoe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Tarnished Golden Hoe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:golden_shovel",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Tarnished Golden Shovel\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:golden_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Tarnished Golden Sword\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:arrow",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Sword\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Sword\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "min": 1,
+        "max": 10
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Blunt Iron Sword\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:wooden_axe"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:stone_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cracked Stone Axe\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cracked Iron Axe\"}'}}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "shield",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 8
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:diamond_shield",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Diamond Shield\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:shield",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rotted Wooden Shield\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:stone_shield",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.4,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Chipped Stone Shield\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:wooden_shield",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Wooden Shield\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:stone_shield",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Crumbling Wooden Shield\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_sword",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Rusty Iron Sword\"}'}}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "helmet",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.4,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Corroded Iron Helmet\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Iron Helmet\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Diamond Helmet\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Diamond Helmet\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Helmet\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Helmet\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "chestplate",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.4,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Corroded Iron Chestplate\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Iron Chestplate\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Diamond Chestplate\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Diamond Chestplate\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Chestplate\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_chestplate",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Chestplate\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "leggings",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.4,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Corroded Iron Leggings\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Iron Leggings\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Diamond Leggings\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Diamond Leggings\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Leggings\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_leggings",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Leggings\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boots",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.4,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Corroded Iron Boots\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Iron Boots\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:diamond_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Diamond Boots\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.05,
+        "max": 0.4
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Broken Diamond Boots\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Boots\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:vanishing_curse"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:diamond_boots",
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "min": 0.2,
+        "max": 0.7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{display:{Name:'{\"text\": \"Cursed Diamond Boots\"}'}}"
+      },
+      {
+       "function": "minecraft:enchant_randomly",
+       "enchantments": [
+        "minecraft:binding_curse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "treasure",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 20
+    },
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "ancientwarfare:chests/potion_harmful"
+    },
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "ancientwarfare:chests/potion_beneficial"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:gold_nugget",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:glowstone_dust",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:redstone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "ancientwarfare:chests/enchanted_book"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:experience_bottle"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:iron_nugget",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:emerald",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:saddle"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:diamond",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coins",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 20
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 12
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"copper\"}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 12
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"silver\"}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 12
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"gold\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

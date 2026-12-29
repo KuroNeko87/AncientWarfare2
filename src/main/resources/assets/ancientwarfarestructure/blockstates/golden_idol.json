@@ -1,0 +1,31 @@
+{
+ "variants": {
+  "bottom_part=true,facing=north": {
+   "model": "ancientwarfarestructure:block/golden_idol"
+  },
+  "bottom_part=true,facing=south": {
+   "model": "ancientwarfarestructure:block/golden_idol",
+   "y": 180
+  },
+  "bottom_part=true,facing=west": {
+   "model": "ancientwarfarestructure:block/golden_idol",
+   "y": 270
+  },
+  "bottom_part=true,facing=east": {
+   "model": "ancientwarfarestructure:block/golden_idol",
+   "y": 90
+  },
+  "bottom_part=false,facing=north": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "bottom_part=false,facing=south": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "bottom_part=false,facing=west": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "bottom_part=false,facing=east": {
+   "model": "ancientwarfarestructure:block/empty"
+  }
+ }
+}

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -29,6 +30,7 @@ import net.shadowmage.ancientwarfare.core.blockentity.ResearchStationBlockEntity
 import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
 import net.shadowmage.ancientwarfare.core.crafting.UngatedResearchRecipe;
 import net.shadowmage.ancientwarfare.core.item.HammerItem;
+import net.shadowmage.ancientwarfare.core.loot.ReplacedItemEntry;
 import net.shadowmage.ancientwarfare.core.item.QuillItem;
 import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
 import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
@@ -47,6 +49,7 @@ public final class AWCoreRegistries {
 	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
 	private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, MOD_ID);
 	private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, MOD_ID);
+	private static final DeferredRegister<LootPoolEntryType> LOOT_ENTRIES = DeferredRegister.create(Registries.LOOT_POOL_ENTRY_TYPE, MOD_ID);
 	private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
 	public static final RegistryObject<Block> ENGINEERING_STATION = BLOCKS.register("engineering_station", () -> new EngineeringStationBlock(bench()));
@@ -86,6 +89,8 @@ public final class AWCoreRegistries {
 	public static final RegistryObject<RecipeSerializer<?>> RESEARCH_SHAPELESS = SERIALIZERS.register("research_shapeless", () -> new ResearchRecipe.Serializer(RecipeSerializer.SHAPELESS_RECIPE));
 	public static final RegistryObject<RecipeSerializer<?>> UNGATED_RESEARCH = SERIALIZERS.register("ungated_research", () -> new SimpleCraftingRecipeSerializer<>(UngatedResearchRecipe::new));
 
+	public static final RegistryObject<LootPoolEntryType> REPLACED_ITEM_ENTRY = LOOT_ENTRIES.register("item", () -> new LootPoolEntryType(new ReplacedItemEntry.Serializer()));
+
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("core", () -> CreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.ancientwarfare.core"))
 			.icon(() -> new ItemStack(RESEARCH_BOOK.get()))
@@ -105,6 +110,7 @@ public final class AWCoreRegistries {
 		MENUS.register(bus);
 		RECIPE_TYPES.register(bus);
 		SERIALIZERS.register(bus);
+		LOOT_ENTRIES.register(bus);
 		TABS.register(bus);
 	}
 }

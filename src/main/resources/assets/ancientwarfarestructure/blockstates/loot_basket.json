@@ -1,0 +1,58 @@
+{
+ "variants": {
+  "double=true,facing=north,visible=true": {
+   "model": "ancientwarfarestructure:block/double_loot_basket"
+  },
+  "double=true,facing=north,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=true,facing=south,visible=true": {
+   "model": "ancientwarfarestructure:block/double_loot_basket",
+   "y": 180
+  },
+  "double=true,facing=south,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=true,facing=west,visible=true": {
+   "model": "ancientwarfarestructure:block/double_loot_basket",
+   "y": 270
+  },
+  "double=true,facing=west,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=true,facing=east,visible=true": {
+   "model": "ancientwarfarestructure:block/double_loot_basket",
+   "y": 90
+  },
+  "double=true,facing=east,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=false,facing=north,visible=true": {
+   "model": "ancientwarfarestructure:block/loot_basket"
+  },
+  "double=false,facing=north,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=false,facing=south,visible=true": {
+   "model": "ancientwarfarestructure:block/loot_basket",
+   "y": 180
+  },
+  "double=false,facing=south,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=false,facing=west,visible=true": {
+   "model": "ancientwarfarestructure:block/loot_basket",
+   "y": 270
+  },
+  "double=false,facing=west,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  },
+  "double=false,facing=east,visible=true": {
+   "model": "ancientwarfarestructure:block/loot_basket",
+   "y": 90
+  },
+  "double=false,facing=east,visible=false": {
+   "model": "ancientwarfarestructure:block/empty"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "protection_flag_claim": {
+  "sounds": [
+   "ancientwarfarestructure:protection_flag_claim"
+  ]
+ },
+ "coffin_opens": {
+  "sounds": [
+   "ancientwarfarestructure:coffin_opens"
+  ]
+ },
+ "stone_coffin_opens": {
+  "sounds": [
+   "ancientwarfarestructure:stone_coffin"
+  ]
+ },
+ "sandstone_sarcophagus_opens": {
+  "sounds": [
+   "ancientwarfarestructure:sandstone_sarcophagus"
+  ]
+ },
+ "prismarine_coffin_opens": {
+  "sounds": [
+   "ancientwarfarestructure:prismarine_coffin"
+  ]
+ },
+ "demonic_coffin_opens": {
+  "sounds": [
+   "ancientwarfarestructure:demonic_coffin",
+   "ancientwarfarestructure:demonic_coffin_2"
+  ]
+ },
+ "urn_break": {
+  "sounds": [
+   "ancientwarfarestructure:urn_break"
+  ]
+ },
+ "coin_stack_break": {
+  "sounds": [
+   "ancientwarfarestructure:coinstack_break"
+  ]
+ },
+ "coin_stack_interact": {
+  "sounds": [
+   "ancientwarfarestructure:coinstack_interact"
+  ]
+ }
+}

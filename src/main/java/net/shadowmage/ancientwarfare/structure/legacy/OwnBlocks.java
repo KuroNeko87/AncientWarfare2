@@ -1,0 +1,204 @@
+package net.shadowmage.ancientwarfare.structure.legacy;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.shadowmage.ancientwarfare.structure.block.DecorBlock;
+import net.shadowmage.ancientwarfare.structure.block.DecorProperties.Coffin;
+import net.shadowmage.ancientwarfare.structure.block.DecorProperties.Totem;
+
+import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Consumer;
+
+/** Blocks of this mod in old templates: what used to be in block entities is now mostly in the block state. */
+final class OwnBlocks {
+	private static final String NAMESPACE = "ancientwarfarestructure:";
+	private static final Set<String> LOOT = Set.of("advanced_loot_chest", "loot_basket", "urn", "gravestone", "wooden_coffin", "stone_coffin");
+	private static final Set<String> COLORED = Set.of("altar_candle", "altar_long_cloth", "altar_short_cloth");
+
+	record Result(CompoundTag state, @Nullable CompoundTag nbt) {}
+
+	private OwnBlocks() {}
+
+	static boolean handles(String name) {
+		return name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(name));
+	}
+
+	static boolean recordedByMainBlock(AwsTemplate.Rule rule) {
+		return Set.of("coffin", "totemPart").contains(rule.plugin()) && rule.tag().getBoolean("mainBlock");
+	}
+
+	static Result convert(String name, AwsTemplate.Rule rule, CompoundTag state, LegacyStates states, Consumer<CompoundTag> items, Consumer<String> note) {
+		String block = name.substring(NAMESPACE.length());
+		CompoundTag tag = rule.tag();
+		CompoundTag data = tag.getCompound("teData").copy();
+		Map<String, String> properties = new TreeMap<>();
+		CompoundTag recorded = state.getCompound("Properties");
+		recorded.getAllKeys().forEach(k -> properties.put(k, recorded.getString(k)));
+		if (tag.contains("facing", Tag.TAG_STRING)) { // the state beside it was recorded without looking at the block entity
+			properties.put("facing", tag.getString("facing"));
+		}
+		CompoundTag nbt = null;
+		if (Set.of("coffin", "totemPart").contains(rule.plugin()) && !tag.getBoolean("mainBlock")) {
+			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
+		}
+		switch (block) {
+			case "advanced_spawner" -> {
+				CompoundTag settings = data.getCompound("spawnerSettings");
+				spawner(settings, states, items);
+				properties.put("transparent", String.valueOf(settings.getBoolean("transparent")));
+				nbt = new CompoundTag();
+				nbt.put("spawnerSettings", settings);
+			}
+			case "wooden_coffin", "stone_coffin" -> {
+				Coffin way = Coffin.valueOf(data.getString("direction").isEmpty() ? "NORTH" : data.getString("direction").toUpperCase(java.util.Locale.ROOT));
+				properties.put("variant", data.getString("variant"));
+				properties.put("piece", "0");
+				if (block.equals("wooden_coffin")) {
+					properties.put("upright", String.valueOf(data.getBoolean("upright")));
+					properties.put("direction", way.getSerializedName());
+				} else {
+					properties.put("facing", way.getSerializedName().contains("_") ? "north" : way.getSerializedName());
+				}
+			}
+			case "gravestone" -> properties.put("variant", String.valueOf(Math.max(1, data.getInt("variant"))));
+			case "totem_part" -> properties.put("variant", Totem.values()[Math.floorMod(tag.getByte("variant"), Totem.values().length)].getSerializedName());
+			case "stake" -> {
+				if (!data.getString("entityName").isEmpty()) {
+					note.accept("figure of a " + data.getString("entityName") + " on a stake is not shown yet");
+				}
+			}
+			case "decorative_flag", "protection_flag" -> {
+				nbt = new CompoundTag();
+				nbt.putString("name", data.getString("name"));
+			}
+			default -> {}
+		}
+		if (COLORED.contains(block)) {
+			nbt = new CompoundTag();
+			nbt.putInt("color", data.getBoolean("customColor") ? data.getInt("color") : dye(data.getInt("dyeColor")));
+			for (String key : List.of("flameColor", "flameSmoke")) {
+				if (data.contains(key)) {
+					nbt.put(key, data.get(key).copy());
+				}
+			}
+		}
+		if (LOOT.contains(block)) {
+			nbt = loot(data, states, items);
+			if (data.getBoolean("open") || data.getBoolean("opening")) {
+				nbt.putLong("openedAt", 0L);
+			}
+		}
+		if (nbt != null) {
+			nbt.putString("id", NAMESPACE + switch (block) {
+				case "advanced_spawner", "advanced_loot_chest" -> block + "_tile";
+				case "loot_basket" -> block;
+				case "urn", "gravestone", "wooden_coffin", "stone_coffin" -> "urn_tile";
+				case "decorative_flag", "protection_flag" -> "decorative_flag_tile";
+				default -> "colored_tile";
+			});
+		} else if (Set.of("drafting_station").contains(block) && !data.getCompound("inputInventory").getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
+			note.accept("materials in a drafting station left out");
+		}
+		return new Result(state(name, properties), nbt);
+	}
+
+	/** Dye numbers ran backwards before 1.13. */
+	private static int dye(int number) {
+		float[] c = DyeColor.byId(15 - (number & 15)).getTextureDiffuseColors();
+		return Math.round(c[0] * 255) << 16 | Math.round(c[1] * 255) << 8 | Math.round(c[2] * 255);
+	}
+
+	/** Only properties and values the block has, so that nothing unknown ends up in a file. */
+	private static CompoundTag state(String name, Map<String, String> properties) {
+		Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(name));
+		Map<String, String> kept = new TreeMap<>();
+		properties.forEach((k, v) -> {
+			var property = block.getStateDefinition().getProperty(k);
+			if (property != null && property.getValue(v).isPresent()) {
+				kept.put(k, v);
+			}
+		});
+		return LegacyStates.state(name, kept);
+	}
+
+	static Map<BlockPos, CompoundTag> parts(CompoundTag state) {
+		BlockState main = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), state);
+		Map<BlockPos, CompoundTag> out = new java.util.LinkedHashMap<>();
+		if (main.getBlock() instanceof DecorBlock decor) {
+			decor.layout().parts(main).forEach((at, part) -> out.put(at, NbtUtils.writeBlockState(part)));
+		}
+		return out;
+	}
+
+	private static void spawner(CompoundTag settings, LegacyStates states, Consumer<CompoundTag> items) {
+		for (Tag g : settings.getList("spawnGroups", Tag.TAG_COMPOUND)) {
+			for (Tag s : ((CompoundTag) g).getList("settingsList", Tag.TAG_COMPOUND)) {
+				CompoundTag entry = (CompoundTag) s;
+				if (entry.contains("customTag")) {
+					entry.put("customTag", creature(entry.getString("entityId"), entry.getCompound("customTag"), states, items));
+				}
+			}
+		}
+		items.accept(settings.getCompound("inventory"));
+	}
+
+	private static CompoundTag creature(String id, CompoundTag data, LegacyStates states, Consumer<CompoundTag> items) {
+		CompoundTag out = data.copy();
+		LegacyConverter.SCAN_LEFTOVERS.forEach(out::remove);
+		LegacyConverter.clean(out);
+		if (id.startsWith("minecraft:") && !out.isEmpty()) {
+			out.putString("id", id);
+			out = states.entity(out);
+			LegacyConverter.attributes(out);
+		} else {
+			items.accept(out);
+		}
+		out.remove("id");
+		return out;
+	}
+
+	private static CompoundTag loot(CompoundTag data, LegacyStates states, Consumer<CompoundTag> items) {
+		CompoundTag nbt = new CompoundTag();
+		CompoundTag loot = data.getCompound("lootSettings").copy();
+		String table = data.getString("LootTable");
+		if (!loot.getBoolean("hasLoot") && !table.isEmpty() && !table.equals("minecraft:")) { // chests placed by hand kept their table where vanilla does
+			loot.putBoolean("hasLoot", true);
+			loot.putString("lootTableName", table);
+			loot.putInt("lootRolls", Math.max(1, loot.getInt("lootRolls")));
+		}
+		if (!loot.getString("lootTableName").contains(":") || loot.getString("lootTableName").endsWith(":")) {
+			loot.remove("lootTableName");
+			loot.remove("hasLoot");
+		}
+		if (loot.getBoolean("spawnEntity")) {
+			loot.put("entityNBT", creature(loot.getString("entity"), loot.getCompound("entityNBT"), states, items));
+		}
+		for (String flag : List.of("hasLoot", "splashPotion", "spawnEntity", "hasMessage")) {
+			if (!loot.getBoolean(flag)) {
+				loot.remove(flag);
+			}
+		}
+		boolean used = loot.getBoolean("hasLoot") || loot.getBoolean("splashPotion") || loot.getBoolean("spawnEntity") || loot.getBoolean("hasMessage");
+		if (used) {
+			nbt.put("lootSettings", loot);
+		}
+		ListTag kept = data.getList("Items", Tag.TAG_COMPOUND).copy();
+		if (!kept.isEmpty()) {
+			nbt.put("Items", kept);
+			items.accept(nbt);
+		}
+		return nbt;
+	}
+}

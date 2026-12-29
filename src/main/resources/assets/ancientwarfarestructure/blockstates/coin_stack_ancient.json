@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "size=8": {
+   "model": "ancientwarfarestructure:block/coin_stack_8_coin_stack_ancient"
+  },
+  "size=16": {
+   "model": "ancientwarfarestructure:block/coin_stack_16_coin_stack_ancient"
+  },
+  "size=24": {
+   "model": "ancientwarfarestructure:block/coin_stack_24_coin_stack_ancient"
+  },
+  "size=32": {
+   "model": "ancientwarfarestructure:block/coin_stack_32_coin_stack_ancient"
+  },
+  "size=40": {
+   "model": "ancientwarfarestructure:block/coin_stack_40_coin_stack_ancient"
+  },
+  "size=48": {
+   "model": "ancientwarfarestructure:block/coin_stack_48_coin_stack_ancient"
+  },
+  "size=56": {
+   "model": "ancientwarfarestructure:block/coin_stack_56_coin_stack_ancient"
+  },
+  "size=64": {
+   "model": "ancientwarfarestructure:block/coin_stack_64_coin_stack_ancient"
+  }
+ }
+}

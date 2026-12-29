@@ -1,0 +1,880 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "x",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "none",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|left",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both|right",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "both",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_spruce"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_birch"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_jungle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_acacia"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "left",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_dark_oak"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_spruce",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_birch",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_jungle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_acacia",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "legs": "right",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_dark_oak",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_top_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "none",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_middle_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|left",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_left_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both|right",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_leg_right_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "both",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_two_side_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_spruce",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_birch",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_jungle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_acacia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "left",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_dark_oak",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "spruce"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_spruce",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "birch"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_birch",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "jungle"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_jungle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "acacia"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_acacia",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "legs": "right",
+    "variant": "dark_oak"
+   },
+   "apply": {
+    "model": "ancientwarfarestructure:block/bench_support_one_side_dark_oak",
+    "y": 90
+   }
+  }
+ ]
+}

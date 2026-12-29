@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "transparent=true": {
+   "model": "ancientwarfarestructure:block/advanced_spawner"
+  },
+  "transparent=false": {
+   "model": "ancientwarfarestructure:block/advanced_spawner_alt"
+  }
+ }
+}

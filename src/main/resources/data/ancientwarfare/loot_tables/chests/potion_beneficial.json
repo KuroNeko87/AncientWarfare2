@@ -1,0 +1,469 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:leaping\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_leaping\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_leaping\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:water_breathing\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_water_breathing\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:water_breathing\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_water_breathing\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:invisibility\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_invisibility\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:invisibility\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_invisibility\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:leaping\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_leaping\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_leaping\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:regeneration\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_regeneration\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_regeneration\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:regeneration\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_regeneration\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_regeneration\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:healing\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_healing\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:healing\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_healing\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:fire_resistance\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_fire_resistance\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:fire_resistance\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_fire_resistance\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strength\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_strength\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_strength\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strength\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_strength\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_strength\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:swiftness\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_swiftness\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_swiftness\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:swiftness\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_swiftness\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:strong_swiftness\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:night_vision\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_night_vision\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:night_vision\"}"
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Potion:\"minecraft:long_night_vision\"}",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

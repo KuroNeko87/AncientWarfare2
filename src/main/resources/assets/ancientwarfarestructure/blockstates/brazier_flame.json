@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "ancientwarfarestructure:block/brazier_flame_on"
+  },
+  "lit=false": {
+   "model": "ancientwarfarestructure:block/brazier_flame_off"
+  }
+ }
+}

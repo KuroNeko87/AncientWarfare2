@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "variant=oak": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_oak"
+  },
+  "variant=spruce": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_spruce"
+  },
+  "variant=birch": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_birch"
+  },
+  "variant=jungle": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_jungle"
+  },
+  "variant=acacia": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_acacia"
+  },
+  "variant=dark_oak": {
+   "model": "ancientwarfarestructure:block/wooden_coffin_dark_oak"
+  }
+ }
+}

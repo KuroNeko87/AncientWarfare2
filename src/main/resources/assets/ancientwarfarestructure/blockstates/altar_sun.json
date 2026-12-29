@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancientwarfarestructure:block/altar_sun"
+  },
+  "facing=south": {
+   "model": "ancientwarfarestructure:block/altar_sun",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ancientwarfarestructure:block/altar_sun",
+   "y": 270
+  },
+  "facing=east": {
+   "model": "ancientwarfarestructure:block/altar_sun",
+   "y": 90
+  }
+ }
+}

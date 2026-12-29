@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "coins",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "name": "ancientwarfare:entities/soldier_elite"
+    }
+   ]
+  },
+  {
+   "name": "ghost_drops",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:gunpowder",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:looting_enchant",
+       "count": 0,
+       "limit": 3
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

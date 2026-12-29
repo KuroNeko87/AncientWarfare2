@@ -44,3 +44,17 @@ mandatory=true
 versionRange="[${mod_version}]"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="ancientwarfarenpc"
+version="${mod_version}"
+displayName="Ancient Warfare 2: NPCs"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 port by KuroNeko87"
+description='''Coins. The people of Ancient Warfare 2 follow in a later version.'''
+
+[[dependencies.ancientwarfarenpc]]
+modId="ancientwarfarestructure"
+mandatory=true
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"

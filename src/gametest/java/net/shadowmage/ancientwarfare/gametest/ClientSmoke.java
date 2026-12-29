@@ -45,6 +45,8 @@ public class ClientSmoke {
 	private static final ResourceLocation INVENTION = new ResourceLocation("ancientwarfare", "invention"), ENGINEERING = new ResourceLocation("ancientwarfare", "engineering");
 	private static boolean started;
 	private static int tick;
+	private static boolean built;
+	private static int builtAt;
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -173,7 +175,10 @@ public class ClientSmoke {
 				BuildingSmoke.reset();
 			}
 			default -> {
-				if (t > 480 && BuildingSmoke.step(mc, t - 480)) {
+				if (t > 480 && !built) {
+					built = BuildingSmoke.step(mc, t - 480);
+					builtAt = t;
+				} else if (t > 480 && FurnitureSmoke.step(mc, t - builtAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

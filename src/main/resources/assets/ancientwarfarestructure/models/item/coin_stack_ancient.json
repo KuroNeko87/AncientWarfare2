@@ -1,0 +1,53 @@
+{
+ "parent": "ancientwarfarestructure:block/coin_stack_8_coin_stack_ancient",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 0
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/8"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 1
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/16"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 2
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/24"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 3
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/32"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 4
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/40"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 5
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/48"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 6
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/56"
+  },
+  {
+   "predicate": {
+    "ancientwarfarestructure:variant": 7
+   },
+   "model": "ancientwarfarestructure:item/coin_stack_ancient/64"
+  }
+ ]
+}

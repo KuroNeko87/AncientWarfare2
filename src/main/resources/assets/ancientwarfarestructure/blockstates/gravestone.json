@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "facing=north,variant=1": {
+   "model": "ancientwarfarestructure:block/gravestone_1_1"
+  },
+  "facing=north,variant=2": {
+   "model": "ancientwarfarestructure:block/gravestone_1_2"
+  },
+  "facing=north,variant=3": {
+   "model": "ancientwarfarestructure:block/gravestone_3_3"
+  },
+  "facing=north,variant=4": {
+   "model": "ancientwarfarestructure:block/gravestone_3_4"
+  },
+  "facing=north,variant=5": {
+   "model": "ancientwarfarestructure:block/gravestone_5_5"
+  },
+  "facing=north,variant=6": {
+   "model": "ancientwarfarestructure:block/gravestone_6_6"
+  },
+  "facing=north,variant=7": {
+   "model": "ancientwarfarestructure:block/gravestone_7_7"
+  },
+  "facing=north,variant=8": {
+   "model": "ancientwarfarestructure:block/gravestone_8_8"
+  },
+  "facing=south,variant=1": {
+   "model": "ancientwarfarestructure:block/gravestone_1_1",
+   "y": 180
+  },
+  "facing=south,variant=2": {
+   "model": "ancientwarfarestructure:block/gravestone_1_2",
+   "y": 180
+  },
+  "facing=south,variant=3": {
+   "model": "ancientwarfarestructure:block/gravestone_3_3",
+   "y": 180
+  },
+  "facing=south,variant=4": {
+   "model": "ancientwarfarestructure:block/gravestone_3_4",
+   "y": 180
+  },
+  "facing=south,variant=5": {
+   "model": "ancientwarfarestructure:block/gravestone_5_5",
+   "y": 180
+  },
+  "facing=south,variant=6": {
+   "model": "ancientwarfarestructure:block/gravestone_6_6",
+   "y": 180
+  },
+  "facing=south,variant=7": {
+   "model": "ancientwarfarestructure:block/gravestone_7_7",
+   "y": 180
+  },
+  "facing=south,variant=8": {
+   "model": "ancientwarfarestructure:block/gravestone_8_8",
+   "y": 180
+  },
+  "facing=west,variant=1": {
+   "model": "ancientwarfarestructure:block/gravestone_1_1",
+   "y": 270
+  },
+  "facing=west,variant=2": {
+   "model": "ancientwarfarestructure:block/gravestone_1_2",
+   "y": 270
+  },
+  "facing=west,variant=3": {
+   "model": "ancientwarfarestructure:block/gravestone_3_3",
+   "y": 270
+  },
+  "facing=west,variant=4": {
+   "model": "ancientwarfarestructure:block/gravestone_3_4",
+   "y": 270
+  },
+  "facing=west,variant=5": {
+   "model": "ancientwarfarestructure:block/gravestone_5_5",
+   "y": 270
+  },
+  "facing=west,variant=6": {
+   "model": "ancientwarfarestructure:block/gravestone_6_6",
+   "y": 270
+  },
+  "facing=west,variant=7": {
+   "model": "ancientwarfarestructure:block/gravestone_7_7",
+   "y": 270
+  },
+  "facing=west,variant=8": {
+   "model": "ancientwarfarestructure:block/gravestone_8_8",
+   "y": 270
+  },
+  "facing=east,variant=1": {
+   "model": "ancientwarfarestructure:block/gravestone_1_1",
+   "y": 90
+  },
+  "facing=east,variant=2": {
+   "model": "ancientwarfarestructure:block/gravestone_1_2",
+   "y": 90
+  },
+  "facing=east,variant=3": {
+   "model": "ancientwarfarestructure:block/gravestone_3_3",
+   "y": 90
+  },
+  "facing=east,variant=4": {
+   "model": "ancientwarfarestructure:block/gravestone_3_4",
+   "y": 90
+  },
+  "facing=east,variant=5": {
+   "model": "ancientwarfarestructure:block/gravestone_5_5",
+   "y": 90
+  },
+  "facing=east,variant=6": {
+   "model": "ancientwarfarestructure:block/gravestone_6_6",
+   "y": 90
+  },
+  "facing=east,variant=7": {
+   "model": "ancientwarfarestructure:block/gravestone_7_7",
+   "y": 90
+  },
+  "facing=east,variant=8": {
+   "model": "ancientwarfarestructure:block/gravestone_8_8",
+   "y": 90
+  }
+ }
+}

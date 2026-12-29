@@ -1,0 +1,15 @@
+{
+  "pools": [
+    {"difficulties": ["hard"], "entries": [{"entity": "minecraft:husk"}]},
+    {"difficulties": ["peaceful", "easy", "normal"], "entries": [
+      {"entity": "minecraft:zombie", "weight": 3, "cost": 1, "faction": "undead", "equipment": {"mainhand": "minecraft:iron_sword", "head": {"item": "minecraft:iron_helmet", "drop_chance": 0}}},
+      {"entity": "minecraft:skeleton", "weight": 1, "cost": 3, "rank": "elite", "name": "Captain", "attributes": {"minecraft:generic.max_health": 40}}
+    ]}
+  ],
+  "budget": {"points": 6, "per_player": 2, "difficulty": {"easy": 1, "normal": 1}},
+  "activation": {"player_range": 6},
+  "timing": {"delay": 20},
+  "limits": {"alive": 8},
+  "spawn": {"range": 1},
+  "rearm": {"mode": "never"}
+}

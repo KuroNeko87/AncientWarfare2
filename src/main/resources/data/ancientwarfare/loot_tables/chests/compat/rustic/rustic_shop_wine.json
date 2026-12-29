@@ -1,0 +1,254 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 5
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.75f}}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.5f}}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.75f}}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.5f}}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.75f}}}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.5f}}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{CustomPotionEffects:[{ShowParticles:0b,Duration:2400,Id:1b,Amplifier:1b},{ShowParticles:0b,Duration:1200,Id:11b,Amplifier:0b},{ShowParticles:0b,Duration:200,Id:23b,Amplifier:0b}],CustomPotionColor:13041592,HideFlags:32,display:{Name:'{\"text\": \"Green Wine\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{CustomPotionEffects:[{ShowParticles:0b,Duration:2400,Id:1b,Amplifier:0b},{ShowParticles:0b,Duration:600,Id:11b,Amplifier:0b}],CustomPotionColor:16751861,HideFlags:32,display:{Name:'{\"text\": \"Rosé Wine\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{CustomPotionEffects:[{ShowParticles:0b,Duration:2400,Id:1b,Amplifier:1b},{ShowParticles:0b,Duration:1200,Id:11b,Amplifier:0b},{ShowParticles:0b,Duration:200,Id:23b,Amplifier:0b}],CustomPotionColor:5373952,HideFlags:32,display:{Name:'{\"text\": \"Red Wine\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{CustomPotionEffects:[{ShowParticles:0b,Duration:2400,Id:1b,Amplifier:1b},{ShowParticles:0b,Duration:1200,Id:11b,Amplifier:0b},{ShowParticles:0b,Duration:200,Id:23b,Amplifier:0b}],CustomPotionColor:14277081,HideFlags:32,display:{Name:'{\"text\": \"White Wine\"}'}}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{CustomPotionEffects:[{ShowParticles:0b,Duration:2400,Id:1b,Amplifier:2b},{ShowParticles:0b,Duration:600,Id:3b,Amplifier:1b},{ShowParticles:0b,Duration:10,Id:9b,Amplifier:0b},{ShowParticles:0b,Duration:1200,Id:11b,Amplifier:1b},{ShowParticles:0b,Duration:600,Id:23b,Amplifier:1b},{ShowParticles:0b,Duration:1200,Id:27b,Amplifier:1b}],CustomPotionColor:6358277,HideFlags:32,display:{Lore:['{\"text\": \"The best of the best!\"}'],Name:'{\"text\": \"Vintage Wine\"}'}}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coins",
+   "rolls": {
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"copper\"}"
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{metal:\"silver\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancientwarfarestructure:block/scissor_seat",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "ancientwarfarestructure:block/scissor_seat"
+  },
+  "facing=west": {
+   "model": "ancientwarfarestructure:block/scissor_seat",
+   "y": 90
+  },
+  "facing=east": {
+   "model": "ancientwarfarestructure:block/scissor_seat",
+   "y": 270
+  }
+ }
+}

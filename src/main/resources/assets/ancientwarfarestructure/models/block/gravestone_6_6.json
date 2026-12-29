@@ -1,0 +1,8 @@
+{
+ "parent": "ancientwarfarestructure:block/gravestone_6",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "0": "ancientwarfarestructure:block/gravestone_6",
+  "particle": "ancientwarfarestructure:block/gravestone_6"
+ }
+}

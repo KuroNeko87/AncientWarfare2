@@ -1,6 +1,28 @@
 {
-  "values": [
-    "ancientwarfare:engineering_station",
-    "ancientwarfare:research_station"
-  ]
+ "values": [
+  "ancientwarfare:engineering_station",
+  "ancientwarfare:research_station",
+  "ancientwarfarestructure:advanced_loot_chest",
+  "ancientwarfarestructure:altar_lectern",
+  "ancientwarfarestructure:altar_long_cloth",
+  "ancientwarfarestructure:altar_short_cloth",
+  "ancientwarfarestructure:bench",
+  "ancientwarfarestructure:chair",
+  "ancientwarfarestructure:decorative_flag",
+  "ancientwarfarestructure:drafting_station",
+  "ancientwarfarestructure:gibbet",
+  "ancientwarfarestructure:loot_basket",
+  "ancientwarfarestructure:protection_flag",
+  "ancientwarfarestructure:scissor_seat",
+  "ancientwarfarestructure:stake",
+  "ancientwarfarestructure:stool",
+  "ancientwarfarestructure:stretching_rack",
+  "ancientwarfarestructure:table",
+  "ancientwarfarestructure:totem_part",
+  "ancientwarfarestructure:tribal_chair",
+  "ancientwarfarestructure:tribal_stool",
+  "ancientwarfarestructure:wooden_coffin",
+  "ancientwarfarestructure:wooden_post",
+  "ancientwarfarestructure:wooden_throne"
+ ]
 }

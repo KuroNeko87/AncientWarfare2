@@ -21,6 +21,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.AABB;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
+import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -105,7 +107,9 @@ public final class BuildingPlacer {
 		if (foundation > 0) {
 			foundation(level, building, box);
 		}
+		StructureRecords.Entry record = StructureRecords.of(level).add(building.id(), box, building.faction());
 		if (undo != null) {
+			undo.record = record;
 			undo.finish(level);
 			Deque<Undo> steps = UNDO.computeIfAbsent(undoFor, u -> new ArrayDeque<>());
 			steps.push(undo);
@@ -198,6 +202,7 @@ public final class BuildingPlacer {
 		private final Map<BlockPos, Block> after = new HashMap<>();
 		private final Set<UUID> entitiesBefore = new HashSet<>();
 		private final List<UUID> spawned = new ArrayList<>();
+		private StructureRecords.Entry record;
 
 		private Undo(ServerLevel level, BoundingBox box) {
 			this.level = level;
@@ -270,6 +275,10 @@ public final class BuildingPlacer {
 					entity.discard();
 				}
 			}
+			// Guards that came out of its spawners since go with the building.
+			level.getEntities((Entity) null, AABB.of(box).inflate(32), e -> e.getPersistentData().contains(EncounterMobs.TAG)
+					&& box.isInside(net.minecraft.nbt.NbtUtils.readBlockPos(EncounterMobs.mark(e).getCompound("spawner")))).forEach(EncounterMobs::remove);
+			StructureRecords.of(level).remove(record);
 			return new int[] {restored, kept};
 		}
 	}

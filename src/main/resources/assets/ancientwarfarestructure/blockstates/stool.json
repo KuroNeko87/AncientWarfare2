@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "variant=oak": {
+   "model": "ancientwarfarestructure:block/stool_oak"
+  },
+  "variant=spruce": {
+   "model": "ancientwarfarestructure:block/stool_spruce"
+  },
+  "variant=birch": {
+   "model": "ancientwarfarestructure:block/stool_birch"
+  },
+  "variant=jungle": {
+   "model": "ancientwarfarestructure:block/stool_jungle"
+  },
+  "variant=acacia": {
+   "model": "ancientwarfarestructure:block/stool_acacia"
+  },
+  "variant=dark_oak": {
+   "model": "ancientwarfarestructure:block/stool_dark_oak"
+  }
+ }
+}

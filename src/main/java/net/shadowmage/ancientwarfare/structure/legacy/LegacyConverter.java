@@ -44,7 +44,7 @@ public final class LegacyConverter {
 			Map.entry("minecraft:tallgrass:2", "fern"));
 	private static final String[] SKULLS = {"skeleton", "wither_skeleton", "zombie", "player", "creeper", "dragon"};
 	/** World state of a creature at the moment it was scanned. */
-	private static final List<String> SCAN_LEFTOVERS = List.of("Pos", "Motion", "Dimension", "PortalCooldown", "FallDistance", "Air", "Fire", "OnGround", "UUID",
+	static final List<String> SCAN_LEFTOVERS = List.of("Pos", "Motion", "Dimension", "PortalCooldown", "FallDistance", "Air", "Fire", "OnGround", "UUID",
 			"UUIDMost", "UUIDLeast", "HurtTime", "HurtByTimestamp", "DeathTime", "UpdateBlocked", "ForgeCaps", "Leash", "Leashed", "TileX", "TileY", "TileZ",
 			"HomePosX", "HomePosY", "HomePosZ", "WorldUUIDMost", "WorldUUIDLeast");
 
@@ -58,6 +58,7 @@ public final class LegacyConverter {
 	private final Map<Integer, Converted> rules = new HashMap<>();
 	private final Map<CompoundTag, Map<CompoundTag, CompoundTag>> joined = new HashMap<>();
 	private final List<Placed> entities = new ArrayList<>();
+	private final Map<BlockPos, Converted> added = new HashMap<>();
 	final BuildingDefinition building;
 
 	public static Result convert(AwsTemplate template, ResourceLocation id, DataFixer fixer) {
@@ -81,6 +82,35 @@ public final class LegacyConverter {
 			}
 		});
 		template.entities().forEach(this::entity);
+		fillParts();
+	}
+
+	/** Totems and coffins were recorded only by their main block; the rest of them is added here, over whatever was recorded in its place. */
+	private void fillParts() {
+		Map<Integer, Map<BlockPos, CompoundTag>> large = new HashMap<>();
+		template.blocks().forEach((n, rule) -> {
+			Converted c = rules.get(n);
+			if (c != null && OwnBlocks.recordedByMainBlock(rule)) {
+				large.put(n, OwnBlocks.parts(c.state));
+			}
+		});
+		if (large.isEmpty()) {
+			return;
+		}
+		Vec3i size = template.size();
+		for (BlockPos at : BlockPos.betweenClosed(0, 0, 0, size.getX() - 1, size.getY() - 1, size.getZ() - 1)) {
+			Map<BlockPos, CompoundTag> parts = large.get((int) template.ruleAt(at.getX(), at.getY(), at.getZ()));
+			if (parts != null) {
+				parts.forEach((offset, state) -> {
+					BlockPos to = at.offset(offset);
+					if (to.getX() < 0 || to.getY() < 0 || to.getZ() < 0 || to.getX() >= size.getX() || to.getY() >= size.getY() || to.getZ() >= size.getZ()) {
+						note("part of " + state.getString("Name") + " reaches out of the template and was left out");
+					} else {
+						added.put(to, new Converted(state, null));
+					}
+				});
+			}
+		}
 	}
 
 	/** Lower-case words separated by underscores, from names such as "CovenMushroomVillage". */
@@ -110,7 +140,8 @@ public final class LegacyConverter {
 			for (int z = 0; z < size.getZ(); z++) {
 				for (int x = 0; x < size.getX(); x++) {
 					int n = template.ruleAt(corner.getX() + x, corner.getY() + y, corner.getZ() + z);
-					Converted block = rules.get(n);
+					Converted block = added.isEmpty() ? null : added.get(new BlockPos(corner.getX() + x, corner.getY() + y, corner.getZ() + z));
+					block = block == null ? rules.get(n) : block;
 					if (block == null) {
 						if (n != 0) {
 							note("block uses rule " + n + ", which is missing or unreadable");
@@ -150,6 +181,10 @@ public final class LegacyConverter {
 		CompoundTag recorded = tag.getCompound("blockState");
 		CompoundTag state = states.block(recorded);
 		String name = state.getString("Name");
+		if (OwnBlocks.handles(name)) {
+			OwnBlocks.Result own = OwnBlocks.convert(name, rule, state, states, this::items, this::note);
+			return new Converted(own.state(), own.nbt());
+		}
 		if (!name.startsWith("minecraft:")) {
 			foreign.add(name);
 			CompoundTag nbt = tag.getCompound("teData").copy();
@@ -206,7 +241,7 @@ public final class LegacyConverter {
 		return tag;
 	}
 
-	private static void clean(CompoundTag nbt) {
+	static void clean(CompoundTag nbt) {
 		for (String key : List.copyOf(nbt.getAllKeys())) {
 			String lower = key.toLowerCase(Locale.ROOT);
 			if (lower.contains("owner") || lower.contains("uuid") || Set.of("x", "y", "z", "ForgeCaps", "ForgeData").contains(key)) {
@@ -354,7 +389,7 @@ public final class LegacyConverter {
 	 * Keeps the base values of vanilla attributes under their modern names. Modifiers were rolled when the scanned creature spawned, and other
 	 * mods' attributes mean nothing without them. Done here because vanilla's rename does not run with every set of mods.
 	 */
-	private static void attributes(CompoundTag nbt) {
+	static void attributes(CompoundTag nbt) {
 		ListTag kept = new ListTag();
 		for (Tag t : nbt.getList("Attributes", Tag.TAG_COMPOUND)) {
 			String name = ((CompoundTag) t).getString("Name").replace("minecraft:", "").replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);

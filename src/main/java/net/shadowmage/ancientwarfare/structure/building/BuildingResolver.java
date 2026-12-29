@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.shadowmage.ancientwarfare.core.config.AWCompatConfig;
+import net.minecraftforge.fml.ModList;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule.Option;
@@ -25,6 +26,9 @@ import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Resolution;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
+import net.shadowmage.ancientwarfare.structure.encounter.Encounter;
+import net.shadowmage.ancientwarfare.structure.loot.LootSettings;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -38,6 +42,7 @@ import java.util.Set;
 public final class BuildingResolver {
 	/** Marks block data that came out of a 1.12.2 template of a mod whose format may have changed. Only plain items are taken from it. */
 	public static final String LEGACY = "aw_legacy";
+	private static final ResourceLocation LOOT_CHEST = new ResourceLocation("ancientwarfarestructure", "advanced_loot_chest");
 	private static final Set<String> KEEP_ON_REPLACED_ENTITY = Set.of("Rotation", "CustomName", "CustomNameVisible", "PersistenceRequired");
 
 	/** @param alternatives by position in the building: what else may stand there if the first choice cannot */
@@ -103,6 +108,14 @@ public final class BuildingResolver {
 			}
 			id = biomeBlocks.getOrDefault(id, id);
 			Map<String, String> properties = properties(state);
+			if (id.equals(LOOT_CHEST) && plainLoot(block.getCompound("nbt"))) {
+				CompoundTag chest = new CompoundTag();
+				chest.putString("LootTable", block.getCompound("nbt").getCompound("lootSettings").getString("lootTableName"));
+				BlockState vanilla = state(new ResourceLocation("chest"), properties, Map.of());
+				out.block(pos, NbtUtils.writeBlockState(vanilla), contents(chest, vanilla, true));
+				report.note("plain loot chests handed over to Lootr");
+				continue;
+			}
 			Resolution r = Replacements.resolve(ReplacementType.BLOCK, id, properties, context, pos);
 			if (r.status() == Status.KEPT) {
 				keptStates[index] = state(id, properties, Map.of());
@@ -140,6 +153,29 @@ public final class BuildingResolver {
 			}
 		}
 		return new Resolved(building, out.build(), size, alternatives, report);
+	}
+
+	/** Lootr takes over vanilla chests only, and a chest with one table and nothing else loses nothing by becoming one. */
+	private static boolean plainLoot(CompoundTag nbt) {
+		if (!AWStructureConfig.LOOTR_HANDOVER.get() || !ModList.get().isLoaded("lootr") || !nbt.getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
+			return false;
+		}
+		LootSettings loot = new LootSettings();
+		loot.read(nbt);
+		return loot.plain();
+	}
+
+	/** Says now what will come out of a spawner later. Nothing is decided here. */
+	private void spawner(CompoundTag settings) {
+		for (Encounter.Entry entry : Encounter.legacy(settings).entries()) {
+			Resolution r = Replacements.resolve(ReplacementType.ENTITY, entry.entity(), Map.of(), context, null);
+			switch (r.status()) {
+				case KEPT -> {}
+				case PENDING -> report.note("spawner waits for " + entry.entity());
+				case UNRESOLVED -> report.note("spawner stays empty: no rule covers " + entry.entity());
+				default -> report.note("spawner of " + entry.entity() + (r.empty() ? " stays empty by its rule" : " brings something else"));
+			}
+		}
 	}
 
 	private static int cell(BlockPos pos, Vec3i size) {
@@ -264,6 +300,9 @@ public final class BuildingResolver {
 		if (sameBlock && !nbt.getBoolean(LEGACY)) {
 			CompoundTag copy = nbt.copy();
 			walk(copy);
+			if (copy.contains("spawnerSettings")) {
+				spawner(copy.getCompound("spawnerSettings"));
+			}
 			return copy;
 		}
 		String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();

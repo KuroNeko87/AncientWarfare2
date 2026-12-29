@@ -1,0 +1,13 @@
+{
+ "parent": "minecraft:block/cube",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "ancientwarfarestructure:block/orc_totem_front_2",
+  "down": "ancientwarfarestructure:block/totem_bottom",
+  "up": "ancientwarfarestructure:block/totem_top_2",
+  "north": "ancientwarfarestructure:block/orc_totem_front_2",
+  "west": "ancientwarfarestructure:block/totem_side_2",
+  "south": "ancientwarfarestructure:block/orc_totem_front_2",
+  "east": "ancientwarfarestructure:block/totem_side_2"
+ }
+}
