@@ -13,6 +13,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, check=True).stdout.strip()
 sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 if git("status", "--porcelain"): sys.exit("There are uncommitted changes.")
+built = git("log", "-1", "--format=%H", "--", "src/main", "media", "build.gradle", "gradle.properties")
 head, branch = git("rev-parse", "HEAD"), git("rev-parse", "--abbrev-ref", "HEAD")
 try: remote = git("ls-remote", "origin", f"refs/heads/{branch}").split()[0]
 except Exception: remote = "not reachable"
@@ -87,7 +88,8 @@ This folder is never changed. A newer state comes as a new folder beside it.
 | Made | {stamp} |
 | Version | {version} |
 | Branch | `{branch}` |
-| Source, documents and tested build | `{head}` |
+| Source and documents | `{head}` |
+| Last change to the mod, which is what the jar contains and the tests ran on | `{built}` |
 | The same branch on GitHub | `{remote}`{"" if remote == head else " **(different)**"} |
 | Jar | `{pathlib.Path(jar).name}`, SHA-256 `{sha(jar)}` |
 | Split files | {", ".join(f"`{n}` in {c} parts" for n, (c, _) in split.items()) or "none"} |
