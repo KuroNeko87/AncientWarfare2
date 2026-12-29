@@ -160,7 +160,7 @@ public class BuildingGameTests {
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), c).status() == Status.FALLBACK, "fallback not used");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:empty"), c).status() == Status.REMOVED, "removal not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:unknown"), c).status() == Status.UNRESOLVED, "unknown block not reported");
-		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarestructure:gate_proxy"), c).status() == Status.PENDING, "unported AW block not reported as such");
+		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarestructure:statue"), c).status() == Status.PENDING, "unported AW block not reported as such");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:bat")), "plain rule");
 		ReplacementContext coven = new ReplacementContext(0, BlockPos.ZERO, null, "", "coven", 0, null, null, "");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:axolotl")), "faction rule with higher priority");
@@ -176,6 +176,12 @@ public class BuildingGameTests {
 			AWCompatConfig.OVERRIDES.set(List.of("block awtest:gone=minecraft:diamond_block"));
 			check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), ReplacementContext.NONE).id().equals(rl("minecraft:diamond_block")), "override ignored");
 			AWCompatConfig.OVERRIDES.set(List.of());
+			AWCompatConfig.WEIGHTS.set(List.of("minecraft:poppy=0", "awtest:flower>minecraft:cornflower=0", "other:rule>minecraft:allium=0"));
+			Set<ResourceLocation> seen = new HashSet<>();
+			for (int i = 0; i < 40; i++) {
+				seen.add(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:flower"), Map.of(), new ReplacementContext(i, BlockPos.ZERO, null, "", "", 0, null, null, ""), BlockPos.ZERO).id());
+			}
+			check(seen.equals(Set.of(rl("minecraft:allium"))), "weight 0 was still chosen: " + seen);
 			CompoundTag raw = new TemplateBuilder(new Vec3i(1, 1, 1)).build();
 			TemplateBuilder missing = new TemplateBuilder(new Vec3i(1, 1, 1));
 			missing.block(BlockPos.ZERO, state("awtest:unknown"), null);
@@ -193,6 +199,7 @@ public class BuildingGameTests {
 		}
 		finally {
 			AWCompatConfig.OVERRIDES.set(List.of());
+			AWCompatConfig.WEIGHTS.set(AWCompatConfig.WEIGHTS.getDefault());
 			AWCompatConfig.MODE.set(AWCompatConfig.Mode.FALLBACK);
 		}
 		h.succeed();

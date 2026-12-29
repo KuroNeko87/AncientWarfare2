@@ -4,7 +4,7 @@
 usage: convert_structure_assets.py <1.12.2 checkout> <port checkout>
 Unknown textures or models abort the run; nothing is ever dropped silently.
 """
-import itertools, json, pathlib, shutil, sys
+import itertools, json, pathlib, re, shutil, sys, zipfile
 
 old = pathlib.Path(sys.argv[1]) / "src/main/resources/assets"
 out = pathlib.Path(sys.argv[2]) / "src/main/resources/assets/ancientwarfarestructure"
@@ -105,7 +105,7 @@ for d in ("models/block", "models/item", "blockstates", "textures/block"):
     p = out / d
     if p.exists():
         for f in p.rglob("*"):
-            if f.is_file() and "building_marker" not in f.name and f.stem not in ("structure_scanner", "structure_builder"): f.unlink()
+            if f.is_file() and "building_marker" not in f.name and not f.stem.startswith("builder_") and f.stem not in ("structure_scanner", "structure_builder", "structure_builder_ticked"): f.unlink()
 write("models/block/empty.json", {"textures": {"particle": "minecraft:block/oak_planks"}})
 
 def resolve(j, state):
@@ -217,12 +217,38 @@ for a, b in (("textures/model/structure", "textures/entity/coffin"), ("textures/
     for f in (src / a).glob("*.png"): shutil.copyfile(f, out / b / f.name)
 
 sounds = json.loads((old / "ancientwarfarestructure/sounds.json").read_text("utf-8")); kept = {}
-for n in "protection_flag_claim coffin_opens stone_coffin_opens sandstone_sarcophagus_opens prismarine_coffin_opens demonic_coffin_opens urn_break coin_stack_break coin_stack_interact".split():
+for n in "protection_flag_claim coffin_opens stone_coffin_opens sandstone_sarcophagus_opens prismarine_coffin_opens demonic_coffin_opens urn_break coin_stack_break coin_stack_interact iron_gate iron_gate_break wooden_gate wooden_gate_break".split():
     entries = [e if isinstance(e, str) else e["name"] for e in sounds[n]["sounds"]]; kept[n] = {"sounds": entries}
     for e in entries:
         f = old / "ancientwarfarestructure/sounds" / f"{e.split(':')[1]}.ogg"; (out / "sounds").mkdir(exist_ok=True)
         shutil.copyfile(f, out / "sounds" / f.name)
+
+# The sounds of places, under the names the templates use. Only those a template plays, and in one archive like the voices of the people.
+wanted = set()
+for f in (src / "template").rglob("*.aws"):
+    for m in re.finditer(r'ancientwarfarestructure:structures/([a-z0-9_]+)"', f.read_text("latin-1")): wanted.add(m[1])
+files = {}
+for n in sorted(wanted):
+    if n not in sounds: print("no sound", n); continue
+    entries = [e if isinstance(e, str) else e["name"] for e in sounds[n]["sounds"]]
+    kept["structures/" + n] = {"sounds": [{"name": e, "stream": True} for e in entries]}
+    for e in entries: files[f"assets/ancientwarfarestructure/sounds/{e.split(':')[1]}.ogg"] = old / "ancientwarfarestructure/sounds" / f"{e.split(':')[1]}.ogg"
+with zipfile.ZipFile(pathlib.Path(sys.argv[2]) / "media/structure_sounds.zip", "w", zipfile.ZIP_STORED) as z:
+    for n in sorted(files): z.writestr(zipfile.ZipInfo(n, (2020, 1, 1, 0, 0, 0)), files[n].read_bytes())
 write("sounds.json", kept)
+
+# gates and the construction site
+(out / "textures/entity/gate").mkdir(parents=True, exist_ok=True); (out / "textures/item").mkdir(parents=True, exist_ok=True)
+for f in (src / "textures/model/structure/gate").glob("*.png"): shutil.copyfile(f, out / "textures/entity/gate" / f.name)
+for new, was in {"vertical_wooden": "wood_basic", "vertical_iron": "iron_basic", "single_wood": "wood_single", "single_iron": "iron_single", "double_wood": "wood_double", "double_iron": "iron_double", "drawbridge": "wood_rotating"}.items():
+    shutil.copyfile(src / f"textures/items/structure/gates/gate_{was}.png", out / f"textures/item/gate_{new}.png")
+    write(f"models/item/gate_{new}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/gate_{new}"}})
+for t in ("top", "bottom", "side"): shutil.copyfile(src / f"textures/blocks/structure/builder_{t}.png", out / f"textures/block/builder_{t}.png")
+write("models/block/structure_builder_ticked.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {k: f"{NS}:block/builder_{k}" for k in ("top", "bottom", "side")}})
+write("models/block/sound_block.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "minecraft:block/note_block"}})
+for n in ("structure_builder_ticked", "sound_block"):
+    write(f"blockstates/{n}.json", {"variants": {"": {"model": f"{NS}:block/{n}"}}}); write(f"models/item/{n}.json", {"parent": f"{NS}:block/{n}"})
+write("blockstates/gate_proxy.json", {"variants": {"": {"model": f"{NS}:block/empty"}}})
 
 npc = out.parent / "ancientwarfarenpc"
 (npc / "textures/item").mkdir(parents=True, exist_ok=True); shutil.copyfile(src / "textures/items/npc/coin.png", npc / "textures/item/coin.png")

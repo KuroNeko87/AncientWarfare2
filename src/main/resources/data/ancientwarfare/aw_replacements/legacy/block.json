@@ -835,7 +835,7 @@
           "id": "pamhc2trees:pamdragonfruit"
         }
       ],
-      "fallback": "minecraft:air"
+      "fallback": "minecraft:spore_blossom"
     },
     {
       "original": "harvestcraft:pamcashew",
@@ -845,7 +845,7 @@
           "id": "pamhc2trees:pamcashew"
         }
       ],
-      "fallback": "minecraft:air"
+      "fallback": "minecraft:hanging_roots"
     },
     {
       "original": "harvestcraft:pammaple",

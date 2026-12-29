@@ -13,6 +13,9 @@ sourceSets {
     gametest {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        // The example datapacks are tested like everything else.
+        ['aw_watchtower', 'aw_faction_farm', 'aw_settlement'].each { resources.srcDir "examples/$it" }
+        resources.exclude 'pack.mcmeta'
     }
     // Entry point for running those tests in a finished server, see gametestJar.
     testmod { compileClasspath += sourceSets.gametest.output + sourceSets.gametest.compileClasspath }
@@ -66,6 +69,7 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties props
     filesMatching('META-INF/mods.toml') { expand props }
     from(zipTree('media/npc_media.zip')) // skins and voices, see tools/convert_npc_data.py
+    from(zipTree('media/structure_sounds.zip')) // sounds of places, see tools/convert_structure_assets.py
 }
 
 tasks.named('jar', Jar).configure {

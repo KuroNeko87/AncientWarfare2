@@ -1,0 +1,46 @@
+{
+  "comment": "Only in the dark, at most every third night, and only while somebody is around to help.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.soldier",
+          "faction": "brigand",
+          "weight": 3,
+          "cost": 1
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.archer",
+          "faction": "brigand",
+          "weight": 1,
+          "cost": 2
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "points": 3,
+    "per_player": 2,
+    "difficulty": {
+      "easy": 0.7,
+      "hard": 1.4
+    }
+  },
+  "activation": {
+    "player_range": 24,
+    "max_light": 7
+  },
+  "limits": {
+    "alive": 8
+  },
+  "spawn": {
+    "range": 5
+  },
+  "rearm": {
+    "mode": "cooldown",
+    "cooldown": 72000
+  },
+  "reward": {
+    "experience": 25
+  }
+}

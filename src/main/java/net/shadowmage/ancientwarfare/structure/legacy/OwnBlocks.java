@@ -53,7 +53,22 @@ final class OwnBlocks {
 		if (Set.of("coffin", "totemPart").contains(rule.plugin()) && !tag.getBoolean("mainBlock")) {
 			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
 		}
+		if (block.equals("gate_proxy")) { // the gate brings its own
+			return new Result(LegacyStates.state("minecraft:air", Map.of()), null);
+		}
 		switch (block) {
+			case "sound_block" -> {
+				nbt = new CompoundTag();
+				nbt.put("tuneData", data.getCompound("tuneData").copy());
+				if (!data.getString("block").isEmpty()) {
+					CompoundTag item = new CompoundTag();
+					item.putString("id", data.getString("block"));
+					item.putByte("Count", (byte) 1);
+					item.putShort("Damage", (short) data.getInt("meta"));
+					String now = states.item(item).getString("id"); // full blocks have the same id as their items
+					nbt.put("disguise", LegacyStates.state(BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(now)) ? now : "minecraft:stone", Map.of()));
+				}
+			}
 			case "advanced_spawner" -> {
 				CompoundTag settings = data.getCompound("spawnerSettings");
 				spawner(settings, states, items);
@@ -102,7 +117,7 @@ final class OwnBlocks {
 		}
 		if (nbt != null) {
 			nbt.putString("id", NAMESPACE + switch (block) {
-				case "advanced_spawner", "advanced_loot_chest" -> block + "_tile";
+				case "advanced_spawner", "advanced_loot_chest", "sound_block" -> block + "_tile";
 				case "loot_basket" -> block;
 				case "urn", "gravestone", "wooden_coffin", "stone_coffin" -> "urn_tile";
 				case "decorative_flag", "protection_flag" -> "decorative_flag_tile";

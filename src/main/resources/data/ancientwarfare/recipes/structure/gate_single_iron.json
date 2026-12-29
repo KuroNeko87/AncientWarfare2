@@ -1,0 +1,24 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "SSS",
+    "PPP",
+    "SRS"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:ingots/iron"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
+  },
+  "result": {
+    "item": "ancientwarfarestructure:gate_single_iron",
+    "count": 1
+  }
+}

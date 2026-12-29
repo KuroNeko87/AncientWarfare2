@@ -117,7 +117,7 @@ public class Replacements extends SimpleJsonResourceReloadListener {
 			if ((present && !rule.whenPresent()) || !rule.matches(id, properties) || !rule.when().test(context)) {
 				continue;
 			}
-			List<Option> usable = new ArrayList<>(rule.options().stream().filter(o -> available(type, o)).toList());
+			List<Option> usable = new ArrayList<>(rule.options().stream().filter(o -> available(type, o) && AWCompatConfig.weight(id, o) > 0).toList());
 			boolean hasFallback = rule.fallback() != null && available(type, rule.fallback());
 			if (usable.isEmpty()) {
 				if (rule.fallback() == null) {
@@ -128,7 +128,7 @@ public class Replacements extends SimpleJsonResourceReloadListener {
 				}
 				continue;
 			}
-			Option chosen = rule.pickFirst() ? usable.get(0) : weighted(usable, random(context, type, id, rule.perBlock() ? at : null));
+			Option chosen = rule.pickFirst() ? usable.get(0) : weighted(id, usable, random(context, type, id, rule.perBlock() ? at : null));
 			usable.remove(chosen);
 			if (hasFallback) {
 				usable.add(rule.fallback());
@@ -153,10 +153,10 @@ public class Replacements extends SimpleJsonResourceReloadListener {
 		return RandomSource.create(seed ^ (seed >>> 32));
 	}
 
-	private static Option weighted(List<Option> options, RandomSource random) {
-		int left = random.nextInt(options.stream().mapToInt(Option::weight).sum());
+	private static Option weighted(ResourceLocation original, List<Option> options, RandomSource random) {
+		int left = random.nextInt(options.stream().mapToInt(o -> AWCompatConfig.weight(original, o)).sum());
 		for (Option option : options) {
-			left -= option.weight();
+			left -= AWCompatConfig.weight(original, option);
 			if (left < 0) {
 				return option;
 			}

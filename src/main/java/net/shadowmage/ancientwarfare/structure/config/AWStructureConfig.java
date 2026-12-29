@@ -1,7 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.shadowmage.ancientwarfare.structure.gate.GateType;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +13,13 @@ public final class AWStructureConfig {
 	public static final ForgeConfigSpec.IntValue MAX_VOLUME;
 	public static final ForgeConfigSpec.IntValue PERMISSION_LEVEL;
 	public static final ForgeConfigSpec.IntValue BLOCKS_PER_TICK;
+	public static final ForgeConfigSpec.IntValue INSTANT_VOLUME;
+	public static final ForgeConfigSpec.IntValue GATE_SIZE;
+	public static final ForgeConfigSpec.BooleanValue GATE_GUARDS;
+	public static final Map<GateType, ForgeConfigSpec.IntValue> GATE_HEALTH = new EnumMap<>(GateType.class);
+	public static final ForgeConfigSpec.IntValue SITE_INTERVAL;
+	public static final ForgeConfigSpec.BooleanValue SITE_FREE;
+	public static final ForgeConfigSpec.BooleanValue SITE_CLEARS;
 	public static final ForgeConfigSpec.IntValue SPAWNER_INTERVAL;
 	public static final ForgeConfigSpec.IntValue SPAWNER_CHECKS;
 	public static final ForgeConfigSpec.IntValue SPAWNER_SPAWNS;
@@ -37,6 +46,20 @@ public final class AWStructureConfig {
 				.defineInRange("max_volume", 4_000_000, 1, 64_000_000);
 		PERMISSION_LEVEL = b.comment("Operator level needed to record, export, preview, place and undo buildings.").defineInRange("permission_level", 2, 1, 4);
 		BLOCKS_PER_TICK = b.comment("Blocks placed per tick while a large building goes up. Lower it if the server lags during placement.").defineInRange("blocks_per_tick", 4096, 16, 1_000_000);
+		INSTANT_VOLUME = b.comment("Buildings up to this many blocks (width x height x depth) are placed at once and can be undone. Larger ones go up over time.").defineInRange("instant_volume", 250_000, 0, 4_000_000);
+		b.pop();
+		b.comment("Gates").push("gates");
+		GATE_SIZE = b.comment("Longest side of a gate that players may place.").defineInRange("max_size", 21, 1, 64);
+		GATE_GUARDS = b.comment("People of a faction open their own gates when they walk up to them, and close them behind them. Drawbridges only move for players and redstone.").define("guards_open_gates", true);
+		b.push("health");
+		for (GateType type : GateType.values()) {
+			GATE_HEALTH.put(type, b.defineInRange(type.key(), 80, 1, 100_000));
+		}
+		b.pop(2);
+		b.comment("Building in survival, with materials.").push("construction");
+		SITE_INTERVAL = b.comment("Ticks between two blocks of a construction site.").defineInRange("ticks_per_block", 5, 1, 1200);
+		SITE_FREE = b.comment("Construction sites need no materials.").define("free", false);
+		SITE_CLEARS = b.comment("Construction sites dig away what is in the way. What they dig up drops. Off: they wait until a player has cleared the place.").define("clear_ground", true);
 		b.pop();
 		b.comment("Advanced spawners. The defaults repeat 1.12.2.").push("spawners");
 		SPAWNER_INTERVAL = b.comment("Ticks between searches for spawners near players.").defineInRange("search_interval", 5, 1, 100);

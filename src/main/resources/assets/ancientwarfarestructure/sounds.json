@@ -44,5 +44,1506 @@
   "sounds": [
    "ancientwarfarestructure:coinstack_interact"
   ]
+ },
+ "iron_gate": {
+  "sounds": [
+   "ancientwarfarestructure:iron_gate"
+  ]
+ },
+ "iron_gate_break": {
+  "sounds": [
+   "ancientwarfarestructure:iron_gate_break"
+  ]
+ },
+ "wooden_gate": {
+  "sounds": [
+   "ancientwarfarestructure:wooden_gate"
+  ]
+ },
+ "wooden_gate_break": {
+  "sounds": [
+   "ancientwarfarestructure:wooden_gate_break_1",
+   "ancientwarfarestructure:wooden_gate_break_2"
+  ]
+ },
+ "structures/barbarian_drums_cautious": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/barbarian_drums_cautious",
+    "stream": true
+   }
+  ]
+ },
+ "structures/barbarian_drums_distant": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/barbarian_drums_distant",
+    "stream": true
+   }
+  ]
+ },
+ "structures/barbarian_drums_slow_short": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/barbarian_drums_slow_short",
+    "stream": true
+   }
+  ]
+ },
+ "structures/barbarian_drums_warning": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/barbarian_drums_warning",
+    "stream": true
+   }
+  ]
+ },
+ "structures/barracks_ambiance": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/barracks_ambiance",
+    "stream": true
+   }
+  ]
+ },
+ "structures/clock_grandfather_chimes": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/clock_grandfather_chimes",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_chittering": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_chittering",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_crypt_voice_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_crypt_voice_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_crypt_voice_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_crypt_voice_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_crypt_voice_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_crypt_voice_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_droning_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_droning_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_droning_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_droning_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_evil_girl": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_evil_girl",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_ghostly_breath": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_ghostly_breath",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_ghostly_whisper": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_ghostly_whisper",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_knock_knock": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_knock_knock",
+    "stream": true
+   }
+  ]
+ },
+ "structures/creepy_spooky_ravens": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/creepy_spooky_ravens",
+    "stream": true
+   }
+  ]
+ },
+ "structures/cthulhu": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/cthulhu",
+    "stream": true
+   }
+  ]
+ },
+ "structures/cthulhu_background_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/cthulhu_background_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/cthulhu_background_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/cthulhu_background_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/cthulhu_background_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/cthulhu_background_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_cashinhand": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_cashinhand",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_cowboy": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_cowboy",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_dontbeaplonker": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_dontbeaplonker",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_dozytwonk": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_dozytwonk",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_gonnabecushty": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_gonnabecushty",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_keepyourmitsoff": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_keepyourmitsoff",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_millionares": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_millionares",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_moneyforoldrope": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_moneyforoldrope",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_ohshutupyoutart": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_ohshutupyoutart",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_packitin": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_packitin",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_plonker": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_plonker",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_youdipstick": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_youdipstick",
+    "stream": true
+   }
+  ]
+ },
+ "structures/del_youpranny": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/del_youpranny",
+    "stream": true
+   }
+  ]
+ },
+ "structures/empire_church_bell": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/empire_church_bell",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_ambience_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_ambience_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_ambience_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_ambience_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_boogiemancackle": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_boogiemancackle",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_dark_prayer": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_dark_prayer",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_demonichaunting1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_demonichaunting1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_demonichaunting2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_demonichaunting2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_demonichaunting3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_demonichaunting3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_demonichaunting4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_demonichaunting4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/evil_getout": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/evil_getout",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gong_large": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gong_large",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_5": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_5",
+    "stream": true
+   }
+  ]
+ },
+ "structures/gongs_6": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/gongs_6",
+    "stream": true
+   }
+  ]
+ },
+ "structures/guardians_church_choir": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/guardians_church_choir",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_entry_ambience": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_entry_ambience",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_tree_rustling_leaves": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_tree_rustling_leaves",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_wind_in_trees_01": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_wind_in_trees_01",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_wind_in_trees_02": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_wind_in_trees_02",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_wind_in_trees_03": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_wind_in_trees_03",
+    "stream": true
+   }
+  ]
+ },
+ "structures/haunted_graveyard_wind_in_trees_04": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/haunted_graveyard_wind_in_trees_04",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_5": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_5",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_6": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_6",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_7": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_7",
+    "stream": true
+   }
+  ]
+ },
+ "structures/horn_8": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/horn_8",
+    "stream": true
+   }
+  ]
+ },
+ "structures/jungle_drums_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/jungle_drums_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/jungle_drums_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/jungle_drums_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/location_sigh_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/location_sigh_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/magical_appearance": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/magical_appearance",
+    "stream": true
+   }
+  ]
+ },
+ "structures/market_generic": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/market_generic",
+    "stream": true
+   }
+  ]
+ },
+ "structures/market_generic_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/market_generic_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/myth_boldpredictions": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/myth_boldpredictions",
+    "stream": true
+   }
+  ]
+ },
+ "structures/myth_pithhelmet": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/myth_pithhelmet",
+    "stream": true
+   }
+  ]
+ },
+ "structures/mythbusters_eyebrow": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/mythbusters_eyebrow",
+    "stream": true
+   }
+  ]
+ },
+ "structures/mythbusters_quack": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/mythbusters_quack",
+    "stream": true
+   }
+  ]
+ },
+ "structures/mythbusters_theresyourproblem": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/mythbusters_theresyourproblem",
+    "stream": true
+   }
+  ]
+ },
+ "structures/nogg_church_bells": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/nogg_church_bells",
+    "stream": true
+   }
+  ]
+ },
+ "structures/nogg_clock_tower": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/nogg_clock_tower",
+    "stream": true
+   }
+  ]
+ },
+ "structures/pirate_pugwash": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/pirate_pugwash",
+    "stream": true
+   }
+  ]
+ },
+ "structures/religious_church_bells_12": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/religious_church_bells_12",
+    "stream": true
+   }
+  ]
+ },
+ "structures/sarkonid_music": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/sarkonid_music",
+    "stream": true
+   }
+  ]
+ },
+ "structures/undead_ambience": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/undead_ambience",
+    "stream": true
+   }
+  ]
+ },
+ "structures/undead_haunting": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/undead_haunting",
+    "stream": true
+   }
+  ]
+ },
+ "structures/undead_spooky": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/undead_spooky",
+    "stream": true
+   }
+  ]
+ },
+ "structures/undead_vampire_evil_laugh": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/undead_vampire_evil_laugh",
+    "stream": true
+   }
+  ]
+ },
+ "structures/undead_whispering_voices": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/undead_whispering_voices",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_castle_organ_short": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_castle_organ_short",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_crypt": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_crypt",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_ghostly_voices": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_ghostly_voices",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_organmusic": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_organmusic",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_watcher": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_watcher",
+    "stream": true
+   }
+  ]
+ },
+ "structures/vampire_whispers": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/vampire_whispers",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_carpenter_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_carpenter_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_carpenter_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_carpenter_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_carpenter_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_carpenter_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_carpenter_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_carpenter_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_carpenter_5": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_carpenter_5",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_farm_ambience_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_farm_ambience_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_general_ambience_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_general_ambience_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_general_ambience_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_general_ambience_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_lumberjack_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_lumberjack_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_lumberjack_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_lumberjack_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_market_general_background_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_market_general_background_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_pigeons_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_pigeons_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_pigeons_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_pigeons_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_pigeons_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_pigeons_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_tavern_ambient_loop": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_tavern_ambient_loop",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_water_mill_wheel_turning": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_water_mill_wheel_turning",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_weavers_loom": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_weavers_loom",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_well_crank": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_well_crank",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_windmill": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_windmill",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_windmill_interior": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_windmill_interior",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_windmill_sails_turning_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_windmill_sails_turning_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/village_windmill_sails_turning_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/village_windmill_sails_turning_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_10": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_10",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_5": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_5",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_6": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_6",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_7": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_7",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_8": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_8",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_9": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_9",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_erupts_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_erupts_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_erupts_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_erupts_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_erupts_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_erupts_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_erupts_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_erupts_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_explosion": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_explosion",
+    "stream": true
+   }
+  ]
+ },
+ "structures/volcano_rumble": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/volcano_rumble",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_2_cackle": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_2_cackle",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_2_hungry": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_2_hungry",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_2_laugh_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_2_laugh_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_2_oooh": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_2_oooh",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_5_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_5_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_5_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_5_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_5_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_5_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_bubbling_cauldron_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_bubbling_cauldron_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_bubbling_cauldron_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_bubbling_cauldron_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_bubbling_cauldron_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_bubbling_cauldron_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_bubbling_cauldron_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_bubbling_cauldron_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_bugs": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_bugs",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_cat_screeching": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_cat_screeching",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_crow_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_crow_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_crow_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_crow_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_mad_laugh": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_mad_laugh",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_rats_squeak_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_rats_squeak_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_rats_squeak_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_rats_squeak_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_rats_squeak_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_rats_squeak_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_toad_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_toad_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witch_house_toad_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witch_house_toad_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witchbane_church_entry": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witchbane_church_entry",
+    "stream": true
+   }
+  ]
+ },
+ "structures/witchbane_nuns_chant": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/witchbane_nuns_chant",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_explosion_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_explosion_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_1": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_1",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_10": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_10",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_11": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_11",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_12": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_12",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_3": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_3",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_4": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_4",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_5": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_5",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_6": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_6",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_7": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_7",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_8": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_8",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizard_tower_9": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizard_tower_9",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_13": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_13",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_14": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_14",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_15": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_15",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_16": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_16",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_17": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_17",
+    "stream": true
+   }
+  ]
+ },
+ "structures/wizards_tower_18": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/wizards_tower_18",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_long_drum_beat": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_long_drum_beat",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_pyramid_drums": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_pyramid_drums",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_temple_flute": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_temple_flute",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_town_drums": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_town_drums",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_town_flutes": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_town_flutes",
+    "stream": true
+   }
+  ]
+ },
+ "structures/xoltec_town_long": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/xoltec_town_long",
+    "stream": true
+   }
+  ]
+ },
+ "structures/yo_way_yo": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/yo_way_yo",
+    "stream": true
+   }
+  ]
+ },
+ "structures/zimba_drums_2": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/zimba_drums_2",
+    "stream": true
+   }
+  ]
+ },
+ "structures/zimba_village_dance": {
+  "sounds": [
+   {
+    "name": "ancientwarfarestructure:structures/zimba_village_dance",
+    "stream": true
+   }
+  ]
  }
 }

@@ -1,0 +1,38 @@
+{
+  "template": "aw_faction_farm:farm",
+  "title": "Hobbit Farm",
+  "author": "Ancient Warfare 2",
+  "category": "civil",
+  "faction": "hobbit",
+  "tier": 0,
+  "construction": {
+    "enabled": true
+  },
+  "foundation": {
+    "depth": 6
+  },
+  "biome_palettes": [
+    {
+      "biomes": [
+        "#minecraft:is_taiga",
+        "minecraft:snowy_plains"
+      ],
+      "blocks": {
+        "minecraft:oak_planks": "minecraft:spruce_planks",
+        "minecraft:oak_stairs": "minecraft:spruce_stairs",
+        "minecraft:oak_slab": "minecraft:spruce_slab",
+        "minecraft:oak_log": "minecraft:spruce_log",
+        "minecraft:oak_fence": "minecraft:spruce_fence",
+        "minecraft:oak_door": "minecraft:spruce_door"
+      }
+    }
+  ],
+  "entrance": {
+    "pos": [
+      5,
+      1,
+      20
+    ],
+    "facing": "south"
+  }
+}

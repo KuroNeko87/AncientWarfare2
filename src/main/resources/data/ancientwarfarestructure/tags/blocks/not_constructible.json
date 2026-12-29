@@ -1,0 +1,26 @@
+{
+ "values": [
+  "minecraft:spawner",
+  "minecraft:bedrock",
+  "minecraft:barrier",
+  "minecraft:light",
+  "minecraft:command_block",
+  "minecraft:chain_command_block",
+  "minecraft:repeating_command_block",
+  "minecraft:structure_block",
+  "minecraft:structure_void",
+  "minecraft:jigsaw",
+  "minecraft:end_portal",
+  "minecraft:end_portal_frame",
+  "minecraft:end_gateway",
+  "minecraft:nether_portal",
+  "minecraft:reinforced_deepslate",
+  "minecraft:suspicious_sand",
+  "minecraft:suspicious_gravel",
+  "ancientwarfarestructure:advanced_spawner",
+  "ancientwarfarestructure:building_marker",
+  "ancientwarfarestructure:structure_builder_ticked",
+  "ancientwarfarestructure:advanced_loot_chest",
+  "ancientwarfarestructure:loot_basket"
+ ]
+}

@@ -16,20 +16,26 @@ import net.minecraft.commands.arguments.TemplateMirrorArgument;
 import net.minecraft.commands.arguments.TemplateRotationArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
+import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
 import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
 import net.shadowmage.ancientwarfare.structure.building.BuildingExporter;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.BuildingResolver;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
 import net.shadowmage.ancientwarfare.structure.building.Materials;
+import net.shadowmage.ancientwarfare.structure.building.PlacementReport;
+import net.shadowmage.ancientwarfare.structure.building.Survey;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.item.StructureScannerItem;
 import net.shadowmage.ancientwarfare.structure.legacy.BulkConverter;
@@ -61,6 +67,7 @@ public final class StructureCommand {
 								.then(Commands.argument("mirror", TemplateMirrorArgument.templateMirror())
 										.executes(c -> place(c, TemplateRotationArgument.getRotation(c, "rotation"), TemplateMirrorArgument.getMirror(c, "mirror"))))))))
 				.then(Commands.literal("preview").then(id().then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(StructureCommand::preview))))
+				.then(Commands.literal("jobs").executes(StructureCommand::jobs).then(Commands.literal("cancel").executes(StructureCommand::cancel)))
 				.then(Commands.literal("undo").executes(StructureCommand::undo))
 				.then(Commands.literal("export").executes(StructureCommand::export))
 				.then(Commands.literal("convert").requires(s -> s.hasPermission(4)).then(Commands.argument("namespace", StringArgumentType.word())
@@ -112,12 +119,16 @@ public final class StructureCommand {
 	}
 
 	private static int materials(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-		BuildingResolver.Resolved resolved = resolve(c, BlockPos.containing(c.getSource().getPosition()));
-		Materials materials = Materials.of(resolved.nbt(), c.getSource().registryAccess());
-		materials.items().entrySet().stream().limit(40).forEach(e -> say(c, Component.literal("  " + e.getValue() + " ").append(new ItemStack(e.getKey()).getHoverName())));
-		materials.unknown().forEach((block, n) -> say(c, Component.translatable("commands.ancientwarfarestructure.no_item", n, block)));
-		say(c, Component.translatable("commands.ancientwarfarestructure.materials." + (materials.payable() ? "payable" : "unpayable")));
-		return materials.items().size();
+		try {
+			Materials materials = Survey.of(c.getSource().getLevel(), building(c), BlockPos.containing(c.getSource().getPosition())).materials();
+			materials.items().entrySet().stream().limit(40).forEach(e -> say(c, Component.literal("  " + e.getValue() + " ").append(new ItemStack(e.getKey()).getHoverName())));
+			materials.unknown().forEach((block, n) -> say(c, Component.translatable("commands.ancientwarfarestructure.no_item", n, block)));
+			say(c, Component.translatable("commands.ancientwarfarestructure.materials." + (materials.payable() ? "payable" : "unpayable")));
+			return materials.items().size();
+		}
+		catch (IOException e) {
+			throw FAILED.create(e.getMessage());
+		}
 	}
 
 	private static UUID who(CommandContext<CommandSourceStack> c) {
@@ -127,24 +138,47 @@ public final class StructureCommand {
 
 	private static int place(CommandContext<CommandSourceStack> c, Rotation rotation, Mirror mirror) throws CommandSyntaxException {
 		BlockPos at = BlockPosArgument.getLoadedBlockPos(c, "pos");
-		BuildingResolver.Resolved resolved = resolve(c, at);
-		if (resolved.refusal() != null) {
-			resolved.report().chat(20).forEach(line -> say(c, line));
-			c.getSource().sendFailure(Component.translatable("message.ancientwarfarestructure.refused." + resolved.refusal(), resolved.report().count(Status.UNRESOLVED)));
-			return 0;
-		}
+		ServerLevel level = c.getSource().getLevel();
+		BuildingDefinition building = building(c);
 		BuildingPlacer.Spot spot = new BuildingPlacer.Spot(at, rotation, mirror);
-		long volume = (long) resolved.size().getX() * resolved.size().getY() * resolved.size().getZ();
-		if (volume > AWStructureConfig.MAX_VOLUME.get()) {
-			throw FAILED.create(Component.translatable("message.ancientwarfarestructure.export.too_big", volume, AWStructureConfig.MAX_VOLUME.get()).getString());
+		try {
+			Vec3i size = Buildings.fullSize(level.getServer(), building);
+			BuildingResolver.Resolved resolved = BuildingPlacer.large(size) ? null : resolve(c, at);
+			PlacementReport report = resolved == null ? Survey.of(level, building, at).report() : resolved.report();
+			String refusal = BuildingResolver.refusal(report);
+			if (refusal != null) {
+				report.chat(20).forEach(line -> say(c, line));
+				c.getSource().sendFailure(Component.translatable("message.ancientwarfarestructure.refused." + refusal, report.count(Status.UNRESOLVED)));
+				return 0;
+			}
+			if (!BuildingPlacer.fitsWorld(level, building, size, spot)) {
+				throw FAILED.create(Component.translatable("message.ancientwarfarestructure.outside_world").getString());
+			}
+			if (resolved != null) {
+				BuildingPlacer.place(level, resolved, spot, who(c));
+			} else {
+				BuildJobs.of(level).add(new BuildPlan(level, building, spot), c.getSource().getPlayer() == null ? null : c.getSource().getPlayer().getUUID());
+			}
+			c.getSource().sendSuccess(() -> Component.translatable("message.ancientwarfarestructure." + (resolved != null ? "placed" : "queued"), building.title(), size.toShortString()), true);
+			report.chat(20).forEach(line -> say(c, line));
+			return 1;
 		}
-		if (!BuildingPlacer.fitsWorld(c.getSource().getLevel(), resolved, spot)) {
-			throw FAILED.create(Component.translatable("message.ancientwarfarestructure.outside_world").getString());
+		catch (IOException e) {
+			AncientWarfareCore.LOG.error("Could not read building {}", building.id(), e);
+			throw FAILED.create(e.getMessage());
 		}
-		BuildingPlacer.place(c.getSource().getLevel(), resolved, spot, who(c));
-		c.getSource().sendSuccess(() -> Component.translatable("message.ancientwarfarestructure.placed", resolved.building().title(), resolved.size().toShortString()), true);
-		resolved.report().chat(20).forEach(line -> say(c, line));
-		return 1;
+	}
+
+	private static int jobs(CommandContext<CommandSourceStack> c) {
+		List<Component> lines = BuildJobs.of(c.getSource().getLevel()).describe();
+		lines.forEach(line -> say(c, line));
+		return lines.size();
+	}
+
+	private static int cancel(CommandContext<CommandSourceStack> c) {
+		boolean stopped = BuildJobs.of(c.getSource().getLevel()).cancel();
+		say(c, Component.translatable("commands.ancientwarfarestructure." + (stopped ? "job_cancelled" : "no_jobs")));
+		return stopped ? 1 : 0;
 	}
 
 	/** Loads the held builder tool, as if the block had been clicked. */

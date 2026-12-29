@@ -1,0 +1,9 @@
+{
+  "pools": [
+    [
+      {
+        "table": "minecraft:chests/village/village_taiga_house"
+      }
+    ]
+  ]
+}

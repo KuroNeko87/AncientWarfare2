@@ -6,7 +6,7 @@ rustic:gargoyle,23,kept,,minecraft:stone_brick_wall,still installed under the sa
 rustic:table_spruce,22,kept,,minecraft:spruce_slab,still installed under the same id; the fallback is for packs without the mod,rustic:table_spruce registered
 iceandfire:goldpile,16,verified id,iceandfire:gold_pile,minecraft:yellow_carpet,Renamed,iceandfire:gold_pile registered
 rustic:deathstalk_mushroom,16,kept,,minecraft:red_mushroom,still installed under the same id; the fallback is for packs without the mod,rustic:deathstalk_mushroom registered
-harvestcraft:pamdragonfruit,13,verified id,pamhc2trees:pamdragonfruit,minecraft:air,The new tree is pickier about its branch: in test placements most fruit could not stay and was left out,pamhc2trees:pamdragonfruit registered
+harvestcraft:pamdragonfruit,13,verified id,pamhc2trees:pamdragonfruit,minecraft:spore_blossom,"The fruit only stays under leaves, and the old buildings use it bare inside stone; a pink flower hangs there instead",pamhc2trees:pamdragonfruit registered
 rustic:barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:barrel registered
 rustic:liquid_barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:liquid_barrel registered
 iceandfire:chared_stone,10,kept,,minecraft:blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_stone registered
@@ -33,7 +33,7 @@ rustic:tomato_crop,4,kept,,minecraft:beetroots,still installed under the same id
 zawa:barrel,4,verified id,minecraft:barrel,minecraft:barrel,,minecraft:barrel registered
 betteranimalsplus:hirschgeistskull_1,3,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
 comforts:hammock_silver,3,verified id,comforts:hammock_light_gray,minecraft:light_gray_wool,Silver became light gray in 1.13,comforts:hammock_light_gray registered
-harvestcraft:pamcashew,3,verified id,pamhc2trees:pamcashew,minecraft:air,Hangs under leaves,pamhc2trees:pamcashew registered
+harvestcraft:pamcashew,3,verified id,pamhc2trees:pamcashew,minecraft:hanging_roots,"The fruit only stays under leaves, and the old buildings use it bare inside stone; roots hang there instead",pamhc2trees:pamcashew registered
 iceandfire:dragonscale_silver,3,kept,,minecraft:light_gray_concrete,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragonscale_silver registered
 iceandfire:dread_spawner,3,kept,,minecraft:polished_blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_spawner registered
 iceandfire:dread_torch,3,kept,,minecraft:soul_torch,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_torch registered

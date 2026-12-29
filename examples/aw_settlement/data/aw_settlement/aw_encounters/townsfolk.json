@@ -1,0 +1,31 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.civilian.male",
+          "faction": "norska",
+          "weight": 1,
+          "total": 1
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.civilian.female",
+          "faction": "norska",
+          "weight": 1,
+          "total": 1
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 32,
+    "creative_players": true,
+    "ignore_friends": false
+  },
+  "spawn": {
+    "range": 1
+  },
+  "rearm": {
+    "mode": "never"
+  }
+}

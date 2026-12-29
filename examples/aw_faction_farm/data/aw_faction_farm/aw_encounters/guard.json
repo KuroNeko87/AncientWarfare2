@@ -1,0 +1,26 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.archer",
+          "faction": "hobbit",
+          "weight": 1,
+          "count": 2,
+          "total": 2
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 32,
+    "creative_players": true
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "cooldown",
+    "cooldown": 72000
+  }
+}

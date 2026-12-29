@@ -11,6 +11,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
 import net.shadowmage.ancientwarfare.structure.command.EncounterCommand;
@@ -69,6 +70,7 @@ public final class StructureEvents {
 	public static void levelTick(TickEvent.LevelTickEvent event) {
 		if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level) {
 			SpawnerScheduler.tick(level);
+			BuildJobs.of(level).tick(level);
 			if (level.getGameTime() % 10 == 0) {
 				EncounterMobs.tickBars(level);
 			}

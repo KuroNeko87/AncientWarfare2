@@ -1,0 +1,31 @@
+{
+  "comment": "A berserker, and where Bosses'Rise is installed two frozen skeletons with him. Creatures of missing mods simply stay away.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "block_factorys_bosses:frozen_skeleton",
+          "count": 2,
+          "total": 2
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.soldier.elite",
+          "faction": "norska",
+          "weight": 1,
+          "total": 1,
+          "name": "Berserker"
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 12,
+    "ignore_friends": true
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "never"
+  }
+}

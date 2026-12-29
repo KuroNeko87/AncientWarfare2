@@ -26,6 +26,8 @@ public final class StructureClientSetup {
 	@SubscribeEvent
 	public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(AWStructureRegistries.SEAT.get(), NoopRenderer::new);
+		event.registerEntityRenderer(AWStructureRegistries.GATE.get(), GateRenderer::new);
+		event.registerBlockEntityRenderer(AWStructureRegistries.SOUND_BLOCK_BE.get(), SoundBlockRenderer::new);
 		event.registerBlockEntityRenderer(AWStructureRegistries.LOOT_CHEST_BE.get(), ChestRenderer::new);
 		event.registerBlockEntityRenderer(AWStructureRegistries.LOOT_DROP_BE.get(), CoffinRenderer::new);
 		event.registerBlockEntityRenderer(AWStructureRegistries.FLAG_BE.get(), FlagRenderer::new);
@@ -33,6 +35,7 @@ public final class StructureClientSetup {
 
 	@SubscribeEvent
 	public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		event.registerLayerDefinition(GateRenderer.LAYER, GateRenderer::layer);
 		event.registerLayerDefinition(CoffinRenderer.WOODEN, CoffinRenderer::wooden);
 		event.registerLayerDefinition(CoffinRenderer.STONE, CoffinRenderer::stone);
 	}

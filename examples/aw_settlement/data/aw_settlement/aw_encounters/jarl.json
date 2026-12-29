@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.leader.elite",
+          "faction": "norska",
+          "weight": 1,
+          "total": 1,
+          "rank": "boss",
+          "name": "Jarl",
+          "boss_bar": true,
+          "attributes": {
+            "minecraft:generic.max_health": 120
+          }
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.soldier.elite",
+          "faction": "norska",
+          "weight": 1,
+          "count": 2,
+          "total": 2
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 12,
+    "ignore_friends": true
+  },
+  "limits": {
+    "alive": 5
+  },
+  "spawn": {
+    "range": 2
+  },
+  "scaling": {
+    "health_per_player": 0.5,
+    "count_per_player": 0.5
+  },
+  "rearm": {
+    "mode": "never"
+  },
+  "reward": {
+    "experience": 150,
+    "loot_table": "minecraft:chests/village/village_weaponsmith"
+  }
+}

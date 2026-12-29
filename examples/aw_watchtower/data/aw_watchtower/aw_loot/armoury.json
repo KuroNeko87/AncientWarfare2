@@ -1,0 +1,19 @@
+{
+  "pools": [
+    [
+      {
+        "table": "aw_watchtower:chests/armoury",
+        "rolls": 1
+      }
+    ],
+    [
+      {
+        "table": "minecraft:chests/simple_dungeon",
+        "weight": 1
+      },
+      {
+        "weight": 2
+      }
+    ]
+  ]
+}

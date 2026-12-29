@@ -1,11 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.shadowmage.ancientwarfare.structure.item.StructureBuilderItem;
@@ -16,11 +13,11 @@ import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork.Button
 import java.util.Locale;
 
 /** Picks any structure, moves its preview, places it and takes it back. */
-class BuilderScreen extends ToolScreen {
+class BuilderScreen extends ToolScreen implements BuildingChoices.Holder {
 	private final InteractionHand hand;
 	private final ItemStack stack;
 	private EditBox search;
-	private Choices choices;
+	private BuildingChoices choices;
 
 	BuilderScreen(InteractionHand hand, ItemStack stack) {
 		super(text("builder"));
@@ -47,7 +44,10 @@ class BuilderScreen extends ToolScreen {
 		int w = column();
 		search = field("builder.search", x, 22, w, search == null ? "" : search.getValue(), 100);
 		search.setResponder(s -> refresh());
-		choices = addRenderableWidget(new Choices(minecraft, w, 50, bottom()));
+		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), () -> StructureBuilderItem.selected(stack), id -> {
+			stack.getOrCreateTag().putString("building", id.toString()); // the server confirms with its own copy
+			send(Button.SELECT, id.toString());
+		}));
 		choices.setLeftPos(x);
 		int right = x + w + 6;
 		int third = (w - 4) / 3;
@@ -73,7 +73,8 @@ class BuilderScreen extends ToolScreen {
 		AWStructureNetwork.CHANNEL.sendToServer(new BuilderAction(hand, button, id));
 	}
 
-	void refresh() {
+	@Override
+	public void refresh() {
 		if (choices != null) {
 			choices.fill(search.getValue().trim().toLowerCase(Locale.ROOT));
 		}
@@ -88,76 +89,5 @@ class BuilderScreen extends ToolScreen {
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
 		super.render(graphics, mouseX, mouseY, partial);
 		messages(graphics, StructureClient.messages(), left() + column() + 6, 104, column(), bottom());
-	}
-
-	private class Choices extends ObjectSelectionList<Choices.Choice> {
-		Choices(Minecraft mc, int width, int top, int bottom) {
-			super(mc, width, BuilderScreen.this.height, top, bottom, 12);
-			setRenderBackground(false);
-			setRenderTopAndBottom(false);
-		}
-
-		void fill(String filter) {
-			clearEntries();
-			ResourceLocation selected = StructureBuilderItem.selected(stack);
-			for (ResourceLocation id : StructureClient.buildings()) {
-				if (id.toString().contains(filter)) {
-					Choice choice = new Choice(id);
-					addEntry(choice);
-					if (id.equals(selected)) {
-						setSelected(choice);
-					}
-				}
-			}
-			setScrollAmount(0);
-			if (getSelected() != null) {
-				centerScrollOn(getSelected());
-			}
-		}
-
-		@Override
-		protected void renderBackground(GuiGraphics graphics) {
-			graphics.fill(x0, y0, x1, y1, 0xA0000000);
-		}
-
-		@Override
-		public int getRowWidth() {
-			return width - 10;
-		}
-
-		@Override
-		protected int getScrollbarPosition() {
-			return x1 - 6;
-		}
-
-		private class Choice extends ObjectSelectionList.Entry<Choice> {
-			private final ResourceLocation id;
-
-			Choice(ResourceLocation id) {
-				this.id = id;
-			}
-
-			@Override
-			public Component getNarration() {
-				return Component.literal(id.toString());
-			}
-
-			@Override
-			public void render(GuiGraphics graphics, int index, int top, int left, int w, int h, int mouseX, int mouseY, boolean hovered, float partial) {
-				String shown = id.toString();
-				if (font.width(shown) > w - 6) { // the end of the name says the most
-					shown = "..." + font.plainSubstrByWidth(shown, w - 12 - font.width("..."), true);
-				}
-				graphics.drawString(font, shown, left + 2, top, hovered ? 0xFFFFA0 : 0xE0E0E0);
-			}
-
-			@Override
-			public boolean mouseClicked(double x, double y, int button) {
-				Choices.this.setSelected(this);
-				BuilderScreen.this.stack.getOrCreateTag().putString("building", id.toString()); // the server confirms with its own copy
-				send(Button.SELECT, id.toString());
-				return true;
-			}
-		}
 	}
 }

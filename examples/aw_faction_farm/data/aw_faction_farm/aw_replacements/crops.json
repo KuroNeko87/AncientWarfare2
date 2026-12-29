@@ -1,0 +1,12 @@
+{
+  "comment": "The farm grows tomatoes where Farmer's Delight is installed and carrots elsewhere.",
+  "original": "farmersdelight:tomatoes",
+  "type": "block",
+  "replacements": [],
+  "fallback": {
+    "block": "minecraft:carrots",
+    "properties": {
+      "age": "7"
+    }
+  }
+}

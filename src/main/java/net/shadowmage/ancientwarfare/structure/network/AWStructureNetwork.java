@@ -13,9 +13,13 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
@@ -32,14 +37,21 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
+import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
+import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
 import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
 import net.shadowmage.ancientwarfare.structure.building.BuildingExporter;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer.Spot;
 import net.shadowmage.ancientwarfare.structure.building.BuildingResolver;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
+import net.shadowmage.ancientwarfare.structure.building.PlacementReport;
+import net.shadowmage.ancientwarfare.structure.building.Survey;
 import net.shadowmage.ancientwarfare.structure.client.StructureClient;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
+import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlockEntity;
+import net.shadowmage.ancientwarfare.structure.construction.DraftingStationBlock;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 import net.shadowmage.ancientwarfare.structure.item.StructureBuilderItem;
 import net.shadowmage.ancientwarfare.structure.item.StructureScannerItem;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlockEntity;
@@ -58,6 +70,8 @@ public final class AWStructureNetwork {
 	private static final String VERSION = "1";
 	/** Vanilla refuses packets above 1 MiB. */
 	private static final int MAX_PREVIEW_BYTES = 900_000;
+	/** What a plan is drawn on. */
+	public static final TagKey<Item> PLAN_PAPER = ItemTags.create(AncientWarfareStructure.id("plan_paper"));
 	private static final Set<String> TEXTS = Set.of("id", "title", "author", "category", "faction");
 	private static final Set<String> FLAGS = Set.of("entities", "contents", "construction", "vanilla", "overwrite");
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(AncientWarfareStructure.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
@@ -71,6 +85,9 @@ public final class AWStructureNetwork {
 		CHANNEL.registerMessage(3, Messages.class, Messages::write, Messages::read, Messages::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(4, BuildingList.class, BuildingList::write, BuildingList::read, BuildingList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(5, Preview.class, Preview::write, Preview::read, Preview::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(6, DraftAction.class, DraftAction::write, DraftAction::read, DraftAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(7, SiteAction.class, SiteAction::write, SiteAction::read, SiteAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(8, SiteState.class, SiteState::write, SiteState::read, SiteState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 	}
 
 	/** Recording and placing buildings is for operators in creative mode. */
@@ -99,7 +116,8 @@ public final class AWStructureNetwork {
 		return building.orElse(null);
 	}
 
-	private record Prepared(BuildingResolver.Resolved resolved, Spot spot) {}
+	/** @param resolved null for a building that is too large to be placed at once */
+	private record Prepared(BuildingDefinition building, Vec3i size, PlacementReport report, @Nullable BuildingResolver.Resolved resolved, Spot spot) {}
 
 	@Nullable
 	private static Prepared prepare(ServerPlayer player, ItemStack stack) {
@@ -113,13 +131,12 @@ public final class AWStructureNetwork {
 			return null;
 		}
 		try {
-			BuildingResolver.Resolved resolved = BuildingPlacer.resolve(player.serverLevel(), building, spot.entrance());
-			long volume = (long) resolved.size().getX() * resolved.size().getY() * resolved.size().getZ();
-			if (volume > AWStructureConfig.MAX_VOLUME.get()) {
-				messages(player, List.of(Component.translatable("message.ancientwarfarestructure.export.too_big", volume, AWStructureConfig.MAX_VOLUME.get()).withStyle(ChatFormatting.RED)));
-				return null;
+			if (BuildingPlacer.large(Buildings.fullSize(player.server, building))) {
+				Survey survey = Survey.of(player.serverLevel(), building, spot.entrance());
+				return new Prepared(building, survey.size(), survey.report(), null, spot);
 			}
-			return new Prepared(resolved, spot);
+			BuildingResolver.Resolved resolved = BuildingPlacer.resolve(player.serverLevel(), building, spot.entrance());
+			return new Prepared(building, resolved.size(), resolved.report(), resolved, spot);
 		}
 		catch (IOException | RuntimeException e) {
 			AncientWarfareCore.LOG.error("Could not read building {}", id, e);
@@ -134,18 +151,33 @@ public final class AWStructureNetwork {
 			send(player, Preview.CLEAR);
 			return;
 		}
-		send(player, Preview.of(player, p.resolved, p.spot));
-		messages(player, summary(p.resolved, "message.ancientwarfarestructure.previewing"));
+		send(player, preview(player, p));
+		messages(player, summary(p, "message.ancientwarfarestructure.previewing", 200));
 	}
 
-	private static List<Component> summary(BuildingResolver.Resolved resolved, String title) {
+	private static Preview preview(ServerPlayer player, Prepared p) {
+		return p.resolved != null ? Preview.of(player, p.resolved, p.spot) : new Preview(BuildingPlacer.box(p.building, p.size, p.spot), p.spot.entrance(), new byte[0]);
+	}
+
+	/** For plans: the building is known to be readable. */
+	public static void showPreview(ServerPlayer player, BuildingDefinition building, Spot spot) throws IOException {
+		Vec3i size = Buildings.fullSize(player.server, building);
+		BuildingResolver.Resolved resolved = BuildingPlacer.large(size) ? null : BuildingPlacer.resolve(player.serverLevel(), building, spot.entrance());
+		send(player, preview(player, new Prepared(building, size, new PlacementReport(), resolved, spot)));
+	}
+
+	public static void clearPreview(ServerPlayer player) {
+		send(player, Preview.CLEAR);
+	}
+
+	private static List<Component> summary(Prepared p, String title, int limit) {
 		List<Component> out = new ArrayList<>();
-		out.add(Component.translatable(title, resolved.building().title(), resolved.size().getX() + "x" + resolved.size().getY() + "x" + resolved.size().getZ()));
-		String refusal = resolved.refusal();
+		out.add(Component.translatable(title, p.building.title(), p.size.getX() + "x" + p.size.getY() + "x" + p.size.getZ()));
+		String refusal = BuildingResolver.refusal(p.report);
 		if (refusal != null) {
-			out.add(Component.translatable("message.ancientwarfarestructure.refused." + refusal, resolved.report().count(Status.UNRESOLVED)).withStyle(ChatFormatting.RED));
+			out.add(Component.translatable("message.ancientwarfarestructure.refused." + refusal, p.report.count(Status.UNRESOLVED)).withStyle(ChatFormatting.RED));
 		}
-		out.addAll(resolved.report().chat(12));
+		out.addAll(p.report.chat(limit));
 		return out;
 	}
 
@@ -154,17 +186,38 @@ public final class AWStructureNetwork {
 		if (p == null) {
 			return false;
 		}
-		if (p.resolved.refusal() != null) {
-			messages(player, summary(p.resolved, "message.ancientwarfarestructure.previewing"));
+		ServerLevel level = player.serverLevel();
+		if (BuildingResolver.refusal(p.report) != null) {
+			messages(player, summary(p, "message.ancientwarfarestructure.previewing", 200));
 			return false;
 		}
-		if (!BuildingPlacer.fitsWorld(player.serverLevel(), p.resolved, p.spot)) {
+		if (!BuildingPlacer.fitsWorld(level, p.building, p.size, p.spot)) {
 			messages(player, List.of(Component.translatable("message.ancientwarfarestructure.outside_world").withStyle(ChatFormatting.RED)));
 			return false;
 		}
-		BuildingPlacer.place(player.serverLevel(), p.resolved, p.spot, player.getUUID());
+		// Something will be missing: nobody should find that out afterwards.
+		List<Component> missing = p.report.missing();
+		String asked = p.building.id() + " " + p.spot + " " + level.dimension().location();
+		if (!missing.isEmpty() && !stack.getOrCreateTag().getString("asked").equals(asked)) {
+			stack.getOrCreateTag().putString("asked", asked);
+			missing.add(0, Component.translatable("message.ancientwarfarestructure.confirm_missing").withStyle(ChatFormatting.GOLD));
+			messages(player, missing);
+			return false;
+		}
+		stack.removeTagKey("asked");
+		if (p.resolved != null) {
+			BuildingPlacer.place(level, p.resolved, p.spot, player.getUUID());
+		} else {
+			try {
+				BuildJobs.of(level).add(new BuildPlan(level, p.building, p.spot), player.getUUID());
+			}
+			catch (IOException e) {
+				messages(player, List.of(Component.translatable("message.ancientwarfarestructure.unreadable", p.building.id().toString(), String.valueOf(e.getMessage())).withStyle(ChatFormatting.RED)));
+				return false;
+			}
+		}
 		send(player, Preview.CLEAR);
-		messages(player, summary(p.resolved, "message.ancientwarfarestructure.placed"));
+		messages(player, summary(p, p.resolved != null ? "message.ancientwarfarestructure.placed" : "message.ancientwarfarestructure.queued", 12));
 		return true;
 	}
 
@@ -285,6 +338,121 @@ public final class AWStructureNetwork {
 					preview(player, stack);
 				}
 			}
+		}
+	}
+
+	public enum Draft {
+		LIST, SELECT, DRAW
+	}
+
+	/** Drafting station: open to everybody, but only for buildings that may be constructed. */
+	public record DraftAction(BlockPos pos, Draft action, String id) {
+		void write(FriendlyByteBuf buf) {
+			buf.writeBlockPos(pos);
+			buf.writeEnum(action);
+			buf.writeUtf(id, 256);
+		}
+
+		static DraftAction read(FriendlyByteBuf buf) {
+			return new DraftAction(buf.readBlockPos(), buf.readEnum(Draft.class), buf.readUtf(256));
+		}
+
+		void handle(Supplier<NetworkEvent.Context> context) {
+			ServerPlayer player = context.get().getSender();
+			context.get().enqueueWork(() -> {
+				if (player != null && near(player, pos) && player.level().getBlockState(pos).getBlock() instanceof DraftingStationBlock) {
+					run(player);
+				}
+			});
+			context.get().setPacketHandled(true);
+		}
+
+		private void run(ServerPlayer player) {
+			if (action == Draft.LIST) {
+				send(player, new BuildingList(Buildings.all().values().stream().filter(b -> b.constructionEnabled()).map(BuildingDefinition::id).toList()));
+				return;
+			}
+			ResourceLocation wanted = ResourceLocation.tryParse(id);
+			BuildingDefinition building = wanted == null ? null : building(player, wanted);
+			if (building == null || !building.constructionEnabled()) {
+				return;
+			}
+			if (action == Draft.SELECT) {
+				try {
+					messages(player, ConstructionSiteBlockEntity.describe(Survey.of(player.serverLevel(), building, pos)));
+				}
+				catch (IOException | RuntimeException e) {
+					messages(player, List.of(Component.translatable("message.ancientwarfarestructure.unreadable", id, String.valueOf(e.getMessage())).withStyle(ChatFormatting.RED)));
+				}
+				return;
+			}
+			if (!player.isCreative()) {
+				int slot = -1;
+				for (int i = 0; i < player.getInventory().getContainerSize() && slot < 0; i++) {
+					slot = player.getInventory().getItem(i).is(PLAN_PAPER) ? i : -1;
+				}
+				if (slot < 0) {
+					messages(player, List.of(Component.translatable("message.ancientwarfarestructure.needs_paper").withStyle(ChatFormatting.YELLOW)));
+					return;
+				}
+				player.getInventory().removeItem(slot, 1);
+			}
+			ItemStack plan = new ItemStack(AWStructureRegistries.CONSTRUCTION_PLAN.get());
+			plan.getOrCreateTag().putString("building", building.id().toString());
+			ItemHandlerHelper.giveItemToPlayer(player, plan);
+			messages(player, List.of(Component.translatable("message.ancientwarfarestructure.drawn", building.title()).withStyle(ChatFormatting.GREEN)));
+		}
+	}
+
+	private static boolean near(ServerPlayer player, BlockPos pos) {
+		return player.level().isLoaded(pos) && player.distanceToSqr(pos.getCenter()) < 64.0D;
+	}
+
+	public static void openSite(ServerPlayer player, ConstructionSiteBlockEntity site, boolean first) {
+		send(player, new SiteState(first, site.getBlockPos(), site.title(), site.percent(), site.paused(), site.mayManage(player), site.describe()));
+	}
+
+	public record SiteAction(BlockPos pos, boolean toggle) {
+		void write(FriendlyByteBuf buf) {
+			buf.writeBlockPos(pos);
+			buf.writeBoolean(toggle);
+		}
+
+		static SiteAction read(FriendlyByteBuf buf) {return new SiteAction(buf.readBlockPos(), buf.readBoolean());}
+
+		void handle(Supplier<NetworkEvent.Context> context) {
+			ServerPlayer player = context.get().getSender();
+			context.get().enqueueWork(() -> {
+				if (player != null && near(player, pos) && player.level().getBlockEntity(pos) instanceof ConstructionSiteBlockEntity site) {
+					if (toggle && site.mayManage(player)) {
+						site.setPaused(!site.paused());
+					}
+					openSite(player, site, false);
+				}
+			});
+			context.get().setPacketHandled(true);
+		}
+	}
+
+	/** @param first opens the screen; later ones only bring it up to date */
+	public record SiteState(boolean first, BlockPos pos, Component title, int percent, boolean paused, boolean manage, List<Component> lines) {
+		void write(FriendlyByteBuf buf) {
+			buf.writeBoolean(first);
+			buf.writeBlockPos(pos);
+			buf.writeComponent(title);
+			buf.writeByte(percent);
+			buf.writeBoolean(paused);
+			buf.writeBoolean(manage);
+			buf.writeCollection(lines, FriendlyByteBuf::writeComponent);
+		}
+
+		static SiteState read(FriendlyByteBuf buf) {
+			return new SiteState(buf.readBoolean(), buf.readBlockPos(), buf.readComponent(), buf.readByte(), buf.readBoolean(), buf.readBoolean(), buf.readList(FriendlyByteBuf::readComponent));
+		}
+
+		void handle(Supplier<NetworkEvent.Context> context) {
+			context.get().enqueueWork(() -> StructureClient.openSite(this));
+			context.get().setPacketHandled(true);
 		}
 	}
 

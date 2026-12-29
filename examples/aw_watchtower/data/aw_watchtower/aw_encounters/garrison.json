@@ -1,0 +1,58 @@
+{
+  "comment": "A patrol, and on hard also a squad with a priest.",
+  "pools": [
+    {
+      "weight": 3,
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.soldier",
+          "faction": "empire",
+          "weight": 1,
+          "count": [
+            2,
+            3
+          ],
+          "total": 3
+        }
+      ]
+    },
+    {
+      "weight": 2,
+      "difficulties": [
+        "hard"
+      ],
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.soldier.elite",
+          "faction": "empire",
+          "weight": 1,
+          "count": 2,
+          "total": 2
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.priest",
+          "faction": "empire",
+          "weight": 1,
+          "total": 1
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 16,
+    "ignore_friends": true
+  },
+  "limits": {
+    "alive": 6
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "cooldown",
+    "cooldown": 48000
+  },
+  "conquest": {
+    "ends_when_conquered": true
+  }
+}

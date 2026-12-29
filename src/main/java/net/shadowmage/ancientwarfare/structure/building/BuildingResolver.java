@@ -50,13 +50,18 @@ public final class BuildingResolver {
 		/** Why the current mode does not allow placing this, or null. */
 		@Nullable
 		public String refusal() {
-			int unresolved = report.count(Status.UNRESOLVED);
-			return switch (AWCompatConfig.mode()) {
-				case PERMISSIVE -> null;
-				case FALLBACK -> unresolved > 0 ? "unresolved" : null;
-				case STRICT -> unresolved > 0 ? "unresolved" : report.count(Status.FALLBACK) + report.count(Status.PENDING) + report.count(Status.REMOVED) > 0 ? "strict" : null;
-			};
+			return BuildingResolver.refusal(report);
 		}
+	}
+
+	@Nullable
+	public static String refusal(PlacementReport report) {
+		int unresolved = report.count(Status.UNRESOLVED);
+		return switch (AWCompatConfig.mode()) {
+			case PERMISSIVE -> null;
+			case FALLBACK -> unresolved > 0 ? "unresolved" : null;
+			case STRICT -> unresolved > 0 ? "unresolved" : report.count(Status.FALLBACK) + report.count(Status.PENDING) + report.count(Status.REMOVED) > 0 ? "strict" : null;
+		};
 	}
 
 	private final BuildingDefinition building;

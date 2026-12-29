@@ -1,0 +1,35 @@
+{
+  "comment": "The people who live here. They stay, so there is nothing to fight for a friend.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.civilian.male",
+          "faction": "hobbit",
+          "weight": 1,
+          "total": 1
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.civilian.female",
+          "faction": "hobbit",
+          "weight": 1,
+          "total": 1
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 32,
+    "ignore_friends": false,
+    "creative_players": true
+  },
+  "limits": {
+    "alive": 2
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "never"
+  }
+}

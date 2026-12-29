@@ -1,0 +1,51 @@
+{
+  "template": "aw_settlement:house",
+  "title": "Settlement: House",
+  "category": "civil",
+  "author": "Ancient Warfare 2",
+  "faction": "norska",
+  "construction": {
+    "enabled": true
+  },
+  "foundation": {
+    "depth": 10,
+    "block": "minecraft:cobblestone"
+  },
+  "biome_palettes": [
+    {
+      "biomes": [
+        "#minecraft:is_taiga",
+        "minecraft:snowy_plains"
+      ],
+      "blocks": {
+        "minecraft:oak_planks": "minecraft:spruce_planks",
+        "minecraft:oak_stairs": "minecraft:spruce_stairs",
+        "minecraft:oak_slab": "minecraft:spruce_slab",
+        "minecraft:oak_log": "minecraft:spruce_log",
+        "minecraft:oak_fence": "minecraft:spruce_fence",
+        "minecraft:oak_door": "minecraft:spruce_door"
+      }
+    },
+    {
+      "biomes": [
+        "minecraft:desert",
+        "#minecraft:is_badlands"
+      ],
+      "blocks": {
+        "minecraft:stone_bricks": "minecraft:cut_sandstone",
+        "minecraft:cobblestone": "minecraft:sandstone",
+        "minecraft:stone_brick_stairs": "minecraft:sandstone_stairs",
+        "minecraft:stone_brick_wall": "minecraft:sandstone_wall",
+        "minecraft:stone_brick_slab": "minecraft:sandstone_slab"
+      }
+    }
+  ],
+  "entrance": {
+    "pos": [
+      4,
+      1,
+      8
+    ],
+    "facing": "south"
+  }
+}

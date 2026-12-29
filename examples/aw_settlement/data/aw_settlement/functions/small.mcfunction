@@ -1,0 +1,21 @@
+# A walled square with four houses. Run it where the gate should stand; it reaches 50 blocks north.
+aw structure place aw_settlement:wall ~-12 ~ ~-1 none
+aw structure place aw_settlement:wall ~-13 ~ ~-43 180
+aw structure place aw_settlement:wall ~-23 ~ ~-33 clockwise_90
+aw structure place aw_settlement:wall ~22 ~ ~-34 counterclockwise_90
+aw structure place aw_settlement:gate ~0 ~ ~0 none
+aw structure place aw_settlement:wall ~-1 ~ ~-43 180
+aw structure place aw_settlement:wall ~-23 ~ ~-21 clockwise_90
+aw structure place aw_settlement:wall ~22 ~ ~-22 counterclockwise_90
+aw structure place aw_settlement:wall ~12 ~ ~-1 none
+aw structure place aw_settlement:wall ~11 ~ ~-43 180
+aw structure place aw_settlement:wall ~-23 ~ ~-9 clockwise_90
+aw structure place aw_settlement:wall ~22 ~ ~-10 counterclockwise_90
+aw structure place aw_settlement:corner ~-24 ~ ~1 none
+aw structure place aw_settlement:corner ~-24 ~ ~-39 none
+aw structure place aw_settlement:corner ~19 ~ ~1 none
+aw structure place aw_settlement:corner ~19 ~ ~-39 none
+aw structure place aw_settlement:house ~-8 ~ ~-13 counterclockwise_90
+aw structure place aw_settlement:house ~7 ~ ~-13 clockwise_90
+aw structure place aw_settlement:house ~-8 ~ ~-26 counterclockwise_90
+aw structure place aw_settlement:house ~7 ~ ~-26 clockwise_90

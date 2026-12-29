@@ -21,6 +21,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.AABB;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 
@@ -70,8 +71,8 @@ public final class BuildingPlacer {
 	}
 
 	/** A building cut off at the bottom or top of the world could not be undone or used properly. */
-	public static boolean fitsWorld(ServerLevel level, BuildingResolver.Resolved resolved, Spot spot) {
-		BoundingBox box = box(resolved.building(), resolved.size(), spot);
+	public static boolean fitsWorld(ServerLevel level, BuildingDefinition building, Vec3i size, Spot spot) {
+		BoundingBox box = box(building, size, spot);
 		return box.minY() >= level.getMinBuildHeight() && box.maxY() < level.getMaxBuildHeight();
 	}
 
@@ -87,6 +88,10 @@ public final class BuildingPlacer {
 		BlockPos a = StructureTemplate.calculateRelativePosition(settings, BlockPos.ZERO).offset(origin);
 		BlockPos b = StructureTemplate.calculateRelativePosition(settings, new BlockPos(size.getX() - 1, size.getY() - 1, size.getZ() - 1)).offset(origin);
 		return BoundingBox.fromCorners(a, b);
+	}
+
+	public static boolean large(Vec3i size) {
+		return (long) size.getX() * size.getY() * size.getZ() > Math.min(AWStructureConfig.INSTANT_VOLUME.get(), AWStructureConfig.MAX_VOLUME.get());
 	}
 
 	/** Places everything at once. The caller has checked permissions and {@link BuildingResolver.Resolved#refusal()}. */
@@ -119,30 +124,31 @@ public final class BuildingPlacer {
 		}
 	}
 
-	/** Replacements that cannot stand where the original stood make way for the next choice that can. */
 	private static void settle(ServerLevel level, BuildingResolver.Resolved resolved, BlockPos origin, StructurePlaceSettings settings) {
-		resolved.alternatives().forEach((relative, alternatives) -> {
-			BlockPos pos = StructureTemplate.calculateRelativePosition(settings, relative).offset(origin);
-			BlockState placed = level.getBlockState(pos);
-			if (!placed.isAir() && placed.canSurvive(level, pos)) {
-				return;
-			}
-			for (BlockState next : alternatives) {
-				BlockState turned = next.mirror(settings.getMirror()).rotate(level, pos, settings.getRotation());
-				if (!turned.isAir() && turned.canSurvive(level, pos)) {
-					level.setBlock(pos, turned, Block.UPDATE_CLIENTS);
-					resolved.report().note("another choice was used where the first could not stand: " + BuiltInRegistries.BLOCK.getKey(turned.getBlock()));
-					return;
-				}
-			}
-			if (!placed.isAir()) {
-				level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-			}
-			resolved.report().add(Status.REMOVED, "block", "where no choice of its rule could stand", "");
-		});
+		resolved.alternatives().forEach((relative, alternatives) -> settle(level, StructureTemplate.calculateRelativePosition(settings, relative).offset(origin), alternatives, settings, resolved.report()));
 	}
 
-	private static void foundation(ServerLevel level, BuildingDefinition building, BoundingBox box) {
+	/** Replacements that cannot stand where the original stood make way for the next choice that can. */
+	static void settle(ServerLevel level, BlockPos pos, List<BlockState> alternatives, StructurePlaceSettings settings, PlacementReport report) {
+		BlockState placed = level.getBlockState(pos);
+		if (!placed.isAir() && placed.canSurvive(level, pos)) {
+			return;
+		}
+		for (BlockState next : alternatives) {
+			BlockState turned = next.mirror(settings.getMirror()).rotate(level, pos, settings.getRotation());
+			if (!turned.isAir() && turned.canSurvive(level, pos)) {
+				level.setBlock(pos, turned, Block.UPDATE_CLIENTS);
+				report.note("another choice was used where the first could not stand: " + BuiltInRegistries.BLOCK.getKey(turned.getBlock()));
+				return;
+			}
+		}
+		if (!placed.isAir()) {
+			level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+		}
+		report.add(Status.REMOVED, "block", "where no choice of its rule could stand", "");
+	}
+
+	static void foundation(ServerLevel level, BuildingDefinition building, BoundingBox box) {
 		for (int x = box.minX(); x <= box.maxX(); x++) {
 			for (int z = box.minZ(); z <= box.maxZ(); z++) {
 				BlockPos bottom = new BlockPos(x, box.minY(), z);
@@ -254,7 +260,11 @@ public final class BuildingPlacer {
 			List<BlockPos> done = new ArrayList<>();
 			for (Map.Entry<BlockPos, Block> e : before.entrySet()) {
 				BlockPos pos = e.getKey();
-				if (addedSince(capture(pos), after.get(pos))) {
+				Block now = capture(pos);
+				if (addedSince(now, after.get(pos))) {
+					if (kept < 10) {
+						net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.info("Undo leaves {} at {}: placed {}, now {}", now.state, pos.toShortString(), after.get(pos), now.nbt);
+					}
 					kept++;
 					continue;
 				}

@@ -138,6 +138,47 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		return joined.build();
 	}
 
+	/** One file of a building and where it goes. {@code raw} is null when only the place was asked for. */
+	public record Piece(@javax.annotation.Nullable CompoundTag raw, BlockPos at) {}
+
+	private static int steps(int length, int step) {
+		return (length + step - 1) / step;
+	}
+
+	public static int pieceCount(BuildingDefinition building) {
+		if (building.tiles() == null) {
+			return 1;
+		}
+		Vec3i size = building.tiles().size();
+		int step = building.tiles().tile();
+		return steps(size.getX(), step) * steps(size.getY(), step) * steps(size.getZ(), step);
+	}
+
+	/** Lower pieces first. */
+	public static Piece pieceAt(BuildingDefinition building, int index) {
+		if (building.tiles() == null) {
+			return new Piece(null, BlockPos.ZERO);
+		}
+		Vec3i size = building.tiles().size();
+		int step = building.tiles().tile();
+		int xs = steps(size.getX(), step);
+		int zs = steps(size.getZ(), step);
+		return new Piece(null, new BlockPos(index % xs * step, index / (xs * zs) * step, index / xs % zs * step));
+	}
+
+	public static Piece piece(MinecraftServer server, BuildingDefinition building, int index) throws IOException {
+		BlockPos at = pieceAt(building, index).at;
+		if (building.tiles() == null) {
+			return new Piece(readFile(server, building.template()), at);
+		}
+		int step = building.tiles().tile();
+		return new Piece(readFile(server, building.template().withSuffix("/" + at.getX() / step + "_" + at.getY() / step + "_" + at.getZ() / step)), at);
+	}
+
+	public static Vec3i fullSize(MinecraftServer server, BuildingDefinition building) throws IOException {
+		return building.tiles() == null ? size(readFile(server, building.template())) : building.tiles().size();
+	}
+
 	private static CompoundTag readFile(MinecraftServer server, ResourceLocation id) throws IOException {
 		Optional<Resource> resource = server.getResourceManager().getResource(FILES.idToFile(id));
 		CompoundTag tag;

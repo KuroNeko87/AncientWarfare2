@@ -1,0 +1,18 @@
+{
+  "pools": [
+    [
+      {
+        "table": "ancientwarfare:chests/castle_treasury_high_value",
+        "weight": 1,
+        "difficulties": [
+          "hard"
+        ]
+      },
+      {
+        "table": "minecraft:chests/village/village_weaponsmith",
+        "weight": 2
+      }
+    ]
+  ],
+  "per_player": true
+}

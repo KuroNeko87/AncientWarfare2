@@ -151,8 +151,8 @@ final class BuildingSmoke {
 			}
 			case 150 -> use(mc);
 			case 170 -> {
-				ClientSmoke.check(StructureClient.buildings().size() > 1000 && StructureClient.buildings().get(0).toString().equals("awsmoke:cottage"),
-						"the exported pack is first in a list of " + StructureClient.buildings().size());
+				ClientSmoke.check(StructureClient.buildings().size() > 1000 && StructureClient.buildings().subList(0, 12).stream().anyMatch(b -> b.toString().equals("awsmoke:cottage")),
+						"the exported pack is among the first in a list of " + StructureClient.buildings().size());
 				((EditBox) mc.screen.children().get(0)).setValue("cottage");
 			}
 			case 175 -> {

@@ -20,6 +20,17 @@ import net.shadowmage.ancientwarfare.npc.item.CoinItem;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
 import net.shadowmage.ancientwarfare.structure.block.*;
 import net.shadowmage.ancientwarfare.structure.block.DecorBlock.Spec;
+import net.shadowmage.ancientwarfare.structure.construction.ConstructionPlanItem;
+import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlock;
+import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlockEntity;
+import net.shadowmage.ancientwarfare.structure.construction.DraftingStationBlock;
+import net.shadowmage.ancientwarfare.structure.block.SoundBlock;
+import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
+import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
+import net.shadowmage.ancientwarfare.structure.gate.GateItem;
+import net.shadowmage.ancientwarfare.structure.gate.GateProxyBlock;
+import net.shadowmage.ancientwarfare.structure.gate.GateProxyBlockEntity;
+import net.shadowmage.ancientwarfare.structure.gate.GateType;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlock;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.entity.SeatEntity;
@@ -72,6 +83,10 @@ public final class AWStructureRegistries {
 	public static final RegistryObject<SoundEvent> URN_BREAK = sound("urn_break");
 	public static final RegistryObject<SoundEvent> COIN_STACK_BREAK = sound("coin_stack_break");
 	public static final RegistryObject<SoundEvent> COIN_STACK_INTERACT = sound("coin_stack_interact");
+	public static final RegistryObject<SoundEvent> WOODEN_GATE = sound("wooden_gate");
+	public static final RegistryObject<SoundEvent> WOODEN_GATE_BREAK = sound("wooden_gate_break");
+	public static final RegistryObject<SoundEvent> IRON_GATE = sound("iron_gate");
+	public static final RegistryObject<SoundEvent> IRON_GATE_BREAK = sound("iron_gate_break");
 	private static final SoundType URN_SOUNDS = new ForgeSoundType(1.0F, 1.0F, URN_BREAK, () -> SoundEvents.STONE_STEP, () -> SoundEvents.STONE_PLACE, () -> SoundEvents.STONE_HIT, () -> SoundEvents.STONE_FALL);
 	private static final SoundType COIN_SOUNDS = new ForgeSoundType(1.0F, 1.0F, COIN_STACK_BREAK, COIN_STACK_INTERACT, COIN_STACK_INTERACT, COIN_STACK_INTERACT, COIN_STACK_INTERACT);
 
@@ -159,7 +174,13 @@ public final class AWStructureRegistries {
 	public static final RegistryObject<Block> ALTAR_CANDLE = decor("altar_candle", () -> new ColoredBlock(props(MapColor.SAND, SoundType.CANDLE, 0.5F).lightLevel(s -> 12), Spec.of().box(6, 0, 6, 10, 10, 10).passable(), true));
 	public static final RegistryObject<Block> ALTAR_LONG_CLOTH = decor("altar_long_cloth", () -> new ColoredBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F), Spec.of(), false));
 	public static final RegistryObject<Block> ALTAR_SHORT_CLOTH = decor("altar_short_cloth", () -> new ColoredBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F), Spec.of(), false));
-	public static final RegistryObject<Block> DRAFTING_STATION = decor("drafting_station", () -> new DecorBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F), Spec.of(FACING)));
+	public static final RegistryObject<Block> DRAFTING_STATION = decor("drafting_station", () -> new DraftingStationBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F), Spec.of(FACING)));
+	/** The old names, so that worlds and guides still fit. */
+	public static final RegistryObject<Block> CONSTRUCTION_SITE = BLOCKS.register("structure_builder_ticked", () -> new ConstructionSiteBlock(
+			BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(2.0F).noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+	public static final RegistryObject<Item> CONSTRUCTION_PLAN = ITEMS.register("structure_builder_ticked", () -> new ConstructionPlanItem(CONSTRUCTION_SITE.get(), new Item.Properties().stacksTo(1)));
+	public static final RegistryObject<BlockEntityType<ConstructionSiteBlockEntity>> CONSTRUCTION_SITE_BE = BLOCK_ENTITIES.register("structure_builder_ticked_tile",
+			() -> BlockEntityType.Builder.of(ConstructionSiteBlockEntity::new, CONSTRUCTION_SITE.get()).build(null));
 	public static final RegistryObject<Block> DECORATIVE_FLAG = decor("decorative_flag", () -> new FlagBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F), Spec.of(ROTATION).box(4, 0, 4, 12, 16, 12).passable(), false));
 	public static final RegistryObject<Block> PROTECTION_FLAG = decor("protection_flag", () -> new FlagBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F).explosionResistance(3600000.0F).lightLevel(s -> 13),
 			Spec.of(ROTATION).box(4, 0, 4, 12, 16, 12).passable(), true));
@@ -174,6 +195,20 @@ public final class AWStructureRegistries {
 			() -> BlockEntityType.Builder.of(FlagBlockEntity::new, DECORATIVE_FLAG.get(), PROTECTION_FLAG.get()).build(null));
 	public static final RegistryObject<EntityType<SeatEntity>> SEAT = ENTITIES.register("seat",
 			() -> EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.01F, 0.01F).noSave().noSummon().fireImmune().clientTrackingRange(8).build("seat"));
+
+	// ---- gates and sounds
+
+	public static final RegistryObject<Block> GATE_PROXY = BLOCKS.register("gate_proxy", () -> new GateProxyBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(-1.0F, 3600000.0F).noLootTable()
+			.noOcclusion().isValidSpawn((s, l, p, t) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false).dynamicShape()
+			.pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+	public static final RegistryObject<BlockEntityType<GateProxyBlockEntity>> GATE_PROXY_BE = BLOCK_ENTITIES.register("gate_proxy_tile", () -> BlockEntityType.Builder.of(GateProxyBlockEntity::new, GATE_PROXY.get()).build(null));
+	public static final RegistryObject<EntityType<GateEntity>> GATE = ENTITIES.register("aw_gate", () -> EntityType.Builder.<GateEntity>of(GateEntity::new, net.minecraft.world.entity.MobCategory.MISC).sized(1, 1)
+			.clientTrackingRange(16).updateInterval(20).setShouldReceiveVelocityUpdates(false).fireImmune().build("aw_gate"));
+	public static final Map<GateType, RegistryObject<Item>> GATE_ITEMS = java.util.Arrays.stream(GateType.values()).collect(java.util.stream.Collectors.toMap(t -> t,
+			t -> ITEMS.register("gate_" + t.key(), () -> new GateItem(t, new Item.Properties().stacksTo(1)))));
+	public static final RegistryObject<Block> SOUND_BLOCK = BLOCKS.register("sound_block", () -> new SoundBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(2.0F, 6.0F)));
+	public static final RegistryObject<Item> SOUND_BLOCK_ITEM = ITEMS.register("sound_block", () -> new BlockItem(SOUND_BLOCK.get(), new Item.Properties()));
+	public static final RegistryObject<BlockEntityType<SoundBlockEntity>> SOUND_BLOCK_BE = BLOCK_ENTITIES.register("sound_block_tile", () -> BlockEntityType.Builder.of(SoundBlockEntity::new, SOUND_BLOCK.get()).build(null));
 
 	private AWStructureRegistries() {}
 

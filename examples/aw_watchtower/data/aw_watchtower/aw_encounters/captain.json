@@ -1,0 +1,43 @@
+{
+  "comment": "Once only. Beating him counts for more towards taking the tower.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.leader",
+          "faction": "empire",
+          "weight": 1,
+          "total": 1,
+          "rank": "elite",
+          "name": "Captain of the Watch",
+          "attributes": {
+            "minecraft:generic.max_health": 60
+          },
+          "equipment": {
+            "mainhand": "minecraft:diamond_sword",
+            "head": {
+              "item": "minecraft:golden_helmet",
+              "drop_chance": 0.1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 10,
+    "ignore_friends": true
+  },
+  "spawn": {
+    "range": 1
+  },
+  "scaling": {
+    "health_per_player": 0.25
+  },
+  "rearm": {
+    "mode": "never"
+  },
+  "reward": {
+    "experience": 50
+  }
+}

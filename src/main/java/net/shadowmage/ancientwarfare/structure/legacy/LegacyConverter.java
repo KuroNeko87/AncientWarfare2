@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.structure.legacy;
 
+import net.shadowmage.ancientwarfare.structure.gate.GateType;
+import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.nbt.NbtUtils;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.datafixers.DataFixer;
@@ -412,6 +417,12 @@ public final class LegacyConverter {
 		return new BlockPos((int) (packed >> 38), (int) (packed << 26 >> 52), (int) (packed << 38 >> 38));
 	}
 
+	private static CompoundTag upper(CompoundTag pos) {
+		CompoundTag out = new CompoundTag();
+		List.of("x", "y", "z").forEach(k -> out.putInt(k.toUpperCase(java.util.Locale.ROOT), pos.getInt(k)));
+		return out;
+	}
+
 	private void entity(AwsTemplate.Rule rule) {
 		CompoundTag tag = rule.tag();
 		BlockPos at = position(tag.getLong("position"));
@@ -420,11 +431,20 @@ public final class LegacyConverter {
 		double y = at.getY();
 		double z = at.getZ() + 0.5D;
 		if (rule.plugin().equals("awGate")) {
-			nbt = tag.copy();
-			nbt.remove("position");
+			BlockPos first = NbtUtils.readBlockPos(upper(tag.getCompound("pos1"))).offset(at);
+			BlockPos second = NbtUtils.readBlockPos(upper(tag.getCompound("pos2"))).offset(at);
+			BoundingBox box = BoundingBox.fromCorners(first, second);
+			x = (box.minX() + box.maxX() + 1) / 2.0D;
+			y = box.minY();
+			z = (box.minZ() + box.maxZ() + 1) / 2.0D;
+			Vec3 middle = new Vec3(x, y, z);
+			nbt = new CompoundTag();
 			nbt.putString("id", "ancientwarfarestructure:aw_gate");
-			nbt.putBoolean(BuildingResolver.LEGACY, true);
-			foreign.add("ancientwarfarestructure:aw_gate");
+			nbt.putString("gate", GateType.byName(tag.getString("gateType")).key());
+			nbt.put("a", GateEntity.list(Vec3.atCenterOf(first).subtract(middle)));
+			nbt.put("b", GateEntity.list(Vec3.atCenterOf(second).subtract(middle)));
+			nbt.putString("facing", Direction.from3DDataValue(tag.getByte("orientation")).getName());
+			nbt.putString("faction", tag.getString("owner").toLowerCase(java.util.Locale.ROOT));
 		} else {
 			String id = tag.getString("mobID");
 			if (id.isEmpty()) {
@@ -483,7 +503,7 @@ public final class LegacyConverter {
 		return new BuildingDefinition(id, id, null, template.name().isEmpty() ? id.getPath() : template.name(), v.getOrDefault("structureAuthor", ""),
 				"legacy", v.getOrDefault("territoryName", ""), 0,
 				new BuildingDefinition.Entrance(new BlockPos(clamp(offset.getX(), size.getX()), clamp(offset.getY(), size.getY()), clamp(offset.getZ(), size.getZ())), Direction.SOUTH),
-				List.of(), false, new BuildingDefinition.Foundation(depth, null), List.of(), null, worldgen);
+				List.of(), Boolean.parseBoolean(v.getOrDefault("survival", "false")), new BuildingDefinition.Foundation(depth, null), List.of(), null, worldgen);
 	}
 
 	private static int clamp(int value, int size) {

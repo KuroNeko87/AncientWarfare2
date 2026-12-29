@@ -1,0 +1,11 @@
+{
+  "pools": [
+    [
+      {
+        "table": "minecraft:chests/village/village_plains_house"
+      }
+    ]
+  ],
+  "refill": 168000,
+  "per_player": true
+}

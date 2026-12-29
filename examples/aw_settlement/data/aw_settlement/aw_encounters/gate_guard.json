@@ -1,0 +1,45 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.soldier",
+          "faction": "norska",
+          "weight": 1,
+          "count": [
+            1,
+            2
+          ],
+          "total": 2
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.archer",
+          "faction": "norska",
+          "weight": 1,
+          "count": [
+            1,
+            2
+          ],
+          "total": 2
+        }
+      ]
+    }
+  ],
+  "activation": {
+    "player_range": 32,
+    "ignore_friends": true
+  },
+  "limits": {
+    "alive": 4
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "cooldown",
+    "cooldown": 48000
+  },
+  "conquest": {
+    "ends_when_conquered": true
+  }
+}

@@ -27,6 +27,7 @@ public final class AWCompatConfig {
 	public static final ForgeConfigSpec.BooleanValue VALUABLE_BLOCKS;
 	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_MODS;
 	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> OVERRIDES;
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> WEIGHTS;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -44,6 +45,10 @@ public final class AWCompatConfig {
 		OVERRIDES = b.comment("Replacements that beat every datapack rule, as \"type original=replacement\".",
 				"Example: [\"block ebwizardry:crystal_flower=minecraft:blue_orchid\"]")
 				.defineListAllowEmpty(List.of("overrides"), List::of, o -> o instanceof String s && parse(s) != null);
+		WEIGHTS = b.comment("How often a replacement is chosen, as \"replacement=weight\" for every rule or \"original>replacement=weight\" for one. 0 means never.",
+				"The strong ones in the built-in rules, with the weight they have there. The other choices of their rules add up to 90.")
+				.defineListAllowEmpty(List.of("weights"), () -> List.of("primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemobs:skeleton_warrior>grimoireofgaia:bone_knight=10"),
+						o -> o instanceof String s && weight(s) != null);
 		b.pop();
 		SPEC = b.build();
 	}
@@ -64,6 +69,36 @@ public final class AWCompatConfig {
 			case "valuable" -> VALUABLE_BLOCKS.get();
 			default -> true;
 		};
+	}
+
+	private record Weight(@Nullable ResourceLocation original, ResourceLocation replacement, int weight) {}
+
+	@Nullable
+	private static Weight weight(String text) {
+		String[] sides = text.split("=", 2);
+		String[] ids = sides[0].split(">", 2);
+		ResourceLocation original = ids.length == 2 ? ResourceLocation.tryParse(ids[0].trim()) : null;
+		ResourceLocation replacement = ResourceLocation.tryParse(ids[ids.length - 1].trim());
+		if (sides.length != 2 || replacement == null || ids.length == 2 && original == null || !sides[1].trim().matches("\\d{1,6}")) {
+			return null;
+		}
+		return new Weight(original, replacement, Integer.parseInt(sides[1].trim()));
+	}
+
+	/** The weight of a choice after the server's changes. A line for one original beats a line for all. */
+	public static int weight(ResourceLocation original, Option option) {
+		int result = option.weight();
+		boolean exact = false;
+		if (SPEC.isLoaded()) {
+			for (String line : WEIGHTS.get()) {
+				Weight w = weight(line);
+				if (w != null && w.replacement.equals(option.id()) && (original.equals(w.original) || w.original == null && !exact)) {
+					result = w.weight;
+					exact |= w.original != null;
+				}
+			}
+		}
+		return result;
 	}
 
 	private record Override(ReplacementType type, ResourceLocation original, ResourceLocation replacement) {}

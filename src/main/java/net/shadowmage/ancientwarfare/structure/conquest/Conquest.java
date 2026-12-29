@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.shadowmage.ancientwarfare.structure.block.FlagBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounter;
@@ -95,9 +96,23 @@ public final class Conquest {
 				level.removeBlock(s.getBlockPos(), false);
 			}
 		});
+		quiet(level, entry.box);
 		records.claim(entry, player.getUUID(), player.getGameProfile().getName());
 		flag.setOwner(player);
 		level.playSound(null, pos, AWStructureRegistries.PROTECTION_FLAG_CLAIM.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.claimed"), true);
+	}
+
+	/** Alarm bells and war drums stop when their building is taken. */
+	private static void quiet(ServerLevel level, BoundingBox box) {
+		for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+			for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
+				List.copyOf(level.getChunk(x, z).getBlockEntities().values()).forEach(be -> {
+					if (be instanceof SoundBlockEntity sound && box.isInside(be.getBlockPos())) {
+						sound.conquered();
+					}
+				});
+			}
+		}
 	}
 }

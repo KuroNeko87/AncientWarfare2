@@ -1,6 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -21,6 +22,7 @@ import java.util.List;
 public final class StructureClient {
 	private static List<Component> messages = List.of();
 	private static List<ResourceLocation> buildings = List.of();
+	private static boolean draftList;
 
 	private StructureClient() {}
 
@@ -31,7 +33,30 @@ public final class StructureClient {
 
 	public static void openBuilder(InteractionHand hand, ItemStack stack) {
 		messages = List.of();
+		listFor(false);
 		Minecraft.getInstance().setScreen(new BuilderScreen(hand, stack));
+	}
+
+	public static void openDrafting(BlockPos pos) {
+		messages = List.of();
+		listFor(true);
+		buildings = List.of(); // may differ after a /reload
+		Minecraft.getInstance().setScreen(new DraftScreen(pos));
+	}
+
+	/** The two screens show different lists. */
+	private static void listFor(boolean drafting) {
+		if (drafting != draftList) {
+			buildings = List.of();
+			draftList = drafting;
+		}
+	}
+
+	public static void openSite(AWStructureNetwork.SiteState state) {
+		boolean shown = Minecraft.getInstance().screen instanceof SiteScreen screen && screen.update(state);
+		if (!shown && state.first()) {
+			Minecraft.getInstance().setScreen(new SiteScreen(state));
+		}
 	}
 
 	public static void openMarker(BuildingMarkerBlockEntity marker) {
@@ -53,7 +78,7 @@ public final class StructureClient {
 
 	public static void setBuildings(List<ResourceLocation> ids) {
 		buildings = ids;
-		if (Minecraft.getInstance().screen instanceof BuilderScreen screen) {
+		if (Minecraft.getInstance().screen instanceof BuildingChoices.Holder screen) {
 			screen.refresh();
 		}
 	}

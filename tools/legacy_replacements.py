@@ -35,8 +35,8 @@ rustic:grape_leaves = same rustic:grape_leaves | oak_leaves{persistent=true} | U
 grimoireofgaia:deco_garden_gnome = same grimoireofgaia:deco_garden_gnome | potted_red_mushroom | type became facing
 grimoireofgaia:bust_valkyrie = same grimoireofgaia:bust_valkyrie | chiseled_quartz_block | type became facing
 grimoireofgaia:deco_bust_minotaur = grimoireofgaia:bust_minotaur | chiseled_quartz_block | Renamed; type became facing
-harvestcraft:pamdragonfruit = pamhc2trees:pamdragonfruit | air | The new tree is pickier about its branch: in test placements most fruit could not stay and was left out
-harvestcraft:pamcashew = pamhc2trees:pamcashew | air | Hangs under leaves
+harvestcraft:pamdragonfruit = pamhc2trees:pamdragonfruit | spore_blossom | The fruit only stays under leaves, and the old buildings use it bare inside stone; a pink flower hangs there instead
+harvestcraft:pamcashew = pamhc2trees:pamcashew | hanging_roots | The fruit only stays under leaves, and the old buildings use it bare inside stone; roots hang there instead
 harvestcraft:pammaple = pamhc2trees:pammaple | oak_log | Trunk block
 harvestcraft:olive_sapling = pamhc2trees:olive_sapling natures_spirit:olive_sapling | oak_sapling |
 harvestcraft:pambeancrop = farm_and_charm:strawberry_crop | wheat | No bean crop is installed; age is copied when valid

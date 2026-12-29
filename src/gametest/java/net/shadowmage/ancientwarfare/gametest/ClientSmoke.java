@@ -47,6 +47,8 @@ public class ClientSmoke {
 	private static int tick;
 	private static boolean built;
 	private static int builtAt;
+	private static boolean furnished;
+	private static int furnishedAt;
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -178,7 +180,10 @@ public class ClientSmoke {
 				if (t > 480 && !built) {
 					built = BuildingSmoke.step(mc, t - 480);
 					builtAt = t;
-				} else if (t > 480 && FurnitureSmoke.step(mc, t - builtAt)) {
+				} else if (t > 480 && !furnished) {
+					furnished = FurnitureSmoke.step(mc, t - builtAt);
+					furnishedAt = t;
+				} else if (t > 480 && ExamplesSmoke.step(mc, t - furnishedAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

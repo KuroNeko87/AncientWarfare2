@@ -18,7 +18,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
@@ -180,6 +179,9 @@ public class DecorBlock extends Block {
 		if (state.hasProperty(BlockStateProperties.HORIZONTAL_AXIS)) {
 			state = state.setValue(BlockStateProperties.HORIZONTAL_AXIS, look.getClockWise().getAxis());
 		}
+		if (spec.needsFloor && !canSupportCenter(context.getLevel(), context.getClickedPos().below(), Direction.UP)) {
+			return null; // only when placed by hand; many old chimneys have a fire above a hopper
+		}
 		BlockState kind = fromItem(state, context.getItemInHand());
 		return room(context, kind) ? connect(kind, context.getLevel(), context.getClickedPos()) : null;
 	}
@@ -243,15 +245,7 @@ public class DecorBlock extends Block {
 
 	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState other, LevelAccessor level, BlockPos pos, BlockPos otherPos) {
-		if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
-			return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
-		}
 		return direction.getAxis().isHorizontal() ? connect(state, level, pos) : state;
-	}
-
-	@Override
-	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-		return !spec.needsFloor || canSupportCenter(level, pos.below(), Direction.UP);
 	}
 
 	/** Tables share legs and benches share supports with their neighbours. */

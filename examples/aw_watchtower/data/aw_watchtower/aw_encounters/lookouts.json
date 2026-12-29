@@ -1,0 +1,46 @@
+{
+  "comment": "Archers on the roof. More of them on harder difficulties and for larger groups.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.archer",
+          "faction": "empire",
+          "weight": 4,
+          "cost": 1
+        },
+        {
+          "entity": "ancientwarfarenpc:faction.archer.elite",
+          "faction": "empire",
+          "weight": 1,
+          "cost": 3
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "points": 2,
+    "per_player": 1,
+    "difficulty": {
+      "easy": 0.75,
+      "hard": 1.5
+    }
+  },
+  "activation": {
+    "player_range": 40,
+    "ignore_friends": true
+  },
+  "limits": {
+    "alive": 6
+  },
+  "spawn": {
+    "range": 2
+  },
+  "rearm": {
+    "mode": "cooldown",
+    "cooldown": 48000
+  },
+  "conquest": {
+    "ends_when_conquered": true
+  }
+}

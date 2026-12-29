@@ -48,6 +48,16 @@ public final class PlacementReport {
 		return out;
 	}
 
+	/** Everything that will not be there, without exception. */
+	public List<Component> missing() {
+		List<Component> out = new ArrayList<>();
+		for (Status status : List.of(Status.UNRESOLVED, Status.PENDING, Status.REMOVED)) {
+			entries(status).forEach((text, n) -> out.add(Component.translatable("message.ancientwarfarestructure.report." + status.name().toLowerCase(java.util.Locale.ROOT), text, n)
+					.withStyle(status == Status.UNRESOLVED ? ChatFormatting.RED : ChatFormatting.YELLOW)));
+		}
+		return out;
+	}
+
 	/** Short chat form; problems first, at most {@code limit} lines. */
 	public List<Component> chat(int limit) {
 		List<Component> out = new ArrayList<>();
