@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "spookybiomes:ghostly_planks",
+      "type": "block",
+      "fallback": "minecraft:birch_planks"
+    },
+    {
+      "original": "spookybiomes:ghostly_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:birch_sapling"
+        }
+      ],
+      "fallback": "minecraft:birch_sapling"
+    }
+  ]
+}

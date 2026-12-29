@@ -1,0 +1,28 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "biomesoplenty:plant_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:tall_grass",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:grass"
+    },
+    {
+      "original": "biomesoplenty:mud",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:mud"
+        }
+      ],
+      "fallback": "minecraft:mud"
+    }
+  ]
+}

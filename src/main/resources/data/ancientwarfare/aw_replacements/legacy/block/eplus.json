@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "eplus:advanced_table",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "enchantinginfuser:enchanting_infuser",
+          "feature": "enchanting"
+        }
+      ],
+      "fallback": "minecraft:enchanting_table"
+    }
+  ]
+}

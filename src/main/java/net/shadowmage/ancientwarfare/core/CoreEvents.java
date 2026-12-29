@@ -7,8 +7,10 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.core.command.CompatCommand;
 import net.shadowmage.ancientwarfare.core.command.ResearchCommand;
 import net.shadowmage.ancientwarfare.core.network.AWNetwork;
+import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
 import net.shadowmage.ancientwarfare.core.research.ResearchGoals;
 
@@ -19,6 +21,7 @@ public final class CoreEvents {
 	@SubscribeEvent
 	public static void addReloadListeners(AddReloadListenerEvent event) {
 		event.addListener(new ResearchGoals(event.getConditionContext()));
+		event.addListener(new Replacements(event.getConditionContext()));
 	}
 
 	/** Fires on login (one player) and after /reload (everyone). */
@@ -41,11 +44,13 @@ public final class CoreEvents {
 	@SubscribeEvent
 	public static void registerCommands(RegisterCommandsEvent event) {
 		ResearchCommand.register(event.getDispatcher());
+		CompatCommand.register(event.getDispatcher());
 	}
 
 	/** So a broken datapack in the next world cannot fall back to this world's goals. */
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event) {
 		ResearchGoals.clear();
+		Replacements.clear();
 	}
 }

@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "exoticbirds:phoenix_dust",
+      "type": "item",
+      "fallback": "minecraft:blaze_powder"
+    }
+  ]
+}

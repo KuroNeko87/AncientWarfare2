@@ -1,0 +1,37 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "gravestone-extended:gspossessedarmor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor"
+        },
+        {
+          "id": "irons_spellbooks:cursed_armor_stand"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "gravestone-extended:gsvampirebat",
+      "type": "entity",
+      "fallback": "minecraft:bat",
+      "per": "block"
+    },
+    {
+      "original": "gravestone-extended:gsskeletonraider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decrepit_skeleton"
+        }
+      ],
+      "fallback": "minecraft:skeleton",
+      "per": "block"
+    }
+  ]
+}

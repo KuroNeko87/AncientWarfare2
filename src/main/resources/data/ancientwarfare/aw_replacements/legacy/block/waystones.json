@@ -1,0 +1,40 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "waystones:waystone",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "waystones:waystone",
+          "feature": "waystone",
+          "property_map": {
+            "base": {
+              "true": {
+                "half": "lower"
+              },
+              "false": {
+                "half": "upper"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:mossy_stone_bricks",
+        "property_map": {
+          "base": {
+            "true": {
+              "half": "lower"
+            },
+            "false": {
+              "half": "upper"
+            }
+          }
+        }
+      },
+      "contents": "discard"
+    }
+  ]
+}

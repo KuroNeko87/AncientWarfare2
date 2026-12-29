@@ -1,0 +1,63 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "structurize:blockshingle_birch",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:shingles_stairs"
+        },
+        {
+          "id": "mcwroofs:birch_roof"
+        }
+      ],
+      "fallback": "minecraft:birch_stairs",
+      "pick": "first"
+    },
+    {
+      "original": "structurize:blockshingle_acacia",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:orange_shingles_stairs"
+        },
+        {
+          "id": "mcwroofs:acacia_roof"
+        }
+      ],
+      "fallback": "minecraft:acacia_stairs",
+      "pick": "first"
+    },
+    {
+      "original": "structurize:blockcactusdoor",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:jungle_door"
+        }
+      ],
+      "fallback": "minecraft:jungle_door"
+    },
+    {
+      "original": "structurize:blocktimberframe_jungle_horizontalnocap",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "supplementaries:timber_frame"
+        }
+      ],
+      "fallback": "minecraft:stripped_jungle_log"
+    },
+    {
+      "original": "structurize:blocktimberframe_oak_horizontalnocap",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "supplementaries:timber_frame"
+        }
+      ],
+      "fallback": "minecraft:stripped_oak_log"
+    }
+  ]
+}

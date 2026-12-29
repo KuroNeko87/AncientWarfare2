@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "eerieentities:cursed_armor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor"
+        },
+        {
+          "id": "irons_spellbooks:cursed_armor_stand"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    }
+  ]
+}

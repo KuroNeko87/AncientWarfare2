@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "minecraft:chests/village_blacksmith",
+      "type": "loot_table",
+      "fallback": "minecraft:chests/village/village_weaponsmith"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "pirates:ghastly_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:warped_stairs"
+        }
+      ],
+      "fallback": "minecraft:warped_stairs"
+    }
+  ]
+}

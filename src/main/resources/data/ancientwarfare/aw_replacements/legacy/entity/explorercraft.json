@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "explorercraft:wizard",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.spellcaster"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    }
+  ]
+}

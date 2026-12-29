@@ -1,0 +1,467 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "mocreatures:werewolf",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:elokosa_howler"
+        },
+        {
+          "id": "twilightforest:mist_wolf"
+        }
+      ],
+      "fallback": "minecraft:wolf",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:snail",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:snail"
+        },
+        {
+          "id": "crittersandcompanions:snail"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:rat",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:rat"
+        },
+        {
+          "id": "caverns_and_chasms:rat"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:mouse",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "faunify:mouse"
+        }
+      ],
+      "fallback": "minecraft:rabbit",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:silverskeleton",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:skeleton_thrasher"
+        },
+        {
+          "id": "cataclysm:draugr"
+        }
+      ],
+      "fallback": "minecraft:stray",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:ant",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:ant"
+        },
+        {
+          "id": "naturalist:ant"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:horsemob",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_horse"
+        }
+      ],
+      "fallback": "minecraft:skeleton_horse",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:manticore",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:savagefang"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:cod",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_cod"
+        }
+      ],
+      "fallback": "minecraft:cod",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:wraith",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:wraith"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:flamewraith",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "undead_unleashed:flamebreather"
+        }
+      ],
+      "fallback": "minecraft:blaze",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:crocodile",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:alligator"
+        },
+        {
+          "id": "alexsmobs:crocodile"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:roach",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:cockroach"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:firefly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:firefly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:scorpion",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:jungle_scorpion"
+        },
+        {
+          "id": "naturalist:desert_scorpion"
+        },
+        {
+          "id": "hmag:scorpion"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fireogre",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:ogre"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:greenogre",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:ogre"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:cricket",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:cricket"
+        },
+        {
+          "id": "faunify:grasshopper"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:dragonfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:dragonfly"
+        },
+        {
+          "id": "crittersandcompanions:dragonfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:bee",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_bee"
+        }
+      ],
+      "fallback": "minecraft:bee",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:maggot",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:maggot"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:wwolf",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:hostile_wolf"
+        }
+      ],
+      "fallback": "minecraft:wolf",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:crab",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:crab"
+        },
+        {
+          "id": "quark:crab"
+        },
+        {
+          "id": "friendsandfoes:crab"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:kitty",
+      "type": "entity",
+      "fallback": "minecraft:cat",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:deer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:deer"
+        },
+        {
+          "id": "environmental:deer"
+        },
+        {
+          "id": "twilightforest:deer"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fishy",
+      "type": "entity",
+      "fallback": "minecraft:tropical_fish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:snake",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:snake"
+        },
+        {
+          "id": "alexsmobs:rattlesnake"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:butterfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:butterfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:komododragon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:komodo_dragon"
+        },
+        {
+          "id": "alexsmobs:komodo_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:duck",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:duck"
+        },
+        {
+          "id": "environmental:duck"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:fly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:ostrich",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:ostrich"
+        },
+        {
+          "id": "alexsmobs:emu"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:mantaray",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:ray"
+        },
+        {
+          "id": "hybrid_aquatic:manta_ray"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:shark",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:great_white_shark"
+        },
+        {
+          "id": "alexsmobs:hammerhead_shark"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:clownfish",
+      "type": "entity",
+      "fallback": "minecraft:tropical_fish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:boar",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:boar"
+        },
+        {
+          "id": "twilightforest:boar"
+        }
+      ],
+      "fallback": "minecraft:pig",
+      "per": "block",
+      "pick": "first"
+    }
+  ]
+}

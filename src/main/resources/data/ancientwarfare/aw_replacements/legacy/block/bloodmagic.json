@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "bloodmagic:altar",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:blood_cauldron"
+        }
+      ],
+      "fallback": "minecraft:cauldron",
+      "contents": "discard"
+    }
+  ]
+}

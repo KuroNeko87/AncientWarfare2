@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "owls:owl",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "fowlplay:hawk"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    }
+  ]
+}

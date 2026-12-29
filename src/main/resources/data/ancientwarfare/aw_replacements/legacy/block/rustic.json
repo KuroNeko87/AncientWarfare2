@@ -1,0 +1,211 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "rustic:grape_leaves",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "rustic:grape_leaves"
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:gargoyle",
+      "type": "block",
+      "fallback": "minecraft:stone_brick_wall"
+    },
+    {
+      "original": "rustic:table_spruce",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:spruce_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:table_birch",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:birch_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:table_big_oak",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:dark_oak_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:chair_birch",
+      "type": "block",
+      "fallback": "minecraft:birch_stairs"
+    },
+    {
+      "original": "rustic:chair_big_oak",
+      "type": "block",
+      "fallback": "minecraft:dark_oak_stairs"
+    },
+    {
+      "original": "rustic:deathstalk_mushroom",
+      "type": "block",
+      "fallback": "minecraft:red_mushroom"
+    },
+    {
+      "original": "rustic:mooncap_mushroom",
+      "type": "block",
+      "fallback": "minecraft:brown_mushroom"
+    },
+    {
+      "original": "rustic:barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:liquid_barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:brewing_barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:leaves_apple",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:leaves",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:vase",
+      "type": "block",
+      "fallback": "minecraft:flower_pot"
+    },
+    {
+      "original": "rustic:grape_stem",
+      "type": "block",
+      "fallback": "minecraft:oak_fence"
+    },
+    {
+      "original": "rustic:rope",
+      "type": "block",
+      "fallback": "minecraft:chain"
+    },
+    {
+      "original": "rustic:log",
+      "type": "block",
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "rustic:chili_crop",
+      "type": "block",
+      "fallback": "minecraft:carrots"
+    },
+    {
+      "original": "rustic:tomato_crop",
+      "type": "block",
+      "fallback": "minecraft:beetroots"
+    },
+    {
+      "original": "rustic:aloe_vera",
+      "type": "block",
+      "fallback": "minecraft:fern"
+    },
+    {
+      "original": "rustic:candle",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:candle_gold",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:beehive",
+      "type": "block",
+      "fallback": "minecraft:bee_nest"
+    },
+    {
+      "original": "rustic:apiary",
+      "type": "block",
+      "fallback": "minecraft:beehive"
+    },
+    {
+      "original": "rustic:iron_lantern",
+      "type": "block",
+      "fallback": "minecraft:lantern"
+    },
+    {
+      "original": "rustic:chandelier",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:lantern",
+        "properties": {
+          "hanging": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:slate",
+      "type": "block",
+      "fallback": "minecraft:deepslate"
+    },
+    {
+      "original": "rustic:stone_pillar",
+      "type": "block",
+      "fallback": "minecraft:chiseled_stone_bricks"
+    },
+    {
+      "original": "rustic:chain",
+      "type": "block",
+      "fallback": "minecraft:chain"
+    },
+    {
+      "original": "rustic:cabinet",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    }
+  ]
+}

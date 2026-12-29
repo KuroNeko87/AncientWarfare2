@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "fallback": "minecraft:potion"
+    },
+    {
+      "original": "rustic:*seeds",
+      "type": "item",
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "rustic:*",
+      "type": "item",
+      "fallback": "minecraft:apple"
+    }
+  ]
+}

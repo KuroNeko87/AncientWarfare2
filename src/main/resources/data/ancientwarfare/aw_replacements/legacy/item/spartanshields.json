@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "spartanshields:*",
+      "type": "item",
+      "fallback": "minecraft:shield"
+    }
+  ]
+}

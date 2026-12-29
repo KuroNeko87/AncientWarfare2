@@ -1,0 +1,177 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "dungeonmobs:dmshrieker",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmhookhorror",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dread_beast"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmvampire",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "vampirism:vampire"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmghoul",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dread_ghoul"
+        },
+        {
+          "id": "born_in_chaos_v1:decaying_zombie"
+        }
+      ],
+      "fallback": "minecraft:husk",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmbeholder",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:behender"
+        }
+      ],
+      "fallback": "minecraft:guardian",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmrustmonster",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:slime_beetle"
+        }
+      ],
+      "fallback": "minecraft:spider",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmcavefisher",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:arachne"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmtroll",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:troll"
+        },
+        {
+          "id": "iceandfire:troll"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmumberhulk",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:pinch_beetle"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmillithid",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:cultist"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmeldermob",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:creep"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmghost",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "hmag:ghost"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmrakshasa",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:werecat"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmdestrachan",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:skreecher"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmmanticore",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:savagefang"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    }
+  ]
+}

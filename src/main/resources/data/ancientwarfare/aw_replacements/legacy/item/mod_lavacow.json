@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "mod_lavacow:*",
+      "type": "item",
+      "fallback": "minecraft:rotten_flesh"
+    }
+  ]
+}

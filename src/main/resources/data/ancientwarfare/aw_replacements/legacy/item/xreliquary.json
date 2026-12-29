@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "xreliquary:*",
+      "type": "item",
+      "fallback": "minecraft:glowstone_dust"
+    }
+  ]
+}

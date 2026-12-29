@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "primitivemobs:goblin_mace",
+      "type": "item",
+      "fallback": "minecraft:stone_axe"
+    }
+  ]
+}

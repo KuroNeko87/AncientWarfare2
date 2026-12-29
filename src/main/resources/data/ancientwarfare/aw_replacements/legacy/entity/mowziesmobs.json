@@ -1,0 +1,106 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "mowziesmobs:naga",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:naga"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:foliaath",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:foliaath"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:frostmaw",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:frostmaw"
+        }
+      ],
+      "fallback": "minecraft:polar_bear",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:ferrous_wroughtnaut",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:ferrous_wroughtnaut"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:grottol",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:grottol"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:barakoana",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthana_raptor"
+        },
+        {
+          "id": "grimoireofgaia:goblin_feral"
+        }
+      ],
+      "fallback": "minecraft:pillager",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mowziesmobs:barakoaya",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthana_crane"
+        },
+        {
+          "id": "grimoireofgaia:shaman"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mowziesmobs:barako",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthi"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    }
+  ]
+}

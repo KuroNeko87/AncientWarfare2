@@ -1,0 +1,15 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "charm:barrel",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:barrel"
+        }
+      ],
+      "fallback": "minecraft:barrel"
+    }
+  ]
+}

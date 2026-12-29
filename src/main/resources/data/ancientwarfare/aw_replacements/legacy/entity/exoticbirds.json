@@ -1,0 +1,54 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "exoticbirds:seagull",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:seagull"
+        },
+        {
+          "id": "fowlplay:gull"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "exoticbirds:parrot",
+      "type": "entity",
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:water_phoenix",
+      "type": "entity",
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:roadrunner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:roadrunner"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:owl",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "fowlplay:hawk"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    }
+  ]
+}

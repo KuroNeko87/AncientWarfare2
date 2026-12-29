@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "charm:charged_emerald",
+      "type": "item",
+      "fallback": "minecraft:emerald"
+    }
+  ]
+}

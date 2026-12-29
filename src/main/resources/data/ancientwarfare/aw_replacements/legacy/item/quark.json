@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "quark:*",
+      "type": "item",
+      "fallback": "minecraft:flint"
+    }
+  ]
+}

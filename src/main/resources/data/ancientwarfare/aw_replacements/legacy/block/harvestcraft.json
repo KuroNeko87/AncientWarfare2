@@ -1,0 +1,219 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "harvestcraft:pamdragonfruit",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pamdragonfruit"
+        }
+      ],
+      "fallback": "minecraft:air"
+    },
+    {
+      "original": "harvestcraft:pamcashew",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pamcashew"
+        }
+      ],
+      "fallback": "minecraft:air"
+    },
+    {
+      "original": "harvestcraft:pammaple",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pammaple"
+        }
+      ],
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "harvestcraft:olive_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:olive_sapling"
+        },
+        {
+          "id": "natures_spirit:olive_sapling"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pambeancrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:strawberry_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamryecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:barley_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pambarleycrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:barley_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamcabbagecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        }
+      ],
+      "fallback": "minecraft:beetroots"
+    },
+    {
+      "original": "harvestcraft:pamlettucecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        },
+        {
+          "id": "farm_and_charm:lettuce_crop"
+        }
+      ],
+      "fallback": "minecraft:beetroots",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pampeascrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        }
+      ],
+      "fallback": "minecraft:potatoes"
+    },
+    {
+      "original": "harvestcraft:pamonioncrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:onions"
+        },
+        {
+          "id": "farm_and_charm:onion_crop"
+        }
+      ],
+      "fallback": "minecraft:carrots",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pamoatscrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:oat_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamcorncrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:corn_crop",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:apiary",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "rustic:apiary"
+        },
+        {
+          "id": "minecraft:beehive"
+        }
+      ],
+      "fallback": "minecraft:beehive",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:beehive",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "rustic:beehive"
+        },
+        {
+          "id": "minecraft:bee_nest"
+        }
+      ],
+      "fallback": "minecraft:bee_nest",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:windygarden",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:tall_grass",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:grass"
+    },
+    {
+      "original": "harvestcraft:well",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:water_cauldron",
+          "properties": {
+            "level": "3"
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:water_cauldron",
+        "properties": {
+          "level": "3"
+        }
+      }
+    },
+    {
+      "original": "harvestcraft:chocolatesprinklecake",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:cake"
+        }
+      ],
+      "fallback": "minecraft:cake"
+    }
+  ]
+}

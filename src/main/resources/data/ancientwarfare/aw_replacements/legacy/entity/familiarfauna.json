@@ -1,0 +1,56 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "familiarfauna:familiarfauna.butterfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:butterfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.turkey",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:turkey"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.deer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:deer"
+        },
+        {
+          "id": "environmental:deer"
+        },
+        {
+          "id": "twilightforest:deer"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.pixie",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie"
+        }
+      ],
+      "fallback": "minecraft:allay",
+      "per": "block"
+    }
+  ]
+}

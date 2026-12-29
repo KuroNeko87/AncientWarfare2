@@ -1,0 +1,173 @@
+legacy_id,templates,status,replacements (weight),fallback,notes,runtime_check
+ebwizardry:crystal_flower,97,verified id,hexalia:celestial_bloom (60); hexalia:spirit_bloom (30); iceandfire:frost_lily (5); iceandfire:fire_lily (3); iceandfire:lightning_lily (2),minecraft:allium,Directive section 5,hexalia:celestial_bloom registered; hexalia:spirit_bloom registered; iceandfire:frost_lily registered; iceandfire:fire_lily registered; iceandfire:lightning_lily registered
+eplus:advanced_table,55,verified id,enchantinginfuser:enchanting_infuser,minecraft:enchanting_table,Use enchantinginfuser:advanced_enchanting_infuser in high-tier structures by datapack,enchantinginfuser:enchanting_infuser registered
+ebwizardry:arcane_workbench,51,verified id,irons_spellbooks:inscription_table,minecraft:lectern,Two blocks wide; the fallback is used where the second half has no room,irons_spellbooks:inscription_table registered
+rustic:gargoyle,23,kept,,minecraft:stone_brick_wall,still installed under the same id; the fallback is for packs without the mod,rustic:gargoyle registered
+rustic:table_spruce,22,kept,,minecraft:spruce_slab,still installed under the same id; the fallback is for packs without the mod,rustic:table_spruce registered
+iceandfire:goldpile,16,verified id,iceandfire:gold_pile,minecraft:yellow_carpet,Renamed,iceandfire:gold_pile registered
+rustic:deathstalk_mushroom,16,kept,,minecraft:red_mushroom,still installed under the same id; the fallback is for packs without the mod,rustic:deathstalk_mushroom registered
+harvestcraft:pamdragonfruit,13,verified id,pamhc2trees:pamdragonfruit,minecraft:air,The new tree is pickier about its branch: in test placements most fruit could not stay and was left out,pamhc2trees:pamdragonfruit registered
+rustic:barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:barrel registered
+rustic:liquid_barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:liquid_barrel registered
+iceandfire:chared_stone,10,kept,,minecraft:blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_stone registered
+rustic:leaves_apple,10,kept,,minecraft:oak_leaves,still installed under the same id; the fallback is for packs without the mod,rustic:leaves_apple registered
+waystones:waystone,10,verified id,waystones:waystone,minecraft:mossy_stone_bricks,"same mod, id or state changed; base=true/false became half=lower/upper",waystones:waystone registered
+rustic:vase,9,kept,,minecraft:flower_pot,still installed under the same id; the fallback is for packs without the mod,rustic:vase registered
+ebwizardry:crystal_ore,8,verified id,minecraft:amethyst_block,minecraft:stone,Legacy ore was mostly decoration here,minecraft:amethyst_block registered
+iceandfire:chared_cobblestone,8,kept,,minecraft:cobbled_deepslate,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_cobblestone registered
+iceandfire:silver_ore,8,kept,,minecraft:iron_ore,still installed under the same id; the fallback is for packs without the mod,iceandfire:silver_ore registered
+rustic:brewing_barrel,8,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:brewing_barrel registered
+iceandfire:ash,7,kept,,minecraft:gravel,still installed under the same id; the fallback is for packs without the mod,iceandfire:ash registered
+rustic:chair_birch,6,kept,,minecraft:birch_stairs,still installed under the same id; the fallback is for packs without the mod,rustic:chair_birch registered
+rustic:grape_leaves,6,verified id,rustic:grape_leaves,minecraft:oak_leaves,"same mod, id or state changed; Unknown old properties are dropped",rustic:grape_leaves registered
+rustic:grape_stem,6,kept,,minecraft:oak_fence,still installed under the same id; the fallback is for packs without the mod,rustic:grape_stem registered
+comforts:hammock_white,5,kept,,minecraft:white_wool,still installed under the same id; the fallback is for packs without the mod,comforts:hammock_white registered
+rustic:leaves,5,kept,,minecraft:oak_leaves,still installed under the same id; the fallback is for packs without the mod,rustic:leaves NOT TESTED
+rustic:rope,5,kept,,minecraft:chain,still installed under the same id; the fallback is for packs without the mod,rustic:rope registered
+grimoireofgaia:deco_garden_gnome,4,verified id,grimoireofgaia:deco_garden_gnome,minecraft:potted_red_mushroom,"same mod, id or state changed; type became facing",grimoireofgaia:deco_garden_gnome registered
+iceandfire:chared_grass,4,kept,,minecraft:coarse_dirt,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_grass registered
+rustic:chili_crop,4,kept,,minecraft:carrots,still installed under the same id; the fallback is for packs without the mod,rustic:chili_crop registered
+rustic:log,4,kept,,minecraft:oak_log,still installed under the same id; the fallback is for packs without the mod,rustic:log NOT TESTED
+rustic:table_birch,4,kept,,minecraft:birch_slab,still installed under the same id; the fallback is for packs without the mod,rustic:table_birch registered
+rustic:tomato_crop,4,kept,,minecraft:beetroots,still installed under the same id; the fallback is for packs without the mod,rustic:tomato_crop registered
+zawa:barrel,4,verified id,minecraft:barrel,minecraft:barrel,,minecraft:barrel registered
+betteranimalsplus:hirschgeistskull_1,3,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+comforts:hammock_silver,3,verified id,comforts:hammock_light_gray,minecraft:light_gray_wool,Silver became light gray in 1.13,comforts:hammock_light_gray registered
+harvestcraft:pamcashew,3,verified id,pamhc2trees:pamcashew,minecraft:air,Hangs under leaves,pamhc2trees:pamcashew registered
+iceandfire:dragonscale_silver,3,kept,,minecraft:light_gray_concrete,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragonscale_silver registered
+iceandfire:dread_spawner,3,kept,,minecraft:polished_blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_spawner registered
+iceandfire:dread_torch,3,kept,,minecraft:soul_torch,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_torch registered
+iceandfire:frozen_stone,3,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:frozen_stone registered
+iceandfire:lectern,3,kept,,minecraft:lectern,still installed under the same id; the fallback is for packs without the mod,iceandfire:lectern registered
+iceandfire:silverpile,3,verified id,iceandfire:silver_pile,minecraft:light_gray_carpet,Renamed,iceandfire:silver_pile registered
+xreliquary:pedestal,3,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Contents are not copied,irons_spellbooks:pedestal registered; supplementaries:pedestal registered
+zawa:river_stone,3,verified id,twigs:pebble,minecraft:andesite,,twigs:pebble registered
+byg:aspen_sapling,2,verified id,natures_spirit:aspen_sapling,minecraft:birch_sapling,,natures_spirit:aspen_sapling registered
+comforts:sleeping_bag_pink,2,kept,,minecraft:pink_carpet,still installed under the same id; the fallback is for packs without the mod,comforts:sleeping_bag_pink registered
+ebwizardry:magic_light,2,verified id,minecraft:light,minecraft:light,,minecraft:light registered
+ebwizardry:runestone_pedestal,2,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Display only; no contents are copied,irons_spellbooks:pedestal registered; supplementaries:pedestal registered
+explorercraft:basalt,2,verified id,minecraft:basalt,minecraft:basalt,,minecraft:basalt registered
+explorercraft:cherry_fence_gate,2,verified id,minecraft:cherry_fence_gate,minecraft:cherry_fence_gate,,minecraft:cherry_fence_gate registered
+futuremc:grindstone,2,verified id,minecraft:grindstone,minecraft:grindstone,,minecraft:grindstone registered
+grimoireofgaia:bust_valkyrie,2,verified id,grimoireofgaia:bust_valkyrie,minecraft:chiseled_quartz_block,"same mod, id or state changed; type became facing",grimoireofgaia:bust_valkyrie registered
+grimoireofgaia:deco_bust_minotaur,2,verified id,grimoireofgaia:bust_minotaur,minecraft:chiseled_quartz_block,Renamed; type became facing,grimoireofgaia:bust_minotaur registered
+harvestcraft:pambeancrop,2,verified id,farm_and_charm:strawberry_crop,minecraft:wheat,No bean crop is installed; age is copied when valid,farm_and_charm:strawberry_crop registered
+iceandfire:chared_dirt,2,kept,,minecraft:coarse_dirt,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_dirt registered
+iceandfire:chared_gravel,2,kept,,minecraft:gravel,still installed under the same id; the fallback is for packs without the mod,iceandfire:chared_gravel registered
+iceandfire:dragon_bone_block,2,kept,,minecraft:bone_block,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragon_bone_block registered
+iceandfire:dragon_ice,2,kept,,minecraft:blue_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragon_ice registered
+iceandfire:dragon_ice_spikes,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragon_ice_spikes registered
+iceandfire:dragonforge_ice_brick,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragonforge_ice_brick registered
+iceandfire:dragonforge_ice_input,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:dragonforge_ice_input registered
+iceandfire:dread_stone,2,kept,,minecraft:blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone registered
+iceandfire:dread_stone_bricks,2,kept,,minecraft:polished_blackstone_bricks,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_bricks registered
+iceandfire:dread_stone_bricks_chiseled,2,kept,,minecraft:chiseled_polished_blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_bricks_chiseled registered
+iceandfire:dread_stone_bricks_cracked,2,kept,,minecraft:cracked_polished_blackstone_bricks,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_bricks_cracked registered
+iceandfire:dread_stone_bricks_mossy,2,kept,,minecraft:mossy_stone_bricks,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_bricks_mossy registered
+iceandfire:dread_stone_face,2,kept,,minecraft:chiseled_polished_blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_face registered
+iceandfire:dread_stone_slab,2,verified id,iceandfire:dread_stone_slab,minecraft:polished_blackstone_slab,"same mod, id or state changed; half became type",iceandfire:dread_stone_slab registered
+iceandfire:dread_stone_stairs,2,kept,,minecraft:polished_blackstone_brick_stairs,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_stairs registered
+iceandfire:dread_stone_tile,2,kept,,minecraft:polished_blackstone,still installed under the same id; the fallback is for packs without the mod,iceandfire:dread_stone_tile registered
+iceandfire:dreadwood_planks,2,kept,,minecraft:dark_oak_planks,still installed under the same id; the fallback is for packs without the mod,iceandfire:dreadwood_planks registered
+iceandfire:dreadwood_planks_lock,2,kept,,minecraft:dark_oak_planks,still installed under the same id; the fallback is for packs without the mod,iceandfire:dreadwood_planks_lock registered
+iceandfire:frozen_cobblestone,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:frozen_cobblestone registered
+iceandfire:frozen_dirt,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod,iceandfire:frozen_dirt registered
+iceandfire:frozen_grass,2,kept,,minecraft:snow_block,still installed under the same id; the fallback is for packs without the mod,iceandfire:frozen_grass registered
+iceandfire:sapphire_block,2,kept,,minecraft:lapis_block,still installed under the same id; the fallback is for packs without the mod,iceandfire:sapphire_block registered
+pirates:ghastly_stairs,2,verified id,minecraft:warped_stairs,minecraft:warped_stairs,,minecraft:warped_stairs registered
+rustic:aloe_vera,2,kept,,minecraft:fern,still installed under the same id; the fallback is for packs without the mod,rustic:aloe_vera registered
+rustic:beehive,2,kept,,minecraft:bee_nest,still installed under the same id; the fallback is for packs without the mod,rustic:beehive registered
+rustic:candle,2,kept,,minecraft:candle,still installed under the same id; the fallback is for packs without the mod,rustic:candle registered
+rustic:iron_lantern,2,kept,,minecraft:lantern,still installed under the same id; the fallback is for packs without the mod,rustic:iron_lantern registered
+rustic:mooncap_mushroom,2,kept,,minecraft:brown_mushroom,still installed under the same id; the fallback is for packs without the mod,rustic:mooncap_mushroom registered
+rustic:slate,2,kept,,minecraft:deepslate,still installed under the same id; the fallback is for packs without the mod,rustic:slate registered
+simplytea:tea_sapling,2,verified id,minecraft:azalea,minecraft:azalea,,minecraft:azalea registered
+simplytea:tea_trunk,2,verified id,natures_spirit:maple_log,minecraft:oak_log,,natures_spirit:maple_log registered
+spookybiomes:ghostly_planks,2,vanilla,,minecraft:birch_planks,,spookybiomes:ghostly_planks NOT TESTED
+structurize:blockcactusdoor,2,verified id,minecraft:jungle_door,minecraft:jungle_door,Both halves were not always recorded,minecraft:jungle_door registered
+structurize:blockshingle_acacia,2,verified id,quark:orange_shingles_stairs; mcwroofs:acacia_roof,minecraft:acacia_stairs,,quark:orange_shingles_stairs registered; mcwroofs:acacia_roof registered
+structurize:blockshingle_birch,2,verified id,quark:shingles_stairs; mcwroofs:birch_roof,minecraft:birch_stairs,,quark:shingles_stairs registered; mcwroofs:birch_roof registered
+structurize:blocktimberframe_jungle_horizontalnocap,2,verified id,supplementaries:timber_frame,minecraft:stripped_jungle_log,,supplementaries:timber_frame registered
+xreliquary:pedestal_passive,2,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Contents are not copied,irons_spellbooks:pedestal registered; supplementaries:pedestal registered
+zawa:lion_plush,2,verified id,minecraft:yellow_wool,minecraft:yellow_wool,,minecraft:yellow_wool registered
+betteranimalsplus:bearhead_1,1,verified id,handcrafted:bear_trophy,minecraft:skeleton_skull,,handcrafted:bear_trophy registered
+betteranimalsplus:bearhead_2,1,verified id,handcrafted:bear_trophy,minecraft:skeleton_skull,,handcrafted:bear_trophy registered
+betteranimalsplus:boarhead_3,1,verified id,handcrafted:bear_trophy,minecraft:piglin_head,,handcrafted:bear_trophy registered
+betteranimalsplus:deerhead_1,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+betteranimalsplus:deerhead_2,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+betteranimalsplus:moosehead_1,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+betteranimalsplus:moosehead_2,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+betteranimalsplus:moosehead_4,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,,handcrafted:goat_trophy registered
+betteranimalsplus:wolfhead_1,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,,handcrafted:wolf_trophy registered
+betteranimalsplus:wolfhead_2,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,,handcrafted:wolf_trophy registered
+betteranimalsplus:wolfhead_3,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,,handcrafted:wolf_trophy registered
+betteranimalsplus:wolfhead_6,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,,handcrafted:wolf_trophy registered
+biomesoplenty:mud,1,verified id,minecraft:mud,minecraft:mud,,minecraft:mud registered
+biomesoplenty:plant_1,1,verified id,minecraft:tall_grass,minecraft:grass,Wild barley,minecraft:tall_grass registered
+bloodmagic:altar,1,verified id,irons_spellbooks:blood_cauldron,minecraft:cauldron,,irons_spellbooks:blood_cauldron registered
+charm:barrel,1,verified id,minecraft:barrel,minecraft:barrel,,minecraft:barrel registered
+dungeontactics:flower_ailment,1,verified id,hexalia:astrylis,minecraft:allium,"Wither rose would hurt visitors, so it is not used",hexalia:astrylis registered
+dungeontactics:flower_bark,1,verified id,hexalia:begonia,minecraft:orange_tulip,,hexalia:begonia registered
+dungeontactics:flower_fade,1,verified id,hexalia:astrylis,minecraft:white_tulip,,hexalia:astrylis registered
+dungeontactics:flower_tangle,1,verified id,hexalia:astrylis,minecraft:azure_bluet,,hexalia:astrylis registered
+dungeontactics:flower_xp,1,verified id,hexalia:begonia,minecraft:dandelion,,hexalia:begonia registered
+dungeontactics:trap_fire,1,verified id,minecraft:magma_block,minecraft:magma_block,Trap is not reproduced,minecraft:magma_block registered
+ebwizardry:runestone,1,verified id,twilightforest:violet_castle_rune_brick,minecraft:chiseled_deepslate,,twilightforest:violet_castle_rune_brick registered
+ebwizardry:transportation_stone,1,verified id,waystones:waystone,minecraft:lodestone,"Names, owners and activation are never copied",waystones:waystone registered
+experienceore:experience_ore,1,verified id,minecraft:lapis_ore,minecraft:stone,,minecraft:lapis_ore registered
+gemsplusplus:oreamethyst,1,verified id,minecraft:amethyst_block,minecraft:stone,,minecraft:amethyst_block registered
+gemsplusplus:orechrysocolla,1,verified id,minecraft:lapis_ore,minecraft:stone,,minecraft:lapis_ore registered
+gemsplusplus:oremalachite,1,verified id,minecraft:copper_ore,minecraft:stone,,minecraft:copper_ore registered
+harvestcraft:apiary,1,verified id,rustic:apiary; minecraft:beehive,minecraft:beehive,Bees are not created,rustic:apiary registered; minecraft:beehive registered
+harvestcraft:beehive,1,verified id,rustic:beehive; minecraft:bee_nest,minecraft:bee_nest,,rustic:beehive registered; minecraft:bee_nest registered
+harvestcraft:chocolatesprinklecake,1,verified id,minecraft:cake,minecraft:cake,,minecraft:cake registered
+harvestcraft:olive_sapling,1,verified id,pamhc2trees:olive_sapling; natures_spirit:olive_sapling,minecraft:oak_sapling,,pamhc2trees:olive_sapling registered; natures_spirit:olive_sapling registered
+harvestcraft:pambarleycrop,1,verified id,farm_and_charm:barley_crop,minecraft:wheat,,farm_and_charm:barley_crop registered
+harvestcraft:pamcabbagecrop,1,verified id,farmersdelight:cabbages,minecraft:beetroots,,farmersdelight:cabbages registered
+harvestcraft:pamcorncrop,1,verified id,farm_and_charm:corn_crop,minecraft:wheat,Only the bottom half was recorded,farm_and_charm:corn_crop registered
+harvestcraft:pamlettucecrop,1,verified id,farmersdelight:cabbages; farm_and_charm:lettuce_crop,minecraft:beetroots,,farmersdelight:cabbages registered; farm_and_charm:lettuce_crop registered
+harvestcraft:pammaple,1,verified id,pamhc2trees:pammaple,minecraft:oak_log,Trunk block,pamhc2trees:pammaple registered
+harvestcraft:pamoatscrop,1,verified id,farm_and_charm:oat_crop,minecraft:wheat,,farm_and_charm:oat_crop registered
+harvestcraft:pamonioncrop,1,verified id,farmersdelight:onions; farm_and_charm:onion_crop,minecraft:carrots,,farmersdelight:onions registered; farm_and_charm:onion_crop registered
+harvestcraft:pampeascrop,1,verified id,farmersdelight:cabbages,minecraft:potatoes,No pea crop is installed,farmersdelight:cabbages registered
+harvestcraft:pamryecrop,1,verified id,farm_and_charm:barley_crop,minecraft:wheat,,farm_and_charm:barley_crop registered
+harvestcraft:well,1,verified id,minecraft:water_cauldron,minecraft:water_cauldron,,minecraft:water_cauldron registered
+harvestcraft:windygarden,1,verified id,minecraft:tall_grass,minecraft:grass,,minecraft:tall_grass registered
+iceandfire:nest,1,verified id,iceandfire:nest,minecraft:hay_block,"same mod, id or state changed; IaF still ships it",iceandfire:nest registered
+iceandfire:pixie_house,1,verified id,iceandfire:pixie_house_oak; iceandfire:pixie_house_mushroom_red; iceandfire:pixie_house_mushroom_brown,minecraft:lantern,Split into one block per variant,iceandfire:pixie_house_oak registered; iceandfire:pixie_house_mushroom_red registered; iceandfire:pixie_house_mushroom_brown registered
+iceandfire:sapphire_ore,1,kept,,minecraft:lapis_ore,still installed under the same id; the fallback is for packs without the mod,iceandfire:sapphire_ore registered
+minecraftfuture:grindstone,1,verified id,minecraft:grindstone,minecraft:grindstone,,minecraft:grindstone registered
+mowziesmobs:painted_acacia_slab,1,verified id,minecraft:acacia_slab,minecraft:acacia_slab,,minecraft:acacia_slab registered
+quark:bark_oak_slab,1,verified id,minecraft:oak_slab,minecraft:oak_slab,,minecraft:oak_slab registered
+quark:bark_oak_stairs,1,verified id,minecraft:oak_stairs,minecraft:oak_stairs,,minecraft:oak_stairs registered
+quark:basalt,1,verified id,minecraft:smooth_basalt,minecraft:smooth_basalt,,minecraft:smooth_basalt registered
+quark:carved_wood,1,verified id,minecraft:chiseled_bookshelf,minecraft:oak_planks,,minecraft:chiseled_bookshelf registered
+quark:framed_glass_pane,1,kept,,minecraft:glass_pane,still installed under the same id; the fallback is for packs without the mod,quark:framed_glass_pane registered
+quark:jasper,1,kept,,minecraft:granite,still installed under the same id; the fallback is for packs without the mod,quark:jasper registered
+quark:limestone,1,kept,,minecraft:calcite,still installed under the same id; the fallback is for packs without the mod,quark:limestone registered
+quark:limestone_wall,1,kept,,minecraft:sandstone_wall,still installed under the same id; the fallback is for packs without the mod,quark:limestone_wall registered
+quark:marble,1,verified id,minecraft:calcite,minecraft:calcite,,minecraft:calcite registered
+quark:sandstone_new,1,verified id,quark:sandstone_bricks,minecraft:smooth_sandstone,,quark:sandstone_bricks registered
+quark:slate,1,verified id,minecraft:deepslate,minecraft:deepslate,,minecraft:deepslate registered
+quark:smoker,1,verified id,minecraft:smoker,minecraft:smoker,,minecraft:smoker registered
+quark:stained_clay_tiles,1,verified id,quark:cyan_shingles,minecraft:cyan_terracotta,,quark:cyan_shingles registered
+quark:stained_clay_tiles_cyan_slab,1,verified id,quark:cyan_shingles_slab,minecraft:prismarine_brick_slab,,quark:cyan_shingles_slab registered
+quark:stained_clay_tiles_cyan_stairs,1,verified id,quark:cyan_shingles_stairs,minecraft:prismarine_brick_stairs,,quark:cyan_shingles_stairs registered
+quark:vertical_planks,1,verified id,quark:vertical_oak_planks,minecraft:oak_planks,,quark:vertical_oak_planks registered
+quark:world_stone_bricks,1,verified id,quark:limestone_bricks,minecraft:stone_bricks,Variant is chosen by the by-variant rules,quark:limestone_bricks registered
+quark:world_stone_pavement,1,verified id,quark:polished_limestone,minecraft:polished_andesite,,quark:polished_limestone registered
+rats:garbage_pile,1,verified id,minecraft:coarse_dirt,minecraft:coarse_dirt,,minecraft:coarse_dirt registered
+rats:rat_hole,1,verified id,minecraft:oak_planks,minecraft:oak_planks,,minecraft:oak_planks registered
+rats:rattrap,1,verified id,minecraft:oak_pressure_plate,minecraft:oak_pressure_plate,,minecraft:oak_pressure_plate registered
+rustic:apiary,1,kept,,minecraft:beehive,still installed under the same id; the fallback is for packs without the mod,rustic:apiary registered
+rustic:cabinet,1,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod,rustic:cabinet registered
+rustic:candle_gold,1,kept,,minecraft:candle,still installed under the same id; the fallback is for packs without the mod,rustic:candle_gold registered
+rustic:chain,1,kept,,minecraft:chain,still installed under the same id; the fallback is for packs without the mod,rustic:chain registered
+rustic:chair_big_oak,1,kept,,minecraft:dark_oak_stairs,still installed under the same id; the fallback is for packs without the mod,rustic:chair_big_oak registered
+rustic:chandelier,1,kept,,minecraft:lantern,still installed under the same id; the fallback is for packs without the mod,rustic:chandelier registered
+rustic:stone_pillar,1,kept,,minecraft:chiseled_stone_bricks,still installed under the same id; the fallback is for packs without the mod,rustic:stone_pillar registered
+rustic:table_big_oak,1,kept,,minecraft:dark_oak_slab,still installed under the same id; the fallback is for packs without the mod,rustic:table_big_oak registered
+spookybiomes:ghostly_sapling,1,verified id,minecraft:birch_sapling,minecraft:birch_sapling,,minecraft:birch_sapling registered
+structurize:blocktimberframe_oak_horizontalnocap,1,verified id,supplementaries:timber_frame,minecraft:stripped_oak_log,,supplementaries:timber_frame registered
+zawa:bamboo,1,verified id,minecraft:bamboo,minecraft:bamboo,,minecraft:bamboo registered
+zawa:steelbar_door,1,verified id,minecraft:iron_door,minecraft:iron_door,,minecraft:iron_door registered

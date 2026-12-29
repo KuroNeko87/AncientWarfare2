@@ -1,0 +1,35 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "dungeontactics:iron_knife",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "farmersdelight:iron_knife"
+        }
+      ],
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:iron_cutlass",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:iron_glaive",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:*_shield",
+      "type": "item",
+      "fallback": "minecraft:shield"
+    },
+    {
+      "original": "dungeontactics:*",
+      "type": "item",
+      "fallback": "minecraft:string"
+    }
+  ]
+}

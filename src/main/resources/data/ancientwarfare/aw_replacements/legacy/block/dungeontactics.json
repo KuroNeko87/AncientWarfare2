@@ -1,0 +1,70 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "dungeontactics:trap_fire",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:magma_block"
+        }
+      ],
+      "fallback": "minecraft:magma_block"
+    },
+    {
+      "original": "dungeontactics:flower_xp",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:begonia"
+        }
+      ],
+      "fallback": "minecraft:dandelion",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_ailment",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:allium",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_tangle",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:azure_bluet",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_bark",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:begonia"
+        }
+      ],
+      "fallback": "minecraft:orange_tulip",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_fade",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:white_tulip",
+      "per": "block"
+    }
+  ]
+}

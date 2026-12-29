@@ -1,0 +1,329 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:limestone_bricks"
+        }
+      ],
+      "fallback": "minecraft:stone_bricks"
+    },
+    {
+      "original": "quark:world_stone_pavement",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:polished_limestone"
+        }
+      ],
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:bark_oak_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_stairs"
+        }
+      ],
+      "fallback": "minecraft:oak_stairs"
+    },
+    {
+      "original": "quark:bark_oak_slab",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_slab"
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:oak_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "quark:vertical_planks",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:vertical_oak_planks"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "quark:basalt",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:smooth_basalt"
+        }
+      ],
+      "fallback": "minecraft:smooth_basalt"
+    },
+    {
+      "original": "quark:sandstone_new",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:sandstone_bricks"
+        }
+      ],
+      "fallback": "minecraft:smooth_sandstone"
+    },
+    {
+      "original": "quark:marble",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:calcite"
+        }
+      ],
+      "fallback": "minecraft:calcite"
+    },
+    {
+      "original": "quark:slate",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:deepslate"
+        }
+      ],
+      "fallback": "minecraft:deepslate"
+    },
+    {
+      "original": "quark:carved_wood",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:chiseled_bookshelf"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "quark:stained_clay_tiles_cyan_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles_stairs"
+        }
+      ],
+      "fallback": "minecraft:prismarine_brick_stairs"
+    },
+    {
+      "original": "quark:stained_clay_tiles_cyan_slab",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles_slab",
+          "property_map": {
+            "half": {
+              "top": {
+                "type": "top"
+              },
+              "bottom": {
+                "type": "bottom"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:prismarine_brick_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "quark:stained_clay_tiles",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles"
+        }
+      ],
+      "fallback": "minecraft:cyan_terracotta"
+    },
+    {
+      "original": "quark:smoker",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:smoker"
+        }
+      ],
+      "fallback": "minecraft:smoker"
+    },
+    {
+      "original": "quark:jasper",
+      "type": "block",
+      "fallback": "minecraft:granite"
+    },
+    {
+      "original": "quark:limestone",
+      "type": "block",
+      "fallback": "minecraft:calcite"
+    },
+    {
+      "original": "quark:limestone_wall",
+      "type": "block",
+      "fallback": "minecraft:sandstone_wall"
+    },
+    {
+      "original": "quark:framed_glass_pane",
+      "type": "block",
+      "fallback": "minecraft:glass_pane"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_andesite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_basalt_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "twigs:smooth_basalt_bricks"
+        }
+      ],
+      "fallback": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_diorite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_diorite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_granite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_granite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_jasper_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:jasper_bricks"
+        }
+      ],
+      "fallback": "minecraft:bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_marble_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:quartz_bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_slate_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:deepslate_bricks"
+    },
+    {
+      "original": "quark:world_stone_pavement",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_andesite_pavement"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:sandstone_new",
+      "type": "block",
+      "original_properties": {
+        "variant": "sandstone_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:smooth_sandstone"
+    },
+    {
+      "original": "quark:jasper",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_jasper_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:polished_jasper"
+        }
+      ],
+      "fallback": "minecraft:polished_granite"
+    },
+    {
+      "original": "quark:limestone",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_limestone_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:polished_limestone"
+        }
+      ],
+      "fallback": "minecraft:smooth_sandstone"
+    }
+  ]
+}

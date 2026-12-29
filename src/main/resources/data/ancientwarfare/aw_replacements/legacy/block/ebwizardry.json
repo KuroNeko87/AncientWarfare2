@@ -1,0 +1,142 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "ebwizardry:crystal_flower",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:celestial_bloom",
+          "weight": 60
+        },
+        {
+          "id": "hexalia:spirit_bloom",
+          "weight": 30
+        },
+        {
+          "id": "iceandfire:frost_lily",
+          "weight": 5
+        },
+        {
+          "id": "iceandfire:fire_lily",
+          "weight": 3
+        },
+        {
+          "id": "iceandfire:lightning_lily",
+          "weight": 2
+        }
+      ],
+      "fallback": "minecraft:allium",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:arcane_workbench",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:inscription_table",
+          "feature": "enchanting",
+          "any_facing": true,
+          "properties": {
+            "part": "right"
+          },
+          "extra": [
+            {
+              "offset": [
+                1,
+                0,
+                0
+              ],
+              "properties": {
+                "part": "left"
+              }
+            }
+          ]
+        }
+      ],
+      "fallback": "minecraft:lectern",
+      "contents": "discard"
+    },
+    {
+      "original": "ebwizardry:crystal_ore",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_block",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "ebwizardry:runestone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "twilightforest:violet_castle_rune_brick"
+        }
+      ],
+      "fallback": "minecraft:chiseled_deepslate"
+    },
+    {
+      "original": "ebwizardry:runestone_pedestal",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:pedestal"
+        },
+        {
+          "id": "supplementaries:pedestal"
+        }
+      ],
+      "fallback": "minecraft:chiseled_stone_bricks",
+      "contents": "discard",
+      "pick": "first"
+    },
+    {
+      "original": "ebwizardry:magic_light",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:light",
+          "properties": {
+            "level": "15"
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:light",
+        "properties": {
+          "level": "15"
+        }
+      }
+    },
+    {
+      "original": "ebwizardry:transportation_stone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "waystones:waystone",
+          "properties": {
+            "half": "lower"
+          },
+          "feature": "waystone",
+          "extra": [
+            {
+              "offset": [
+                0,
+                1,
+                0
+              ],
+              "properties": {
+                "half": "upper"
+              }
+            }
+          ]
+        }
+      ],
+      "fallback": "minecraft:lodestone",
+      "contents": "discard"
+    }
+  ]
+}

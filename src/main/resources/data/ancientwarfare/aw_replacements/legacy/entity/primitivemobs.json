@@ -1,0 +1,241 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "primitivemobs:haunted_tool",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor",
+          "weight": 45
+        },
+        {
+          "id": "minecraft:vex",
+          "weight": 45
+        },
+        {
+          "id": "legendary_monsters:haunted_guard",
+          "weight": 10
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:skeleton_warrior",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decrepit_skeleton",
+          "weight": 50
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 40
+        },
+        {
+          "id": "grimoireofgaia:bone_knight",
+          "weight": 10
+        }
+      ],
+      "fallback": "minecraft:skeleton",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:support_creeper",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:phantom_creeper"
+        }
+      ],
+      "fallback": "minecraft:creeper",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:treasure_slime",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:mimicube"
+        }
+      ],
+      "fallback": "minecraft:slime",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:trollager",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:troll"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:bewitched_tome",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:death_tome"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:mimic",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mimic"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:traveling_merchant",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.trader"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:mother_spider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:mother_spider"
+        }
+      ],
+      "fallback": "minecraft:spider",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:baby_spider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:baby_spider"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:goblin",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:goblin"
+        },
+        {
+          "id": "goblins_tyranny:cave_goblin"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "primitivemobs:dodo",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_chicken"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:flame_spewer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:firelight"
+        }
+      ],
+      "fallback": "minecraft:blaze",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:lily_lurker",
+      "type": "entity",
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:rocket_creeper",
+      "type": "entity",
+      "fallback": "minecraft:creeper",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:lost_miner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.civilian.male"
+        }
+      ],
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:sheepman",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:satyress"
+        }
+      ],
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:chameleon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:chameleon"
+        }
+      ],
+      "fallback": "minecraft:frog",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:grovesprite",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie"
+        }
+      ],
+      "fallback": "minecraft:allay",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:harpy",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:harpy"
+        },
+        {
+          "id": "hmag:harpy"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block",
+      "pick": "first"
+    }
+  ]
+}

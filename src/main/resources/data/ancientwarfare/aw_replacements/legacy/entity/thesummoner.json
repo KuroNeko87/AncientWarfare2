@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "thesummoner:summoner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:necromancer"
+        },
+        {
+          "id": "illagerinvasion:necromancer"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block",
+      "pick": "first"
+    }
+  ]
+}

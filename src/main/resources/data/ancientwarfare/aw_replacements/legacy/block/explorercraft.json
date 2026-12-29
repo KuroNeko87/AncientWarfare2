@@ -1,0 +1,25 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "explorercraft:basalt",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:basalt"
+        }
+      ],
+      "fallback": "minecraft:basalt"
+    },
+    {
+      "original": "explorercraft:cherry_fence_gate",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:cherry_fence_gate"
+        }
+      ],
+      "fallback": "minecraft:cherry_fence_gate"
+    }
+  ]
+}

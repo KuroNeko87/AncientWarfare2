@@ -1,0 +1,15 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "byg:aspen_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "natures_spirit:aspen_sapling"
+        }
+      ],
+      "fallback": "minecraft:birch_sapling"
+    }
+  ]
+}

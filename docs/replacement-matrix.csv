@@ -1,0 +1,469 @@
+type,legacy_id,templates,status,replacements (weight),fallback,notes
+block,ebwizardry:crystal_flower,97,verified id,hexalia:celestial_bloom (60); hexalia:spirit_bloom (30); iceandfire:frost_lily (5); iceandfire:fire_lily (3); iceandfire:lightning_lily (2),minecraft:allium,Directive section 5
+block,eplus:advanced_table,55,verified id,enchantinginfuser:enchanting_infuser,minecraft:enchanting_table,Use enchantinginfuser:advanced_enchanting_infuser in high-tier structures by datapack
+block,ebwizardry:arcane_workbench,51,verified id,irons_spellbooks:inscription_table,minecraft:lectern,Two blocks wide; the fallback is used where the second half has no room
+block,rustic:gargoyle,23,kept,,minecraft:stone_brick_wall,still installed under the same id; the fallback is for packs without the mod
+block,rustic:table_spruce,22,kept,,minecraft:spruce_slab,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:goldpile,16,verified id,iceandfire:gold_pile,minecraft:yellow_carpet,Renamed
+block,rustic:deathstalk_mushroom,16,kept,,minecraft:red_mushroom,still installed under the same id; the fallback is for packs without the mod
+block,harvestcraft:pamdragonfruit,13,verified id,pamhc2trees:pamdragonfruit,minecraft:air,The new tree is pickier about its branch: in test placements most fruit could not stay and was left out
+block,rustic:barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod
+block,rustic:liquid_barrel,13,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:chared_stone,10,kept,,minecraft:blackstone,still installed under the same id; the fallback is for packs without the mod
+block,rustic:leaves_apple,10,kept,,minecraft:oak_leaves,still installed under the same id; the fallback is for packs without the mod
+block,waystones:waystone,10,verified id,waystones:waystone,minecraft:mossy_stone_bricks,"same mod, id or state changed; base=true/false became half=lower/upper"
+block,rustic:vase,9,kept,,minecraft:flower_pot,still installed under the same id; the fallback is for packs without the mod
+block,ebwizardry:crystal_ore,8,verified id,minecraft:amethyst_block,minecraft:stone,Legacy ore was mostly decoration here
+block,iceandfire:chared_cobblestone,8,kept,,minecraft:cobbled_deepslate,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:silver_ore,8,kept,,minecraft:iron_ore,still installed under the same id; the fallback is for packs without the mod
+block,rustic:brewing_barrel,8,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:ash,7,kept,,minecraft:gravel,still installed under the same id; the fallback is for packs without the mod
+block,rustic:chair_birch,6,kept,,minecraft:birch_stairs,still installed under the same id; the fallback is for packs without the mod
+block,rustic:grape_leaves,6,verified id,rustic:grape_leaves,minecraft:oak_leaves,"same mod, id or state changed; Unknown old properties are dropped"
+block,rustic:grape_stem,6,kept,,minecraft:oak_fence,still installed under the same id; the fallback is for packs without the mod
+block,comforts:hammock_white,5,kept,,minecraft:white_wool,still installed under the same id; the fallback is for packs without the mod
+block,rustic:leaves,5,kept,,minecraft:oak_leaves,still installed under the same id; the fallback is for packs without the mod
+block,rustic:rope,5,kept,,minecraft:chain,still installed under the same id; the fallback is for packs without the mod
+block,grimoireofgaia:deco_garden_gnome,4,verified id,grimoireofgaia:deco_garden_gnome,minecraft:potted_red_mushroom,"same mod, id or state changed; type became facing"
+block,iceandfire:chared_grass,4,kept,,minecraft:coarse_dirt,still installed under the same id; the fallback is for packs without the mod
+block,rustic:chili_crop,4,kept,,minecraft:carrots,still installed under the same id; the fallback is for packs without the mod
+block,rustic:log,4,kept,,minecraft:oak_log,still installed under the same id; the fallback is for packs without the mod
+block,rustic:table_birch,4,kept,,minecraft:birch_slab,still installed under the same id; the fallback is for packs without the mod
+block,rustic:tomato_crop,4,kept,,minecraft:beetroots,still installed under the same id; the fallback is for packs without the mod
+block,zawa:barrel,4,verified id,minecraft:barrel,minecraft:barrel,
+block,betteranimalsplus:hirschgeistskull_1,3,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,comforts:hammock_silver,3,verified id,comforts:hammock_light_gray,minecraft:light_gray_wool,Silver became light gray in 1.13
+block,harvestcraft:pamcashew,3,verified id,pamhc2trees:pamcashew,minecraft:air,Hangs under leaves
+block,iceandfire:dragonscale_silver,3,kept,,minecraft:light_gray_concrete,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_spawner,3,kept,,minecraft:polished_blackstone,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_torch,3,kept,,minecraft:soul_torch,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:frozen_stone,3,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:lectern,3,kept,,minecraft:lectern,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:silverpile,3,verified id,iceandfire:silver_pile,minecraft:light_gray_carpet,Renamed
+block,xreliquary:pedestal,3,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Contents are not copied
+block,zawa:river_stone,3,verified id,twigs:pebble,minecraft:andesite,
+block,byg:aspen_sapling,2,verified id,natures_spirit:aspen_sapling,minecraft:birch_sapling,
+block,comforts:sleeping_bag_pink,2,kept,,minecraft:pink_carpet,still installed under the same id; the fallback is for packs without the mod
+block,ebwizardry:magic_light,2,verified id,minecraft:light,minecraft:light,
+block,ebwizardry:runestone_pedestal,2,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Display only; no contents are copied
+block,explorercraft:basalt,2,verified id,minecraft:basalt,minecraft:basalt,
+block,explorercraft:cherry_fence_gate,2,verified id,minecraft:cherry_fence_gate,minecraft:cherry_fence_gate,
+block,futuremc:grindstone,2,verified id,minecraft:grindstone,minecraft:grindstone,
+block,grimoireofgaia:bust_valkyrie,2,verified id,grimoireofgaia:bust_valkyrie,minecraft:chiseled_quartz_block,"same mod, id or state changed; type became facing"
+block,grimoireofgaia:deco_bust_minotaur,2,verified id,grimoireofgaia:bust_minotaur,minecraft:chiseled_quartz_block,Renamed; type became facing
+block,harvestcraft:pambeancrop,2,verified id,farm_and_charm:strawberry_crop,minecraft:wheat,No bean crop is installed; age is copied when valid
+block,iceandfire:chared_dirt,2,kept,,minecraft:coarse_dirt,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:chared_gravel,2,kept,,minecraft:gravel,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dragon_bone_block,2,kept,,minecraft:bone_block,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dragon_ice,2,kept,,minecraft:blue_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dragon_ice_spikes,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dragonforge_ice_brick,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dragonforge_ice_input,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone,2,kept,,minecraft:blackstone,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_bricks,2,kept,,minecraft:polished_blackstone_bricks,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_bricks_chiseled,2,kept,,minecraft:chiseled_polished_blackstone,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_bricks_cracked,2,kept,,minecraft:cracked_polished_blackstone_bricks,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_bricks_mossy,2,kept,,minecraft:mossy_stone_bricks,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_face,2,kept,,minecraft:chiseled_polished_blackstone,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_slab,2,verified id,iceandfire:dread_stone_slab,minecraft:polished_blackstone_slab,"same mod, id or state changed; half became type"
+block,iceandfire:dread_stone_stairs,2,kept,,minecraft:polished_blackstone_brick_stairs,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dread_stone_tile,2,kept,,minecraft:polished_blackstone,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dreadwood_planks,2,kept,,minecraft:dark_oak_planks,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:dreadwood_planks_lock,2,kept,,minecraft:dark_oak_planks,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:frozen_cobblestone,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:frozen_dirt,2,kept,,minecraft:packed_ice,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:frozen_grass,2,kept,,minecraft:snow_block,still installed under the same id; the fallback is for packs without the mod
+block,iceandfire:sapphire_block,2,kept,,minecraft:lapis_block,still installed under the same id; the fallback is for packs without the mod
+block,pirates:ghastly_stairs,2,verified id,minecraft:warped_stairs,minecraft:warped_stairs,
+block,rustic:aloe_vera,2,kept,,minecraft:fern,still installed under the same id; the fallback is for packs without the mod
+block,rustic:beehive,2,kept,,minecraft:bee_nest,still installed under the same id; the fallback is for packs without the mod
+block,rustic:candle,2,kept,,minecraft:candle,still installed under the same id; the fallback is for packs without the mod
+block,rustic:iron_lantern,2,kept,,minecraft:lantern,still installed under the same id; the fallback is for packs without the mod
+block,rustic:mooncap_mushroom,2,kept,,minecraft:brown_mushroom,still installed under the same id; the fallback is for packs without the mod
+block,rustic:slate,2,kept,,minecraft:deepslate,still installed under the same id; the fallback is for packs without the mod
+block,simplytea:tea_sapling,2,verified id,minecraft:azalea,minecraft:azalea,
+block,simplytea:tea_trunk,2,verified id,natures_spirit:maple_log,minecraft:oak_log,
+block,spookybiomes:ghostly_planks,2,vanilla,,minecraft:birch_planks,
+block,structurize:blockcactusdoor,2,verified id,minecraft:jungle_door,minecraft:jungle_door,Both halves were not always recorded
+block,structurize:blockshingle_acacia,2,verified id,quark:orange_shingles_stairs; mcwroofs:acacia_roof,minecraft:acacia_stairs,
+block,structurize:blockshingle_birch,2,verified id,quark:shingles_stairs; mcwroofs:birch_roof,minecraft:birch_stairs,
+block,structurize:blocktimberframe_jungle_horizontalnocap,2,verified id,supplementaries:timber_frame,minecraft:stripped_jungle_log,
+block,xreliquary:pedestal_passive,2,verified id,irons_spellbooks:pedestal; supplementaries:pedestal,minecraft:chiseled_stone_bricks,Contents are not copied
+block,zawa:lion_plush,2,verified id,minecraft:yellow_wool,minecraft:yellow_wool,
+block,betteranimalsplus:bearhead_1,1,verified id,handcrafted:bear_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:bearhead_2,1,verified id,handcrafted:bear_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:boarhead_3,1,verified id,handcrafted:bear_trophy,minecraft:piglin_head,
+block,betteranimalsplus:deerhead_1,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:deerhead_2,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:moosehead_1,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:moosehead_2,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:moosehead_4,1,verified id,handcrafted:goat_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:wolfhead_1,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:wolfhead_2,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:wolfhead_3,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,
+block,betteranimalsplus:wolfhead_6,1,verified id,handcrafted:wolf_trophy,minecraft:skeleton_skull,
+block,biomesoplenty:mud,1,verified id,minecraft:mud,minecraft:mud,
+block,biomesoplenty:plant_1,1,verified id,minecraft:tall_grass,minecraft:grass,Wild barley
+block,bloodmagic:altar,1,verified id,irons_spellbooks:blood_cauldron,minecraft:cauldron,
+block,charm:barrel,1,verified id,minecraft:barrel,minecraft:barrel,
+block,dungeontactics:flower_ailment,1,verified id,hexalia:astrylis,minecraft:allium,"Wither rose would hurt visitors, so it is not used"
+block,dungeontactics:flower_bark,1,verified id,hexalia:begonia,minecraft:orange_tulip,
+block,dungeontactics:flower_fade,1,verified id,hexalia:astrylis,minecraft:white_tulip,
+block,dungeontactics:flower_tangle,1,verified id,hexalia:astrylis,minecraft:azure_bluet,
+block,dungeontactics:flower_xp,1,verified id,hexalia:begonia,minecraft:dandelion,
+block,dungeontactics:trap_fire,1,verified id,minecraft:magma_block,minecraft:magma_block,Trap is not reproduced
+block,ebwizardry:runestone,1,verified id,twilightforest:violet_castle_rune_brick,minecraft:chiseled_deepslate,
+block,ebwizardry:transportation_stone,1,verified id,waystones:waystone,minecraft:lodestone,"Names, owners and activation are never copied"
+block,experienceore:experience_ore,1,verified id,minecraft:lapis_ore,minecraft:stone,
+block,gemsplusplus:oreamethyst,1,verified id,minecraft:amethyst_block,minecraft:stone,
+block,gemsplusplus:orechrysocolla,1,verified id,minecraft:lapis_ore,minecraft:stone,
+block,gemsplusplus:oremalachite,1,verified id,minecraft:copper_ore,minecraft:stone,
+block,harvestcraft:apiary,1,verified id,rustic:apiary; minecraft:beehive,minecraft:beehive,Bees are not created
+block,harvestcraft:beehive,1,verified id,rustic:beehive; minecraft:bee_nest,minecraft:bee_nest,
+block,harvestcraft:chocolatesprinklecake,1,verified id,minecraft:cake,minecraft:cake,
+block,harvestcraft:olive_sapling,1,verified id,pamhc2trees:olive_sapling; natures_spirit:olive_sapling,minecraft:oak_sapling,
+block,harvestcraft:pambarleycrop,1,verified id,farm_and_charm:barley_crop,minecraft:wheat,
+block,harvestcraft:pamcabbagecrop,1,verified id,farmersdelight:cabbages,minecraft:beetroots,
+block,harvestcraft:pamcorncrop,1,verified id,farm_and_charm:corn_crop,minecraft:wheat,Only the bottom half was recorded
+block,harvestcraft:pamlettucecrop,1,verified id,farmersdelight:cabbages; farm_and_charm:lettuce_crop,minecraft:beetroots,
+block,harvestcraft:pammaple,1,verified id,pamhc2trees:pammaple,minecraft:oak_log,Trunk block
+block,harvestcraft:pamoatscrop,1,verified id,farm_and_charm:oat_crop,minecraft:wheat,
+block,harvestcraft:pamonioncrop,1,verified id,farmersdelight:onions; farm_and_charm:onion_crop,minecraft:carrots,
+block,harvestcraft:pampeascrop,1,verified id,farmersdelight:cabbages,minecraft:potatoes,No pea crop is installed
+block,harvestcraft:pamryecrop,1,verified id,farm_and_charm:barley_crop,minecraft:wheat,
+block,harvestcraft:well,1,verified id,minecraft:water_cauldron,minecraft:water_cauldron,
+block,harvestcraft:windygarden,1,verified id,minecraft:tall_grass,minecraft:grass,
+block,iceandfire:nest,1,verified id,iceandfire:nest,minecraft:hay_block,"same mod, id or state changed; IaF still ships it"
+block,iceandfire:pixie_house,1,verified id,iceandfire:pixie_house_oak; iceandfire:pixie_house_mushroom_red; iceandfire:pixie_house_mushroom_brown,minecraft:lantern,Split into one block per variant
+block,iceandfire:sapphire_ore,1,kept,,minecraft:lapis_ore,still installed under the same id; the fallback is for packs without the mod
+block,minecraftfuture:grindstone,1,verified id,minecraft:grindstone,minecraft:grindstone,
+block,mowziesmobs:painted_acacia_slab,1,verified id,minecraft:acacia_slab,minecraft:acacia_slab,
+block,quark:bark_oak_slab,1,verified id,minecraft:oak_slab,minecraft:oak_slab,
+block,quark:bark_oak_stairs,1,verified id,minecraft:oak_stairs,minecraft:oak_stairs,
+block,quark:basalt,1,verified id,minecraft:smooth_basalt,minecraft:smooth_basalt,
+block,quark:carved_wood,1,verified id,minecraft:chiseled_bookshelf,minecraft:oak_planks,
+block,quark:framed_glass_pane,1,kept,,minecraft:glass_pane,still installed under the same id; the fallback is for packs without the mod
+block,quark:jasper,1,kept,,minecraft:granite,still installed under the same id; the fallback is for packs without the mod
+block,quark:limestone,1,kept,,minecraft:calcite,still installed under the same id; the fallback is for packs without the mod
+block,quark:limestone_wall,1,kept,,minecraft:sandstone_wall,still installed under the same id; the fallback is for packs without the mod
+block,quark:marble,1,verified id,minecraft:calcite,minecraft:calcite,
+block,quark:sandstone_new,1,verified id,quark:sandstone_bricks,minecraft:smooth_sandstone,
+block,quark:slate,1,verified id,minecraft:deepslate,minecraft:deepslate,
+block,quark:smoker,1,verified id,minecraft:smoker,minecraft:smoker,
+block,quark:stained_clay_tiles,1,verified id,quark:cyan_shingles,minecraft:cyan_terracotta,
+block,quark:stained_clay_tiles_cyan_slab,1,verified id,quark:cyan_shingles_slab,minecraft:prismarine_brick_slab,
+block,quark:stained_clay_tiles_cyan_stairs,1,verified id,quark:cyan_shingles_stairs,minecraft:prismarine_brick_stairs,
+block,quark:vertical_planks,1,verified id,quark:vertical_oak_planks,minecraft:oak_planks,
+block,quark:world_stone_bricks,1,verified id,quark:limestone_bricks,minecraft:stone_bricks,Variant is chosen by the by-variant rules
+block,quark:world_stone_pavement,1,verified id,quark:polished_limestone,minecraft:polished_andesite,
+block,rats:garbage_pile,1,verified id,minecraft:coarse_dirt,minecraft:coarse_dirt,
+block,rats:rat_hole,1,verified id,minecraft:oak_planks,minecraft:oak_planks,
+block,rats:rattrap,1,verified id,minecraft:oak_pressure_plate,minecraft:oak_pressure_plate,
+block,rustic:apiary,1,kept,,minecraft:beehive,still installed under the same id; the fallback is for packs without the mod
+block,rustic:cabinet,1,kept,,minecraft:barrel,still installed under the same id; the fallback is for packs without the mod
+block,rustic:candle_gold,1,kept,,minecraft:candle,still installed under the same id; the fallback is for packs without the mod
+block,rustic:chain,1,kept,,minecraft:chain,still installed under the same id; the fallback is for packs without the mod
+block,rustic:chair_big_oak,1,kept,,minecraft:dark_oak_stairs,still installed under the same id; the fallback is for packs without the mod
+block,rustic:chandelier,1,kept,,minecraft:lantern,still installed under the same id; the fallback is for packs without the mod
+block,rustic:stone_pillar,1,kept,,minecraft:chiseled_stone_bricks,still installed under the same id; the fallback is for packs without the mod
+block,rustic:table_big_oak,1,kept,,minecraft:dark_oak_slab,still installed under the same id; the fallback is for packs without the mod
+block,spookybiomes:ghostly_sapling,1,verified id,minecraft:birch_sapling,minecraft:birch_sapling,
+block,structurize:blocktimberframe_oak_horizontalnocap,1,verified id,supplementaries:timber_frame,minecraft:stripped_oak_log,
+block,zawa:bamboo,1,verified id,minecraft:bamboo,minecraft:bamboo,
+block,zawa:steelbar_door,1,verified id,minecraft:iron_door,minecraft:iron_door,
+entity,primitivemobs:haunted_tool,161,verified id,mythsandlegends:possessed_armor (45); minecraft:vex (45); legendary_monsters:haunted_guard (10),minecraft:vex,"Haunted Guard (50 health, 11 attack, 10 armor) is too strong to be the usual choice in 161 templates"
+entity,primitivemobs:skeleton_warrior,156,verified id,born_in_chaos_v1:decrepit_skeleton (50); minecraft:skeleton (40); grimoireofgaia:bone_knight (10),minecraft:skeleton,"Bone Knight (80 health, 8 attack, 8 armor) is too strong to be the usual choice in 156 templates"
+entity,primitivemobs:support_creeper,122,verified id,born_in_chaos_v1:phantom_creeper,minecraft:creeper,
+entity,primitivemobs:treasure_slime,92,verified id,alexsmobs:mimicube,minecraft:slime,
+entity,thesummoner:summoner,64,verified id,irons_spellbooks:necromancer; illagerinvasion:necromancer,minecraft:evoker,
+entity,vampirism:vampire,43,verified id,vampirism:vampire,minecraft:zombie,"same mod, id or state changed"
+entity,mowziesmobs:naga,33,verified id,mowziesmobs:naga,minecraft:phantom,"same mod, id or state changed"
+entity,ebwizardry:evil_wizard,31,verified id,irons_spellbooks:pyromancer (50); irons_spellbooks:cryomancer (50),minecraft:witch,
+entity,ebwizardry:wizard,30,partly waiting for AW NPCs,ancientwarfarenpc:faction.spellcaster; irons_spellbooks:apothecarist,minecraft:wandering_trader,Friendly
+entity,mocreatures:werewolf,30,verified id,mowziesmobs:elokosa_howler; twilightforest:mist_wolf,minecraft:wolf,
+entity,primitivemobs:trollager,23,verified id,iceandfire:troll,minecraft:ravager,
+entity,mocreatures:rat,21,verified id,naturalist:rat; caverns_and_chasms:rat,minecraft:silverfish,
+entity,mocreatures:snail,21,verified id,naturalist:snail; crittersandcompanions:snail,none,
+entity,mod_lavacow:raven,21,verified id,twilightforest:raven; fowlplay:raven,minecraft:parrot,
+entity,mod_lavacow:scarecrow,21,verified id,born_in_chaos_v1:pumpkin_dunce,minecraft:husk,
+entity,dungeonmobs:dmshrieker,20,removed on purpose,,none,A shrieking mushroom; use an AW sound block or sculk shrieker where wanted
+entity,primitivemobs:bewitched_tome,20,verified id,twilightforest:death_tome,minecraft:vex,
+entity,iceandfire:seaserpent,19,verified id,iceandfire:sea_serpent,minecraft:guardian,"Renamed; a world boss, keep to its original structures"
+entity,primitivemobs:mimic,19,verified id,grimoireofgaia:mimic,minecraft:zombie,
+entity,primitivemobs:traveling_merchant,18,partly waiting for AW NPCs,ancientwarfarenpc:faction.trader,minecraft:wandering_trader,
+entity,grimoireofgaia:centaur,17,verified id,grimoireofgaia:centaur,minecraft:horse,"same mod, id or state changed"
+entity,dungeonmobs:dmhookhorror,16,verified id,iceandfire:dread_beast,minecraft:ravager,
+entity,grimoireofgaia:witch,16,verified id,grimoireofgaia:witch,minecraft:witch,"same mod, id or state changed"
+entity,mocreatures:silverskeleton,16,verified id,born_in_chaos_v1:skeleton_thrasher; cataclysm:draugr,minecraft:stray,
+entity,betteranimalsplus:crab,15,verified id,naturalist:crab; quark:crab; friendsandfoes:crab,none,
+entity,grimoireofgaia:goblin_feral,15,verified id,grimoireofgaia:goblin_feral,minecraft:zombie,"same mod, id or state changed"
+entity,grimoireofgaia:orc,15,verified id,grimoireofgaia:orc; theorcs:orc_grunt,minecraft:piglin_brute,"same mod, id or state changed"
+entity,iceandfire:cyclops,15,verified id,iceandfire:cyclops,minecraft:ravager,"same mod, id or state changed"
+entity,iceandfire:firedragon,15,verified id,iceandfire:fire_dragon,none,Renamed
+entity,mocreatures:ant,14,verified id,grimoireofgaia:ant; naturalist:ant,minecraft:silverfish,
+entity,iceandfire:if_troll,13,verified id,iceandfire:troll,minecraft:ravager,Renamed
+entity,zawa:americanbison,13,verified id,alexsmobs:bison,minecraft:cow,
+entity,astikorcarts:mobcart,12,verified id,dragnlivestock:livestock_wagon,none,Needs a check that the wagon works without its driver
+entity,dungeonmobs:dmghoul,12,verified id,iceandfire:dread_ghoul; born_in_chaos_v1:decaying_zombie,minecraft:husk,
+entity,dungeonmobs:dmvampire,12,verified id,vampirism:vampire,minecraft:vindicator,
+entity,grimoireofgaia:minotaur,12,verified id,grimoireofgaia:minotaur,minecraft:ravager,"same mod, id or state changed"
+entity,mocreatures:horsemob,12,verified id,dragnlivestock:o_horse,minecraft:skeleton_horse,
+entity,grimoireofgaia:goblin,11,verified id,grimoireofgaia:goblin,minecraft:zombie,"same mod, id or state changed"
+entity,grimoireofgaia:mimic,11,verified id,grimoireofgaia:mimic,minecraft:zombie,"same mod, id or state changed"
+entity,mocreatures:manticore,11,verified id,hmag:savagefang,minecraft:ravager,
+entity,primitivemobs:mother_spider,11,verified id,born_in_chaos_v1:mother_spider,minecraft:spider,
+entity,dungeonmobs:dmbeholder,10,verified id,grimoireofgaia:behender,minecraft:guardian,
+entity,iceandfire:siren,10,verified id,iceandfire:siren,minecraft:drowned,"same mod, id or state changed"
+entity,mocreatures:cod,10,verified id,dragnlivestock:o_cod,minecraft:cod,
+entity,zawa:nilehippopotamus,10,verified id,naturalist:hippo,minecraft:cow,
+entity,dungeonmobs:dmrustmonster,9,verified id,twilightforest:slime_beetle,minecraft:spider,
+entity,faunanatural:grants_gazelle,9,verified id,alexsmobs:gazelle,minecraft:goat,
+entity,grimoireofgaia:naga,9,verified id,grimoireofgaia:naga,minecraft:drowned,"same mod, id or state changed"
+entity,iceandfire:dread_ghoul,9,verified id,iceandfire:dread_ghoul,minecraft:husk,"same mod, id or state changed"
+entity,iceandfire:if_hydra,9,verified id,iceandfire:hydra,none,Renamed
+entity,iceandfire:if_mob_skull,9,verified id,iceandfire:mob_skull,none,Renamed; decoration
+entity,reptilemod:largecroc,9,verified id,alexsmobs:crocodile,none,
+entity,betteranimalsplus:nautilus,8,verified id,hybrid_aquatic:nautilus,minecraft:squid,
+entity,eerieentities:cursed_armor,8,verified id,mythsandlegends:possessed_armor; irons_spellbooks:cursed_armor_stand,minecraft:zombie,
+entity,grimoireofgaia:gelatinous_slime,8,kept,,minecraft:slime,still installed under the same id; the fallback is for packs without the mod
+entity,iceandfire:dread_beast,8,verified id,iceandfire:dread_beast,minecraft:ravager,"same mod, id or state changed"
+entity,iceandfire:dread_scuttler,8,verified id,iceandfire:dread_scuttler,minecraft:spider,"same mod, id or state changed"
+entity,iceandfire:snowvillager,8,verified id,minecraft:villager,minecraft:villager,Removed by IaF; the snowy villager type stands in
+entity,primitivemobs:baby_spider,8,verified id,born_in_chaos_v1:baby_spider,minecraft:cave_spider,
+entity,vampirism:advanced_vampire,8,verified id,vampirism:advanced_vampire,minecraft:vindicator,"same mod, id or state changed"
+entity,dungeonmobs:dmcavefisher,7,verified id,grimoireofgaia:arachne,minecraft:cave_spider,
+entity,grimoireofgaia:chest,7,verified id,grimoireofgaia:chest,none,"same mod, id or state changed"
+entity,grimoireofgaia:mermaid,7,kept,,minecraft:drowned,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:trader,7,verified id,grimoireofgaia:trader,minecraft:wandering_trader,"same mod, id or state changed"
+entity,iceandfire:amphithere,7,verified id,iceandfire:amphithere,minecraft:parrot,"same mod, id or state changed"
+entity,mocreatures:wraith,7,verified id,twilightforest:wraith,minecraft:vex,
+entity,mod_lavacow:mimic,7,verified id,grimoireofgaia:mimic,minecraft:zombie,
+entity,twilightforest:skeleton_druid,7,verified id,twilightforest:skeleton_druid,minecraft:skeleton,"same mod, id or state changed"
+entity,betteranimalsplus:goose,6,verified id,fowlplay:goose,minecraft:chicken,
+entity,dungeonmobs:dmtroll,6,verified id,twilightforest:troll; iceandfire:troll,minecraft:ravager,
+entity,familiarfauna:familiarfauna.butterfly,6,verified id,naturalist:butterfly,none,
+entity,grimoireofgaia:gryphon,6,kept,,minecraft:phantom,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:sharko,6,kept,,minecraft:drowned,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:valkyrie,6,kept,,minecraft:vindicator,still installed under the same id; the fallback is for packs without the mod
+entity,mocreatures:crocodile,6,verified id,naturalist:alligator; alexsmobs:crocodile,none,
+entity,mocreatures:roach,6,verified id,alexsmobs:cockroach,minecraft:silverfish,
+entity,mod_lavacow:banshee,6,verified id,grimoireofgaia:banshee; hmag:banshee,minecraft:vex,
+entity,mod_lavacow:zombiemushroom,6,verified id,born_in_chaos_v1:decaying_zombie,minecraft:zombie,
+entity,mowziesmobs:foliaath,6,verified id,mowziesmobs:foliaath,none,"same mod, id or state changed"
+entity,primitivemobs:dodo,6,verified id,dragnlivestock:o_chicken,minecraft:chicken,
+entity,betteranimalsplus:goat,5,verified id,dragnlivestock:o_goat,minecraft:goat,
+entity,betteranimalsplus:shark,5,verified id,naturalist:great_white_shark; alexsmobs:hammerhead_shark,minecraft:dolphin,
+entity,familiarfauna:familiarfauna.turkey,5,verified id,naturalist:turkey,minecraft:chicken,
+entity,grimoireofgaia:beholder,5,verified id,grimoireofgaia:behender,minecraft:guardian,
+entity,grimoireofgaia:dryad,5,kept,,minecraft:witch,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:satyress,5,kept,,minecraft:witch,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:yeti,5,verified id,twilightforest:yeti,minecraft:polar_bear,
+entity,iceandfire:dread_knight,5,verified id,iceandfire:dread_knight,minecraft:wither_skeleton,"same mod, id or state changed"
+entity,mocreatures:firefly,5,verified id,naturalist:firefly,none,
+entity,mod_lavacow:undertaker,5,verified id,born_in_chaos_v1:zombie_lumberjack,minecraft:husk,
+entity,betteranimalsplus:pheasant,4,verified id,dragnlivestock:o_chicken,minecraft:chicken,
+entity,betteranimalsplus:turkey,4,verified id,naturalist:turkey,minecraft:chicken,
+entity,dungeonmobs:dmumberhulk,4,verified id,twilightforest:pinch_beetle,minecraft:ravager,
+entity,exoticbirds:seagull,4,verified id,alexsmobs:seagull; fowlplay:gull,minecraft:parrot,
+entity,familiarfauna:familiarfauna.deer,4,verified id,naturalist:deer; environmental:deer; twilightforest:deer,minecraft:goat,
+entity,gravestone-extended:gspossessedarmor,4,verified id,mythsandlegends:possessed_armor; irons_spellbooks:cursed_armor_stand,minecraft:zombie,
+entity,grimoireofgaia:bone_knight,4,verified id,grimoireofgaia:bone_knight,minecraft:wither_skeleton,"same mod, id or state changed"
+entity,iceandfire:dread_thrall,4,verified id,iceandfire:dread_thrall,minecraft:stray,"same mod, id or state changed"
+entity,iceandfire:icedragon,4,verified id,iceandfire:ice_dragon,none,Renamed
+entity,mocreatures:cricket,4,verified id,dragnreptiles:cricket; faunify:grasshopper,none,
+entity,mocreatures:dragonfly,4,verified id,naturalist:dragonfly; crittersandcompanions:dragonfly,none,
+entity,mocreatures:fireogre,4,verified id,hmag:ogre,minecraft:ravager,
+entity,mocreatures:flamewraith,4,verified id,undead_unleashed:flamebreather,minecraft:blaze,
+entity,mocreatures:greenogre,4,verified id,hmag:ogre,minecraft:ravager,
+entity,mocreatures:scorpion,4,verified id,naturalist:jungle_scorpion; naturalist:desert_scorpion; hmag:scorpion,minecraft:cave_spider,
+entity,mod_lavacow:boneworm,4,verified id,iceandfire:dread_scuttler,minecraft:silverfish,
+entity,mod_lavacow:unburied,4,verified id,born_in_chaos_v1:decaying_zombie,minecraft:zombie,
+entity,mowziesmobs:frostmaw,4,verified id,mowziesmobs:frostmaw,minecraft:polar_bear,"same mod, id or state changed; World boss; stays only where the original structure had it"
+entity,primitivemobs:goblin,4,verified id,grimoireofgaia:goblin; goblins_tyranny:cave_goblin,minecraft:zombie,
+entity,vampirism:converted_sheep,4,verified id,vampirism:converted_sheep,minecraft:sheep,"same mod, id or state changed"
+entity,zawa:greenanaconda,4,verified id,alexsmobs:anaconda,none,
+entity,astikorcarts:cargocart,3,verified id,dragnlivestock:goods_cart,none,
+entity,betteranimalsplus:horseshoecrab,3,verified id,hybrid_aquatic:horseshoe_crab,none,
+entity,dungeonmobs:dmeldermob,3,verified id,grimoireofgaia:creep,minecraft:vex,
+entity,dungeonmobs:dmghost,3,verified id,iceandfire:ghost; hmag:ghost,minecraft:vex,
+entity,dungeonmobs:dmillithid,3,verified id,irons_spellbooks:cultist,minecraft:evoker,
+entity,gravestone-extended:gsvampirebat,3,vanilla,,minecraft:bat,
+entity,grimoireofgaia:butler,3,vanilla,,minecraft:villager,
+entity,grimoireofgaia:illager_inquisitor,3,verified id,illagerinvasion:inquisitor,minecraft:vindicator,
+entity,grimoireofgaia:siren,3,kept,,minecraft:drowned,still installed under the same id; the fallback is for packs without the mod
+entity,iceandfire:gorgon,3,verified id,iceandfire:gorgon,minecraft:witch,"same mod, id or state changed"
+entity,iceandfire:hippocampus,3,verified id,iceandfire:hippocampus,minecraft:dolphin,"same mod, id or state changed"
+entity,iceandfire:hippogryph,3,verified id,iceandfire:hippogryph,minecraft:horse,"same mod, id or state changed"
+entity,mocreatures:bee,3,verified id,dragnlivestock:o_bee,minecraft:bee,
+entity,mocreatures:maggot,3,verified id,born_in_chaos_v1:maggot,minecraft:silverfish,
+entity,mod_lavacow:foglet,3,verified id,born_in_chaos_v1:restless_spirit,minecraft:vex,
+entity,mod_lavacow:ptera,3,verified id,alexsmobs:soul_vulture,minecraft:phantom,
+entity,mod_lavacow:undeadswine,3,vanilla,,minecraft:zoglin,
+entity,betteranimalsplus:jellyfish,2,verified id,naturalist:jellyfish; alexsmobs:comb_jelly,minecraft:squid,
+entity,dungeonmobs:dmrakshasa,2,verified id,grimoireofgaia:werecat,minecraft:vindicator,
+entity,ebwizardry:shadow_wraith,2,verified id,twilightforest:wraith,minecraft:vex,
+entity,familiarfauna:familiarfauna.pixie,2,verified id,iceandfire:pixie,minecraft:allay,
+entity,grimoireofgaia:cyan_flower,2,kept,,none,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:dwarf,2,kept,,minecraft:vindicator,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:harpy_wizard,2,verified id,grimoireofgaia:wizard_harpy,minecraft:phantom,Renamed
+entity,grimoireofgaia:matango,2,kept,,minecraft:husk,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:selkie,2,verified id,grimoireofgaia:cecaelia,minecraft:drowned,
+entity,grimoireofgaia:toad,2,kept,,minecraft:frog,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:vampire,2,verified id,vampirism:advanced_vampire,minecraft:witch,
+entity,iceandfire:dread_lich,2,verified id,iceandfire:dread_lich,minecraft:evoker,"same mod, id or state changed"
+entity,mocreatures:crab,2,verified id,naturalist:crab; quark:crab; friendsandfoes:crab,none,
+entity,mocreatures:deer,2,verified id,naturalist:deer; environmental:deer; twilightforest:deer,minecraft:goat,
+entity,mocreatures:fishy,2,vanilla,,minecraft:tropical_fish,
+entity,mocreatures:kitty,2,vanilla,,minecraft:cat,
+entity,mocreatures:mouse,2,verified id,faunify:mouse,minecraft:rabbit,
+entity,mocreatures:snake,2,verified id,naturalist:snake; alexsmobs:rattlesnake,minecraft:cave_spider,
+entity,mocreatures:wwolf,2,verified id,twilightforest:hostile_wolf,minecraft:wolf,
+entity,mod_lavacow:ghostray,2,verified id,iceandfire:ghost,minecraft:phantom,
+entity,mowziesmobs:ferrous_wroughtnaut,2,verified id,mowziesmobs:ferrous_wroughtnaut,minecraft:vindicator,"same mod, id or state changed; World boss; stays only where the original structure had it"
+entity,mowziesmobs:grottol,2,verified id,mowziesmobs:grottol,minecraft:silverfish,"same mod, id or state changed"
+entity,owls:owl,2,verified id,fowlplay:hawk,minecraft:parrot,No owl is installed
+entity,primitivemobs:flame_spewer,2,verified id,born_in_chaos_v1:firelight,minecraft:blaze,
+entity,primitivemobs:lily_lurker,2,vanilla,,minecraft:drowned,
+entity,quark:glass_item_frame,2,verified id,quark:glass_frame,minecraft:glow_item_frame,Renamed
+entity,twilightforest:tower_golem,2,verified id,twilightforest:carminite_golem,minecraft:vindicator,Renamed
+entity,vampirism:converted_creature,2,verified id,vampirism:converted_creature,minecraft:cow,"same mod, id or state changed"
+entity,zawa:orca,2,verified id,alexsmobs:orca; naturalist:whale,minecraft:dolphin,
+entity,astikorcarts:plowcart,1,verified id,dragnlivestock:plow,none,
+entity,betteranimalsplus:eel_saltwater,1,verified id,hybrid_aquatic:moray_eel,minecraft:cod,"Aquamirae Eel is a 180 health boss-like monster, so it is not used"
+entity,betteranimalsplus:feralwolf,1,verified id,twilightforest:hostile_wolf,minecraft:wolf,
+entity,betteranimalsplus:hirschgeist,1,verified id,iceandfire:ghost,minecraft:evoker,Legacy boss replaced with an ordinary mob
+entity,dawnoftimebuilder:silkmoth,1,verified id,faunify:silkmoth; hexalia:silk_moth,none,
+entity,dungeonmobs:dmdestrachan,1,verified id,alexsmobs:skreecher,minecraft:zombie,
+entity,dungeonmobs:dmmanticore,1,verified id,hmag:savagefang,minecraft:ravager,
+entity,ebwizardry:frost_sigil,1,removed on purpose,,none,"A spell trap, not a creature"
+entity,ebwizardry:lightning_sigil,1,removed on purpose,,none,"A spell trap, not a creature"
+entity,exoticbirds:owl,1,verified id,fowlplay:hawk,minecraft:parrot,No owl is installed
+entity,exoticbirds:parrot,1,vanilla,,minecraft:parrot,
+entity,exoticbirds:roadrunner,1,verified id,alexsmobs:roadrunner,minecraft:chicken,
+entity,exoticbirds:water_phoenix,1,vanilla,,minecraft:parrot,
+entity,explorercraft:wizard,1,partly waiting for AW NPCs,ancientwarfarenpc:faction.spellcaster,minecraft:wandering_trader,
+entity,gravestone-extended:gsskeletonraider,1,verified id,born_in_chaos_v1:decrepit_skeleton,minecraft:skeleton,
+entity,grimoireofgaia:ant_hill,1,kept,,none,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:cobble_golem,1,kept,,minecraft:iron_golem,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:cobblestone_golem,1,kept,,minecraft:iron_golem,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:creep,1,kept,,minecraft:creeper,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:cyclops,1,kept,,minecraft:ravager,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:flesh_lich,1,kept,,minecraft:evoker,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:hunter,1,kept,,minecraft:pillager,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:illager_fire,1,verified id,illagerinvasion:firecaller,minecraft:evoker,
+entity,grimoireofgaia:mummy,1,kept,,minecraft:husk,still installed under the same id; the fallback is for packs without the mod
+entity,grimoireofgaia:spriggan,1,kept,,minecraft:vindicator,still installed under the same id; the fallback is for packs without the mod
+entity,harvestersnight:harvester,1,verified id,born_in_chaos_v1:pumpkinhead,minecraft:witch,
+entity,iceandfire:dragonskull,1,verified id,iceandfire:dragon_skull,none,Renamed; decoration
+entity,iceandfire:dread_horse,1,verified id,iceandfire:dread_horse,minecraft:skeleton_horse,"same mod, id or state changed"
+entity,iceandfire:if_pixie,1,verified id,iceandfire:pixie,minecraft:allay,Renamed
+entity,minefantasyreforged:dragon,1,removed on purpose,,none,Dragons are never spawned as a stand-in
+entity,mocreatures:boar,1,verified id,naturalist:boar; twilightforest:boar,minecraft:pig,
+entity,mocreatures:butterfly,1,verified id,naturalist:butterfly,none,
+entity,mocreatures:clownfish,1,vanilla,,minecraft:tropical_fish,
+entity,mocreatures:duck,1,verified id,naturalist:duck; environmental:duck,minecraft:chicken,
+entity,mocreatures:fly,1,verified id,alexsmobs:fly,none,
+entity,mocreatures:komododragon,1,verified id,naturalist:komodo_dragon; alexsmobs:komodo_dragon,none,
+entity,mocreatures:mantaray,1,verified id,naturalist:ray; hybrid_aquatic:manta_ray,minecraft:dolphin,
+entity,mocreatures:ostrich,1,verified id,naturalist:ostrich; alexsmobs:emu,minecraft:chicken,
+entity,mocreatures:shark,1,verified id,naturalist:great_white_shark; alexsmobs:hammerhead_shark,minecraft:dolphin,
+entity,mod_lavacow:ithaqua,1,verified id,twilightforest:winter_wolf; twilightforest:yeti,minecraft:stray,Legacy boss replaced with an ordinary mob
+entity,mod_lavacow:piranha,1,verified id,naturalist:piranha,minecraft:pufferfish,
+entity,mowziesmobs:barako,1,verified id,mowziesmobs:umvuthi,minecraft:evoker,"Renamed; world boss, stays only where the original structure had it"
+entity,mowziesmobs:barakoana,1,verified id,mowziesmobs:umvuthana_raptor; grimoireofgaia:goblin_feral,minecraft:pillager,Barakoa were renamed Umvuthana
+entity,mowziesmobs:barakoaya,1,verified id,mowziesmobs:umvuthana_crane; grimoireofgaia:shaman,minecraft:witch,Barakoa were renamed Umvuthana
+entity,pirates:mermaid,1,verified id,grimoireofgaia:mermaid,minecraft:drowned,
+entity,primitivemobs:chameleon,1,verified id,dragnreptiles:chameleon,minecraft:frog,
+entity,primitivemobs:grovesprite,1,verified id,iceandfire:pixie,minecraft:allay,
+entity,primitivemobs:harpy,1,verified id,grimoireofgaia:harpy; hmag:harpy,minecraft:phantom,
+entity,primitivemobs:lost_miner,1,partly waiting for AW NPCs,ancientwarfarenpc:faction.civilian.male,minecraft:villager,
+entity,primitivemobs:rocket_creeper,1,vanilla,,minecraft:creeper,
+entity,primitivemobs:sheepman,1,verified id,grimoireofgaia:satyress,minecraft:villager,
+entity,quark:wraith,1,verified id,quark:wraith,minecraft:vex,"same mod, id or state changed"
+entity,rats:black_death,1,verified id,irons_spellbooks:necromancer,minecraft:witch,Legacy boss replaced with an ordinary mob
+entity,rats:plague_doctor,1,verified id,irons_spellbooks:apothecarist,minecraft:wandering_trader,
+entity,rats:rat,1,verified id,naturalist:rat; caverns_and_chasms:rat,minecraft:silverfish,
+entity,reptilemod:alligator,1,verified id,naturalist:alligator; alexsmobs:caiman,none,
+entity,reptilemod:croc,1,verified id,alexsmobs:crocodile,none,
+entity,vampirism:converted_horse,1,verified id,vampirism:converted_horse,minecraft:skeleton_horse,"same mod, id or state changed"
+entity,zawa:albatross,1,verified id,alexsmobs:seagull,minecraft:parrot,
+entity,zawa:marineiguana,1,verified id,dragnreptiles:bearded_dragon,none,
+entity,zawa:rattlesnake,1,verified id,alexsmobs:rattlesnake,none,
+item,ebwizardry:spell_book,634,vanilla,,minecraft:book,Spells have no 1:1 match; see BACKLOG M4
+item,iceandfire:manuscript,529,vanilla,,minecraft:paper,
+item,exoticbirds:phoenix_dust,417,vanilla,,minecraft:blaze_powder,
+item,ebwizardry:scroll,410,vanilla,,minecraft:paper,Spells have no 1:1 match; see BACKLOG M4
+item,ebwizardry:arcane_tome,347,verified id,irons_spellbooks:arcane_essence,minecraft:book,
+item,rustic:fluid_bottle,306,vanilla,,minecraft:potion,
+item,ebwizardry:magic_crystal,300,verified id,irons_spellbooks:arcane_essence,minecraft:amethyst_shard,
+item,comforts:sleeping_bag,199,verified id,comforts:sleeping_bag_red,minecraft:red_bed,
+item,grimoireofgaia:shield_prop,191,vanilla,,minecraft:shield,
+item,grimoireofgaia:weapon_prop_axe_wood,166,vanilla,,minecraft:wooden_axe,
+item,grimoireofgaia:weapon_prop_sword_gold,158,vanilla,,minecraft:golden_sword,
+item,explorercraft:cheese,154,vanilla,,minecraft:bread,
+item,harvestcraft:honeycombitem,150,vanilla,,minecraft:honeycomb,
+item,iceandfire:silver_ingot,136,vanilla,,minecraft:iron_ingot,
+item,iceandfire:sapphire_gem,120,vanilla,,minecraft:lapis_lazuli,
+item,harvestcraft:waxcombitem,110,vanilla,,minecraft:honeycomb,
+item,harvestcraft:grubitem,98,vanilla,,minecraft:rotten_flesh,
+item,harvestcraft:barleyitem,79,vanilla,,minecraft:wheat,
+item,dungeontactics:iron_knife,77,verified id,farmersdelight:iron_knife,minecraft:iron_sword,
+item,ebwizardry:identification_scroll,58,vanilla,,minecraft:paper,
+item,dungeontactics:iron_cutlass,48,vanilla,,minecraft:iron_sword,
+item,grimoireofgaia:weapon_prop_sword_wood,41,vanilla,,minecraft:wooden_sword,
+item,dungeontactics:iron_glaive,35,vanilla,,minecraft:iron_sword,
+item,iceandfire:silver_nugget,35,vanilla,,minecraft:iron_nugget,
+item,charm:charged_emerald,32,vanilla,,minecraft:emerald,
+item,zawa:fur,31,vanilla,,minecraft:leather,
+item,zawa:reptile_hide,27,vanilla,,minecraft:leather,
+item,primitivemobs:goblin_mace,26,vanilla,,minecraft:stone_axe,
+item,harvestcraft:queenbeeitem,24,vanilla,,minecraft:honeycomb,
+item,iceandfire:silver_sword,12,vanilla,,minecraft:iron_sword,
+item,iceandfire:armor_silver_metal_boots,4,vanilla,,minecraft:iron_boots,
+item,iceandfire:armor_silver_metal_chestplate,4,vanilla,,minecraft:iron_chestplate,
+item,iceandfire:armor_silver_metal_helmet,4,vanilla,,minecraft:iron_helmet,
+item,iceandfire:armor_silver_metal_leggings,4,vanilla,,minecraft:iron_leggings,
+item,betteranimalsplus:*,,vanilla,,minecraft:leather,
+item,dungeontactics:*,,vanilla,,minecraft:string,
+item,dungeontactics:*_shield,,vanilla,,minecraft:shield,
+item,ebwizardry:*,,vanilla,,minecraft:paper,
+item,ebwizardry:*_upgrade,,verified id,irons_spellbooks:upgrade_orb,minecraft:lapis_lazuli,
+item,ebwizardry:*bomb,,vanilla,,minecraft:fire_charge,
+item,ebwizardry:*wand*,,verified id,irons_spellbooks:graybeard_staff,minecraft:stick,
+item,ebwizardry:wizard_boots*,,verified id,irons_spellbooks:wizard_boots,minecraft:leather_boots,
+item,ebwizardry:wizard_hat*,,verified id,irons_spellbooks:wizard_helmet,minecraft:leather_helmet,
+item,ebwizardry:wizard_leggings*,,verified id,irons_spellbooks:wizard_leggings,minecraft:leather_leggings,
+item,ebwizardry:wizard_robe*,,verified id,irons_spellbooks:wizard_chestplate,minecraft:leather_chestplate,
+item,explorercraft:*,,vanilla,,minecraft:emerald,
+item,gemsplusplus:*,,vanilla,,minecraft:amethyst_shard,
+item,grimoireofgaia:*,,vanilla,,minecraft:emerald,
+item,grimoireofgaia:weapon_prop*,,vanilla,,minecraft:iron_sword,
+item,harvestcraft:*,,vanilla,,minecraft:bread,Foods without a listed match become bread so provisions stay edible
+item,harvestcraft:*seeditem,,vanilla,,minecraft:wheat_seeds,
+item,iceandfire:*,,vanilla,,minecraft:bone,
+item,mocreatures:*,,vanilla,,minecraft:leather,
+item,mod_lavacow:*,,vanilla,,minecraft:rotten_flesh,
+item,quark:*,,vanilla,,minecraft:flint,
+item,rustic:*,,vanilla,,minecraft:apple,
+item,rustic:*seeds,,vanilla,,minecraft:wheat_seeds,
+item,silentgems:*,,verified id,minecraft:amethyst_shard,minecraft:amethyst_shard,
+item,simplytea:*,,vanilla,,minecraft:sugar,
+item,spartanshields:*,,vanilla,,minecraft:shield,
+item,spartanweaponry:*,,vanilla,,minecraft:iron_sword,
+item,spartanweaponry:*diamond,,vanilla,,minecraft:diamond_sword,
+item,spartanweaponry:*gold,,vanilla,,minecraft:golden_sword,
+item,xreliquary:*,,vanilla,,minecraft:glowstone_dust,
+item,zawa:*,,vanilla,,minecraft:bone,
+loot_table,minecraft:chests/village_blacksmith,442,vanilla,,minecraft:chests/village/village_weaponsmith,Renamed by Mojang in 1.14
+loot_table,ebwizardry:chests/wizard_tower,140,verified id,irons_spellbooks:chests/generic_magic_treasure,minecraft:chests/stronghold_library,
+loot_table,iceandfire:fire_dragon_male_cave,69,verified id,iceandfire:chest/fire_dragon_male_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,iceandfire:ice_dragon_male_cave,56,verified id,iceandfire:chest/ice_dragon_male_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,ebwizardry:chests/dungeon_additions,55,verified id,irons_spellbooks:chests/generic_magic_treasure,minecraft:chests/simple_dungeon,
+loot_table,iceandfire:fire_dragon_cave,42,verified id,iceandfire:chest/fire_dragon_male_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,iceandfire:fire_dragon_female_cave,33,verified id,iceandfire:chest/fire_dragon_female_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,iceandfire:hydra_cave,19,verified id,iceandfire:chest/hydra_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,iceandfire:cyclops_cave,5,verified id,iceandfire:chest/cyclops_cave,minecraft:chests/simple_dungeon,Renamed
+loot_table,iceandfire:gorgon,2,vanilla,,minecraft:chests/simple_dungeon,
+loot_table,advanced-fishing:*,,vanilla,,minecraft:gameplay/fishing,
+loot_table,ebwizardry:chests/*,,verified id,irons_spellbooks:chests/generic_magic_treasure,minecraft:chests/simple_dungeon,
+loot_table,ebwizardry:subsets/*,,verified id,irons_spellbooks:chests/generic_magic_treasure,minecraft:chests/stronghold_library,

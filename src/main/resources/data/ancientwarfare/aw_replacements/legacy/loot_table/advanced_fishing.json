@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "advanced-fishing:*",
+      "type": "loot_table",
+      "fallback": "minecraft:gameplay/fishing"
+    }
+  ]
+}

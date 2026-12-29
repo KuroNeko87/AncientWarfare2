@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "simplytea:*",
+      "type": "item",
+      "fallback": "minecraft:sugar"
+    }
+  ]
+}

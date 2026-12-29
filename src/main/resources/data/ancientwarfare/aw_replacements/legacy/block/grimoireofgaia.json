@@ -1,0 +1,139 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "grimoireofgaia:deco_garden_gnome",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:deco_garden_gnome",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:potted_red_mushroom",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "grimoireofgaia:bust_valkyrie",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:bust_valkyrie",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:chiseled_quartz_block",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "grimoireofgaia:deco_bust_minotaur",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:bust_minotaur",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:chiseled_quartz_block",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

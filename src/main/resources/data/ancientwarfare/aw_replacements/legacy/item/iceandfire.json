@@ -1,0 +1,55 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "iceandfire:sapphire_gem",
+      "type": "item",
+      "fallback": "minecraft:lapis_lazuli"
+    },
+    {
+      "original": "iceandfire:silver_ingot",
+      "type": "item",
+      "fallback": "minecraft:iron_ingot"
+    },
+    {
+      "original": "iceandfire:silver_nugget",
+      "type": "item",
+      "fallback": "minecraft:iron_nugget"
+    },
+    {
+      "original": "iceandfire:silver_sword",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_helmet",
+      "type": "item",
+      "fallback": "minecraft:iron_helmet"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_chestplate",
+      "type": "item",
+      "fallback": "minecraft:iron_chestplate"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_leggings",
+      "type": "item",
+      "fallback": "minecraft:iron_leggings"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_boots",
+      "type": "item",
+      "fallback": "minecraft:iron_boots"
+    },
+    {
+      "original": "iceandfire:manuscript",
+      "type": "item",
+      "fallback": "minecraft:paper"
+    },
+    {
+      "original": "iceandfire:*",
+      "type": "item",
+      "fallback": "minecraft:bone"
+    }
+  ]
+}

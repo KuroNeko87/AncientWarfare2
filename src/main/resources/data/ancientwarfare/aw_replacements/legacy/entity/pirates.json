@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "pirates:mermaid",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mermaid"
+        }
+      ],
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    }
+  ]
+}

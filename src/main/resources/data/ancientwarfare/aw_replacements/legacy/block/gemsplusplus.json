@@ -1,0 +1,38 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "gemsplusplus:orechrysocolla",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:lapis_ore",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "gemsplusplus:oreamethyst",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_block",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "gemsplusplus:oremalachite",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:copper_ore",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    }
+  ]
+}

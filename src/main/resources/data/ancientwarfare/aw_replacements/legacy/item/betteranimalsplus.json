@@ -1,0 +1,10 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "betteranimalsplus:*",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    }
+  ]
+}

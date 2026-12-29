@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "zawa:fur",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "zawa:reptile_hide",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "zawa:*",
+      "type": "item",
+      "fallback": "minecraft:bone"
+    }
+  ]
+}

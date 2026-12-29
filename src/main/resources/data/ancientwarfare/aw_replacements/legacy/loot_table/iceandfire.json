@@ -1,0 +1,70 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "iceandfire:fire_dragon_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/fire_dragon_male_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:fire_dragon_male_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/fire_dragon_male_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:fire_dragon_female_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/fire_dragon_female_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:ice_dragon_male_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/ice_dragon_male_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:hydra_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/hydra_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:cyclops_cave",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "iceandfire:chest/cyclops_cave"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "iceandfire:gorgon",
+      "type": "loot_table",
+      "fallback": "minecraft:chests/simple_dungeon"
+    }
+  ]
+}

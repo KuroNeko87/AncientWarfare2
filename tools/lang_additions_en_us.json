@@ -12,5 +12,12 @@
   "commands.ancientwarfare.research.unknown_goal": "Unknown research goal: %s",
   "commands.ancientwarfare.research.changed": "Updated research for %s (%s completed)",
   "commands.ancientwarfare.research.unchanged": "Nothing to change for %s",
-  "commands.ancientwarfare.research.list": "%s has completed %s of %s goals: %s"
+  "commands.ancientwarfare.research.list": "%s has completed %s of %s goals: %s",
+  "commands.ancientwarfare.compat.mod.active": "%1$s: installed, %2$s of %3$s replacements available",
+  "commands.ancientwarfare.compat.mod.absent": "%1$s: not installed (%3$s replacements skipped)",
+  "commands.ancientwarfare.compat.mod.disabled": "%1$s: installed, turned off in the config",
+  "commands.ancientwarfare.compat.status": "Mode %1$s. %2$s rules: %3$s with an installed replacement, %4$s using their fallback, %5$s leave the place empty.",
+  "commands.ancientwarfare.compat.broken": "Not found: %s",
+  "commands.ancientwarfare.compat.validated": "Checked %1$s rules, %2$s broken names.",
+  "commands.ancientwarfare.compat.report": "Report written to %s"
 }

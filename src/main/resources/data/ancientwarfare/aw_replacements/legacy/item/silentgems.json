@@ -1,0 +1,16 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "silentgems:*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_shard",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:amethyst_shard"
+    }
+  ]
+}

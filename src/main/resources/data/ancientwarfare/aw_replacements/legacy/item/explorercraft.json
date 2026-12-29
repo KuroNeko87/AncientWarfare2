@@ -1,0 +1,15 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "explorercraft:cheese",
+      "type": "item",
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "explorercraft:*",
+      "type": "item",
+      "fallback": "minecraft:emerald"
+    }
+  ]
+}

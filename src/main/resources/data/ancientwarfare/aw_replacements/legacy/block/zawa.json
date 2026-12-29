@@ -1,0 +1,55 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "zawa:barrel",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:barrel"
+        }
+      ],
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "zawa:river_stone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "twigs:pebble"
+        }
+      ],
+      "fallback": "minecraft:andesite"
+    },
+    {
+      "original": "zawa:lion_plush",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:yellow_wool"
+        }
+      ],
+      "fallback": "minecraft:yellow_wool"
+    },
+    {
+      "original": "zawa:steelbar_door",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:iron_door"
+        }
+      ],
+      "fallback": "minecraft:iron_door"
+    },
+    {
+      "original": "zawa:bamboo",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:bamboo"
+        }
+      ],
+      "fallback": "minecraft:bamboo"
+    }
+  ]
+}

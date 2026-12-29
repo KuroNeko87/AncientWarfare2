@@ -1,0 +1,86 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "zawa:americanbison",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:bison"
+        }
+      ],
+      "fallback": "minecraft:cow",
+      "per": "block"
+    },
+    {
+      "original": "zawa:nilehippopotamus",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:hippo"
+        }
+      ],
+      "fallback": "minecraft:cow",
+      "per": "block"
+    },
+    {
+      "original": "zawa:greenanaconda",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:anaconda"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:orca",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:orca"
+        },
+        {
+          "id": "naturalist:whale"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "zawa:rattlesnake",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:rattlesnake"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:marineiguana",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:bearded_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:albatross",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:seagull"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    }
+  ]
+}

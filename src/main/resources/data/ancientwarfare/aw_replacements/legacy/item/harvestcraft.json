@@ -1,0 +1,40 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "harvestcraft:honeycombitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:waxcombitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:grubitem",
+      "type": "item",
+      "fallback": "minecraft:rotten_flesh"
+    },
+    {
+      "original": "harvestcraft:barleyitem",
+      "type": "item",
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:queenbeeitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:*seeditem",
+      "type": "item",
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:*",
+      "type": "item",
+      "fallback": "minecraft:bread"
+    }
+  ]
+}

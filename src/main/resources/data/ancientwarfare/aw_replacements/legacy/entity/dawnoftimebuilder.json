@@ -1,0 +1,20 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "dawnoftimebuilder:silkmoth",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "faunify:silkmoth"
+        },
+        {
+          "id": "hexalia:silk_moth"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    }
+  ]
+}
