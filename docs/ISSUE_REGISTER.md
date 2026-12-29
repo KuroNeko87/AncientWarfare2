@@ -1,0 +1,27 @@
+# Issue register
+
+Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry the milestone they belong to and are never reused. Severity: critical (data or items lost, crash), high (a feature is of no use), medium, low.
+
+| ID | Severity | State | What happens | Milestone, build | Retest |
+|---|---|---|---|---|---|
+| BUG-M2B-01 | medium | fixed | Undo left fire pits behind, which fell off hoppers | M2b, `15bc64e2e` | 16 of 16 random buildings undone |
+| BUG-M2B-02 | low | fixed | Example farm: a torch hung on the door | alpha 2 | `make_examples.py` refuses torches on anything but whole blocks |
+| BUG-M2B-03 | low | fixed | Example farm: animals stepped from a hay bale over the fence | alpha 2 | T-24 |
+| BUG-M2B-04 | medium | fixed | Names of converted creatures of other mods got lost | `a0636f0cc` | Converter tests |
+| BUG-M2C-01 | low | fixed | Dying barbarians made no sound; three registered sounds had no recording | alpha 2 | `everySoundHasARecording` |
+| BUG-M2C-02 | high | fixed | NPCs ignored speed, reach and effects of their weapons | alpha 2 | `blowsKeepTheirPace`, `weaponsOfNpcsDoWhatTheyDoForPlayers` |
+| BUG-M2C-03 | high | fixed | With Better Combat a shield could not be raised in time against NPCs | alpha 3 | T-05, `shieldsStopBlows` |
+| BUG-M2C-04 | medium | fixed | Guards of the example buildings stayed away from neutral players; striking one did not call the others | alpha 3 | T-25, `strikingOneCallsTheOthers` |
+| BUG-M2C-05 | medium | fixed | Livestock Overhaul removes 30 % of new horses, so riders stood without one | alpha 3 | `riderGetsOneMount`, T-03 |
+| BUG-M2C-06 | low | open | NPCs with a cleaver reach half a block further than in 1.12.2; with sickle, scythe and pitchfork it is as recorded | R0 | |
+| BUG-M2C-07 | low | open | The giant club's head points up when a slam with Better Combat ends, for players too. The old item model is held that way | R0 | |
+| BUG-M2C-08 | low | open | With bendy-lib, held items of NPCs may not follow a bent elbow. Not seen yet, bendy-lib is not in the reference pack | R0 | |
+| BUG-M2B-05 | medium | open | A spawner that has not been used adds the resistance of its creatures when a building is taken. In 1.12.2 it adds a fixed value of its own (`spawner_conquer_resistance`) | M2d | |
+
+## Environment, not this mod
+
+| What | Seen as |
+|---|---|
+| Immersive Optimization freezes creatures where no player is near | Tests by command without a player nearby prove nothing |
+| Mods in the pack arm every zombie | A test must empty its hands first |
+| 3 GB are not enough for the server with 151 jars | It runs out of memory while loading; 5 GB are fine |

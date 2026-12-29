@@ -1,38 +1,72 @@
-# Ranked backlog
+# Backlog
 
-Order weighs gameplay value, what other work depends on, and risk. Each milestone ends with automated tests, a dedicated-server run, and an unattended client run.
+Every known piece of missing work, each with one owning milestone. What the milestones mean and how far they are is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md); defects are in [ISSUE_REGISTER.md](ISSUE_REGISTER.md); single settings are in [config-map.csv](config-map.csv). `python tools/roadmap_stats.py --check` fails if something here or there has no owner.
 
-| # | Milestone | Why here | Main risks |
+IDs are never reused. State: open, active, done, dropped.
+
+| ID | Milestone | State | Item |
 |---|---|---|---|
-| M1 | Research slice | Done, see `PORT_STATUS.md` | |
-| M2 | Building authoring round trip | Done | |
-| M2b | Structure blocks, encounters, loot, gates, construction | Done except statue and settings screens | |
-| M2c | Faction NPCs (brought forward from M5) | Done except trading, bards, siege engines, dialogue | Targeting cost in large battles |
-| **M2d** | **Trading, protected faction chests and blocks** | Next. 47 buildings lack only trading; without protection a building can be looted without a fight | Coin exploits; golden apple variants in old trade data |
-| M3 | Workers, farms, claims, seasons and food | First thing players will feel | Claims do not stop NPCs by themselves |
-| M4 | Torque, warehouses, storage and Create | Needs workers | Item duplication and energy loops |
-| M5 | Factions, dialogue, combat and spells | Largest fork-specific part | Double hits; non-player spell casting |
-| M6 | Town halls, trade, loot, Jade, KubeJS, bulk template conversion | Needs NPCs, gates and spawners | Coin exploits; missing-mod blocks |
-| M7 | Vehicles, sieges, full-pack performance | Needs NPC crews and claims | Pathfinding cost; custom models |
-
-The integration framework (per-provider auto/on/off, status command, settings screen) starts in M3 with FTB Teams and FTB Chunks, its first real users.
-
-## Left from the structure module
-
-- World generation from the kept `worldgen` settings, with the pack's 1.75 spacing applied once. Towns and territories.
-- Settings screens for spawner, loot chest, sound block and gate. Commands exist for the first two.
-- Statues, and figures on stakes.
-- Undo for buildings placed over time.
-- JSON Schema files. Jigsaw pieces are untested. Marker kinds for gates, beds and guard posts.
-
-## Not started from the compatibility directive
-
-`faction-integrations.md` is not written, because there is nothing real to put in it yet. 470 jars in `compat-matrix.csv` are still untested.
+| W-001 | M2d | open | Trading with faction traders: screen, stock, refill, standing |
+| W-002 | M2d | open | Trade lists as datapack files; the lists recorded in old templates keep working |
+| W-003 | M2d | open | Changing a trader's offers in creative mode |
+| W-004 | M2d | open | Faction loot chests are shut until the building is taken or nobody looks |
+| W-005 | M2d | open | Witnesses and defenders in the way glow |
+| W-006 | M2d | open | Blocks of faction buildings take longer to mine |
+| W-007 | M2d | open | Demons do not burn |
+| W-008 | M2d | open | Recount the templates that only lack trading |
+| W-010 | M2e | open | Undo for buildings placed over time, also after a restart |
+| W-011 | M2e | open | Settings screens for spawner, loot chest, sound block and gate |
+| W-012 | M2e | open | Statues |
+| W-013 | M2e | open | Figures tied to a stake |
+| W-014 | M2e | open | Marker kinds for gates, beds and guard posts |
+| W-015 | M2e | open | JSON Schema files for the datapack formats |
+| W-016 | M2e | open | Buildings from jigsaw pieces: untested |
+| W-017 | M2e | open | Place and undo every converted template by script and record the result |
+| W-020 | M3a | open | Player-owned NPCs: hiring, orders, command baton, levels, equipment, medics |
+| W-021 | M3a | open | Integration framework: providers with auto/on/off, status command |
+| W-022 | M3a | open | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |
+| W-023 | M3a | open | Move orders come first (Tweaked) |
+| W-024 | M3a | open | `docs/faction-integrations.md` |
+| W-030 | M3b | open | Work sites: crops, trees, animals, fish, mushrooms and the like |
+| W-031 | M3b | open | Mine and quarry; the quarry fires harvest events (Tweaked) |
+| W-032 | M3b | open | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
+| W-033 | M3b | open | Seasons, food freshness, crops of Farmer's Delight and others |
+| W-034 | M3b | open | Working hours by dimension, for the Twilight Forest |
+| W-040 | M4 | open | Torque network, generators, conduits, storage |
+| W-041 | M4 | open | Warehouse, stock viewer, mailboxes, couriers |
+| W-042 | M4 | open | Automatic crafting |
+| W-043 | M4 | open | Forge Energy bridge and Create |
+| W-044 | M4 | open | Chunk loaders |
+| W-045 | M4 | open | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |
+| W-050 | M5 | open | Dialogue (Tweaked) |
+| W-051 | M5 | open | Stealth: sneaking, invisibility and cover (Tweaked) |
+| W-052 | M5 | open | Nemesis factions (Tweaked) |
+| W-053 | M5 | open | Bard songs |
+| W-054 | M5 | open | Compare the rest of the friendlier behaviour of the fork; friendly fire |
+| W-055 | M5 | open | Spell Engine as second spell provider |
+| W-060 | M6a | open | World generation from the recorded settings, spacing applied once, correct height |
+| W-061 | M6a | open | Territories, towns, town hall |
+| W-062 | M6a | open | Foundation: leveling, borders, biome block swaps |
+| W-063 | M6a | open | Lava buildings; bad templates do not stop the others (Tweaked) |
+| W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
+| W-071 | M6b | open | The remaining 261 of 281 gated recipes, as far as their items exist by then |
+| W-072 | M6b | open | Research notes in chests, backpack, manual, info tool |
+| W-073 | M6b | open | Jade, KubeJS |
+| W-074 | M6b | open | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
+| W-075 | M6b | open | Translations other than English |
+| W-076 | M6b | open | Keys for the hammer mode and other items |
+| W-080 | M7 | open | Vehicles, ammunition, upgrades, armor, crews, missiles in flight |
+| W-081 | M7 | open | Siege engineers of the factions |
+| W-090 | R0 | open | Final review of parity, licenses and issues |
+| W-091 | R1 | open | Full pack: 470 jars have never run with this port |
+| W-092 | R1 | open | Two independent clients; long play; normal terrain; chunk unloading |
+| W-093 | R2 | open | Clean checkout build, packaged candidate, documentation |
 
 ## Facts that shape later milestones
 
 - **Claims:** FTB Chunks' `shouldPreventInteraction` answers "allowed" for any entity that is not a `ServerPlayer`. Workers, quarries, builders and vehicles must be checked as their owner. Unknown owner means deny.
 - **World height:** the pack's Lithosphere worlds run from Y -64 to 512, while templates assume 0 to 255.
 - **Spacing:** Sparse Structures multiplies distances by 1.75 in this pack.
-- **Spells:** one provider interface. Iron's Spells 'n Spellbooks first, Spell Engine second, built-in caster as fallback. Iron's Spells lets any mob cast through `IMagicEntity`. AW must stay loadable without it, so that interface cannot sit on an always-loaded NPC class.
-- **1.21.1 NeoForge comes next.** Recipes, network, capabilities and item data are kept in few classes for that move.
+- **Spells:** Iron's Spells lets any mob cast through `IMagicEntity`. AW must stay loadable without it, so that interface cannot sit on an always-loaded NPC class.
+- **Twilight Forest:** its sky is fixed at 13000, so working hours must use the day counter.
+- **NeoForge 1.21.1** follows the accepted Forge release and gets its own plan then. Recipes, network, capabilities and item data are kept in few classes for that move.

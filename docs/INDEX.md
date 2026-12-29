@@ -1,0 +1,25 @@
+# Documents
+
+One place for each topic. If two files disagree, the one listed here for the topic is right.
+
+| Question | File |
+|---|---|
+| Where are we today, what is next? | [PORT_STATUS.md](../PORT_STATUS.md) |
+| Where is this going, how far is it, in numbers? | [MASTER_ROADMAP.md](MASTER_ROADMAP.md) |
+| What is missing, and whose turn is it? | [BACKLOG.md](BACKLOG.md) |
+| What is broken? | [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
+| What was tested, and what never? | [TEST_MATRIX.md](TEST_MATRIX.md), [performance-baseline.md](performance-baseline.md) |
+| What changed, where does the code come from, under which license? | [CHANGES.md](../CHANGES.md) |
+| Why is it like this? | [DECISIONS.md](DECISIONS.md) |
+| Which feature of 1.12.2 is there? | [parity.md](parity.md) |
+| Which setting became what? | [config-map.csv](config-map.csv) |
+| Which mods were tried? | [compat-matrix.csv](compat-matrix.csv), [compatibility-framework.md](compatibility-framework.md), [pack-migration-report.md](pack-migration-report.md) |
+| How is it built? | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| How do I write datapacks and buildings? | [datapack-reference.md](datapack-reference.md), [building-authoring.md](building-authoring.md), `examples/` |
+| What is in the old templates? | [structure-inventory.md](structure-inventory.md), [template-inventory.csv](template-inventory.csv) |
+| What stands in for content of missing mods? | [replacement-matrix.csv](replacement-matrix.csv), [block-replacements.csv](block-replacements.csv), [entity-replacements.csv](entity-replacements.csv) |
+| Plans and reviews of milestones | [plans/](plans), [audits/](audits) |
+| What has to happen before a release? | [release/RELEASE_CHECKLIST.md](release/RELEASE_CHECKLIST.md) |
+| How does the other 1.20.1 port differ? | [remaster-comparison.md](remaster-comparison.md) |
+
+Not kept: `PORTING.md` and `DATAPACKS.md` (covered by CHANGES.md and the two guides), `dependencies.csv` (versions are in `gradle.properties` and the compatibility matrix), `LICENSE_AUDIT.md` (part of CHANGES.md until R0).

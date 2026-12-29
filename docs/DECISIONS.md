@@ -69,3 +69,5 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 32 | Public credits name KuroNeko87 | | | Owner |
 | 33 | Every change and decision is recorded in this repository | The Remastered port could not be judged because nobody wrote down what it changed | Release notes elsewhere | Owner |
 | 34 | The Remastered port may be read to compare behaviour. No code or assets are taken from it. If that ever changes, `CHANGES.md` names the file, version and author first | Its data is a useful cross-check, but its models and added buildings have their own history | Never opening it; merging it | Port |
+| 42 | The owner's porting standard applies: milestones with plan and audit, one record per topic, dated handoffs. Existing files keep their role instead of the names the standard proposes | A session must be able to go on from the files alone | Renaming everything | Owner |
+| 43 | The numbers in the roadmap are written by a script from the records | Numbers copied by hand had already drifted apart | Counting by hand | Port |

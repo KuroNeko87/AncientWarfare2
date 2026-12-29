@@ -123,7 +123,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 
 ## Data still to convert
 
-- **Settings:** 163 rows in `config-map.csv`; 11 ported. In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
+- **Settings:** 163 rows in `config-map.csv`, each open one with its milestone; the count is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md). In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
 - **Templates:** all 1,471 are listed in `template-inventory.csv` with size, territory and the other mods they need.
 - **Loot:** 36 compatibility chest tables. Better Animals Plus, ExplorerCraft, Gems++, Growthcraft and ZAWA are not in the pack, and Biomes O' Plenty is disabled.
 

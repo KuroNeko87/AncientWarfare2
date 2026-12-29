@@ -135,7 +135,8 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-29 | after `5ef32e985`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
+| 2026-12-29 | after `b5218c1f5` | Roadmap, issue register, test matrix, architecture, plans and audits; settings compared with the code again. No change to the mod |
+| 2026-12-29 | `b5218c1f5`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
 | 2026-12-29 | `5ef32e985`, alpha 2 | From the first test in game: the torch of the example farm hung on the door, its animals could step over the fence from a hay bale, and dying barbarians were silent. New: Better Combat for NPCs on the code of Bannerhost, entries for all weapons. Corrected: pace, reach and weapon effects of NPCs |
 | 2026-12-29 | `9bfee9f3d` to `f699069c3` | Change record, decision log and comparison with the Remastered port. No change to the mod |
 | 2026-12-29 | `a0636f0cc`, `1ff3ef55e` | Food bundle. Names of converted creatures of other mods no longer get lost |
