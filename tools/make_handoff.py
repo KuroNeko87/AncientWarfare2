@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Packs a dated handoff: documents, source, history, jar, checksums. Nothing in it is ever overwritten later.
 
-usage: make_handoff.py <folder to write into> <milestone ID> <built jar> [private file ...]
+usage: make_handoff.py [--since <older bundle>] <folder to write into> <milestone ID> <built jar> [private file ...]
+--since: only the commits after those in the bundle of an older handoff, which is then needed as well.
 
 Run in a clean checkout, after pushing. Files above 24 MB are cut into numbered parts with a script that puts them together.
 """
 import datetime, hashlib, pathlib, re, shutil, subprocess, sys, zipfile
 
 LIMIT = 24 * 1024 * 1024
-out_root, milestone, jar, *private = sys.argv[1:]
+args = sys.argv[1:]
+since = pathlib.Path(args[1]).resolve() if args[0] == "--since" else None
+out_root, milestone, jar, *private = args[2:] if since else args
 root = pathlib.Path(__file__).resolve().parent.parent
 git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, check=True).stdout.strip()
 sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -36,8 +39,10 @@ with zipfile.ZipFile(d / "documents.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in git("ls-files", "*.md", "docs", "examples").split("\n"): z.write(root / f, f)
 tmp = d / "tmp"; tmp.mkdir()
 git("archive", "--format=zip", "-o", str(tmp / "s.zip"), "HEAD"); add(tmp / "s.zip", f"source-{head[:9]}.zip")
-git("bundle", "create", str(tmp / "h.bundle"), branch)
-subprocess.run(["git", "clone", "-q", "--bare", "-b", branch, str(tmp / "h.bundle"), str(tmp / "restored")], check=True)
+base = git("bundle", "list-heads", str(since)).split()[0] if since else None
+git("bundle", "create", str(tmp / "h.bundle"), f"{base}..{branch}" if since else branch)
+subprocess.run(["git", "clone", "-q", "--bare", "-b", branch, str(since or tmp / "h.bundle"), str(tmp / "restored")], check=True)
+if since: subprocess.run(["git", "-C", str(tmp / "restored"), "fetch", "-q", str(tmp / "h.bundle"), f"{branch}:{branch}"], check=True)
 if subprocess.run(["git", "-C", str(tmp / "restored"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() != head: sys.exit("The history did not come back complete.")
 add(tmp / "h.bundle", f"history-{head[:9]}.bundle")
 shutil.rmtree(tmp)
@@ -74,13 +79,15 @@ foreach ($w in $whole) {
   Write-Host "Put together: $($w.Name)" -ForegroundColor Green
 }
 ''', "utf-8", newline="\r\n")
+how = (f"clone `{since.name}` from the older handoff that has it (`git clone -b {branch} {since.name} AncientWarfare2`), then inside it `git pull <this folder>/history-{head[:9]}.bundle {branch}`" if since
+       else f"`git clone -b {branch} history-{head[:9]}.bundle AncientWarfare2`")
 version = re.search(r"mod_version=(\S+)", (root / "gradle.properties").read_text())[1]
 (d / "START-HERE.md").write_text(f'''# Ancient Warfare 2 for 1.20.1, handoff {milestone}
 
 1. Run `Rebuild-And-Verify.ps1` (right click, Run with PowerShell). It checks every file and puts the mod's jar together.
 2. To play: put `{pathlib.Path(jar).name}` into the `mods` folder and remove older versions of it.
 3. To read: `documents.zip`, beginning with `PORT_STATUS.md` and `docs/INDEX.md`. The example datapacks are in there too.
-4. To go on developing: `source-{head[:9]}.zip` is the source as committed. With history: `git clone -b {branch} history-{head[:9]}.bundle AncientWarfare2`. Then read the files in `private`, which are not in the source.
+4. To go on developing: `source-{head[:9]}.zip` is the source as committed. With history: {how}. Then read the files in `private`, which are not in the source.
 5. `TEST-SUMMARY.md` is the test matrix: what was tested, on which commit, and what was not; `MANIFEST.md` what exactly this is.
 
 This folder is never changed. A newer state comes as a new folder beside it.
