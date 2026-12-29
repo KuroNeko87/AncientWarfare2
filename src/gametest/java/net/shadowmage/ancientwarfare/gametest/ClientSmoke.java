@@ -1,0 +1,178 @@
+package net.shadowmage.ancientwarfare.gametest;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.NetworkHooks;
+import net.shadowmage.ancientwarfare.core.blockentity.StationBlockEntity;
+import net.shadowmage.ancientwarfare.core.client.EngineeringStationScreen;
+import net.shadowmage.ancientwarfare.core.client.ResearchStationScreen;
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
+import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
+import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
+import net.shadowmage.ancientwarfare.core.network.AWNetwork;
+import net.shadowmage.ancientwarfare.core.research.ClientResearch;
+import net.shadowmage.ancientwarfare.core.research.ResearchData;
+import org.slf4j.Logger;
+
+/** Unattended client check, only active with -Daw.smoke=true: opens both benches, uses JEI, saves screenshots, quits. */
+@Mod.EventBusSubscriber(modid = "ancientwarfare", value = Dist.CLIENT)
+public class ClientSmoke {
+	private static final Logger LOG = LogUtils.getLogger();
+	private static final boolean ENABLED = Boolean.getBoolean("aw.smoke");
+	private static final ResourceLocation INVENTION = new ResourceLocation("ancientwarfare", "invention"), ENGINEERING = new ResourceLocation("ancientwarfare", "engineering");
+	private static boolean started;
+	private static int tick;
+
+	@SubscribeEvent
+	public static void clientTick(TickEvent.ClientTickEvent event) {
+		if (!ENABLED || event.phase != TickEvent.Phase.END) {
+			return;
+		}
+		Minecraft mc = Minecraft.getInstance();
+		if (!started && mc.screen instanceof TitleScreen) {
+			started = true;
+			mc.options.pauseOnLostFocus = false;
+			mc.createWorldOpenFlows().createFreshLevel("aw_smoke_" + System.currentTimeMillis(),
+					new LevelSettings("aw_smoke", GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
+					new WorldOptions(1, false, false), r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+			return;
+		}
+		if (mc.player == null || mc.level == null) {
+			return;
+		}
+		try {
+			step(mc, ++tick);
+		}
+		catch (Throwable t) {
+			LOG.error("AW SMOKE FAIL at tick {}", tick, t);
+			mc.stop();
+		}
+	}
+
+	private static void check(boolean ok, String what) {
+		LOG.info("AW SMOKE {} {}", ok ? "ok  " : "FAIL", what);
+	}
+
+	private static void shot(Minecraft mc, String name) {
+		Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
+	}
+
+	private static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> action) {
+		mc.getSingleplayerServer().execute(() -> action.accept(mc.getSingleplayerServer().getPlayerList().getPlayers().get(0)));
+	}
+
+	private static void open(ServerPlayer player, BlockPos pos) {
+		NetworkHooks.openScreen(player, (MenuProvider) player.level().getBlockEntity(pos), pos);
+	}
+
+	private static BlockPos at(ServerPlayer player, int dx) {return player.blockPosition().offset(dx, 0, 2);}
+
+	private static void step(Minecraft mc, int t) {
+		boolean jei = ModList.get().isLoaded("jei");
+		switch (t) {
+			case 60 -> server(mc, p -> {
+				ServerLevel level = p.serverLevel();
+				level.setBlockAndUpdate(at(p, -1), AWCoreRegistries.RESEARCH_STATION.get().defaultBlockState());
+				level.setBlockAndUpdate(at(p, 1), AWCoreRegistries.ENGINEERING_STATION.get().defaultBlockState());
+				for (int dx : new int[] {-1, 1}) {
+					ItemStack book = new ItemStack(AWCoreRegistries.RESEARCH_BOOK.get());
+					ResearchBookItem.bind(book, p);
+					((StationBlockEntity) level.getBlockEntity(at(p, dx))).book.setStackInSlot(0, book);
+				}
+				AWCoreRegistries.HAMMERS.values().forEach(i -> p.getInventory().add(new ItemStack(i.get())));
+				AWCoreRegistries.QUILLS.values().forEach(i -> p.getInventory().add(new ItemStack(i.get())));
+				p.getInventory().add(new ItemStack(Items.STICK, 30));
+				p.getInventory().add(new ItemStack(Items.STRING, 10));
+				p.getInventory().add(new ItemStack(Items.CHARCOAL, 10));
+				p.getInventory().add(new ItemStack(Items.TORCH, 10));
+				p.getInventory().add(new ItemStack(Items.IRON_INGOT, 10));
+				p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.position().add(0, 0.5, 2));
+			});
+			case 100 -> shot(mc, "1_blocks");
+			case 105 -> {
+				check(ClientResearch.goals().size() == 30, "client received 30 research goals");
+				server(mc, p -> open(p, at(p, -1)));
+			}
+			case 120 -> {
+				check(mc.screen instanceof ResearchStationScreen, "Research Bench screen opened");
+				ResearchStationMenu menu = (ResearchStationMenu) mc.player.containerMenu;
+				for (int slot = 10; slot < 46; slot++) {
+					ItemStack stack = menu.getSlot(slot).getItem();
+					if (stack.is(Items.STICK) || stack.is(Items.STRING) || stack.is(Items.CHARCOAL) || stack.is(Items.TORCH)) {
+						mc.gameMode.handleInventoryMouseClick(menu.containerId, slot, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player);
+					}
+				}
+				AWNetwork.CHANNEL.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, INVENTION, true));
+				AWNetwork.CHANNEL.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, ENGINEERING, true));
+				mc.gameMode.handleInventoryButtonClick(menu.containerId, ResearchStationMenu.BUTTON_ADJACENT);
+			}
+			case 240 -> {
+				ResearchStationMenu menu = (ResearchStationMenu) mc.player.containerMenu;
+				check(INVENTION.equals(ClientResearch.entry(mc.player.getUUID()).current()), "queued research started from the screen");
+				check(menu.progressPermille() > 0 && menu.progressPermille() < 1000, "progress bar moves: " + menu.progressPermille());
+				check(menu.useAdjacent(), "adjacent inventory button works");
+				shot(mc, "2_research");
+			}
+			case 380 -> {
+				check(ClientResearch.entry(mc.player.getUUID()).completed().contains(INVENTION), "research finished while the screen was open");
+				mc.player.closeContainer();
+				server(mc, p -> open(p, at(p, 1)));
+			}
+			case 400 -> {
+				check(mc.screen instanceof EngineeringStationScreen, "Engineering Bench screen opened");
+				if (jei) {
+					check(!JeiSmoke.transfer(mc), "JEI refuses a locked recipe");
+				}
+				server(mc, p -> {
+					ResearchData.get(p.server).complete(p.server, p.getUUID(), ENGINEERING);
+					p.getInventory().add(new ItemStack(Items.STICK, 6));
+				});
+			}
+			case 420 -> {
+				if (jei) {
+					check(JeiSmoke.transfer(mc), "JEI transfers an unlocked recipe");
+				}
+			}
+			case 440 -> {
+				if (jei) {
+					check(mc.player.containerMenu.getSlot(EngineeringStationMenu.RESULT).getItem().is(AWCoreRegistries.HAMMERS.get("iron").get()), "transferred recipe shows its result");
+				}
+				shot(mc, "3_engineering");
+			}
+			case 445 -> {
+				if (jei) {
+					JeiSmoke.show();
+				}
+			}
+			case 465 -> shot(mc, "4_jei");
+			case 480 -> {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			default -> {}
+		}
+	}
+}

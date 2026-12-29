@@ -1,0 +1,485 @@
+package net.shadowmage.ancientwarfare.gametest;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.items.ItemStackHandler;
+import net.shadowmage.ancientwarfare.core.block.ResearchStationBlock;
+import net.shadowmage.ancientwarfare.core.block.StationBlock;
+import net.shadowmage.ancientwarfare.core.blockentity.EngineeringStationBlockEntity;
+import net.shadowmage.ancientwarfare.core.blockentity.ResearchStationBlockEntity;
+import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
+import net.shadowmage.ancientwarfare.core.crafting.HandlerCraftingContainer;
+import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
+import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
+import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu.TransferResult;
+import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
+import net.shadowmage.ancientwarfare.core.research.ResearchData;
+import net.shadowmage.ancientwarfare.core.research.ResearchEntry;
+import net.shadowmage.ancientwarfare.core.research.ResearchGoal;
+import net.shadowmage.ancientwarfare.core.research.ResearchGoals;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.UUID;
+
+@GameTestHolder("ancientwarfare")
+@PrefixGameTestTemplate(false)
+public class ResearchGameTests {
+	private static final String ARENA = "gametest/empty";
+	private static final BlockPos POS = new BlockPos(2, 1, 2);
+	private static final ResourceLocation INVENTION = id("invention"), ENGINEERING = id("engineering"), IRON_HAMMER = id("core/iron_hammer");
+
+	private static ResourceLocation id(String path) {return new ResourceLocation("ancientwarfare", path);}
+
+	private static void check(GameTestHelper helper, boolean condition, String message) {
+		if (!condition) {
+			helper.fail(message);
+		}
+	}
+
+	/** A fresh server-side player for each test, so tests cannot share research. */
+	private static FakePlayer player(GameTestHelper helper) {
+		FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "aw_test"));
+		player.setPos(Vec3.atCenterOf(helper.absolutePos(POS)));
+		return player;
+	}
+
+	private static ItemStack bookOf(FakePlayer player) {
+		ItemStack book = new ItemStack(AWCoreRegistries.RESEARCH_BOOK.get());
+		ResearchBookItem.bind(book, player);
+		return book;
+	}
+
+	private static EngineeringStationMenu openBench(GameTestHelper helper, FakePlayer player, boolean withBook) {
+		helper.setBlock(POS, AWCoreRegistries.ENGINEERING_STATION.get());
+		EngineeringStationBlockEntity bench = (EngineeringStationBlockEntity) helper.getBlockEntity(POS);
+		if (withBook) {
+			bench.book.setStackInSlot(0, bookOf(player));
+		}
+		EngineeringStationMenu menu = new EngineeringStationMenu(7, player.getInventory(), bench);
+		player.containerMenu = menu;
+		return menu;
+	}
+
+	/** 1.12 pattern "MSM","S","S": the lower sticks sit in the first column. */
+	private static void fillHammerGrid(GameTestHelper helper, ItemStackHandler grid) {
+		NonNullList<net.minecraft.world.item.crafting.Ingredient> layout = hammerRecipe(helper).grid();
+		for (int i = 0; i < 9; i++) {
+			ItemStack stack = layout.get(i).isEmpty() ? ItemStack.EMPTY : new ItemStack(layout.get(i).test(new ItemStack(Items.STICK)) ? Items.STICK : Items.IRON_INGOT);
+			grid.setStackInSlot(i, stack);
+		}
+	}
+
+	private static ResearchRecipe hammerRecipe(GameTestHelper helper) {
+		return (ResearchRecipe) helper.getLevel().getRecipeManager().byKey(IRON_HAMMER).orElseThrow();
+	}
+
+	private static ItemStack result(EngineeringStationMenu menu) {
+		menu.broadcastChanges();
+		return menu.getSlot(EngineeringStationMenu.RESULT).getItem();
+	}
+
+	private static Item hammer() {return AWCoreRegistries.HAMMERS.get("iron").get();}
+
+	private static synchronized <T> void with(ForgeConfigSpec.ConfigValue<T> value, T temporary, Runnable body) {
+		T before = value.get();
+		value.set(temporary);
+		try {
+			body.run();
+		}
+		finally {
+			value.set(before);
+		}
+	}
+
+	@GameTest(template = ARENA)
+	public static void allLegacyDataLoads(GameTestHelper helper) {
+		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
+		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
+		check(helper, recipes.size() == 11, "expected 11 gated recipes, got " + recipes.size());
+		for (ResearchRecipe recipe : recipes) {
+			check(helper, ResearchGoals.all().containsKey(recipe.research()), recipe.getId() + " needs unknown research " + recipe.research());
+			check(helper, recipe.getIngredients().stream().allMatch(i -> i.isEmpty() || i.getItems().length > 0), recipe.getId() + " has an ingredient nothing matches");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void gatedRecipeNeedsResearch(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData data = ResearchData.get(player.server);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		fillHammerGrid(helper, menu.station.matrix);
+		check(helper, result(menu).isEmpty(), "crafted without research");
+		data.complete(player.server, player.getUUID(), ENGINEERING);
+		check(helper, result(menu).is(hammer()), "research did not unlock the recipe while the menu was open");
+		ItemStack book = menu.station.book.extractItem(0, 1, false);
+		check(helper, result(menu).isEmpty(), "crafted without a book");
+		menu.station.book.setStackInSlot(0, book);
+		data.forget(player.server, player.getUUID(), ENGINEERING);
+		check(helper, result(menu).isEmpty(), "still craftable after research was removed");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void vanillaTableNeverSeesGatedRecipes(GameTestHelper helper) {
+		ItemStackHandler grid = new ItemStackHandler(9);
+		fillHammerGrid(helper, grid);
+		CraftingContainer container = new HandlerCraftingContainer(grid);
+		check(helper, helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, helper.getLevel()).isEmpty(), "vanilla table can craft a gated recipe");
+		with(AWCoreConfig.USE_RESEARCH_SYSTEM, false, () -> {
+			var recipe = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, helper.getLevel());
+			check(helper, recipe.isPresent(), "research off should open the recipe to the vanilla table");
+			check(helper, recipe.get().assemble(container, helper.getLevel().registryAccess()).is(hammer()), "wrong result with research off");
+		});
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void researchOffNeedsNoBook(GameTestHelper helper) {
+		EngineeringStationMenu menu = openBench(helper, player(helper), false);
+		fillHammerGrid(helper, menu.station.matrix);
+		check(helper, result(menu).isEmpty(), "crafted without a book while research is on");
+		with(AWCoreConfig.USE_RESEARCH_SYSTEM, false, () -> check(helper, result(menu).is(hammer()), "still locked with research off"));
+		check(helper, result(menu).isEmpty(), "stayed unlocked after research came back on");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void craftingUsesStorageFirst(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		fillHammerGrid(helper, menu.station.matrix);
+		menu.station.storage.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 2));
+		menu.station.storage.setStackInSlot(1, new ItemStack(Items.STICK, 3));
+		menu.broadcastChanges();
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		check(helper, menu.getCarried().is(hammer()), "did not pick up the hammer");
+		check(helper, menu.station.storage.getStackInSlot(0).isEmpty() && menu.station.storage.getStackInSlot(1).isEmpty(), "storage was not used");
+		check(helper, result(menu).is(hammer()), "grid should still hold the recipe");
+		menu.setCarried(ItemStack.EMPTY);
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.QUICK_MOVE, player);
+		check(helper, player.getInventory().countItem(hammer()) == 1, "expected exactly one hammer, got " + player.getInventory().countItem(hammer()));
+		check(helper, result(menu).isEmpty(), "grid items were not used up");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void shiftClickMakesNothingWhenFull(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		fillHammerGrid(helper, menu.station.matrix);
+		for (int i = 0; i < 36; i++) {
+			player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+		}
+		menu.broadcastChanges();
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.QUICK_MOVE, player);
+		check(helper, result(menu).is(hammer()), "ingredients were lost with a full inventory");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void staleResultCannotBeTaken(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		fillHammerGrid(helper, menu.station.matrix);
+		menu.broadcastChanges();
+		menu.station.matrix.setStackInSlot(0, ItemStack.EMPTY); // somebody else empties a slot before this menu refreshes
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		check(helper, menu.getCarried().isEmpty(), "took a result the grid no longer supports");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void containersComeBack(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		EngineeringStationMenu menu = openBench(helper, player, false);
+		for (int i = 0; i < 3; i++) {
+			menu.station.matrix.setStackInSlot(i, new ItemStack(Items.MILK_BUCKET));
+			menu.station.matrix.setStackInSlot(6 + i, new ItemStack(Items.WHEAT));
+		}
+		menu.station.matrix.setStackInSlot(3, new ItemStack(Items.SUGAR));
+		menu.station.matrix.setStackInSlot(4, new ItemStack(Items.EGG));
+		menu.station.matrix.setStackInSlot(5, new ItemStack(Items.SUGAR));
+		check(helper, result(menu).is(Items.CAKE), "vanilla recipes should work in the bench");
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		for (int i = 0; i < 3; i++) {
+			check(helper, menu.station.matrix.getStackInSlot(i).is(Items.BUCKET), "bucket was lost");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void recipeTransferIsCheckedByServer(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		player.getInventory().setItem(0, new ItemStack(Items.STICK, 3));
+		player.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.LOCKED, "locked recipe was transferred");
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
+		check(helper, menu.transferRecipe(player, id("nope")) == TransferResult.INVALID, "unknown recipe accepted");
+		check(helper, menu.transferRecipe(player, new ResourceLocation("minecraft:cake")) == TransferResult.INVALID, "other recipe types accepted");
+		player.containerMenu = player.inventoryMenu;
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.INVALID, "closed menu accepted a transfer");
+		player.containerMenu = menu;
+		Vec3 near = player.position();
+		player.setPos(near.add(100, 0, 0));
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.INVALID, "transfer worked from far away");
+		player.setPos(near);
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.DONE, "valid transfer failed");
+		check(helper, result(menu).is(hammer()), "transfer built the wrong grid");
+		check(helper, player.getInventory().countItem(Items.STICK) == 0 && player.getInventory().countItem(Items.IRON_INGOT) == 0, "transfer duplicated items");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void failedTransferChangesNothing(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		menu.station.matrix.setStackInSlot(4, new ItemStack(Items.APPLE));
+		player.getInventory().setItem(0, new ItemStack(Items.STICK, 2));
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.MISSING_ITEMS, "transfer ran without the items");
+		check(helper, menu.station.matrix.getStackInSlot(4).is(Items.APPLE) && player.getInventory().countItem(Items.STICK) == 2, "a failed transfer moved items");
+		for (int i = 0; i < 36; i++) {
+			player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+		}
+		player.getInventory().setItem(0, new ItemStack(Items.STICK, 64));
+		player.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 64));
+		for (int i = 0; i < 18; i++) {
+			menu.station.storage.setStackInSlot(i, new ItemStack(Items.COBBLESTONE, 64));
+		}
+		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.NO_ROOM, "the old grid had nowhere to go");
+		check(helper, menu.station.matrix.getStackInSlot(4).is(Items.APPLE) && player.getInventory().countItem(Items.STICK) == 64, "a blocked transfer moved items");
+		helper.succeed();
+	}
+
+	private static ResearchStationBlockEntity researchBench(GameTestHelper helper, FakePlayer player) {
+		helper.setBlock(POS, AWCoreRegistries.RESEARCH_STATION.get());
+		ResearchStationBlockEntity bench = (ResearchStationBlockEntity) helper.getBlockEntity(POS);
+		bench.book.setStackInSlot(0, bookOf(player));
+		return bench;
+	}
+
+	private static void addInventionCost(ItemStackHandler handler) {
+		handler.setStackInSlot(0, new ItemStack(Items.STICK, 12));
+		handler.setStackInSlot(1, new ItemStack(Items.STRING, 3));
+		handler.setStackInSlot(2, new ItemStack(Items.CHARCOAL, 4));
+		handler.setStackInSlot(3, new ItemStack(Items.TORCH, 5));
+	}
+
+	/** Runs in real server ticks: 200 ticks of research at 1 energy each. */
+	@GameTest(template = ARENA, timeoutTicks = 320)
+	public static void benchCompletesQueuedResearch(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData data = ResearchData.get(player.server);
+		ResearchStationBlockEntity bench = researchBench(helper, player);
+		check(helper, helper.getBlockState(POS).getValue(ResearchStationBlock.HAS_BOOK), "block does not show the book");
+		addInventionCost(bench.resources);
+		bench.addEnergy(1000);
+		check(helper, data.queue(player.server, player.getUUID(), INVENTION), "could not queue invention");
+		check(helper, data.queue(player.server, player.getUUID(), ENGINEERING), "a goal should be queueable behind its dependency");
+		helper.runAfterDelay(150, () -> check(helper, !data.entry(player.getUUID()).completed().contains(INVENTION), "finished too early"));
+		helper.runAfterDelay(260, () -> {
+			ResearchEntry entry = data.entry(player.getUUID());
+			check(helper, entry.completed().contains(INVENTION), "not finished, progress " + entry.progress());
+			check(helper, entry.current() == null && entry.queue().equals(List.of(ENGINEERING)), "engineering started without its items");
+			check(helper, bench.resources.getStackInSlot(3).getCount() == 1 && bench.resources.getStackInSlot(0).isEmpty(), "wrong items used");
+			check(helper, Math.abs(bench.energy() - 800) < 0.001, "expected 800 energy left, got " + bench.energy());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = ARENA, timeoutTicks = 100)
+	public static void benchPullsFromAdjacentChestOnlyWhenAllowed(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData data = ResearchData.get(player.server);
+		ResearchStationBlockEntity bench = researchBench(helper, player);
+		helper.setBlock(POS.relative(Direction.NORTH), Blocks.CHEST);
+		ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(POS.relative(Direction.NORTH));
+		ItemStackHandler cost = new ItemStackHandler(4);
+		addInventionCost(cost);
+		for (int i = 0; i < 4; i++) {
+			chest.setItem(i, cost.getStackInSlot(i));
+		}
+		data.queue(player.server, player.getUUID(), INVENTION);
+		helper.runAfterDelay(45, () -> {
+			check(helper, data.entry(player.getUUID()).current() == null && chest.getItem(0).getCount() == 12, "used the chest without permission");
+			bench.toggleAdjacentInventory();
+		});
+		helper.runAfterDelay(90, () -> {
+			check(helper, INVENTION.equals(data.entry(player.getUUID()).current()), "did not use the chest");
+			check(helper, chest.getItem(0).isEmpty() && chest.getItem(3).getCount() == 1, "wrong amount taken from the chest");
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = ARENA)
+	public static void queueRulesHold(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData data = ResearchData.get(player.server);
+		ResearchStationMenu menu = new ResearchStationMenu(3, player.getInventory(), researchBench(helper, player));
+		check(helper, !menu.changeQueue(player, ENGINEERING, true), "queued a goal with missing dependencies");
+		check(helper, menu.changeQueue(player, INVENTION, true) && !menu.changeQueue(player, INVENTION, true), "queued a goal twice");
+		check(helper, menu.changeQueue(player, ENGINEERING, true), "could not queue the next goal");
+		check(helper, !menu.changeQueue(player, id("nope"), true), "queued an unknown goal");
+		check(helper, menu.changeQueue(player, INVENTION, false), "could not remove a goal");
+		check(helper, data.entry(player.getUUID()).queue().isEmpty(), "a goal stayed queued without its dependency");
+		player.setPos(player.position().add(100, 0, 0));
+		check(helper, !menu.changeQueue(player, INVENTION, true), "changed the queue from far away");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void researchSurvivesSaveAndMissingDatapacks(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData data = new ResearchData();
+		data.updateName(player.getUUID(), "Tester");
+		ResourceLocation removed = new ResourceLocation("some_pack:gone");
+		data.entry(player.getUUID()).completed().add(removed);
+		data.entry(player.getUUID()).completed().add(INVENTION);
+		data.entry(player.getUUID()).queue().add(ENGINEERING);
+		check(helper, data.isDirty(), "changes were not marked for saving");
+		ResearchEntry loaded = ResearchData.load(data.save(new CompoundTag())).entry(player.getUUID());
+		check(helper, loaded.name().equals("Tester") && loaded.completed().contains(removed) && loaded.completed().contains(INVENTION)
+				&& loaded.queue().equals(List.of(ENGINEERING)), "research changed when saved and loaded");
+		CompoundTag newer = data.save(new CompoundTag());
+		newer.putInt("version", 99);
+		try {
+			ResearchData.load(newer);
+			helper.fail("loaded data from a newer version");
+		}
+		catch (IllegalStateException expected) {
+			helper.succeed();
+		}
+	}
+
+	@GameTest(template = ARENA)
+	public static void benchesSaveAndLoad(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchStationBlockEntity bench = researchBench(helper, player);
+		addInventionCost(bench.resources);
+		bench.addEnergy(123.5);
+		bench.toggleAdjacentInventory();
+		bench.cycleInventoryDirection();
+		CompoundTag tag = bench.saveWithoutMetadata();
+		ResearchStationBlockEntity copy = new ResearchStationBlockEntity(bench.getBlockPos(), bench.getBlockState());
+		copy.load(tag);
+		check(helper, copy.saveWithoutMetadata().equals(tag), "research bench changed when saved and loaded");
+		check(helper, player.getUUID().equals(copy.researcher()), "book owner was lost");
+		check(helper, bench.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).isPresent(), "hoppers cannot reach the bench");
+		helper.setBlock(POS, Blocks.AIR);
+		helper.assertItemEntityCountIs(Items.STICK, POS, 3, 12);
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void brokenGoalsAreRejected(GameTestHelper helper) {
+		Map<ResourceLocation, JsonElement> files = new TreeMap<>();
+		files.put(id("ok"), JsonParser.parseString("{\"time\":10}"));
+		files.put(id("no_time"), JsonParser.parseString("{}"));
+		files.put(id("needs_broken"), JsonParser.parseString("{\"time\":10,\"dependencies\":[\"ancientwarfare:no_time\"]}"));
+		files.put(id("loop_a"), JsonParser.parseString("{\"time\":10,\"dependencies\":[\"ancientwarfare:loop_b\"]}"));
+		files.put(id("loop_b"), JsonParser.parseString("{\"time\":10,\"dependencies\":[\"ancientwarfare:loop_a\"]}"));
+		files.put(id("bad_count"), JsonParser.parseString("{\"time\":10,\"resources\":[{\"ingredient\":{\"item\":\"minecraft:stick\"},\"count\":0}]}"));
+		files.put(id("not_object"), JsonParser.parseString("[]"));
+		List<String> errors = new ArrayList<>();
+		Map<ResourceLocation, ResearchGoal> goals = ResearchGoals.build(files, errors);
+		check(helper, goals.keySet().equals(java.util.Set.of(id("ok"))), "accepted broken goals: " + goals.keySet());
+		check(helper, errors.size() == 6, "expected 6 errors, got " + errors);
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void networkCopiesMatch(GameTestHelper helper) {
+		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		ResearchRecipe recipe = hammerRecipe(helper);
+		((ResearchRecipe.Serializer) recipe.getSerializer()).toNetwork(buf, recipe);
+		ResearchRecipe copy = ((ResearchRecipe.Serializer) recipe.getSerializer()).fromNetwork(recipe.getId(), buf);
+		check(helper, copy.research().equals(recipe.research()) && copy.isShaped() && copy.getResultItem(helper.getLevel().registryAccess()).is(hammer()) && buf.readableBytes() == 0, "recipe packet mismatch");
+		for (ResearchGoal goal : ResearchGoals.all().values()) {
+			goal.write(buf);
+			ResearchGoal read = ResearchGoal.read(buf);
+			check(helper, read.id().equals(goal.id()) && read.time() == goal.time() && read.dependencies().equals(goal.dependencies())
+					&& read.resources().size() == goal.resources().size() && buf.readableBytes() == 0, "goal packet mismatch: " + goal.id());
+		}
+		helper.succeed();
+	}
+
+	private static UseOnContext useOn(GameTestHelper helper, FakePlayer player, ItemStack stack) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		BlockPos pos = helper.absolutePos(POS);
+		return new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+	}
+
+	@GameTest(template = ARENA)
+	public static void toolsWork(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchStationBlockEntity bench = researchBench(helper, player);
+		ItemStack quill = new ItemStack(AWCoreRegistries.QUILLS.get("iron").get());
+		quill.onItemUseFirst(useOn(helper, player, quill));
+		check(helper, bench.energy() == 50 && quill.getDamageValue() == 1, "quill did not work the bench");
+		bench.addEnergy(5000);
+		quill.onItemUseFirst(useOn(helper, player, quill));
+		check(helper, bench.energy() == ResearchStationBlockEntity.MAX_ENERGY && quill.getDamageValue() == 1, "quill wore out on a full bench");
+		ItemStack hammer = new ItemStack(hammer());
+		Direction before = helper.getBlockState(POS).getValue(StationBlock.FACING);
+		hammer.onItemUseFirst(useOn(helper, player, hammer));
+		check(helper, helper.getBlockState(POS).getValue(StationBlock.FACING) == before.getClockWise(), "hammer did not rotate the bench");
+		check(helper, ((ResearchStationBlockEntity) helper.getBlockEntity(POS)).researcher() != null, "rotating lost the book");
+		helper.setBlock(POS, Blocks.OAK_DOOR);
+		hammer.onItemUseFirst(useOn(helper, player, hammer));
+		check(helper, helper.getBlockState(POS).equals(Blocks.OAK_DOOR.defaultBlockState()), "hammer turned half a door");
+		helper.succeed();
+	}
+
+	@GameTest(template = ARENA)
+	public static void stableIds(GameTestHelper helper) {
+		List<String> missing = new ArrayList<>();
+		for (String name : ("engineering_station research_station research_book steel_ingot wooden_hammer stone_hammer iron_hammer gold_hammer diamond_hammer "
+				+ "wooden_quill stone_quill iron_quill gold_quill diamond_quill").split(" ")) {
+			if (!BuiltInRegistries.ITEM.containsKey(id(name))) {
+				missing.add(name);
+			}
+		}
+		check(helper, missing.isEmpty(), "1.12 item IDs missing: " + missing);
+		Block bench = AWCoreRegistries.RESEARCH_STATION.get();
+		check(helper, BuiltInRegistries.BLOCK.getKey(bench).equals(id("research_station")), "block ID changed");
+		helper.succeed();
+	}
+}

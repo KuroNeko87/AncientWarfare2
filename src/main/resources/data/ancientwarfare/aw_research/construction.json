@@ -1,0 +1,32 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:engineering"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:iron_pickaxe"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:string"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:rods/wooden"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 4
+    }
+  ]
+}

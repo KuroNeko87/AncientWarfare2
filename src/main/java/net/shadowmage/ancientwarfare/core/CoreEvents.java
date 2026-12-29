@@ -1,0 +1,51 @@
+package net.shadowmage.ancientwarfare.core;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.core.command.ResearchCommand;
+import net.shadowmage.ancientwarfare.core.network.AWNetwork;
+import net.shadowmage.ancientwarfare.core.research.ResearchData;
+import net.shadowmage.ancientwarfare.core.research.ResearchGoals;
+
+@Mod.EventBusSubscriber(modid = AncientWarfareCore.MOD_ID)
+public final class CoreEvents {
+	private CoreEvents() {}
+
+	@SubscribeEvent
+	public static void addReloadListeners(AddReloadListenerEvent event) {
+		event.addListener(new ResearchGoals(event.getConditionContext()));
+	}
+
+	/** Fires on login (one player) and after /reload (everyone). */
+	@SubscribeEvent
+	public static void syncDatapack(OnDatapackSyncEvent event) {
+		if (event.getPlayer() != null) {
+			sync(event.getPlayer());
+		} else {
+			event.getPlayerList().getPlayers().forEach(CoreEvents::sync);
+		}
+	}
+
+	private static void sync(ServerPlayer player) {
+		ResearchData data = ResearchData.get(player.server);
+		data.updateName(player.getUUID(), player.getGameProfile().getName());
+		AWNetwork.sendGoals(player, ResearchGoals.all().values());
+		AWNetwork.sendEntry(player, player.getUUID(), data.entry(player.getUUID()));
+	}
+
+	@SubscribeEvent
+	public static void registerCommands(RegisterCommandsEvent event) {
+		ResearchCommand.register(event.getDispatcher());
+	}
+
+	/** So a broken datapack in the next world cannot fall back to this world's goals. */
+	@SubscribeEvent
+	public static void serverStopped(ServerStoppedEvent event) {
+		ResearchGoals.clear();
+	}
+}

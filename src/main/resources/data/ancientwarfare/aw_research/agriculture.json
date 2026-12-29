@@ -1,0 +1,30 @@
+{
+  "time": 200,
+  "dependencies": [],
+  "resources": [
+    {
+      "ingredient": {
+        "tag": "forge:rods/wooden"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:string"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:crops/wheat"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:torch"
+      },
+      "count": 4
+    }
+  ]
+}

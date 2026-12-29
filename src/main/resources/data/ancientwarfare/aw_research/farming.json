@@ -1,0 +1,33 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:invention",
+    "ancientwarfare:agriculture"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "tag": "forge:crops/wheat"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:rods/wooden"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:string"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:torch"
+      },
+      "count": 4
+    }
+  ]
+}

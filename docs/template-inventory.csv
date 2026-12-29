@@ -1,0 +1,1472 @@
+template,size,type,territory,survival,other_mod_blocks,other_mod_entities,mods_not_active_in_pack
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenMushroomVillage.aws,"43,24,44",ground,coven,false,ebwizardry,grimoireofgaia mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenNoggBurningBirch.aws,"17,20,11",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenPortalHellShrine.aws,"77,50,77",ground,coven,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenPumpkinCrypt.aws,"23,25,23",ground,coven,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenPumpkinSpawner.aws,"16,18,16",ground,coven,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenSmallTower.aws,"22,34,22",ground,coven,false,eplus,dungeonmobs primitivemobs,dungeonmobs eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWarlocksGreatTower.aws,"25,83,25",ground,coven,false,ebwizardry eplus,dungeonmobs grimoireofgaia primitivemobs,dungeonmobs ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWickermanBirchwoods.aws,"13,18,20",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWickermanOakWoods.aws,"26,25,28",ground,dungeon,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWickermanPlains.aws,"13,12,20",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouse1.aws,"15,24,15",ground,coven,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouse2.aws,"26,49,23",ground,coven,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouse3.aws,"21,40,24",ground,coven,false,ebwizardry,grimoireofgaia primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouseJungle.aws,"31,31,33",ground,coven,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouseSmallPumpkin.aws,"15,20,15",ground,coven,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchHouseWartFarm.aws,"38,80,23",ground,coven,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchRing.aws,"91,186,90",ground,coven,false,ebwizardry,grimoireofgaia mocreatures primitivemobs,ebwizardry mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationCoven/CovenWitchbaneBurningOak.aws,"20,20,24",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfAbandonedGuardTower.aws,"29,95,30",ground,dwarf,false,,grimoireofgaia primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfAntiDragonTower.aws,"32,41,31",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfBallistaeTower.aws,"13,45,13",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfBarracks.aws,"21,19,19",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfHeroHouse.aws,"9,22,10",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfHouse.aws,"11,14,10",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfMine.aws,"37,71,36",ground,dwarf,false,,dungeonmobs grimoireofgaia iceandfire mocreatures primitivemobs,dungeonmobs mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfMineAbandonedCursed.aws,"41,33,33",ground,dwarf,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfMountainMine.aws,"44,32,40",ground,dwarf,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfNoblesCastle.aws,"49,42,49",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfQuarry.aws,"52,51,57",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfSmithy.aws,"17,15,17",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfStonemason.aws,"15,16,15",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfTavernGreedyGuzzler.aws,"27,17,29",ground,dwarf,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfTemple.aws,"23,62,19",ground,dwarf,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfTraderHengistBoxstander.aws,"18,16,24",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfTraderRuntyShortstuff.aws,"21,14,13",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationDwarf/DwarfWatchtower.aws,"11,32,11",ground,dwarf,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationElf/ElfNoldorFortress.aws,"114,94,116",ground,elf,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireArchbishopsChurch.aws,"32,44,40",ground,empire,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBallistaeTower.aws,"11,20,13",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBarn.aws,"22,13,17",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBishopsChurch.aws,"40,36,27",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBlacksmithLarge.aws,"15,15,30",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBlacksmithSmall.aws,"14,16,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireBorderTower.aws,"19,31,13",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireCharcoalBurnersOak.aws,"23,10,24",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireCoachingInn.aws,"41,35,51",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireCowBarn.aws,"20,11,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireCowField.aws,"20,4,16",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireEmperorStatueWell.aws,"22,30,22",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmChickenLarge.aws,"39,13,21",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmChickenMedium.aws,"24,11,28",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmChickenSmall.aws,"12,10,15",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmEstate.aws,"38,19,37",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmLarge.aws,"39,12,29",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmMelon.aws,"16,11,23",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmPeasantMedium.aws,"22,10,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmPeasantSmall.aws,"20,11,13",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmPigLarge.aws,"23,15,23",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmPigSmall.aws,"14,11,19",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmSheepLarge.aws,"40,18,33",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmSheepSmall.aws,"19,18,29",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmVilla.aws,"47,14,39",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmWheatLarge.aws,"24,11,26",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFarmsCowsSmall.aws,"15,12,19",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireFortifiedAbbey.aws,"57,37,63",ground,,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireHilltopFortress.aws,"54,63,51",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireLumberjackBirch.aws,"22,15,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireLumberjackOak.aws,"22,15,22",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireLumberjackPlains.aws,"23,15,20",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireLumberjackSpruce.aws,"22,16,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMelonField.aws,"13,9,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMerchantHouse1.aws,"22,15,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMerchantHouse2.aws,"20,15,17",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMillAndFarm.aws,"32,26,34",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMillNewFangled.aws,"19,28,19",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMillTraditional.aws,"27,24,25",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMineAbandonedLargeOak.aws,"47,104,37",ground,empire,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMineGoldarado.aws,"47,133,37",ground,empire,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMineOak.aws,"21,82,33",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMineOpenCastHuge.aws,"54,106,54",ground,empire,false,ebwizardry,dungeonmobs familiarfauna grimoireofgaia primitivemobs,dungeonmobs ebwizardry familiarfauna primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireMountainBeaconTower.aws,"35,55,45",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireParishChurch.aws,"18,23,34",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireRoadsideShrine.aws,"9,10,10",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireStoneMason.aws,"18,12,19",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireSugarCaneFarm.aws,"34,15,17",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireTavernSlaughteredLamb.aws,"19,34,24",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireTavernTravellersRest.aws,"19,33,35",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireTollGateTower.aws,"23,30,35",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireTravellingKnightTent.aws,"23,15,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireTravellingNobleTent.aws,"24,20,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndBaronsCastle.aws,"97,72,72",ground,empire,false,ebwizardry eplus,dungeonmobs mod_lavacow primitivemobs reptilemod,dungeonmobs ebwizardry eplus mod_lavacow primitivemobs reptilemod
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndCountsCastle.aws,"128,48,93",ground,empire,false,ebwizardry eplus,ebwizardry grimoireofgaia mocreatures mod_lavacow reptilemod,ebwizardry eplus mocreatures mod_lavacow reptilemod
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndDukesCastle.aws,"125,70,74",ground,empire,false,ebwizardry eplus,dungeonmobs ebwizardry grimoireofgaia mod_lavacow primitivemobs reptilemod thesummoner,dungeonmobs ebwizardry eplus mod_lavacow primitivemobs reptilemod thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndEarlsCastle.aws,"159,68,93",ground,empire,false,dungeontactics ebwizardry eplus,dungeonmobs ebwizardry mod_lavacow primitivemobs reptilemod,dungeonmobs dungeontactics ebwizardry eplus mod_lavacow primitivemobs reptilemod
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndLordsCastle.aws,"100,46,65",ground,empire,false,ebwizardry,mod_lavacow vampirism,ebwizardry mod_lavacow vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageAndMarquisCastle.aws,"100,46,65",ground,empire,false,ebwizardry,mod_lavacow reptilemod,ebwizardry mod_lavacow reptilemod
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageWithBishopsChurch.aws,"58,47,74",ground,empire,false,ebwizardry,mod_lavacow,ebwizardry mod_lavacow
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageWithMill.aws,"57,40,72",island,empire,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageWithPrison.aws,"85,48,93",ground,empire,false,ebwizardry,dungeonmobs ebwizardry mocreatures mod_lavacow primitivemobs,dungeonmobs ebwizardry mocreatures mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageWithTowerToll.aws,"84,48,93",ground,empire,false,ebwizardry,primitivemobs vampirism,ebwizardry primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireVillageWithWatchtower.aws,"68,31,65",ground,empire,false,ebwizardry,mod_lavacow thesummoner,ebwizardry mod_lavacow thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireWatchTower.aws,"11,19,13",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpire/EmpireWell.aws,"10,18,10",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireCoastWatchTower.aws,"9,31,10",ground,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireCoastalWizardsTower.aws,"23,76,23",ground,empirecoastal,false,ebwizardry,ebwizardry grimoireofgaia primitivemobs twilightforest,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireColonyCity.aws,"122,59,67",ground,empirecoastal,false,ebwizardry,dungeonmobs ebwizardry grimoireofgaia mod_lavacow primitivemobs vampirism,dungeonmobs ebwizardry mod_lavacow primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireColonyCityLarge.aws,"108,44,105",ground,empirecoastal,false,,grimoireofgaia mocreatures mod_lavacow primitivemobs thesummoner,mocreatures mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireLighthouse.aws,"10,43,15",ground,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireSmallColony.aws,"41,31,63",ground,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireCoastal/EmpireTradingColony.aws,"56,32,71",ground,empirecoastal,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryApple_rustic.aws,"74,25,54",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryGoat_betteranimalsplus.aws,"60,29,48",ground,empire,false,rustic,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryGoose_betteranimalsplus.aws,"37,25,38",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryGrape_rustic.aws,"54,28,68",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryOlive_rustic.aws,"53,28,84",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryPheasant_betteranimalsplus.aws,"53,27,38",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryTannery_zawa.aws,"48,27,72",ground,empire,false,zawa,,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryTurkey_betteranimalsplus.aws,"36,27,51",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmGentryVegetable_rustic.aws,"56,27,56",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantApple_rustic.aws,"15,14,22",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantGoat_betteranimalsplus.aws,"11,14,20",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantGoose_betteranimalsplus.aws,"18,15,10",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantGrape_rustic.aws,"13,14,16",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantOlive_rustic.aws,"22,14,15",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantPheasant_betteranimalsplus.aws,"11,13,19",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantTannery_zawa.aws,"20,15,13",ground,empire,false,zawa,,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantTurkey_betteranimalsplus.aws,"12,15,20",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmPeasantVegetable_rustic.aws,"17,15,21",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanApple_rustic.aws,"41,17,21",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanGoat_betteranimalsplus.aws,"17,20,30",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanGoose_betteranimalsplus.aws,"26,22,17",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanGrape_rustic.aws,"27,16,22",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanOlive_rustic.aws,"34,18,22",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanPheasant_betteranimalsplus.aws,"26,15,18",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanTannery_zawa.aws,"30,17,23",ground,empire,false,zawa,,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanTurkey_betteranimalsplus.aws,"22,17,27",ground,empire,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationEmpireMod/EmpireFarmYeomanVegetable_rustic.aws,"33,16,26",ground,empire,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationGuildMerchant/GuildReiksgardCampBeach.aws,"32,14,26",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationGuildMerchant/GuildReiksgardCampNogg.aws,"32,14,26",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationGuildMerchant/MerchantGuildStoneBuyerQuark.aws,"43,20,43",ground,guild,false,quark,quark,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggAdventurersGuild.aws,"31,45,24",ground,nogg,false,ebwizardry eplus rustic,astikorcarts ebwizardry,astikorcarts ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggAppleOrchardRustic.aws,"16,13,13",ground,nogg,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggArborist.aws,"46,37,39",ground,nogg,false,ebwizardry simplytea,,ebwizardry simplytea
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggBaronsCastle.aws,"30,68,44",ground,nogg,false,ebwizardry eplus rustic,ebwizardry,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggBlacksmithAndStables.aws,"31,17,32",ground,nogg,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggChapel.aws,"16,19,19",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggCharcoalBurner.aws,"23,16,39",ground,nogg,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggChurchLarge.aws,"44,49,64",ground,nogg,false,ebwizardry,mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggChurchSmall.aws,"42,31,30",ground,nogg,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggCourtMagiciansHouse.aws,"32,37,23",ground,nogg,false,ebwizardry eplus,astikorcarts ebwizardry,astikorcarts ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggFarm.aws,"39,28,46",ground,nogg,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggFarm2.aws,"25,15,16",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggGoldMine.aws,"54,71,78",ground,nogg,false,ebwizardry,astikorcarts dungeonmobs mocreatures mod_lavacow primitivemobs thesummoner,astikorcarts dungeonmobs ebwizardry mocreatures mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggGuardTowerMedium.aws,"11,31,11",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggGuardTowerSmall.aws,"16,22,15",ground,nogg,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHauntedHouse.aws,"35,49,35",ground,nogg,false,,grimoireofgaia mod_lavacow primitivemobs,mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHorseTrader.aws,"19,20,14",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse1.aws,"16,19,17",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse2.aws,"14,14,16",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse3.aws,"16,18,17",ground,nogg,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse4.aws,"19,14,14",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse5.aws,"19,20,26",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggHouse6.aws,"19,15,19",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggInnTheMuckyDuck.aws,"37,30,36",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggLordsCastle.aws,"28,56,48",ground,nogg,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggLordsHold1.aws,"23,18,31",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggLumberjack.aws,"16,15,32",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggLumberjacks.aws,"40,19,24",ground,nogg,false,,astikorcarts primitivemobs,astikorcarts primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMarketVillage.aws,"56,37,39",ground,nogg,false,ebwizardry rustic,astikorcarts grimoireofgaia primitivemobs,astikorcarts ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMerchantLord.aws,"40,38,36",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMineGOGGoblins.aws,"39,55,30",ground,nogg,false,ebwizardry,grimoireofgaia primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMineLarge.aws,"32,46,32",island,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMonastary.aws,"47,56,47",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggMythBusters.aws,"29,20,28",ground,nogg,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggRuinedHouse.aws,"21,19,24",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggRuinedHouseBig.aws,"52,30,32",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggRuinedHouseHillGiantAttack.aws,"21,19,24",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggSmallTown.aws,"114,53,114",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggTavern.aws,"20,24,21",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggThreeLittlePigs.aws,"17,14,16",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggTravellingKnight.aws,"16,11,16",ground,,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggTrottersTradingEmporium.aws,"27,17,23",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWatchtower.aws,"15,38,15",ground,nogg,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWatchtowerSmall.aws,"16,43,15",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWatermill.aws,"20,21,23",ground,nogg,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWeaponDealer.aws,"19,21,26",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWindmill.aws,"31,33,26",ground,nogg,false,rustic,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWindmill2.aws,"31,25,21",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNogg/NoggWizardsTowerEBWizard.aws,"28,53,32",ground,nogg,false,ebwizardry eplus,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggCoastalChapel.aws,"16,19,19",ground,noggcoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggCoastalFarmFish.aws,"20,16,34",ground,noggcoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggCoastalMarketVillage.aws,"56,37,39",ground,noggcoastal,false,ebwizardry rustic,astikorcarts grimoireofgaia primitivemobs,astikorcarts ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggCoastalTown.aws,"111,45,82",ground,noggcoastal,false,ebwizardry rustic,astikorcarts primitivemobs vampirism,astikorcarts ebwizardry primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggFishingBoat.aws,"32,26,14",water,noggcoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggCoastal/NoggSmallMerchantShip.aws,"45,34,15",water,noggcoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggBeekeeper_pamsharvestcraft.aws,"25,16,19",ground,nogg,,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggBeekeeper_rustic.aws,"18,14,26",ground,nogg,,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggBesiegedCastle.aws,"56,37,92",ground,nogg,,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmApple_rustic.aws,"40,14,19",ground,nogg,,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmBeans_pamsharvestcraft.aws,"36,15,18",ground,nogg,,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmBison_ZAWA.aws,"33,15,23",ground,nogg,,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmChicken.aws,"29,15,16",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmCorn_pamsharvestcraft.aws,"16,15,32",ground,nogg,,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmCow.aws,"18,16,23",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmField2.aws,"13,7,9",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmGoose_BAP.aws,"25,16,19",ground,nogg,,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmGrape_rustic.aws,"27,14,26",ground,nogg,,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmLettuce_pamsharvestcraft.aws,"19,14,32",ground,nogg,,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmMaple_pamsharvestcraft.aws,"38,15,18",ground,nogg,,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmMelon.aws,"29,15,21",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmMushroom.aws,"26,15,17",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmPheasant_BAP.aws,"33,17,19",ground,nogg,,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmPig.aws,"29,14,18",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmPotatoCarrotBeetroot.aws,"37,15,37",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmPumpkin.aws,"25,13,24",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmSheep.aws,"15,15,27",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmSugarcane.aws,"15,14,27",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmSunflower.aws,"25,13,16",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmTomatoChili_rustic.aws,"29,15,27",ground,nogg,,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmTurkey_BAP.aws,"16,15,28",ground,nogg,,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggFarmWheat.aws,"16,14,34",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNoggMod/NoggVillageFort.aws,"44,19,42",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBeaconTower.aws,"14,27,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBerserkerCultClanhouse.aws,"21,23,28",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBlacksmithsLarge.aws,"22,18,23",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBlacksmithsMedium.aws,"17,15,14",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBlacksmithsSmall.aws,"9,14,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaBloodJarlsHall.aws,"28,20,21",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaCharcoalBurner.aws,"24,10,26",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaEstiudeBrewery.aws,"26,21,19",ground,norska,false,betteranimalsplus rustic,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaFarmLarge.aws,"19,11,35",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaFarmSmall.aws,"27,16,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaFarmVegetables.aws,"20,16,49",ground,norska,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaFarmWheat.aws,"26,15,14",ground,norska,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaFeastingHall.aws,"20,12,11",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaGuardTower.aws,"15,39,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaHelRuneCircle.aws,"35,16,35",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaHouse.aws,"14,17,11",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaIrminsulSpire.aws,"13,54,12",ground,norska,false,harvestcraft,grimoireofgaia,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaJarlsHall.aws,"17,21,22",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaJomsburgWarriorsHall.aws,"125,67,77",ground,norska,false,grimoireofgaia,dungeonmobs grimoireofgaia mod_lavacow primitivemobs,dungeonmobs mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaKingsPalace.aws,"49,50,64",ground,norska,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaLongHallJarlsSteading.aws,"80,32,46",ground,norska,false,ebwizardry eplus,ebwizardry,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaLumberjackLarge.aws,"22,16,22",ground,norska,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaLumberjackSmall.aws,"18,14,15",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaMine.aws,"14,54,25",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaPeasantFarmTiny.aws,"9,12,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaRaiderSteading.aws,"27,40,27",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaRingFortress.aws,"101,40,101",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaRitualHouseLarge.aws,"44,28,29",ground,norska,false,betteranimalsplus,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaSwordsmithsHall.aws,"37,17,15",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTavernBaldursBladdered.aws,"15,20,18",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTavernWodinsRest.aws,"28,15,20",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTempleOfFreya.aws,"39,55,39",ground,norska,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTempleOfGrendelCult.aws,"53,24,31",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTempleOfOdin.aws,"36,55,27",ground,norska,false,,dungeonmobs grimoireofgaia primitivemobs,dungeonmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTempleOfThor.aws,"40,53,30",ground,norska,false,dungeontactics ebwizardry eplus,grimoireofgaia,dungeontactics ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaTempleOfTyr.aws,"39,55,39",ground,norska,false,grimoireofgaia,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorska/NorskaWarriorsTrainingHall.aws,"19,19,21",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaAdventurersHouse.aws,"22,28,22",ground,norskacoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaBloodJarlsSteadingHouse.aws,"17,22,17",ground,norskacoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaCoastalBeaconTower.aws,"14,27,16",ground,norska,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaCoastalWatchtower.aws,"11,28,11",ground,norskacoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaGuardTowerSmall.aws,"9,25,9",ground,norskacoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaKingGoodlaffsCoastalHall.aws,"75,35,50",ground,norskacoastal,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationNorskaCoastal/NorskaRaidingShip.aws,"27,36,58",water,norskacoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationReiksgard/ReiksgardSmallBastionFort.aws,"132,41,132",ground,reiksgard,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidAssassinStronghold.aws,"69,67,81",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidBreweryBumgurn.aws,"24,31,23",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmAloeVeraRustic.aws,"26,17,26",ground,sarkonid,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmChicken.aws,"22,12,13",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmCocoaOasis.aws,"22,22,35",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmCow.aws,"21,14,16",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmGrapeRustic.aws,"33,17,17",ground,sarkonid,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmPig.aws,"18,13,22",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmSheep.aws,"22,15,16",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmSugarcane.aws,"22,16,32",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmVegetables.aws,"26,19,22",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFarmWheat.aws,"35,14,29",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidFortress.aws,"23,30,28",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidGlassmaker.aws,"30,27,30",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidHerpetologistZAWA.aws,"20,16,35",ground,sarkonid,false,zawa,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidHouse1.aws,"11,14,12",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidInnLarge.aws,"44,21,36",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidMerchantCamp.aws,"22,10,23",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidOasisCastle.aws,"49,30,51",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidPashaCastle.aws,"41,37,31",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidPashaFamilyPalace.aws,"53,38,48",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidSerisoCannonFactory.aws,"23,21,24",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidSmallTown.aws,"116,63,116",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidTemple.aws,"39,41,41",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationSarkonid/SarkonidWatchTower.aws,"11,37,12",ground,sarkonid,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneAbbey.aws,"93,40,74",ground,empire,false,xreliquary,grimoireofgaia primitivemobs,primitivemobs xreliquary
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneBeaconTower.aws,"15,42,15",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneDesertCastle.aws,"49,38,47",ground,empirecrusader,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneLargeDesertCastle.aws,"85,41,71",ground,empirecrusader,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneMonastary.aws,"63,29,48",ground,empire,false,ebwizardry eplus,grimoireofgaia,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneNorthernCastle.aws,"67,52,77",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneOrderCastle.aws,"47,62,47",ground,empire,false,ebwizardry,grimoireofgaia,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneReliquery.aws,"19,39,18",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationWitchbane/WitchbaneWatchtower.aws,"15,27,15",ground,empire,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecBallGameArena.aws,"55,18,38",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecEagleKnightsHome1.aws,"11,12,15",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecEagleKnightsHome2.aws,"11,13,14",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecEmperorsPalace.aws,"92,51,96",ground,xoltec,false,ebwizardry eplus,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecFarm.aws,"17,24,21",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecFireTemple.aws,"49,39,70",ground,xoltec,false,,dungeonmobs grimoireofgaia,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecGuardTower.aws,"11,40,11",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecGuardTowerLarge.aws,"15,58,19",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse1.aws,"11,32,14",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse2.aws,"11,30,15",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse3.aws,"8,11,9",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse4.aws,"11,12,12",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse5.aws,"11,14,19",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecHouse6.aws,"15,23,15",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecLavaTemple.aws,"33,25,48",ground,xoltec,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecNetherPortal.aws,"59,60,62",ground,xoltec,false,,ebwizardry,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecPriestsHouse.aws,"16,16,21",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecPyramidLarge.aws,"72,49,72",ground,xoltec,false,,dungeonmobs mocreatures primitivemobs,dungeonmobs mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecPyramidSmall.aws,"43,39,44",ground,xoltec,false,,dungeonmobs grimoireofgaia,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecPyramidTown.aws,"107,50,72",ground,xoltec,false,,dungeonmobs grimoireofgaia mocreatures primitivemobs,dungeonmobs mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecReservoir.aws,"44,32,45",ground,xoltec,false,,primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecSlaveFarm.aws,"55,22,55",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecTempleCompound.aws,"53,30,52",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecTown.aws,"64,50,72",ground,xoltec,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWNationXoltec/XoltecVillageSmall.aws,"21,22,24",ground,xoltec,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowerArchivist/ArchivistHouseofKnowledge.aws,"49,30,46",ground,empirecrusader,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowerArchivist/ArchivistMinossianLibrary.aws,"33,31,51",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonCathedralWIP4.aws,"52,46,27",lava,,false,bloodmagic,,bloodmagic
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonFireshardTower.aws,"13,43,16",lava,Demon,false,quark,minefantasyreforged,minefantasyreforged
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonOutpostAbandonedWIP1.aws,"25,18,24",lava,,false,futuremc,,futuremc
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonOutpostWIP1.aws,"25,18,24",lava,,false,futuremc,,futuremc
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonPrisonWIP8.aws,"59,59,59",lava,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersDemon/DemonWatchTowerWIP5.aws,"26,39,26",lava,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansBeachHut.aws,"14,31,14",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansFarmstead.aws,"72,21,75",ground,guardians,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansFortressTower.aws,"24,55,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansMansionBase.aws,"51,38,45",ground,guardians,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansQuestingKnightPavilion.aws,"24,20,24",ground,ruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansRabbitFarm.aws,"21,15,21",ground,guardians,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansSwampBase.aws,"28,31,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansWatchTower.aws,"17,35,17",ground,guardians,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersGuardian/GuardiansWizardsTower.aws,"29,55,24",ground,guardians,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIcelord/IcelordCastleRuins.aws,"31,23,31",ground,icelord,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIcelord/IcelordMountain.aws,"69,65,64",ground,icelord,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIcelord/IcelordRuinHilltopTower.aws,"56,47,56",ground,icelord,false,,mowziesmobs primitivemobs,mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIshtari/IshtariMummyOasis.aws,"50,19,50",ground,desertruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIshtari/IshtariTombSmall.aws,"14,20,15",ground,desertruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIshtari/IshtariTombSmallSphynx.aws,"15,14,15",ground,desertruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersIshtari/IshtariTombSmallUrns.aws,"11,15,29",ground,desertruins,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceBaronsCastle.aws,"75,59,79",ground,ruins,false,,eerieentities grimoireofgaia iceandfire mowziesmobs primitivemobs,eerieentities mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceBeachSerpentTemple.aws,"52,66,52",ground,malice,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceDemonWorshipperTemple.aws,"25,44,44",ground,ruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceEvilSwampCastle.aws,"55,71,48",ground,ruins,false,ebwizardry eplus,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceFaneOfEvil.aws,"19,28,16",ground,malice,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceGreatCrypts.aws,"76,102,82",ground,ruins,false,,dungeonmobs grimoireofgaia iceandfire mocreatures mod_lavacow mowziesmobs primitivemobs thesummoner vampirism,dungeonmobs mocreatures mod_lavacow mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceGreatTempleOfMalice.aws,"59,41,59",ground,ruins,false,,eerieentities grimoireofgaia mocreatures primitivemobs,eerieentities mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceObsidianKeep.aws,"34,38,31",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceRuinedSwampCastle.aws,"60,49,67",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceSpiderTower.aws,"10,40,10",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceStronghold.aws,"30,32,23",ground,malice,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceSummoningTowerOuterThing.aws,"15,58,15",ground,ruins,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceTower.aws,"24,36,26",ground,ruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersMalice/MaliceTravellingKnightPavilion.aws,"24,20,24",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/BarrowMoundPlains.aws,"44,48,21",ground,undead,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/CursedDragonSkeleton.aws,"42,15,15",ground,undead,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/SnowBarrowLair.aws,"44,110,21",ground,icelord,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadChurchOfTheLiche.aws,"25,36,38",ground,ruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadGOGBoneKnightGraveyard.aws,"20,9,20",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadGOGBoneKnightTower.aws,"16,37,16",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadHauntedMansion.aws,"38,48,23",ground,undead,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadLichCastle.aws,"40,46,65",ground,undead,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadLongfangFamilyCrypt.aws,"20,17,21",ground,ruins,false,,grimoireofgaia mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadMausoleum.aws,"32,24,32",ground,undead,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadMausoleumOfMisery.aws,"18,14,18",ground,ruins,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadNecropliLarge.aws,"119,40,81",ground,ruins,false,harvestcraft iceandfire rustic,dungeonmobs eerieentities iceandfire mod_lavacow primitivemobs thesummoner,dungeonmobs eerieentities harvestcraft mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadNecropoliSmall.aws,"51,39,74",ground,ruins,false,rustic,dungeonmobs eerieentities iceandfire mod_lavacow primitivemobs thesummoner vampirism,dungeonmobs eerieentities mod_lavacow primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadNecropolisMedium.aws,"71,35,72",ground,ruins,false,ebwizardry rustic,dungeonmobs ebwizardry eerieentities iceandfire mod_lavacow primitivemobs,dungeonmobs ebwizardry eerieentities mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadRuinedTowerTheReaper.aws,"12,31,12",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadSmallGraveyardZombies.aws,"15,11,15",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadSnidelyFamilyCrypt.aws,"20,15,20",ground,ruins,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWPowersUndead/UndeadWitchAndGargoyleTower.aws,"25,39,25",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWPowersVampire/VampireCryptSpruceForest.aws,"71,43,68",ground,,false,,dungeonmobs mocreatures primitivemobs thesummoner,dungeonmobs mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWPowersVampire/VampireKoboldTower.aws,"42,31,33",ground,vampire,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWPowersVampire/VampireSmallGraveyard.aws,"15,13,15",ground,vampire,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWPowersVampire/VampireSwampCrypts.aws,"27,44,83",ground,vampire,false,,dungeonmobs grimoireofgaia mocreatures primitivemobs vampirism,dungeonmobs mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWPowersWizardly/WizardlyGroundkeeper.aws,"33,29,47",ground,guardians,false,ebwizardry,ebwizardry grimoireofgaia primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianBroch1.aws,"35,30,33",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianBroch2.aws,"23,28,27",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianBroch3.aws,"23,19,26",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianCapital.aws,"99,45,75",ground,barbarian,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianCircleElderThing.aws,"34,15,33",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianCitadel.aws,"47,40,47",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianHillfort1.aws,"70,30,70",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianHillfort2.aws,"163,36,56",ground,barbarian,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianMausoleum.aws,"47,53,47",ground,barbarian,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianSettlement.aws,"65,26,63",ground,barbarian,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianStoneCircle.aws,"66,15,66",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianTempleOfTheSwordGod.aws,"57,124,42",ground,barbarian,false,,dungeonmobs grimoireofgaia mocreatures mod_lavacow primitivemobs,dungeonmobs mocreatures mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianVillage.aws,"41,103,34",ground,barbarian,false,structurize,,structurize
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBarbarian/BarbarianWarParty.aws,"5,7,4",ground,barbarian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BanditCampBirchSmall.aws,"27,17,27",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BanditCampRoofedForestLarge.aws,"67,20,69",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandBaseHillTomb.aws,"42,19,41",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandBaseStoneCircleRaiders.aws,"27,9,27",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandCampOakSmall.aws,"27,24,27",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandCampPlainsSmall.aws,"29,15,29",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandHideBirchSmall.aws,"18,17,21",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandHideOakSmall.aws,"23,19,20",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandHidePlains.aws,"18,20,21",ground,brigand,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandHighwayMan.aws,"4,6,4",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandLairStoneCircleDungeon.aws,"27,15,27",ground,ruins,false,,grimoireofgaia mod_lavacow primitivemobs,mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandMediumRuinsCamp.aws,"64,16,38",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandNoggHighwayMan.aws,"4,6,4",ground,nogg,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandRuinCastleLarge.aws,"80,27,29",ground,ruins,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandRuinLargeMagicians.aws,"27,36,39",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBrigand/BrigandRuinedTowerPlains.aws,"15,31,30",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestLargeVillage.aws,"76,38,59",ground,bufflokaforest,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestMediumVillage.aws,"49,33,59",ground,bufflokaforest,false,,mocreatures zawa,mocreatures zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestSmallVillage1.aws,"33,34,38",ground,bufflokaforest,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestSmallVillage2.aws,"34,33,38",ground,bufflokaforest,false,comforts,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestTrader.aws,"33,33,25",ground,bufflokaforest,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaForestWeaponsTrader.aws,"16,21,20",ground,bufflokaplains,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaForest/BufflokaTempleofTheChickenGodForest.aws,"15,20,15",ground,bufflokaforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaGreatTemple.aws,"51,64,44",ground,bufflokaplains,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsGraveyard.aws,"13,16,16",ground,bufflokaplains,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsHorseTrader.aws,"40,17,25",ground,bufflokaplains,false,ebwizardry,zawa,ebwizardry zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsLargeVillage1.aws,"61,20,53",ground,bufflokaplains,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsLargeVillage2.aws,"59,20,49",ground,bufflokaplains,false,,exoticbirds familiarfauna primitivemobs zawa,exoticbirds familiarfauna primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsMediumVillage1.aws,"42,20,33",ground,bufflokaplains,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsMediumVillage2.aws,"30,17,38",ground,bufflokaplains,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsSmallVillage.aws,"30,17,19",ground,bufflokaplains,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsSpawner.aws,"7,11,7",ground,bufflokaplains,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsTrader.aws,"15,75,23",ground,bufflokaplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaPlainsWeaponsTrader.aws,"16,21,20",ground,bufflokaplains,false,,zawa,zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalBufflokaPlains/BufflokaTempleofTheChickenGodPlains.aws,"15,20,15",ground,bufflokaplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalEnt/DruidHouseEnts.aws,"19,29,20",ground,ent,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/FrostGiant1.aws,"15,8,15",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/FrostGiant2.aws,"5,6,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/HillGiant.aws,"5,6,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/HillGiantCampBirchHills.aws,"16,16,16",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/MountainGiant.aws,"5,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/MountainGiantBopMountains.aws,"5,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/MountainGiantSnowdonia.aws,"16,13,16",ground,generic,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGiant/RuinedTownMountainGiantAttack.aws,"82,21,88",ground,ruins,false,ebwizardry,mocreatures primitivemobs,ebwizardry mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGnome/GnomeVillageBrownMushrooms.aws,"19,21,19",ground,gnome,false,grimoireofgaia,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGnome/GnomeVillageRedMushrooms.aws,"19,20,18",ground,gnome,false,grimoireofgaia,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGnome/GnomeVillageRoofedForest.aws,"27,25,30",ground,gnome,false,grimoireofgaia,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGnome/GnomeWarrenPlains.aws,"18,20,17",ground,gnome,false,grimoireofgaia,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalGremlin/NoggVillageGremlinInfested.aws,"42,21,44",ground,nogg,,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalHobbit/HobbitLoneFarm.aws,"41,22,40",ground,hobbit,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongGreatTemple.aws,"36,35,35",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongInfestedRuinedJungleCastle.aws,"47,86,63",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongJungleTempleLarge.aws,"57,38,74",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongJungleTempleSmall.aws,"25,19,17",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongJungleWizardsTower.aws,"26,59,39",ground,kong,false,ebwizardry,ebwizardry,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongMetalWorker.aws,"23,41,19",ground,kong,false,biomesoplenty,quark,biomesoplenty
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongPantry.aws,"24,17,22",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongSacredTreeVillage1.aws,"62,99,54",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongSacredTreeVillage2.aws,"51,62,40",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongShamansLodge.aws,"17,16,15",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongSkullTemple.aws,"90,79,73",ground,kong,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongThatchedTreehouseVillage.aws,"47,38,35",ground,kong,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTrader.aws,"14,23,16",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse1.aws,"15,22,14",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse10.aws,"15,22,14",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse2.aws,"18,30,19",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse3.aws,"26,19,20",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse4.aws,"23,26,23",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse5.aws,"18,29,17",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse6.aws,"30,29,18",ground,kong,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse7.aws,"15,31,17",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse8.aws,"25,35,21",ground,kong,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalKong/KongTreehouse9.aws,"26,19,20",ground,kong,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanJungleBirthingPools.aws,"119,64,78",ground,jungleruins,false,ebwizardry,grimoireofgaia iceandfire mod_lavacow mowziesmobs primitivemobs vampirism,ebwizardry mod_lavacow mowziesmobs primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanJungleCenote.aws,"64,74,64",ground,jungleruins,false,ebwizardry,iceandfire mocreatures,ebwizardry mocreatures
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanJungleFortress.aws,"56,49,63",ground,jungleruins,false,ebwizardry,dungeonmobs iceandfire mowziesmobs primitivemobs zawa,dungeonmobs ebwizardry mowziesmobs primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanJunglePyramid.aws,"105,76,105",ground,jungleruins,false,ebwizardry eplus,dungeonmobs grimoireofgaia iceandfire mocreatures mod_lavacow mowziesmobs primitivemobs zawa,dungeonmobs ebwizardry eplus mocreatures mod_lavacow mowziesmobs primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanJungleSnakeTemple.aws,"45,56,59",ground,jungleruins,false,ebwizardry,grimoireofgaia iceandfire mocreatures mowziesmobs zawa,ebwizardry mocreatures mowziesmobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanSingleHut.aws,"15,18,19",ground,lizardmantribal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanSingleHutJungle.aws,"15,18,19",ground,jungleruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageLarge.aws,"98,25,55",ground,lizardmantribal,false,ebwizardry,faunanatural mocreatures primitivemobs zawa,ebwizardry faunanatural mocreatures primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageLargeJungle.aws,"98,25,55",ground,jungleruins,false,ebwizardry,faunanatural mocreatures primitivemobs zawa,ebwizardry faunanatural mocreatures primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageMedium.aws,"116,27,68",ground,lizardmantribal,false,ebwizardry,faunanatural mocreatures primitivemobs zawa,ebwizardry faunanatural mocreatures primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageMediumJungle.aws,"116,27,68",ground,jungleruins,false,ebwizardry,faunanatural mocreatures primitivemobs zawa,ebwizardry faunanatural mocreatures primitivemobs zawa
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageSmall.aws,"35,18,36",ground,lizardmantribal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalLizardman/LizardmanVillageSmallJungle.aws,"35,18,36",ground,jungleruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianFortress.aws,"24,22,27",ground,minossian,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianFortressWithArtillery.aws,"34,21,21",ground,minossian,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianMausoleumSmall.aws,"13,14,19",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianPalaceLarge.aws,"47,32,71",ground,minossian,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianPalaceSmall.aws,"23,22,28",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedArena.aws,"73,31,73",ground,minossian,false,,dungeonmobs grimoireofgaia primitivemobs,dungeonmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedHouse1.aws,"11,13,13",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedHouse2.aws,"11,10,14",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedHouse3.aws,"13,12,12",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedHouse5.aws,"15,13,13",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedTempleLarge.aws,"33,26,25",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedTempleSmall.aws,"26,17,19",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianRuinedVilla.aws,"45,23,35",ground,minossian,false,,grimoireofgaia mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianShrineSmall.aws,"11,11,7",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianSlimePalace.aws,"47,81,47",ground,minossian,false,,dungeonmobs grimoireofgaia iceandfire mod_lavacow primitivemobs thesummoner,dungeonmobs mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianSlimeTower.aws,"15,36,16",ground,minossian,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianTalosTempleSmall.aws,"16,57,16",ground,minossian,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianTemple.aws,"21,19,21",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianVilla.aws,"35,24,32",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalMinossian/MinossianWarehouse.aws,"12,13,24",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcMineLargeRoofedForest.aws,"31,48,44",ground,orcforest,false,,ebwizardry primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcMineMediumRoofedForest.aws,"41,44,31",ground,orcforest,false,,familiarfauna primitivemobs,familiarfauna primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcRuinAndWarrenLargeRoofedForest.aws,"43,28,38",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcTraderRoofedForest.aws,"15,18,13",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcTraderRoofedForestTower.aws,"17,21,17",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcVillageLargeRoofedForest.aws,"37,22,32",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcVillageLargeRoofedForest2.aws,"31,25,39",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcVillageMediumRoofedForest.aws,"31,20,40",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcVillageSmallRoofedForest.aws,"27,17,22",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcVillageTowerRoofedForest.aws,"31,70,39",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcForest/OrcWatchtowerRoofedForest.aws,"14,17,11",ground,orcforest,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcAbandonedOpenCastMineHuge.aws,"63,84,63",ground,orc,false,,dungeonmobs primitivemobs,dungeonmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcBalrogTempleHuge.aws,"53,72,51",ground,ruin,false,,dungeonmobs grimoireofgaia primitivemobs thesummoner,dungeonmobs primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcFortressMesa.aws,"23,26,24",ground,mesaruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcRaidersGeneric.aws,"7,41,7",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcRuinAndWarrenSmallGeneric.aws,"14,25,30",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcRuinCircleMediumGeneric.aws,"29,19,29",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcRuinedAbbeyDungeon.aws,"74,70,78",ground,orcruined,false,ebwizardry,dungeonmobs ebwizardry grimoireofgaia iceandfire mocreatures primitivemobs thesummoner,dungeonmobs ebwizardry mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcRuinedCastleOakWoodsGeneric.aws,"46,50,41",ground,orcruined,false,ebwizardry eplus,primitivemobs thesummoner,ebwizardry eplus primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcTraderClanHouse.aws,"16,15,16",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcTraderHut.aws,"17,13,17",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcTraderTower.aws,"16,23,16",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcWarrenTinyGeneric.aws,"18,29,18",ground,"orcruined,ruins",false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalOrcRuined/OrcWatchtowerGeneric.aws,"14,17,11",ground,orcruined,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateArtilleryShip.aws,"33,63,90",water,rocky,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateBeachCastle.aws,"52,50,66",ground,piratecoastal,false,,primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateCoastalCannonTowerSand.aws,"11,32,11",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateHauntedCoastHouse.aws,"28,104,19",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateInfestedLighthouse.aws,"22,85,16",ground,piratecoastal,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateShipCoastalRaider1.aws,"24,60,64",water,piratecoastal,false,,gravestone-extended primitivemobs,gravestone-extended primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateShipStandard.aws,"90,52,32",water,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateShipStandardOLD.aws,"33,71,90",water,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateSmallCoastalRaider2.aws,"30,45,64",water,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateWreckRaft.aws,"21,10,13",water,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/PirateWreckRaftOLD.aws,"13,31,21",water,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/SmugglerLongJohnsMercantile.aws,"29,28,20",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/SmugglerNaughtyParrotInn.aws,"17,17,19",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/SmugglerPugwashHome.aws,"17,27,22",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalPirate/SmugglerTraderSmallHouse.aws,"15,13,11",ground,piratecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalRakshasa/RakshasaMesaTemple.aws,"33,40,34",ground,rakshasa,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIgloo.aws,"29,9,36",ground,sealsker,true,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooLarge.aws,"21,19,23",ground,sealsker,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooLargeFrozen.aws,"24,15,25",ground,sealsker,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooMediumFrozen.aws,"21,16,23",ground,sealsker,false,,iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooSmall1.aws,"12,10,11",ground,sealsker,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooSmall2.aws,"11,12,11",ground,sealsker,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooSmallFrozen.aws,"11,9,11",ground,sealsker,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooTinyFrozen.aws,"12,8,11",ground,sealsker,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerIglooVillage.aws,"24,15,25",ground,sealsker,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSealsker/SealskerTempleTown.aws,"62,32,79",ground,sealsker,false,,ebwizardry iceandfire primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolEncampment.aws,"51,13,45",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolLargeInvasionForce.aws,"21,6,24",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolNobleYurtWagon.aws,"23,15,24",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolPatrol.aws,"9,6,9",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolRaidingParty.aws,"17,6,14",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolSmallInvaders.aws,"13,6,14",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalSmingol/SmingolYurtWagons.aws,"46,14,37",ground,smingol,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanChieftainHouse1.aws,"19,21,17",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanChieftainHouse2.aws,"13,15,13",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanChieftainHouse3.aws,"15,19,12",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanChieftainHouse4.aws,"25,30,27",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanFarmChicken.aws,"24,13,17",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanFoodStorage.aws,"34,14,11",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanHut1.aws,"15,16,15",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanHut2.aws,"15,14,11",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanSettlementMedium1.aws,"55,16,44",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanSettlementSmall1.aws,"33,19,36",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalVyncanJungle/VyncanTemple.aws,"45,55,50",ground,vyncanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaBoababGrove.aws,"31,41,30",ground,zimba,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaBoababTree1.aws,"16,41,17",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaBoababTree2.aws,"15,36,12",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaBoababTree3.aws,"15,38,14",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaGreatTemple.aws,"53,39,52",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaHut.aws,"14,10,15",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaLargeVillage1.aws,"52,15,47",ground,zimba,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaLargeVillage2.aws,"51,15,60",ground,zimba,false,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaMediumVillage.aws,"36,15,48",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaOfferingShrine.aws,"6,14,7",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaRuin.aws,"11,12,12",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaSmallVillage.aws,"15,10,30",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaTemple.aws,"19,27,19",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWTribalZimba/ZimbaTombs.aws,"40,48,54",ground,zimba,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWWonders/MoaHead1.aws,"34,81,37",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/AWWonders/MoaHeadColdBeach.aws,"34,91,37",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/ModDungeonMobsLairs/DMOBSCockroacherUmbarHulkNest.aws,"15,44,16",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/ModDungeonMobsLairs/DMOBSCollapsedTowerAndDungeon.aws,"47,55,44",ground,ruins,false,,dawnoftimebuilder dungeonmobs grimoireofgaia harvestersnight mocreatures mowziesmobs owls primitivemobs thesummoner,dungeonmobs harvestersnight mocreatures mowziesmobs owls primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModDungeonMobsLairs/DMOBSIlithidJungleSpire.aws,"21,71,21",ground,jungleruins,false,,dungeonmobs primitivemobs,dungeonmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ArsMagicaOldTowerMobSpawner.aws,"18,65,18",ground,ruins,false,ebwizardry eplus,,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/EBEvilWizardsTowerNagas.aws,"37,92,43",ground,magical,false,ebwizardry eplus,dungeonmobs ebwizardry grimoireofgaia mowziesmobs,dungeonmobs ebwizardry eplus mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBArsMagicaLootTowerNew.aws,"19,24,16",ground,ruins,false,ebwizardry eplus,dungeonmobs grimoireofgaia primitivemobs,dungeonmobs ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBEarthMageGoodWizardMansion.aws,"32,59,23",ground,magical,false,ebwizardry eplus,ebwizardry grimoireofgaia mocreatures,ebwizardry eplus mocreatures
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBEvilWizardsTowerFloating.aws,"32,143,31",ground,swampruins,false,,dungeonmobs ebwizardry grimoireofgaia primitivemobs,dungeonmobs ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBGoodWizardFloatingTowerPlains.aws,"17,58,18",ground,magical,false,ebwizardry eplus,ebwizardry grimoireofgaia primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBGoodWizardSpirePlains.aws,"52,74,23",ground,magical,false,ebwizardry eplus harvestcraft,ebwizardry grimoireofgaia primitivemobs,ebwizardry eplus harvestcraft primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBIceMageSpireColdNorska.aws,"26,98,30",ground,norska,false,,ebwizardry,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBMaliceLibraryOfEvil.aws,"49,82,71",ground,malice,false,charm ebwizardry eplus iceandfire rustic,ebwizardry grimoireofgaia,charm ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBMaliceWizardsTower.aws,"54,129,37",ground,malice,false,eplus,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBMinossianWizardTower.aws,"23,37,23",ground,minossian,false,eplus,grimoireofgaia,eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBMinossianWizardTowerMedium.aws,"21,35,21",ground,minossian,false,ebwizardry eplus grimoireofgaia,grimoireofgaia,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBMinossianWizardsTowerLarge.aws,"23,48,29",ground,minossian,false,ebwizardry eplus grimoireofgaia,grimoireofgaia,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBNecromancersSkullCrypts.aws,"40,58,52",ground,ruins,false,ebwizardry rustic waystones,ebwizardry primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBNecromancersTower.aws,"41,94,43",ground,undead,false,ebwizardry eplus harvestcraft,dungeonmobs ebwizardry,dungeonmobs ebwizardry eplus harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBPyroWizardGoodSpire.aws,"46,95,36",ground,desertruins,false,harvestcraft,ebwizardry primitivemobs,ebwizardry harvestcraft primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBPyromancersHouse.aws,"19,38,21",ground,magical,false,ebwizardry eplus iceandfire,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBSorcerorsSpireBirch.aws,"40,74,35",ground,magical,false,ebwizardry eplus,ebwizardry primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBStormMageFlyingTower.aws,"17,104,16",ground,oceansearocks,false,,ebwizardry primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBWizardsSpirePlains.aws,"24,100,20",ground,magical,false,ebwizardry eplus,ebwizardry,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBWizardsTowerBattleTower.aws,"27,88,27",ground,dungeon,false,ebwizardry iceandfire rustic,ebwizardry quark,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBWizardsTowerGeneric.aws,"20,104,28",ground,magical,false,ebwizardry eplus harvestcraft,ebwizardry,ebwizardry eplus harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/ELBWizardsTowerSnow.aws,"41,67,39",ground,ruins,false,ebwizardry,ebwizardry primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/EmpireWizardLavaTowerELBwizard.aws,"124,134,76",ground,empire,false,ebwizardry eplus,ebwizardry grimoireofgaia primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModElectroblobsTowers/EmpireWizardsTowerELBwizard.aws,"57,119,71",ground,empire,false,ebwizardry eplus,ebwizardry grimoireofgaia primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModFishUndeadRising/FUAbandonedCovenShroom.aws,"26,25,32",ground,coven,false,,mod_lavacow primitivemobs,mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModFishUndeadRising/FUMonsterLairDarkOak.aws,"16,19,16",ground,dungeon,false,,eerieentities,eerieentities
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinFortressFeral.aws,"51,33,42",ground,goblin,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinGodsTemple.aws,"78,49,40",ground,goblin,false,,dungeonmobs grimoireofgaia,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinTownLarge2Feral.aws,"43,13,36",ground,goblin,false,structurize,grimoireofgaia,structurize
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinVillageLargeFeral.aws,"32,13,25",ground,goblin,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinVillageMediumFeral.aws,"25,13,25",ground,goblin,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaGoblins/GOGGoblinVillageSmallFeral.aws,"18,12,16",ground,goblin,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGAbandonedWizardsTowerFloating.aws,"34,169,36",ground,magical,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGBeachTempleMermaids.aws,"15,36,15",ground,minossian,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGEvilLairPlainsOak.aws,"54,109,53",ground,malice,false,ebwizardry harvestcraft,grimoireofgaia,ebwizardry harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGFairyCircle.aws,"43,32,47",ground,ruins,false,,dungeonmobs exoticbirds grimoireofgaia mod_lavacow owls primitivemobs,dungeonmobs exoticbirds mod_lavacow owls primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGFleshLichLair.aws,"38,57,60",ground,undead,,,grimoireofgaia mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGGiantMushroomVindicators.aws,"25,28,25",ground,swampruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGGoblinNestBirchWoods.aws,"16,21,16",ground,dungeon,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGGryphonNest.aws,"38,47,42",ground,ruins,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGLighthouseAbandonedSharko.aws,"18,65,17",ground,beachruins,false,,grimoireofgaia primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGMineAbandonedBrigandAndOrcs.aws,"47,102,37",ground,generic,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGMinotaurBeachTemple.aws,"15,17,15",ground,minossian,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGMinotaurLair.aws,"42,22,42",ground,ruins,false,,dungeonmobs ebwizardry eerieentities grimoireofgaia mocreatures mod_lavacow primitivemobs thesummoner vampirism,dungeonmobs ebwizardry eerieentities mocreatures mod_lavacow primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGSelkieBeachTemple.aws,"13,20,14",ground,minossian,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGSprigganTree.aws,"27,22,25",ground,dungeon,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGSzyganyVampireCamp.aws,"37,36,27",ground,,false,eplus,grimoireofgaia,eplus
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGTombOfDikkusVampireLair.aws,"21,22,22",ground,vampire,false,,dungeonmobs grimoireofgaia,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGVampireTowerSmall.aws,"53,70,33",ground,vampire,false,ebwizardry,primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireBeachHouse.aws,"30,85,16",ground,beachruins,false,ebwizardry eplus,grimoireofgaia primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireBirchwoods.aws,"29,94,57",ground,ruins,false,harvestcraft,gravestone-extended grimoireofgaia primitivemobs,gravestone-extended harvestcraft primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireOakWoods.aws,"37,97,31",ground,ruins,false,harvestcraft,grimoireofgaia,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpirePlains.aws,"34,87,43",ground,ruins,false,ebwizardry,grimoireofgaia,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireSavanna.aws,"43,91,43",ground,zimba,false,ebwizardry eplus harvestcraft,grimoireofgaia primitivemobs,ebwizardry eplus harvestcraft primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireSpruceWoods.aws,"31,94,38",ground,ruins,false,harvestcraft,grimoireofgaia primitivemobs,harvestcraft primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGWitchSpireSwamp.aws,"34,88,43",ground,swampruins,false,ebwizardry,grimoireofgaia,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaLairs/GOGYetiSpireCave.aws,"13,74,12",ground,generic,false,harvestcraft,grimoireofgaia,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaOrcs/GOGOrcSiegeCamp.aws,"41,12,46",ground,ruins,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaOrcs/GOGOrcTower.aws,"11,34,11",ground,ruins,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModGrimoireOfGaiaOrcs/GOGOrcWarCamp.aws,"69,19,63",ground,ruins,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireBarbarianDragonWorshippers.aws,"90,86,75",ground,dungeon,false,iceandfire,iceandfire mod_lavacow,mod_lavacow
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireBrigandCyclopsWizardCircle.aws,"31,14,33",ground,ruins,false,,ebwizardry,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireCyclopsShatteredDome.aws,"58,32,59",ground,icelord,false,,iceandfire primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireDesertFireDragonRuin.aws,"125,87,132",ground,ruins,false,iceandfire,iceandfire primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireDragonMoundDesertFireDragon.aws,"43,43,42",ground,desertruins,false,ebwizardry iceandfire,grimoireofgaia iceandfire mod_lavacow primitivemobs thesummoner,ebwizardry mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireDragonMoundIceDragon.aws,"43,45,42",ground,icelord,false,ebwizardry iceandfire,grimoireofgaia iceandfire mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireDragonMoundOakWoodsFireDragon.aws,"43,45,42",ground,ruins,false,ebwizardry iceandfire,grimoireofgaia iceandfire mocreatures mod_lavacow primitivemobs thesummoner,ebwizardry mocreatures mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireDragonMoundPlainsFireDragon.aws,"43,44,42",ground,ruins,false,ebwizardry iceandfire,grimoireofgaia iceandfire mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireFireDragonRoostSpire.aws,"26,79,47",ground,ruins,false,harvestcraft iceandfire,iceandfire mod_lavacow,harvestcraft mod_lavacow
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireFireDragonRuinedCastle.aws,"75,84,81",ground,ruins,false,ebwizardry iceandfire,iceandfire mod_lavacow,ebwizardry mod_lavacow
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireGiantMushroomBrownLairPixies.aws,"33,34,33",ground,swampruins,false,,dungeonmobs familiarfauna primitivemobs,dungeonmobs familiarfauna primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireGorgonTempleStandard.aws,"33,29,32",ground,beachruins,false,,familiarfauna gravestone-extended iceandfire primitivemobs thesummoner,familiarfauna gravestone-extended primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireHydraLairBirchWoods.aws,"74,39,58",ground,ruins,false,ebwizardry,iceandfire mocreatures vampirism,ebwizardry mocreatures vampirism
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireHydraLairDesert.aws,"110,51,121",ground,desertruins,false,experienceore explorercraft gemsplusplus rustic,iceandfire,experienceore explorercraft gemsplusplus
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireHydraLairPlainsRuin.aws,"49,29,35",ground,ruins,false,ebwizardry,iceandfire,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireHydraLairSavannaMalice.aws,"48,45,48",ground,ruins,false,ebwizardry,iceandfire mocreatures primitivemobs,ebwizardry mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireHydraLairSwampRuin.aws,"40,27,44",ground,swampruins,false,ebwizardry,iceandfire,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireIcelordMausoleum.aws,"47,43,47",ground,icelord,false,iceandfire,iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireNorskaDragonTemple.aws,"35,30,43",ground,norska,false,xreliquary,iceandfire primitivemobs,primitivemobs xreliquary
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireSealskerAndThralls.aws,"24,15,25",ground,ruins,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireSealskerAndTrolls.aws,"25,15,24",ground,ruins,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireSealskerTempleDragonFrozen.aws,"62,32,79",ground,ruins,false,,ebwizardry iceandfire mocreatures primitivemobs,ebwizardry mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireTrollCavePlainsBirch.aws,"50,39,55",ground,ruins,false,ebwizardry,iceandfire primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireTrollCavePlainsOak.aws,"40,63,46",ground,ruins,false,ebwizardry,iceandfire,ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireUndeadMausoleum.aws,"39,58,34",ground,ruins,false,iceandfire rustic,dungeonmobs iceandfire mocreatures primitivemobs thesummoner,dungeonmobs mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireUndeadScuttlerTower.aws,"24,21,23",ground,ruins,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireVolcanoLargeFireDragon.aws,"103,89,104",ground,ruins,false,ebwizardry iceandfire,grimoireofgaia iceandfire mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireVolcanoMediumFireDragon.aws,"71,74,83",ground,ruins,false,ebwizardry iceandfire,grimoireofgaia iceandfire mod_lavacow primitivemobs thesummoner vampirism,ebwizardry mod_lavacow primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/ModIce&FireLairs/IceAndFireVolcanoSmallFireDragon.aws,"42,52,43",ground,ruins,false,ebwizardry iceandfire,iceandfire primitivemobs thesummoner,ebwizardry primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/ModMowziesMobsBossLairs/MOZFrostmawCave.aws,"32,14,28",ground,icelord,false,,mowziesmobs primitivemobs,mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModMowziesMobsBossLairs/MOZMobsFrostmawTower.aws,"51,60,53",ground,coldruins,false,,grimoireofgaia mowziesmobs primitivemobs,mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModMowziesMobsBossLairs/MOZNagaRuinNestSpire.aws,"23,85,29",ground,ruins,false,,mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSManticoreSpire.aws,"20,72,19",ground,dungeon,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSShriekerCircle.aws,"12,9,13",ground,,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSShriekerRuin.aws,"58,24,26",ground,ruins,false,,dungeonmobs primitivemobs,dungeonmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSShriekerSpirePlains.aws,"29,77,23",ground,dungeon,false,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin1.aws,"15,53,21",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin2.aws,"14,37,14",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin3.aws,"7,13,7",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin4.aws,"8,41,9",ground,swampruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin5.aws,"20,29,14",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin6.aws,"15,12,21",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSSwampRuin7.aws,"14,15,14",ground,swampruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModPrimitiveMobsLairs/PMMOBSTrollagerCircleSpruce.aws,"67,22,60",ground,ruins,false,ebwizardry,primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/ModRatsLairs/EmpirePlagueInfestedVillage.aws,"81,33,73",ground,empire,false,rats,rats,rats
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/BeachHutVindicatorTrap.aws,"15,25,15",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/DungeonHauntedWatermill.aws,"39,33,42",ground,dungeon,false,ebwizardry minecraftfuture,,ebwizardry minecraftfuture
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/GargoyleCastle.aws,"66,59,66",ground,dungeon,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/IshtariSphinx.aws,"28,40,61",ground,ishtari,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/RuinsOfThePlagueMaker.aws,"45,32,45",ground,dungeon,false,,mod_lavacow,mod_lavacow
+MohawkyPackTweaked1.12.2V75/normal/MonsterDungeonsAndLairs/SeaGodsTemple.aws,"21,23,20",ground,minossian,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/CreatureOfTheBlackLagoon.aws,"18,20,18",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/ForestEvokerLair.aws,"40,17,47",ground,,false,ebwizardry harvestcraft,,ebwizardry harvestcraft
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/FrogPond.aws,"18,23,18",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/GiantMushroomBrownLair.aws,"33,34,33",ground,swampruins,false,,dungeonmobs familiarfauna primitivemobs,dungeonmobs familiarfauna primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/GiantMushroomLairSwamp.aws,"34,36,34",ground,swampruins,false,ebwizardry eplus,primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/GiantMushroomLairSwampSwampWitch.aws,"34,36,34",ground,,false,ebwizardry eplus,,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/GiantMushroomVindicators.aws,"25,28,25",ground,sawmpruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/HuornGladeRoofedForest.aws,"16,18,15",ground,malice,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/LadyOfTheLake.aws,"52,31,52",ground,,false,ebwizardry iceandfire rustic,grimoireofgaia iceandfire mod_lavacow vampirism,ebwizardry mod_lavacow vampirism
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairGremlinNestSpruce.aws,"16,17,17",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairHillGiantOakWood.aws,"16,13,16",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairSavannaOgres.aws,"17,16,16",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairStomyLumpySavanna.aws,"16,18,16",ground,dungeon,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairVanillaBirchhill.aws,"41,53,42",ground,generic,false,,gravestone-extended primitivemobs,gravestone-extended primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/MonsterLairVanillaOakhill.aws,"41,67,42",ground,generic,false,,ebwizardry gravestone-extended primitivemobs,ebwizardry gravestone-extended primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/OwlbearPackBirchHills.aws,"16,21,16",ground,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/TempleofTheChickenGod.aws,"15,20,15",ground,buffloka,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/TumulusBirchForests.aws,"29,58,31",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/TumulusOakForests.aws,"29,52,31",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/TumulusPlains.aws,"29,56,31",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/MonsterNaturalLairs/TumulusSnow.aws,"29,50,31",ground,icelord,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy1.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy10.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy11.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy12.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy13.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy14.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy15.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy16.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy2.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy3.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy4.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy5.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy6.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy7.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy8.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanGeneric/EmptyWaterBalancingProxy9.aws,"4,32,13",water,oceanopen,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandShipwreckLobstermen.aws,"84,73,59",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsAbandonedCastaway1.aws,"89,69,53",island,oceancastaway,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsAbandonedCastaway2.aws,"45,65,38",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsAbandonedHauntedBirchForest.aws,"207,122,255",island,oceansbirchforest,false,,mocreatures primitivemobs thesummoner,mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsAngryBirds.aws,"151,94,146",island,oceansjungleflat,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsArcherWonder.aws,"44,166,41",island,oceancold,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsBarrenIslandHuge.aws,"218,156,244",island,oceanforestandplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsBrigandsShipwrecked.aws,"105,132,119",island,oceanjungleflat,false,,iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway1.aws,"110,61,134",island,oceancastaway,false,,grimoireofgaia mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway10.aws,"129,67,91",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway2.aws,"81,69,97",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway3.aws,"137,69,70",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway4.aws,"43,68,44",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway5.aws,"86,69,94",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway6.aws,"81,69,108",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway7.aws,"84,61,136",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway8.aws,"141,67,116",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCastaway9.aws,"74,62,67",island,oceancastaway,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCaveApesJungle.aws,"59,133,57",island,oceanjungleflat,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCobrakarJungleCaves.aws,"256,111,337",island,oceanjungle,false,,betteranimalsplus iceandfire mocreatures mowziesmobs primitivemobs thesummoner vampirism,betteranimalsplus mocreatures mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsCrabmanCaverns.aws,"182,90,154",island,oceanforest,false,ebwizardry,betteranimalsplus eerieentities exoticbirds grimoireofgaia iceandfire mod_lavacow mowziesmobs thesummoner,betteranimalsplus ebwizardry eerieentities exoticbirds mod_lavacow mowziesmobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsDeepOnesCthulhuTemple.aws,"144,82,113",island,oceanrocky,false,,betteranimalsplus iceandfire mocreatures,betteranimalsplus mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsDeepOnesShipwreck.aws,"145,97,112",island,oceancastaway,false,rustic,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsDesertIslandCastaway.aws,"317,77,149",island,oceansavanna,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsEmpireCity.aws,"216,138,202",island,oceanforest,false,ebwizardry eplus,ebwizardry grimoireofgaia mocreatures primitivemobs thesummoner,ebwizardry eplus mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsEmpireHonorguard.aws,"178,149,131",island,oceanrocky,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsErodedCliffsForest.aws,"318,118,332",island,oceanforest,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsFireGiantVolcanoRocky.aws,"249,182,262",island,oceanrocky,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestArchway.aws,"175,136,158",island,oceanforest,false,,mod_lavacow primitivemobs,mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestSpires2Cluster.aws,"87,132,118",island,oceanforestspires,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestSpires3Cluster.aws,"164,144,180",island,oceanforestspires,false,ebwizardry,mocreatures primitivemobs,ebwizardry mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestSpires4Cluster.aws,"134,140,160",island,oceanforestspires,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestSpires8Cluster.aws,"222,138,136",island,oceanforestspires,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsForestisleNoMobs.aws,"172,106,145",island,oceanforest,false,,primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGOGMermaidRock.aws,"32,68,33",island,oceanrocky,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGOGSharkoCrabIsland.aws,"117,84,137",island,oceanjungleflat,false,,betteranimalsplus exoticbirds grimoireofgaia mocreatures,betteranimalsplus exoticbirds mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGOGSharkoRock.aws,"44,83,44",island,oceanplains,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGOGSpectacular.aws,"358,137,375",island,oceanjungle,false,comforts ebwizardry eplus explorercraft iceandfire rustic structurize zawa,betteranimalsplus dungeonmobs ebwizardry grimoireofgaia iceandfire mocreatures mowziesmobs primitivemobs thesummoner vampirism zawa,betteranimalsplus dungeonmobs ebwizardry eplus explorercraft mocreatures mowziesmobs primitivemobs structurize thesummoner vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGiantLandTaiga.aws,"336,210,371",island,oceancold,false,,iceandfire mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGremlinShipwreck.aws,"134,87,143",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGriffonRoostsRocky.aws,"134,74,152",island,oceanmountain,false,,grimoireofgaia iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsGuardiansSeaTower.aws,"71,94,52",island,oceanplains,false,,primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsHillGiantsRocky.aws,"241,92,244",island,oceanmountain,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsHuornJungle.aws,"107,85,131",island,oceanjungleflat,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsHyenamen.aws,"115,80,126",island,oceanjungleflat,false,,primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireCyclops.aws,"146,112,148",island,oceancastaway,false,iceandfire rustic,exoticbirds iceandfire primitivemobs,exoticbirds primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireCyclopsAndHydra.aws,"67,129,59",island,oceanplains,false,,iceandfire mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireCyclopsDouble.aws,"146,132,148",island,oceancastaway,false,iceandfire rustic,iceandfire mocreatures mowziesmobs primitivemobs,mocreatures mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireCyclopsMountain.aws,"149,168,149",island,oceanjungle,false,iceandfire rustic waystones,betteranimalsplus dungeonmobs familiarfauna grimoireofgaia iceandfire mocreatures mowziesmobs primitivemobs thesummoner,betteranimalsplus dungeonmobs familiarfauna mocreatures mowziesmobs primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireCyclopsTribe.aws,"149,92,142",island,oceanplains,false,,iceandfire primitivemobs thesummoner vampirism,primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireDragonVolcano.aws,"149,129,143",island,oceanrocky,false,iceandfire rustic,grimoireofgaia iceandfire mocreatures mowziesmobs primitivemobs thesummoner vampirism,mocreatures mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireEverything.aws,"331,134,253",island,oceanjungle,false,iceandfire,betteranimalsplus dungeonmobs familiarfauna grimoireofgaia iceandfire mocreatures primitivemobs thesummoner,betteranimalsplus dungeonmobs familiarfauna mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireFireDragon1.aws,"108,93,57",island,oceanrocky,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireSirenRock.aws,"31,74,32",island,oceanforest,false,,grimoireofgaia iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceAndFireTwoSirens.aws,"43,86,46",island,oceanjungle,false,,grimoireofgaia iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceDragonDoubleDragon.aws,"215,234,221",island,oceancold,false,iceandfire pirates rustic spookybiomes,iceandfire mowziesmobs thesummoner,mowziesmobs pirates spookybiomes thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceDragonSingleDragon.aws,"177,218,134",island,oceancold,false,iceandfire pirates rustic spookybiomes,iceandfire mod_lavacow mowziesmobs,mod_lavacow mowziesmobs pirates spookybiomes
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceDragonSmallDouble.aws,"129,118,51",ground,oceancold,false,,mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceDragonSmallShort.aws,"51,79,49",island,oceancold,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsIceDragonSmallTall.aws,"66,117,51",island,oceancold,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsJaggedRocksPeakedIsland.aws,"356,231,330",island,oceanrocky,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsJungle1.aws,"76,141,82",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsJungle2.aws,"64,134,87",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsJungleMountainNoMobs.aws,"245,200,255",island,oceanjungle,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsJungleVolcano.aws,"149,118,142",island,oceanjungle,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsKongApesJungle.aws,"115,80,122",island,oceanjungleflat,false,,primitivemobs thesummoner vampirism,primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsKongGreatTemple.aws,"231,111,232",island,oceanjungleflat,false,ebwizardry eplus,betteranimalsplus ebwizardry iceandfire mocreatures mowziesmobs primitivemobs reptilemod,betteranimalsplus ebwizardry eplus mocreatures mowziesmobs primitivemobs reptilemod
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsKongJungle.aws,"136,109,112",island,oceanjungleflat,false,,grimoireofgaia mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsKongTempleJungle.aws,"102,135,95",island,oceanjungleflat,false,,mocreatures primitivemobs thesummoner,mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLairOfTheWereRabbitRocky.aws,"172,82,196",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLeviathanSkeleton.aws,"211,43,35",island,oceanrocky,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLizardman.aws,"221,154,235",island,oceanswampy,false,byg comforts ebwizardry,betteranimalsplus faunanatural iceandfire mocreatures mowziesmobs primitivemobs thesummoner vampirism zawa,betteranimalsplus byg ebwizardry faunanatural mocreatures mowziesmobs primitivemobs thesummoner vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLizardmanCrags.aws,"186,173,204",island,oceanrocky,false,ebwizardry rustic,betteranimalsplus faunanatural iceandfire mocreatures mowziesmobs primitivemobs thesummoner vampirism zawa,betteranimalsplus ebwizardry faunanatural mocreatures mowziesmobs primitivemobs thesummoner vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLizardmanTemples.aws,"359,132,375",island,oceanswampy,false,comforts ebwizardry explorercraft iceandfire rustic structurize zawa,betteranimalsplus faunanatural iceandfire mocreatures primitivemobs thesummoner vampirism zawa,betteranimalsplus ebwizardry explorercraft faunanatural mocreatures primitivemobs structurize thesummoner vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLizardmanTombs.aws,"221,148,235",island,oceanjungle,false,byg comforts ebwizardry rustic,betteranimalsplus faunanatural iceandfire mocreatures mowziesmobs primitivemobs vampirism zawa,betteranimalsplus byg ebwizardry faunanatural mocreatures mowziesmobs primitivemobs vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLizardmanTower.aws,"219,156,220",island,oceanjungle,false,comforts ebwizardry iceandfire rustic structurize,betteranimalsplus faunanatural grimoireofgaia iceandfire mocreatures primitivemobs zawa,betteranimalsplus ebwizardry faunanatural mocreatures primitivemobs structurize zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsLocusta.aws,"142,85,91",island,oceanjungleflat,false,,dungeonmobs,dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMOWBarakoaVolcano.aws,"164,125,153",island,oceansavanna,false,mowziesmobs,grimoireofgaia mowziesmobs primitivemobs thesummoner,mowziesmobs primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMOWNagaRoostTemple.aws,"41,143,44",island,oceansavanna,false,,mowziesmobs primitivemobs,mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMaliceCthulhuTemple.aws,"44,90,48",island,oceanmountain,false,rustic,betteranimalsplus iceandfire primitivemobs,betteranimalsplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMinossianCaves.aws,"186,122,97",island,oceanforestandplains,false,waystones,dungeonmobs iceandfire mocreatures primitivemobs vampirism,dungeonmobs mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMinossianTemple1.aws,"69,98,79",island,oceanforestandplains,false,,mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMinossianTemple2.aws,"63,95,74",island,oceanforestandplains,false,rustic,iceandfire primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMinossianTempleCrypts.aws,"76,126,117",island,oceanjungle,false,ebwizardry eplus,mocreatures mowziesmobs primitivemobs thesummoner vampirism,ebwizardry eplus mocreatures mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMinossianTemplesDouble.aws,"141,87,96",island,oceanforestandplains,false,rustic,iceandfire mocreatures mowziesmobs primitivemobs vampirism,mocreatures mowziesmobs primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMountainOne.aws,"177,219,134",island,oceanmountain,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsMountainTwo.aws,"215,232,221",island,oceanmountain,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsForest1.aws,"88,76,70",island,oceanforest,false,,grimoireofgaia mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsForest3.aws,"139,82,95",island,oceanforest,false,,primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsForest4.aws,"96,83,145",island,oceanforest,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle1.aws,"65,94,112",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle2.aws,"102,105,95",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle3.aws,"62,98,83",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle4.aws,"59,110,57",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle5.aws,"76,114,82",island,oceanjungle,false,,primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle6.aws,"67,88,59",island,oceanjungle,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsJungle7.aws,"122,44,95",island,oceanjungle,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsPlains1.aws,"43,75,40",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsPlains2.aws,"141,56,96",island,oceanplains,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsPlains3.aws,"70,57,51",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsPlains4.aws,"40,76,43",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoMobsPlains5.aws,"51,129,56",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsNoggCityIsle.aws,"231,94,231",island,birchforest,false,ebwizardry rustic waystones,mocreatures primitivemobs vampirism,ebwizardry mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsObsidianCragsHuge.aws,"341,171,323",island,oceansearocks,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsOceanGodsTemple.aws,"144,79,113",island,oceancastaway,false,,betteranimalsplus exoticbirds grimoireofgaia iceandfire mocreatures pirates primitivemobs thesummoner zawa,betteranimalsplus exoticbirds mocreatures pirates primitivemobs thesummoner zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateAdmiralWreck.aws,"63,78,51",island,oceanplains,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateCity.aws,"94,76,93",island,oceancastaway,false,ebwizardry eplus,mocreatures,ebwizardry eplus mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateForest1.aws,"88,77,70",island,oceanforest,false,,grimoireofgaia mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateForest2.aws,"65,79,60",island,oceanforest,false,,grimoireofgaia primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateIslandCastle.aws,"151,138,101",island,oceanrocky,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsPirateShipwreckPalmIsland.aws,"144,70,113",island,oceancastaway,false,rustic,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsRockySpiresHuge.aws,"382,165,342",island,oceanrocky,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsRuinedCityNoMobs.aws,"172,59,163",island,oceanrocky,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsRuinedCityWithMobs.aws,"129,60,178",island,oceanplains,false,,dungeonmobs grimoireofgaia iceandfire mocreatures mowziesmobs reptilemod,dungeonmobs mocreatures mowziesmobs reptilemod
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsRylehDungeon.aws,"169,104,194",island,oceanrocky,false,,grimoireofgaia mowziesmobs primitivemobs,mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSarkonidGreatTemple.aws,"109,171,107",island,oceanrocky,false,ebwizardry eplus,ebwizardry iceandfire primitivemobs,ebwizardry eplus primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSarkonidOceanFortSmall.aws,"37,81,45",island,oceancastaway,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSarkonidTombTemple.aws,"150,154,83",island,oceanrocky,false,,iceandfire mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresFour.aws,"192,160,162",island,oceansavanna,false,,dungeonmobs mocreatures mowziesmobs primitivemobs vampirism,dungeonmobs mocreatures mowziesmobs primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresKingSolomonsMines.aws,"258,169,296",island,oceansavanna,false,ebwizardry explorercraft,familiarfauna grimoireofgaia mocreatures mowziesmobs primitivemobs thesummoner vampirism,ebwizardry explorercraft familiarfauna mocreatures mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresOneLarge.aws,"105,161,95",island,oceansavanna,false,,ebwizardry mocreatures primitivemobs thesummoner,ebwizardry mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresOneMedium.aws,"66,126,58",island,oceansavanna,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresOneSmall.aws,"46,104,38",island,oceansavanna,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresThree.aws,"211,145,117",island,oceansavanna,false,,mocreatures mowziesmobs primitivemobs vampirism,mocreatures mowziesmobs primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresZimbaTemple.aws,"194,110,155",island,oceansavanna,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaSpiresZimbaTombs.aws,"318,161,264",island,oceansavanna,false,,mocreatures mowziesmobs primitivemobs thesummoner vampirism,mocreatures mowziesmobs primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaVolcano.aws,"296,177,184",island,oceansavanna,false,,mocreatures primitivemobs vampirism,mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSavannaZimbaTemples.aws,"294,130,323",island,oceansavanna,false,ebwizardry,mocreatures primitivemobs vampirism,ebwizardry mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaBeastSkeleton.aws,"49,31,117",island,oceansearocks,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaGhouls.aws,"133,130,142",island,oceanplains,false,,ebwizardry mocreatures primitivemobs thesummoner vampirism,ebwizardry mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksCavernIsle.aws,"178,129,194",island,oceansearocks,false,,iceandfire mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksLargeRock.aws,"105,131,78",island,oceansearocks,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksNoMobs.aws,"129,117,51",island,oceansearocks,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksObsidian.aws,"189,67,235",island,oceansearocks,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksObsidian2.aws,"189,67,235",island,oceanjungle,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksObsidian3.aws,"189,67,235",island,oceanrocky,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksObsidian4.aws,"189,67,235",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksOneHoleSpire.aws,"79,101,66",island,oceansearocks,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksSmallIsle.aws,"120,95,134",island,oceansearocks,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksSmallRock.aws,"51,87,52",island,oceansearocks,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaRocksTwoHoleSpires.aws,"159,100,168",island,oceansearocks,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSeaSerpentAtoll.aws,"120,99,110",island,oceanforest,false,,exoticbirds grimoireofgaia iceandfire mowziesmobs primitivemobs,exoticbirds mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSheepFangIsland.aws,"188,142,174",island,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSpinosaurTemple.aws,"148,110,86",island,oceansavanna,false,,dungeonmobs mocreatures primitivemobs thesummoner vampirism,dungeonmobs mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsSpireGroupJungle.aws,"182,136,212",island,oceanjungle,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsTripleArchJungle.aws,"162,138,128",island,oceanjungle,false,,mocreatures primitivemobs thesummoner vampirism,mocreatures primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsUndeadCryptRuin.aws,"36,84,36",island,oceanrocky,false,,betteranimalsplus dungeonmobs iceandfire,betteranimalsplus dungeonmobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsUndeadIsleOfDoktorDeath.aws,"151,118,153",island,oceanplains,false,ebwizardry rustic,betteranimalsplus grimoireofgaia iceandfire mocreatures mod_lavacow vampirism zawa,betteranimalsplus ebwizardry mocreatures mod_lavacow vampirism zawa
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsUndeadShipwreck.aws,"144,95,164",island,oceanjungle,false,,ebwizardry iceandfire mocreatures primitivemobs vampirism,ebwizardry mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsVolcanoBarren.aws,"143,124,134",island,oceanrocky,false,,primitivemobs thesummoner,primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsVolcanoCavernTrolls.aws,"151,91,155",island,oceanrocky,false,ebwizardry rustic,primitivemobs thesummoner,ebwizardry primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsVolcanoCoalFires.aws,"199,105,212",island,oceanbirchforest,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsVolcanoNoMobsPlains.aws,"151,57,155",island,oceanplains,false,rustic,,
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsVyncanSettlement.aws,"281,101,204",island,oceancastaway,false,eplus,ebwizardry mocreatures primitivemobs thesummoner,ebwizardry eplus mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsWaterfallUndead.aws,"83,97,97",island,oceanrocky,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanIslands/IslandsWhereHasAllTheRumGone.aws,"107,71,122",island,oceancastaway,false,,mocreatures primitivemobs vampirism,mocreatures primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/DeepOnesSinkingShip.aws,"113,89,35",island,oceanrocky,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/DwarfSmallIronClad.aws,"15,18,51",water,oceancold,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/EmpireCoastalTraderBoat.aws,"36,19,17",water,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/EmpireCoastalTradingShip.aws,"36,20,16",water,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/EmpireColonyArk.aws,"55,36,33",water,empirecoastal,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/EmpireFishingBoat.aws,"34,21,20",water,empirecoastal,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/FloatingSharkoTrapShipwreck.aws,"36,11,30",water,generic,false,,grimoireofgaia,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/FloatingWreckageNoMobs.aws,"34,9,27",water,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/FloatingZombieTrapShipwreck.aws,"36,11,30",water,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/NorskaRaidingShipFrozen.aws,"27,63,58",water,oceancold,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/ReiksgardManOfWarShip.aws,"33,81,127",water,oceanplains,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/WitchRaft.aws,"14,32,21",water,generic,false,,,
+MohawkyPackTweaked1.12.2V75/normal/OceanShips/XoltecSunsetFleet.aws,"62,22,48",water,oceansavanna,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsDesert/DesertSkeletonBeastGiantBaboon.aws,"34,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinedCitySwampVariant.aws,"129,46,178",ground,ruin,false,,dungeonmobs mocreatures primitivemobs,dungeonmobs mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinedTownLarge.aws,"60,17,70",ground,ruin,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinedTownSwampAndBeachLarge.aws,"59,61,67",ground,ruin,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinedTownZombieVillagers.aws,"60,45,70",ground,beachruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinsCathedralHuge.aws,"83,61,41",ground,ruin,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/RuinsInSwampMedium.aws,"62,38,35",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/SwampTempleVanillaMobs.aws,"23,30,23",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/SwampZombieRuin1Vanilla.aws,"17,30,13",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/SwampZombieRuin2Vanilla.aws,"7,24,8",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsSwamps/SwampZombieRuin3Vanilla.aws,"8,26,11",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsWithMobs/HirschgeistCircleSpruce.aws,"56,21,56",ground,ruins,false,ebwizardry,betteranimalsplus,betteranimalsplus ebwizardry
+MohawkyPackTweaked1.12.2V75/normal/RuinsWithMobs/RuinedCyclopeanCityBeach.aws,"172,59,163",ground,beachruins,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/RuinsWithMobs/RuinedVillageLargeGenericwithMobs.aws,"47,39,39",ground,ruins,false,,,
+MohawkyPackTweaked1.12.2V75/normal/RuinsWithMobs/SmallStoneCircle.aws,"13,7,13",ground,ruins,false,,mocreatures twilightforest,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship1Small.aws,"19,21,28",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship2Small.aws,"25,12,23",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship3Small.aws,"41,28,21",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship4Small.aws,"27,27,40",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship5Small.aws,"30,32,38",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship6Small.aws,"37,33,36",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/Airship9Medium.aws,"42,27,19",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalAirships/AirshipFlightTowerSmall.aws,"24,41,14",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BallloonSmallBlueWhite.aws,"17,55,18",ground,,true,,primitivemobs twilightforest,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonGondolaRed.aws,"25,81,25",ground,,true,,mocreatures mod_lavacow primitivemobs thesummoner,mocreatures mod_lavacow primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonLargeRed.aws,"68,83,58",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonLargeWhite.aws,"45,85,36",ground,,true,,mod_lavacow primitivemobs thesummoner vampirism,mod_lavacow primitivemobs thesummoner vampirism
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonMediumBrownWhite.aws,"30,78,29",ground,,true,,grimoireofgaia mocreatures primitivemobs thesummoner twilightforest,mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonMediumRedWhite.aws,"34,78,37",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonSmallMulticoloured.aws,"13,62,13",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonSmallYellowBlack.aws,"13,70,13",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonStationLarge.aws,"71,36,74",ground,,true,,primitivemobs vampirism,primitivemobs vampirism
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonStationSmallDesert.aws,"14,29,14",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBalloons/BalloonStationSmallOakWood.aws,"18,32,21",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/Aqueduct33blocks.aws,"7,36,33",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/Bridge16spanLong.aws,"4,6,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/Bridge35spanLong.aws,"5,11,35",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeChasmFoot54blockspan.aws,"4,27,54",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireCoveredChasm83blockspan.aws,"9,51,83",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireFortified50blockspan.aws,"9,23,50",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireLarge43Blockspan.aws,"9,25,43",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireMedium29blockspan.aws,"5,19,29",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireMediumFoot33Blockspan.aws,"6,20,33",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeEmpireSmall16blockspan.aws,"4,10,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeFortifiedCentralKeep128blockspan.aws,"27,51,128",ground,,true,,grimoireofgaia mocreatures primitivemobs twilightforest,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeMajestic122spanLong.aws,"22,59,122",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeNogg59blockspan.aws,"13,16,59",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeNorska31blockspan.aws,"5,20,31",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeOfStatues.aws,"7,38,96",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeTwoTowersChasm157blockspan.aws,"17,88,157",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalBridges/BridgeWithTownOnIt207blockspan.aws,"25,66,208",ground,,true,,grimoireofgaia mocreatures mod_lavacow primitivemobs twilightforest,mocreatures mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble1X16X16.aws,"16,1,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble2X16X16.aws,"16,2,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble3X16X16.aws,"16,3,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble4X16X16.aws,"16,4,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble5X16X16.aws,"16,5,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillCobble6X16X16.aws,"16,6,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt1X16X16.aws,"16,1,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt2X16X16.aws,"16,2,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt3X16X16.aws,"16,3,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt4X16X16.aws,"16,4,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt5X16X16.aws,"16,5,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalGroundFills/FillDirt6X16X16.aws,"16,6,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildBlacksmiths.aws,"26,29,21",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildChurchLarge.aws,"41,35,30",ground,,true,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildClocktowerTownHall.aws,"43,80,47",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildCrane.aws,"16,12,8",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFarmAnimalBarn.aws,"27,14,24",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFarmHouse.aws,"20,14,19",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFarmSimpleWatchtower.aws,"8,13,9",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFarmStables.aws,"15,8,21",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFarmWaterWheelMill.aws,"25,19,15",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFieldMixedMedium.aws,"17,4,13",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFieldMixedSmall.aws,"13,5,11",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildFieldSugarCane.aws,"17,5,20",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildGrainStore.aws,"21,18,15",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildHouseMedium1.aws,"21,24,16",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildHouseMedium2.aws,"23,26,23",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildHouseSmall1.aws,"19,20,11",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildHouseSmall2.aws,"21,24,18",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildLargeTownHall.aws,"56,91,42",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildManorCastle.aws,"57,47,57",ground,,true,,familiarfauna,familiarfauna
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildManufactory1.aws,"31,32,30",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildManufactory2.aws,"34,32,26",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildManufactory3.aws,"28,35,20",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildManufactory4.aws,"33,40,27",ground,,true,,mocreatures primitivemobs thesummoner,mocreatures primitivemobs thesummoner
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildSpecialCastlePepperfly.aws,"71,76,71",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildStoreBarn.aws,"19,15,19",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTavern.aws,"25,25,30",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownCakeShop.aws,"18,19,21",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownCourtsAndPrison.aws,"41,47,41",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownInn.aws,"24,20,20",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownLampMaker.aws,"28,22,20",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownLibrary.aws,"26,23,29",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownManufactory.aws,"20,14,23",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownMetalWorker.aws,"22,22,22",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownPottery.aws,"19,21,23",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownSawmill.aws,"21,14,17",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildTownWell.aws,"13,19,13",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWalledTownSmall.aws,"108,40,105",ground,,true,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWatchTowerLarge.aws,"18,42,17",ground,,true,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWatchtowerSmall.aws,"20,32,17",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWaterMillManufactory.aws,"38,31,32",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWell.aws,"12,15,12",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/normal/SurvivalStructures/SurvivalBuildWindmill.aws,"18,32,18",ground,,true,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireCityGen2MarketStalls.aws,"14,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireCityGen3MarketStalls.aws,"28,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireCityGen4MarketStalls.aws,"23,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireCityGenStoreHut1.aws,"6,8,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireCityGenStoreHut2.aws,"6,8,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenHenCoup.aws,"8,7,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenLampPost.aws,"3,8,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenPigPen.aws,"5,4,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenPigsty.aws,"7,6,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenStables.aws,"9,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Empire/EmpireTownGenWorkShed.aws,"8,7,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/GuildTownGenFreelancerCamp.aws,"29,17,34",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/SarkonidTownGenWaystone.aws,"13,23,13",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenBirchTreeLarge1.aws,"17,23,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenBirchTreeMedium1.aws,"11,14,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenBirchTreeSmall1.aws,"7,14,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenBirchTreeTallThin.aws,"9,27,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenBirchTreeVillagePond.aws,"18,27,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeLarge1.aws,"21,27,21",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeLarge2.aws,"13,29,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeMedium1.aws,"10,15,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeMedium2.aws,"14,24,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeSmall1.aws,"7,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeSmall2.aws,"11,20,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenOakTreeVillagePond.aws,"21,22,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceLarge1.aws,"11,22,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceLarge2.aws,"7,20,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceLarge3.aws,"15,30,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceMedium1.aws,"11,22,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceSmall1.aws,"9,13,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceSmall2.aws,"8,15,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/TownGenSpruceVillagePond.aws,"16,22,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/WaypointShrineCity.aws,"17,20,19",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/WaypointShrineTown.aws,"9,15,9",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/WaystonesShrineDesertCity.aws,"17,20,19",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Generic/WaystonesShrineDesertTown.aws,"9,15,9",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Nogg/NoggTownGenHenHouse.aws,"8,7,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Nogg/NoggTownGenLampPost.aws,"3,8,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Nogg/NoggTownGenPigPen.aws,"7,6,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Nogg/NoggTownGenStables.aws,"9,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Nogg/NoggTownGenWorkShed.aws,"8,7,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenHenHouse.aws,"8,7,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenLamppost.aws,"3,9,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenPigPen.aws,"10,6,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenStables.aws,"9,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenWoodpile.aws,"15,4,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Norska/NorskaTownGenWorkshed.aws,"9,7,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillCacti.aws,"3,8,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillChickenPen.aws,"7,7,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillCowPen.aws,"7,8,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillField1.aws,"9,8,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillField2.aws,"9,8,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillField3.aws,"9,8,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillField4RUSTIC.aws,"13,8,11",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillField5RUSTIC.aws,"11,8,18",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillHayShack.aws,"5,8,4",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLampPost1.aws,"3,10,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLampPost2.aws,"3,10,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLlama1Parking.aws,"7,10,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLlama2Parking1.aws,"10,10,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLlama2Parking2.aws,"7,10,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillLlama3Parking.aws,"12,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillPalmTree.aws,"7,14,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillPalmTree2.aws,"7,14,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillPicNic.aws,"7,9,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillPigPen.aws,"7,8,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillWaterTank1.aws,"6,10,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillWaterTank2.aws,"5,10,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillWell.aws,"6,9,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenFillWorkShed.aws,"9,9,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Sarkonid/SarkonidTownGenLamp.aws,"1,5,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFill1.aws,"1,1,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFill2.aws,"1,1,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFill3.aws,"1,1,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillFountain1.aws,"7,7,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillFountain1Filled.aws,"7,8,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillFountain2.aws,"9,9,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillFountain2Filled.aws,"9,10,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillSkull1.aws,"1,3,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillSkull2.aws,"1,2,1",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillTree1.aws,"5,10,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillTree2.aws,"7,11,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillTree3.aws,"6,12,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillTree4.aws,"6,13,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/cosmetic/Undead/UndeadCemetaryFillTree5.aws,"9,17,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenArtisansHouse1.aws,"15,22,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenArtisansHouse2.aws,"17,21,17",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenArtisansHouse3.aws,"17,20,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenHousing1.aws,"23,21,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenHousing2.aws,"30,24,31",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenHousing3.aws,"25,21,16",ground,,false,,twilightforest,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenHousing4.aws,"23,24,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenPoorHouse1.aws,"20,16,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenPoorHouse2.aws,"12,16,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenPoorHouse3.aws,"13,14,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireCityGenPoorHouse4.aws,"15,11,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireGityGenHousing5.aws,"32,26,29",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse1.aws,"16,15,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse2.aws,"12,11,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse3.aws,"14,15,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse4.aws,"13,13,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse5.aws,"10,11,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse6.aws,"18,15,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Empire/EmpireTownGenHouse7.aws,"25,14,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenBakery.aws,"16,15,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenForge.aws,"12,13,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse1.aws,"16,19,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse10.aws,"17,15,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse11.aws,"14,15,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse12.aws,"10,15,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse13.aws,"8,11,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse2.aws,"14,14,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse3.aws,"16,18,17",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse4.aws,"19,14,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse5.aws,"19,20,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse6.aws,"16,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse7.aws,"9,12,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse8.aws,"14,15,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenHouse9.aws,"17,15,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NoggTownGenRestaurant.aws,"16,14,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerFountain.aws,"7,11,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerStable1.aws,"8,12,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerStable2.aws,"11,12,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerStable3.aws,"14,12,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerWarehouseClosed1.aws,"11,15,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerWarehouseClosed2.aws,"11,14,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerWarehouseOpen1.aws,"11,14,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerWarehouseOpen2.aws,"11,13,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Nogg/NorskaTownGenFillerWashHouse.aws,"7,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHouse1.aws,"14,17,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHouse2.aws,"11,55,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHouse3.aws,"15,14,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHovel1.aws,"7,10,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHovel2.aws,"12,11,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHovel3.aws,"17,11,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Norska/NorskaTownGenHovel4.aws,"14,9,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenGuardTower.aws,"10,19,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse1.aws,"9,11,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse10.aws,"16,19,28",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse11.aws,"9,14,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse12.aws,"15,14,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse13.aws,"20,20,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse14.aws,"9,10,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse15.aws,"16,14,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse2.aws,"15,21,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse3.aws,"22,18,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse4.aws,"17,14,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse5.aws,"9,10,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse6.aws,"6,11,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse7.aws,"21,21,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse8.aws,"9,21,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenHouse9.aws,"16,15,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Sarkonid/SarkonidTownGenMiniChurch.aws,"25,18,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgrave1.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgrave2.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgrave3.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgrave4.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveLV1.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveLV2.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveLV3.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveLV4.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveMV1.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveMV2.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveMV3.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryAWgraveMV4.aws,"3,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave1.aws,"6,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave2.aws,"6,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave3.aws,"6,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave4.aws,"6,10,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave5.aws,"6,9,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGrave6.aws,"7,10,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge1.aws,"7,10,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge2.aws,"7,12,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge3.aws,"7,10,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge4.aws,"7,11,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge5.aws,"7,14,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge6.aws,"7,12,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryFamilyGraveLarge7.aws,"7,13,10",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground1.aws,"5,8,6",ground,,false,betteranimalsplus,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground2.aws,"5,8,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground3.aws,"5,8,6",ground,,false,betteranimalsplus rustic,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground4.aws,"5,8,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground5.aws,"5,8,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground6.aws,"6,8,5",ground,,false,betteranimalsplus,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryGraveUnderground7.aws,"5,8,6",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum1.aws,"8,10,12",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum2.aws,"8,10,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum3.aws,"10,11,12",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum4.aws,"7,12,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum5.aws,"11,16,12",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetaryMausoleum6.aws,"10,13,11",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave1.aws,"3,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave10.aws,"4,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave11.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave12.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave13.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave14.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave15.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave16.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave17.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave18.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave19.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave2.aws,"3,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave20.aws,"5,7,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave3.aws,"3,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave4.aws,"3,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave5.aws,"3,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave6.aws,"5,7,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave7.aws,"3,8,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave8.aws,"3,8,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/house/Undead/UndeadCemetarySimpleGrave9.aws,"4,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenArkwrightsManufactory.aws,"25,17,28",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenBakeryAndRestaurant.aws,"19,20,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenCathederal.aws,"31,50,50",ground,,false,xreliquary,,xreliquary
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenCheekyMonkeyTavern.aws,"24,23,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenCitySquare.aws,"42,31,43",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenDuellingArena.aws,"43,39,43",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenGovernorsHall.aws,"41,41,45",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenHousingAndShrine.aws,"36,25,32",ground,,false,rustic xreliquary,,xreliquary
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenImperalFlameShrine.aws,"23,33,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenIretonsIronworks.aws,"17,15,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenManufactory1.aws,"33,19,21",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenMarketAndHousing.aws,"41,22,37",ground,,false,rustic,astikorcarts grimoireofgaia,astikorcarts
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenMarketSquareLarge.aws,"38,14,33",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenMarketSquareNew.aws,"28,13,23",ground,,false,,thesummoner,thesummoner
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenPrison.aws,"19,44,33",ground,,false,,twilightforest,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenSacredFlameShrine.aws,"23,33,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenShopsBookBlock.aws,"39,27,21",ground,,false,,iceandfire,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenTheFountainInn.aws,"43,19,28",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWandasWorkshop.aws,"36,23,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWatchCommanderTower.aws,"13,42,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWizardsTower1.aws,"19,105,23",ground,,false,ebwizardry eplus xreliquary,mod_lavacow primitivemobs,ebwizardry eplus mod_lavacow primitivemobs xreliquary
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWizardsTower2.aws,"22,131,28",ground,,false,ebwizardry eplus,ebwizardry mocreatures primitivemobs twilightforest,ebwizardry eplus mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWizardsTower3.aws,"27,126,35",ground,,false,ebwizardry eplus rustic,dungeonmobs ebwizardry mowziesmobs primitivemobs,dungeonmobs ebwizardry eplus mowziesmobs primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireCityGenWizardsTowerSmall.aws,"19,74,19",ground,,false,ebwizardry eplus,,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenArchbishopsChurch.aws,"32,44,40",ground,,false,,dungeonmobs gravestone-extended primitivemobs,dungeonmobs gravestone-extended primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBallistaeTower.aws,"11,20,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBarn.aws,"22,31,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBishopsChurch.aws,"40,36,27",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBlacksmithLarge.aws,"15,19,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBlacksmithSmall.aws,"14,11,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBorderTower.aws,"19,31,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenBurghurTower.aws,"13,42,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenCharcoalBurnersOak.aws,"23,30,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenCharcoalBurnersSpruce.aws,"23,27,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenChurchOutraged.aws,"23,23,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenCowBarn.aws,"20,11,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenCowField.aws,"20,22,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmChickenLarge.aws,"39,31,21",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmChickenMedium.aws,"24,30,28",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmChickenSmall.aws,"12,30,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmCowsSmall.aws,"15,40,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmLarge.aws,"39,31,29",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmMelon.aws,"16,23,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmPeasantMedium.aws,"22,21,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmPeasantSmall.aws,"20,28,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmPigLarge.aws,"23,35,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmPigSmall.aws,"14,36,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmSheepLarge.aws,"40,38,33",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmSheepSmall.aws,"19,34,29",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmSugarCane.aws,"34,26,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmWheatLarge.aws,"24,27,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenFarmWheatPeasantSmall.aws,"18,22,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenGamekeepersHut.aws,"7,14,8",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenLibrary.aws,"11,13,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenLumberjack.aws,"23,15,21",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMarketSquare.aws,"38,14,33",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMelonField.aws,"13,22,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMillNewFangled.aws,"19,49,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMillTraditional.aws,"27,43,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMine.aws,"21,54,33",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMixedFieldLarge.aws,"29,26,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMixedFieldMedium.aws,"17,31,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenMixedFieldSmall.aws,"13,31,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenRandyRabbitTavern.aws,"32,25,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenRoadsideShrine.aws,"9,10,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenStockBarn.aws,"17,13,22",ground,,false,,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenStoneMason.aws,"18,12,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenSugarCaneField.aws,"17,36,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenTavernSlaughteredLamb.aws,"19,34,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenTavernTravellersRest.aws,"19,33,35",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenTollGateTower.aws,"23,30,35",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenTownHall.aws,"24,19,28",ground,,false,,mocreatures primitivemobs,mocreatures primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenTravellingKnightTent.aws,"23,15,17",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWatchPrison.aws,"15,24,19",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWatchStation.aws,"34,24,27",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWatchTower.aws,"11,19,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWell.aws,"10,48,10",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWheatFieldLarge.aws,"17,22,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Empire/EmpireTownGenWheatFieldSmall.aws,"17,23,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenAppleOrchardRustic.aws,"16,13,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenArborist.aws,"46,37,39",ground,,false,ebwizardry simplytea,,ebwizardry simplytea
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenBlacksmithAndStables.aws,"31,17,32",ground,,false,ebwizardry,,ebwizardry
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenCharcoalBurner.aws,"23,16,39",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenChurchLarge.aws,"44,49,64",ground,,false,ebwizardry,mod_lavacow primitivemobs,ebwizardry mod_lavacow primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenChurchSmall.aws,"42,31,30",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenClockTower.aws,"23,58,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenCourtMagiciansHouse.aws,"32,37,23",ground,,false,ebwizardry eplus,ebwizardry,ebwizardry eplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenForge2.aws,"12,13,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenGuardTowerSmall.aws,"16,22,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenHealthCare.aws,"20,18,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenHorseTrader.aws,"19,20,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenInn.aws,"21,15,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenInnTheMuckyDuck.aws,"37,30,36",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenLargeFieldWheat.aws,"17,4,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenLumberjacks.aws,"40,19,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenMarketPlace.aws,"16,9,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenMediumFieldMixed.aws,"17,4,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenMediumFieldWheat.aws,"17,5,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenMuckyDuckInn.aws,"37,30,36",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenMythBusters.aws,"29,20,28",ground,,false,,astikorcarts,astikorcarts
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenRoyalBank.aws,"26,38,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenShopGemsBOP.aws,"21,14,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenSmallFieldMixed.aws,"13,5,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenSmingolLargeInvasionForce.aws,"21,6,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenTavern.aws,"20,24,21",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenThreeLittlePigs.aws,"17,14,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenTrottersTradingEmporium.aws,"27,17,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenUnseenUniversity.aws,"31,44,34",ground,,false,,ebwizardry explorercraft,ebwizardry explorercraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWatchtower.aws,"15,38,15",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWatchtowerSmall.aws,"16,43,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWatermill.aws,"20,21,23",ground,,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWeaponDealer.aws,"19,21,26",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWellSquare.aws,"23,14,23",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Nogg/NoggTownGenWindmill.aws,"31,33,26",ground,,false,rustic,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmApples_rustic.aws,"25,16,34",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmBarley_biomesoplenty.aws,"23,12,15",ground,,false,biomesoplenty rustic,,biomesoplenty
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmBarley_harvestcraft.aws,"23,13,14",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmBeans_harvestcraft.aws,"26,14,17",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmCabbages_harvestcraft.aws,"28,16,20",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmChicken.aws,"22,16,17",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmCow.aws,"16,14,28",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmGoat_betteranimalsplus.aws,"27,16,20",ground,,false,rustic,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmGoose.aws,"19,15,27",ground,,false,rustic,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmGoose_betteranimalsplus.aws,"19,15,27",ground,,false,rustic,betteranimalsplus,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmHorse.aws,"36,16,22",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmOats_harvestcraft.aws,"27,14,14",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmOnions_harvestcraft.aws,"15,15,26",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmPeas_harvestcraft.aws,"26,16,22",ground,,false,harvestcraft rustic,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmPig.aws,"16,14,26",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmRye_harvestcraft.aws,"11,11,24",ground,,false,harvestcraft,,harvestcraft
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaFarmSheep.aws,"17,14,26",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenAdventurersHouse.aws,"22,28,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBarn.aws,"15,16,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBeaconTower.aws,"14,27,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBerserkerTraining.aws,"13,14,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBlacksmithsMedium.aws,"17,15,14",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBlacksmithsSmall.aws,"9,14,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBloodJarlsHouse.aws,"17,22,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenBreweryAleEstriudeRustic.aws,"26,21,19",ground,,false,betteranimalsplus rustic,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCouncilHouse.aws,"19,18,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanBoat.aws,"31,16,19",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanCarpenterSpruce.aws,"25,14,15",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanGlassWorker.aws,"22,17,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanJewel.aws,"26,14,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanPottery.aws,"13,15,27",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenCraftsmanTanneryZawa.aws,"26,15,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenFeastingHall.aws,"20,12,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenFieldLarge.aws,"9,5,13",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenFieldSmall.aws,"9,5,7",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenGrainStore.aws,"14,23,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenGuardTower.aws,"15,39,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenLumberjackLarge.aws,"22,16,22",ground,,false,,mocreatures,mocreatures
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenLumberjackSmall.aws,"18,14,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMageTower.aws,"11,34,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMainWaystone.aws,"11,19,11",ground,,false,waystones,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMarketChipsAndDrinks.aws,"14,11,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMarketPlace.aws,"17,9,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMarketStalls1.aws,"38,6,11",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMarketStalls2.aws,"36,6,10",ground,,false,eplus,,eplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMarketTavern.aws,"15,13,15",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMeetingHall.aws,"20,28,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenMine.aws,"14,54,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenPeasantFarmTiny.aws,"9,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenStoneTrader.aws,"15,15,12",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenTavernBaldursBladdered.aws,"15,20,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenTavernWodinsRest.aws,"28,15,20",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Norska/NorskaTownGenWarriorsTraining.aws,"13,14,18",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Sarkonid/SarkonidTownGenBarracks.aws,"24,24,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Sarkonid/SarkonidTownGenInn.aws,"26,17,33",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Sarkonid/SarkonidTownGenMainChurch.aws,"24,31,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Sarkonid/SarkonidTownGenMainOasis.aws,"15,17,22",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Sarkonid/SarkonidTownGenMarketSquare.aws,"24,16,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetaryCatacombsMain.aws,"24,28,30",ground,,false,betteranimalsplus,,betteranimalsplus
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetaryChapelMain.aws,"18,30,18",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetaryGOGBoneKnightTower.aws,"16,37,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetaryGargoyleTower.aws,"9,27,9",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetarySFXTower.aws,"13,55,16",ground,,false,,primitivemobs,primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetarySkeletonFountain.aws,"25,27,13",ground,,false,ebwizardry,primitivemobs,ebwizardry primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetarySmallCatacombsMain.aws,"11,21,13",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetarySpireTower.aws,"6,38,6",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemetaryStatueLordMortis.aws,"10,24,7",ground,,false,,mowziesmobs,mowziesmobs
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemeteryMausoleum.aws,"32,24,32",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/town structures/Undead/UndeadCemeteryMausoleum2.aws,"32,15,32",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/unique/Empire/EmpireTownGenBaronsCastle.aws,"39,65,42",ground,,false,eplus,dungeonmobs reptilemod,dungeonmobs eplus reptilemod
+MohawkyPackTweaked1.12.2V75/towns/unique/Empire/EmpireTownGenCountsCastle.aws,"43,40,39",ground,,false,ebwizardry eplus,ebwizardry grimoireofgaia reptilemod,ebwizardry eplus reptilemod
+MohawkyPackTweaked1.12.2V75/towns/unique/Empire/EmpireTownGenLordsCastle.aws,"33,40,37",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/unique/Empire/EmpireTownGenMarquisCastle.aws,"31,42,31",ground,,false,,dungeonmobs reptilemod,dungeonmobs reptilemod
+MohawkyPackTweaked1.12.2V75/towns/unique/Nogg/NoggTownGenMarketSquare.aws,"28,18,27",ground,,false,,astikorcarts grimoireofgaia primitivemobs,astikorcarts primitivemobs
+MohawkyPackTweaked1.12.2V75/towns/unique/Nogg/NoggTownGenTownHall.aws,"31,62,21",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/unique/Norska/NorskaTownGenThingMeetingPlace.aws,"19,27,25",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/unique/Sarkonid/SarkonidTownGenTownHall.aws,"24,29,24",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/unique/Undead/UndeadCemetaryChurchMain.aws,"17,47,17",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallBallistaeWall.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallBallistaeWallTower.aws,"16,31,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallCatapultWall.aws,"16,19,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallCornerTower.aws,"16,31,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallLeftGate.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallLeftGateTower.aws,"16,47,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallMainGate.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallOrdinaryWall.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallOrdinaryWallTower.aws,"16,28,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallRightGate.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Empire Walls/EmpireCityWallRightGateTower.aws,"16,47,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsBallistaeWall.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsCorner.aws,"16,16,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsGate.aws,"16,17,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsHornTowerWall.aws,"16,20,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsLGate.aws,"16,17,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsLeftGateTower.aws,"16,17,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsRGate.aws,"16,17,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsRightGateTower.aws,"16,17,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsStairsSection.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsStraightSection.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Nogg Walls/NoggCityWallsSupplySection.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallCorner.aws,"16,22,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallGate.aws,"16,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallGate_L.aws,"16,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallGate_R.aws,"16,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallStraight.aws,"16,13,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Norska Walls/NorskaTownWallTower.aws,"16,22,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallCorner.aws,"16,25,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallGate.aws,"16,16,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallGateL.aws,"16,16,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallGateR.aws,"16,16,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallStairs.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallStraight.aws,"16,12,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Sarkonid Walls/SarkonidGenTownWallTower.aws,"16,25,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallCorner.aws,"16,10,16",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallGate.aws,"16,10,8",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallGateL.aws,"16,10,8",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallGateR.aws,"16,10,8",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallStraight.aws,"16,10,8",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/Undead Walls/UndeadCemetaryWallStraightBroke.aws,"16,10,8",ground,,false,rustic,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_bandit_corner.aws,"16,6,16",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_bandit_gate.aws,"16,7,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_bandit_lgate.aws,"16,7,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_bandit_rgate.aws,"16,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_bandit_straight.aws,"16,6,3",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_cobble_corner.aws,"17,12,17",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_cobble_gate.aws,"16,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_cobble_lgate.aws,"16,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_cobble_rgate.aws,"16,7,5",ground,,false,,,
+MohawkyPackTweaked1.12.2V75/towns/wall/old/wall_cobble_straight.aws,"16,7,5",ground,,false,,,

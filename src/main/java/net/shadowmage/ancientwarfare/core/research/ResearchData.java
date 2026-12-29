@@ -1,408 +1,150 @@
 package net.shadowmage.ancientwarfare.core.research;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTBase;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NBTTagString;
-import net.minecraft.util.StringUtils;
-import net.minecraft.world.storage.WorldSavedData;
-import net.minecraftforge.common.util.Constants;
-import net.shadowmage.ancientwarfare.core.datafixes.ResearchEntryIdNameFixer;
-import net.shadowmage.ancientwarfare.core.registry.ResearchRegistry;
-import net.shadowmage.ancientwarfare.core.util.StreamUtils;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
+import net.shadowmage.ancientwarfare.core.network.AWNetwork;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import javax.annotation.Nullable;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.Map;
+import java.util.UUID;
 
-public class ResearchData extends WorldSavedData {
+/** Research of every player in the save, stored with the Overworld and keyed by player UUID. */
+public class ResearchData extends SavedData {
+	private static final String FILE = "ancientwarfare_research";
+	private static final int VERSION = 1;
+	private final Map<UUID, ResearchEntry> entries = new HashMap<>();
 
-	private HashMap<String, ResearchEntry> playerResearchEntries = new HashMap<>();
-
-	public ResearchData(String par1Str) {
-		super(par1Str);
+	public static ResearchData get(MinecraftServer server) {
+		return server.overworld().getDataStorage().computeIfAbsent(ResearchData::load, ResearchData::new, FILE);
 	}
 
-	public void onPlayerLogin(EntityPlayer player) {
-		if (!playerResearchEntries.containsKey(player.getName())) {
-			playerResearchEntries.put(player.getName(), new ResearchEntry());
-			this.markDirty();
+	public static ResearchData load(CompoundTag tag) {
+		if (tag.getInt("version") > VERSION) {
+			throw new IllegalStateException("Research data was saved by a newer version of Ancient Warfare 2");
 		}
-	}
-
-	@Override
-	public void readFromNBT(NBTTagCompound tag) {
-		playerResearchEntries.clear();
-
-		NBTTagList entryList = tag.getTagList("entryList", Constants.NBT.TAG_COMPOUND);
-
-		ResearchEntry entry;
-		NBTTagCompound entryTag;
-		String name;
-		for (int i = 0; i < entryList.tagCount(); i++) {
-			entry = new ResearchEntry();
-			entryTag = entryList.getCompoundTagAt(i);
-			name = entryTag.getString("playerName");
-			entry.readFromNBT(entryTag);
-			playerResearchEntries.put(name, entry);
+		ResearchData data = new ResearchData();
+		for (Tag t : tag.getList("researchers", Tag.TAG_COMPOUND)) {
+			CompoundTag entry = (CompoundTag) t;
+			if (entry.hasUUID("id")) {
+				data.entries.put(entry.getUUID("id"), ResearchEntry.load(entry));
+			}
 		}
+		return data;
 	}
 
 	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound tag) {
-		NBTTagList entryList = new NBTTagList();
-		ResearchEntry entry;
-
-		NBTTagCompound entryTag;
-		for (String name : this.playerResearchEntries.keySet()) {
-			entry = this.playerResearchEntries.get(name);
-			entryTag = new NBTTagCompound();
-			entryTag.setString("playerName", name);
-			entry.writeToNBT(entryTag);
-			entryList.appendTag(entryTag);
-		}
-		tag.setTag("entryList", entryList);
+	public CompoundTag save(CompoundTag tag) {
+		tag.putInt("version", VERSION);
+		ListTag list = new ListTag();
+		entries.forEach((id, entry) -> {
+			CompoundTag t = entry.save();
+			t.putUUID("id", id);
+			list.add(t);
+		});
+		tag.put("researchers", list);
 		return tag;
 	}
 
-	public void removeResearchFrom(String playerName, String research) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).removeResearch(research);
-			markDirty();
+	public ResearchEntry entry(UUID id) {
+		return entries.computeIfAbsent(id, k -> new ResearchEntry());
+	}
+
+	public void updateName(UUID id, String name) {
+		if (!entry(id).name().equals(name)) {
+			entry(id).setName(name);
+			setDirty();
 		}
 	}
 
-	public void clearResearchFor(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).clearResearch();
-			markDirty();
-		}
+	/** The single server-side gate for recipes. Unknown researcher means locked. */
+	public static boolean isUnlocked(MinecraftServer server, @Nullable UUID researcher, ResourceLocation goal) {
+		return !AWCoreConfig.researchEnabled() || researcher != null && get(server).entry(researcher).completed().contains(goal);
 	}
 
-	public void fillResearchFor(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).fillResearch();
-			markDirty();
-		}
-	}
-
-	public Set<String> getResearchableGoals(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			ResearchEntry entry = playerResearchEntries.get(playerName);
-			return getResearchableGoalsFor(entry);
-		}
-		return Collections.emptySet();
-	}
-
-	private static Set<String> getResearchableGoalsFor(ResearchEntry researchEntry) {
-		Set<String> totalKnowledge = new HashSet<>();
-		totalKnowledge.addAll(researchEntry.getCompletedResearch());
-		totalKnowledge.addAll(researchEntry.getQueuedResearch());
-		Optional<String> inProgress = researchEntry.getCurrentResearch();
-		inProgress.ifPresent(totalKnowledge::add);
-		Set<String> researchableGoals = new HashSet<>();
-		for (ResearchGoal goal : ResearchRegistry.getAllResearchGoals()) {
-			if (totalKnowledge.contains(goal.getName())) {
-				continue;
-			}
-
-			if (goal.canResearch(totalKnowledge)) {
-				researchableGoals.add(goal.getName());
-			}
-		}
-		return researchableGoals;
-	}
-
-	public Set<String> getResearchFor(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			return playerResearchEntries.get(playerName).getCompletedResearch();
-		}
-		return Collections.emptySet();
-	}
-
-	public void addResearchTo(String playerName, String research) {
-		if (!playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.put(playerName, new ResearchEntry());
-		}
-		this.playerResearchEntries.get(playerName).addResearch(research);
-		markDirty();
-	}
-
-	public boolean hasPlayerCompletedResearch(String playerName, String research) {
-		return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName).knowsResearch(research);
-	}
-
-	public Optional<String> getInProgressResearch(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			return playerResearchEntries.get(playerName).getCurrentResearch();
-		}
-		return Optional.empty();
-	}
-
-	public int getResearchProgress(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			return playerResearchEntries.get(playerName).getResearchProgress();
-		}
-		return 0;
-	}
-
-	public void startResearch(String playerName, String goal) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).startResearch(goal);
-			markDirty();
-		}
-	}
-
-	public void finishResearch(String playerName, String goal) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).finishResearch(goal);
-			markDirty();
-		}
-	}
-
-	public void setCurrentResearchProgress(String playerName, int progress) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).setResearchProgress(progress);
-			markDirty();
-		}
-	}
-
-	public void addQueuedResearch(String playerName, String goal) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).addQueuedResearch(goal);
-			markDirty();
-		}
-	}
-
-	public void removeQueuedResearch(String playerName, String goal) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			playerResearchEntries.get(playerName).removeQueuedResearch(goal);
-			markDirty();
-		}
-	}
-
-	public List<String> getQueuedResearch(String playerName) {
-		if (playerResearchEntries.containsKey(playerName)) {
-			return playerResearchEntries.get(playerName).getResearchQueue();
-		}
-		return Collections.emptyList();
-	}
-
-	public boolean addProgress(String playerName, int amount) {
-		boolean ret = false;
-		if (playerResearchEntries.containsKey(playerName)) {
-			ret = playerResearchEntries.get(playerName).addProgress(amount);
-			markDirty();
-		}
-
-		return ret;
-	}
-
-	public boolean hasResearchStarted(String playerName) {
-		return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName).hasResearchStarted();
-	}
-
-	public static final class ResearchEntry {
-		private String currentResearch = null;
-		private int currentProgress = -1;
-		private Set<String> completedResearch = new HashSet<>();
-		private List<String> queuedResearch = new ArrayList<>();
-
-		private boolean knowsResearch(String researchName) {
-			return getCompletedResearch().contains(researchName);
-		}
-
-		public Optional<String> getCurrentResearch() {
-			return Optional.ofNullable(currentResearch);
-		}
-
-		private void resetCurrentResearch() {
-			currentResearch = null;
-		}
-
-		public void setCurrentResearch(String currentResearch) {
-			if (StringUtils.isNullOrEmpty(currentResearch)) {
-				return;
-			}
-			this.currentResearch = currentResearch;
-		}
-
-		public boolean addProgress(int amount) {
-			Optional<String> curResearch = getCurrentResearch();
-			if (curResearch.isPresent()) {
-				currentProgress += amount;
-				if (currentProgress >= ResearchRegistry.getResearch(curResearch.get()).getTotalResearchTime()) {
-					finishResearch(curResearch.get());
-				}
-				return true;
-			}
+	public boolean queue(MinecraftServer server, UUID id, ResourceLocation goal) {
+		ResearchEntry entry = entry(id);
+		if (entry.available(ResearchGoals.all()).stream().noneMatch(g -> g.id().equals(goal))) {
 			return false;
 		}
-
-		public void finishResearch(String researchName) {
-			if (getCurrentResearch().map(r -> r.equals(researchName)).orElse(false)) {
-				getCompletedResearch().add(researchName);
-				currentProgress = -1;
-				resetCurrentResearch();
-			}
-		}
-
-		/*
-		 * should only be called after a goal from the queue has sucessfully been started -- items used/etc
-		 */
-		public void startResearch(String goal) {
-			if (getCurrentResearch().isPresent() || !queuedResearch.contains(goal)) {
-				return;
-			}
-			queuedResearch.remove(goal);
-			setCurrentResearch(goal);
-			currentProgress = 0;
-		}
-
-		public boolean hasResearchStarted() {
-			return currentProgress >= 0 && getCurrentResearch().isPresent();
-		}
-
-		private void setResearchProgress(int progress) {
-			this.currentProgress = progress;
-		}
-
-		private int getResearchProgress() {
-			return currentProgress;
-		}
-
-		private void addResearch(String researchName) {
-			getCompletedResearch().add(researchName);
-			if (queuedResearch.contains(researchName)) {
-				queuedResearch.remove(researchName);
-			}
-			if (getCurrentResearch().map(r -> r.equals(researchName)).orElse(false)) {
-				resetCurrentResearch();
-				currentProgress = -1;
-			}
-		}
-
-		private void removeResearch(String researchName) {
-			this.getCompletedResearch().remove(researchName);
-		}
-
-		private void clearResearch() {
-			getCompletedResearch().clear();
-			currentProgress = -1;
-			resetCurrentResearch();
-			queuedResearch.clear();
-		}
-
-		private void fillResearch() {
-			getCompletedResearch().clear();
-			currentProgress = -1;
-			resetCurrentResearch();
-			queuedResearch.clear();
-			for (ResearchGoal g : ResearchRegistry.getAllResearchGoals()) {
-				getCompletedResearch().add(g.getName());
-			}
-		}
-
-		private void addQueuedResearch(String researchName) {
-			if (!queuedResearch.contains(researchName)) {
-				queuedResearch.add(researchName);
-			}
-		}
-
-		private List<String> getResearchQueue() {
-			return queuedResearch;
-		}
-
-		private void writeToNBT(NBTTagCompound tag) {
-			if (currentResearch != null) {
-				tag.setString("currentResearch", currentResearch);
-			}
-			tag.setInteger("currentProgress", currentProgress);
-			tag.setTag("completedResearch", getCompletedResearch().stream().map(NBTTagString::new).collect(StreamUtils.toNBTTagList));
-			tag.setTag("queuedResearch", queuedResearch.stream().map(NBTTagString::new).collect(StreamUtils.toNBTTagList));
-		}
-
-		private void readFromNBT(NBTTagCompound tag) {
-			NBTTagCompound fixedTag = ResearchEntryIdNameFixer.fix(tag);
-			removeInvalidEntries(fixedTag);
-			if (fixedTag.hasKey("currentResearch")) {
-				currentResearch = fixedTag.getString("currentResearch");
-			}
-			currentProgress = fixedTag.getInteger("currentProgress");
-			fixedTag.getTagList("completedResearch", Constants.NBT.TAG_STRING).forEach(t -> getCompletedResearch().add(((NBTTagString) t).getString()));
-			fixedTag.getTagList("queuedResearch", Constants.NBT.TAG_STRING).forEach(t -> queuedResearch.add(((NBTTagString) t).getString()));
-		}
-
-		private void removeInvalidEntries(NBTTagCompound tag) {
-			if (tag.hasKey("currentResearch") && !ResearchRegistry.researchExists(tag.getString("currentResearch"))) {
-				tag.removeTag("currentResearch");
-			}
-			removeInvalidEntriesFromList(tag, "completedResearch");
-			removeInvalidEntriesFromList(tag, "queuedResearch");
-		}
-
-		private void removeInvalidEntriesFromList(NBTTagCompound tag, String listName) {
-			NBTTagList researchList = tag.getTagList(listName, Constants.NBT.TAG_STRING);
-			Iterator<NBTBase> it = researchList.iterator();
-
-			while (it.hasNext()) {
-				String name = ((NBTTagString)it.next()).getString();
-				if (!ResearchRegistry.researchExists(name)) {
-					it.remove();
-				}
-			}
-			tag.setTag(listName, researchList);
-		}
-
-		private void removeQueuedResearch(String goal) {
-			if (!queuedResearch.contains(goal)) {
-				return;
-			}
-
-			List<String> goalsToValidate = new ArrayList<>();
-
-			Iterator<String> it = queuedResearch.iterator();
-			String exam;
-			boolean found = false;
-			while (it.hasNext() && (exam = it.next()) != null) {
-				if (found) {
-					goalsToValidate.add(exam);
-					it.remove();
-				} else if (exam.equals(goal)) {
-					found = true;
-					it.remove();
-				}
-			}
-
-			Set<String> totalResearch = new HashSet<>();
-			totalResearch.addAll(getCompletedResearch());
-			totalResearch.addAll(queuedResearch);
-			Optional<String> currentResearch = getCurrentResearch();
-			currentResearch.ifPresent(totalResearch::add);
-
-			ResearchGoal g;
-			for (String g1 : goalsToValidate) {
-				g = ResearchRegistry.getResearch(g1);
-				if (g != null && g.canResearch(totalResearch)) {
-					totalResearch.add(g1);
-					queuedResearch.add(g1);
-				}
-			}
-		}
-
-		public Set<String> getCompletedResearch() {
-			return completedResearch;
-		}
-
-		public List<String> getQueuedResearch() {
-			return queuedResearch;
-		}
+		entry.queue().add(goal);
+		changed(server, id);
+		return true;
 	}
 
+	public boolean unqueue(MinecraftServer server, UUID id, ResourceLocation goal) {
+		if (!entry(id).queue().remove(goal)) {
+			return false;
+		}
+		entry(id).pruneQueue(ResearchGoals.all());
+		changed(server, id);
+		return true;
+	}
+
+	public void start(MinecraftServer server, UUID id, ResourceLocation goal) {
+		entry(id).queue().remove(goal);
+		entry(id).setCurrent(goal, 0);
+		changed(server, id);
+	}
+
+	/** Progress alone is not broadcast; open Research Benches show it through their menu. */
+	public void setProgress(UUID id, int progress) {
+		entry(id).setCurrent(entry(id).current(), progress);
+		setDirty();
+	}
+
+	public void abandonCurrent(MinecraftServer server, UUID id) {
+		entry(id).setCurrent(null, 0);
+		changed(server, id);
+	}
+
+	public boolean complete(MinecraftServer server, UUID id, ResourceLocation goal) {
+		ResearchEntry entry = entry(id);
+		if (!entry.completed().add(goal)) {
+			return false;
+		}
+		entry.queue().remove(goal);
+		if (goal.equals(entry.current())) {
+			entry.setCurrent(null, 0);
+		}
+		changed(server, id);
+		return true;
+	}
+
+	public boolean forget(MinecraftServer server, UUID id, ResourceLocation goal) {
+		if (!entry(id).completed().remove(goal)) {
+			return false;
+		}
+		entry(id).pruneQueue(ResearchGoals.all());
+		changed(server, id);
+		return true;
+	}
+
+	public void clear(MinecraftServer server, UUID id) {
+		ResearchEntry entry = entry(id);
+		entry.completed().clear();
+		entry.queue().clear();
+		entry.setCurrent(null, 0);
+		changed(server, id);
+	}
+
+	private void changed(MinecraftServer server, UUID id) {
+		setDirty();
+		ServerPlayer player = server.getPlayerList().getPlayer(id);
+		if (player != null) {
+			AWNetwork.sendEntry(player, id, entry(id));
+		}
+		// Anyone using a bench with this researcher's book needs the update too.
+		for (ServerPlayer other : server.getPlayerList().getPlayers()) {
+			if (other != player && other.containerMenu instanceof IResearcherMenu menu && id.equals(menu.researcher())) {
+				AWNetwork.sendEntry(other, id, entry(id));
+			}
+		}
+	}
 }

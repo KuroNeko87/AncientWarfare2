@@ -1,0 +1,24 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:engineering",
+  "pattern": [
+    "  F",
+    " S ",
+    "M  "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "F": {
+      "tag": "forge:feathers"
+    },
+    "M": {
+      "item": "minecraft:stone"
+    }
+  },
+  "result": {
+    "item": "ancientwarfare:stone_quill",
+    "count": 1
+  }
+}

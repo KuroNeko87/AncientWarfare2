@@ -1,6 +1,0 @@
-{
-    "parent": "item/handheld",
-    "textures": {
-        "layer0": "ancientwarfare:items/npc/wooden_command_baton"
-    }
-}

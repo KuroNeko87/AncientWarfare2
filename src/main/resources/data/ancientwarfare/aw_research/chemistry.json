@@ -1,0 +1,37 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:mining"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/redstone"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": [
+        {
+          "tag": "forge:dyes/blue"
+        },
+        {
+          "item": "minecraft:lapis_lazuli"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:netherrack"
+      },
+      "count": 8
+    }
+  ]
+}

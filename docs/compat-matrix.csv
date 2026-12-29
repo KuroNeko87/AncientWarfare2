@@ -1,0 +1,664 @@
+jar,mod_id,version_loaded,loaded_2026-12-06,side,kind,integration,milestone,feature,fallback,test_id,result,evidence_or_gap
+[1.20.1-forge]-Epic-Knights-Japanese-Armory-1.6.2.jar,epic_knights__japanese_armory,1.6.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+[1.20.1] Roll Delight-1.3.1-forge-.jar,roll_delight,1.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+AdChimneys-1.20.1-10.1.34.0-build.2374.jar,adchimneys,10.1.34.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+additional_rpg_jewelry-forge-2.3.1+1.20.1.jar,additional_rpg_jewelry,2.3.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+AdLods-1.20.1-8.1.12.0-build.2294.jar,adlods,8.1.12.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+AdvancementPlaques-1.20.1-forge-1.6.9.jar,advancementplaques,1.6.9,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+aeroblender-1.20.1-1.0.1-neoforge.jar.disabled,aeroblender,,disabled,unverified,mod,disabled,,,,,not applicable,
+aether_delight_1.0.0_forge_1.20.1.jar.disabled,aetherdelight,,disabled,unverified,mod,disabled,,,,,not applicable,
+aether-1.20.1-1.5.2-neoforge.jar.disabled,aether,,disabled,unverified,mod,disabled,,,,,not applicable,
+aether-redux-2.0.19-1.20.1-neoforge.jar.disabled,aether_redux,,disabled,unverified,mod,disabled,,,,,not applicable,
+aetherite-1.20.1-1.1.1.jar.disabled,aetherite,,disabled,unverified,mod,disabled,,,,,not applicable,
+Aethersteel-v5.5-1.20.1.jar.disabled,aethersteel,,disabled,unverified,mod,disabled,,,,,not applicable,
+aethersteelinaether-1.0.3.jar.disabled,aethersteelinaether,,disabled,unverified,mod,disabled,,,,,not applicable,
+AetherVillages-1.20.1-1.0.7-forge.jar.disabled,aether_villages,,disabled,unverified,mod,disabled,,,,,not applicable,
+afterwear-1.2.1+1.20.1-forge.jar,afterwear,1.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+AI-Improvements-1.20-0.5.2.jar,aiimprovements,0.5.2,yes,unverified,mod,coexistence,M7,NPC AI regression test,None,,not tested,
+AirHop-v8.0.2-1.20.1-Forge.jar,airhop,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+alexsmobs-1.22.9.jar,alexsmobs,1.22.9,yes,unverified,mod,data mapping,M5,Targeting lists,Mob category,,not tested,
+alexsmobsdelight-1.1.0.jar,alexsmobsdelight,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+alltheleaks-1.1.4+1.20.1-forge.jar,alltheleaks,1.1.4+1.20.1-forge,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+almostunified-forge-1.20.1-0.11.0.jar,almostunified,1.20.1-0.11.0,yes,unverified,mod,data mapping,M2,"Shared tags, including AW steel",None,,not tested,"AW steel is in forge:ingots/steel, so it will be unified; preferred steel should stay a pack choice"
+AmbientSounds_FORGE_v6.3.11_mc1.20.1.jar,ambientsounds,6.3.11,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+amendments-1.20-2.2.6.jar,amendments,1.20-2.2.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ancient_remnants-1.5.2+1.20.1-forge.jar,ancient_remnants,1.5.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ancientstructures-forge-1.20.1-0.0.16.jar,ancientstructures,0.0.16,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ancientvillages-forge-1.20.1-0.0.4.jar,ancientvillages,0.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ancientwarfare-0.2.8-remastered.jar.disabled,ancientwarfare,,disabled,unverified,mod,conflict,,,,,not applicable,Same mod ID as this port: never enable both
+appleskin-forge-mc1.20.1-2.5.1.jar,appleskin,2.5.1+mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Aquaculture-1.20.1-2.5.7.jar,aquaculture,2.5.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+aquaculturedelight-1.1.1-forge-1.20.1.jar,aquaculturedelight,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+aquamirae-forge-1.20.1-6.4.0.jar,aquamirae,6.4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+AraxersBestiary-1.20.1-forge-2.0.0.jar.disabled,araxers_bestiary,,disabled,unverified,mod,disabled,,,,,not applicable,
+ArcaneLanterns-v8.0.0-1.20.1-Forge.jar,arcanelanterns,8.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+archers_expansion-forge-3.0.0+1.20.1.jar,archers_expansion,3.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+archers-forge-3.1.4+1.20.1.jar,archers,3.1.4,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+architectury-9.2.14-forge.jar,architectury,9.2.14,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+archivist-forge-1.20.1-1.1.12.jar,archivist,1.1.12,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Armor of the Ages-forge-1.20.1-1.3.16.jar,armoroftheages,1.3.16,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+armor_model_api-forge-1.0.0+1.20.1.jar,armor_model_api,1.0.0+1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+armory-forge-1.5.3+1.20.1.jar,armory_rpgs,1.5.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+arsenal-forge-1.5.1+1.20.1.jar,arsenal,1.5.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+arts_and_crafts-forge-1.20.1-1.5.4.jar,arts_and_crafts,1.5.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+athena-forge-1.20.1-3.1.2.jar,athena,3.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ATi Structures V1.4.7.jar,mr_ati_structuresfabricforge,1.4.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+atmospheric-1.20.1-6.1.1.jar,atmospheric,6.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+awcapi-neoforge-1.20.1-1.0.3.jar,awcapi,1.0.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+baguettelib-1.20.1-Forge-2.0.7.jar,baguettelib,2.0.7,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+balm-forge-1.20.1-7.3.44.jar,balm,7.3.44,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+bards_rpg-forge-3.0.2+1.20.1.jar,bards_rpg,3.0.2,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+BarteringStation-v8.0.0-1.20.1-Forge.jar,barteringstation,8.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+beautify-2.0.2.jar,beautify,2.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+beekeeperhut-forge-mc1.20.1-2.0.1.jar,beekeeperhut,2.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+bellsandwhistles-0.4.5-1.20.x-Create6.0+.jar,bellsandwhistles,0.4.3-1.20.x,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+berserker_rpg-forge-3.1.3+1.20.1.jar,berserker_rpg,3.1.3,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+BetterAnimationsCollection-v8.0.1-1.20.1-Forge.jar,betteranimationscollection,8.0.1,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+betterchunkloading-1.20.1-5.4.jar,betterchunkloading,1.20.1-5.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+bettercombat-forge-1.9.0+1.20.1.jar,bettercombat,1.9.0+1.20.1,yes,unverified,mod,direct API integration,M5,Weapon reach and cadence for NPCs,Vanilla reach,,not tested,WeaponRegistry.getAttributes(ItemStack) is server-side; the attack system itself is for players only
+BetterCompatibilityChecker-forge-4.0.8+mc1.20.1.jar,bcc,4.0.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+betterdays-1.20.1-3.3.4.5-FORGE.jar,betterdays,3.3.4.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+BetterF3-7.0.2-Forge-1.20.1.jar,betterf3,7.0.2,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+betterfarmerscombat-1.2-1.20.1.jar,betterfarmerscombat,1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+betterfpsdist-1.20.1-6.0.jar,betterfpsdist,1.20.1-6.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+bettershipwrecks-1.4.0-forge-1.20.1.jar.disabled,bettershipwrecks,,disabled,unverified,mod,disabled,,,,,not applicable,
+BetterTridents-v8.0.1-1.20.1-Forge.jar,bettertridents,8.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+betterworldloading20-1.0.jar,betterworldloading20,1.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+biomemusic-1.20.1-4.1.jar,biomemusic,1.20.1-4.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+BiomesOPlenty-forge-1.20.1-19.0.0.96.jar.disabled,biomesoplenty,,disabled,unverified,mod,disabled,,,,,not applicable,
+biomespawnpoint-1.20.1-3.0.jar,biomespawnpoint,3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+biomespy-1.3.3-all.jar,biomespy,1.3.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+BlockRunner-v8.0.4-1.20.1-Forge.jar,blockrunner,8.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+blueprint-1.20.1-7.1.5.jar,blueprint,7.1.5,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Bookshelf-Forge-1.20.1-20.2.15.jar,bookshelf,20.2.15,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+born_in_chaos_[Forge]1.20.1_1.7.5.jar,born_in_chaos_v1,1.7.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+borninconfig-FORGE.jar,borninconfiguration,4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+boslm-1.20.1-1.1.0.jar,boslm,1.20.1-1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+BotanyPots-Forge-1.20.1-13.0.43.jar,botanypots,13.0.43,yes,unverified,mod,coexistence,M3,Pots are not farm plots,Ignored by workers,,not tested,
+BotanyTrees-Forge-1.20.1-9.0.20.jar,botanytrees,9.0.20,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+botarium-forge-1.20.1-2.3.4.jar,botarium,2.3.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+bots_lib-4.1.1.jar,bots_lib,4.1.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+bountiful_npc-forge-1.20.1-1.0.6.jar,bountiful_npc,1.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Bountiful-6.0.4+1.20.1-forge.jar,bountiful,6.0.4+1.20.1,yes,unverified,mod,data mapping,M6,Bounties for AW factions and goods,None,,not tested,
+brick_and_mortar-forge-1.20.1-1.2.2.jar,brick_and_mortar,1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+bronze_tools-1.0.0.jar,bronze_tools,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+buildersaddition-1.20.1-20230928a.jar,buildersaddition,1.20.1-20230928a,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+carryon-forge-1.20.1-2.1.2.7.jar,carryon,2.1.2.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+catalogue-forge-1.20.1-1.8.0.jar,catalogue,1.8.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+caupona-1.20.1-0.4.10.jar,caupona,1.20.1-0.4.10,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+caverns_and_chasms-1.20.1-2.1.3.jar,caverns_and_chasms,2.1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+chalk-1.20.1-1.6.7.jar,chalk,1.6.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+charcoal_pit-1.20.1-3.12.0.jar,charcoal_pit,3.12.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+charmofundying-forge-6.5.0+1.20.1.jar,charmofundying,6.5.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+chestdna-forge-1.20.1-1.05.jar,chestdna,1.05,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+chipped-forge-1.20.1-3.0.7.jar,chipped,3.0.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+chunksending-1.20.1-4.1.jar,chunksending,1.20.1-4.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+chunksmith-4.8.0+1.20.1-forge.jar.disabled,chunksmith,,disabled,unverified,mod,disabled,,,,,not applicable,
+Chunky-1.3.146.jar,chunky,1.3.146,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+citadel-2.6.3-1.20.1.jar,citadel,2.6.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+classicpipes-forge-1.20.1-1.1.7.jar,classicpipes,1.1.7,yes,unverified,mod,shared standard,M4,Item handler access,Skip block,,not tested,
+clayworks-1.20.1-3.0.4.jar,clayworks,3.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+clockwork-forge-1.20.1-1.1.8.jar,clockwork,1.1.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cloth-config-11.1.136-forge.jar,cloth_config,11.1.136,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+cluttered-[Forge]-3.0.3-1.20.1.jar,cluttered,3.0.3-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cofh_core-1.20.1-11.0.2.56.jar,cofh_core,11.0.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+collective-1.20.1-8.68.jar,collective,8.68,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+collectors_caravan-10.0.1.jar,collectors_caravan,10.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+colorwheel-forge-1.3.2-mc1.20.1.jar,colorwheel,1.3.2+mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+combatroll-forge-1.3.3+1.20.1.jar,combatroll,1.3.3+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+comfortable_campfires-2.0.1+1.20.1-forge.jar,comfortable_campfires,2.0.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+comforts-forge-6.4.0+1.20.1.jar,comforts,6.4.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+compass2map-2.0.4-forge-1.20.1.jar,compasstomap,2.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+compasstomapxaeros-0.1.2-forge-1.20.1.jar.disabled,compasstomapxaeros,,disabled,unverified,mod,disabled,,,,,not applicable,
+compatdelight-1.0.1.1.jar.disabled,compatdelight,,disabled,unverified,mod,disabled,,,,,not applicable,
+CompletionistsIndex-v8.0.0-1.20.1-Forge.jar,completionistsindex,8.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+configured-forge-1.20.1-2.2.3.jar,configured,2.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ConfiguredDefaults-v8.0.4-1.20.1-Forge.jar,,,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+connectiblechains-forge-1.20.1-2.2.5.jar,connectiblechains,2.2.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+connectivity-1.20.1-7.7.jar,connectivity,1.20.1-7.7,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+cookingforblockheads-forge-1.20.1-16.0.15.jar,cookingforblockheads,16.0.15,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Corgilib-Forge-1.20.1-4.0.3.6.jar,corgilib,4.0.3.6,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+corpse-forge-1.20.1-1.0.23.jar,corpse,1.20.1-1.0.23,yes,unverified,mod,coexistence,M5,Player deaths only,None,,not tested,
+corpsecurioscompat-1.20.1-Forge-4.2.0.jar,corpsecurioscompat,4.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cosmeticarmorreworked-1.20.1-v1a.jar,cosmeticarmorreworked,1.20.1-v1a,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cosmeticcorpsecompat-1.20.1-Forge-4.0.1.jar,cosmeticcorpsecompat,4.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cozy_home-3.0.4-forge-1.20.1.jar,cozy_home,3.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+craftandfind-1.2.1-forge-1.20.1.jar,craftandfind,1.2.1-forge-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+CrashAssistant-forge-1.19-1.20.1-1.11.12.jar,crash_assistant,1.11.12,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_bb-1.0.8-1.20.1.jar,create_bb,1.0.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_better_motors-4.0.0.jar,create_better_motors,4.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_compatible_storage-2.14.0-mc1.20.1-forge-all.jar,create_compatible_storage,2.14.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_furnitures-1.1.3-forge-1.20.1.jar,create_furnitures,1.1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_ltab-4.1.0.jar,create_ltab,4.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create_refined_recipes-1.0.1.b.jar,create_refined_recipes,1.0.1.b,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create-1.20.1-6.0.8.jar,create,6.0.8,yes,unverified,mod,direct API integration,M4,Optional kinetic coupling to AW torque,AW torque works alone,,not tested,KineticBlockEntity and BlockStressValues confirmed in 6.0.8
+Create-Dreams-n-Desires-1.20.1-0.2c.PREBETA.jar,create_dd,0.2c.PREBETA,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create-enchantment-industry-2.5.4b.jar,create_enchantment_industry,2.5.4b,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create-new-age-1.2.0+forge-mc1.20.1.jar,create_new_age,1.2.0+mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+create-structures-0.1.1-1.20.1-FORGE.jar,create_structures,0.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+createaddition-1.20.1-1.3.3.jar,createaddition,1.20.1-1.3.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+createcontraptionterminals-1.20-1.2.0.jar,createcontraptionterminals,1.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+CreateDragonsPlus-1.11.9.jar,create_dragons_plus,1.11.9,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+createhorsepower-1.20.1-1.1.0.jar.disabled,createhorsepower,,disabled,unverified,mod,disabled,,,,,not applicable,
+createjeicompat-1.0.2_forge_1.20.1.jar.disabled,createjeicompat,,disabled,unverified,mod,disabled,,,,,not applicable,
+createtransmission-1.2.2+forge-create6-1.20.1.jar,createtransmission,1.2.2+forge-create6-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+CreativeCore_FORGE_v2.12.40_mc1.20.1.jar,creativecore,2.12.40,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+crittersandcompanions-forge-1.20.1-2.7.1.jar,crittersandcompanions,2.7.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+culturaldelights-0.16.7.jar,culturaldelights,0.16.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+cupboard-1.20.1-4.2.jar,cupboard,1.20.1-4.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+curios-forge-5.14.1+1.20.1.jar,curios,5.14.1+1.20.1,yes,unverified,mod,coexistence,M5,No NPC slots planned,None,,not tested,
+CustomWindowTitle-Forge-1.20+v1.2.0.jar,customwindowtitle,1.2.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+CutThrough-v8.0.2-1.20.1-Forge.jar,cutthrough,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Data_Anchor-forge-1.20.1-1.0.0.23.jar,dataanchor,1.0.0.23,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dawnoftimebuilder-forge-1.20.1-1.5.54.jar,dawnoftimebuilder,1.5.54,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ddtocreate6-1.1.1.jar,ddtocreate6,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+deep_aether-1.20.1-1.1.7.jar.disabled,deep_aether,,disabled,unverified,mod,disabled,,,,,not applicable,
+Deep-Blue-Addon-1.20.1-1.2.jar,deepblue,1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+defaultoptions-forge-1.20.1-18.0.5.jar,defaultoptions,18.0.5,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+dew_drop_watering_cans-1.0.2.jar,dew_drop_watering_cans,1.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DiagonalFences-v8.1.5-1.20.1-Forge.jar,diagonalfences,8.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DiagonalWalls-v8.0.4-1.20.1-Forge.jar,diagonalwalls,8.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DiagonalWindows-v8.1.5-1.20.1-Forge.jar,diagonalwindows,8.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+diet-forge-3.1.0+1.20.1.jar,diet,3.1.0+1.20.1,yes,unverified,mod,shared standard,M3,Food values,Vanilla nutrition,,not tested,
+difficulty_enhancement-2.0.20.jar,difficulty_enhancement,2.0.20,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+disenchanting_table-merged-1.20.1-5.0.2.jar,disenchanting_table,5.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+displaydelight-1.7.0.jar,displaydelight,1.7.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DistantHorizons-3.3.3-1.20.1-fabric-forge.jar.disabled,distanthorizons,,disabled,unverified,mod,disabled,,,,,not applicable,
+DistinguishedPotions-v8.0.2-1.20.1-Forge.jar,distinguishedpotions,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+doaddonfluids-forge-1.3.0.jar,doaddonfluids,1.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DragN_Bettas-1.20.1-1.3.jar,bettas,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DragNs_Crop_Overhaul-1.20.1-1.2.1.jar,dragncrops,1.2,yes,unverified,mod,data mapping,M3,Crop and seed definitions,Skip unknown crops,,not tested,273 blockstates in jar
+DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar,dragnlivestock,3.9,yes,unverified,mod,data mapping,M3,Animal farm species and drops,Vanilla animals,,not tested,
+DragNs_LO_Scraps__Extras-1.20.1-1.1.1.jar.disabled,dragnloextras,,disabled,unverified,mod,disabled,,,,,not applicable,
+DragNs_Permafrost-1.20.1-1.5.3.jar,permafrost,1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DragNs_Pet_Overhaul-1.20.1-2.1.jar,dragnpets,2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DragNs_Rambunctious_Reptiles-1.20.1-1.1.jar,dragnreptiles,1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dragnsounds-forge-1.20.1-alpha-0.2.2-1.jar,dragnsounds,1.20.1-alpha-0.2.2-1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dragonlib-3.0.29+mc1.20.1-forge.jar,dragonlib,3.0.29,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+druids-forge-1.3+1.20.1.jar,druids,1.3,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+dtnatures_spirit-1.20.1-forge-1.3-all.jar,dtnatures_spirit,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dtt-omni-1.0.1.jar,dtt,1.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dtvanillabackport-1.20.1-1.8.0.jar,dtvanillabackport,1.8.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Dungeon Crawl-1.20.1-2.3.15.jar,dungeoncrawl,2.3.15,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dungeons-and-taverns-3.0.3.f[Forge].jar,mr_dungeons_andtaverns,3.0.3.f,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+dwarfs_tyranny-1.0.8f-forge-1.20.1.jar,dwarfs_tyranny,1.0.8f,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTrees_Vinery_MuddyCompatUpdate-1.1.6.jar,dtvinery,1.1.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTrees-1.20.1-1.4.11.jar,dynamictrees,1.20.1-1.4.11,yes,unverified,mod,direct API integration,M3,Tree farm felling and planting,Skip its trees and say so,,not tested,Jar staged; API not reviewed yet
+DynamicTrees-Soils-Compat-1.20.1-1.1.0.jar,dtsoilscompat,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesAddonLib-1.20.1-0.1.0-BETA5.jar,dtaddon_lib,1.20.1-0.1.0-BETA5,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesAether-1.20.1-1.3.3.jar.disabled,dtaether,,disabled,unverified,mod,disabled,,,,,not applicable,
+DynamicTreesBOP-1.20.1-3.3.4.jar.disabled,dtbop,,disabled,unverified,mod,disabled,,,,,not applicable,
+DynamicTreesCavernsAndChasms-1.20.1-1.0.0.jar,dtcavernsandchasms,1.20.1-1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesEnvironmental-1.20.1-0.4.0-alpha.jar,dtenvironmental,0.4.0-alpha,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesPHC2-1.20.1-1.3.2.jar,dtphc2,1.20.1-1.3.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesPlus-1.20.1-1.2.2.jar,dynamictreesplus,1.20.1-1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesProjectVibrant-1.20.1-1.1.0.jar.disabled,dtproject_vibrant,,disabled,unverified,mod,disabled,,,,,not applicable,
+DynamicTreesQuark-1.20.1-2.5.3.jar,dtquark,1.20.1-2.5.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesRU-1.20.1-1.0.1.jar,dtru,1.20.1-1.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+DynamicTreesTheTwilightForest-1.20.1-2.2.0.jar,dttwilightforest,1.20.1-2.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+easy_npc_bundle-forge-1.20.1-7.17.1.jar,easy_npc_bundle,7.17.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+easy_npc_config_ui-forge-1.20.1-7.17.1.jar,easy_npc_config_ui,7.17.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+easy_npc-forge-1.20.1-7.17.1.jar,easy_npc,7.17.1,yes,unverified,mod,data mapping,M5,Targeting policy,Neutral,,not tested,
+easy-npc-dialogue-immersion-forge-1.20.1-0.3.2.jar,easynpcdialogueimmersion,0.3.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EasyAnvils-v8.0.2-1.20.1-Forge.jar,easyanvils,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EasyMagic-v8.0.1-1.20.1-Forge.jar,easymagic,8.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EffectDescriptions-v8.0.2-1.20.1-Forge.jar,effectdescriptions,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+elemental_wizards_rpg-forge-3.1.1+1.20.1.jar,elemental_wizards_rpg,3.1.1,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+elixirum-forge-1.20.1-0.12.1.jar,elixirum,0.12.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ElysiumAPI-1.20.1-1.1.3.jar,elysium_api,1.1.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+embeddium-0.3.31+mc1.20.1.jar,embeddium,0.3.31+mc1.20.1,yes,client,mod,coexistence,M7,Rendering regression test,None,,not tested,
+emf_compat_core_forge_1.20.1_2.4.0.jar,emf_compat_core,2.4.0,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+emf_compat_exposure_forge_1.20.1_1.0.1.jar,emf_compat_exposure,1.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EnchantingInfuser-v8.0.3-1.20.1-Forge.jar,enchantinginfuser,8.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar,enchdesc,17.1.21,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+endrem_forge-5.3.3-R-1.20.1.jar,endrem,5.3.3-R-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Engineers Delight 1.20.1 B.1.4.jar,tmted,1.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+engineersdecor-1.3.31.jar,engineersdecor,1.3.31,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.3.jar,enhancedcelestials2core,1.0.3.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Enhanced-Celestials-2-Default-Lunar-Events-Forge-1.20.1-1.0.0.6.jar,enhancedcelestials2defaultlunarevents,1.0.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Enhanced-Celestials-2-Shaders-Forge-1.20.1-1.0.0.4.jar,enhancedcelestials2shaders,1.0.0.4,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+ensorcellation-1.20.1-5.0.2.24.jar,ensorcellation,5.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+entity_model_features-3.3.12-1.20.1-forge.jar,entity_model_features,3.3.12,yes,client,mod,coexistence,M7,Rendering regression test,None,,not tested,
+entity_texture_features-7.2.6-1.20.1-forge.jar,entity_texture_features,7.2.6,yes,client,mod,coexistence,M7,Rendering regression test,None,,not tested,
+entityculling-forge-1.11.3-mc1.20.1.jar,entityculling,1.11.3,yes,client,mod,coexistence,M7,Vehicles must report correct bounds,None,,not tested,
+EntityLootDrops-2.9.5.jar,entitylootdrops,2.9.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+environmental-1.20.1-4.1.2.jar,environmental,4.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epic-knights-1.20.1-forge-10.15.jar,magistuarmory,10.15,yes,unverified,mod,data mapping,M5,NPC equipment roles,Vanilla gear,,not tested,
+epic-knights-addon-1.20.x-forge-2.6.jar,magistuarmoryaddon,2.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epic-knights-antique-legacy-1.20.x-forge-1.13.jar,antiquelegacy,1.13,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epic-knights-dark-ages-1.20.x-forge-1.1.jar,darkagesarmory,1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epic-knights-slavic-armory-1.20.x-forge-2.1.jar,slavicarmory,2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Epic-Knights-x-Better-Combat.jar,epic_knights_x_better_combat,1.0.1-1.20.1+1.21.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epic-structures-villages-2.0.0.jar,mr_epic_structuresvillages,2.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+epicknights_open_helms-1.3-forge-1.20.1.jar,epicknights_open_helms,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+EuphoriaPatcher-1.10.5-r5.9.3-forge.jar,euphoria_patcher,1.10.5-r5.9.3-forge,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+eureka-1201-1.6.3.jar.disabled,vs_eureka,,disabled,unverified,mod,disabled,,,,,not applicable,
+everycomp-1.20-2.9.28-forge.jar.disabled,everycomp,,disabled,unverified,mod,disabled,,,,,not applicable,
+explore_ruins_aether-1.0.0-forge-1.20.1.jar.disabled,explore_ruins_aether,,disabled,unverified,mod,disabled,,,,,not applicable,
+explorerscompass-edited-1.20.1-1.4.0-forge.jar,explorerscompass,1.20.1-1.3.3-forge,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+exposure_catalog-forge-1.20.1-1.1.1.jar,exposure_catalog,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+exposure_chests-1.3-forge-1.20.1.jar,exposure_chests,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+exposure_expanded-forge-1.1.0-1.20.1.jar,exposure_expanded,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+exposure_polaroid-forge-1.20.1-1.1.4.jar,exposure_polaroid,1.1.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+exposure-forge-1.20.1-1.9.24.jar,exposure,1.9.24,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ExtraBounties-universal.jar,extrabounties,2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fancytabsections-6.2.3-FORGE-1.20.1.jar,fancytabsections,6.2.3-FORGE-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fantasy-armor-1.3-1.20.1-forge.jar,fantasy_armor,1.3-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fantasy-weapons-1.0-1.20.1-forge.jar,fantasy_weapons,1.0-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fantasyfurniture-1.20.1-9.0.0.jar,fantasyfurniture,9.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+FarmersDelight-1.20.1-1.3.4.jar,farmersdelight,1.20.1-1.3.4,yes,unverified,mod,data mapping,M3,"Worker food, crops, knives and containers",Vanilla crops and food,,not tested,Jar staged; API not reviewed yet
+farmersdragn-1.1.jar,farmersdragn,1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+FarmersStructures-1.0.4-1.20.jar,farmers_structures,1.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fast-ip-ping-v1.0.12-mc1.20.4-forge.jar,fastipping,1.0.12,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+FastSuite-1.20.1-5.1.2.jar,fastsuite,5.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+faunify-forge-1.20.1-1.3.3.jar,faunify,1.3.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fc_x_ru-forge-1.0.0.jar,fc_x_ru,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ferritecore-6.0.1-forge.jar,ferritecore,6.0.1,yes,unverified,mod,coexistence,M7,Load regression test,None,,not tested,
+fetzisdisplays-forge-1.1.1-1.20.1.jar,fetzisdisplays,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fieldguide-1.24.1-1.20.1-forge.jar,fieldguide,1.24.1+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+firelight-forge-1.0.2+mc1.20.1.jar,firelight,1.0.2+mc1.20.1,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+fish_n_ships-forge-1.20.1-1.1.1.jar,fish_n_ships,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+foodspoilage-1.0.10.jar,foodspoil,1.0.0,yes,unverified,mod,direct API integration,M3,Keep freshness when NPCs and warehouses move food,Copy item data unchanged,,not tested,FoodData helpers found; jar is named 1.0.10 but declares version 1.0.0
+Forge 1.20.1 Minecraft Middle Ages 0.0.5.jar,days_in_the_middle_ages,0.0.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Forge-Version-sereneseasonsplus-1.20.1-5.1.4.jar,sereneseasonsplus,5.1.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ForgeEndertech-1.20.1-11.1.11.2-build.2374.jar,forgeendertech,11.1.11.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Forgematica-0.1.13-mc1.20.1.jar,forgematica,0.1.13-mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+forgivingworld-1.20.1-4.7.jar,forgivingworld,1.20.1-4.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+forgottenruins-forge-1.20.1-0.0.14.jar,forgottenruins,0.0.14,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fowlplay-1.2.3+1.20.1-forge.jar,fowlplay,1.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+fragmentum-5.4.0+1.20.1-forge.jar,fragmentum,5.4.0,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+framework-forge-1.20.1-0.8.0.jar,framework,0.8.0,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+friendsandfoes-forge-5.0.4+mc1.20.1.jar,friendsandfoes,5.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ftb-chunks-forge-2001.3.8.jar,ftbchunks,2001.3.8,yes,unverified,mod,direct API integration,M3,"Permission checks for workers, quarries, builders and sieges",No claim checks when absent,,not tested,"shouldPreventInteraction returns ""allowed"" for anything that is not a ServerPlayer, so AW must check as the owner; FAKE_PLAYERS policy also applies"
+ftb-essentials-forge-2001.2.4.jar,ftbessentials,2001.2.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ftb-library-forge-2001.2.13.jar,ftblibrary,2001.2.13,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ftb-teams-forge-2001.3.2.jar,ftbteams,2001.3.2,yes,unverified,mod,direct API integration,M3,"Team, ally and owner identity (replaces FTBLib)",Vanilla scoreboard teams,,not tested,"API read from jar: TeamManager.getTeamForPlayerID, arePlayersInSameTeam, TeamRank.ALLY; events for join, leave, delete"
+ftb-ultimine-forge-2001.1.8.jar,ftbultimine,2001.1.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ftbxaerocompat-forge-1.1.3.jar.disabled,ftbxaerocompat,,disabled,unverified,mod,disabled,,,,,not applicable,
+fusion-1.3.16-forge-mc1.20.1.jar,fusion,1.3.16,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+gaboulibs-forge-1.9.jar,gaboulibs,1.9,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+gardentrails-forge-1.20.1-0.1.14.jar,gardentrails,0.1.14,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+gazebo-forge-2.2.0+1.20.1.jar,gazebo,2.2.0,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+geckolib-forge-1.20.1-4.8.4.jar,geckolib,4.8.4,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Geophilic v3.7.mod.jar,geophilic,3.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+GeophilicBackported-v1.3.3 1.20.1.jar,geophilic_backport,1.3.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+GlitchCore-forge-1.20.1-0.0.1.1.jar,glitchcore,0.0.1.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+globalpacks-forge-1.20.1-19.3.7.jar,globalpacks,19.3.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+goblins_tyranny-forge-1.20.1-1.2.5.jar,goblins_tyranny,1.2.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+gogplus-1.20.1-0.2.34.jar,gogplus,0.2.34,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+gpumemleakfix-1.20.1-1.8.jar,gpumemleakfix,1.20.1-1.8,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+GrimoireOfGaia4-1.20.1-4.0.0-alpha.12.jar,grimoireofgaia,4.0.0-alpha.12,yes,unverified,mod,data mapping,M5,"Targeting lists, template entities",Mob category,,not tested,141 templates use its entities under 1.12 IDs
+guardvillagers-1.20.1-1.6.19.jar,guardvillagers,1.20.1-1.6.19,yes,unverified,mod,data mapping,M5,Targeting and reputation policy,Treated as villagers,,not tested,Guard entity exposes owner and player reputation
+handcrafted-forge-1.20.1-3.0.6.jar,handcrafted,3.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hapi-forge-1.20.1-1.1.3.jar,hapi,1.1.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+hauntedharvest-1.20-3.2.0.jar,hauntedharvest,1.20-3.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hearth_and_home-forge-1.20.1-2.0.1.jar,hearth_and_home,1.20.1-2.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hexalia-1.3.8.2-1.20.1-forge.jar,hexalia,1.3.8.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hmag-forge-mc1.20.1-9.0.38.jar,hmag,9.0.38,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hoarfrost-forge-1.20.1-1.3.0.jar,hoarfrost,1.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hybrid_aquatic-forge-1.20.1-1.7.4.jar,hybrid_aquatic,1.7.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+hybrid_delights-forge-1.20.1-1.3.3.jar,hybrid_delights,1.3.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+iaielf-1.1-1.20.1.jar,iaie,1.0-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ice_and_fire_delight-forge-1.20.1-0.2.5.jar,ice_and_fire_delight,0.2.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+iceandfire-2.1.13-1.20.1-beta-5.jar,iceandfire,2.1.13-1.20.1,yes,unverified,mod,data mapping,M5,"Targeting lists, mounted combat, loot",Hostile mob rules,,not tested,28 templates use its blocks and 90 its entities
+Iceberg-1.20.1-forge-1.1.25.jar,iceberg,1.1.25,yes,client,library,coexistence,M7,,,,not tested,Not assessed individually
+IllagerInvasion-v8.0.7-1.20.1-Forge.jar,illagerinvasion,8.0.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+illagerstructures-forge-1.20.1-0.0.3.jar,illagerstructures,0.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersive_aircraft-1.5.0+1.20.1-forge.jar,immersive_aircraft,1.5.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersive_optimization-forge-1.20.1-0.2.0.jar,immersive_optimization,0.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersive_weathering-1.20.1-2.0.5-forge.jar,immersive_weathering,1.20.1-2.0.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersivearmorhud-forge-1.0.1-1.20.1.jar.disabled,immersivearmorhud,,disabled,unverified,mod,disabled,,,,,not applicable,
+ImmersiveEngineering-1.20.1-10.2.0-183.jar,immersiveengineering,1.20.1-10.2.0-183,yes,unverified,mod,shared standard,M4,Forge Energy and item handlers,AW torque works alone,,not tested,
+immersivefixes-1.8.0.jar,immersivefixes,1.8.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersiveoverlays-1.8.7-1.20.1-forge.jar,immersiveoverlays,1.8.7+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+immersivepaintings-exposure-1.0.0.jar.disabled,immersivepaintings_exposure,,disabled,unverified,mod,disabled,,,,,not applicable,
+ImmersivePetroleum-1.20.1-4.3.1-36b.jar,immersivepetroleum,4.3.0-36,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ImmersivePosts-1.20.1-4.3.0-15.jar,immersiveposts,4.3.0-15,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+improved-village-placement-1.1.2.jar,improved_village_placement,1.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Incendium_1.20.x_v5.3.5.jar,incendium,5.3.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+incontrol-1.20-9.5.1.jar,incontrol,1.20-9.5.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+irons_artifice-1.20.1-1.2.0.jar,irons_artifice,1.20.1-1.2.0,yes,unverified,mod,coexistence,M5,Gun mod; not Iron's Spells,None,,not tested,"Easy to confuse with irons_spellbooks, which is not in the pack"
+irons_lib-1.20.1-2.4.0.jar,irons_lib,1.20.1-2.4.0,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+item-descriptions-2.5.4+1.20.1-forge.jar,item_descriptions,2.5.4+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Jade-1.20.1-Forge-11.13.3.jar,jade,11.13.3+forge,yes,unverified,mod,direct API integration,M6,"Status tooltips, permission filtered",None,,not tested,"IWailaPlugin, IServerDataProvider confirmed"
+jade-farmers-delight-compat-1.20.1-forge-1.0.1.jar,jadefarmersdelight,1.0.1,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+JadeAddons-1.20.1-Forge-5.5.1.jar,jadeaddons,5.5.1+forge,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Jadens-Nether-Expansion-2.3.5.jar,netherexp,2.3.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+JAOPCA-1.20.1-4.4.18.34.jar,jaopca,4.4.18.34,yes,unverified,mod,coexistence,M4,No conflict expected,None,,not tested,
+jei-1.20.1-forge-15.74.0.232.jar,jei,15.74.0.232,yes,unverified,mod,direct API integration,M1,"Research recipe pages, catalysts and checked transfer",Mod runs without it,"ClientSmoke, ResearchGameTests",tested alone with AW (not in the full pack),API compiled against 15.74.0.232
+jewelry-forge-2.4.0+1.20.1.jar,jewelry,2.4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+JinxedLib-forge-1.20.1-1.0.3.jar,jinxedlib,1.0.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+jmi-forge-1.20.1-0.15-74.jar,jmi,1.20.1-0.15-74,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+journeymap-forge-1.20.1-6.0.7.jar,journeymap,1.20.1-6.0.7,yes,unverified,mod,direct API integration,M6,"Opt-in settlement markers, permission filtered",No markers,,not tested,
+JustEnoughResources-1.20.1-1.4.0.247.jar,jeresources,1.4.0.247,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kaleidoscopecookery-1.6.0-forge+mc1.20.1.jar,kaleidoscope_cookery,1.6.0-forge+mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar,kaleidoscope_tavern,1.2.0-forge+mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Kambrik-6.1.1+1.20.1-forge.jar,kambrik,6.1.1+1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Kiwi-1.20.1-Forge-11.10.3.jar,kiwi,11.10.3+forge,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+kleiders_custom_renderer-7.4.1-forge-1.20.1.jar,kleiders_custom_renderer,7.4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+knightlib-forge-1.20.1-2.0.5.jar,knightlib,2.0.5,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+konkrete_forge_1.8.0_MC_1.20-1.20.1.jar,konkrete,1.8.0,yes,client,library,coexistence,M7,,,,not tested,Not assessed individually
+kotlinforforge-4.12.0-all.jar,,,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kubejs_easynpc-1.0.0.jar,kubejs_easynpc,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kubejs-create-forge-2001.3.0-build.8.jar,kubejs_create,2001.3.0-build.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kubejs-forge-2001.6.5-build.26.jar,kubejs,2001.6.5-build.26,yes,unverified,mod,direct API integration,M6,"Events for goals, trades, factions, structures",Datapacks,,not tested,KubeJSPlugin and EventGroup confirmed
+kubejs-immersive-engineering-2001.5.29-build.23.jar,kubejs_immersive_engineering,2001.5.29-build.23,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kubejsbotanypots-1.2.2.jar,kubejsbotanypots,1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+kubejsdelight-1.20.1-1.1.5.jar,kubejsdelight,1.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+largemeals-1.20.1-1.3.0.jar,largemeals,1.20.1-1.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LeaveMyBarsAlone-v8.0.0-1.20.1-Forge.jar,leavemybarsalone,8.0.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+leawind_third_person-3.0.3-beta+forge-1.20.1.jar,leawind_third_person,3.0.3-beta+forge-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendary_additions-1.20.1-1.1.11.jar,legendary_additions,1.20.1-1.1.11,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendary_delicacies-1.1.0.jar,legendary_delicacies,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendary_farming-1.20.1-1.7.0.jar,legendary_farming,1.7.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendaryblockentities-0.12.0.jar,legendaryblockentities,0.12.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendarycreatures-1.20.1-1.1.3.6.jar.disabled,legendarycreatures,,disabled,unverified,mod,disabled,,,,,not applicable,
+legendarymonsters-2.2.4 MC 1.20.1.jar,legendary_monsters,1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendaryshrines-1.0.3.jar,legendaryshrines,1.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendarysurvivaloverhaul-1.20.1-2.4.7.jar,legendarysurvivaloverhaul,1.20.1-2.4.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+legendarytabs-1.20.1-2.0.jar,legendarytabs,1.20.1-2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LegendaryTooltips-1.20.1-forge-1.4.5.jar,legendarytooltips,1.4.5,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+letsdo-API-forge-1.2.15-forge.jar,doapi,1.2.15,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+letsdo-bakery-forge-2.0.6.jar,bakery,2.0.6,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdo-brewery-forge-2.0.6.jar,brewery,2.0.6,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdo-camping-forge-1.0.4.jar,camping,1.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+letsdo-candlelight-forge-2.0.5.jar,candlelight,2.0.5,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdo-farm_and_charm-forge-1.0.14.jar,farm_and_charm,1.0.14,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdo-furniture-forge-1.0.4.jar,furniture,1.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+letsdo-herbalbrews-forge-1.0.12.jar,herbalbrews,1.0.12,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdo-vinery-forge-1.4.41.jar,vinery,1.4.41,yes,unverified,mod,data mapping,M3,"Crop, food and container definitions",Skip unknown crops,,not tested,
+letsdocompat-forge-2.2.4.jar,letsdocompat,2.2.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+libliblib-forge-1.20.1-1.1.2.jar,libliblib,1.1.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+libtooltips-2.3.2-FORGE-1.20.1.jar,libtooltips,2.3.2-FORGE-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LiquidFuels-Forge-1.20.1-1.0.0.jar,liquidfuels,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lithosphere 1.6 17.06.2025 (1.20 - 1.20.4).jar.disabled,,,disabled,unverified,mod,disabled,,,,,not applicable,
+lithosphere-1.8.2.jar,mr_lithosphere,1.8.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lithostitched-forge-1.20.1-1.4.11.jar,lithostitched,1.4.11,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+littleMaidMob-Elsa_Chloe_Beverly-1.0.jar,,,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LivingWind-Forge-1.20.1-v1.4.0.1.jar,livingwind,1.4.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lmft-1.0.4+1.20.1-forge.jar,lmft,1.0.4+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LMML-1.20.1-8.3.1-Forge.jar,littlemaidmodelloader,8.3.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+LMRB-1.20.1-8.9.3-Forge.jar,littlemaidrebirth,8.9.3,yes,unverified,mod,data mapping,M5,Targeting: treat owned maids as allies,Neutral,,not tested,
+lne_archers-forge-1.2.2+1.20.1.jar,lne_archers,1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lne_paladins-forge-1.2.2+1.20.1.jar,lne_paladins,1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lne_rogues-forge-1.2.1+1.20.1.jar,lne_rogues,1.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lne_wizards-forge-1.2.1+1.20.1.jar,lne_wizards,1.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+loot_journal-forge-1.20.1-6.2.2.jar,loot_journal,6.2.2,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_ati-1.3.jar,lootintegrations_ati,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_dnt-2.7.jar,lootintegrations_dnt,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_iceandfire-1.3.jar,lootintegrations_iceandfire,1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_moog-2.2.jar,lootintegrations_moog,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_valhelsia-1.2.jar,lootintegrations_valhelsia,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_vanilla-1.8.jar,lootintegrations_vanilla,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations_yungs-1.6.jar,lootintegrations_yungs,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+lootintegrations-1.20.1-4.7.jar,lootintegrations,1.20.1-4.7,yes,unverified,mod,data mapping,M6,Extra loot,Normal loot,,not tested,
+lootjs-forge-1.20.1-2.13.1.jar,lootjs,1.20.1-2.13.1,yes,unverified,mod,shared standard,M6,Loot tables use the standard path,Normal loot,,not tested,
+lootr-forge-1.20-0.7.35.94.jar,lootr,0.7.35.94,yes,unverified,mod,coexistence,M6,AW loot chests stay AW blocks,Normal loot,,not tested,
+luckys_armory-0.4.0.2-forge-1.20.1.jar,luckys_armory,0.4.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Luminous Nether V1.3.4 - Forge 1.20.1.jar.disabled,luminous_nether,,disabled,unverified,mod,disabled,,,,,not applicable,
+Luminous Overworld V1.5.52 - Forge 1.20.1.jar.disabled,luminousworld,,disabled,unverified,mod,disabled,,,,,not applicable,
+LuminousTag V1.1 - Forge 1.20.1.jar.disabled,luminoustag,,disabled,unverified,mod,disabled,,,,,not applicable,
+lunchtimecookbook-1.0.0.jar,lunchtimecookbook,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MaFgLib-0.1.14-mc1.20.1.jar,mafglib,0.1.14-mc1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+man_of_many_planes-0.2.1+1.20.1-forge.jar,man_of_many_planes,0.2.1+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+matmos_tct-7.7-forge-1.20.1.jar,matmos_tct,7.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-bridges-3.1.2-mc1.20.1forge.jar,mcwbridges,3.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-doors-1.1.5-mc1.20.1forge.jar,mcwdoors,1.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-furniture-3.4.1-mc1.20.1forge.jar,mcwfurnitures,3.4.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-lights-1.1.5-mc1.20.1forge.jar,mcwlights,1.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-mcwfences-1.2.1-mc1.20.1forge.jar,mcwfences,1.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-mcwpaths-1.1.1-mc1.20.1forge.jar,mcwpaths,1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-mcwstairs-1.0.2-mc1.20.1forge.jar,mcwstairs,1.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-mcwwindows-2.4.2-mc1.20.1forge.jar,mcwwindows,2.4.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-paintings-1.1.0-mc1.20.1forge.jar,mcwpaintings,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-roofs-2.3.2-mc1.20.1forge.jar,mcwroofs,2.3.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mcw-trapdoors-1.1.5-mc1.20.1forge.jar,mcwtrpdoors,1.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mezz_config-1.20.1-forge-0.6.9.jar,mezz_config,0.6.9,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+midnightlib-forge-1.9.2+1.20.1.jar,midnightlib,1.9.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+MindfulDarkness-v8.0.3-1.20.1-Forge.jar,mindfuldarkness,8.0.3,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+miners_delight-1.20.1-1.4.5-backport.jar,miners_delight,1.20.1-1.4.5-backport,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MobLassos-v8.0.1-1.20.1-Forge.jar,moblassos,8.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+modernfix-forge-5.27.91+mc1.20.1.jar,modernfix,5.27.91+mc1.20.1,yes,unverified,mod,coexistence,M7,Load regression test,None,,not tested,
+modernworldcreation_forge_2.0.2_MC_1.20.1.jar,modernworldcreation,2.0.2,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+modonomicon-1.20.1-forge-1.79.3.jar,modonomicon,1.79.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+monobank-1.20.1-1.1.5.jar,monobank,1.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+monolib-forge-1.20.1-4.1.2.jar,monolib,4.1.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+MoogsEndStructures-universal-1.20-2.1.0.jar,mes,2.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MoogsNetherStructures-universal-1.20-3.1.0.jar,mns,3.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MoogsStructureLib-forge-1.20-3.4.2.jar,moogs_structures,3.4.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MoogsVoyagerStructures-universal-1.20-5.1.3.jar,mvs,5.1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+moonlight-1.20-2.16.38B-forge.jar,moonlight,1.20-2.16.38B,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+more_relics-forge-1.3.1+1.20.1.jar,more_relics,1.3.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+more_rpg_library-forge-2.7.3+1.20.1.jar,more_rpg_classes,2.7.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+morejs-forge-1.20.1-0.10.1.jar,morejs,0.10.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MouseTweaks-forge-mc1.20.1-2.25.1.jar,mousetweaks,2.25.1,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+mrpgc_skill_tree-forge-1.3.0+1.20.1.jar,mrpgc_skill_tree,1.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+MyServerIsCompatible-1.20-1.0.jar,myserveriscompatible,1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+mythicupgrades-forge-1.20.1-5.1.1.jar,mythicupgrades,5.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+nature-workshop-1.0.1-1.20.1-forge.jar,natureworkshop,1.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+natures_delight-1.13.1-1.20.1.jar,natures_delight,1.13.1-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+natures_spirit-2.2.5-1.20.1.jar,natures_spirit,2.2.5-1.20.1,yes,unverified,mod,data mapping,M2,Biome tags for settlements,Vanilla biomes,,not tested,
+NaturesCompass-1.20.1-1.12.0-forge.jar,naturescompass,1.20.1-1.12.0-forge,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Neruina-2.1.2-forge+1.20.1.jar,neruina,2.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+NetherChested-v8.0.4-1.20.1-Forge.jar,netherchested,8.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+netherportalfix-forge-1.20-13.0.1.jar,netherportalfix,13.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+nffgirls-1.20.1-0.2.34.jar,nffgirls,0.2.34,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+nffgirls-gaia-1.20.1-0.2.34.jar,nffgirlsgaia,0.2.34,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+nfulib-1.20.1-0.2.34.jar,nfulib,0.2.34,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+NoChatReports-FORGE-1.20.1-v2.2.3.jar,nochatreports,1.20.1-v2.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+nohostilesaroundcampfire-1.20.1-8.0.jar,nohostilesaroundcampfire,8.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Not Enough Recipe Book-FORGE-0.4.1+1.20.1.jar,nerb,0.4.1,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+Nullscape_1.20.x_v1.2.8.jar,nullscape,1.2.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+numismaticoverhaul-1.20.1-2.0.2.jar,numismaticoverhaul,2.0.2,yes,unverified,mod,direct API integration,M6,Optional coin prices for traders,Item trades,,not tested,"CurrencyHelper, CurrencyConverter and CurrencyResolver under tallestred.numismaticoverhaul"
+O123456789-forge-1.0.3+1.20.1.jar,o123456789,1.0.3+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+obscure_api-18.jar,obscure_api,18,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+OctoLib-FORGE-0.5.0.1+1.20.1.jar,octolib,0.5.0.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+oculus-mc1.20.1-1.8.0.jar,oculus,1.8.0,yes,client,mod,coexistence,M7,Rendering regression test,None,,not tested,
+OpenLoader-Forge-1.20.1-19.0.5.jar,openloader,19.0.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+OverflowingBars-v8.0.1-1.20.1-Forge.jar.disabled,overflowingbars,,disabled,unverified,mod,disabled,,,,,not applicable,
+overforge-forge-3.0.0.jar,overforge,3.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+overgeared_epic_knights-1.20.1-1.1.1.jar,overgeared_epic_knights,1.20.1-1.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+overgeared_iaf-0.63.jar,overgeared_iaf,0.63,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+overgeared_spears-0.6.jar,overgeared_spears,0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+overgeared-forge-1.20.1-1.6.37.jar,overgeared,1.20.1-1.6.37,yes,unverified,mod,data mapping,M5,Quality data kept on NPC gear,Ignore quality,,not tested,
+overgearedspartan_shld-0.72.jar,overgearedspartan_shld,0.71,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+overgearedspartan-0.67.jar,overgearedspartan,0.67,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+packmaster-1.0.1.jar,packmaster,1.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+paladins-forge-3.1.3+1.20.1.jar,paladins,3.1.3,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+pamhc2foodcore-1.20.4-1.0.5.jar,pamhc2foodcore,1.0.5,yes,unverified,mod,data mapping,M3,Food and loot replacements for old HarvestCraft,Vanilla loot,,not tested,"File says 1.20.4 but it declares Minecraft [1.20,) and Forge [40,), and it loaded"
+pamhc2trees-1.20-1.0.2.jar,pamhc2trees,1.0.2,yes,unverified,mod,data mapping,M3,Fruit farm definitions,Skip unknown trees,,not tested,
+PaperDoll-v8.0.0-1.20.1-Forge.jar,paperdoll,8.0.0,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+Paraglider-forge-20.1.3.jar,paraglider,20.1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+particlerain-4.0.3-1.20.1-forge.jar,particlerain,4.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+particular-1.20.1-Forge-1.5.7.jar,particular,1.5.7,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+Patchouli-1.20.1-85-FORGE.jar,patchouli,1.20.1-85-FORGE,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Pehkui-3.8.2+1.20.1-forge.jar,pehkui,3.8.2+1.20.1-forge,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+perspective_api-1.5.0-beta+forge-1.20.1.jar,perspective_api,1.5.0-beta+forge-1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+petrichor-forge-1.20.1-1.6.0.jar,petrichor,1.6.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+pikafishing-0.0.4-mc1.20.1-forge.jar,pikafishing,0.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+pioneer-2.0.0-a1.jar.disabled,pioneer,,disabled,unverified,mod,disabled,,,,,not applicable,
+Placebo-1.20.1-8.6.3.jar,placebo,8.6.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+Platform-forge-1.20.1-1.4.2.jar,platform,1.4.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+player-animation-lib-forge-1.0.2-rc1+1.20.jar,playeranimator,1.0.2-rc1+1.20,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+polymorph-forge-0.49.11+1.20.1.jar,polymorph,0.49.11+1.20.1,yes,unverified,mod,coexistence,M4,Recipe conflicts in the Engineering Bench,First match wins,,not tested,AW bench is not a Polymorph-aware menu yet
+polytone-1.20-3.5.26.jar,polytone,1.20-3.5.26,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+ponderjs-1.20.1-2.1.0.jar,ponderjs,2.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+portablewardrobearmorswap-1.0.2.5-forge-1.20.1.jar,portablewardrobearmorswap,1.0.2.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Presence Footsteps [FORGE] 1.0.0.jar,presencefootsteps,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Prism-1.20.1-forge-1.0.5.jar,prism,1.0.5,yes,client,library,coexistence,M7,,,,not tested,Not assessed individually
+protection_pixel-2.2.1-forge-1.20.1.jar,protection_pixel,2.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+puffish_skills-0.19.2-1.20-forge.jar,puffish_skills,0.19.2,yes,unverified,mod,coexistence,M7,None planned,None,,not tested,
+PuzzlesLib-v8.1.36-1.20.1-Forge.jar,puzzleslib,8.1.36,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+quantified api-omni-2.2.4.jar,quantified,2.2.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Quark-4.0-462.jar,quark,4.0-462,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+questlog-forge-1.20.1-3.5.0.jar,questlog,3.5.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+radiantgear-forge-2.2.0+1.20.1.jar,radiantgear,2.2.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ranged_weapon_api-forge-2.3.4+1.20.1.jar,ranged_weapon_api,2.3.4+1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+realmrpg_quests-0.1.1-forge-1.20.1.jar,realmrpg_quests,0.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+realmrpg_skeletons-1.1.0-forge-1.20.1.jar,realmrpg_skeletons,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+redeco-1.14.1-forge-1.20.1.jar,redeco,1.14.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+refinedstorage-1.12.4.jar,refinedstorage,1.12.4,yes,unverified,mod,shared standard,M4,Item handler access through interfaces,Skip block,,not tested,
+refurbished_furniture-forge-1.20.1-1.0.20.jar,refurbished_furniture,1.0.20,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+RegionsUnexploredForge-0.5.6+1.20.1.jar,regions_unexplored,0.5.6,yes,unverified,mod,data mapping,M2,Biome tags for settlements,Vanilla biomes,,not tested,
+reliable_advancements-forge-1.20.1-4.1.0.jar,reliable_advancements,4.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+reliable_backpacks-forge-1.20.1-1.8.2.jar,reliable_backpacks,1.8.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+reliable_gliders-2.1.0-1.20.1-forge.jar,reliable_gliders,2.1.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+reliable_requiem-2.2.0-1.20.1-forge.jar,reliable_requiem,2.2.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+relics-forge-1.4.0+1.20.1.jar,relics_rpgs,1.4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+resourcefulconfig-forge-1.20.1-2.1.3.jar,resourcefulconfig,2.1.3,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+resourcefullib-forge-1.20.1-2.1.29.jar,resourcefullib,2.1.29,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+ResourcePackOverrides-v8.0.3-1.20.1-Forge.jar,resourcepackoverrides,8.0.3,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+rhino-forge-2001.2.3-build.10.jar,rhino,2001.2.3-build.10,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+rice-delight-forge-1.20.1-2.0.0.jar,rice_delight,1.20.1-0.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+richs_races_wood_elves-1.0.0-forge-1.20.1.jar,richs_races_wood_elves,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+roadarchitect-1.6.1-forge+1.20.1.jar.disabled,roadarchitect,,disabled,unverified,mod,disabled,,,,,not applicable,
+roadweaver-forge-2.1.1-1.20.1.jar.disabled,roadweaver,,disabled,unverified,mod,disabled,,,,,not applicable,
+rogues-forge-3.1.3+1.20.1.jar,rogues,3.1.3,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+rpgseriescompat-1.0.jar,zz_rpgseriescompat,1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+rsgauges-1.2.22.jar,rsgauges,1.2.22,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+runes-forge-1.3.2+1.20.1.jar,runes,1.3.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+rustic-cooking-0.4.23.jar,cookingforblockheads_wood_variants,0.4.23,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+rustic-recrafted-forge-1.20.1-1.0.2.jar,rustic,1.0.2,yes,unverified,mod,data mapping,M3,"Crops, furniture blocks in templates, loot",Vanilla loot; template substitution,,not tested,Rustic Recrafted 1.0.2 keeps the rustic namespace; blocks need checking one by one
+rustling_leaves-forge-1.20.1-2.8.1.jar,rustling_leaves,2.8.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+ryus-atlas-map-forge-1.20.1-0.18.0a.jar,ryus_atlas,,no: added after 2026-12-06,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+salt-1.20.1-1.2.6.jar,salt,1.2.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sawmill-1.20-1.4.11.jar,sawmill,1.20-1.4.11,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+scholar-1.20.1-1.2.10-forge.jar,scholar,1.2.10,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+seasonal_lets_do-forge-1.3.0+1.20.1.jar,seasonal_lets_do,1.3.0+1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+seasonhud-forge-1.20.1-2.0.11.jar,seasonhud,2.0.11,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+selling_bin-1.4.3-FORGE-1.20.1.jar,selling_bin,1.4.3-FORGE-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SereneSeasons-forge-1.20.1-9.1.0.3.jar,sereneseasons,9.1.0.3,yes,unverified,mod,direct API integration,M3,Farm workers respect crop seasons,Ignore seasons,,not tested,"ModFertility.isCropFertile found, but it is not in the api package; season crop tags are the stable route"
+shield_api-forge-2.2.0+1.20.1.jar,shield_api,2.2.0+1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+ShippingBin-forge-1.20.1-5.jar,shippingbin,5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+shortstacks-1.2.3.jar,shortstacks,1.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+shutterup-forge-1.20.1-1.2.1.jar,shutterup,1.2.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+simpleraces-1.0.2-forge-1.20.1.jar,simpleraces,1.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SkeletonAIFix-v20.1.1-1.20.1-Forge.jar,skeletonaifix,20.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+skill_tree-forge-1.6.2+1.20.1.jar,skill_tree_rpgs,1.6.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SmartBrainLib-forge-1.20.1-1.15.jar,smartbrainlib,1.15,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+smoothboot(reloaded)-mc1.20.1-0.0.4.jar,smoothboot,0.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+smoothchunk-1.20.1-4.4.jar,smoothchunk,1.20.1-4.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SnowRealMagic-1.20.1-Forge-10.7.0.jar,snowrealmagic,10.7.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sodiumdynamiclights-forge-1.0.10-1.20.1.jar,sodiumdynamiclights,1.0.9,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+sodiumextras-forge-1.0.7-1.20.1.jar,sodiumextras,1.0.6,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+sodiumoptionsapi-forge-1.0.10-1.20.1.jar,sodiumoptionsapi,1.0.10,yes,client,library,coexistence,M7,,,,not tested,Not assessed individually
+solapplepie-1.20.1-2.3.0.jar,solapplepie,1.20.1-2.3.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+solcarrot-1.20.1-1.15.1.jar.disabled,solcarrot,,disabled,unverified,mod,disabled,,,,,not applicable,
+SomeMoreBlocks@forge-1.20.1-1.0.7-bp.jar,somemoreblocks,1.0.7-bp,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sootychimneys-forge-1.20.1-1.3.4.jar,sootychimneys,1.3.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sophisticatedbackpacks-1.20.1-3.26.17.2231.jar,sophisticatedbackpacks,3.26.17.2231,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sophisticatedcore-1.20.1-1.5.17.2435.jar,sophisticatedcore,1.5.17.2435,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+sophisticatedstorage-1.20.1-1.5.10.2204.jar,sophisticatedstorage,1.5.10.2204,yes,unverified,mod,shared standard,M4,Item handler access for couriers and warehouses,Skip block,,not tested,
+sophisticatedstoragecreateintegration-1.20.1-0.1.26.245.jar,sophisticatedstoragecreateintegration,0.1.26.245,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sound-physics-remastered-forge-1.20.1-1.5.1.jar,sound_physics_remastered,1.20.1-1.5.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+spacecatasb-20.17.1.jar,spacecatasb,20.17.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+spark-1.10.53-forge.jar,spark,1.10.53,yes,unverified,mod,coexistence,M7,Used for profiling,None,,not tested,
+sparsestructures-forge-1.20.1-3.0.jar,sparsestructures,3.0,yes,unverified,mod,coexistence,M2,Spacing applies if AW uses structure sets,None,,not tested,"Pack factor is 1.75, so converted settlements would be spread further unless given their own factor"
+spartanaether-1.20.1-1.1.1.jar.disabled,spartanaether,,disabled,unverified,mod,disabled,,,,,not applicable,
+spartanfire-1.20.1-2.1.0.jar,spartanfire,2.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SpartanShields-1.20.1-forge-3.1.1.jar,spartanshields,3.1.1,yes,unverified,mod,data mapping,M5,NPC shields,Vanilla shields,,not tested,
+spartantoolkit-1.20.1-1.6.1.jar,spartantoolkit,1.20.1-1.6.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+spartantwilight-1.20.1-3.1.1.jar,spartantwilight,1.20.1-3.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+SpartanWeaponry-1.20.1-forge-3.2.1-all.jar,spartanweaponry,3.2.1,yes,unverified,mod,data mapping,M5,"NPC equipment roles, thrown weapons",Vanilla gear,,not tested,
+spartanweaponryaquaculture-0.2-1.20.1.jar,spartanweaponryaquaculture,0.2-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+spear-backport-forge-1.4.7-1.20.1.jar,spears,1.4.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+spell_engine-forge-1.10.10+1.20.1.jar,spell_engine,1.10.10+1.20.1,yes,unverified,mod,direct API integration,M5,Faction spellcasters using pack spells (second provider),Built-in caster,,not tested,Jar staged; needs a check that non-player casters work
+spell_power-forge-1.6.1+1.20.1.jar,spell_power,1.6.1+1.20.1,yes,unverified,mod,shared standard,M5,Spell strength attributes,Fixed values,,not tested,
+spelunkery-1.20.1-0.3.16-forge.jar,spelunkery,1.20.1-0.3.16,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+starcatcher_delight-3.2.1-FORGE-1.20.1.jar,starcatcher_delight,3.2.1-FORGE-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+starcatcher-3.3.10-FORGE-1.20.1.jar,starcatcher,3.3.10-FORGE-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+starterkit-1.20.1-9.0.jar,starterkit,9.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Steam_Rails-1.7.3+forge-mc1.20.1.jar,railways,1.7.3+forge-mc1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+steampowered-1.20.1-3.1.0.jar,steampowered,1.20.1-3.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Stoneworks-v8.0.0-1.20.1-Forge.jar,stoneworks,8.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+stonezone-1.20-2.9.13-forge.jar.disabled,stonezone,,disabled,unverified,mod,disabled,,,,,not applicable,
+StorageDrawers-forge-1.20.1-12.15.1.jar,storagedrawers,12.15.1,yes,unverified,mod,shared standard,M4,Item handler access; respect locked drawers,Skip block,,not tested,
+StreamsReflowing-1.20.1-forge-2.15.2.jar,streamsreflowing,2.15.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+structure_layout_optimizer-forge-1.0.11.jar,structure_layout_optimizer,1.0.11,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+structure_pool_api-forge-1.2.1+1.20.1.jar,structure_pool_api,1.2.1+1.20.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+structureessentials-1.20.1-5.1.jar,structureessentials,1.20.1-5.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+summoningrituals-forge-1.20.1-2.0.9.jar,summoningrituals,1.20.1-2.0.9,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+supplementaries-1.20-3.1.44-forge.jar,supplementaries,1.20-3.1.44,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+suppsquared-1.20-1.1.29.jar,suppsquared,1.20-1.1.29,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Swappable Helms 1.0.jar,quick_swap,0.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+sweety_garden-1.0.3b-forge-1.20.1.jar,sweety_garden,1.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+swinginglanterns-forge-1.20.1-2.0.4.jar,swinginglanterns,1.20.1-2.0.4,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+tctcore-2.3-forge-1.20.1.jar,tctcore,2.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+tectonic-3.0.17-forge-1.20.1.jar.disabled,tectonic,,disabled,unverified,mod,disabled,,,,,not applicable,
+TerraBlender-forge-1.20.1-3.0.1.10.jar,terrablender,3.0.1.10,yes,unverified,mod,coexistence,M2,Biome tags,None,,not tested,
+terrariums-4.2.0-1.20.1-forge.jar,terrariums,4.2.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+tf_dnv-1.2.3.jar,tf_dnv,1.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+tfmg-1.0.2f.jar,tfmg,1.0.2f,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+thermal_foundation-1.20.1-11.0.6.70.jar,thermal_foundation,11.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+theurgy_kubejs-1.20.1-1.1.0.jar,theurgy_kubejs,1.1.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+theurgy-1.20.1-1.31.0.jar,theurgy,1.31.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+thief-1.20.1-1.2.2-forge.jar.disabled,thief,,disabled,unverified,mod,disabled,,,,,not applicable,
+ThinAir-v8.1.7-1.20.1-Forge.jar,thinair,8.1.7,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+threadtweak-1.20.1-Forge-1.0.0.jar,threadtweak,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+tombstone-1.20.1-9.1.5.jar.disabled,tombstone,,disabled,unverified,mod,disabled,,,,,not applicable,
+toms_storage-1.20-1.7.1.jar,toms_storage,1.7.1,yes,unverified,mod,shared standard,M4,Item handler access,Skip block,,not tested,
+tonicore-forge-1.20.1-1.0.3.jar.disabled,tonicore,,disabled,unverified,library,disabled,,,,,not applicable,
+tonistructures-1.2.1+forge-1.20.1.jar.disabled,tonistructures,,disabled,unverified,mod,disabled,,,,,not applicable,
+tools_complement-1.20.1-4.0.0.25.jar,tools_complement,4.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+totw_additions-1.3.1-1.20.x-forge.jar,totw_additions,1.3.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+totw_modded-forge-1.20.1-1.0.6.jar,totw_modded,1.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+towers-of-the-wild-modded-extra-towers-1.0.8.jar,mr_towers_ofthewildmoddedextratowers,1.0.8,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+TradingPost-v8.0.2-1.20.1-Forge.jar,tradingpost,8.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+trashslot-forge-1.20.1-15.1.5.jar,trashslot,15.1.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+TravelersTitles-1.20-Forge-4.0.2.jar,travelerstitles,1.20-Forge-4.0.2,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+tru.e-ending-v1.1.0c.jar,mr_limesplatus_ending,1-v1.1.0c,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+tssnbtfix-1.0.2.jar,tssnbtfix,1.0.2,yes,client,mod,coexistence,M7,,,,not tested,Not assessed individually
+Twigs-1.20.1-3.1.0.jar,twigs,1.20.1-3.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+twilight_spark_delight-1.20.1-1.0.9.jar,twilight_spark_delight,1.0.9,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+twilightforest-1.20.1-4.3.2508-universal.jar,twilightforest,4.3.2508,yes,unverified,mod,direct API integration,M3,NPC day and night schedule,Overworld schedule,,not tested,"fixed_time is 13000 (always dusk), so the old 12,000-of-24,000 rule must read the day counter, not the sky"
+txnilib-forge-1.0.24-1.20.1.jar,txnilib,1.0.24,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+undead_unleashed-2.0.6-forge-1.20.1.jar,undead_unleashed,2.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+UniversalEnchants-v8.0.0-1.20.1-Forge.jar,universalenchants,8.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+valarian_conquest-4.2.2-forge-1.20.1.jar.disabled,valarian_conquest,,disabled,unverified,mod,disabled,,,,,not applicable,
+valhelsia_core-forge-1.20.1-1.1.2.jar,valhelsia_core,1.1.2,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+valhelsia_furniture-forge-1.20.1-1.1.3.jar,valhelsia_furniture,1.1.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+valhelsia_structures-forge-1.20.1-1.1.2.jar,valhelsia_structures,1.20.1-1.1.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+valkyrienskies-120-2.4.11.jar.disabled,valkyrienskies,,disabled,unverified,mod,disabled,,,,,not applicable,
+Vanilla-Backport-X-Farmer's-Delight-Compat-1.20.1.jar,vanilla_backport_x_farmer_s_delight_compat_1_20,1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+VanillaBackport-forge-1.20.1-1.2.2.jar,vanillabackport,1.2.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+variantsandventures-forge-1.0.28+mc1.20.1.jar,variantsandventures,1.0.28,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+vb-compat-2.3-1.20.1.jar,mr_vb_compat,2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+verdantvibes-1.0.3-1.20.1.jar,verdantvibes,1.0.3-1.20.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+villagergolemhealer 1.20.1.jar,villagergolemhealer,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+vintage-1.20.1-1.6.4.jar,vintage,1.20.1-1.6.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+vintagedelight-0.1.6.jar,vintagedelight,0.1.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+VisualWorkbench-v8.0.1-1.20.1-Forge.jar,visualworkbench,8.0.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+vsclaims-0.0.1.jar.disabled,vsclaims,,disabled,unverified,mod,disabled,,,,,not applicable,
+wardrobe-1.0.3.1-forge-1.20.1.jar,wardrobe,1.0.3.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wares-1.20.1-1.2.10.jar,wares,1.2.10,yes,unverified,mod,data mapping,M6,Delivery goods,None,,not tested,
+warp-portals-1.4.0.jar,mr_warp_portals,1.4.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+warriors_of_past_epoch_[Forge]_1.20.1_1.4.jar,warriorsofpastepoch,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+waybound-forge-0.1.1+1.20.1.jar,waybound,0.1.1,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+waystones-forge-1.20.1-14.1.21.jar,waystones,14.1.21,yes,unverified,mod,data mapping,M6,Optional waystones in settlements,No waystone,,not tested,10 templates use old waystones
+weaponleveling-1.20.1-3.2.0-forge.jar,weaponleveling,3.2.0,yes,unverified,mod,data mapping,M5,Pack script sorts AW mobs into XP tiers,None,,not tested,"farmland_weapon_leveling.js sorts by mob category and health, so AW civilians need a non-monster category"
+weaponmaster_ydm-forge-1.20.1-4.2.3.jar,weaponmaster_ydm,4.2.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wine-cabinet-compat-1.0.3.jar,dreamdawn,1.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wishlist-0.1.1-forge1.20.1.jar,wishlist,,no: added after 2026-12-06,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wizards-forge-3.1.3+1.20.1.jar,wizards,3.1.3,yes,unverified,mod,data mapping,M5,NPC gear roles and spell lists,Vanilla gear,,not tested,
+wl_bc_compat-forge-1.0.0.jar,wl_bc_compat,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wonderoussea-1.0.4-forge-1.20.1.jar,wonderoussea,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+woodworks-1.20.1-3.0.2.jar,woodworks,3.0.2,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+wope_steel_addon-1.1.0.jar,wope_steel_addon,1.0.0,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+world_preview-forge-1.20.1-1.3.1.jar.disabled,world_preview,,disabled,unverified,mod,disabled,,,,,not applicable,
+worldedit-mod-7.2.15.jar,worldedit,7.2.15+6463-5ca4dff,yes,unverified,mod,coexistence,M2,None planned,None,,not tested,
+WunderLib-20.0.1.jar,wunderlib,20.0.1,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+xaerominimap-forge-1.20.1-26.6.0.jar.disabled,xaerominimap,,disabled,unverified,mod,disabled,,,,,not applicable,
+XaeroPlus-2.37.2+forge-1.20.1-WM1.47.0-MM26.6.0.jar.disabled,xaeroplus,,disabled,unverified,mod,disabled,,,,,not applicable,
+xaeroworldmap-forge-1.20.1-1.47.0.jar.disabled,xaeroworldmap,,disabled,unverified,mod,disabled,,,,,not applicable,
+XC-Jumps-1.3-1.20.1.jar.disabled,xcjumps,,disabled,unverified,mod,disabled,,,,,not applicable,
+xmxw-2.8.0+1.20.1-forge.jar.disabled,xmxw,,disabled,unverified,mod,disabled,,,,,not applicable,
+yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar,yet_another_config_lib_v3,3.6.6+1.20.1-forge,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+YungsApi-1.20-Forge-4.0.6.jar,yungsapi,1.20-Forge-4.0.6,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterDungeons-1.20-Forge-4.0.4.jar,betterdungeons,1.20-Forge-4.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterEndIsland-1.20-Forge-2.0.6.jar,betterendisland,1.20-Forge-2.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterJungleTemples-1.20-Forge-2.0.5.jar,betterjungletemples,1.20-Forge-2.0.5,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterMineshafts-1.20-Forge-4.0.4.jar,bettermineshafts,1.20-Forge-4.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar,betterfortresses,1.20-Forge-2.0.6,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar,betteroceanmonuments,1.20-Forge-3.0.4,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+YungsBetterStrongholds-1.20-Forge-4.0.3.jar,betterstrongholds,1.20-Forge-4.0.3,yes,unverified,mod,coexistence,M7,,,,not tested,Not assessed individually
+Zeta-1.0-31.jar,zeta,1.0-31,yes,unverified,library,coexistence,M7,,,,not tested,Not assessed individually

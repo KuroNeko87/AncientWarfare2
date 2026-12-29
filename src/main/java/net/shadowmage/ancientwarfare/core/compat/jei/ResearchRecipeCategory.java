@@ -1,69 +1,68 @@
 package net.shadowmage.ancientwarfare.core.compat.jei;
 
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.ICraftingGridHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.config.Constants;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.research.ClientResearch;
+import net.shadowmage.ancientwarfare.core.research.ResearchGoal;
 
-import javax.annotation.Nullable;
-import java.util.List;
+public class ResearchRecipeCategory implements IRecipeCategory<ResearchRecipe> {
+	private final IDrawable background, icon, slot, arrow;
 
-public abstract class ResearchRecipeCategory {
-	private static final int CRAFT_OUTPUT_SLOT = 0;
-	private static final int CRAFT_INPUT_SLOT = 1;
-	private static final int WIDTH = 116;
-	private static final int HEIGHT = 54;
-	private final IDrawable background;
-	private final ICraftingGridHelper craftingGridHelper;
-	private final IDrawable icon;
-
-	public ResearchRecipeCategory(IGuiHelper guiHelper) {
-		ResourceLocation location = Constants.RECIPE_GUI_VANILLA;
-		background = guiHelper.createDrawable(location, 0, 60, WIDTH, HEIGHT);
-		craftingGridHelper = guiHelper.createCraftingGridHelper(CRAFT_INPUT_SLOT, CRAFT_OUTPUT_SLOT);
-		icon = guiHelper.createDrawable(new ResourceLocation(AncientWarfareCore.MOD_ID + ":textures/items/core/research_book.png"), 0, 0, 16, 16, 16, 16);
+	ResearchRecipeCategory(IGuiHelper gui) {
+		background = gui.createBlankDrawable(140, 68);
+		icon = gui.createDrawableItemStack(new ItemStack(AWCoreRegistries.ENGINEERING_STATION_ITEM.get()));
+		slot = gui.getSlotDrawable();
+		arrow = gui.getRecipeArrow();
 	}
 
-	@Nullable
-	public IDrawable getIcon() {
-		return icon;
-	}
+	@Override
+	public RecipeType<ResearchRecipe> getRecipeType() {return AWJeiPlugin.RESEARCH;}
 
-	public String getModName() {
-		return AncientWarfareCore.MOD_ID;
-	}
+	@Override
+	public Component getTitle() {return Component.translatable("gui.ancientwarfare.jei.research_crafting");}
 
-	public IDrawable getBackground() {
-		return background;
-	}
+	@Override
+	public IDrawable getBackground() {return background;}
 
-	public void setRecipe(IRecipeLayout recipeLayout, ResearchRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
+	@Override
+	public IDrawable getIcon() {return icon;}
 
-		guiItemStacks.init(CRAFT_OUTPUT_SLOT, false, 94, 18);
+	@Override
+	public ResourceLocation getRegistryName(ResearchRecipe recipe) {return recipe.getId();}
 
-		for (int y = 0; y < 3; ++y) {
-			for (int x = 0; x < 3; ++x) {
-				int index = CRAFT_INPUT_SLOT + x + (y * 3);
-				guiItemStacks.init(index, true, x * 18, y * 18);
-			}
+	@Override
+	public void setRecipe(IRecipeLayoutBuilder builder, ResearchRecipe recipe, IFocusGroup focuses) {
+		NonNullList<Ingredient> grid = recipe.grid();
+		for (int i = 0; i < 9; i++) {
+			builder.addSlot(RecipeIngredientRole.INPUT, 1 + i % 3 * 18, 1 + i / 3 * 18).setBackground(slot, -1, -1).addIngredients(grid.get(i));
 		}
-
-		List<List<ItemStack>> inputs = ingredients.getInputs(ItemStack.class);
-		List<List<ItemStack>> outputs = ingredients.getOutputs(ItemStack.class);
-
-		if (recipeWrapper instanceof ShapedResearchRecipeWrapper) {
-			ShapedResearchRecipeWrapper shapedWrapper = (ShapedResearchRecipeWrapper) recipeWrapper;
-			craftingGridHelper.setInputs(guiItemStacks, inputs, shapedWrapper.getWidth(), shapedWrapper.getHeight());
-		} else {
-			craftingGridHelper.setInputs(guiItemStacks, inputs);
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 19).setBackground(slot, -1, -1)
+				.addItemStack(recipe.getResultItem(Minecraft.getInstance().level.registryAccess()));
+		if (!recipe.isShaped()) {
+			builder.setShapeless();
 		}
-		guiItemStacks.set(CRAFT_OUTPUT_SLOT, outputs.get(0));
+	}
+
+	@Override
+	public void draw(ResearchRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
+		arrow.draw(graphics, 62, 19);
+		boolean known = ClientResearch.isUnlocked(Minecraft.getInstance().player.getUUID(), recipe.research());
+		graphics.drawString(Minecraft.getInstance().font, Component.translatable("gui.ancientwarfare.research.requires", ResearchGoal.name(recipe.research())),
+				0, 58, known ? 0x207020 : 0xA02020, false);
 	}
 }

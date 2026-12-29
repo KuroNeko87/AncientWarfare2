@@ -1,0 +1,32 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:invention"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 20
+    },
+    {
+      "ingredient": {
+        "tag": "forge:rods/wooden"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:charcoal"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:torch"
+      },
+      "count": 4
+    }
+  ]
+}

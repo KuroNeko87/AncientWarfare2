@@ -1,0 +1,16 @@
+{
+  "research.ancientwarfare.unknown": "Unknown research (%s)",
+  "gui.ancientwarfare.research.no_book": "Insert a bound Research Book",
+  "gui.ancientwarfare.research.energy": "Energy: %s / %s",
+  "gui.ancientwarfare.research.click_to_queue": "Click to queue",
+  "gui.ancientwarfare.research.click_to_unqueue": "Click to remove",
+  "gui.ancientwarfare.research.requires": "Requires: %s",
+  "gui.ancientwarfare.research.locked": "%s has not been researched",
+  "gui.ancientwarfare.hammer.toggle": "Sneak and use in the air to switch mode",
+  "gui.ancientwarfare.jei.missing_items": "Missing items",
+  "gui.ancientwarfare.jei.research_crafting": "Research Crafting",
+  "commands.ancientwarfare.research.unknown_goal": "Unknown research goal: %s",
+  "commands.ancientwarfare.research.changed": "Updated research for %s (%s completed)",
+  "commands.ancientwarfare.research.unchanged": "Nothing to change for %s",
+  "commands.ancientwarfare.research.list": "%s has completed %s of %s goals: %s"
+}

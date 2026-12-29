@@ -1,153 +1,81 @@
-buildscript {
-    repositories {
-        jcenter()
-        maven {
-            name = "forge"
-            url = "http://files.minecraftforge.net/maven"
-        }
-        maven {
-            name = "sonatype"
-            url = "https://oss.sonatype.org/content/repositories/snapshots/"
-        }
-        maven {
-            url "https://plugins.gradle.org/m2/"
-        }
-    }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
-    }
-}
-
 plugins {
-    id "org.sonarqube" version "2.6.2"
-    id "maven-publish"
-    id "de.fuerstenau.buildconfig" version "1.1.8"
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-// We apply the 'forge' plugin, so ForgeGradle can do it's stuff.
-apply plugin: 'net.minecraftforge.gradle.forge'
-apply plugin: 'idea'
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-repositories {
-
-    maven {
-        name "Curse Maven"
-        url = "https://www.cursemaven.com"
-    }
-    maven { 
-        url "http://dvs1.progwml6.com/files/maven" 
+// GameTests are compiled and run separately so they never ship in the mod jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
 }
 
-minecraft{
-    version = minecraft_version + "-" + forge_version
-    mappings = mcp_mappings
-    runDir = "run"
-    replaceIn "automation/AncientWarfareAutomation.java"
-    replaceIn "core/AncientWarfareCore.java"
-    replaceIn "npc/AncientWarfareNPC.java"
-    replaceIn "structure/AncientWarfareStructure.java"
-    replaceIn "vehicle/AncientWarfareVehicles.java"
-    replace "@VERSION@", "${project.minecraft.version}-${project.major}.${project.minor}.${project.patch}"
-    replace "0.000.000.001", "$forge_version"
-}
-version = minecraft.version + "-" + project.major +"."+ project.minor +"."+ project.patch
-group = "shadowmage"
-archivesBaseName = "ancientwarfare"
-
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
-
-dependencies {
-    deobfCompile "curse.maven:RedstoneFlux-270789:2920436"
-    deobfCompile "curse.maven:jei-238222:8623356"
-    deobfCompile "curse.maven:CodeChickenLib-242818:2779848"
-    deobfCompile "curse.maven:FTBLib-237167:2985811"
-
-    compile "curse.maven:ElectroblobsWizardry-265642:8320066"
-    compile "curse.maven:infinitylib-251396:3317119"
-    compile "curse.maven:agricraft-225635:3317747"
-}
-
-buildConfig {
-    appName = project.name       // sets value of NAME field
-    version = project.version // sets value of VERSION field,
-
-    clsName = 'BuildConfig'      // sets the name of the BuildConfig class
-    packageName = 'net.shadowmage.ancientwarfare'  // sets the package of the BuildConfig class,
-    charset = 'UTF-8'            // sets charset of the generated class,
-
-    buildConfigField 'boolean', 'UNSTABLE', {isUnstable()}
-}
-
-processResources{
-    // replace stuff in mcmod.info, nothing else
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
-                
-        // replace version and mcversion
-        expand 'version':project.version, 'mcversion':project.minecraft.version
-    }
-        
-    // copy everything else, thats not the mcmod.info
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
-    }
-    rename '(.+_at.cfg)', 'META-INF/$1'
-}
-
-jar {
-    manifest {
-        attributes 'FMLAT': 'ancientwarfare_at.cfg'
-    }
-}
-
-static def getBuildNumber() {
-    if (System.getenv("GITHUB_RUN_NUMBER") != null) {
-        return Integer.valueOf(Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER")) + 830).toString()
-    }
-    return ""
-}
-
-def getStable() {
-    if (isUnstable()) {
-        return "unstable"
-    }
-    return ""
-}
-
-def isUnstable() {
-//    return (System.getenv("GITHUB_REF") == null || System.getenv("GITHUB_REF").endsWith("-dev"));
-    return false; // I don't want to deal with people not trusting the build
-}
-
-task minifyStructureTemplates(type: MinifyStructuresTask) {
-    templateFolder = "$projectDir/src/main/resources/assets/ancientwarfare/template/"
-}
-
-publishing {
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/P3pp3rF1y/AncientWarfare2")
-            credentials {
-                username = project.findProperty("gpr.user") ?: System.getenv("GPR_USER")
-                password = project.findProperty("gpr.key") ?: System.getenv("GPR_API_KEY")
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file("run/${name}")
+            property 'forge.logging.console.level', 'info'
+            mods { ancientwarfare { source sourceSets.main } }
+        }
+        client {
+            // -Psmoke runs the unattended client check in src/gametest.
+            if (project.hasProperty('smoke')) {
+                property 'aw.smoke', 'true'
+                mods { ancientwarfare { source sourceSets.gametest } }
             }
         }
-    }
-    publications {
-        gpr(MavenPublication) {
-            artifactId 'ancientwarfare2'
-
-            from components.java
+        server { args '--nogui' }
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            mods { ancientwarfare { source sourceSets.gametest } }
         }
     }
 }
 
-sonarqube {
-    properties {
-        property "sonar.projectName", "Ancient Warfare 2"
-        property "sonar.projectKey", "ancientwarfare"
+repositories {
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei'; includeGroupByRegex 'net\\.mezzdev.*' }
     }
 }
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Optional integration: compile against the API only, never bundled or required.
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    // -PwithJei puts the real JEI in development runs; without it, runs prove JEI is optional.
+    if (project.hasProperty('withJei')) {
+        runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var props = [mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE.txt') { into 'META-INF' }
+    manifest {
+        attributes(['Implementation-Title': 'Ancient Warfare 2', 'Implementation-Version': project.version])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

@@ -1,0 +1,93 @@
+# Parity: Ancient Warfare 2 1.12.2 to 1.20.1
+
+Baseline: branch `1.12.x`, `fb348b77144d7337d32f011bfc8a114a53a238c9` (AW 2.10.2). It was still the newest commit on 2026-12-29.
+
+**Parity is not reached.** Only the parts marked *Ported* exist in 1.20.1. "Tested" means an automated test or scripted run covers it; nothing here is based on a successful launch alone.
+
+## What the baseline contains
+
+| Module | Mod ID | Java files | Lines | Main content |
+|---|---|---|---|---|
+| Core | `ancientwarfare` | 276 | 21,803 | Research, engineering and research stations, backpack, manual, commands, JEI, FTB |
+| Automation | `ancientwarfareautomation` | 229 | 20,847 | 6 work sites, warehouse, mailbox, torque network, chunk loaders |
+| NPC | `ancientwarfarenpc` | 265 | 25,094 | Player-owned and faction NPCs, orders, town hall, 44 factions, dialogue, trades |
+| Structures | `ancientwarfarestructure` | 401 | 41,932 | Templates, scanner, builder, gates, spawners, territories, towns, 1,471 templates |
+| Vehicles | `ancientwarfarevehicle` | 208 | 26,351 | Siege engines, boats, ammunition, upgrades, armor |
+
+Files were counted with `find`; the source tree has 1,381 `.java` files in total, two of them in `buildSrc`.
+
+One jar held five mods that each needed Core. The port registers a mod ID only when its module has real content, and will keep the five IDs because templates and saves refer to them.
+
+## Core
+
+| Feature | State | Tests | Notes |
+|---|---|---|---|
+| 30 research goals | Ported, tested | `allLegacyDataLoads`, `brokenGoalsAreRejected`, server run | Now datapack files: `data/<ns>/aw_research/*.json` |
+| Research queue, progress, resources | Ported, tested | `benchCompletesQueuedResearch`, `queueRulesHold`, client run | |
+| Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
+| Research Book | Partly ported | `gatedRecipeNeedsResearch` | Binding works. The book's own overview screen is not ported |
+| Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
+| Gated recipes | 11 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | Others wait for their items. Counted ingredients in recipes are not supported yet (goals support them) |
+| JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
+| Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
+| `/awresearch` | Ported, tested | Server run | Added `list` |
+| Research notes in chests, backpack, manual, info tool | Not started | | |
+| FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
+
+### Deliberate changes
+
+- **Research belongs to the player's UUID, not name.** A name change used to lose progress.
+- **Each client receives only its own research**, plus that of a book in a bench it has open. 1.12 sent everyone's to everyone.
+- **Quills work on a plain use.** Sneak to open the bench with a quill in hand. In 1.12 the screen opened first.
+- **The hammer changes mode with sneak-use in the air** instead of a key. The key will return with the other item keys.
+- **Shift-clicking the result crafts until ingredients or space run out,** like vanilla. 1.12 stopped at one stack.
+- **Items are taken all or nothing** when research starts or JEI fills the grid.
+- Dyes changed in Minecraft 1.13. Black dye or ink sacs, and blue dye or lapis, are both accepted.
+
+### Known gaps in this slice
+
+- *Machinery* and *Mass Production* need gears, bearings and shafts, which arrive with Automation. Until then no item satisfies them, so everything behind them can only be unlocked by command.
+- Anyone who can open a Research Bench can change the queue of the book inside, as in 1.12.
+- Old worlds are not converted.
+
+## Behaviour this fork added (since upstream `446b7db2c`)
+
+1,590 files changed: 55 Java files (2 new), and 1,494 template files, nearly all renames. These must survive the port:
+
+| Fork feature | Where | State |
+|---|---|---|
+| NPC dialogue, including lizardmen | `NPCDialogue`, `dialogue.json` | Not started; becomes a test fixture in M5 |
+| Four factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Not started |
+| Nemesis factions | `AWCoreStatics`, `NpcFaction` | Not started |
+| Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Not started |
+| Stealing from unwatched chests, highlighted witnesses | `ConquerHelper`, `EventHandler` | Not started |
+| Claiming structures with few defenders left | `ConquerHelper` | Not started |
+| Faction blacklist for generation | `WorldGenStructureManager` | Not started |
+| Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
+| NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Not started |
+| Move orders come first | `NpcPlayerOwned` | Not started |
+| Lava structures, bad template handling | `StructureValidatorLava`, `TemplateLoader` | Not started |
+| Quarry fires harvest events | `WorkSiteQuarry` | Not started |
+
+## Legacy integrations
+
+| 1.12 integration | Finding | Port |
+|---|---|---|
+| FTBLib teams | Membership, ally and team ID only; no claims | FTB Teams 2001.3.2 has all three. FTB Chunks permissions are new work |
+| JEI | Client could send any recipe; server did not recheck research | Done, with server checks |
+| RedstoneFlux | Pushes torque out at 10 RF each; zero or less disables it | Forge Energy bridge in M4 |
+| BuildCraft | Only a load-order hint in `AncientWarfareAutomation`. No behaviour | Nothing to port |
+| AgriCraft | Not in the pack | Data-driven crops; no direct replacement tested |
+| Twilight Forest | Work time is day tick 0 to 11,999 of 24,000 | Dimension schedule in M3. The dimension's sky is fixed at 13000, so the rule must use the day counter |
+| Epic Siege Mod | One AI class check for hostility. Not in the pack | Hostility tags and rules |
+| Electroblob's Wizardry | One caster NPC, its spell AI, and ally events | Replaced, not identical: Iron's Spells 'n Spellbooks first, Spell Engine second. Iron's Spells is **not in the pack**; `irons_artifice` is a different mod |
+
+## Data still to convert
+
+- **Settings:** 163 rows in `config-map.csv`; 4 ported. In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
+- **Templates:** all 1,471 are listed in `template-inventory.csv` with size, territory and the other mods they need.
+- **Loot:** 36 compatibility chest tables. Better Animals Plus, ExplorerCraft, Gems++, Growthcraft and ZAWA are not in the pack, and Biomes O' Plenty is disabled.
+
+## Another port to know about
+
+The instance has a disabled `ancientwarfare-0.2.8-remastered.jar`: a separate GPL-3.0 community port that uses the same mod ID. Never enable both. It is not used as a source here. The pack's `farmland_integration.zip` still has recipes, tags and spell assignments written for it. Some name items this fork never had (sickles, halberds, lances), so those files need review before this port enters the pack.

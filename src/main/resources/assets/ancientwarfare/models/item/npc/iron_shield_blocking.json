@@ -1,6 +1,0 @@
-{
-    "parent": "ancientwarfare:item/npc/wooden_shield_blocking",
-    "textures": {
-        "0": "ancientwarfare:items/npc/iron_shield"
-    }
-}

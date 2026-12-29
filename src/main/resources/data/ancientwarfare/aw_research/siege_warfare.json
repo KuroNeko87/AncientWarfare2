@@ -1,0 +1,32 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:tactics"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "tag": "minecraft:planks"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "tag": "forge:string"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 6
+    }
+  ]
+}

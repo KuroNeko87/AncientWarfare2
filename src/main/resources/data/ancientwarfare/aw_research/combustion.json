@@ -1,0 +1,33 @@
+{
+  "time": 200,
+  "dependencies": [
+    "ancientwarfare:mining",
+    "ancientwarfare:the_wheel"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:coal"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:charcoal"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 5
+    },
+    {
+      "ingredient": {
+        "tag": "forge:netherrack"
+      },
+      "count": 12
+    }
+  ]
+}

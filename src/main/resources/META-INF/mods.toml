@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GPL-3.0-or-later"
+issueTrackerURL="https://github.com/KuroNeko87/AncientWarfare2/issues"
+
+[[mods]]
+modId="ancientwarfare"
+version="${mod_version}"
+displayName="Ancient Warfare 2"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 port by KuroNeko87"
+description='''Research, settlements, soldiers and siege warfare. Port of the friendlier-NPC fork of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfare]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ancientwarfare]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ancientwarfare]]
+modId="jei"
+mandatory=false
+versionRange="[15.20,16)"
+ordering="AFTER"
+side="CLIENT"
