@@ -8,6 +8,7 @@ import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -54,6 +55,17 @@ public final class StructureEvents {
 	public static void registerCommands(RegisterCommandsEvent event) {
 		StructureCommand.register(event.getDispatcher());
 		EncounterCommand.register(event.getDispatcher());
+	}
+
+	/** Creatures of a building that was taken back while they were not loaded. */
+	@SubscribeEvent
+	public static void creatureLoaded(EntityJoinLevelEvent event) {
+		if (!event.loadedFromDisk() && !event.getLevel().isClientSide()) {
+			BuildingPlacer.arrives(event.getEntity());
+		}
+		if (event.loadedFromDisk() && event.getLevel() instanceof ServerLevel level && level.getServer().isSameThread() && BuildJobs.of(level).isGone(event.getEntity())) {
+			event.setCanceled(true);
+		}
 	}
 
 	@SubscribeEvent

@@ -65,6 +65,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 47 | Which containers belong to a building is written down when it is placed, not marked on the block | Lootr and other mods put blocks of their own in the place, and a mark on the block would be lost | Data on the block | Port |
 | 48 | A trader without a single offer goes away after loading, as in 1.12.2; one with only closed offers stays | 13 traders in old templates have no offers | Keeping all; an empty window | Port |
 | 49 | Hoppers and pipes under a guarded vanilla chest are not stopped. The mod's own loot containers give them nothing | The same as in 1.12.2. Stopping them means changing vanilla's hopper, and one has to dig through a slow wall first | Changing the hopper | Port |
+| 50 | What stands in the way of a large building is written to files of the world before the first block changes, and what was built is written too when it stands | Neither memory nor a restart matters, a full disk stops the work before anything is lost, and undo can tell a player's work from the building's | Writing piece by piece while building; keeping it in memory | Port |
+| 51 | Of two buildings on the same ground the newer goes first, whoever placed it | The older files know nothing of the newer building and would tear a hole into it | Allowing it with a warning | Port |
 
 ## Working on it
 

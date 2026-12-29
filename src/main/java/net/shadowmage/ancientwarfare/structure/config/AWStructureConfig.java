@@ -14,6 +14,7 @@ public final class AWStructureConfig {
 	public static final ForgeConfigSpec.IntValue PERMISSION_LEVEL;
 	public static final ForgeConfigSpec.IntValue BLOCKS_PER_TICK;
 	public static final ForgeConfigSpec.IntValue INSTANT_VOLUME;
+	public static final ForgeConfigSpec.IntValue LARGE_UNDO;
 	public static final ForgeConfigSpec.IntValue GATE_SIZE;
 	public static final ForgeConfigSpec.BooleanValue GATE_GUARDS;
 	public static final Map<GateType, ForgeConfigSpec.IntValue> GATE_HEALTH = new EnumMap<>(GateType.class);
@@ -53,6 +54,7 @@ public final class AWStructureConfig {
 		PERMISSION_LEVEL = b.comment("Operator level needed to record, export, preview, place and undo buildings.").defineInRange("permission_level", 2, 1, 4);
 		BLOCKS_PER_TICK = b.comment("Blocks placed per tick while a large building goes up. Lower it if the server lags during placement.").defineInRange("blocks_per_tick", 4096, 16, 1_000_000);
 		INSTANT_VOLUME = b.comment("Buildings up to this many blocks (width x height x depth) are placed at once and can be undone. Larger ones go up over time.").defineInRange("instant_volume", 250_000, 0, 4_000_000);
+		LARGE_UNDO = b.comment("How many larger buildings per dimension can be taken back, also after a restart. What stood there before is kept in the world folder under data/ancientwarfare_undo. 0: none.").defineInRange("remember_large_buildings", 10, 0, 1000);
 		b.pop();
 		b.comment("Gates").push("gates");
 		GATE_SIZE = b.comment("Longest side of a gate that players may place.").defineInRange("max_size", 21, 1, 64);

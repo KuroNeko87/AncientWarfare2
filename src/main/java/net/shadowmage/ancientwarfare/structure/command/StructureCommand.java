@@ -157,7 +157,7 @@ public final class StructureCommand {
 			if (resolved != null) {
 				BuildingPlacer.place(level, resolved, spot, who(c));
 			} else {
-				BuildJobs.of(level).add(new BuildPlan(level, building, spot), c.getSource().getPlayer() == null ? null : c.getSource().getPlayer().getUUID());
+				BuildJobs.of(level).add(level, new BuildPlan(level, building, spot), who(c));
 			}
 			c.getSource().sendSuccess(() -> Component.translatable("message.ancientwarfarestructure." + (resolved != null ? "placed" : "queued"), building.title(), size.toShortString()), true);
 			report.chat(20).forEach(line -> say(c, line));
@@ -176,8 +176,8 @@ public final class StructureCommand {
 	}
 
 	private static int cancel(CommandContext<CommandSourceStack> c) {
-		boolean stopped = BuildJobs.of(c.getSource().getLevel()).cancel();
-		say(c, Component.translatable("commands.ancientwarfarestructure." + (stopped ? "job_cancelled" : "no_jobs")));
+		boolean stopped = BuildJobs.of(c.getSource().getLevel()).cancel(c.getSource().getLevel());
+		say(c, Component.translatable("commands.ancientwarfarestructure." + (stopped ? "job_cancelled" : "job_not_stopped")));
 		return stopped ? 1 : 0;
 	}
 
@@ -194,12 +194,9 @@ public final class StructureCommand {
 	}
 
 	private static int undo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-		int[] result = BuildingPlacer.undo(c.getSource().getLevel(), who(c));
-		if (result == null) {
-			throw FAILED.create(Component.translatable("message.ancientwarfarestructure.nothing_to_undo").getString());
-		}
-		c.getSource().sendSuccess(() -> Component.translatable("message.ancientwarfarestructure.undone", result[0], result[1]), true);
-		return result[0];
+		Component said = BuildingPlacer.takeBack(c.getSource().getLevel(), who(c));
+		c.getSource().sendSuccess(() -> said, true);
+		return 1;
 	}
 
 	private static int export(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

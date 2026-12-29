@@ -74,6 +74,10 @@ public class TestServerMod {
 					name = StringArgumentType.getString(c, "name");
 					return 1;
 				}))))
+				.then(Commands.literal("look").then(Commands.argument("from", BlockPosArgument.blockPos()).then(Commands.argument("to", BlockPosArgument.blockPos()).executes(c -> TemplateRun.look(c.getSource().getLevel(),
+						BlockPosArgument.getBlockPos(c, "from"), BlockPosArgument.getBlockPos(c, "to"))))))
+				.then(Commands.literal("templates").then(Commands.argument("namespace", StringArgumentType.word()).then(Commands.argument("first", IntegerArgumentType.integer(0)).executes(c -> TemplateRun.start(c.getSource().getLevel(),
+						StringArgumentType.getString(c, "namespace"), IntegerArgumentType.getInteger(c, "first"))))))
 				.then(Commands.literal("creatures").then(Commands.argument("namespace", StringArgumentType.word()).executes(c -> creatures(StringArgumentType.getString(c, "namespace")))))
 				.then(Commands.literal("site").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> site(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))));
 		MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityLeaveLevelEvent event) -> {
@@ -83,6 +87,9 @@ public class TestServerMod {
 			}
 		});
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.END) {
+				TemplateRun.tick();
+			}
 			if (event.phase == TickEvent.Phase.START) {
 				started = System.nanoTime();
 			} else if (times != null) {

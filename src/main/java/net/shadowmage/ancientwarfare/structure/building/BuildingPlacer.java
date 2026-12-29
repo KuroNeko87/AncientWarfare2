@@ -6,6 +6,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -94,6 +94,16 @@ public final class BuildingPlacer {
 		return (long) size.getX() * size.getY() * size.getZ() > Math.min(AWStructureConfig.INSTANT_VOLUME.get(), AWStructureConfig.MAX_VOLUME.get());
 	}
 
+	/** Those who come into the world while a building is placed. Asking the world would miss whoever stands in a part that is not awake yet. */
+	@Nullable
+	private static List<UUID> arrived;
+
+	public static void arrives(Entity entity) {
+		if (arrived != null) {
+			arrived.add(entity.getUUID());
+		}
+	}
+
 	/** Places everything at once. The caller has checked permissions and {@link BuildingResolver.Resolved#refusal()}. */
 	public static void place(ServerLevel level, BuildingResolver.Resolved resolved, Spot spot, @Nullable UUID undoFor) {
 		BuildingDefinition building = resolved.building();
@@ -107,7 +117,17 @@ public final class BuildingPlacer {
 		template.load(level.holderLookup(Registries.BLOCK), resolved.nbt());
 		StructurePlaceSettings settings = settings(spot);
 		RandomSource random = RandomSource.create(level.getSeed() ^ origin.asLong());
-		template.placeInWorld(level, origin, origin, settings, random, Block.UPDATE_CLIENTS);
+		arrived = new ArrayList<>();
+		try {
+			template.placeInWorld(level, origin, origin, settings, random, Block.UPDATE_CLIENTS);
+			if (undo != null) {
+				undo.spawned.addAll(arrived);
+			}
+		}
+		finally {
+			arrived = null;
+		}
+		keep(level, resolved, origin, settings);
 		settle(level, resolved, origin, settings);
 		if (foundation > 0) {
 			foundation(level, building, box);
@@ -120,6 +140,25 @@ public final class BuildingPlacer {
 			steps.push(undo);
 			while (steps.size() > UNDO_STEPS) {
 				steps.removeLast();
+			}
+		}
+	}
+
+	/**
+	 * Vanilla drops whatever has nothing to hold on to, such as a vine that was recorded without its tree, or a torch on the side of a stair.
+	 * In 1.12.2 it stayed until something beside it changed, and so it does here.
+	 */
+	private static void keep(ServerLevel level, BuildingResolver.Resolved resolved, BlockPos origin, StructurePlaceSettings settings) {
+		net.minecraft.nbt.ListTag palette = resolved.nbt().getList("palette", net.minecraft.nbt.Tag.TAG_COMPOUND);
+		for (net.minecraft.nbt.Tag t : resolved.nbt().getList("blocks", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+			CompoundTag block = (CompoundTag) t;
+			BlockState wanted = net.minecraft.nbt.NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), palette.getCompound(block.getInt("state")));
+			if (wanted.isAir() || wanted.is(Blocks.STRUCTURE_VOID)) {
+				continue;
+			}
+			BlockPos pos = StructureTemplate.calculateRelativePosition(settings, TemplateBuilder.pos(block)).offset(origin);
+			if (level.getBlockState(pos).isAir()) {
+				level.setBlock(pos, wanted.mirror(settings.getMirror()).rotate(level, pos, settings.getRotation()), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 			}
 		}
 	}
@@ -176,10 +215,6 @@ public final class BuildingPlacer {
 				? Blocks.DIRT.defaultBlockState() : bottom.hasBlockEntity() ? Blocks.STONE.defaultBlockState() : bottom.getBlock().defaultBlockState();
 	}
 
-	public static boolean canUndo(UUID player) {
-		return UNDO.containsKey(player) && !UNDO.get(player).isEmpty();
-	}
-
 	/** @return restored and kept block counts, or null if there is nothing to undo in this dimension */
 	@Nullable
 	public static int[] undo(ServerLevel level, UUID player) {
@@ -195,17 +230,38 @@ public final class BuildingPlacer {
 		UNDO.clear();
 	}
 
+	/** Takes back what this player has placed last, large or small. A large building needs some time. @return what to tell him */
+	public static Component takeBack(ServerLevel level, UUID player) {
+		Deque<Undo> steps = UNDO.get(player);
+		Undo last = steps == null ? null : steps.peek();
+		if (last == null || last.level != level || last.time < BuildJobs.of(level).newest(player)) {
+			return BuildJobs.of(level).takeBack(level, player);
+		}
+		int[] n = undo(level, player);
+		return Component.translatable("message.ancientwarfarestructure.undone", n[0], n[1]);
+	}
+
+	/** Whether a small building was placed here after this time and could still be taken back. */
+	static boolean covered(ServerLevel level, BoundingBox area, long since) {
+		return UNDO.values().stream().flatMap(Deque::stream).anyMatch(u -> u.level == level && u.time > since && u.box.intersects(area));
+	}
+
+	/** Guards that came out of the building's spawners go with the building. */
+	static void removeGuards(ServerLevel level, BoundingBox box) {
+		level.getEntities((Entity) null, AABB.of(box).inflate(32), e -> e.getPersistentData().contains(EncounterMobs.TAG)
+				&& box.isInside(net.minecraft.nbt.NbtUtils.readBlockPos(EncounterMobs.mark(e).getCompound("spawner")))).forEach(EncounterMobs::remove);
+	}
+
 	/** Puts everything back except where someone has built or stored something since. */
 	private static final class Undo {
-		/** Counters that change by themselves and say nothing about a player's work. */
-		private static final Set<String> TICKING = Set.of("Delay", "BurnTime", "CookTime", "CookTimeTotal", "TransferCooldown", "BrewTime", "last_vibration_frequency");
-
-		private record Block(BlockState state, @Nullable CompoundTag nbt) {}
-
 		private final ServerLevel level;
 		private final BoundingBox box;
-		private final Map<BlockPos, Block> before = new LinkedHashMap<>();
-		private final Map<BlockPos, Block> after = new HashMap<>();
+		private final long time = System.currentTimeMillis();
+		private final long placed;
+		private final Map<BlockPos, Snapshot> before = new LinkedHashMap<>();
+		private final Map<BlockPos, Snapshot> after = new HashMap<>();
+		/** Other than air, where the building changed nothing. */
+		private final Map<BlockPos, BlockState> untouched = new HashMap<>();
 		private final Set<UUID> entitiesBefore = new HashSet<>();
 		private final List<UUID> spawned = new ArrayList<>();
 		private StructureRecords.Entry record;
@@ -213,7 +269,8 @@ public final class BuildingPlacer {
 		private Undo(ServerLevel level, BoundingBox box) {
 			this.level = level;
 			this.box = box;
-			BlockPos.betweenClosedStream(box).forEach(p -> before.put(p.immutable(), capture(p)));
+			placed = level.getGameTime();
+			BlockPos.betweenClosedStream(box).forEach(p -> before.put(p.immutable(), Snapshot.take(level, p)));
 			entities().forEach(e -> entitiesBefore.add(e.getUUID()));
 		}
 
@@ -221,19 +278,13 @@ public final class BuildingPlacer {
 			return level.getEntities((Entity) null, AABB.of(box).inflate(1), e -> !(e instanceof net.minecraft.world.entity.player.Player));
 		}
 
-		private Block capture(BlockPos pos) {
-			BlockEntity be = level.getBlockEntity(pos);
-			CompoundTag nbt = be == null ? null : be.saveWithFullMetadata();
-			if (nbt != null) {
-				TICKING.forEach(nbt::remove);
-			}
-			return new Block(level.getBlockState(pos), nbt);
-		}
-
 		private void finish(ServerLevel level) {
 			before.entrySet().removeIf(e -> {
-				Block now = capture(e.getKey());
+				Snapshot now = Snapshot.take(level, e.getKey());
 				if (now.equals(e.getValue())) {
+					if (!now.state().isAir()) {
+						untouched.put(e.getKey(), now.state());
+					}
 					return true;
 				}
 				after.put(e.getKey(), now);
@@ -246,50 +297,48 @@ public final class BuildingPlacer {
 			});
 		}
 
-		/** Falling sand, flowing water, dying grass and opened doors do not count, and neither do blocks that were taken away. */
-		private static boolean addedSince(Block now, Block placed) {
-			if (now.equals(placed) || now.state.isAir() || now.state.liquid()) {
-				return false;
-			}
-			return now.nbt != null || !now.state.is(placed.state.getBlock()) && !(placed.state.is(Blocks.GRASS_BLOCK) && now.state.is(Blocks.DIRT));
+		/** Everything that lies here, except what fell off right after the building was placed. */
+		private Set<UUID> others() {
+			Set<UUID> out = new HashSet<>();
+			level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, AABB.of(box).inflate(2)).forEach(e -> {
+				if (e.getOwner() != null || entitiesBefore.contains(e.getUUID()) || level.getGameTime() - e.tickCount > placed + 100) {
+					out.add(e.getUUID());
+				}
+			});
+			return out;
 		}
 
 		private int[] restore() {
-			int restored = 0;
+			BuildJobs.of(level).sweep(level, box, others());
 			int kept = 0;
 			List<BlockPos> done = new ArrayList<>();
-			for (Map.Entry<BlockPos, Block> e : before.entrySet()) {
+			// Sand that the building brought may have come to rest where the building itself put nothing.
+			Set<net.minecraft.world.level.block.Block> falling = new HashSet<>();
+			after.values().stream().map(s -> s.state().getBlock()).filter(b -> b instanceof net.minecraft.world.level.block.FallingBlock).forEach(falling::add);
+			if (!falling.isEmpty()) {
+				BlockPos.betweenClosedStream(box).filter(p -> !before.containsKey(p) && falling.contains(level.getBlockState(p).getBlock()) && !untouched.getOrDefault(p, Blocks.AIR.defaultBlockState()).is(level.getBlockState(p).getBlock()))
+						.map(BlockPos::immutable).toList().forEach(p -> {
+							level.setBlock(p, untouched.getOrDefault(p, Blocks.AIR.defaultBlockState()), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+							done.add(p);
+						});
+			}
+			for (Map.Entry<BlockPos, Snapshot> e : before.entrySet()) {
 				BlockPos pos = e.getKey();
-				Block now = capture(pos);
-				if (addedSince(now, after.get(pos))) {
-					if (kept < 10) {
-						net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.info("Undo leaves {} at {}: placed {}, now {}", now.state, pos.toShortString(), after.get(pos), now.nbt);
+				Snapshot now = Snapshot.take(level, pos);
+				if (now.addedSince(after.get(pos)) && !falling.contains(now.state().getBlock())) {
+					if (kept++ < 10) {
+						net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.info("Undo leaves {} at {}: placed {}, now {}", now.state(), pos.toShortString(), after.get(pos), now.nbt());
 					}
-					kept++;
 					continue;
 				}
-				net.minecraft.world.Clearable.tryClear(level.getBlockEntity(pos)); // or removing the block would spill the items
-				level.setBlock(pos, e.getValue().state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE);
-				BlockEntity be = level.getBlockEntity(pos);
-				if (be != null && e.getValue().nbt != null) {
-					be.load(e.getValue().nbt);
-					be.setChanged();
-				}
+				e.getValue().putBack(level, pos);
 				done.add(pos);
-				restored++;
 			}
 			done.forEach(p -> level.blockUpdated(p, level.getBlockState(p).getBlock()));
-			for (UUID id : spawned) {
-				Entity entity = level.getEntity(id);
-				if (entity != null) {
-					entity.discard();
-				}
-			}
-			// Guards that came out of its spawners since go with the building.
-			level.getEntities((Entity) null, AABB.of(box).inflate(32), e -> e.getPersistentData().contains(EncounterMobs.TAG)
-					&& box.isInside(net.minecraft.nbt.NbtUtils.readBlockPos(EncounterMobs.mark(e).getCompound("spawner")))).forEach(EncounterMobs::remove);
+			spawned.stream().distinct().forEach(id -> BuildJobs.of(level).dismiss(level, id));
+			removeGuards(level, box);
 			StructureRecords.of(level).remove(record);
-			return new int[] {restored, kept};
+			return new int[] {done.size(), kept};
 		}
 	}
 }

@@ -226,7 +226,7 @@ public final class AWStructureNetwork {
 			BuildingPlacer.place(level, p.resolved, p.spot, player.getUUID());
 		} else {
 			try {
-				BuildJobs.of(level).add(new BuildPlan(level, p.building, p.spot), player.getUUID());
+				BuildJobs.of(level).add(level, new BuildPlan(level, p.building, p.spot), player.getUUID());
 			}
 			catch (IOException e) {
 				messages(player, List.of(Component.translatable("message.ancientwarfarestructure.unreadable", p.building.id().toString(), String.valueOf(e.getMessage())).withStyle(ChatFormatting.RED)));
@@ -239,9 +239,7 @@ public final class AWStructureNetwork {
 	}
 
 	public static void undo(ServerPlayer player) {
-		int[] result = BuildingPlacer.undo(player.serverLevel(), player.getUUID());
-		messages(player, List.of(result == null ? Component.translatable("message.ancientwarfarestructure.nothing_to_undo").withStyle(ChatFormatting.YELLOW)
-				: Component.translatable("message.ancientwarfarestructure.undone", result[0], result[1])));
+		messages(player, List.of(BuildingPlacer.takeBack(player.serverLevel(), player.getUUID())));
 	}
 
 	public static List<Component> describe(BuildingExporter.Result result, boolean exported) {

@@ -14,7 +14,6 @@ import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -186,24 +185,29 @@ public final class BuildPlan {
 				if (be instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity && nbt.contains("LootTable")) {
 					nbt.putLong("LootTableSeed", level.random.nextLong());
 				}
-				be.load(nbt);
+				try {
+					be.load(nbt);
+				}
+				catch (RuntimeException e) { // one block with data that its own mod cannot read is no reason to stop
+					net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.error("Data of {} at {} cannot be read", cell.state, cell.pos.toShortString(), e);
+				}
 				be.setChanged();
 			}
 		}
 	}
 
-	/** Connects fences and walls, looks for a stand-in where something cannot stay, and lets the creatures in. */
-	public void finishPiece(ServerLevel level, boolean entities) {
+	/** Connects fences and walls, looks for a stand-in where something cannot stay, and lets the creatures in. @return the creatures */
+	public List<java.util.UUID> finishPiece(ServerLevel level, boolean entities) {
 		int step = building.tiles() == null ? 0 : building.tiles().tile();
 		for (Cell cell : cells) {
-			if (cell.state.isAir() || cell.state.canOcclude() && !(cell.state.getBlock() instanceof EntityBlock)) {
+			if (cell.state.isAir() || whole(level, cell.pos, cell.state) && !(cell.state.getBlock() instanceof EntityBlock)) {
 				continue;
 			}
 			connect(level, cell.pos);
 			if (step > 0) { // the neighbour may belong to a piece that was finished before this one
 				for (Direction d : Direction.values()) {
 					BlockPos beside = cell.pos.relative(d);
-					if (!level.getBlockState(beside).canOcclude() && box().isInside(beside)) {
+					if (!whole(level, beside, level.getBlockState(beside)) && box().isInside(beside)) {
 						connect(level, beside);
 					}
 				}
@@ -211,8 +215,9 @@ public final class BuildPlan {
 		}
 		Buildings.Piece place = Buildings.pieceAt(building, piece);
 		resolved.alternatives().forEach((relative, alternatives) -> BuildingPlacer.settle(level, world(relative.offset(place.at())), alternatives, settings, report));
+		List<java.util.UUID> creatures = new ArrayList<>();
 		if (!entities) {
-			return;
+			return creatures;
 		}
 		for (Tag t : resolved.nbt().getList("entities", Tag.TAG_COMPOUND)) {
 			CompoundTag e = (CompoundTag) t;
@@ -231,15 +236,23 @@ public final class BuildPlan {
 					mob.setPersistenceRequired();
 				}
 				level.addFreshEntityWithPassengers(entity);
+				entity.getSelfAndPassengers().forEach(one -> creatures.add(one.getUUID()));
 			});
 		}
+		return creatures;
 	}
 
+	/** A plain cube, which looks the same whatever is beside it. Walls, fences and stairs are none, although the game lets them hide faces. */
+	private static boolean whole(ServerLevel level, BlockPos pos, BlockState state) {
+		return state.isSolidRender(level, pos);
+	}
+
+	/** What has nothing to hold on to stays, as in 1.12.2, until something beside it changes. */
 	private static void connect(ServerLevel level, BlockPos pos) {
 		BlockState now = level.getBlockState(pos);
 		BlockState fixed = Block.updateFromNeighbourShapes(now, level, pos);
-		if (fixed != now && !(fixed.isAir() && !now.isAir() && now.hasBlockEntity())) {
-			level.setBlock(pos, fixed.isAir() ? Blocks.AIR.defaultBlockState() : fixed, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+		if (fixed != now && !fixed.isAir()) {
+			level.setBlock(pos, fixed, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 		}
 	}
 }

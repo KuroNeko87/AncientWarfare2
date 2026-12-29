@@ -305,6 +305,7 @@ public final class BuildingResolver {
 	private CompoundTag contents(CompoundTag nbt, BlockState state, boolean sameBlock) {
 		if (sameBlock && !nbt.getBoolean(LEGACY)) {
 			CompoundTag copy = nbt.copy();
+			name(copy);
 			walk(copy);
 			if (copy.contains("spawnerSettings")) {
 				spawner(copy.getCompound("spawnerSettings"));
@@ -340,6 +341,19 @@ public final class BuildingResolver {
 			report.note("old settings of " + (nbt.contains("id") ? nbt.getString("id") : name) + " left out");
 		}
 		return null;
+	}
+
+	/** A name as plain text, as command blocks had it before 1.13, would stop the whole building. */
+	private static void name(CompoundTag nbt) {
+		String name = nbt.getString("CustomName");
+		if (!name.isEmpty()) {
+			try {
+				net.minecraft.network.chat.Component.Serializer.fromJson(name);
+			}
+			catch (RuntimeException e) {
+				nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name)));
+			}
+		}
 	}
 
 	/** Resolves every item, loot table and spawner creature anywhere inside the data. */

@@ -102,7 +102,7 @@ public class ConstructionGameTests {
 			BuildPlan.set(h.getLevel(), plan.peek(h.getLevel()));
 			plan.advance();
 		}
-		BuildJobs.of(h.getLevel()).add(BuildPlan.load(h.getLevel(), plan.save()), null); // as after a restart
+		BuildJobs.of(h.getLevel()).add(h.getLevel(), BuildPlan.load(h.getLevel(), plan.save()), null); // as after a restart
 		BlockPos corner = h.absolutePos(new BlockPos(0, 2, 3));
 		h.succeedWhen(() -> {
 			check(BuildJobs.of(h.getLevel()).describe().get(0).getString().contains("othing"), "still building");
@@ -114,6 +114,124 @@ public class ConstructionGameTests {
 			check(((ChestBlockEntity) h.getLevel().getBlockEntity(corner.offset(5, 1, 2))).getItem(0).getCount() == 5, "the chest is empty");
 			h.assertEntityPresent(EntityType.ARMOR_STAND, new BlockPos(7, 3, 4), 1.5D);
 		});
+	}
+
+	// ---- taking large buildings back; U1 to U6 are those of docs/plans/M2e.md. Each has a batch of its own, because all share one queue
+
+	private static final BlockPos LOW = new BlockPos(0, 1, 0);
+	private static final BlockPos HIGH = new BlockPos(9, 6, 9);
+
+	private static String look(GameTestHelper h) {
+		StringBuilder out = new StringBuilder();
+		for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(LOW), h.absolutePos(HIGH))) {
+			var be = h.getLevel().getBlockEntity(p);
+			BlockState state = h.getLevel().getBlockState(p);
+			if (!state.isAir()) {
+				out.append(h.relativePos(p).toShortString()).append(' ').append(state).append(be == null ? "" : be.saveWithoutMetadata()).append('\n');
+			}
+		}
+		return out.toString();
+	}
+
+	private static boolean idle(GameTestHelper h) {
+		return BuildJobs.of(h.getLevel()).describe().get(0).getString().contains("othing");
+	}
+
+	private static Spot ruins(GameTestHelper h) {
+		h.setBlock(new BlockPos(3, 2, 4), Blocks.CHEST);
+		((ChestBlockEntity) h.getBlockEntity(new BlockPos(3, 2, 4))).setItem(3, new ItemStack(Items.EMERALD, 7));
+		for (int x = 1; x < 6; x++) {
+			h.setBlock(new BlockPos(x, 1, 4), Blocks.COBBLESTONE);
+		}
+		h.setBlock(new BlockPos(2, 2, 4), Blocks.TORCH);
+		return new Spot(h.absolutePos(new BlockPos(4, 2, 5)), Rotation.NONE, Mirror.NONE);
+	}
+
+	private static int loose(GameTestHelper h) {
+		return h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(LOW), h.absolutePos(HIGH)).inflate(2)).size();
+	}
+
+	@GameTest(template = WIDE, batch = "undoOverTime", timeoutTicks = 200)
+	public static void largeBuildingsCanBeTakenBack(GameTestHelper h) throws Exception {
+		Spot spot = ruins(h);
+		String before = look(h);
+		java.util.UUID who = java.util.UUID.randomUUID();
+		BuildingDefinition hut = hut(h, "hut_undo");
+		BuildJobs.of(h.getLevel()).add(h.getLevel(), new BuildPlan(h.getLevel(), hut, spot), who);
+		BlockPos added = new BlockPos(4, 4, 4);
+		h.startSequence().thenWaitUntil(() -> check(idle(h), "still building")).thenExecute(() -> {
+			check(!look(h).equals(before) && !look(h).contains("emerald"), "nothing was built");
+			h.setBlock(added, Blocks.BARREL); // somebody moved in
+			BuildingPlacer.takeBack(h.getLevel(), who);
+		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> {
+			check(h.getBlockState(added).is(Blocks.BARREL), "U3: the barrel of a player is gone");
+			h.setBlock(added, Blocks.AIR);
+			check(look(h).equals(before), "U5: not as it was:\n" + look(h) + "instead of\n" + before);
+			check(loose(h) == 0, "things lie around");
+			h.assertEntityNotPresent(EntityType.ARMOR_STAND);
+			check(BuildingPlacer.takeBack(h.getLevel(), who).getString().contains("othing"), "taken back twice");
+		}).thenSucceed();
+	}
+
+	@GameTest(template = WIDE, batch = "undoWhileBuilding", timeoutTicks = 200)
+	public static void takingBackStopsTheBuilding(GameTestHelper h) throws Exception {
+		Spot spot = ruins(h);
+		String before = look(h);
+		java.util.UUID who = java.util.UUID.randomUUID();
+		int speed = net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.get();
+		net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.set(16);
+		BuildJobs.of(h.getLevel()).add(h.getLevel(), new BuildPlan(h.getLevel(), hut(h, "hut_stop"), spot), who);
+		h.startSequence().thenWaitUntil(() -> check(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.OAK_PLANKS), "not begun")).thenExecute(() -> {
+			check(BuildJobs.of(h.getLevel()).describe().get(0).getString().contains(": building"), "finished too soon for this test: " + BuildJobs.of(h.getLevel()).describe());
+			BuildingPlacer.takeBack(h.getLevel(), who);
+			net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.set(speed);
+		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> check(look(h).equals(before), "U1: not as it was:\n" + look(h) + "instead of\n" + before)).thenSucceed();
+	}
+
+	@GameTest(template = WIDE, batch = "undoCovered", timeoutTicks = 300)
+	public static void whatIsNewerGoesFirst(GameTestHelper h) throws Exception {
+		Spot spot = ruins(h);
+		String before = look(h);
+		java.util.UUID first = java.util.UUID.randomUUID();
+		java.util.UUID second = java.util.UUID.randomUUID();
+		BuildingDefinition hut = hut(h, "hut_twice");
+		BuildJobs jobs = BuildJobs.of(h.getLevel());
+		jobs.add(h.getLevel(), new BuildPlan(h.getLevel(), hut, spot), first);
+		h.startSequence().thenWaitUntil(() -> check(idle(h), "still building")).thenIdle(2).thenExecute(() -> {
+			try {
+				jobs.add(h.getLevel(), new BuildPlan(h.getLevel(), hut, new Spot(spot.entrance().offset(1, 1, 1), Rotation.NONE, Mirror.NONE)), second);
+			}
+			catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}).thenWaitUntil(() -> check(idle(h), "still building")).thenExecute(() -> {
+			BuildingPlacer.takeBack(h.getLevel(), first);
+			check(idle(h), "U4: the lower one goes first");
+			BuildingPlacer.takeBack(h.getLevel(), second);
+			check(!idle(h), "the upper one cannot be taken back");
+		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> BuildingPlacer.takeBack(h.getLevel(), first)).thenWaitUntil(() -> check(idle(h), "still at it"))
+				.thenExecute(() -> check(look(h).equals(before), "U4: not as it was:\n" + look(h) + "instead of\n" + before)).thenSucceed();
+	}
+
+	@GameTest(template = WIDE, batch = "undoDamaged", timeoutTicks = 200)
+	public static void damagedMemoryChangesNothing(GameTestHelper h) throws Exception {
+		java.util.UUID who = java.util.UUID.randomUUID();
+		BuildJobs.of(h.getLevel()).add(h.getLevel(), new BuildPlan(h.getLevel(), hut(h, "hut_damaged"), ruins(h)), who);
+		String[] built = {""};
+		h.startSequence().thenWaitUntil(() -> check(idle(h), "still building")).thenExecute(() -> {
+			built[0] = look(h);
+			Path folder = h.getLevel().getServer().getWorldPath(LevelResource.ROOT).resolve("data/ancientwarfare_undo");
+			try (var files = Files.walk(folder)) {
+				for (Path f : files.filter(p -> p.getFileName().toString().equals("before_0.nbt")).toList()) {
+					byte[] half = java.util.Arrays.copyOf(Files.readAllBytes(f), 40);
+					Files.write(f, half);
+				}
+			}
+			catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+			BuildingPlacer.takeBack(h.getLevel(), who);
+		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> check(look(h).equals(built[0]), "U6: half taken back")).thenSucceed();
 	}
 
 	private static ConstructionSiteBlockEntity site(GameTestHelper h, BuildingDefinition hut, Spot spot, Player player, ItemStack... materials) throws Exception {
