@@ -1,0 +1,1957 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "ebwizardry:crystal_flower",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:celestial_bloom",
+          "weight": 60
+        },
+        {
+          "id": "hexalia:spirit_bloom",
+          "weight": 30
+        },
+        {
+          "id": "iceandfire:frost_lily",
+          "weight": 5
+        },
+        {
+          "id": "iceandfire:fire_lily",
+          "weight": 3
+        },
+        {
+          "id": "iceandfire:lightning_lily",
+          "weight": 2
+        }
+      ],
+      "fallback": "minecraft:allium",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:arcane_workbench",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:inscription_table",
+          "feature": "enchanting",
+          "any_facing": true,
+          "properties": {
+            "part": "right"
+          },
+          "extra": [
+            {
+              "offset": [
+                1,
+                0,
+                0
+              ],
+              "properties": {
+                "part": "left"
+              }
+            }
+          ]
+        }
+      ],
+      "fallback": "minecraft:lectern",
+      "contents": "discard"
+    },
+    {
+      "original": "ebwizardry:crystal_ore",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_block",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "ebwizardry:runestone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "twilightforest:violet_castle_rune_brick"
+        }
+      ],
+      "fallback": "minecraft:chiseled_deepslate"
+    },
+    {
+      "original": "ebwizardry:runestone_pedestal",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:pedestal"
+        },
+        {
+          "id": "supplementaries:pedestal"
+        }
+      ],
+      "fallback": "minecraft:chiseled_stone_bricks",
+      "contents": "discard",
+      "pick": "first"
+    },
+    {
+      "original": "ebwizardry:magic_light",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:light",
+          "properties": {
+            "level": "15"
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:light",
+        "properties": {
+          "level": "15"
+        }
+      }
+    },
+    {
+      "original": "ebwizardry:transportation_stone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "waystones:waystone",
+          "properties": {
+            "half": "lower"
+          },
+          "feature": "waystone",
+          "extra": [
+            {
+              "offset": [
+                0,
+                1,
+                0
+              ],
+              "properties": {
+                "half": "upper"
+              }
+            }
+          ]
+        }
+      ],
+      "fallback": "minecraft:lodestone",
+      "contents": "discard"
+    },
+    {
+      "original": "eplus:advanced_table",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "enchantinginfuser:enchanting_infuser",
+          "feature": "enchanting"
+        }
+      ],
+      "fallback": "minecraft:enchanting_table"
+    },
+    {
+      "original": "waystones:waystone",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "waystones:waystone",
+          "feature": "waystone",
+          "property_map": {
+            "base": {
+              "true": {
+                "half": "lower"
+              },
+              "false": {
+                "half": "upper"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:mossy_stone_bricks",
+        "property_map": {
+          "base": {
+            "true": {
+              "half": "lower"
+            },
+            "false": {
+              "half": "upper"
+            }
+          }
+        }
+      },
+      "contents": "discard"
+    },
+    {
+      "original": "iceandfire:goldpile",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "iceandfire:gold_pile",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:yellow_carpet"
+    },
+    {
+      "original": "iceandfire:silverpile",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "iceandfire:silver_pile",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:light_gray_carpet"
+    },
+    {
+      "original": "iceandfire:pixie_house",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie_house_oak"
+        },
+        {
+          "id": "iceandfire:pixie_house_mushroom_red"
+        },
+        {
+          "id": "iceandfire:pixie_house_mushroom_brown"
+        }
+      ],
+      "fallback": "minecraft:lantern",
+      "pick": "first"
+    },
+    {
+      "original": "iceandfire:dread_stone_slab",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_stone_slab",
+          "property_map": {
+            "half": {
+              "top": {
+                "type": "top"
+              },
+              "bottom": {
+                "type": "bottom"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:polished_blackstone_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "iceandfire:nest",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:nest"
+        }
+      ],
+      "fallback": "minecraft:hay_block"
+    },
+    {
+      "original": "iceandfire:chared_stone",
+      "type": "block",
+      "fallback": "minecraft:blackstone"
+    },
+    {
+      "original": "iceandfire:chared_cobblestone",
+      "type": "block",
+      "fallback": "minecraft:cobbled_deepslate"
+    },
+    {
+      "original": "iceandfire:chared_grass",
+      "type": "block",
+      "fallback": "minecraft:coarse_dirt"
+    },
+    {
+      "original": "iceandfire:chared_dirt",
+      "type": "block",
+      "fallback": "minecraft:coarse_dirt"
+    },
+    {
+      "original": "iceandfire:chared_gravel",
+      "type": "block",
+      "fallback": "minecraft:gravel"
+    },
+    {
+      "original": "iceandfire:silver_ore",
+      "type": "block",
+      "fallback": "minecraft:iron_ore"
+    },
+    {
+      "original": "iceandfire:sapphire_ore",
+      "type": "block",
+      "fallback": "minecraft:lapis_ore"
+    },
+    {
+      "original": "iceandfire:sapphire_block",
+      "type": "block",
+      "fallback": "minecraft:lapis_block"
+    },
+    {
+      "original": "iceandfire:ash",
+      "type": "block",
+      "fallback": "minecraft:gravel"
+    },
+    {
+      "original": "iceandfire:dragonscale_silver",
+      "type": "block",
+      "fallback": "minecraft:light_gray_concrete"
+    },
+    {
+      "original": "iceandfire:frozen_stone",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:frozen_cobblestone",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:frozen_dirt",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:frozen_grass",
+      "type": "block",
+      "fallback": "minecraft:snow_block"
+    },
+    {
+      "original": "iceandfire:dragon_ice",
+      "type": "block",
+      "fallback": "minecraft:blue_ice"
+    },
+    {
+      "original": "iceandfire:dragon_ice_spikes",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:dread_torch",
+      "type": "block",
+      "fallback": "minecraft:soul_torch"
+    },
+    {
+      "original": "iceandfire:dread_spawner",
+      "type": "block",
+      "fallback": "minecraft:polished_blackstone"
+    },
+    {
+      "original": "iceandfire:lectern",
+      "type": "block",
+      "fallback": "minecraft:lectern"
+    },
+    {
+      "original": "iceandfire:dread_stone",
+      "type": "block",
+      "fallback": "minecraft:blackstone"
+    },
+    {
+      "original": "iceandfire:dread_stone_tile",
+      "type": "block",
+      "fallback": "minecraft:polished_blackstone"
+    },
+    {
+      "original": "iceandfire:dread_stone_bricks",
+      "type": "block",
+      "fallback": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "original": "iceandfire:dread_stone_bricks_cracked",
+      "type": "block",
+      "fallback": "minecraft:cracked_polished_blackstone_bricks"
+    },
+    {
+      "original": "iceandfire:dread_stone_bricks_mossy",
+      "type": "block",
+      "fallback": "minecraft:mossy_stone_bricks"
+    },
+    {
+      "original": "iceandfire:dread_stone_bricks_chiseled",
+      "type": "block",
+      "fallback": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "original": "iceandfire:dread_stone_face",
+      "type": "block",
+      "fallback": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "original": "iceandfire:dread_stone_stairs",
+      "type": "block",
+      "fallback": "minecraft:polished_blackstone_brick_stairs"
+    },
+    {
+      "original": "iceandfire:dreadwood_planks",
+      "type": "block",
+      "fallback": "minecraft:dark_oak_planks"
+    },
+    {
+      "original": "iceandfire:dreadwood_planks_lock",
+      "type": "block",
+      "fallback": "minecraft:dark_oak_planks"
+    },
+    {
+      "original": "iceandfire:dragon_bone_block",
+      "type": "block",
+      "fallback": "minecraft:bone_block"
+    },
+    {
+      "original": "iceandfire:dragonforge_ice_brick",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:dragonforge_ice_input",
+      "type": "block",
+      "fallback": "minecraft:packed_ice"
+    },
+    {
+      "original": "iceandfire:dread_torch",
+      "type": "block",
+      "original_properties": {
+        "facing": "east"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_torch_wall"
+        }
+      ],
+      "fallback": "minecraft:soul_wall_torch"
+    },
+    {
+      "original": "iceandfire:dread_torch",
+      "type": "block",
+      "original_properties": {
+        "facing": "west"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_torch_wall"
+        }
+      ],
+      "fallback": "minecraft:soul_wall_torch"
+    },
+    {
+      "original": "iceandfire:dread_torch",
+      "type": "block",
+      "original_properties": {
+        "facing": "north"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_torch_wall"
+        }
+      ],
+      "fallback": "minecraft:soul_wall_torch"
+    },
+    {
+      "original": "iceandfire:dread_torch",
+      "type": "block",
+      "original_properties": {
+        "facing": "south"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_torch_wall"
+        }
+      ],
+      "fallback": "minecraft:soul_wall_torch"
+    },
+    {
+      "original": "rustic:grape_leaves",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "rustic:grape_leaves"
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:gargoyle",
+      "type": "block",
+      "fallback": "minecraft:stone_brick_wall"
+    },
+    {
+      "original": "rustic:table_spruce",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:spruce_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:table_birch",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:birch_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:table_big_oak",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:dark_oak_slab",
+        "properties": {
+          "type": "top"
+        }
+      }
+    },
+    {
+      "original": "rustic:chair_birch",
+      "type": "block",
+      "fallback": "minecraft:birch_stairs"
+    },
+    {
+      "original": "rustic:chair_big_oak",
+      "type": "block",
+      "fallback": "minecraft:dark_oak_stairs"
+    },
+    {
+      "original": "rustic:deathstalk_mushroom",
+      "type": "block",
+      "fallback": "minecraft:red_mushroom"
+    },
+    {
+      "original": "rustic:mooncap_mushroom",
+      "type": "block",
+      "fallback": "minecraft:brown_mushroom"
+    },
+    {
+      "original": "rustic:barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:liquid_barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:brewing_barrel",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:leaves_apple",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:leaves",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:vase",
+      "type": "block",
+      "fallback": "minecraft:flower_pot"
+    },
+    {
+      "original": "rustic:grape_stem",
+      "type": "block",
+      "fallback": "minecraft:oak_fence"
+    },
+    {
+      "original": "rustic:rope",
+      "type": "block",
+      "fallback": "minecraft:chain"
+    },
+    {
+      "original": "rustic:log",
+      "type": "block",
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "rustic:chili_crop",
+      "type": "block",
+      "fallback": "minecraft:carrots"
+    },
+    {
+      "original": "rustic:tomato_crop",
+      "type": "block",
+      "fallback": "minecraft:beetroots"
+    },
+    {
+      "original": "rustic:aloe_vera",
+      "type": "block",
+      "fallback": "minecraft:fern"
+    },
+    {
+      "original": "rustic:candle",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:candle_gold",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:beehive",
+      "type": "block",
+      "fallback": "minecraft:bee_nest"
+    },
+    {
+      "original": "rustic:apiary",
+      "type": "block",
+      "fallback": "minecraft:beehive"
+    },
+    {
+      "original": "rustic:iron_lantern",
+      "type": "block",
+      "fallback": "minecraft:lantern"
+    },
+    {
+      "original": "rustic:chandelier",
+      "type": "block",
+      "fallback": {
+        "id": "minecraft:lantern",
+        "properties": {
+          "hanging": "true"
+        }
+      }
+    },
+    {
+      "original": "rustic:slate",
+      "type": "block",
+      "fallback": "minecraft:deepslate"
+    },
+    {
+      "original": "rustic:stone_pillar",
+      "type": "block",
+      "fallback": "minecraft:chiseled_stone_bricks"
+    },
+    {
+      "original": "rustic:chain",
+      "type": "block",
+      "fallback": "minecraft:chain"
+    },
+    {
+      "original": "rustic:cabinet",
+      "type": "block",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "grimoireofgaia:deco_garden_gnome",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:deco_garden_gnome",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:potted_red_mushroom",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "grimoireofgaia:bust_valkyrie",
+      "type": "block",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:bust_valkyrie",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:chiseled_quartz_block",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "grimoireofgaia:deco_bust_minotaur",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:bust_minotaur",
+          "property_map": {
+            "type": {
+              "north": {
+                "facing": "north"
+              },
+              "south": {
+                "facing": "south"
+              },
+              "east": {
+                "facing": "east"
+              },
+              "west": {
+                "facing": "west"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:chiseled_quartz_block",
+        "property_map": {
+          "type": {
+            "north": {
+              "facing": "north"
+            },
+            "south": {
+              "facing": "south"
+            },
+            "east": {
+              "facing": "east"
+            },
+            "west": {
+              "facing": "west"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "harvestcraft:pamdragonfruit",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pamdragonfruit"
+        }
+      ],
+      "fallback": "minecraft:air"
+    },
+    {
+      "original": "harvestcraft:pamcashew",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pamcashew"
+        }
+      ],
+      "fallback": "minecraft:air"
+    },
+    {
+      "original": "harvestcraft:pammaple",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pammaple"
+        }
+      ],
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "harvestcraft:olive_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "pamhc2trees:olive_sapling"
+        },
+        {
+          "id": "natures_spirit:olive_sapling"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pambeancrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:strawberry_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamryecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:barley_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pambarleycrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:barley_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamcabbagecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        }
+      ],
+      "fallback": "minecraft:beetroots"
+    },
+    {
+      "original": "harvestcraft:pamlettucecrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        },
+        {
+          "id": "farm_and_charm:lettuce_crop"
+        }
+      ],
+      "fallback": "minecraft:beetroots",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pampeascrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:cabbages"
+        }
+      ],
+      "fallback": "minecraft:potatoes"
+    },
+    {
+      "original": "harvestcraft:pamonioncrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farmersdelight:onions"
+        },
+        {
+          "id": "farm_and_charm:onion_crop"
+        }
+      ],
+      "fallback": "minecraft:carrots",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:pamoatscrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:oat_crop"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:pamcorncrop",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "farm_and_charm:corn_crop",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:apiary",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "rustic:apiary"
+        },
+        {
+          "id": "minecraft:beehive"
+        }
+      ],
+      "fallback": "minecraft:beehive",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:beehive",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "rustic:beehive"
+        },
+        {
+          "id": "minecraft:bee_nest"
+        }
+      ],
+      "fallback": "minecraft:bee_nest",
+      "pick": "first"
+    },
+    {
+      "original": "harvestcraft:windygarden",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:tall_grass",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:grass"
+    },
+    {
+      "original": "harvestcraft:well",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:water_cauldron",
+          "properties": {
+            "level": "3"
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:water_cauldron",
+        "properties": {
+          "level": "3"
+        }
+      }
+    },
+    {
+      "original": "harvestcraft:chocolatesprinklecake",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:cake"
+        }
+      ],
+      "fallback": "minecraft:cake"
+    },
+    {
+      "original": "comforts:hammock_silver",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "comforts:hammock_light_gray"
+        }
+      ],
+      "fallback": "minecraft:light_gray_wool"
+    },
+    {
+      "original": "comforts:hammock_white",
+      "type": "block",
+      "fallback": "minecraft:white_wool"
+    },
+    {
+      "original": "comforts:sleeping_bag_pink",
+      "type": "block",
+      "fallback": "minecraft:pink_carpet"
+    },
+    {
+      "original": "zawa:barrel",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:barrel"
+        }
+      ],
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "zawa:river_stone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "twigs:pebble"
+        }
+      ],
+      "fallback": "minecraft:andesite"
+    },
+    {
+      "original": "zawa:lion_plush",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:yellow_wool"
+        }
+      ],
+      "fallback": "minecraft:yellow_wool"
+    },
+    {
+      "original": "zawa:steelbar_door",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:iron_door"
+        }
+      ],
+      "fallback": "minecraft:iron_door"
+    },
+    {
+      "original": "zawa:bamboo",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:bamboo"
+        }
+      ],
+      "fallback": "minecraft:bamboo"
+    },
+    {
+      "original": "charm:barrel",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:barrel"
+        }
+      ],
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "xreliquary:pedestal",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:pedestal"
+        },
+        {
+          "id": "supplementaries:pedestal"
+        }
+      ],
+      "fallback": "minecraft:chiseled_stone_bricks",
+      "contents": "discard",
+      "pick": "first"
+    },
+    {
+      "original": "xreliquary:pedestal_passive",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:pedestal"
+        },
+        {
+          "id": "supplementaries:pedestal"
+        }
+      ],
+      "fallback": "minecraft:chiseled_stone_bricks",
+      "contents": "discard",
+      "pick": "first"
+    },
+    {
+      "original": "betteranimalsplus:hirschgeistskull_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:deerhead_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:deerhead_2",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:moosehead_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:moosehead_2",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:moosehead_4",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:goat_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:boarhead_3",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:bear_trophy"
+        }
+      ],
+      "fallback": "minecraft:piglin_head"
+    },
+    {
+      "original": "betteranimalsplus:bearhead_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:bear_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:bearhead_2",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:bear_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:wolfhead_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:wolf_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:wolfhead_2",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:wolf_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:wolfhead_3",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:wolf_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "betteranimalsplus:wolfhead_6",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "handcrafted:wolf_trophy"
+        }
+      ],
+      "fallback": "minecraft:skeleton_skull"
+    },
+    {
+      "original": "simplytea:tea_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:azalea"
+        }
+      ],
+      "fallback": "minecraft:azalea"
+    },
+    {
+      "original": "simplytea:tea_trunk",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "natures_spirit:maple_log"
+        }
+      ],
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "explorercraft:basalt",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:basalt"
+        }
+      ],
+      "fallback": "minecraft:basalt"
+    },
+    {
+      "original": "explorercraft:cherry_fence_gate",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:cherry_fence_gate"
+        }
+      ],
+      "fallback": "minecraft:cherry_fence_gate"
+    },
+    {
+      "original": "structurize:blockshingle_birch",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:shingles_stairs"
+        },
+        {
+          "id": "mcwroofs:birch_roof"
+        }
+      ],
+      "fallback": "minecraft:birch_stairs",
+      "pick": "first"
+    },
+    {
+      "original": "structurize:blockshingle_acacia",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:orange_shingles_stairs"
+        },
+        {
+          "id": "mcwroofs:acacia_roof"
+        }
+      ],
+      "fallback": "minecraft:acacia_stairs",
+      "pick": "first"
+    },
+    {
+      "original": "structurize:blockcactusdoor",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:jungle_door"
+        }
+      ],
+      "fallback": "minecraft:jungle_door"
+    },
+    {
+      "original": "structurize:blocktimberframe_jungle_horizontalnocap",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "supplementaries:timber_frame"
+        }
+      ],
+      "fallback": "minecraft:stripped_jungle_log"
+    },
+    {
+      "original": "structurize:blocktimberframe_oak_horizontalnocap",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "supplementaries:timber_frame"
+        }
+      ],
+      "fallback": "minecraft:stripped_oak_log"
+    },
+    {
+      "original": "pirates:ghastly_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:warped_stairs"
+        }
+      ],
+      "fallback": "minecraft:warped_stairs"
+    },
+    {
+      "original": "spookybiomes:ghostly_planks",
+      "type": "block",
+      "fallback": "minecraft:birch_planks"
+    },
+    {
+      "original": "spookybiomes:ghostly_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:birch_sapling"
+        }
+      ],
+      "fallback": "minecraft:birch_sapling"
+    },
+    {
+      "original": "byg:aspen_sapling",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "natures_spirit:aspen_sapling"
+        }
+      ],
+      "fallback": "minecraft:birch_sapling"
+    },
+    {
+      "original": "futuremc:grindstone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:grindstone"
+        }
+      ],
+      "fallback": "minecraft:grindstone"
+    },
+    {
+      "original": "minecraftfuture:grindstone",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:grindstone"
+        }
+      ],
+      "fallback": "minecraft:grindstone"
+    },
+    {
+      "original": "biomesoplenty:plant_1",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:tall_grass",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "fallback": "minecraft:grass"
+    },
+    {
+      "original": "biomesoplenty:mud",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:mud"
+        }
+      ],
+      "fallback": "minecraft:mud"
+    },
+    {
+      "original": "rats:garbage_pile",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:coarse_dirt"
+        }
+      ],
+      "fallback": "minecraft:coarse_dirt"
+    },
+    {
+      "original": "rats:rattrap",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_pressure_plate"
+        }
+      ],
+      "fallback": "minecraft:oak_pressure_plate"
+    },
+    {
+      "original": "rats:rat_hole",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_planks"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "mowziesmobs:painted_acacia_slab",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:acacia_slab"
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:acacia_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:limestone_bricks"
+        }
+      ],
+      "fallback": "minecraft:stone_bricks"
+    },
+    {
+      "original": "quark:world_stone_pavement",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:polished_limestone"
+        }
+      ],
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:bark_oak_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_stairs"
+        }
+      ],
+      "fallback": "minecraft:oak_stairs"
+    },
+    {
+      "original": "quark:bark_oak_slab",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:oak_slab"
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:oak_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "quark:vertical_planks",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:vertical_oak_planks"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "quark:basalt",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:smooth_basalt"
+        }
+      ],
+      "fallback": "minecraft:smooth_basalt"
+    },
+    {
+      "original": "quark:sandstone_new",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:sandstone_bricks"
+        }
+      ],
+      "fallback": "minecraft:smooth_sandstone"
+    },
+    {
+      "original": "quark:marble",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:calcite"
+        }
+      ],
+      "fallback": "minecraft:calcite"
+    },
+    {
+      "original": "quark:slate",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:deepslate"
+        }
+      ],
+      "fallback": "minecraft:deepslate"
+    },
+    {
+      "original": "quark:carved_wood",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:chiseled_bookshelf"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "quark:stained_clay_tiles_cyan_stairs",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles_stairs"
+        }
+      ],
+      "fallback": "minecraft:prismarine_brick_stairs"
+    },
+    {
+      "original": "quark:stained_clay_tiles_cyan_slab",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles_slab",
+          "property_map": {
+            "half": {
+              "top": {
+                "type": "top"
+              },
+              "bottom": {
+                "type": "bottom"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "id": "minecraft:prismarine_brick_slab",
+        "property_map": {
+          "half": {
+            "top": {
+              "type": "top"
+            },
+            "bottom": {
+              "type": "bottom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": "quark:stained_clay_tiles",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "quark:cyan_shingles"
+        }
+      ],
+      "fallback": "minecraft:cyan_terracotta"
+    },
+    {
+      "original": "quark:smoker",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:smoker"
+        }
+      ],
+      "fallback": "minecraft:smoker"
+    },
+    {
+      "original": "quark:jasper",
+      "type": "block",
+      "fallback": "minecraft:granite"
+    },
+    {
+      "original": "quark:limestone",
+      "type": "block",
+      "fallback": "minecraft:calcite"
+    },
+    {
+      "original": "quark:limestone_wall",
+      "type": "block",
+      "fallback": "minecraft:sandstone_wall"
+    },
+    {
+      "original": "quark:framed_glass_pane",
+      "type": "block",
+      "fallback": "minecraft:glass_pane"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_andesite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_basalt_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "twigs:smooth_basalt_bricks"
+        }
+      ],
+      "fallback": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_diorite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_diorite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_granite_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_granite"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_jasper_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:jasper_bricks"
+        }
+      ],
+      "fallback": "minecraft:bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_marble_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:quartz_bricks"
+    },
+    {
+      "original": "quark:world_stone_bricks",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_slate_bricks"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:deepslate_bricks"
+    },
+    {
+      "original": "quark:world_stone_pavement",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_andesite_pavement"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:polished_andesite"
+    },
+    {
+      "original": "quark:sandstone_new",
+      "type": "block",
+      "original_properties": {
+        "variant": "sandstone_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "fallback": "minecraft:smooth_sandstone"
+    },
+    {
+      "original": "quark:jasper",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_jasper_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:polished_jasper"
+        }
+      ],
+      "fallback": "minecraft:polished_granite"
+    },
+    {
+      "original": "quark:limestone",
+      "type": "block",
+      "original_properties": {
+        "variant": "stone_limestone_smooth"
+      },
+      "when_present": true,
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "quark:polished_limestone"
+        }
+      ],
+      "fallback": "minecraft:smooth_sandstone"
+    },
+    {
+      "original": "dungeontactics:trap_fire",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:magma_block"
+        }
+      ],
+      "fallback": "minecraft:magma_block"
+    },
+    {
+      "original": "dungeontactics:flower_xp",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:begonia"
+        }
+      ],
+      "fallback": "minecraft:dandelion",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_ailment",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:allium",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_tangle",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:azure_bluet",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_bark",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:begonia"
+        }
+      ],
+      "fallback": "minecraft:orange_tulip",
+      "per": "block"
+    },
+    {
+      "original": "dungeontactics:flower_fade",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "hexalia:astrylis"
+        }
+      ],
+      "fallback": "minecraft:white_tulip",
+      "per": "block"
+    },
+    {
+      "original": "gemsplusplus:orechrysocolla",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:lapis_ore",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "gemsplusplus:oreamethyst",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_block",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "gemsplusplus:oremalachite",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:copper_ore",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "experienceore:experience_ore",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "minecraft:lapis_ore",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:stone"
+    },
+    {
+      "original": "bloodmagic:altar",
+      "type": "block",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:blood_cauldron"
+        }
+      ],
+      "fallback": "minecraft:cauldron",
+      "contents": "discard"
+    }
+  ]
+}

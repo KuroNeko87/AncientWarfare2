@@ -1,0 +1,2470 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "primitivemobs:haunted_tool",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor",
+          "weight": 45
+        },
+        {
+          "id": "minecraft:vex",
+          "weight": 45
+        },
+        {
+          "id": "legendary_monsters:haunted_guard",
+          "weight": 10
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:skeleton_warrior",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decrepit_skeleton",
+          "weight": 50
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 40
+        },
+        {
+          "id": "grimoireofgaia:bone_knight",
+          "weight": 10
+        }
+      ],
+      "fallback": "minecraft:skeleton",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:support_creeper",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:phantom_creeper"
+        }
+      ],
+      "fallback": "minecraft:creeper",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:treasure_slime",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:mimicube"
+        }
+      ],
+      "fallback": "minecraft:slime",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:trollager",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:troll"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:bewitched_tome",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:death_tome"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:mimic",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mimic"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:traveling_merchant",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.trader"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:mother_spider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:mother_spider"
+        }
+      ],
+      "fallback": "minecraft:spider",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:baby_spider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:baby_spider"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:goblin",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:goblin"
+        },
+        {
+          "id": "goblins_tyranny:cave_goblin"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "primitivemobs:dodo",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_chicken"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:flame_spewer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:firelight"
+        }
+      ],
+      "fallback": "minecraft:blaze",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:lily_lurker",
+      "type": "entity",
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:rocket_creeper",
+      "type": "entity",
+      "fallback": "minecraft:creeper",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:lost_miner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.civilian.male"
+        }
+      ],
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:sheepman",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:satyress"
+        }
+      ],
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:chameleon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:chameleon"
+        }
+      ],
+      "fallback": "minecraft:frog",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:grovesprite",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie"
+        }
+      ],
+      "fallback": "minecraft:allay",
+      "per": "block"
+    },
+    {
+      "original": "primitivemobs:harpy",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:harpy"
+        },
+        {
+          "id": "hmag:harpy"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "thesummoner:summoner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:necromancer"
+        },
+        {
+          "id": "illagerinvasion:necromancer"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "vampirism:vampire",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "vampirism:vampire"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "vampirism:advanced_vampire",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "vampirism:advanced_vampire"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "vampirism:converted_sheep",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "vampirism:converted_sheep"
+        }
+      ],
+      "fallback": "minecraft:sheep",
+      "per": "block"
+    },
+    {
+      "original": "vampirism:converted_creature",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "vampirism:converted_creature"
+        }
+      ],
+      "fallback": "minecraft:cow",
+      "per": "block"
+    },
+    {
+      "original": "vampirism:converted_horse",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "vampirism:converted_horse"
+        }
+      ],
+      "fallback": "minecraft:skeleton_horse",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:naga",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:naga"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:foliaath",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:foliaath"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:frostmaw",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:frostmaw"
+        }
+      ],
+      "fallback": "minecraft:polar_bear",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:ferrous_wroughtnaut",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:ferrous_wroughtnaut"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:grottol",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "mowziesmobs:grottol"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mowziesmobs:barakoana",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthana_raptor"
+        },
+        {
+          "id": "grimoireofgaia:goblin_feral"
+        }
+      ],
+      "fallback": "minecraft:pillager",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mowziesmobs:barakoaya",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthana_crane"
+        },
+        {
+          "id": "grimoireofgaia:shaman"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mowziesmobs:barako",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:umvuthi"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:evil_wizard",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:pyromancer",
+          "weight": 50
+        },
+        {
+          "id": "irons_spellbooks:cryomancer",
+          "weight": 50
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:wizard",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.spellcaster"
+        },
+        {
+          "id": "irons_spellbooks:apothecarist"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "ebwizardry:shadow_wraith",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:wraith"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:frost_sigil",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "ebwizardry:lightning_sigil",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "explorercraft:wizard",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "ancientwarfarenpc:faction.spellcaster"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:werewolf",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mowziesmobs:elokosa_howler"
+        },
+        {
+          "id": "twilightforest:mist_wolf"
+        }
+      ],
+      "fallback": "minecraft:wolf",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:snail",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:snail"
+        },
+        {
+          "id": "crittersandcompanions:snail"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:rat",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:rat"
+        },
+        {
+          "id": "caverns_and_chasms:rat"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:mouse",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "faunify:mouse"
+        }
+      ],
+      "fallback": "minecraft:rabbit",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:silverskeleton",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:skeleton_thrasher"
+        },
+        {
+          "id": "cataclysm:draugr"
+        }
+      ],
+      "fallback": "minecraft:stray",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:ant",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:ant"
+        },
+        {
+          "id": "naturalist:ant"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:horsemob",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_horse"
+        }
+      ],
+      "fallback": "minecraft:skeleton_horse",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:manticore",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:savagefang"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:cod",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_cod"
+        }
+      ],
+      "fallback": "minecraft:cod",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:wraith",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:wraith"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:flamewraith",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "undead_unleashed:flamebreather"
+        }
+      ],
+      "fallback": "minecraft:blaze",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:crocodile",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:alligator"
+        },
+        {
+          "id": "alexsmobs:crocodile"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:roach",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:cockroach"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:firefly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:firefly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:scorpion",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:jungle_scorpion"
+        },
+        {
+          "id": "naturalist:desert_scorpion"
+        },
+        {
+          "id": "hmag:scorpion"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fireogre",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:ogre"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:greenogre",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:ogre"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:cricket",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:cricket"
+        },
+        {
+          "id": "faunify:grasshopper"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:dragonfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:dragonfly"
+        },
+        {
+          "id": "crittersandcompanions:dragonfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:bee",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_bee"
+        }
+      ],
+      "fallback": "minecraft:bee",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:maggot",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:maggot"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:wwolf",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:hostile_wolf"
+        }
+      ],
+      "fallback": "minecraft:wolf",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:crab",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:crab"
+        },
+        {
+          "id": "quark:crab"
+        },
+        {
+          "id": "friendsandfoes:crab"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:kitty",
+      "type": "entity",
+      "fallback": "minecraft:cat",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:deer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:deer"
+        },
+        {
+          "id": "environmental:deer"
+        },
+        {
+          "id": "twilightforest:deer"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fishy",
+      "type": "entity",
+      "fallback": "minecraft:tropical_fish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:snake",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:snake"
+        },
+        {
+          "id": "alexsmobs:rattlesnake"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:butterfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:butterfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:komododragon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:komodo_dragon"
+        },
+        {
+          "id": "alexsmobs:komodo_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:duck",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:duck"
+        },
+        {
+          "id": "environmental:duck"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:fly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:fly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:ostrich",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:ostrich"
+        },
+        {
+          "id": "alexsmobs:emu"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:mantaray",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:ray"
+        },
+        {
+          "id": "hybrid_aquatic:manta_ray"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:shark",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:great_white_shark"
+        },
+        {
+          "id": "alexsmobs:hammerhead_shark"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mocreatures:clownfish",
+      "type": "entity",
+      "fallback": "minecraft:tropical_fish",
+      "per": "block"
+    },
+    {
+      "original": "mocreatures:boar",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:boar"
+        },
+        {
+          "id": "twilightforest:boar"
+        }
+      ],
+      "fallback": "minecraft:pig",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mod_lavacow:raven",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:raven"
+        },
+        {
+          "id": "fowlplay:raven"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mod_lavacow:scarecrow",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:pumpkin_dunce"
+        }
+      ],
+      "fallback": "minecraft:husk",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:mimic",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mimic"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:banshee",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:banshee"
+        },
+        {
+          "id": "hmag:banshee"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mod_lavacow:zombiemushroom",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decaying_zombie"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:undertaker",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:zombie_lumberjack"
+        }
+      ],
+      "fallback": "minecraft:husk",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:boneworm",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dread_scuttler"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:unburied",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decaying_zombie"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:ptera",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:soul_vulture"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:undeadswine",
+      "type": "entity",
+      "fallback": "minecraft:zoglin",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:foglet",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:restless_spirit"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:ghostray",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:ghost"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "mod_lavacow:ithaqua",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:winter_wolf"
+        },
+        {
+          "id": "twilightforest:yeti"
+        }
+      ],
+      "fallback": "minecraft:stray",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "mod_lavacow:piranha",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:piranha"
+        }
+      ],
+      "fallback": "minecraft:pufferfish",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmshrieker",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmhookhorror",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dread_beast"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmvampire",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "vampirism:vampire"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmghoul",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dread_ghoul"
+        },
+        {
+          "id": "born_in_chaos_v1:decaying_zombie"
+        }
+      ],
+      "fallback": "minecraft:husk",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmbeholder",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:behender"
+        }
+      ],
+      "fallback": "minecraft:guardian",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmrustmonster",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:slime_beetle"
+        }
+      ],
+      "fallback": "minecraft:spider",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmcavefisher",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:arachne"
+        }
+      ],
+      "fallback": "minecraft:cave_spider",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmtroll",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:troll"
+        },
+        {
+          "id": "iceandfire:troll"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmumberhulk",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:pinch_beetle"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmillithid",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:cultist"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmeldermob",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:creep"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmghost",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "hmag:ghost"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "dungeonmobs:dmrakshasa",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:werecat"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmdestrachan",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:skreecher"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "dungeonmobs:dmmanticore",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hmag:savagefang"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:crab",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:crab"
+        },
+        {
+          "id": "quark:crab"
+        },
+        {
+          "id": "friendsandfoes:crab"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "betteranimalsplus:nautilus",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hybrid_aquatic:nautilus"
+        }
+      ],
+      "fallback": "minecraft:squid",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:goose",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "fowlplay:goose"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:goat",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_goat"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:shark",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:great_white_shark"
+        },
+        {
+          "id": "alexsmobs:hammerhead_shark"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "betteranimalsplus:pheasant",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:o_chicken"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:turkey",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:turkey"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:horseshoecrab",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hybrid_aquatic:horseshoe_crab"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:jellyfish",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:jellyfish"
+        },
+        {
+          "id": "alexsmobs:comb_jelly"
+        }
+      ],
+      "fallback": "minecraft:squid",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "betteranimalsplus:hirschgeist",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:ghost"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:eel_saltwater",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "hybrid_aquatic:moray_eel"
+        }
+      ],
+      "fallback": "minecraft:cod",
+      "per": "block"
+    },
+    {
+      "original": "betteranimalsplus:feralwolf",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:hostile_wolf"
+        }
+      ],
+      "fallback": "minecraft:wolf",
+      "per": "block"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.butterfly",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:butterfly"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.turkey",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:turkey"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.deer",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:deer"
+        },
+        {
+          "id": "environmental:deer"
+        },
+        {
+          "id": "twilightforest:deer"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "familiarfauna:familiarfauna.pixie",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie"
+        }
+      ],
+      "fallback": "minecraft:allay",
+      "per": "block"
+    },
+    {
+      "original": "faunanatural:grants_gazelle",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:gazelle"
+        }
+      ],
+      "fallback": "minecraft:goat",
+      "per": "block"
+    },
+    {
+      "original": "zawa:americanbison",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:bison"
+        }
+      ],
+      "fallback": "minecraft:cow",
+      "per": "block"
+    },
+    {
+      "original": "zawa:nilehippopotamus",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:hippo"
+        }
+      ],
+      "fallback": "minecraft:cow",
+      "per": "block"
+    },
+    {
+      "original": "zawa:greenanaconda",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:anaconda"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:orca",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:orca"
+        },
+        {
+          "id": "naturalist:whale"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "zawa:rattlesnake",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:rattlesnake"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:marineiguana",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnreptiles:bearded_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "zawa:albatross",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:seagull"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:seagull",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:seagull"
+        },
+        {
+          "id": "fowlplay:gull"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "exoticbirds:parrot",
+      "type": "entity",
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:water_phoenix",
+      "type": "entity",
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:roadrunner",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:roadrunner"
+        }
+      ],
+      "fallback": "minecraft:chicken",
+      "per": "block"
+    },
+    {
+      "original": "exoticbirds:owl",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "fowlplay:hawk"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "owls:owl",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "fowlplay:hawk"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "reptilemod:largecroc",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:crocodile"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "reptilemod:alligator",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:alligator"
+        },
+        {
+          "id": "alexsmobs:caiman"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "reptilemod:croc",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "alexsmobs:crocodile"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "astikorcarts:mobcart",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:livestock_wagon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "astikorcarts:cargocart",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:goods_cart"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "astikorcarts:plowcart",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "dragnlivestock:plow"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "eerieentities:cursed_armor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor"
+        },
+        {
+          "id": "irons_spellbooks:cursed_armor_stand"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "gravestone-extended:gspossessedarmor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "mythsandlegends:possessed_armor"
+        },
+        {
+          "id": "irons_spellbooks:cursed_armor_stand"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "gravestone-extended:gsvampirebat",
+      "type": "entity",
+      "fallback": "minecraft:bat",
+      "per": "block"
+    },
+    {
+      "original": "gravestone-extended:gsskeletonraider",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:decrepit_skeleton"
+        }
+      ],
+      "fallback": "minecraft:skeleton",
+      "per": "block"
+    },
+    {
+      "original": "twilightforest:tower_golem",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:carminite_golem"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "twilightforest:skeleton_druid",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "twilightforest:skeleton_druid"
+        }
+      ],
+      "fallback": "minecraft:skeleton",
+      "per": "block"
+    },
+    {
+      "original": "quark:glass_item_frame",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "quark:glass_frame"
+        }
+      ],
+      "fallback": "minecraft:glow_item_frame",
+      "per": "block"
+    },
+    {
+      "original": "quark:wraith",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "quark:wraith"
+        }
+      ],
+      "fallback": "minecraft:vex",
+      "per": "block"
+    },
+    {
+      "original": "rats:rat",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "naturalist:rat"
+        },
+        {
+          "id": "caverns_and_chasms:rat"
+        }
+      ],
+      "fallback": "minecraft:silverfish",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "rats:black_death",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:necromancer"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "rats:plague_doctor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:apothecarist"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    },
+    {
+      "original": "pirates:mermaid",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mermaid"
+        }
+      ],
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "dawnoftimebuilder:silkmoth",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "faunify:silkmoth"
+        },
+        {
+          "id": "hexalia:silk_moth"
+        }
+      ],
+      "fallback": "none",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "harvestersnight:harvester",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "born_in_chaos_v1:pumpkinhead"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "minefantasyreforged:dragon",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:seaserpent",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:sea_serpent"
+        }
+      ],
+      "fallback": "minecraft:guardian",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:firedragon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:fire_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:icedragon",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:ice_dragon"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:if_troll",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:troll"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:if_mob_skull",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:mob_skull"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:if_hydra",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:hydra"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:if_pixie",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:pixie"
+        }
+      ],
+      "fallback": "minecraft:allay",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dragonskull",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "iceandfire:dragon_skull"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:snowvillager",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "minecraft:villager"
+        }
+      ],
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:cyclops",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:cyclops"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:siren",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:siren"
+        }
+      ],
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:gorgon",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:gorgon"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_ghoul",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_ghoul"
+        }
+      ],
+      "fallback": "minecraft:husk",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_scuttler",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_scuttler"
+        }
+      ],
+      "fallback": "minecraft:spider",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_beast",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_beast"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_knight",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_knight"
+        }
+      ],
+      "fallback": "minecraft:wither_skeleton",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_thrall",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_thrall"
+        }
+      ],
+      "fallback": "minecraft:stray",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_lich",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_lich"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:dread_horse",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:dread_horse"
+        }
+      ],
+      "fallback": "minecraft:skeleton_horse",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:amphithere",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:amphithere"
+        }
+      ],
+      "fallback": "minecraft:parrot",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:hippogryph",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:hippogryph"
+        }
+      ],
+      "fallback": "minecraft:horse",
+      "per": "block"
+    },
+    {
+      "original": "iceandfire:hippocampus",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "iceandfire:hippocampus"
+        }
+      ],
+      "fallback": "minecraft:dolphin",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:butler",
+      "type": "entity",
+      "fallback": "minecraft:villager",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:beholder",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:behender"
+        }
+      ],
+      "fallback": "minecraft:guardian",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:illager_inquisitor",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "illagerinvasion:inquisitor"
+        }
+      ],
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:illager_fire",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "illagerinvasion:firecaller"
+        }
+      ],
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:harpy_wizard",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:wizard_harpy"
+        }
+      ],
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:selkie",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "grimoireofgaia:cecaelia"
+        }
+      ],
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:vampire",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "vampirism:advanced_vampire"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:yeti",
+      "type": "entity",
+      "replacements": [
+        {
+          "id": "twilightforest:yeti"
+        }
+      ],
+      "fallback": "minecraft:polar_bear",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:witch",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:witch"
+        }
+      ],
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:trader",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:trader"
+        }
+      ],
+      "fallback": "minecraft:wandering_trader",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:centaur",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:centaur"
+        }
+      ],
+      "fallback": "minecraft:horse",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:goblin",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:goblin"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:goblin_feral",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:goblin_feral"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:orc",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:orc"
+        },
+        {
+          "id": "theorcs:orc_grunt"
+        }
+      ],
+      "fallback": "minecraft:piglin_brute",
+      "per": "block",
+      "pick": "first"
+    },
+    {
+      "original": "grimoireofgaia:minotaur",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:minotaur"
+        }
+      ],
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:mimic",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:mimic"
+        }
+      ],
+      "fallback": "minecraft:zombie",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:chest",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:chest"
+        }
+      ],
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:naga",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:naga"
+        }
+      ],
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:bone_knight",
+      "type": "entity",
+      "when_present": true,
+      "replacements": [
+        {
+          "id": "grimoireofgaia:bone_knight"
+        }
+      ],
+      "fallback": "minecraft:wither_skeleton",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:gelatinous_slime",
+      "type": "entity",
+      "fallback": "minecraft:slime",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:mermaid",
+      "type": "entity",
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:gryphon",
+      "type": "entity",
+      "fallback": "minecraft:phantom",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:sharko",
+      "type": "entity",
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:valkyrie",
+      "type": "entity",
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:dryad",
+      "type": "entity",
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:satyress",
+      "type": "entity",
+      "fallback": "minecraft:witch",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:siren",
+      "type": "entity",
+      "fallback": "minecraft:drowned",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:cyan_flower",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:dwarf",
+      "type": "entity",
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:matango",
+      "type": "entity",
+      "fallback": "minecraft:husk",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:toad",
+      "type": "entity",
+      "fallback": "minecraft:frog",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:ant_hill",
+      "type": "entity",
+      "fallback": "none",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:cobble_golem",
+      "type": "entity",
+      "fallback": "minecraft:iron_golem",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:cobblestone_golem",
+      "type": "entity",
+      "fallback": "minecraft:iron_golem",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:creep",
+      "type": "entity",
+      "fallback": "minecraft:creeper",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:cyclops",
+      "type": "entity",
+      "fallback": "minecraft:ravager",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:flesh_lich",
+      "type": "entity",
+      "fallback": "minecraft:evoker",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:hunter",
+      "type": "entity",
+      "fallback": "minecraft:pillager",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:mummy",
+      "type": "entity",
+      "fallback": "minecraft:husk",
+      "per": "block"
+    },
+    {
+      "original": "grimoireofgaia:spriggan",
+      "type": "entity",
+      "fallback": "minecraft:vindicator",
+      "per": "block"
+    }
+  ]
+}

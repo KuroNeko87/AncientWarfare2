@@ -1,0 +1,386 @@
+{
+  "priority": -100,
+  "rules": [
+    {
+      "original": "ebwizardry:spell_book",
+      "type": "item",
+      "fallback": "minecraft:book"
+    },
+    {
+      "original": "ebwizardry:scroll",
+      "type": "item",
+      "fallback": "minecraft:paper"
+    },
+    {
+      "original": "ebwizardry:arcane_tome",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:arcane_essence"
+        }
+      ],
+      "fallback": "minecraft:book"
+    },
+    {
+      "original": "ebwizardry:magic_crystal",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:arcane_essence"
+        }
+      ],
+      "fallback": "minecraft:amethyst_shard"
+    },
+    {
+      "original": "ebwizardry:*_upgrade",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:upgrade_orb"
+        }
+      ],
+      "fallback": "minecraft:lapis_lazuli"
+    },
+    {
+      "original": "ebwizardry:identification_scroll",
+      "type": "item",
+      "fallback": "minecraft:paper"
+    },
+    {
+      "original": "ebwizardry:*bomb",
+      "type": "item",
+      "fallback": "minecraft:fire_charge"
+    },
+    {
+      "original": "ebwizardry:wizard_hat*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:wizard_helmet"
+        }
+      ],
+      "fallback": "minecraft:leather_helmet"
+    },
+    {
+      "original": "ebwizardry:wizard_robe*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:wizard_chestplate"
+        }
+      ],
+      "fallback": "minecraft:leather_chestplate"
+    },
+    {
+      "original": "ebwizardry:wizard_leggings*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:wizard_leggings"
+        }
+      ],
+      "fallback": "minecraft:leather_leggings"
+    },
+    {
+      "original": "ebwizardry:wizard_boots*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:wizard_boots"
+        }
+      ],
+      "fallback": "minecraft:leather_boots"
+    },
+    {
+      "original": "ebwizardry:*wand*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:graybeard_staff"
+        }
+      ],
+      "fallback": "minecraft:stick"
+    },
+    {
+      "original": "ebwizardry:*",
+      "type": "item",
+      "fallback": "minecraft:paper"
+    },
+    {
+      "original": "iceandfire:sapphire_gem",
+      "type": "item",
+      "fallback": "minecraft:lapis_lazuli"
+    },
+    {
+      "original": "iceandfire:silver_ingot",
+      "type": "item",
+      "fallback": "minecraft:iron_ingot"
+    },
+    {
+      "original": "iceandfire:silver_nugget",
+      "type": "item",
+      "fallback": "minecraft:iron_nugget"
+    },
+    {
+      "original": "iceandfire:silver_sword",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_helmet",
+      "type": "item",
+      "fallback": "minecraft:iron_helmet"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_chestplate",
+      "type": "item",
+      "fallback": "minecraft:iron_chestplate"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_leggings",
+      "type": "item",
+      "fallback": "minecraft:iron_leggings"
+    },
+    {
+      "original": "iceandfire:armor_silver_metal_boots",
+      "type": "item",
+      "fallback": "minecraft:iron_boots"
+    },
+    {
+      "original": "iceandfire:manuscript",
+      "type": "item",
+      "fallback": "minecraft:paper"
+    },
+    {
+      "original": "iceandfire:*",
+      "type": "item",
+      "fallback": "minecraft:bone"
+    },
+    {
+      "original": "comforts:sleeping_bag",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "comforts:sleeping_bag_red"
+        }
+      ],
+      "fallback": "minecraft:red_bed"
+    },
+    {
+      "original": "exoticbirds:phoenix_dust",
+      "type": "item",
+      "fallback": "minecraft:blaze_powder"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "fallback": "minecraft:potion"
+    },
+    {
+      "original": "rustic:*seeds",
+      "type": "item",
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "rustic:*",
+      "type": "item",
+      "fallback": "minecraft:apple"
+    },
+    {
+      "original": "grimoireofgaia:shield_prop",
+      "type": "item",
+      "fallback": "minecraft:shield"
+    },
+    {
+      "original": "grimoireofgaia:weapon_prop_axe_wood",
+      "type": "item",
+      "fallback": "minecraft:wooden_axe"
+    },
+    {
+      "original": "grimoireofgaia:weapon_prop_sword_gold",
+      "type": "item",
+      "fallback": "minecraft:golden_sword"
+    },
+    {
+      "original": "grimoireofgaia:weapon_prop_sword_wood",
+      "type": "item",
+      "fallback": "minecraft:wooden_sword"
+    },
+    {
+      "original": "grimoireofgaia:weapon_prop*",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "grimoireofgaia:*",
+      "type": "item",
+      "fallback": "minecraft:emerald"
+    },
+    {
+      "original": "explorercraft:cheese",
+      "type": "item",
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "explorercraft:*",
+      "type": "item",
+      "fallback": "minecraft:emerald"
+    },
+    {
+      "original": "harvestcraft:honeycombitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:waxcombitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:grubitem",
+      "type": "item",
+      "fallback": "minecraft:rotten_flesh"
+    },
+    {
+      "original": "harvestcraft:barleyitem",
+      "type": "item",
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "harvestcraft:queenbeeitem",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:*seeditem",
+      "type": "item",
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:*",
+      "type": "item",
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "xreliquary:*",
+      "type": "item",
+      "fallback": "minecraft:glowstone_dust"
+    },
+    {
+      "original": "dungeontactics:iron_knife",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "farmersdelight:iron_knife"
+        }
+      ],
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:iron_cutlass",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:iron_glaive",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "dungeontactics:*_shield",
+      "type": "item",
+      "fallback": "minecraft:shield"
+    },
+    {
+      "original": "dungeontactics:*",
+      "type": "item",
+      "fallback": "minecraft:string"
+    },
+    {
+      "original": "zawa:fur",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "zawa:reptile_hide",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "zawa:*",
+      "type": "item",
+      "fallback": "minecraft:bone"
+    },
+    {
+      "original": "spartanweaponry:*diamond",
+      "type": "item",
+      "fallback": "minecraft:diamond_sword"
+    },
+    {
+      "original": "spartanweaponry:*gold",
+      "type": "item",
+      "fallback": "minecraft:golden_sword"
+    },
+    {
+      "original": "spartanweaponry:*",
+      "type": "item",
+      "fallback": "minecraft:iron_sword"
+    },
+    {
+      "original": "spartanshields:*",
+      "type": "item",
+      "fallback": "minecraft:shield"
+    },
+    {
+      "original": "gemsplusplus:*",
+      "type": "item",
+      "fallback": "minecraft:amethyst_shard"
+    },
+    {
+      "original": "betteranimalsplus:*",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "mod_lavacow:*",
+      "type": "item",
+      "fallback": "minecraft:rotten_flesh"
+    },
+    {
+      "original": "mocreatures:*",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "simplytea:*",
+      "type": "item",
+      "fallback": "minecraft:sugar"
+    },
+    {
+      "original": "quark:*",
+      "type": "item",
+      "fallback": "minecraft:flint"
+    },
+    {
+      "original": "silentgems:*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "minecraft:amethyst_shard",
+          "feature": "valuable"
+        }
+      ],
+      "fallback": "minecraft:amethyst_shard"
+    },
+    {
+      "original": "charm:charged_emerald",
+      "type": "item",
+      "fallback": "minecraft:emerald"
+    },
+    {
+      "original": "primitivemobs:goblin_mace",
+      "type": "item",
+      "fallback": "minecraft:stone_axe"
+    }
+  ]
+}

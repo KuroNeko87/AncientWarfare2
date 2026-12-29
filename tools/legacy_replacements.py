@@ -645,12 +645,12 @@ def main():
             os.remove(os.path.join(d, f))
     total = 0
     for kind, mods in out.items():
-        os.makedirs(os.path.join(root, kind), exist_ok=True)
-        for mod, rules in mods.items():
-            total += len(rules)
-            with open(os.path.join(root, kind, mod.replace("-", "_") + ".json"), "w", newline="\n") as f:
-                json.dump({"priority": -100, "rules": rules}, f, indent=2)
-                f.write("\n")
+        rules = [rule for mod in mods.values() for rule in mod]
+        total += len(rules)
+        os.makedirs(root, exist_ok=True)
+        with open(os.path.join(root, kind + ".json"), "w", newline="\n") as f:
+            json.dump({"priority": -100, "rules": rules}, f, indent=2)
+            f.write("\n")
 
     # matrices
     covered = {(r[0], r[1]) for r in rows}

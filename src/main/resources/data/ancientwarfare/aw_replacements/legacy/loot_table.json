@@ -2,6 +2,46 @@
   "priority": -100,
   "rules": [
     {
+      "original": "ebwizardry:chests/wizard_tower",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:chests/generic_magic_treasure"
+        }
+      ],
+      "fallback": "minecraft:chests/stronghold_library"
+    },
+    {
+      "original": "ebwizardry:chests/dungeon_additions",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:chests/generic_magic_treasure"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "ebwizardry:chests/*",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:chests/generic_magic_treasure"
+        }
+      ],
+      "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "ebwizardry:subsets/*",
+      "type": "loot_table",
+      "replacements": [
+        {
+          "id": "irons_spellbooks:chests/generic_magic_treasure"
+        }
+      ],
+      "fallback": "minecraft:chests/stronghold_library"
+    },
+    {
       "original": "iceandfire:fire_dragon_cave",
       "type": "loot_table",
       "replacements": [
@@ -65,6 +105,16 @@
       "original": "iceandfire:gorgon",
       "type": "loot_table",
       "fallback": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "original": "advanced-fishing:*",
+      "type": "loot_table",
+      "fallback": "minecraft:gameplay/fishing"
+    },
+    {
+      "original": "minecraft:chests/village_blacksmith",
+      "type": "loot_table",
+      "fallback": "minecraft:chests/village/village_weaponsmith"
     }
   ]
 }
