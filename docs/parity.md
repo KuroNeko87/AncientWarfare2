@@ -14,7 +14,7 @@ Baseline: branch `1.12.x`, `fb348b77144d7337d32f011bfc8a114a53a238c9` (AW 2.10.2
 | Structures | `ancientwarfarestructure` | 401 | 41,932 | Templates, scanner, builder, gates, spawners, territories, towns, 1,471 templates |
 | Vehicles | `ancientwarfarevehicle` | 208 | 26,351 | Siege engines, boats, ammunition, upgrades, armor |
 
-Files were counted with `find`; the source tree has 1,381 `.java` files in total, two of them in `buildSrc`.
+Those five folders hold 1,379 files. Two more `.java` files sit outside them, which gives 1,381 in the whole tree.
 
 One jar held five mods that each needed Core. The port registers a mod ID only when its module has real content, and will keep the five IDs because templates and saves refer to them.
 
