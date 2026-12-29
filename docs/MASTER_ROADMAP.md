@@ -13,7 +13,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Question | Templates |
 |---|---|
 | Converted: the file is read without an error | 1,471 of 1,471 |
-| Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list | 1,277 of 1,471 |
+| Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list | 1,312 of 1,471 |
 | Placed in a world and looked at or undone | about 20 of 1,471 |
 | Played | 0 of 1,471 |
 
@@ -23,15 +23,14 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 |---|---|---|---|---|
 | Core | 5 | 4 | 2 | 11 |
 | Structures | 12 | 1 | 1 | 14 |
-| NPCs | 3 | 0 | 2 | 5 |
-| Tweaked's own changes | 2 | 1 | 12 | 15 |
+| NPCs | 4 | 0 | 2 | 6 |
+| Tweaked's own changes | 4 | 1 | 10 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 22 of 163 settled (17 ported, 3 replaced by datapack features, 2 were already switched off in the old code), 141 open. Every open one has its milestone:
+**Settings of 1.12.2:** 29 of 163 settled (24 ported, 3 replaced by datapack features, 2 were already switched off in the old code), 134 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M2d | 7 |
 | M2e | 3 |
 | M3a | 18 |
 | M3b | 10 |
@@ -53,7 +52,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 2 |
 | Known conflict | 1 |
 
-**Work items:** 55 open. **Defects:** 9 fixed, 4 open. **Automated game tests:** 83.
+**Work items:** 2 active, 8 done, 47 open. **Defects:** 12 fixed, 3 open. **Automated game tests:** 100.
 
 <!-- stats:end -->
 
@@ -68,22 +67,23 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2 | record, export, place and undo buildings; use old templates | verified, retrospective | `7b35915c8` |
 | M2b | meet spawners, loot, gates, take buildings, build in survival | verified, retrospective | `a0636f0cc` |
 | M2c | meet 44 factions that fight, also with Better Combat | verified, retrospective | `b5218c1f5` |
+| M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, not yet played | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
 
-## Active: M2d, trade and property
+## Active: M2e, building tools
 
-**A player can** trade with faction traders, and has to take a building, or steal unseen, to get at its treasure. Plan: [plans/M2d.md](plans/M2d.md).
+**A player can** finish and repair any building with the tools in game, and take back a mistake of any size. Plan: [plans/M2e.md](plans/M2e.md).
 
 | Part | Content | State | Acceptance |
 |---|---|---|---|
-| M2d-1 | Trading: W-001, W-002, W-003 | active | Valid and refused trades; both golden apples; full inventory; two buyers at once; nothing doubled; restart |
-| M2d-2 | Property: W-004 to W-007 | planned | A stranger is refused, seen and unseen; after conquest everything opens; mining is slow before and normal after; restart |
-| M2d-3 | Recount: W-008 | planned | The inventory is made again and the difference explained |
+| M2e-1 | Undo over time, every template placed by script: W-010, W-017 | active | Undo of a large building works across a restart; a result line for each of 1,471 templates |
+| M2e-2 | Settings screens, marker kinds: W-011, W-014 | planned | Each setting of the commands can be changed in a window |
+| M2e-3 | Statues and figures: W-012, W-013 | planned | Recorded poses are shown |
+| M2e-4 | Schemas, jigsaw, three settings: W-015, W-016 | planned | The examples pass their schemas; a building of jigsaw pieces stands |
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M2e | finish and repair any building with the tools in game | M2b | Undo of a large building works across a restart; four settings screens; statues; marker kinds; schemas validate the examples; a jigsaw building; every template placed by script |
 | M3a | hire people and decide who may do what | M2c, FTB mods for tests | FTB Teams and Chunks present and absent; owner offline; ally removed; action across a border refused; two players; providers can be switched and explain themselves |
 | M3b | live from the work of others | M3a | Harvest and replant; seasons respected; freshness and salted items survive the way from field to chest |
 | M4 | store, craft and drive machines | M3a | Sided storage; Forge Energy and Create; simultaneous transfers; unload and restart; nothing doubled, no energy from nothing |

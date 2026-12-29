@@ -4,12 +4,12 @@ Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `port/1.20.1
 
 | | |
 |---|---|
-| Last verified | **M2c**, alpha 3, `b5218c1f5`: research, buildings and old templates, spawners and loot, gates, building in survival, 44 factions, Better Combat |
-| Active | **M2d**, trade and property. Plan: [docs/plans/M2d.md](docs/plans/M2d.md) |
-| Open defects | 4, none high. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
+| Last verified | **M2d**, alpha 4, `73f980034`: trade with faction traders, guarded chests, slow walls. By tests, not yet played. Before it M2c, alpha 3 |
+| Active | **M2e**, building tools. Plan: [docs/plans/M2e.md](docs/plans/M2e.md) |
+| Open defects | 3, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Workers, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
-| Tests | 83 of 83 alone, with Better Combat, and beside 151 jars of the reference pack. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
-| Next step | M2d-1: trade lists as datapack files, then the trader's screen |
+| Tests | 100 of 100 alone, with Better Combat, and beside 151 jars of the reference pack; 37 client checks. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
+| Next step | M2e-1: undo for buildings that go up over time, then all 1,471 templates by script |
 
 ## Commands
 

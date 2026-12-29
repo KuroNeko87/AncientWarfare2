@@ -1,6 +1,10 @@
 # M2d: trade and property
 
-Checked against [the plan](../plans/M2d.md) on 2026-12-29. Build 3.0.0-alpha.4.
+Checked against [the plan](../plans/M2d.md) on 2026-12-29. Build 3.0.0-alpha.4, `73f980034`.
+
+**Result: verified by automated tests; not yet played by a person.** 100 of 100 game tests alone, with Better Combat, and beside 151 jars of the reference pack; 37 client checks.
+
+Templates with nothing of Ancient Warfare missing or idle: 1,277 before, **1,312 of 1,471** now. 47 had lacked only trade by blocks and creatures; 12 of them stay below because items that are not ported yet lie in chests or offers. In 60 templates with traders, 297 offers are closed on a server without other mods.
 
 ## Implemented
 
@@ -21,7 +25,7 @@ Checked against [the plan](../plans/M2d.md) on 2026-12-29. Build 3.0.0-alpha.4.
 | F4 the same item twice | Passed | `tradeTakesThePriceAndGivesTheGoods` |
 | F5 full inventory, also in creative mode | Passed | `whatDoesNotFitFallsToTheGround` |
 | F7 endless offers | Passed, at most 64 times per click | `shiftStopsAtTheStock` |
-| F8 both golden apples | Partly. The game's own item upgrade is used and does this; the test checks that the enchanted one is sold, not the conversion of the old number | `buildingsBringTheirOffers` |
+| F8 both golden apples | Passed. The old files hold 41 of the enchanted kind (39 in blocks, 2 in offers); 41 come out of the converter | Count over all 1,471 files; `buildingsBringTheirOffers` |
 | F9 items of missing mods | Passed, a defect found and fixed on the way (BUG-M2D-01) | `tradersKeepTheirStockAndLostItemsStayClosed` |
 | F10 restart, long absence | Passed, also over a restart of a finished server (T-26) | `stockComesBackWithTime`, the same test |
 | F11 changed offers from a survival player | Passed | `onlyCreativePlayersChangeOffers` |

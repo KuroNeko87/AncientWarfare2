@@ -149,7 +149,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-29 | alpha 4 | M2d: trade with faction traders, the 132 trade lists of 1.12.2, guarded chests, slow digging, fireproof demons, `spawner_conquer_resistance`. The tests run in a flat world with a fixed seed |
+| 2026-12-29 | `73f980034`, alpha 4 | M2d: trade with faction traders, the 132 trade lists of 1.12.2, guarded chests, slow digging, fireproof demons, `spawner_conquer_resistance`. The tests run in a flat world with a fixed seed |
 | 2026-12-29 | after `b5218c1f5` | Roadmap, issue register, test matrix, architecture, plans and audits; settings compared with the code again. No change to the mod |
 | 2026-12-29 | `b5218c1f5`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
 | 2026-12-29 | `5ef32e985`, alpha 2 | From the first test in game: the torch of the example farm hung on the door, its animals could step over the fence from a hay bale, and dying barbarians were silent. New: Better Combat for NPCs on the code of Bannerhost, entries for all weapons. Corrected: pace, reach and weapon effects of NPCs |
