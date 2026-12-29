@@ -4,6 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -28,6 +29,7 @@ import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.npc.item.ClubItem;
 import net.shadowmage.ancientwarfare.npc.item.CoinItem;
 import net.shadowmage.ancientwarfare.npc.item.LongWeaponItem;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
@@ -50,6 +52,9 @@ public class AncientWarfareNpc {
 	private static final List<String> VOICES = List.of("barbarian", "brigand", "coven_dryad", "coven_familiar", "coven_puppet", "coven_satyr", "coven_scarecrow", "coven_witch", "ent", "gargoyle", "giant", "gnome",
 			"gremlin", "hobbit", "human", "human_female", "ishtari_anubite", "ishtari_mummy", "ishtari_pharoah", "klown", "kobold", "lizardman", "malice", "monster", "norska", "orc", "orc_uruk", "pirate", "vampire",
 			"vampire_boss", "vampire_bride", "zombie");
+
+	/** What 1.12.2 has no recording of. Barbarians die with the human voice there; the other two hit without a voice. */
+	private static final java.util.Set<String> NOT_RECORDED = java.util.Set.of("barbarian_death", "coven_dryad_attack", "coven_satyr_attack");
 
 	public static final Map<NpcRole, RegistryObject<EntityType<FactionNpc>>> PEOPLE = new EnumMap<>(NpcRole.class);
 	public static final RegistryObject<Item> FOOD_BUNDLE = ITEMS.register("food_bundle", () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(15).saturationMod(1.0F).meat().build())));
@@ -76,13 +81,16 @@ public class AncientWarfareNpc {
 			weapon(name + "_cleaver", tier, 3.5D, -2.8D, 3.0D);
 		});
 		weapon("obsidian_spear", Tiers.DIAMOND, 2.0D, -3.0D, 4.2D);
-		ITEMS.register("ice_spear", () -> new LongWeaponItem(Tiers.DIAMOND, 2.0D, -3.0D, 4.2D, () -> MobEffects.MOVEMENT_SLOWDOWN, new Item.Properties()));
-		weapon("giant_club", Tiers.DIAMOND, 3.5D, -3.6D, 4.2D);
+		ITEMS.register("ice_spear", () -> new LongWeaponItem(Tiers.DIAMOND, 2.0D, -3.0D, 4.2D, target -> {
+			target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50));
+			target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 150));
+		}, new Item.Properties()));
+		ITEMS.register("giant_club", () -> new ClubItem(Tiers.DIAMOND, 3.5D, -3.6D, 4.2D, new Item.Properties()));
 		weapon("macuahuitl", Tiers.IRON, 3.0D, -2.4D, 3.0D);
 		weapon("sickle", Tiers.IRON, 0.0D, -2.3D, 3.0D);
 		weapon("pitchfork", Tiers.IRON, 0.0D, -2.3D, 3.0D);
 		weapon("scythe", Tiers.IRON, 0.0D, -2.3D, 3.0D);
-		ITEMS.register("death_scythe", () -> new LongWeaponItem(Tiers.DIAMOND, 0.0D, -2.3D, 3.0D, () -> MobEffects.WITHER, new Item.Properties()));
+		ITEMS.register("death_scythe", () -> new LongWeaponItem(Tiers.DIAMOND, 0.0D, -2.3D, 3.0D, target -> target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100)), new Item.Properties()));
 		Map.of("wooden_shield", 336, "stone_shield", 506, "iron_shield", 759, "gold_shield", 64, "diamond_shield", 1138, "shield_witchbane_1", 759, "shield_witchbane_2", 759, "shield_buffloka", 336,
 				"shield_tribal_1", 336, "shield_tribal_2", 336).forEach(AncientWarfareNpc::shield);
 		for (int i = 1; i <= 6; i++) {
@@ -91,7 +99,9 @@ public class AncientWarfareNpc {
 		for (String voice : VOICES) {
 			for (String what : List.of("attack", "hurt", "death")) {
 				String name = voice + "_" + what;
-				SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD_ID, name)));
+				if (!NOT_RECORDED.contains(name)) {
+					SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD_ID, name)));
+				}
 			}
 		}
 		TABS.register("npcs", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientwarfarenpc")).icon(() -> new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(MOD_ID, "iron_halberd"))))
@@ -102,6 +112,13 @@ public class AncientWarfareNpc {
 						output.accept(i);
 					}
 				})).build());
+	}
+
+	/** The sound a voice makes when it does something ("attack", "hurt", "death"), or `otherwise`. */
+	public static SoundEvent voice(String voice, String what, SoundEvent otherwise) {
+		String name = voice.equals("barbarian") && what.equals("death") ? "human_death" : voice + "_" + what;
+		SoundEvent sound = voice.isEmpty() ? null : ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(MOD_ID, name));
+		return sound == null ? otherwise : sound;
 	}
 
 	public AncientWarfareNpc() {

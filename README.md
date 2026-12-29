@@ -30,6 +30,6 @@ See [docs/building-authoring.md](docs/building-authoring.md) for recording and s
 
 ## Credits and license
 
-Created by Shadowmage and continued by P3pp3rF1y, blahthebiste, Lumberjacksparrow and the Ancient Warfare 2 contributors. 1.20.1 port by KuroNeko87.
+Created by Shadowmage and continued by P3pp3rF1y, blahthebiste, Lumberjacksparrow and the Ancient Warfare 2 contributors. 1.20.1 port by KuroNeko87. The combat of NPCs with Better Combat comes from his mod [Bannerhost](https://github.com/KuroNeko87/bannerhost) (GPL-3.0-only).
 
 GPL-3.0-or-later, see [LICENSE.txt](LICENSE.txt).

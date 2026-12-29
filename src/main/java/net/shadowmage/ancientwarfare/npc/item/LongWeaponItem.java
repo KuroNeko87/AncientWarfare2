@@ -6,8 +6,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
@@ -16,7 +14,7 @@ import net.minecraftforge.common.ForgeMod;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
-import java.util.function.Supplier;
+import java.util.function.Consumer;
 
 /** Spears, halberds, lances and the like: damage, speed and reach as in 1.12.2. */
 public class LongWeaponItem extends SwordItem {
@@ -28,16 +26,21 @@ public class LongWeaponItem extends SwordItem {
 	private final double speed;
 	private final double reach;
 	@Nullable
-	private final Supplier<MobEffect> effect;
+	private final Consumer<LivingEntity> onHit;
 	@Nullable
 	private Multimap<Attribute, AttributeModifier> modifiers;
 
-	public LongWeaponItem(Tier tier, double damage, double speed, double reach, @Nullable Supplier<MobEffect> effect, Properties properties) {
+	public LongWeaponItem(Tier tier, double damage, double speed, double reach, @Nullable Consumer<LivingEntity> onHit, Properties properties) {
 		super(tier, 0, 0.0F, properties);
 		this.damage = tier.getAttackDamageBonus() + damage;
 		this.speed = speed;
 		this.reach = reach;
-		this.effect = effect;
+		this.onHit = onHit;
+	}
+
+	/** As recorded in 1.12.2: a player reaches this far. */
+	public double reach() {
+		return reach;
 	}
 
 	public double extraReach() {
@@ -69,8 +72,8 @@ public class LongWeaponItem extends SwordItem {
 
 	@Override
 	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		if (effect != null) {
-			target.addEffect(new MobEffectInstance(effect.get(), 100));
+		if (onHit != null) {
+			onHit.accept(target);
 		}
 		return super.hurtEnemy(stack, target, attacker);
 	}

@@ -1,16 +1,24 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 
 public class NpcRenderer extends HumanoidMobRenderer<FactionNpc, PlayerModel<FactionNpc>> {
@@ -20,11 +28,57 @@ public class NpcRenderer extends HumanoidMobRenderer<FactionNpc, PlayerModel<Fac
 	private final PlayerModel<FactionNpc> slim;
 
 	public NpcRenderer(EntityRendererProvider.Context context) {
-		super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+		super(context, new Model(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
 		wide = model;
-		slim = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+		slim = new Model(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
 		addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),
 				context.getModelManager()));
+		layers.removeIf(layer -> layer.getClass() == ItemInHandLayer.class);
+		addLayer(new Hands(this, context.getItemInHandRenderer()));
+	}
+
+	private static class Model extends PlayerModel<FactionNpc> {
+		private Model(ModelPart root, boolean slim) {
+			super(root, slim);
+		}
+
+		@Override
+		public void setupAnim(FactionNpc npc, float walk, float speed, float age, float headYaw, float headPitch) {
+			super.setupAnim(npc, walk, speed, age, headYaw, headPitch);
+			NpcAnimator.with(a -> a.pose(npc, this));
+		}
+	}
+
+	/** Like vanilla's, but an animation can also turn the weapon in the hand. */
+	private static class Hands extends ItemInHandLayer<FactionNpc, PlayerModel<FactionNpc>> {
+		private final ItemInHandRenderer items;
+
+		private Hands(NpcRenderer parent, ItemInHandRenderer items) {
+			super(parent, items);
+			this.items = items;
+		}
+
+		@Override
+		protected void renderArmWithItem(LivingEntity entity, ItemStack stack, ItemDisplayContext context, HumanoidArm arm, PoseStack pose, MultiBufferSource buffers, int light) {
+			if (stack.isEmpty()) {
+				return;
+			}
+			pose.pushPose();
+			getParentModel().translateToHand(arm, pose);
+			pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+			pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+			boolean left = arm == HumanoidArm.LEFT;
+			pose.translate((left ? -1.0F : 1.0F) / 16.0F, 0.125F, -0.625F);
+			NpcAnimator.with(a -> a.heldItem(left, pose));
+			items.renderItem(entity, stack, context, left, pose, buffers, light);
+			pose.popPose();
+		}
+	}
+
+	@Override
+	protected void setupRotations(FactionNpc npc, PoseStack pose, float age, float yaw, float partial) {
+		super.setupRotations(npc, pose, age, yaw, partial);
+		NpcAnimator.with(a -> a.body(pose));
 	}
 
 	@Override
@@ -37,6 +91,7 @@ public class NpcRenderer extends HumanoidMobRenderer<FactionNpc, PlayerModel<Fac
 		HumanoidModel.ArmPose left = npc.getOffhandItem().isEmpty() || right == HumanoidModel.ArmPose.BOW_AND_ARROW ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
 		model.rightArmPose = npc.isLeftHanded() ? left : right;
 		model.leftArmPose = npc.isLeftHanded() ? right : left;
+		NpcAnimator.with(a -> a.prepare(npc, partial));
 		super.render(npc, yaw, partial, pose, buffers, light);
 	}
 

@@ -622,6 +622,26 @@ public class EncounterGameTests {
 		});
 	}
 
+	/** A registered sound without a recording plays nothing, and the game only warns while it starts. */
+	@GameTest(template = EMPTY)
+	public static void everySoundHasARecording(GameTestHelper h) {
+		var sounds = net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS;
+		for (String mod : List.of("ancientwarfarenpc", "ancientwarfarestructure")) {
+			java.nio.file.Path file = net.minecraftforge.fml.ModList.get().getModFileById(mod).getFile().findResource("assets", mod, "sounds.json");
+			try (java.io.Reader in = java.nio.file.Files.newBufferedReader(file)) {
+				var recorded = JsonParser.parseReader(in).getAsJsonObject();
+				List<String> silent = sounds.getKeys().stream().filter(id -> id.getNamespace().equals(mod) && !recorded.has(id.getPath())).map(Object::toString).toList();
+				check(silent.isEmpty(), "silent: " + silent);
+			} catch (java.io.IOException e) {
+				h.fail(e.toString());
+			}
+		}
+		var none = net.minecraft.sounds.SoundEvents.GENERIC_DEATH;
+		check(net.shadowmage.ancientwarfare.npc.AncientWarfareNpc.voice("barbarian", "death", none).getLocation().getPath().equals("human_death"), "barbarians die without a sound");
+		check(net.shadowmage.ancientwarfare.npc.AncientWarfareNpc.voice("coven_dryad", "attack", none) == none, "no fallback for a missing recording");
+		h.succeed();
+	}
+
 	@GameTest(template = EMPTY, timeoutTicks = 100)
 	public static void standingDecidesWhoIsAttacked(GameTestHelper h) {
 		ServerPlayer player = player(h, new BlockPos(7, 1, 7));

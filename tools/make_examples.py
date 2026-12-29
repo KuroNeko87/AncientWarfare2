@@ -81,7 +81,16 @@ class Building:
     def entity(self, x, y, z, kind, **data):
         self.entities.append({"pos": [float(x), float(y), float(z)], "blockPos": [int(x), int(y), int(z)], "nbt": {"id": kind, **data}})
 
+    def check(self):
+        """A torch on a door falls off as soon as the door opens, so torches may only hang on whole blocks."""
+        behind = {"south": (0, -1), "north": (0, 1), "east": (-1, 0), "west": (1, 0)}
+        for (x, y, z), (block, _) in self.at.items():
+            if block.startswith("wall_torch"):
+                dx, dz = behind[re.search(r"facing=(\w+)", block)[1]]; wall = self.at.get((x + dx, y, z + dz), ("nothing",))[0]
+                assert wall.endswith(("planks", "bricks", "cobblestone", "_log")), f"torch at {x} {y} {z} hangs on {wall}"
+
     def save(self, path):
+        self.check()
         palette, blocks = {}, []
         for (x, y, z), (block, data) in sorted(self.at.items(), key=lambda e: (e[0][1], e[0][2], e[0][0])):
             m = re.fullmatch(r"([a-z0-9_:./]+)(?:\[(.*)\])?", block)
@@ -197,13 +206,13 @@ def farm():
         for x in (1, 9):
             for z in range(11 + i, 19 - i): b.set(x, 4 + i, z, "oak_planks")
     b.set(2, 1, 12, "furnace[facing=south]"); b.set(3, 1, 12, "crafting_table"); b.set(8, 1, 12, "red_bed[facing=north,part=head]"); b.set(8, 1, 13, "red_bed[facing=north,part=foot]")
-    b.chest(2, 1, 17, "east", "aw_faction_farm:pantry"); b.set(5, 3, 12, "wall_torch[facing=south]"); b.set(5, 2, 19, "wall_torch[facing=south]")
+    b.chest(2, 1, 17, "east", "aw_faction_farm:pantry"); b.set(5, 3, 12, "wall_torch[facing=south]"); b.set(5, 3, 19, "wall_torch[facing=south]")
     # pen
     for x in range(1, 11):
         for z in (1, 8): b.set(x, 1, z, "oak_fence[east=true,west=true]")
     for z in range(1, 9):
         for x in (1, 10): b.set(x, 1, z, "oak_fence[north=true,south=true]")
-    b.set(6, 1, 8, "oak_fence_gate[facing=south]"); b.set(2, 1, 2, "hay_block"); b.set(3, 1, 2, "water_cauldron[level=3]")
+    b.set(6, 1, 8, "oak_fence_gate[facing=south]"); b.set(2, 1, 9, "hay_block"); b.set(3, 1, 9, "water_cauldron[level=3]")  # outside: from a block beside the fence animals step over it
     for x, z in ((4, 4), (7, 5), (8, 3)): b.entity(x + .5, 1, z + .5, "minecraft:cow")
     for x, z in ((5, 6), (3, 5)): b.entity(x + .5, 1, z + .5, "minecraft:sheep")
     b.spawner(5, 1, 14, "aw_faction_farm:farmers"); b.spawner(12, 1, 18, "aw_faction_farm:raiders"); b.spawner(12, 1, 10, "aw_faction_farm:guard")

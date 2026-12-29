@@ -37,17 +37,19 @@ import net.shadowmage.ancientwarfare.core.research.ClientResearch;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
 import org.slf4j.Logger;
 
-/** Unattended client check, only active with -Daw.smoke=true: opens both benches, uses JEI, saves screenshots, quits. */
+/** Unattended client check, only active with -Psmoke: opens both benches, uses JEI, saves screenshots, quits. */
 @Mod.EventBusSubscriber(modid = "ancientwarfare", value = Dist.CLIENT)
 public class ClientSmoke {
 	private static final Logger LOG = LogUtils.getLogger();
-	private static final boolean ENABLED = Boolean.getBoolean("aw.smoke");
+	private static final boolean ENABLED = !System.getProperty("aw.smoke", "").isEmpty();
 	private static final ResourceLocation INVENTION = new ResourceLocation("ancientwarfare", "invention"), ENGINEERING = new ResourceLocation("ancientwarfare", "engineering");
 	private static boolean started;
 	private static int tick;
 	private static boolean built;
 	private static int builtAt;
 	private static boolean furnished;
+	private static boolean exampled;
+	private static int exampledAt;
 	private static int furnishedAt;
 
 	@SubscribeEvent
@@ -95,6 +97,13 @@ public class ClientSmoke {
 	private static BlockPos at(ServerPlayer player, int dx) {return player.blockPosition().offset(dx, 0, 2);}
 
 	private static void step(Minecraft mc, int t) {
+		if ("combat".equals(System.getProperty("aw.smoke"))) { // -Psmoke=combat: only the fighting
+			if (t > 100 && CombatSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		boolean jei = ModList.get().isLoaded("jei");
 		switch (t) {
 			case 60 -> server(mc, p -> {
@@ -183,7 +192,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !furnished) {
 					furnished = FurnitureSmoke.step(mc, t - builtAt);
 					furnishedAt = t;
-				} else if (t > 480 && ExamplesSmoke.step(mc, t - furnishedAt)) {
+				} else if (t > 480 && !exampled) {
+					exampled = ExamplesSmoke.step(mc, t - furnishedAt);
+					exampledAt = t;
+				} else if (t > 480 && CombatSmoke.step(mc, t - exampledAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

@@ -78,6 +78,7 @@ public class GateGameTests {
 		h.runAfterDelay(280, () -> {
 			check(!gate.isOpen() && solid(h, middle), "redstone did not close it: " + gate.edge(1));
 			var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 7));
+			zombie.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY); // some mods arm every zombie
 			check(gate.hurt(h.getLevel().damageSources().mobAttack(zombie), 20) && gate.health() == 60, "health " + gate.health());
 			check(!gate.hurt(h.getLevel().damageSources().fall(), 20), "hurt by falling");
 			gate.hurt(h.getLevel().damageSources().explosion(null, null), 10);

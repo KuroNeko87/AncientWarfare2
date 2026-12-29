@@ -40,6 +40,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLLoader;
 
 import net.shadowmage.ancientwarfare.gametest.BuildingGameTests;
+import net.shadowmage.ancientwarfare.gametest.CombatGameTests;
 import net.shadowmage.ancientwarfare.gametest.ConstructionGameTests;
 import net.shadowmage.ancientwarfare.gametest.EncounterGameTests;
 import net.shadowmage.ancientwarfare.gametest.GateGameTests;
@@ -56,7 +57,7 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, ResearchGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, ResearchGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
 		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> {

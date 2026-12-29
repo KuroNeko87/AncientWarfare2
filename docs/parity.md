@@ -81,6 +81,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Feature | State | Notes |
 |---|---|---|
 | 44 factions, 15 roles, equipment, skins, voices, standings | Ported, tested | Datapack files. `archerShootsAndPriestHeals`, `enemiesFightAndFriendsDoNot`, client pictures |
+| Better Combat (new) | Ported, tested | Code of Bannerhost. `CombatGameTests` with and without it, and pictures of an NPC next to a player doing the same swing | With bendy-lib, held items may not follow bent elbows |
 | Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
 | Trading, bard songs, siege engines, dialogue | Not started | Trade lists are kept in the data |
 | Player-owned NPCs, workers, orders, town hall | Not started | |

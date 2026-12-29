@@ -14,6 +14,7 @@ import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
 import net.shadowmage.ancientwarfare.core.research.ClientResearch;
 import net.shadowmage.ancientwarfare.core.research.ResearchEntry;
 import net.shadowmage.ancientwarfare.core.research.ResearchGoal;
+import net.shadowmage.ancientwarfare.npc.combat.WeaponSwing;
 
 import java.util.Collection;
 import java.util.List;
@@ -23,7 +24,7 @@ import java.util.function.Supplier;
 
 /** Every packet Core sends. Requests from clients carry only IDs; the server works everything else out itself. */
 public final class AWNetwork {
-	private static final String VERSION = "1";
+	private static final String VERSION = "2";
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(AncientWarfareCore.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
 	private AWNetwork() {}
@@ -33,6 +34,7 @@ public final class AWNetwork {
 		CHANNEL.registerMessage(1, Entry.class, Entry::write, Entry::read, Entry::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(2, ChangeQueue.class, ChangeQueue::write, ChangeQueue::read, ChangeQueue::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 		CHANNEL.registerMessage(3, TransferRecipe.class, TransferRecipe::write, TransferRecipe::read, TransferRecipe::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(4, WeaponSwing.class, WeaponSwing::write, WeaponSwing::read, WeaponSwing::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 	}
 
 	public static void sendGoals(ServerPlayer player, Collection<ResearchGoal> goals) {

@@ -28,12 +28,15 @@ minecraft {
         configureEach {
             workingDirectory project.file("run/${name}")
             property 'forge.logging.console.level', 'info'
+            // Lets the mixins of other mods find their targets under development names.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
             mods { ancientwarfare { source sourceSets.main } }
         }
         client {
             // -Psmoke runs the unattended client check in src/gametest.
             if (project.hasProperty('smoke')) {
-                property 'aw.smoke', 'true'
+                property 'aw.smoke', project.property('smoke') == '' ? 'true' : project.property('smoke')
                 mods { ancientwarfare { source sourceSets.gametest } }
             }
         }
@@ -51,6 +54,11 @@ repositories {
         url = 'https://maven.blamejared.com'
         content { includeGroup 'mezz.jei'; includeGroupByRegex 'net\\.mezzdev.*' }
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
@@ -61,6 +69,15 @@ dependencies {
     // -PwithJei puts the real JEI in development runs; without it, runs prove JEI is optional.
     if (project.hasProperty('withJei')) {
         runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    }
+    // The same for Better Combat, whose animations NPCs use. -PwithBetterCombat puts it in development runs.
+    compileOnly fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
+    compileOnly fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
+    compileOnly fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}") // named by Better Combat's config class
+    if (project.hasProperty('withBetterCombat')) {
+        runtimeOnly fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
+        runtimeOnly fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
+        runtimeOnly fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}")
     }
 }
 

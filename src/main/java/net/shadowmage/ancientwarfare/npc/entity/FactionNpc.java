@@ -65,12 +65,12 @@ import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.combat.MeleeAction;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.faction.Faction;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.npc.faction.NpcTraits;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
-import net.shadowmage.ancientwarfare.npc.item.LongWeaponItem;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 import net.shadowmage.ancientwarfare.structure.encounter.SpellCasting;
 
@@ -91,6 +91,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	private static final double BASE_HEIGHT = 1.8D;
 
 	private final NpcRole role;
+	private final MeleeAction melee = new MeleeAction(this);
 	@Nullable
 	private BlockPos home;
 	/** Players hunted for a deed, until this game time. */
@@ -113,7 +114,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	}
 
 	public static AttributeSupplier.Builder attributes() {
-		return Mob.createMobAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.ATTACK_KNOCKBACK).add(Attributes.FOLLOW_RANGE, 35.0D).add(Attributes.MOVEMENT_SPEED, 0.3D);
+		return Mob.createMobAttributes().add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.ATTACK_KNOCKBACK).add(Attributes.ATTACK_SPEED).add(Attributes.FOLLOW_RANGE, 35.0D).add(Attributes.MOVEMENT_SPEED, 0.3D);
 	}
 
 	@Override
@@ -294,16 +295,53 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 
 	// ---- fighting
 
+	/** Walks up to the enemy and stops where the weapon reaches him. {@link MeleeAction} does the hitting. */
 	private static final class Melee extends MeleeAttackGoal {
+		private final MeleeAction action;
+
 		private Melee(FactionNpc npc) {
 			super(npc, 1.0D, false);
+			action = npc.melee;
 		}
 
 		@Override
 		protected double getAttackReachSqr(LivingEntity target) {
-			double reach = mob.getBbWidth() * 2.0D + (mob.getMainHandItem().getItem() instanceof LongWeaponItem weapon ? weapon.extraReach() : 0.0D);
-			return reach * reach + target.getBbWidth();
+			return action.reach(target) * action.reach(target);
 		}
+
+		/** Standing still in reach of the enemy is not the end of the fight. */
+		@Override
+		public boolean canContinueToUse() {
+			LivingEntity target = mob.getTarget();
+			return super.canContinueToUse() || target != null && target.isAlive() && mob.canAttack(target) && action.inReach(target);
+		}
+
+		@Override
+		protected void checkAndPerformAttack(LivingEntity target, double distance) {}
+
+		@Override
+		public void tick() {
+			super.tick();
+			LivingEntity target = mob.getTarget();
+			if (target != null) {
+				boolean inReach = action.inReach(target);
+				if (inReach) {
+					mob.getNavigation().stop();
+				}
+				action.tick(target, inReach);
+			}
+		}
+
+		@Override
+		public void stop() {
+			super.stop();
+			action.stop();
+		}
+	}
+
+	/** How this NPC hits. For tests. */
+	public MeleeAction melee() {
+		return melee;
 	}
 
 	@Override
@@ -311,7 +349,13 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		if (random.nextInt(5) == 0) {
 			playSound(voice("attack", SoundEvents.PLAYER_ATTACK_STRONG), 1.0F, 0.9F + random.nextFloat() * 0.3F);
 		}
-		return super.doHurtTarget(target);
+		if (!super.doHurtTarget(target)) {
+			return false;
+		}
+		if (target instanceof LivingEntity victim && !getMainHandItem().isEmpty()) {
+			getMainHandItem().getItem().hurtEnemy(getMainHandItem(), victim, this); // wear and what the weapon does besides, which vanilla mobs skip
+		}
+		return true;
 	}
 
 	@Override
@@ -492,9 +536,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	}
 
 	private SoundEvent voice(String what, SoundEvent otherwise) {
-		String voice = level().isClientSide ? "" : traits().voice();
-		SoundEvent sound = voice.isEmpty() ? null : ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(AncientWarfareNpc.MOD_ID, voice + "_" + what));
-		return sound == null ? otherwise : sound;
+		return AncientWarfareNpc.voice(level().isClientSide ? "" : traits().voice(), what, otherwise);
 	}
 
 	@Override

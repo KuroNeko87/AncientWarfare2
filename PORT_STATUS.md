@@ -11,7 +11,7 @@ Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `por
 - **Buildings of any size** go up over time and carry on after a restart. **Survival construction** with drafting station, plans and materials.
 - **Encounters and loot:** advanced spawners and six loot containers, from old settings or datapacks. See `docs/datapack-reference.md`.
 - **Structure blocks:** furniture, coffins, flags, totems, coins, seven gates, sound blocks. Taking buildings over.
-- **Faction NPCs:** 44 factions, 15 roles, equipment, skins, voices, standings, spells through Iron's Spells.
+- **Faction NPCs:** 44 factions, 15 roles, equipment, skins, voices, standings, spells through Iron's Spells, animations through Better Combat.
 - **Template converter:** all 1,471 old templates convert. What they lack is ranked in `docs/structure-inventory.md`.
 - **Example datapacks:** watchtower, faction farm, modular settlement, in `examples/`.
 
@@ -27,8 +27,10 @@ Trading and the protection of faction chests and blocks (M2d in `docs/BACKLOG.md
 
 | Check | Result |
 |---|---|
-| `gradlew runGameTestServer` | 74 of 74 passed |
-| The same 74 tests inside a dedicated server with 151 of the pack's jars (`/awtest`) | 74 of 74 passed. Needs about 5 GB of memory; with 3 GB the server ran out |
+| `gradlew runGameTestServer`, alone and with `-PwithBetterCombat` | 80 of 80 passed both times |
+| The same 80 tests inside a dedicated server with 151 of the pack's jars (`/awtest`) | 80 of 80 passed. Needs about 5 GB of memory; with 3 GB the server ran out |
+| `gradlew runClient -Psmoke=combat`, with and without Better Combat | Pictures looked at: stances, blows, both hands, riding, left-handed. Next to a player doing the same swing, an NPC looks the same |
+| First test in game by the owner, alpha 1, Forge 47.4.32, Windows | Started, played and stopped without errors. All three example packs placed. Found: torch on the farm's door, animals out of their pen, three silent sounds; fixed in alpha 2 |
 | `gradlew runClient -PwithJei -Psmoke` | All checks passed; 29 pictures looked at: benches, tools, furniture, coffins, people, examples, drafting, construction, gates |
 | All 1,471 templates on a clean Forge 47.4.28 server | 1,471 converted, 0 failed, about 6 minutes, 0 blocks or creatures without a rule. In 1,327 nothing of Ancient Warfare is left out (240 at the start of the day) |
 | 16 random converted buildings placed and undone there | All 16 restored completely. The earlier leftovers were fire pits that fell off hoppers and into them; fixed |
@@ -39,22 +41,24 @@ Trading and the protection of faction chests and blocks (M2d in `docs/BACKLOG.md
 
 ## Not tested yet
 
-- The full Hearth and Kingdom pack: 470 jars have never run with this port. The client has only run with JEI.
+- The full Hearth and Kingdom pack: 470 jars have never run with this port. The client has only run with JEI and with Better Combat.
 - Two real players. Players in the tests are stand-ins on the server.
 - Loot from Lootr chests through its own screen; only the handover is tested.
 - World generation, normal terrain and long play.
 - Whether encounters and replacement creatures feel fair. Only their values were compared.
-- Sound blocks and gate sounds: nobody has listened.
+- Sound blocks, gate sounds and swing sounds: nobody has listened.
 - Undo for buildings placed over time does not exist.
 
 ## Commands
 
 ```
 gradlew build                          jar in build/libs
-gradlew runGameTestServer              automated tests
+gradlew runGameTestServer              automated tests; add -PwithBetterCombat to run them with that mod
 gradlew runClient -PwithJei            play with JEI
 gradlew runClient -PwithJei -Psmoke    unattended client check, screenshots in run/client/screenshots
 gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest. Never publish it
+gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons only, with Better Combat
+python tools/weapon_attributes.py .    Better Combat entries of the weapons
 python tools/convert_core_data.py <1.12.2 checkout> .          research and core data
 python tools/convert_structure_assets.py <1.12.2 checkout> .   models, sounds
 python tools/convert_loot_tables.py <1.12.2 checkout> .

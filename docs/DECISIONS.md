@@ -52,6 +52,11 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 27 | Loot is rolled through Minecraft's normal tables | LootJS, Loot Integrations and similar mods then just work | Own rolling | Port |
 | 28 | Plain chests are given to Lootr if it is installed | One loot system in a pack | Two side by side | Port |
 | 29 | Fifteen roles share one class; what differs is data | 44 factions can be changed without code | A class per role | Port |
+| 35 | NPCs fight with Better Combat on the code of Bannerhost (KuroNeko87, GPL-3.0-only, version 0.2.2, commit `91dca00`) | It already solves this for soldiers and is tested there. Both mods then fight alike in one pack | A first version written for this port alone, replaced the same day; Better Combat's own attack code, which works for players only | Owner |
+| 36 | Added to Bannerhost's code here: stance between blows, movement of the whole body, wind-up in step with the animation, swing sounds. Left out: ignoring the short invulnerability after a hit | The additions make an NPC look like a player doing the same swing. Without that pause, a castle full of guards would kill in a moment | Its behaviour unchanged | Port |
+| 37 | Spears are one-handed in Better Combat | Its own spear needs both hands and would switch off the shield that about 20 faction roles, and players, carry with a spear | The standard two-handed spear | Port |
+| 38 | Range with Better Combat: half a block less than the reach in 1.12.2, but never less than its own weapon of that kind | It gives a sword 2.5 where the game gives 3, so lengths stay in proportion | The values of its presets | Port |
+| 39 | Better Combat and playerAnimator are compiled against, from Modrinth's Maven, and never shipped. Unknown versions switch the animations off and say so in the log | The mod must start with any version of them | Shipping them; copying their code | Port |
 
 ## Working on it
 

@@ -10,6 +10,15 @@ Measured on 2026-12-29 on a dedicated server with 151 of the pack's jars plus An
 | 200 soldiers of two hostile factions summoned at once, four players on | 35.7 ms | 34.4 ms | 55.6 ms | 368 | 142 |
 | The same a minute later | 19.7 ms | 17.6 ms | 27.0 ms | 306 | 86 |
 
+With alpha 2, whose NPCs swing weapons with Better Combat, on the same server without a castle and without players:
+
+| Situation | Mean | Median | 95 % | Entities | Faction NPCs |
+|---|---|---|---|---|---|
+| 100 soldiers of the Empire against 100 orcs, first 15 seconds | 8.4 ms | 5.1 ms | 25.9 ms | 136 | 80 left |
+| The next 15 seconds | 4.8 ms | 4.5 ms | 5.9 ms | 136 | 80 |
+
+This is not the same scene as above, so the numbers cannot be compared with it. They show that the new combat stays far from the limit.
+
 What it says:
 
 - Sleeping spawners cost little. 411 of them with nobody near are within 3.5 ms of an empty world, and that includes everything else in the building.
