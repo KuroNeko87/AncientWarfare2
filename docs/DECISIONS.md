@@ -1,0 +1,64 @@
+# Decisions
+
+Why this port is the way it is. New entries go at the end and keep their number. A decision that is dropped stays, marked *Replaced by*.
+
+**By** says who decided: *Owner* is KuroNeko87's instruction, *Port* was chosen during the work and can be changed.
+
+## Foundation
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 1 | Start from the Tweaked 1.12.2 fork at `fb348b771` | Its friendlier factions are the point of this version | Upstream (lacks them); the Remastered port (unknown changes, see 2) | Owner |
+| 2 | Do not use the Remastered port as a source | When the work started nobody could say what it had changed. It turned out to come from the original, without any Tweaked change | Copying parts of it | Owner |
+| 3 | 1.20.1 Forge first, 1.21.1 NeoForge later | The pack is on 1.20.1 | Both at once | Owner |
+| 4 | Rewrite in modules instead of translating file by file | Most 1.12.2 classes rest on code that no longer exists | Mechanical translation | Port |
+| 5 | Keep the old mod IDs and names | Templates and datapacks refer to them | One namespace for everything | Port |
+| 6 | Register a mod ID only when its module has content | An empty mod claims something that is not there | Five IDs from the start | Port |
+| 7 | One jar without required libraries | Fewer ways to break a pack | GeckoLib or similar | Port |
+| 8 | Never bundle other mods. Reach optional ones without needing them | Licenses, and the mod must start alone | | Owner |
+| 9 | Convert data with scripts that can be run again | Every change can be read and repeated | Editing by hand | Port |
+
+## Missing content
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 10 | Rules in datapacks replace content of missing mods | Buildings used dozens of mods that are gone | Skipping such buildings (1.12.2); turning blocks into air | Owner |
+| 11 | Nothing disappears silently; missing content is listed before building | Players should know before they confirm | A line in the log | Owner |
+| 12 | Structure files keep the original names | The same file becomes complete when the mod or feature arrives | Converting for good | Port |
+| 13 | Never copy block data from one mod to another | It can crash or duplicate items | | Owner |
+| 14 | Ordinary enemies are not replaced by bosses. Haunted Guard and Bone Knight stay rare, with weights in the config | Balance | Equal chances | Owner |
+| 15 | Bosses'Rise and Mobs of Mythology are only suggested | No old creature is their natural match | Built-in rules | Port |
+| 16 | Dragonfruit and cashew give way to a spore blossom or roots | They were used bare inside stone, where the new fruit cannot stay | Adding leaves, which changes the building | Port |
+| 17 | Iron's Spells takes the place of Electroblob's Wizardry | It does not exist for 1.20.1 | | Owner |
+
+## Buildings
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 18 | Vanilla structure files and datapacks instead of `.aws` | Other tools and mods can read them | A new private format | Port |
+| 19 | Large buildings are built over time, one after another, and cannot be undone | One tick froze the server. Keeping millions of old blocks for undo costs too much memory | Undo for everything | Port |
+| 20 | Construction sites act as the player who placed them and ask for each block | Claims must hold. An action that cannot be checked is refused | Acting as the server | Owner |
+| 21 | Sites take materials while building and never build loot, spawners or creatures | Materials must not become treasure | Payment beforehand (1.12.2) | Port |
+| 22 | A gate is an entity plus invisible blocks | Pathfinding, light and other mods meet ordinary blocks | Only an entity | Port |
+| 23 | Faction gates open for friends and conquerors, and guards use them | In 1.12.2 guards were locked in and conquerors locked out | 1.12.2 behaviour | Port |
+
+## Encounters, loot and people
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 24 | Spawners do not tick; one scheduler serves those near players | 35,000 placed spawners must cost nothing while asleep | A ticker in each | Owner |
+| 25 | Old settings and new encounter files use the same code | One behaviour to test | Two spawners | Port |
+| 26 | The defaults repeat 1.12.2; everything new is opt-in | Old buildings keep their balance | New balance for all | Owner |
+| 27 | Loot is rolled through Minecraft's normal tables | LootJS, Loot Integrations and similar mods then just work | Own rolling | Port |
+| 28 | Plain chests are given to Lootr if it is installed | One loot system in a pack | Two side by side | Port |
+| 29 | Fifteen roles share one class; what differs is data | 44 factions can be changed without code | A class per role | Port |
+
+## Working on it
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 30 | Test only in separate instances and throwaway worlds | The real pack must not be harmed | | Owner |
+| 31 | The test mod for finished servers is never published | It can place anything | | Port |
+| 32 | Public credits name KuroNeko87 | | | Owner |
+| 33 | Every change and decision is recorded in this repository | The Remastered port could not be judged because nobody wrote down what it changed | Release notes elsewhere | Owner |
+| 34 | The Remastered port may be read to compare behaviour. No code or assets are taken from it. If that ever changes, `CHANGES.md` names the file, version and author first | Its data is a useful cross-check, but its models and added buildings have their own history | Never opening it; merging it | Port |

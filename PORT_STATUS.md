@@ -15,9 +15,13 @@ Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `por
 - **Template converter:** all 1,471 old templates convert. What they lack is ranked in `docs/structure-inventory.md`.
 - **Example datapacks:** watchtower, faction farm, modular settlement, in `examples/`.
 
+## Record of changes
+
+`CHANGES.md` (what), `docs/DECISIONS.md` (why), `docs/remaster-comparison.md` (the other port). Keep them up to date with every commit; `python tools/check_change_record.py` helps.
+
 ## Next task
 
-Trading (M2d in `docs/BACKLOG.md`), then player-owned NPCs and workers, agriculture and claims (M3).
+Trading and the protection of faction chests and blocks (M2d in `docs/BACKLOG.md`), then player-owned NPCs and workers, agriculture and claims (M3).
 
 ## Evidence (2026-12-29)
 

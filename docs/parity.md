@@ -92,15 +92,18 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Fork feature | Where | State |
 |---|---|---|
 | NPC dialogue, including lizardmen | `NPCDialogue`, `dialogue.json` | Not started; becomes a test fixture in M5 |
-| Four factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Standings ported as data; the rest of the behaviour is not compared yet |
+| Five factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Standings ported as data; the rest of the behaviour is not compared yet |
 | Nemesis factions | `AWCoreStatics`, `NpcFaction` | Not started |
 | Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Not started |
-| Stealing from unwatched chests, highlighted witnesses | `ConquerHelper`, `EventHandler` | Not started |
+| Protected faction chests, stealing when unwatched, highlighted witnesses | `ConquerHelper`, `EventHandler` | Not started: **faction chests are open to everybody** |
+| Slow mining in faction buildings (`block_protection`) | `AWCoreStatics`, `EventHandler` | Not started |
+| `mob_replacement` for missing creatures | `AWCoreStatics`, `SpawnerSettings` | Replaced by the datapack rules |
 | Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
 | Faction blacklist for generation | `WorldGenStructureManager` | Not started |
 | Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
 | NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Not started |
 | Move orders come first | `NpcPlayerOwned` | Not started |
+| Demons immune to fire | `NpcFaction` | Not started |
 | Lava structures, bad template handling | `StructureValidatorLava`, `TemplateLoader` | Not started |
 | Quarry fires harvest events | `WorkSiteQuarry` | Not started |
 
@@ -125,4 +128,4 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 
 ## Another port to know about
 
-The instance has a disabled `ancientwarfare-0.2.8-remastered.jar`: a separate GPL-3.0 community port that uses the same mod ID. Never enable both. It is not used as a source here. The pack's `farmland_integration.zip` still has recipes, tags and spell assignments written for it. Some name items this fork never had (sickles, halberds, lances), so those files need review before this port enters the pack.
+*Ancient Warfare 2: Remastered* is a separate port with the same mod ID. Never enable both. What it is, and how it differs, is in [remaster-comparison.md](remaster-comparison.md).

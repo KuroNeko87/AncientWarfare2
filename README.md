@@ -1,6 +1,8 @@
 # Ancient Warfare 2 for Minecraft 1.20.1
 
-A Forge port of the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction and faction NPCs work. Trading, workers, automation, vehicles and world generation do not exist yet. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
+A Forge port of Ancient Warfare 2: Tweaked, the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction and faction NPCs work. Trading, workers, automation, vehicles and world generation do not exist yet. See [PORT_STATUS.md](PORT_STATUS.md) for progress and [docs/BACKLOG.md](docs/BACKLOG.md) for the plan.
+
+**Forking or comparing?** [CHANGES.md](CHANGES.md) lists what differs from the original and from Tweaked, [docs/DECISIONS.md](docs/DECISIONS.md) says why, and [docs/remaster-comparison.md](docs/remaster-comparison.md) covers the other 1.20.1 port.
 
 Needs Forge 47.4 or newer for 1.20.1. JEI is optional.
 
@@ -28,6 +30,6 @@ See [docs/building-authoring.md](docs/building-authoring.md) for recording and s
 
 ## Credits and license
 
-Created by Shadowmage and continued by P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors. 1.20.1 port by KuroNeko87.
+Created by Shadowmage and continued by P3pp3rF1y, blahthebiste, Lumberjacksparrow and the Ancient Warfare 2 contributors. 1.20.1 port by KuroNeko87.
 
 GPL-3.0-or-later, see [LICENSE.txt](LICENSE.txt).

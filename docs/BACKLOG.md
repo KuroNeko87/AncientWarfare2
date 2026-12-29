@@ -8,7 +8,7 @@ Order weighs gameplay value, what other work depends on, and risk. Each mileston
 | M2 | Building authoring round trip | Done | |
 | M2b | Structure blocks, encounters, loot, gates, construction | Done except statue and settings screens | |
 | M2c | Faction NPCs (brought forward from M5) | Done except trading, bards, siege engines, dialogue | Targeting cost in large battles |
-| **M2d** | **Trading** | Next: 47 buildings lack only this | Coin exploits |
+| **M2d** | **Trading, protected faction chests and blocks** | Next. 47 buildings lack only trading; without protection a building can be looted without a fight | Coin exploits; golden apple variants in old trade data |
 | M3 | Workers, farms, claims, seasons and food | First thing players will feel | Claims do not stop NPCs by themselves |
 | M4 | Torque, warehouses, storage and Create | Needs workers | Item duplication and energy loops |
 | M5 | Factions, dialogue, combat and spells | Largest fork-specific part | Double hits; non-player spell casting |

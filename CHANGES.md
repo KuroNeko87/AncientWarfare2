@@ -1,0 +1,144 @@
+# What was changed, and from what
+
+For anybody who wants to use, fork or continue this version. It says where the code comes from, what each step changed, and what is missing. Reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Where this comes from
+
+| Step | Who | Version | Exact starting point |
+|---|---|---|---|
+| 1. Ancient Warfare 2 | Shadowmage, then P3pp3rF1y and contributors | 1.12.2 | upstream up to `446b7db2c` (2021-08-21) |
+| 2. Ancient Warfare 2: Tweaked | blahthebiste, Lumberjacksparrow, StarChaserStudio, Valentin Cadin, The Oddly Seagull, WinDanesz, K-LAgama, DevMaster1015 and the author "a" | 1.12.2, AW 2.10.2 | `446b7db2c` to `fb348b771` (2026-09-28) |
+| 3. This port | KuroNeko87 | 1.20.1 Forge | branch `port/1.20.1`, from `fb348b771` |
+
+KuroNeko87's `1.12.x` branch is the Tweaked version unchanged. All commits are in this repository's history, so any line can be traced with `git log` or `git blame`.
+
+**Not a source:** *Ancient Warfare 2: Remastered* by TAWILATUMER is a separate 1.20.1 port of step 1. Nothing here is taken from it. See [docs/remaster-comparison.md](docs/remaster-comparison.md).
+
+## Step 2: what Tweaked changed in the original
+
+The columns say whether the change is in this port yet. Its own release notes for 2.9.4, 2.9.6 and 2.9.8 are only on CurseForge; the list below is read from the code.
+
+| Change | Commits | In this port |
+|---|---|---|
+| Empire, Sarkonid, Norska, Buffloka and Zimba are neutral at first. Standing can change with nearly every faction | `4e42aafdb` | Yes |
+| Buildings can be claimed while a few defenders are left; they flee. Weights per rank | `4e42aafdb`, `7438acadc` | Yes |
+| Defenders in the way glow for 5 minutes | `4e42aafdb` | When claiming at the flag, yes. Not when opening a chest |
+| Faction chests are protected unless the building is claimed or nobody is looking (stealing) | `4e42aafdb`, `7438acadc` | **No. Anybody can open them** |
+| Blocks of faction buildings take 100 times as long to mine | `AWCoreStatics` | **No** |
+| Stealth: sneaking, invisibility and cover shorten the range at which NPCs notice | `ca9d44db5` | No |
+| Nemesis factions: killing one faction pleases its enemies | `a1aa11cd6` | No |
+| NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | No |
+| Longer lists of creatures that NPCs fight | `4e42aafdb`, `f0da925d9` | Partly: as entity tags with vanilla creatures. Other mods' creatures are not listed yet |
+| `mob_replacement`: stand-ins for spawner creatures of missing mods | `d577bcf60` and later | Replaced by datapack rules for blocks, creatures, items, loot and spells |
+| `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
+| `faction_blacklist` for generation | `80e1c9382` | No (world generation) |
+| Demons immune to fire and lava | `d394ebc37` | No |
+| Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | No (owned NPCs) |
+| Move orders come before everything else | `c4ac27940` | No (owned NPCs) |
+| Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Loot table yes. Range is fixed at 20 blocks here |
+| Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | No (trading) |
+| Every vehicle upgrade and armor value is a setting; turret jerk fixed; ram damage setting | `b85da0ade`, `d7c4c487f`, `1bfdf8c3b` | No (vehicles) |
+| Quarry fires harvest events | `9149c0f58` | No (automation) |
+| Many chest tables reworked or added | `58d2358bf`, `652d69bd1`, `a394262e7`, `38290a359`, `ca5ea8caf` | Yes, converted |
+| Building pack renamed from `MohawkyPack1.12.2V72` to `MohawkyPackTweaked1.12.2V75`. Demon buildings added, some empty ruins removed, coal in the Volcano Island replaced, water and Cursed Mobs creatures fixed | `467134fe3`, `4e42aafdb`, `d394ebc37`, `05a034b33` | Yes, all 1,471 convert |
+| Lava buildings; bad template files are reported instead of crashing | `5d46ee53a`, `362903c4b` | Bad files are reported. Lava placement waits for world generation |
+| Dragons of Ice and Fire no longer come back endlessly | `4f4551c59` to `80e1c9382` | Spawner counts are limited here for every creature; not tested with Ice and Fire |
+| Russian translation | `7829ad004` | No. Only English so far |
+
+## Step 3: what this port changed
+
+### Different for players
+
+**General**
+- Forge 47.4, Minecraft 1.20.1, Java 17. JEI is optional; no other mod is required.
+- **Worlds and player data from 1.12.2 are not converted.** Old building templates are.
+- The mod IDs `ancientwarfare`, `ancientwarfarestructure` and `ancientwarfarenpc` are the same as before. The automation and vehicle IDs come back with their content.
+
+**Research and crafting**
+- Research belongs to the player's UUID, not name. Players receive only their own research.
+- Quills work on a plain use. The hammer changes mode with sneak-use instead of a key.
+- Shift-clicking a result crafts until something runs out. Items are taken all or nothing.
+- The server checks every recipe that JEI sends. In 1.12.2 it trusted the client.
+
+**Buildings**
+- The scanner writes vanilla structure files and a datapack, not `.aws` files.
+- The builder also mirrors, moves, undoes and previews, and works with any structure in any datapack.
+- Buildings above 250,000 blocks go up over time and survive a restart. In 1.12.2 everything was placed in one tick.
+- Before placing, everything missing is listed. Templates of missing mods are no longer skipped: rules pick stand-ins.
+- Survival construction takes materials while it builds, from containers beside the site. In 1.12.2 the drafting station took them beforehand. A plan costs paper. Loot, spawners and creatures are never built from materials.
+
+**Gates**
+- A faction's gate opens for its friends and for whoever has taken the building. Its guards open it themselves. In 1.12.2 only creative players could use it.
+- Seven items instead of one with damage values. Two clicks instead of three. Sneaking with an empty hand takes one's own gate down.
+
+**Spawners and loot**
+- Spawners do not tick. They wake near players and share a budget per tick. Old settings work as recorded; the defaults repeat 1.12.2.
+- New: encounter files with budgets, ranks, equipment, spells, scaling, cooldowns and rewards.
+- Loot can be personal to each player. With Lootr installed that is the default, and plain chests are handed to Lootr.
+- Traps can be switched off.
+
+**NPCs**
+- 1.12.2 had one entity type per role with a faction inside, and so has this port. Factions are datapack files.
+- Casters use Iron's Spells 'n Spellbooks when it is there. Electroblob's Wizardry does not exist for 1.20.1.
+- Mounts from livestock mods that replace the vanilla horse are used.
+- Every change of standing can be scaled or switched off.
+
+**Sounds, looks and other details**
+- A sound block forgets what a player has heard when they leave the world.
+- A figure tied to a stake is not shown.
+- A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
+- Scanners that builders forgot inside templates are left out.
+
+### New content that 1.12.2 did not have
+
+- Block `ancientwarfarestructure:building_marker`.
+- Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role in place of `npc_spawner`.
+- Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat`, `/aw faction`, `/awresearch list`.
+- Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`. See [docs/datapack-reference.md](docs/datapack-reference.md).
+- 569 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- Three example datapacks in `examples/`.
+
+### Converted data
+
+Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and give the same result every time, so every change can be found by reading the script.
+
+| Data | Script | What changed on the way |
+|---|---|---|
+| Research, gated recipes | `convert_core_data.py` | Format, item names. Only recipes whose items exist |
+| Loot tables | `convert_loot_tables.py` | Item names; items of other or unported mods go through the replacement rules when rolled |
+| Factions, weapons, voices, skins | `convert_npc_data.py` | Registry files became one file per faction. Values unchanged |
+| Block models, textures, sounds | `convert_structure_assets.py` | Same pictures, new paths. Only sounds that a template plays are included |
+| Building templates | in game, `/aw structure convert` | Blocks and creatures renamed to 1.20.1. The originals stay in the 1.12.x branch |
+| Replacement rules | `legacy_replacements.py` | New, written for this port |
+
+### Not in this port yet
+
+Trading, dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, work sites, warehouses, mailboxes, torque, chunk loaders, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+
+### Settings
+
+[docs/config-map.csv](docs/config-map.csv) lists all 163 settings of the 1.12.2 version with their new name or `pending`. New settings are explained in the config files themselves.
+
+## Log of this port
+
+Newest first. One entry per pushed milestone.
+
+| Date | Commit | What |
+|---|---|---|
+| 2026-12-29 | this entry's commit | Change record, decision log and comparison with the Remastered port. No change to the mod |
+| 2026-12-29 | `a0636f0cc`, `1ff3ef55e` | Food bundle. Names of converted creatures of other mods no longer get lost |
+| 2026-12-29 | `ef32c2e40`, `15bc64e2e` | Large buildings over time, survival construction, gates, sound blocks, replacement weights, example packs. Undo no longer leaves fire pits behind |
+| 2026-12-29 | `a3c1db89d`, `34e7ebfd4` | Faction NPCs, weapons, shields, voices, skins, spells |
+| 2026-12-29 | `f03b568c5` | Encounters, loot containers, furniture, taking buildings over |
+| 2026-12-29 | `c0fc93499`, `7b35915c8` | Building tools, datapack export, template converter |
+| 2026-12-29 | `4bf869dc2` | Replacement rules |
+| 2026-12-29 | `17331635b` | Audit, build, research |
+
+## Rules for keeping this file true
+
+1. A commit that changes what a player, server owner or datapack author notices changes this file too.
+2. A choice with a real alternative gets an entry in `docs/DECISIONS.md`: what, why, what was rejected.
+3. Code or assets from anywhere else are named here with source, version, author and license **before** they are committed.
+4. Generated data is changed through its script, never by hand.
+
+`python tools/check_change_record.py` lists commits that touched the mod but not this file.
