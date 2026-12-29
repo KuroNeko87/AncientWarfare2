@@ -10,12 +10,14 @@ Converting a file says nothing about whether the building does its job, so the t
 |---|---|---|
 | 1. Converts without an error | 1,471 of 1,471 | The file can be placed |
 | 2. Nothing from other mods is left without a rule | 1,471 | Replacements exist; 585 templates contain at least one |
-| 3. Nothing of Ancient Warfare's own is left out | 1,300 | Blocks, creatures and items all exist |
-| 4. Everything of Ancient Warfare's own also works | 1,251 | No feature in the table below is partial or missing |
+| 3. Nothing of Ancient Warfare's own is left out | 1,327 | Blocks, creatures and items all exist |
+| 4. Everything of Ancient Warfare's own also works | 1,277 | No feature in the table below is partial or missing |
 
-54 templates are held at level 2 only by items in chests or hands, not by a block or creature.
+40 templates are held at level 2 only by items in chests or hands, not by a block or creature.
 
-Level 4 is judged from the table. It is not a play test: about 20 converted buildings have been placed and looked at or undone.
+Level 4 is judged from the table and only looks at what stands in the building itself. Bards, traders and siege engineers that come out of spawners are not counted, although they lack the same features.
+
+It is not a play test: about 20 converted buildings have been placed and looked at or undone.
 
 ## Ranked by what is still missing
 
@@ -25,7 +27,6 @@ Level 4 is judged from the table. It is not a play test: about 20 converted buil
 |---|---|---|---|---|---|---|---|
 | `vehicle` | missing | 438 | 88 | 71 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
 | `faction.trader` | partial | 168 | 60 | 47 | 3 | Trade | Trading is not ported; the trade lists are kept |
-| `structure_scanner_block` | missing | 15 | 13 | 13 | 1 | Tool left behind by the authors; not wanted in a building |  |
 | `faction npcs` | partial | 51 | 18 | 9 | 5 | Recorded people outside spawners | Bard songs and siege engines |
 | `auto_crafting` | missing | 10 | 7 | 6 | 2 | Workshops | Automation and research |
 | `statue` | missing | 26 | 8 | 5 | 2 | Posed figures | Statue renderer; the poses are in the templates |
@@ -80,6 +81,7 @@ Level 4 is judged from the table. It is not a play test: about 20 converted buil
 | `golden_idol` | ported | 40 | 11 |  | 2 | Furniture and decoration |  |
 | `goblin_totem_2` | ported | 45 | 10 |  | 2 | Furniture and decoration |  |
 | `goblin_totem_2_lit` | ported | 38 | 9 |  | 2 | Furniture and decoration |  |
+| `structure_scanner_block` | ported | 15 | 13 |  | 1 | Tool its builder forgot. Left out on purpose and noted in the report |  |
 | `altar_sun` | ported | 13 | 6 |  | 2 | Furniture and decoration |  |
 | `gibbet` | ported | 28 | 5 |  | 2 | Furniture and decoration |  |
 | `coin_stack_ancient` | ported | 15 | 4 |  | 2 | Furniture and decoration |  |

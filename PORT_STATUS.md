@@ -4,37 +4,44 @@ Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `por
 
 ## Done
 
-- **M0 audit:** `docs/parity.md`, `docs/BACKLOG.md`, `docs/compat-matrix.csv`, `docs/config-map.csv`, `docs/template-inventory.csv`.
-- **M1 research slice:** both benches, 30 goals, 11 gated recipes, saved progress, JEI, settings, command.
-- **Replacement framework:** datapack rules for missing blocks, creatures, items and loot tables, with modes, server overrides and `/aw compat`. 483 built-in rules cover every missing block and creature ID in the old templates. See `docs/compatibility-framework.md`.
-- **M2 building authoring, without survival construction:** scanner, builder with ghost preview, markers, export to a ready datapack, undo, `/aw structure`. See `docs/building-authoring.md`.
-- **Template converter:** all 1,471 old templates convert. They still lack the Ancient Warfare blocks this port does not have.
+- **Audit:** `docs/parity.md`, `docs/BACKLOG.md`, `docs/compat-matrix.csv`, `docs/config-map.csv`, `docs/template-inventory.csv`.
+- **Research:** both benches, 30 goals, 20 gated recipes, saved progress, JEI, settings, command.
+- **Replacement framework:** datapack rules for missing blocks, creatures, items, loot tables and spells, with modes, overrides, configurable weights and `/aw compat`. 569 built-in rules. See `docs/compatibility-framework.md`.
+- **Building authoring:** scanner, builder with preview, markers, export, undo, `/aw structure`. Missing content is listed before anything is placed. See `docs/building-authoring.md`.
+- **Buildings of any size** go up over time and carry on after a restart. **Survival construction** with drafting station, plans and materials.
+- **Encounters and loot:** advanced spawners and six loot containers, from old settings or datapacks. See `docs/datapack-reference.md`.
+- **Structure blocks:** furniture, coffins, flags, totems, coins, seven gates, sound blocks. Taking buildings over.
+- **Faction NPCs:** 44 factions, 15 roles, equipment, skins, voices, standings, spells through Iron's Spells.
+- **Template converter:** all 1,471 old templates convert. What they lack is ranked in `docs/structure-inventory.md`.
+- **Example datapacks:** watchtower, faction farm, modular settlement, in `examples/`.
 
 ## Next task
 
-Port `advanced_spawner` and `advanced_loot_chest`. The converted templates use the spawner 35,354 times, and nearly all faction NPCs and most foreign creatures sit inside one, so creature rules only reach them once it exists. Then the furniture blocks, in the order of `aw_exports/reports/convert-*-waiting.txt`. After that: survival construction, and M3.
+Trading (M2d in `docs/BACKLOG.md`), then player-owned NPCs and workers, agriculture and claims (M3).
 
 ## Evidence (2026-12-29)
 
 | Check | Result |
 |---|---|
-| `gradlew runGameTestServer` | 37 of 37 passed |
-| `gradlew runClient -PwithJei -Psmoke` | 20 of 20 checks: benches and JEI, then select, export, install, preview, place and undo a building through the real tools |
-| Convert all 1,471 templates on a clean Forge 47.4.28 server | 1,471 converted, 0 failed, about 4 minutes, 0 blocks or creatures without a rule |
-| Same server with 84 of the pack's jars | Started. 483 rules checked, 0 names wrong |
-| 15 converted buildings placed and undone there | All placed. Undo restored everything except 1 block in one building |
-| 15 templates converted with and without those 84 mods | 30 of 32 files identical. The other two differ in a villager's sight range |
-| Earlier: research lock removed on purpose | 3 tests failed, as they should |
-| Earlier: packaged jar on a clean server, restart, broken datapack | Passed |
+| `gradlew runGameTestServer` | 74 of 74 passed |
+| The same 74 tests inside a dedicated server with 151 of the pack's jars (`/awtest`) | 74 of 74 passed. Needs about 5 GB of memory; with 3 GB the server ran out |
+| `gradlew runClient -PwithJei -Psmoke` | All checks passed; 29 pictures looked at: benches, tools, furniture, coffins, people, examples, drafting, construction, gates |
+| All 1,471 templates on a clean Forge 47.4.28 server | 1,471 converted, 0 failed, about 6 minutes, 0 blocks or creatures without a rule. In 1,327 nothing of Ancient Warfare is left out (240 at the start of the day) |
+| 16 random converted buildings placed and undone there | All 16 restored completely. The earlier leftovers were fire pits that fell off hoppers and into them; fixed |
+| A 4.2 million block island, server stopped at 17 % and started again | Went on by itself and finished |
+| Construction site on a chunk claimed with FTB Chunks by another player | Waited as "not allowed", took no materials. The same site outside the claim built |
+| Castle with 24 NPCs out, saved, server restarted | 24 NPCs afterwards, none doubled |
+| Speed | `docs/performance-baseline.md` |
 
 ## Not tested yet
 
-- The full Hearth and Kingdom pack. AW has run with 84 of its 622 jars on a server, and with JEI in a client.
-- The new tools in a client with other mods, and the client without JEI since the building tools were added.
-- Buildings above 4 million blocks: 37 of the old templates. They convert, but placing them at once is refused.
-- Whether replacement creatures feel right in play. Only their base health, attack and size were compared.
-- Two real players, and a client connected to a separate server. The client run used a single-player world.
-- Sound, and anything that needs a person to judge feel.
+- The full Hearth and Kingdom pack: 470 jars have never run with this port. The client has only run with JEI.
+- Two real players. Players in the tests are stand-ins on the server.
+- Loot from Lootr chests through its own screen; only the handover is tested.
+- World generation, normal terrain and long play.
+- Whether encounters and replacement creatures feel fair. Only their values were compared.
+- Sound blocks and gate sounds: nobody has listened.
+- Undo for buildings placed over time does not exist.
 
 ## Commands
 
@@ -43,7 +50,13 @@ gradlew build                          jar in build/libs
 gradlew runGameTestServer              automated tests
 gradlew runClient -PwithJei            play with JEI
 gradlew runClient -PwithJei -Psmoke    unattended client check, screenshots in run/client/screenshots
-python tools/convert_core_data.py <1.12.2 checkout> .
+gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest. Never publish it
+python tools/convert_core_data.py <1.12.2 checkout> .          research and core data
+python tools/convert_structure_assets.py <1.12.2 checkout> .   models, sounds
+python tools/convert_loot_tables.py <1.12.2 checkout> .
+python tools/convert_npc_data.py <1.12.2 checkout> .           factions, skins
+python tools/make_examples.py .
+python tools/structure_inventory.py <1.12.2 checkout> <convert report csv> .
 ```
 
 Where Mojang's asset host is blocked, add `-x downloadAssets`.
