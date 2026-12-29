@@ -67,6 +67,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 49 | Hoppers and pipes under a guarded vanilla chest are not stopped. The mod's own loot containers give them nothing | The same as in 1.12.2. Stopping them means changing vanilla's hopper, and one has to dig through a slow wall first | Changing the hopper | Port |
 | 50 | What stands in the way of a large building is written to files of the world before the first block changes, and what was built is written too when it stands | Neither memory nor a restart matters, a full disk stops the work before anything is lost, and undo can tell a player's work from the building's | Writing piece by piece while building; keeping it in memory | Port |
 | 51 | Of two buildings on the same ground the newer goes first, whoever placed it | The older files know nothing of the newer building and would tear a hole into it | Allowing it with a warning | Port |
+| 52 | Undo takes away sand, gravel and the like if the building brought the same kind, also where it had put nothing itself | They fall. Leaving them buried a place under thousands of blocks | Leaving them; following every grain | Port |
 
 ## Working on it
 

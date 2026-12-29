@@ -9,6 +9,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
+
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.UUID;
@@ -24,7 +26,7 @@ public interface LootContainer {
 	/** Lets everything out that has not been found yet, as when an urn breaks. */
 	default void spill(@Nullable ServerPlayer player) {
 		BlockEntity be = self();
-		if (!(be.getLevel() instanceof ServerLevel level) || loot().tag().isEmpty()) {
+		if (!(be.getLevel() instanceof ServerLevel level) || loot().tag().isEmpty() || BuildingPlacer.takingBack()) {
 			return;
 		}
 		BlockPos pos = be.getBlockPos();

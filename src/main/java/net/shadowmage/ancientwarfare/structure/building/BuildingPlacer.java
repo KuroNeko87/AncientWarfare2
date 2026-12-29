@@ -98,6 +98,11 @@ public final class BuildingPlacer {
 	@Nullable
 	private static List<UUID> arrived;
 
+	/** Whether a block that goes now goes because a building is taken back, and not because somebody broke it. */
+	public static boolean takingBack() {
+		return Snapshot.restoring();
+	}
+
 	public static void arrives(Entity entity) {
 		if (arrived != null) {
 			arrived.add(entity.getUUID());

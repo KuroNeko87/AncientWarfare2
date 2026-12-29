@@ -19,8 +19,15 @@ record Snapshot(BlockState state, @Nullable CompoundTag nbt) {
 	/** Counters that change by themselves and say nothing about a player's work. */
 	private static final Set<String> TICKING = Set.of("Delay", "BurnTime", "CookTime", "CookTimeTotal", "TransferCooldown", "BrewTime", "last_vibration_frequency");
 
+	/** One half of a coffin takes the other with it, which would then open and let out whoever is in it. */
+	private static boolean restoring;
+
 	/** What turns to dirt when it lies in the dark or dries out. */
 	private static final Set<Block> SOIL = Set.of(Blocks.GRASS_BLOCK, Blocks.FARMLAND, Blocks.DIRT_PATH, Blocks.MYCELIUM);
+
+	static boolean restoring() {
+		return restoring;
+	}
 
 	static Snapshot take(ServerLevel level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
@@ -49,7 +56,13 @@ record Snapshot(BlockState state, @Nullable CompoundTag nbt) {
 	/** Without waking the neighbours; that comes when all is back. */
 	void putBack(ServerLevel level, BlockPos pos) {
 		Clearable.tryClear(level.getBlockEntity(pos)); // or removing the block would spill the items
-		level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+		restoring = true;
+		try {
+			level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+		}
+		finally {
+			restoring = false;
+		}
 		BlockEntity be = nbt == null ? null : level.getBlockEntity(pos);
 		if (be != null) {
 			be.load(nbt);

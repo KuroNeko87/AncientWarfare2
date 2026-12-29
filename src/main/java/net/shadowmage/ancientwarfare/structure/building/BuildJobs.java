@@ -260,6 +260,15 @@ public class BuildJobs extends SavedData {
 			sweeps.forEach(s -> Journal.litter(level, s.area).filter(e -> !s.others.contains(e.getUUID())).forEach(Entity::discard));
 			sweeps.removeIf(s -> s.until <= level.getGameTime());
 		}
+		if (!gone.isEmpty() && level.getGameTime() % 20 == 0) { // some were loaded all along, only in a part of the world that slept
+			gone.removeIf(id -> {
+				Entity entity = level.getEntity(id);
+				if (entity != null) {
+					entity.discard();
+				}
+				return entity != null;
+			});
+		}
 		long until = System.nanoTime() + REMEMBERING;
 		do {
 			if (waiting.isEmpty()) {

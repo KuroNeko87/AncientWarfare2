@@ -25,6 +25,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-03 | medium | fixed | Blocks without a hold (vines, mushrooms in daylight, torches on stairs) vanished when a building was placed | alpha 5 | T-27 |
 | BUG-M2E-04 | medium | fixed | Undo left used spawners and dried farmland standing, taking them for a player's work | alpha 5 | T-27 |
 | BUG-M2E-05 | low | fixed | Undo left things lying around that fell off a moment later | alpha 5 | T-27 |
+| BUG-M2E-06 | high | fixed | A command block of an old template stopped the whole building: its name was plain text. 3 templates could not be placed, one lost 113,661 blocks | alpha 5 | T-27 |
+| BUG-M2E-07 | medium | fixed | Undo left sand and gravel that had fallen, and creatures in parts of the world that were not awake | alpha 5 | T-27 |
 
 ## Environment, not this mod
 

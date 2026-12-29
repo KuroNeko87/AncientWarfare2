@@ -486,6 +486,22 @@ public class EncounterGameTests {
 		h.succeed();
 	}
 
+	@GameTest(template = EMPTY)
+	public static void nobodyClimbsOutOfACoffinThatIsTakenBack(GameTestHelper h) {
+		DecorBlock coffin = (DecorBlock) AWStructureRegistries.STONE_COFFIN.get();
+		BlockState main = coffin.defaultBlockState();
+		TemplateBuilder b = new TemplateBuilder(new Vec3i(4, 1, 5));
+		BlockPos start = new BlockPos(1, 0, 3);
+		b.block(start, NbtUtils.writeBlockState(main), snbt("{lootSettings:{hasLoot:1b,lootTableName:\"awtest:diamond\",lootRolls:2,spawnEntity:1b,entity:\"minecraft:husk\"}}"));
+		coffin.layout().parts(main).forEach((o, s) -> b.block(start.offset(o), NbtUtils.writeBlockState(s), null));
+		UUID who = UUID.randomUUID();
+		BuildingPlacer.place(h.getLevel(), BuildingResolver.resolve(building(""), b.build(), ReplacementContext.NONE), new Spot(h.absolutePos(new BlockPos(3, 1, 5)), Rotation.NONE, Mirror.NONE), who);
+		check(BuildingPlacer.undo(h.getLevel(), who)[0] > 1, "no coffin was placed");
+		h.assertEntityNotPresent(EntityType.HUSK);
+		check(items(h, Items.DIAMOND) == 0, "treasure lies around");
+		h.succeed();
+	}
+
 	@GameTest(template = EMPTY, timeoutTicks = 150)
 	public static void mirroredCoffinStillGivesItsLoot(GameTestHelper h) {
 		DecorBlock coffin = (DecorBlock) AWStructureRegistries.STONE_COFFIN.get();
