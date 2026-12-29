@@ -63,6 +63,7 @@ tasks.named('processResources', ProcessResources).configure {
     var props = [mod_version: mod_version]
     inputs.properties props
     filesMatching('META-INF/mods.toml') { expand props }
+    from(zipTree('media/npc_media.zip')) // skins and voices, see tools/convert_npc_data.py
 }
 
 tasks.named('jar', Jar).configure {

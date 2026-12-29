@@ -1,0 +1,164 @@
+{
+ "color": "#404040",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": 1,
+  "trade": 1
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "brigand",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "xoltec",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "orc"
+ },
+ "types": {
+  "soldier": {
+   "health": 15,
+   "equipment": {
+    "offhand": "ancientwarfarenpc:wooden_shield"
+   },
+   "experience": 15
+  },
+  "soldier.elite": {
+   "height": [
+    1.9,
+    1.9
+   ],
+   "thinness": 1.1,
+   "health": 50,
+   "voice": "orc_uruk",
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_cleaver",
+    "offhand": "ancientwarfarenpc:iron_cleaver"
+   },
+   "experience": 50
+  },
+  "archer": {
+   "health": 15,
+   "experience": 15
+  },
+  "cavalry": {
+   "health": 50,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear"
+   },
+   "experience": 50
+  },
+  "mounted_archer": {
+   "health": 20,
+   "experience": 20
+  },
+  "leader": {
+   "voice": "orc_uruk",
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_cleaver"
+   }
+  },
+  "leader.elite": {
+   "damage": 5,
+   "voice": "orc_uruk"
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   }
+  },
+  "trader": {
+   "equipment": {
+    "mainhand": "minecraft:feather"
+   }
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 20,
+   "speed": 0.225,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 30,
+   "speed": 0.325,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball",
+    "ebwizardry:fireball",
+    "ebwizardry:snare",
+    "ebwizardry:whirlwind",
+    "ebwizardry:oakflesh"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 40,
+   "speed": 0.4,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:lightning_arrow",
+    "ebwizardry:chain_lightning",
+    "ebwizardry:paralysis",
+    "ebwizardry:summon_lightning_wraith",
+    "ebwizardry:static_aura"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 40,
+   "speed": 0.4,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:darkness_orb",
+    "ebwizardry:life_drain",
+    "ebwizardry:mind_trick",
+    "ebwizardry:summon_skeleton",
+    "ebwizardry:intimidate"
+   ]
+  }
+ }
+}

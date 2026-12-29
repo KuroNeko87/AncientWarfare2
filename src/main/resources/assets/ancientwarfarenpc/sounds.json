@@ -1,0 +1,666 @@
+{
+ "barbarian_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/barbarian_attack_1",
+   "ancientwarfarenpc:voice/barbarian_attack_2",
+   "ancientwarfarenpc:voice/barbarian_attack_3",
+   "ancientwarfarenpc:voice/barbarian_attack_4",
+   "ancientwarfarenpc:voice/barbarian_attack_5",
+   "ancientwarfarenpc:voice/barbarian_attack_6"
+  ]
+ },
+ "barbarian_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/barbarian_hurt_1",
+   "ancientwarfarenpc:voice/barbarian_hurt_2",
+   "ancientwarfarenpc:voice/barbarian_hurt_3",
+   "ancientwarfarenpc:voice/barbarian_hurt_4",
+   "ancientwarfarenpc:voice/barbarian_hurt_5"
+  ]
+ },
+ "brigand_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/brigand_attack_1",
+   "ancientwarfarenpc:voice/brigand_attack_2",
+   "ancientwarfarenpc:voice/brigand_attack_3",
+   "ancientwarfarenpc:voice/brigand_attack_4",
+   "ancientwarfarenpc:voice/brigand_attack_5",
+   "ancientwarfarenpc:voice/brigand_attack_6"
+  ]
+ },
+ "brigand_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/brigand_hurt_1",
+   "ancientwarfarenpc:voice/brigand_hurt_2",
+   "ancientwarfarenpc:voice/brigand_hurt_3",
+   "ancientwarfarenpc:voice/brigand_hurt_4",
+   "ancientwarfarenpc:voice/brigand_hurt_5"
+  ]
+ },
+ "brigand_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/brigand_death_1",
+   "ancientwarfarenpc:voice/brigand_death_2",
+   "ancientwarfarenpc:voice/brigand_death_3",
+   "ancientwarfarenpc:voice/brigand_death_4",
+   "ancientwarfarenpc:voice/brigand_death_5"
+  ]
+ },
+ "coven_dryad_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_dryad_hurt_1"
+  ]
+ },
+ "coven_dryad_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_dryad_death_1"
+  ]
+ },
+ "coven_familiar_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_familiar_attack_1"
+  ]
+ },
+ "coven_familiar_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_familiar_hurt_1"
+  ]
+ },
+ "coven_familiar_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_familiar_death_1"
+  ]
+ },
+ "coven_puppet_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_puppet_attack_1"
+  ]
+ },
+ "coven_puppet_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_puppet_hurt_1"
+  ]
+ },
+ "coven_puppet_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_puppet_death_1"
+  ]
+ },
+ "coven_satyr_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_satyr_hurt_1"
+  ]
+ },
+ "coven_satyr_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_satyr_death_1"
+  ]
+ },
+ "coven_scarecrow_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_scarecrow_attack_1"
+  ]
+ },
+ "coven_scarecrow_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_scarecrow_hurt_1"
+  ]
+ },
+ "coven_scarecrow_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_scarecrow_death_1"
+  ]
+ },
+ "coven_witch_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_witch_attack_1",
+   "ancientwarfarenpc:voice/coven_witch_attack_2"
+  ]
+ },
+ "coven_witch_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_witch_hurt_1"
+  ]
+ },
+ "coven_witch_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/coven_witch_death_1",
+   "ancientwarfarenpc:voice/coven_witch_death_2"
+  ]
+ },
+ "ent_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ent_attack_1",
+   "ancientwarfarenpc:voice/ent_attack_2"
+  ]
+ },
+ "ent_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ent_hurt_1",
+   "ancientwarfarenpc:voice/ent_hurt_2",
+   "ancientwarfarenpc:voice/ent_hurt_3"
+  ]
+ },
+ "ent_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ent_death_1",
+   "ancientwarfarenpc:voice/ent_death_2",
+   "ancientwarfarenpc:voice/ent_death_3"
+  ]
+ },
+ "gargoyle_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gargoyle_attack_1",
+   "ancientwarfarenpc:voice/gargoyle_attack_2"
+  ]
+ },
+ "gargoyle_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gargoyle_hurt_1"
+  ]
+ },
+ "gargoyle_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gargoyle_death_1"
+  ]
+ },
+ "giant_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/giant_attack_1",
+   "ancientwarfarenpc:voice/giant_attack_2",
+   "ancientwarfarenpc:voice/giant_attack_3",
+   "ancientwarfarenpc:voice/giant_attack_4"
+  ]
+ },
+ "giant_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/giant_hurt_1",
+   "ancientwarfarenpc:voice/giant_hurt_2",
+   "ancientwarfarenpc:voice/giant_hurt_3",
+   "ancientwarfarenpc:voice/giant_hurt_4",
+   "ancientwarfarenpc:voice/giant_hurt_5"
+  ]
+ },
+ "giant_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/giant_death_1",
+   "ancientwarfarenpc:voice/giant_death_2",
+   "ancientwarfarenpc:voice/giant_death_3",
+   "ancientwarfarenpc:voice/giant_death_4"
+  ]
+ },
+ "gnome_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gnome_attack_1",
+   "ancientwarfarenpc:voice/gnome_attack_2",
+   "ancientwarfarenpc:voice/gnome_attack_3"
+  ]
+ },
+ "gnome_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gnome_hurt_1",
+   "ancientwarfarenpc:voice/gnome_hurt_2"
+  ]
+ },
+ "gnome_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gnome_death_1",
+   "ancientwarfarenpc:voice/gnome_death_2"
+  ]
+ },
+ "gremlin_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gremlin_attack_1",
+   "ancientwarfarenpc:voice/gremlin_attack_2"
+  ]
+ },
+ "gremlin_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gremlin_hurt_1",
+   "ancientwarfarenpc:voice/gremlin_hurt_2"
+  ]
+ },
+ "gremlin_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/gremlin_death_1",
+   "ancientwarfarenpc:voice/gremlin_death_2"
+  ]
+ },
+ "hobbit_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/hobbit_attack_1",
+   "ancientwarfarenpc:voice/hobbit_attack_2"
+  ]
+ },
+ "hobbit_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/hobbit_hurt_1",
+   "ancientwarfarenpc:voice/hobbit_hurt_2",
+   "ancientwarfarenpc:voice/hobbit_hurt_3"
+  ]
+ },
+ "hobbit_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/hobbit_death_1",
+   "ancientwarfarenpc:voice/hobbit_death_2",
+   "ancientwarfarenpc:voice/hobbit_death_3"
+  ]
+ },
+ "human_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_attack_1",
+   "ancientwarfarenpc:voice/human_attack_10",
+   "ancientwarfarenpc:voice/human_attack_2",
+   "ancientwarfarenpc:voice/human_attack_3",
+   "ancientwarfarenpc:voice/human_attack_4",
+   "ancientwarfarenpc:voice/human_attack_5",
+   "ancientwarfarenpc:voice/human_attack_6",
+   "ancientwarfarenpc:voice/human_attack_7",
+   "ancientwarfarenpc:voice/human_attack_8",
+   "ancientwarfarenpc:voice/human_attack_9"
+  ]
+ },
+ "human_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_hurt_1",
+   "ancientwarfarenpc:voice/human_hurt_10",
+   "ancientwarfarenpc:voice/human_hurt_11",
+   "ancientwarfarenpc:voice/human_hurt_12",
+   "ancientwarfarenpc:voice/human_hurt_13",
+   "ancientwarfarenpc:voice/human_hurt_2",
+   "ancientwarfarenpc:voice/human_hurt_3",
+   "ancientwarfarenpc:voice/human_hurt_4",
+   "ancientwarfarenpc:voice/human_hurt_5",
+   "ancientwarfarenpc:voice/human_hurt_6",
+   "ancientwarfarenpc:voice/human_hurt_7",
+   "ancientwarfarenpc:voice/human_hurt_8",
+   "ancientwarfarenpc:voice/human_hurt_9"
+  ]
+ },
+ "human_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_death_1",
+   "ancientwarfarenpc:voice/human_death_10",
+   "ancientwarfarenpc:voice/human_death_11",
+   "ancientwarfarenpc:voice/human_death_12",
+   "ancientwarfarenpc:voice/human_death_13",
+   "ancientwarfarenpc:voice/human_death_14",
+   "ancientwarfarenpc:voice/human_death_15",
+   "ancientwarfarenpc:voice/human_death_16",
+   "ancientwarfarenpc:voice/human_death_2",
+   "ancientwarfarenpc:voice/human_death_3",
+   "ancientwarfarenpc:voice/human_death_4",
+   "ancientwarfarenpc:voice/human_death_5",
+   "ancientwarfarenpc:voice/human_death_6",
+   "ancientwarfarenpc:voice/human_death_7",
+   "ancientwarfarenpc:voice/human_death_8",
+   "ancientwarfarenpc:voice/human_death_9"
+  ]
+ },
+ "human_female_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_female_attack_1",
+   "ancientwarfarenpc:voice/human_female_attack_2"
+  ]
+ },
+ "human_female_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_female_hurt_1",
+   "ancientwarfarenpc:voice/human_female_hurt_2",
+   "ancientwarfarenpc:voice/human_female_hurt_3",
+   "ancientwarfarenpc:voice/human_female_hurt_4",
+   "ancientwarfarenpc:voice/human_female_hurt_5",
+   "ancientwarfarenpc:voice/human_female_hurt_6"
+  ]
+ },
+ "human_female_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/human_female_death_1",
+   "ancientwarfarenpc:voice/human_female_death_2",
+   "ancientwarfarenpc:voice/human_female_death_3",
+   "ancientwarfarenpc:voice/human_female_death_4",
+   "ancientwarfarenpc:voice/human_female_death_5"
+  ]
+ },
+ "ishtari_anubite_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_anubite_attack_1",
+   "ancientwarfarenpc:voice/ishtari_anubite_attack_2"
+  ]
+ },
+ "ishtari_anubite_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_anubite_hurt_1"
+  ]
+ },
+ "ishtari_anubite_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_anubite_death_1"
+  ]
+ },
+ "ishtari_mummy_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_mummy_attack_1",
+   "ancientwarfarenpc:voice/ishtari_mummy_attack_2",
+   "ancientwarfarenpc:voice/ishtari_mummy_attack_3",
+   "ancientwarfarenpc:voice/ishtari_mummy_attack_4"
+  ]
+ },
+ "ishtari_mummy_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_mummy_hurt_1",
+   "ancientwarfarenpc:voice/ishtari_mummy_hurt_2",
+   "ancientwarfarenpc:voice/ishtari_mummy_hurt_3"
+  ]
+ },
+ "ishtari_mummy_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_mummy_death_1",
+   "ancientwarfarenpc:voice/ishtari_mummy_death_2",
+   "ancientwarfarenpc:voice/ishtari_mummy_death_3"
+  ]
+ },
+ "ishtari_pharoah_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_pharoah_attack_1"
+  ]
+ },
+ "ishtari_pharoah_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_pharoah_hurt_1"
+  ]
+ },
+ "ishtari_pharoah_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/ishtari_pharoah_death_1"
+  ]
+ },
+ "klown_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/klown_attack_1",
+   "ancientwarfarenpc:voice/klown_attack_2"
+  ]
+ },
+ "klown_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/klown_hurt_1"
+  ]
+ },
+ "klown_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/klown_death_1",
+   "ancientwarfarenpc:voice/klown_death_2"
+  ]
+ },
+ "kobold_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/kobold_attack_1"
+  ]
+ },
+ "kobold_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/kobold_hurt_1",
+   "ancientwarfarenpc:voice/kobold_hurt_2"
+  ]
+ },
+ "kobold_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/kobold_death_1",
+   "ancientwarfarenpc:voice/kobold_death_2"
+  ]
+ },
+ "lizardman_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/lizardman_attack_1",
+   "ancientwarfarenpc:voice/lizardman_attack_2",
+   "ancientwarfarenpc:voice/lizardman_attack_3",
+   "ancientwarfarenpc:voice/lizardman_attack_4",
+   "ancientwarfarenpc:voice/lizardman_attack_5"
+  ]
+ },
+ "lizardman_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/lizardman_hurt_1",
+   "ancientwarfarenpc:voice/lizardman_hurt_2",
+   "ancientwarfarenpc:voice/lizardman_hurt_3",
+   "ancientwarfarenpc:voice/lizardman_hurt_4"
+  ]
+ },
+ "lizardman_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/lizardman_death_1",
+   "ancientwarfarenpc:voice/lizardman_death_2"
+  ]
+ },
+ "malice_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/malice_attack_1",
+   "ancientwarfarenpc:voice/malice_attack_2",
+   "ancientwarfarenpc:voice/malice_attack_3"
+  ]
+ },
+ "malice_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/malice_hurt_1",
+   "ancientwarfarenpc:voice/malice_hurt_2",
+   "ancientwarfarenpc:voice/malice_hurt_3",
+   "ancientwarfarenpc:voice/malice_hurt_4",
+   "ancientwarfarenpc:voice/malice_hurt_5"
+  ]
+ },
+ "malice_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/malice_death_1",
+   "ancientwarfarenpc:voice/malice_death_2",
+   "ancientwarfarenpc:voice/malice_death_3",
+   "ancientwarfarenpc:voice/malice_death_4"
+  ]
+ },
+ "monster_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/monster_attack_1",
+   "ancientwarfarenpc:voice/monster_attack_2",
+   "ancientwarfarenpc:voice/monster_attack_3"
+  ]
+ },
+ "monster_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/monster_hurt_1",
+   "ancientwarfarenpc:voice/monster_hurt_2",
+   "ancientwarfarenpc:voice/monster_hurt_3"
+  ]
+ },
+ "monster_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/monster_death_1",
+   "ancientwarfarenpc:voice/monster_death_2"
+  ]
+ },
+ "norska_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/norska_attack_1",
+   "ancientwarfarenpc:voice/norska_attack_2",
+   "ancientwarfarenpc:voice/norska_attack_3",
+   "ancientwarfarenpc:voice/norska_attack_4"
+  ]
+ },
+ "norska_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/norska_hurt_1",
+   "ancientwarfarenpc:voice/norska_hurt_2",
+   "ancientwarfarenpc:voice/norska_hurt_3",
+   "ancientwarfarenpc:voice/norska_hurt_4"
+  ]
+ },
+ "norska_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/norska_death_1",
+   "ancientwarfarenpc:voice/norska_death_2",
+   "ancientwarfarenpc:voice/norska_death_3"
+  ]
+ },
+ "orc_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_attack_1",
+   "ancientwarfarenpc:voice/orc_attack_2",
+   "ancientwarfarenpc:voice/orc_attack_3",
+   "ancientwarfarenpc:voice/orc_attack_4"
+  ]
+ },
+ "orc_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_hurt_1",
+   "ancientwarfarenpc:voice/orc_hurt_2",
+   "ancientwarfarenpc:voice/orc_hurt_3",
+   "ancientwarfarenpc:voice/orc_hurt_4",
+   "ancientwarfarenpc:voice/orc_hurt_5",
+   "ancientwarfarenpc:voice/orc_hurt_6"
+  ]
+ },
+ "orc_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_death_1",
+   "ancientwarfarenpc:voice/orc_death_2",
+   "ancientwarfarenpc:voice/orc_death_3",
+   "ancientwarfarenpc:voice/orc_death_4",
+   "ancientwarfarenpc:voice/orc_death_5",
+   "ancientwarfarenpc:voice/orc_death_6",
+   "ancientwarfarenpc:voice/orc_death_7"
+  ]
+ },
+ "orc_uruk_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_uruk_attack_1",
+   "ancientwarfarenpc:voice/orc_uruk_attack_2",
+   "ancientwarfarenpc:voice/orc_uruk_attack_3",
+   "ancientwarfarenpc:voice/orc_uruk_attack_4",
+   "ancientwarfarenpc:voice/orc_uruk_attack_5"
+  ]
+ },
+ "orc_uruk_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_uruk_hurt_1",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_2",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_3",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_4",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_5",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_6",
+   "ancientwarfarenpc:voice/orc_uruk_hurt_7"
+  ]
+ },
+ "orc_uruk_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/orc_uruk_death_1",
+   "ancientwarfarenpc:voice/orc_uruk_death_2",
+   "ancientwarfarenpc:voice/orc_uruk_death_3",
+   "ancientwarfarenpc:voice/orc_uruk_death_4"
+  ]
+ },
+ "pirate_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/pirate_attack_1",
+   "ancientwarfarenpc:voice/pirate_attack_2",
+   "ancientwarfarenpc:voice/pirate_attack_3",
+   "ancientwarfarenpc:voice/pirate_attack_4",
+   "ancientwarfarenpc:voice/pirate_attack_5",
+   "ancientwarfarenpc:voice/pirate_attack_6",
+   "ancientwarfarenpc:voice/pirate_attack_7"
+  ]
+ },
+ "pirate_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/pirate_hurt_1",
+   "ancientwarfarenpc:voice/pirate_hurt_2"
+  ]
+ },
+ "pirate_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/pirate_death_1",
+   "ancientwarfarenpc:voice/pirate_death_2",
+   "ancientwarfarenpc:voice/pirate_death_3",
+   "ancientwarfarenpc:voice/pirate_death_4",
+   "ancientwarfarenpc:voice/pirate_death_5"
+  ]
+ },
+ "vampire_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_attack_1",
+   "ancientwarfarenpc:voice/vampire_attack_2",
+   "ancientwarfarenpc:voice/vampire_attack_3",
+   "ancientwarfarenpc:voice/vampire_attack_4"
+  ]
+ },
+ "vampire_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_hurt_1",
+   "ancientwarfarenpc:voice/vampire_hurt_2"
+  ]
+ },
+ "vampire_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_death_1",
+   "ancientwarfarenpc:voice/vampire_death_2"
+  ]
+ },
+ "vampire_boss_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_boss_attack_1"
+  ]
+ },
+ "vampire_boss_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_boss_hurt_1"
+  ]
+ },
+ "vampire_boss_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_boss_death_1"
+  ]
+ },
+ "vampire_bride_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_bride_attack_1",
+   "ancientwarfarenpc:voice/vampire_bride_attack_2"
+  ]
+ },
+ "vampire_bride_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_bride_hurt_1"
+  ]
+ },
+ "vampire_bride_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/vampire_bride_death_1"
+  ]
+ },
+ "zombie_attack": {
+  "sounds": [
+   "ancientwarfarenpc:voice/zombie_attack_1",
+   "ancientwarfarenpc:voice/zombie_attack_2",
+   "ancientwarfarenpc:voice/zombie_attack_3",
+   "ancientwarfarenpc:voice/zombie_attack_4",
+   "ancientwarfarenpc:voice/zombie_attack_5",
+   "ancientwarfarenpc:voice/zombie_attack_6",
+   "ancientwarfarenpc:voice/zombie_attack_7"
+  ]
+ },
+ "zombie_hurt": {
+  "sounds": [
+   "ancientwarfarenpc:voice/zombie_hurt_1",
+   "ancientwarfarenpc:voice/zombie_hurt_2",
+   "ancientwarfarenpc:voice/zombie_hurt_3",
+   "ancientwarfarenpc:voice/zombie_hurt_4",
+   "ancientwarfarenpc:voice/zombie_hurt_5",
+   "ancientwarfarenpc:voice/zombie_hurt_6"
+  ]
+ },
+ "zombie_death": {
+  "sounds": [
+   "ancientwarfarenpc:voice/zombie_death_1",
+   "ancientwarfarenpc:voice/zombie_death_2",
+   "ancientwarfarenpc:voice/zombie_death_3",
+   "ancientwarfarenpc:voice/zombie_death_4",
+   "ancientwarfarenpc:voice/zombie_death_5"
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "color": "#3c9f9c",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "beast",
+  "brigand",
+  "buffloka",
+  "coven",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "guild",
+  "hobbit",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "nogg",
+  "norska",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "xoltec",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "zombie"
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "soldier.elite": {
+   "health": 45,
+   "speed": 0.325,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "cavalry": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:ice_spear",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   },
+   "mount": "minecraft:skeleton_horse"
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    2.2,
+    2.8
+   ],
+   "thinness": 1.2,
+   "health": 60,
+   "speed": 0.3,
+   "armor": 6,
+   "damage": 4,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    2,
+    2.2
+   ],
+   "thinness": 1.2,
+   "health": 100,
+   "speed": 0.3,
+   "armor": 10,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "minecraft:diamond_axe"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 20,
+   "experience": 30,
+   "loot_table": "ancientwarfare:entities/soldier"
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 20,
+   "experience": 60,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:frost_ray",
+    "ebwizardry:frost_ray",
+    "ebwizardry:ice_charge",
+    "ebwizardry:iceball",
+    "ebwizardry:iceball",
+    "ebwizardry:ice_lance",
+    "ebwizardry:ice_shroud",
+    "ebwizardry:ice_shroud",
+    "ebwizardry:ironflesh"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 100,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:iceball",
+    "ebwizardry:iceball",
+    "ebwizardry:ice_charge",
+    "ebwizardry:ice_lance",
+    "ebwizardry:ice_shroud",
+    "ebwizardry:blizzard",
+    "ebwizardry:hailstorm",
+    "ebwizardry:diamondflesh"
+   ]
+  }
+ }
+}

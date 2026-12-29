@@ -50,7 +50,7 @@ modId="ancientwarfarenpc"
 version="${mod_version}"
 displayName="Ancient Warfare 2: NPCs"
 authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 port by KuroNeko87"
-description='''Coins. The people of Ancient Warfare 2 follow in a later version.'''
+description='''The people of 44 factions, their weapons and their money. Part of Ancient Warfare 2.'''
 
 [[dependencies.ancientwarfarenpc]]
 modId="ancientwarfarestructure"

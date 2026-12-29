@@ -1,0 +1,227 @@
+{
+ "color": "#320000",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "minossian",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "types": {
+  "soldier": {
+   "height": [
+    2.2,
+    2.4
+   ],
+   "thinness": 1.2,
+   "health": 40,
+   "speed": 0.24,
+   "armor": 6,
+   "damage": 2,
+   "burns_in_sun": false,
+   "can_swim": false,
+   "voice": "monster",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    1.8,
+    1.9
+   ],
+   "thinness": 1.2,
+   "health": 30,
+   "speed": 0.3,
+   "armor": 1,
+   "damage": 2,
+   "burns_in_sun": true,
+   "can_swim": false,
+   "undead": true,
+   "voice": "vampire_bride",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "archer": {
+   "burns_in_sun": false,
+   "voice": "malice"
+  },
+  "archer.elite": {
+   "burns_in_sun": false,
+   "voice": "malice"
+  },
+  "cavalry": {
+   "health": 60,
+   "armor": 1,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "minecraft:diamond_sword"
+   },
+   "experience": 80,
+   "burns_in_sun": false
+  },
+  "mounted_archer": {
+   "burns_in_sun": false,
+   "voice": "malice"
+  },
+  "leader": {
+   "height": [
+    2,
+    2
+   ],
+   "thinness": 1,
+   "health": 80,
+   "armor": 2,
+   "damage": 3,
+   "experience": 80,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   },
+   "burns_in_sun": true,
+   "can_swim": false,
+   "undead": true,
+   "voice": "vampire"
+  },
+  "leader.elite": {
+   "height": [
+    2.2,
+    2.2
+   ],
+   "thinness": 1,
+   "health": 120,
+   "armor": 4,
+   "damage": 5,
+   "experience": 120,
+   "equipment": {
+    "mainhand": "minecraft:diamond_sword"
+   },
+   "burns_in_sun": true,
+   "undead": true,
+   "voice": "vampire_boss",
+   "can_swim": false
+  },
+  "siege_engineer": {
+   "burns_in_sun": false,
+   "voice": "malice"
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "burns_in_sun": true,
+   "undead": true,
+   "can_swim": false,
+   "voice": "vampire"
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "equipment": {
+    "mainhand": "minecraft:bone"
+   },
+   "burns_in_sun": true,
+   "undead": true,
+   "voice": "vampire"
+  },
+  "civilian.female": {
+   "burns_in_sun": false,
+   "voice": "human_female"
+  },
+  "civilian.male": {
+   "burns_in_sun": false,
+   "voice": "human"
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 30,
+   "burns_in_sun": true,
+   "undead": true,
+   "voice": "vampire_bride",
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 20,
+   "experience": 40,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:life_drain",
+    "ebwizardry:invisibility",
+    "ebwizardry:blink"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 30,
+   "experience": 50,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:life_drain",
+    "ebwizardry:blink",
+    "ebwizardry:decoy",
+    "ebwizardry:oakflesh"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 60,
+   "experience": 60,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:life_drain",
+    "ebwizardry:ironflesh",
+    "ebwizardry:curse_of_enfeeblement",
+    "ebwizardry:font_of_vitality"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 80,
+   "experience": 80,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:life_drain",
+    "ebwizardry:diamondflesh",
+    "ebwizardry:curse_of_enfeeblement",
+    "ebwizardry:font_of_vitality"
+   ]
+  }
+ }
+}

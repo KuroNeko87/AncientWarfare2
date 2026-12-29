@@ -1,0 +1,160 @@
+{
+ "color": "#FFC0CB",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "minossian",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "gremlin",
+  "height": [
+   0.9,
+   0.9
+  ],
+  "thinness": 0.9
+ },
+ "types": {
+  "archer": {
+   "health": 20,
+   "experience": 20
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "soldier": {
+   "health": 20,
+   "experience": 20,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   }
+  },
+  "soldier.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "health": 20,
+   "equipment": {
+    "mainhand": "minecraft:iron_axe"
+   },
+   "experience": 20,
+   "mount": "minecraft:spider"
+  },
+  "mounted_archer": {
+   "health": 20,
+   "experience": 20,
+   "mount": "minecraft:spider"
+  },
+  "leader": {
+   "height": [
+    1,
+    1
+   ],
+   "thinness": 0.9,
+   "health": 30,
+   "speed": 0.3,
+   "damage": 1,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    1,
+    1
+   ],
+   "thinness": 0.9,
+   "health": 50,
+   "speed": 0.3,
+   "damage": 2,
+   "equipment": {
+    "mainhand": "minecraft:diamond_sword"
+   }
+  },
+  "priest": {
+   "health": 20,
+   "experience": 20,
+   "equipment": {
+    "mainhand": "minecraft:torch"
+   }
+  },
+  "trader": {
+   "enabled": false
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 20,
+   "experience": 30,
+   "loot_table": "ancientwarfare:entities/soldier"
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 20,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:dart",
+    "ebwizardry:dart",
+    "ebwizardry:snare"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 25,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:snare",
+    "ebwizardry:poison",
+    "ebwizardry:blink"
+   ]
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "color": "#6666FF",
+ "standing": {
+  "start": 20,
+  "can_change": true,
+  "kill": -20,
+  "trade": 2
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "ent",
+  "height": [
+   1.8,
+   1.9
+  ],
+  "thinness": 1
+ },
+ "types": {
+  "soldier": {
+   "health": 35,
+   "speed": 0.355,
+   "damage": 2,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    3.5,
+    3.8
+   ],
+   "thinness": 0.6,
+   "health": 85,
+   "speed": 0.3,
+   "armor": 10,
+   "damage": 4,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    3.9,
+    4.5
+   ],
+   "thinness": 0.6,
+   "health": 100,
+   "speed": 0.3,
+   "armor": 20,
+   "damage": 5,
+   "knockback_resistance": 1,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    4.6,
+    5
+   ],
+   "thinness": 0.6,
+   "health": 150,
+   "speed": 0.3,
+   "armor": 30,
+   "damage": 6,
+   "knockback_resistance": 1,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  }
+ }
+}

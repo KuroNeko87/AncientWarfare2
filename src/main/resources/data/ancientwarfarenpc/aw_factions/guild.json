@@ -1,0 +1,73 @@
+{
+ "color": "#007cc9",
+ "standing": {
+  "start": 20,
+  "can_change": true,
+  "kill": -20,
+  "trade": 2
+ },
+ "enemies": [
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "smingol",
+  "undead",
+  "vampire",
+  "xoltec"
+ ],
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   }
+  },
+  "soldier.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_halberd"
+   }
+  },
+  "leader.elite": {
+   "enabled": false
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  }
+ }
+}

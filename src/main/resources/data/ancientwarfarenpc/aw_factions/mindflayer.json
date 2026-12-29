@@ -1,0 +1,210 @@
+{
+ "color": "#777500",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "brigand",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "guild",
+  "hobbit",
+  "lizardman",
+  "minossian",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "height": [
+   2,
+   2.1
+  ],
+  "thinness": 1
+ },
+ "types": {
+  "soldier": {
+   "height": [
+    1.1,
+    1.1
+   ],
+   "thinness": 1,
+   "health": 10,
+   "speed": 0.255,
+   "damage": 1,
+   "voice": "kobold",
+   "equipment": {
+    "mainhand": "minecraft:stone_axe"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    1.5,
+    1.7
+   ],
+   "thinness": 1,
+   "health": 30,
+   "speed": 0.255,
+   "damage": 2,
+   "voice": "gargoyle",
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   }
+  },
+  "archer": {
+   "enabled": false
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    2,
+    2.2
+   ],
+   "thinness": 1.1,
+   "health": 50,
+   "speed": 0.255,
+   "armor": 6,
+   "damage": 2,
+   "voice": "owlbear",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    5,
+    6.6
+   ],
+   "thinness": 1,
+   "health": 70,
+   "speed": 0.222,
+   "armor": 16,
+   "damage": 2,
+   "voice": "ent",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:firebolt",
+    "ebwizardry:smoke_bomb"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 35,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:fireball",
+    "ebwizardry:cobwebs",
+    "ebwizardry:poison"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 40,
+   "experience": 50,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:slime",
+    "ebwizardry:greater_fireball",
+    "ebwizardry:wither",
+    "ebwizardry:summon_skeleton"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 50,
+   "experience": 80,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:black_hole",
+    "ebwizardry:banish",
+    "ebwizardry:darkness_orb",
+    "ebwizardry:disintegration",
+    "ebwizardry:summon_wither_skeleton"
+   ]
+  }
+ }
+}

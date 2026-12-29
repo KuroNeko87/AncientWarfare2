@@ -1,0 +1,108 @@
+{
+ "color": "#ffffff",
+ "standing": {
+  "start": -100,
+  "can_change": true,
+  "kill": -10,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "beast",
+  "brigand",
+  "buffloka",
+  "coven",
+  "demon",
+  "dwarf",
+  "elf",
+  "ent",
+  "evil",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "hobbit",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "nogg",
+  "norska",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "vyncan",
+  "xoltec",
+  "zamurai",
+  "zimba"
+ ],
+ "all": {
+  "voice": "human"
+ },
+ "types": {
+  "soldier": {
+   "health": 40,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:shield_witchbane_1"
+   },
+   "experience": 40
+  },
+  "soldier.elite": {
+   "health": 60,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_halberd"
+   },
+   "experience": 60
+  },
+  "cavalry": {
+   "health": 60,
+   "speed": 0.3,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_lance",
+    "offhand": "ancientwarfarenpc:shield_witchbane_2"
+   },
+   "experience": 60
+  },
+  "leader": {
+   "health": 70,
+   "equipment": {
+    "mainhand": "minecraft:golden_sword",
+    "offhand": "ancientwarfarenpc:shield_witchbane_2"
+   },
+   "experience": 70
+  },
+  "leader.elite": {
+   "health": 100,
+   "equipment": {
+    "mainhand": "minecraft:diamond_sword",
+    "offhand": "ancientwarfarenpc:shield_witchbane_2"
+   },
+   "experience": 100
+  },
+  "siege_engineer": {
+   "health": 50,
+   "experience": 50
+  },
+  "priest": {
+   "health": 50,
+   "experience": 50
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  }
+ }
+}

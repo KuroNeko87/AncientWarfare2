@@ -1,0 +1,113 @@
+{
+ "color": "#802B00",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "beast",
+  "brigand",
+  "buffloka",
+  "coven",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "evil",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "guild",
+  "hobbit",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "nogg",
+  "norska",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "xoltec",
+  "zamurai",
+  "zimba"
+ ],
+ "all": {
+  "voice": "barbarian"
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "minecraft:stone_axe",
+    "offhand": "ancientwarfarenpc:shield_round_1"
+   }
+  },
+  "soldier.elite": {
+   "enabled": false
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    1.9,
+    2
+   ],
+   "thinness": 1.1,
+   "health": 60,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:stone_cleaver",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   },
+   "experience": 60
+  },
+  "leader.elite": {
+   "enabled": false
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull",
+    "offhand": "minecraft:stone_axe"
+   }
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  }
+ }
+}

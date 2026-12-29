@@ -1,0 +1,33 @@
+package net.shadowmage.ancientwarfare.npc.client;
+
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+
+@Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class NpcClient {
+	private NpcClient() {}
+
+	@SubscribeEvent
+	public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+		AncientWarfareNpc.PEOPLE.values().forEach(type -> event.registerEntityRenderer(type.get(), NpcRenderer::new));
+	}
+
+	@SubscribeEvent
+	public static void reload(RegisterClientReloadListenersEvent event) {
+		event.registerReloadListener(new NpcSkins());
+	}
+
+	@SubscribeEvent
+	public static void setup(FMLClientSetupEvent event) {
+		event.enqueueWork(() -> AncientWarfareNpc.items().filter(ShieldItem.class::isInstance).forEach(shield -> ItemProperties.register(shield, new ResourceLocation("blocking"),
+				(stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F)));
+	}
+}

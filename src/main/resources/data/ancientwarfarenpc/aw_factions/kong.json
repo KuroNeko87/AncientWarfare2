@@ -1,0 +1,107 @@
+{
+ "color": "#004000",
+ "standing": {
+  "start": -100,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "human"
+ },
+ "types": {
+  "soldier": {
+   "health": 15,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:wooden_spear"
+   },
+   "experience": 15
+  },
+  "soldier.elite": {
+   "equipment": {
+    "mainhand": "minecraft:wooden_axe"
+   }
+  },
+  "archer": {
+   "health": 15,
+   "experience": 15
+  },
+  "archer.elite": {
+   "health": 20,
+   "experience": 20
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    2.7,
+    3.2
+   ],
+   "thinness": 1.2,
+   "health": 100,
+   "speed": 0.3,
+   "damage": 5,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "health": 60,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_cleaver"
+   },
+   "experience": 60
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:rotten_flesh"
+   }
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "equipment": {
+    "mainhand": "minecraft:bone"
+   }
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  }
+ }
+}

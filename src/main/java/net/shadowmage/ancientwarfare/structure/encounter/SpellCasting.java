@@ -65,7 +65,7 @@ public final class SpellCasting {
 	}
 
 	/** @param spells list of {id, level, cooldown} */
-	static void equip(Mob mob, ListTag spells) {
+	public static void equip(Mob mob, ListTag spells) {
 		Provider p = provider();
 		if (p == null) {
 			return;

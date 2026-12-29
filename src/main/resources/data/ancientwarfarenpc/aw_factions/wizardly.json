@@ -1,0 +1,187 @@
+{
+ "color": "#aa3fd8",
+ "standing": {
+  "start": 20,
+  "can_change": true,
+  "kill": -20,
+  "trade": 2
+ },
+ "enemies": [
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "smingol",
+  "undead",
+  "vampire",
+  "xoltec"
+ ],
+ "all": {
+  "voice": "human"
+ },
+ "types": {
+  "soldier": {
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_halberd"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    1,
+    1
+   ],
+   "thinness": 1,
+   "health": 30,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   },
+   "experience": 30
+  },
+  "archer": {
+   "health": 30,
+   "experience": 30
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "health": 55,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "experience": 55
+  },
+  "leader.elite": {
+   "height": [
+    2.7,
+    2.7
+   ],
+   "thinness": 1.1,
+   "health": 70,
+   "knockback_resistance": 1,
+   "equipment": {
+    "mainhand": "minecraft:iron_axe"
+   },
+   "experience": 70
+  },
+  "priest": {
+   "health": 50,
+   "equipment": {
+    "mainhand": "minecraft:golden_apple"
+   },
+   "experience": 50
+  },
+  "civilian.female": {
+   "height": [
+    1.2,
+    1.2
+   ],
+   "thinness": 1,
+   "health": 10,
+   "voice": "human_female",
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "experience": 10
+  },
+  "civilian.male": {
+   "height": [
+    1.2,
+    1.2
+   ],
+   "thinness": 1,
+   "health": 10,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "experience": 10
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 20,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": []
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 30,
+   "speed": 0.325,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 30,
+   "speed": 0.4,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:firebolt",
+    "ebwizardry:life_drain"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 40,
+   "experience": 50,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:firebolt",
+    "ebwizardry:life_drain",
+    "ebwizardry:summon_blaze"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 60,
+   "experience": 100,
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:curse_of_enfeeblement",
+    "ebwizardry:firebolt",
+    "ebwizardry:summon_blaze",
+    "ebwizardry:fireskin",
+    "ebwizardry:ring_of_fire"
+   ]
+  }
+ }
+}

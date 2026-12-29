@@ -1,0 +1,126 @@
+{
+ "color": "#6666FF",
+ "standing": {
+  "start": 20,
+  "can_change": true,
+  "kill": -20,
+  "trade": 2
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "gnome",
+  "height": [
+   0.8,
+   0.8
+  ],
+  "thinness": 1
+ },
+ "types": {
+  "archer": {
+   "health": 20,
+   "experience": 20
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "soldier": {
+   "health": 20,
+   "experience": 20,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear"
+   }
+  },
+  "soldier.elite": {
+   "health": 40,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   },
+   "experience": 40
+  },
+  "cavalry": {
+   "health": 20,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   },
+   "experience": 20,
+   "mount": "minecraft:chicken"
+  },
+  "mounted_archer": {
+   "health": 20,
+   "mount": "minecraft:chicken"
+  },
+  "leader": {
+   "height": [
+    3.2,
+    4
+   ],
+   "thinness": 0.8,
+   "health": 100,
+   "speed": 0.3,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    2,
+    2.8
+   ],
+   "thinness": 0.8,
+   "health": 60,
+   "speed": 0.3,
+   "damage": 2,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "trader": {
+   "health": 20,
+   "experience": 20,
+   "equipment": {
+    "mainhand": "minecraft:brown_mushroom"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  }
+ }
+}

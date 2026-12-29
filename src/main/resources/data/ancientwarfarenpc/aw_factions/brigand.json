@@ -1,0 +1,92 @@
+{
+ "color": "#964b00",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "nogg",
+  "norska",
+  "orc",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vampire",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "brigand"
+ },
+ "types": {
+  "soldier": {
+   "health": 15,
+   "equipment": {
+    "mainhand": "minecraft:iron_axe"
+   },
+   "experience": 15
+  },
+  "soldier.elite": {
+   "health": 20,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   },
+   "experience": 20
+  },
+  "archer": {
+   "health": 15,
+   "experience": 15
+  },
+  "archer.elite": {
+   "health": 15,
+   "experience": 15
+  },
+  "cavalry": {
+   "health": 20,
+   "experience": 20
+  },
+  "mounted_archer": {
+   "health": 20,
+   "experience": 20
+  },
+  "leader": {
+   "health": 40,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword"
+   },
+   "experience": 40
+  },
+  "leader.elite": {
+   "health": 60,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_halberd"
+   },
+   "experience": 60
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "color": "#FFC0CB",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "height": [
+   2,
+   2.1
+  ],
+  "thinness": 1
+ },
+ "types": {
+  "soldier": {
+   "height": [
+    1.1,
+    1.1
+   ],
+   "thinness": 1,
+   "health": 10,
+   "speed": 0.255,
+   "damage": 1,
+   "voice": "kobold",
+   "equipment": {
+    "mainhand": "minecraft:stone_axe"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    1.8,
+    2
+   ],
+   "thinness": 1,
+   "health": 30,
+   "speed": 0.255,
+   "damage": 2,
+   "voice": "gargoyle",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "archer": {
+   "enabled": false
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "height": [
+    2.2,
+    2.9
+   ],
+   "thinness": 1.2,
+   "health": 50,
+   "speed": 0.255,
+   "armor": 6,
+   "damage": 2,
+   "voice": "owlbear",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    5,
+    6.6
+   ],
+   "thinness": 1,
+   "health": 70,
+   "speed": 0.222,
+   "armor": 16,
+   "damage": 2,
+   "voice": "ent",
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "enabled": false
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  }
+ }
+}

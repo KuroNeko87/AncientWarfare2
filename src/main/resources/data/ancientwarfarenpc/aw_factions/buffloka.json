@@ -1,0 +1,86 @@
+{
+ "color": "#008000",
+ "standing": {
+  "start": 0,
+  "can_change": true,
+  "kill": -100,
+  "trade": 1
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "empire",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "human"
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:stone_spear",
+    "offhand": "ancientwarfarenpc:shield_buffloka"
+   }
+  },
+  "soldier.elite": {
+   "health": 30,
+   "equipment": {
+    "mainhand": "minecraft:stone_axe"
+   },
+   "experience": 30
+  },
+  "cavalry": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:stone_spear",
+    "offhand": "ancientwarfarenpc:shield_buffloka"
+   }
+  },
+  "leader": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:diamond_spear"
+   }
+  },
+  "leader.elite": {
+   "equipment": {
+    "mainhand": "minecraft:diamond_axe"
+   }
+  },
+  "priest": {
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   }
+  },
+  "trader": {
+   "equipment": {
+    "mainhand": "minecraft:feather"
+   }
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  }
+ }
+}

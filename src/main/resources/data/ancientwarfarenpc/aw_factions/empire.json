@@ -1,0 +1,187 @@
+{
+ "color": "#800080",
+ "standing": {
+  "start": 0,
+  "can_change": true,
+  "kill": -10,
+  "trade": 2
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "beast",
+  "brigand",
+  "buffloka",
+  "coven",
+  "demon",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "nogg",
+  "norska",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "vyncan",
+  "xoltec",
+  "zamurai",
+  "zimba"
+ ],
+ "all": {
+  "voice": "human"
+ },
+ "types": {
+  "soldier.elite": {
+   "health": 30,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_halberd"
+   },
+   "experience": 30
+  },
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   }
+  },
+  "cavalry": {
+   "health": 65,
+   "speed": 0.3,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_lance",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   },
+   "experience": 65
+  },
+  "leader": {
+   "equipment": {
+    "mainhand": "minecraft:diamond_axe",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   }
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 20,
+   "speed": 0.225,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 20,
+   "speed": 0.325,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:thunderbolt",
+    "ebwizardry:ignite",
+    "ebwizardry:freeze",
+    "ebwizardry:ward",
+    "ebwizardry:snare",
+    "ebwizardry:smoke_bomb"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 30,
+   "speed": 0.4,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball",
+    "ebwizardry:frost_ray",
+    "ebwizardry:flame_ray",
+    "ebwizardry:lightning_ray",
+    "ebwizardry:iceball",
+    "ebwizardry:lightning_arrow",
+    "ebwizardry:ward",
+    "ebwizardry:oakflesh"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 35,
+   "speed": 0.4,
+   "experience": 50,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:arcane_jammer",
+    "ebwizardry:fireball",
+    "ebwizardry:lightning_disc",
+    "ebwizardry:iceball",
+    "ebwizardry:greater_fireball",
+    "ebwizardry:ice_charge",
+    "ebwizardry:summon_blaze",
+    "ebwizardry:summon_ice_wraith",
+    "ebwizardry:summon_lightning_wraith",
+    "ebwizardry:oakflesh",
+    "ebwizardry:blink"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 40,
+   "speed": 0.4,
+   "experience": 100,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:ice_statue",
+    "ebwizardry:arcane_jammer",
+    "ebwizardry:arcane_jammer",
+    "ebwizardry:ring_of_fire",
+    "ebwizardry:blizzard",
+    "ebwizardry:greater_fireball",
+    "ebwizardry:ice_charge",
+    "ebwizardry:lightning_disc",
+    "ebwizardry:summon_storm_elemental",
+    "ebwizardry:summon_phoenix",
+    "ebwizardry:summon_ice_giant",
+    "ebwizardry:greater_ward",
+    "ebwizardry:diamondflesh",
+    "ebwizardry:blink",
+    "ebwizardry:blink",
+    "ebwizardry:blink",
+    "ebwizardry:banish",
+    "ebwizardry:paralysis",
+    "ebwizardry:decoy"
+   ]
+  }
+ }
+}

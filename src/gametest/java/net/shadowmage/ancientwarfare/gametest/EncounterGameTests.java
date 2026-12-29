@@ -42,6 +42,12 @@ import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
+import net.shadowmage.ancientwarfare.npc.faction.Faction;
+import net.shadowmage.ancientwarfare.npc.faction.Factions;
+import net.shadowmage.ancientwarfare.npc.faction.Standings;
 import net.shadowmage.ancientwarfare.npc.item.CoinItem;
 import net.shadowmage.ancientwarfare.structure.block.DecorBlock;
 import net.shadowmage.ancientwarfare.structure.block.DecorProperties;
@@ -432,8 +438,8 @@ public class EncounterGameTests {
 			List<BlockState> mains = block.getStateDefinition().getPossibleStates().stream().filter(s -> decor.layout().isMain(s) && !decor.layout().parts(s).isEmpty()
 					&& (!s.hasProperty(DecorProperties.UPRIGHT) || s.getValue(DecorProperties.UPRIGHT) || s.getValue(DecorProperties.COFFIN_DIRECTION).angle() % 90 == 0)).toList(); // lying coffins never point sideways
 			for (BlockState main : mains) {
-				if (h.getLevel().random.nextInt(8) != 0) {
-					continue; // a sample is enough, there are hundreds
+				if (mains.size() > 100 && h.getLevel().random.nextInt(4) != 0) {
+					continue; // a sample is enough
 				}
 				for (Rotation rotation : Rotation.values()) {
 					for (Mirror mirror : Mirror.values()) {
@@ -511,6 +517,118 @@ public class EncounterGameTests {
 		BlockState west = h.getBlockState(MID);
 		check(west.getValue(DecorProperties.LEG_NORTHWEST) && !west.getValue(DecorProperties.LEG_NORTHEAST), "legs wrong: " + west);
 		h.succeed();
+	}
+
+	// ---- people
+
+	private static FactionNpc npc(GameTestHelper h, NpcRole role, String faction, BlockPos at) {
+		FactionNpc npc = AncientWarfareNpc.PEOPLE.get(role).get().create(h.getLevel());
+		BlockPos p = h.absolutePos(at);
+		npc.moveTo(p.getX() + 0.5D, p.getY(), p.getZ() + 0.5D, 0.0F, 0.0F);
+		npc.join(faction);
+		h.getLevel().addFreshEntity(npc);
+		return npc;
+	}
+
+	@GameTest(template = EMPTY)
+	public static void factionsLoadWithAllTheirPeople(GameTestHelper h) {
+		check(Factions.all().size() == 44, "factions: " + Factions.all().size());
+		for (Faction faction : Factions.all().values()) {
+			check(Factions.all().keySet().containsAll(faction.enemies()), faction.name() + " has enemies that do not exist: " + faction.enemies());
+			faction.people().forEach((role, t) -> {
+				t.equipment().values().forEach(i -> check(BuiltInRegistries.ITEM.containsKey(i) || i.getPath().equals("bard_instrument"), faction.name() + " " + role + " carries " + i));
+				check(t.lootTable() == null || t.lootTable().getPath().equals("empty") || h.getLevel().getServer().getLootData().getElement(LootDataType.TABLE, t.lootTable()) != null, "no loot table " + t.lootTable());
+				check(BuiltInRegistries.ENTITY_TYPE.containsKey(t.mount()), "no mount " + t.mount());
+			});
+		}
+		h.succeed();
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 100)
+	public static void recordedSoldierComesOutOfItsSpawner(GameTestHelper h) {
+		AdvancedSpawnerBlockEntity be = spawner(h, MID, settings("ancientwarfarenpc:faction.soldier.elite", 1, 1, 1, "",
+				"factionName:\"undead\",hasCustomEquipment:1b,HandItems:[{id:\"minecraft:diamond_axe\",Count:1b},{}],ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}],skinSettings:{skinTypeSelected:\"npc_type\",npcTypeName:\"undead.leader\"}"));
+		ServerPlayer player = player(h, MID.offset(3, 0, 0));
+		h.runAfterDelay(40, () -> {
+			leave(player);
+			List<FactionNpc> npcs = mobs(h, FactionNpc.class);
+			check(npcs.size() == 1, "came: " + npcs.size());
+			FactionNpc npc = npcs.get(0);
+			check(npc.faction().equals("undead") && npc.getMainHandItem().is(Items.DIAMOND_AXE) && npc.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "wrong faction or gear");
+			check(npc.getMaxHealth() == npc.traits().health() && npc.getMobType() == net.minecraft.world.entity.MobType.UNDEAD, "not made to its faction's measure: " + npc.getMaxHealth());
+			check(npc.skin().getString("npcTypeName").equals("undead.leader"), "skin lost");
+			CompoundTag saved = npc.saveWithoutId(new CompoundTag());
+			FactionNpc copy = AncientWarfareNpc.PEOPLE.get(NpcRole.SOLDIER_ELITE).get().create(h.getLevel());
+			copy.load(saved);
+			CompoundTag again = copy.saveWithoutId(new CompoundTag());
+			List<String> changed = saved.getAllKeys().stream().filter(k -> !k.equals("Attributes") && !saved.get(k).equals(again.get(k))).toList();
+			check(changed.isEmpty(), "changes when saved and loaded: " + changed + (changed.isEmpty() ? "" : " " + saved.get(changed.get(0)) + " / " + again.get(changed.get(0))));
+			npc.discard();
+			h.succeed();
+		});
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 300)
+	public static void enemiesFightAndFriendsDoNot(GameTestHelper h) {
+		FactionNpc a = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(2, 1, 2));
+		FactionNpc friend = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(2, 1, 7));
+		FactionNpc b = npc(h, NpcRole.SOLDIER, "undead", new BlockPos(7, 1, 4));
+		check(a.isEnemy(b) && !a.isEnemy(friend) && !a.canAttack(friend), "sides wrong");
+		h.succeedWhen(() -> {
+			check(a.getHealth() + friend.getHealth() < a.getMaxHealth() + friend.getMaxHealth() || b.getHealth() < b.getMaxHealth(), "nobody was hurt");
+			check(a.getTarget() != friend && friend.getTarget() != a, "comrades attack each other");
+			List.of(a, friend, b).forEach(net.minecraft.world.entity.Entity::discard);
+		});
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 300)
+	public static void archerShootsAndPriestHeals(GameTestHelper h) {
+		FactionNpc archer = npc(h, NpcRole.ARCHER_ELITE, "elf", new BlockPos(1, 1, 1));
+		FactionNpc priest = npc(h, NpcRole.PRIEST, "elf", new BlockPos(1, 1, 4));
+		FactionNpc hurt = npc(h, NpcRole.CIVILIAN_MALE, "elf", new BlockPos(1, 1, 7));
+		hurt.setHealth(2.0F);
+		Mob dummy = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(8, 1, 1));
+		dummy.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+		h.succeedWhen(() -> {
+			check(dummy.getHealth() < dummy.getMaxHealth() || !dummy.isAlive(), "zombie not hit");
+			check(hurt.getHealth() > 2.0F, "civilian not healed: " + hurt + " " + priest + " " + priest.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList() + " at " + priest.distanceTo(hurt));
+			List.of(archer, priest, hurt, dummy).forEach(net.minecraft.world.entity.Entity::discard);
+		});
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 100)
+	public static void standingDecidesWhoIsAttacked(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(7, 1, 7));
+		Standings standings = Standings.of(h.getLevel().getServer());
+		FactionNpc npc = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(1, 1, 1));
+		standings.set(player.getUUID(), "empire", 50);
+		player.getAbilities().invulnerable = false;
+		check(!npc.isEnemy(player), "a friend is attacked");
+		npc.hurt(h.getLevel().damageSources().playerAttack(player), 1.0F);
+		check(npc.isEnemy(player), "no revenge");
+		FactionNpc victim = npc(h, NpcRole.CIVILIAN_FEMALE, "empire", new BlockPos(1, 1, 7));
+		victim.hurt(h.getLevel().damageSources().playerAttack(player), 1000.0F);
+		int left = standings.get(player.getUUID(), "empire");
+		check(left == 50 + Factions.get("empire").killChange() && left < 50, "standing after a kill: " + left);
+		check(standings.get(player.getUUID(), "undead") == -1000, "starting value: " + standings.get(player.getUUID(), "undead"));
+		leave(player);
+		npc.discard();
+		victim.discard();
+		h.succeed();
+	}
+
+	@GameTest(template = EMPTY, timeoutTicks = 100)
+	public static void riderGetsOneMount(GameTestHelper h) {
+		FactionNpc rider = npc(h, NpcRole.CAVALRY, "empire", MID);
+		h.runAfterDelay(30, () -> {
+			check(rider.getVehicle() instanceof net.minecraft.world.entity.animal.horse.Horse, "rides " + rider.getVehicle());
+			CompoundTag saved = rider.saveWithoutId(new CompoundTag());
+			check(saved.getBoolean("mountGiven"), "would get another mount after loading");
+			var horse = rider.getVehicle();
+			rider.discard();
+			check(horse.isRemoved(), "horse stays behind");
+			h.succeed();
+		});
 	}
 
 	// ---- claiming

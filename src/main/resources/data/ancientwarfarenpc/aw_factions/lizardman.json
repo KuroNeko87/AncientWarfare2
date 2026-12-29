@@ -1,0 +1,162 @@
+{
+ "color": "#576500",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "brigand",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "gremlin",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "minossian",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "lizardman",
+  "height": [
+   2,
+   2.2
+  ],
+  "thinness": 1.2
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:stone_cleaver"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    2,
+    2.8
+   ],
+   "thinness": 1.2,
+   "health": 80,
+   "speed": 0.325,
+   "armor": 8,
+   "damage": 4,
+   "knockback_resistance": 1,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "archer.elite": {
+   "enabled": false
+  },
+  "cavalry": {
+   "enabled": false
+  },
+  "mounted_archer": {
+   "enabled": false
+  },
+  "leader": {
+   "health": 80,
+   "speed": 0.3,
+   "armor": 5,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_cleaver"
+   }
+  },
+  "leader.elite": {
+   "height": [
+    2.5,
+    3
+   ],
+   "thinness": 1.2,
+   "health": 120,
+   "speed": 0.3,
+   "armor": 6,
+   "damage": 4,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "siege_engineer": {
+   "enabled": false
+  },
+  "priest": {
+   "height": [
+    1.5,
+    1.8
+   ],
+   "thinness": 1,
+   "health": 30,
+   "speed": 0.3,
+   "armor": 2,
+   "damage": 2,
+   "equipment": {
+    "mainhand": "minecraft:air"
+   }
+  },
+  "bard": {
+   "enabled": false
+  },
+  "trader": {
+   "enabled": false
+  },
+  "civilian.female": {
+   "enabled": false
+  },
+  "civilian.male": {
+   "enabled": false
+  },
+  "spellcaster": {
+   "enabled": true,
+   "height": [
+    1.5,
+    1.8
+   ],
+   "thinness": 1,
+   "health": 80,
+   "experience": 30,
+   "loot_table": "ancientwarfare:entities/soldier"
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "height": [
+    1.5,
+    1.8
+   ],
+   "thinness": 1,
+   "health": 80,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball",
+    "ebwizardry:fireball",
+    "ebwizardry:poison",
+    "ebwizardry:snare"
+   ]
+  }
+ }
+}

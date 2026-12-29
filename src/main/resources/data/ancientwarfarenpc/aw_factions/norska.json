@@ -1,0 +1,156 @@
+{
+ "color": "#9999FF",
+ "standing": {
+  "start": 0,
+  "can_change": true,
+  "kill": -100,
+  "trade": 2
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "empire",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "nogg",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "norska"
+ },
+ "types": {
+  "soldier": {
+   "health": 30,
+   "equipment": {
+    "mainhand": "minecraft:iron_sword",
+    "offhand": "ancientwarfarenpc:shield_round_2"
+   },
+   "experience": 30
+  },
+  "soldier.elite": {
+   "height": [
+    1.9,
+    1.9
+   ],
+   "thinness": 1,
+   "health": 50,
+   "equipment": {
+    "mainhand": "minecraft:iron_axe",
+    "offhand": "minecraft:iron_axe"
+   },
+   "experience": 50
+  },
+  "cavalry": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:shield_round_3"
+   },
+   "mount": "minecraft:polar_bear"
+  },
+  "leader": {
+   "health": 70,
+   "equipment": {
+    "mainhand": "minecraft:diamond_axe",
+    "offhand": "ancientwarfarenpc:shield_round_3"
+   },
+   "experience": 70
+  },
+  "leader.elite": {
+   "health": 100,
+   "equipment": {
+    "mainhand": "minecraft:diamond_axe",
+    "offhand": "ancientwarfarenpc:shield_round_4"
+   },
+   "experience": 100
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:skeleton_skull"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireball"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 40,
+   "experience": 40,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fire_sigil",
+    "ebwizardry:frost_sigil",
+    "ebwizardry:ironflesh",
+    "ebwizardry:ring_of_fire",
+    "ebwizardry:snare",
+    "ebwizardry:font_of_vitality"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 30,
+   "voice": "human_female",
+   "experience": 50,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:whirlwind",
+    "ebwizardry:tornado",
+    "ebwizardry:font_of_vitality",
+    "ebwizardry:greater_ward"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 60,
+   "experience": 60,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:arc",
+    "ebwizardry:arc",
+    "ebwizardry:ironflesh",
+    "ebwizardry:thunderstorm",
+    "ebwizardry:lightning_bolt",
+    "ebwizardry:lightning_hammer"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 80,
+   "experience": 80,
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:fireskin"
+   ]
+  }
+ }
+}

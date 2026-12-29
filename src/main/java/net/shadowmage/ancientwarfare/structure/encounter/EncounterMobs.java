@@ -66,6 +66,11 @@ public final class EncounterMobs {
 
 	record Outcome(@Nullable Entity entity, boolean unavailable, boolean removed) {}
 
+	/** A creature that belongs to a faction. It joins before the recorded settings are laid over it. */
+	public interface Member {
+		void join(String faction);
+	}
+
 	private EncounterMobs() {}
 
 	/** The NPC module answers this once factions exist. */
@@ -107,6 +112,9 @@ public final class EncounterMobs {
 			return new Outcome(null, false, false);
 		}
 		boolean single = encounter.single();
+		if (entity instanceof Member member && !entry.faction().isEmpty()) {
+			member.join(entry.faction());
+		}
 		if (entity instanceof Mob mob) {
 			ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), single ? MobSpawnType.STRUCTURE : MobSpawnType.SPAWNER, null, null);
 		}
@@ -148,7 +156,7 @@ public final class EncounterMobs {
 		}
 		if (entry.rank() == Rank.BOSS && entity instanceof Mob mob) {
 			mob.setPersistenceRequired();
-		} else if (single) {
+		} else if (single && !(entity instanceof Member)) { // faction NPCs never despawn
 			mark.put("post", spawner.asGuardPost());
 			mark.putBoolean("transparent", spawner.getBlockState().getValue(AdvancedSpawnerBlock.TRANSPARENT));
 		}
@@ -188,6 +196,9 @@ public final class EncounterMobs {
 			return null;
 		}
 		entity.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
+		if (entity instanceof Member member && !nbt.getString("factionName").isEmpty()) {
+			member.join(nbt.getString("factionName"));
+		}
 		if (entity instanceof Mob mob) {
 			ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null, null);
 		}
@@ -226,8 +237,9 @@ public final class EncounterMobs {
 			return;
 		}
 		CompoundTag data = entity.saveWithoutId(new CompoundTag());
+		boolean usualGear = entity instanceof Member && !custom.getBoolean("hasCustomEquipment"); // then what it carried when it was recorded means nothing
 		for (String key : custom.getAllKeys()) {
-			if (!NEVER_FROM_TAG.contains(key)) {
+			if (!NEVER_FROM_TAG.contains(key) && !(usualGear && (key.endsWith("Items") || key.endsWith("DropChances")))) {
 				data.put(key, custom.get(key).copy());
 			}
 		}

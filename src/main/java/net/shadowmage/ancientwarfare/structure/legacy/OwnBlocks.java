@@ -146,12 +146,23 @@ final class OwnBlocks {
 		for (Tag g : settings.getList("spawnGroups", Tag.TAG_COMPOUND)) {
 			for (Tag s : ((CompoundTag) g).getList("settingsList", Tag.TAG_COMPOUND)) {
 				CompoundTag entry = (CompoundTag) s;
+				String id = entry.getString("entityId");
+				if (id.startsWith("minecraft:")) {
+					entry.putString("entityId", renamed(id, states));
+				}
 				if (entry.contains("customTag")) {
-					entry.put("customTag", creature(entry.getString("entityId"), entry.getCompound("customTag"), states, items));
+					entry.put("customTag", creature(id, entry.getCompound("customTag"), states, items));
 				}
 			}
 		}
 		items.accept(settings.getCompound("inventory"));
+	}
+
+	/** Several creatures got new names in 1.13 and 1.14. */
+	private static String renamed(String id, LegacyStates states) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", id);
+		return states.entity(tag).getString("id");
 	}
 
 	private static CompoundTag creature(String id, CompoundTag data, LegacyStates states, Consumer<CompoundTag> items) {
@@ -164,6 +175,12 @@ final class OwnBlocks {
 			LegacyConverter.attributes(out);
 		} else {
 			items.accept(out);
+			if (id.startsWith("ancientwarfarenpc:")) {
+				LegacyConverter.attributes(out);
+				if (!out.getBoolean("hasCustomEquipment")) {
+					List.of("HandItems", "ArmorItems", "HandDropChances", "ArmorDropChances").forEach(out::remove);
+				}
+			}
 		}
 		out.remove("id");
 		return out;
@@ -184,6 +201,9 @@ final class OwnBlocks {
 		}
 		if (loot.getBoolean("spawnEntity")) {
 			loot.put("entityNBT", creature(loot.getString("entity"), loot.getCompound("entityNBT"), states, items));
+			if (loot.getString("entity").startsWith("minecraft:")) {
+				loot.putString("entity", renamed(loot.getString("entity"), states));
+			}
 		}
 		for (String flag : List.of("hasLoot", "splashPotion", "spawnEntity", "hasMessage")) {
 			if (!loot.getBoolean(flag)) {

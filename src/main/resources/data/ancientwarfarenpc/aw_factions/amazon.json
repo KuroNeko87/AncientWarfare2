@@ -1,0 +1,71 @@
+{
+ "color": "#d34848",
+ "standing": {
+  "start": 20,
+  "can_change": true,
+  "kill": -20,
+  "trade": 2
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "empire",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "reiksgard",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "human_female"
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_spear",
+    "offhand": "ancientwarfarenpc:gold_shield"
+   }
+  },
+  "soldier.elite": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_halberd"
+   }
+  },
+  "cavalry": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_spear",
+    "offhand": "ancientwarfarenpc:gold_shield"
+   }
+  },
+  "leader": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:golden_halberd"
+   }
+  },
+  "leader.elite": {
+   "equipment": {
+    "mainhand": "minecraft:golden_sword"
+   }
+  }
+ }
+}

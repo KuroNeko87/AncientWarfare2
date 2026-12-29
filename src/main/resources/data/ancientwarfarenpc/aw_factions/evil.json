@@ -1,0 +1,163 @@
+{
+ "color": "#000000",
+ "standing": {
+  "start": -1000,
+  "can_change": true,
+  "kill": -100,
+  "trade": 0
+ },
+ "enemies": [
+  "amazon",
+  "barbarian",
+  "buffloka",
+  "dwarf",
+  "elf",
+  "empire",
+  "ent",
+  "giant",
+  "gnome",
+  "good",
+  "guild",
+  "hobbit",
+  "mindflayer",
+  "nogg",
+  "norska",
+  "reiksgard",
+  "sarkonid",
+  "sealsker",
+  "shakayana",
+  "smingol",
+  "vyncan",
+  "witchbane",
+  "wizardly",
+  "zamurai",
+  "zimba"
+ ],
+ "targets": "#ancientwarfarenpc:targets/friendly",
+ "all": {
+  "voice": "malice"
+ },
+ "types": {
+  "soldier": {
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_spear",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   }
+  },
+  "soldier.elite": {
+   "height": [
+    2,
+    2.1
+   ],
+   "thinness": 1,
+   "health": 60,
+   "equipment": {
+    "mainhand": "minecraft:iron_axe",
+    "offhand": "minecraft:iron_sword"
+   },
+   "experience": 60
+  },
+  "cavalry": {
+   "speed": 0.3,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:diamond_lance",
+    "offhand": "ancientwarfarenpc:iron_shield"
+   }
+  },
+  "mounted_archer": {
+   "speed": 0.375
+  },
+  "leader": {
+   "health": 75,
+   "experience": 75
+  },
+  "leader.elite": {
+   "health": 100,
+   "damage": 5,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:diamond_halberd"
+   },
+   "experience": 100
+  },
+  "priest": {
+   "health": 50,
+   "experience": 50
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  },
+  "spellcaster": {
+   "enabled": true,
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish"
+   ]
+  },
+  "spellcaster.1": {
+   "enabled": true,
+   "health": 30,
+   "experience": 30,
+   "equipment": {
+    "mainhand": "minecraft:book"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:firebolt",
+    "ebwizardry:smoke_bomb"
+   ]
+  },
+  "spellcaster.2": {
+   "enabled": true,
+   "health": 35,
+   "experience": 40,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:fireball",
+    "ebwizardry:cobwebs",
+    "ebwizardry:poison"
+   ]
+  },
+  "spellcaster.3": {
+   "enabled": true,
+   "health": 40,
+   "experience": 50,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:banish",
+    "ebwizardry:slime",
+    "ebwizardry:greater_fireball",
+    "ebwizardry:wither",
+    "ebwizardry:summon_skeleton"
+   ]
+  },
+  "spellcaster.4": {
+   "enabled": true,
+   "health": 50,
+   "experience": 80,
+   "equipment": {
+    "mainhand": "minecraft:stick"
+   },
+   "loot_table": "ancientwarfare:entities/soldier",
+   "spells": [
+    "ebwizardry:black_hole",
+    "ebwizardry:banish",
+    "ebwizardry:darkness_orb",
+    "ebwizardry:disintegration",
+    "ebwizardry:summon_wither_skeleton"
+   ]
+  }
+ }
+}

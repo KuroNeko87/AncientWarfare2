@@ -1,0 +1,84 @@
+{
+ "color": "#00cd00",
+ "standing": {
+  "start": 50,
+  "can_change": true,
+  "kill": -25,
+  "trade": 2
+ },
+ "enemies": [
+  "barbarian",
+  "beast",
+  "brigand",
+  "coven",
+  "demon",
+  "empire",
+  "evil",
+  "giant",
+  "gremlin",
+  "icelord",
+  "ishtari",
+  "klown",
+  "kong",
+  "lizardman",
+  "mindflayer",
+  "minossian",
+  "monster",
+  "norska",
+  "orc",
+  "pirate",
+  "rakshasa",
+  "shakayana",
+  "smingol",
+  "undead",
+  "vampire",
+  "witchbane",
+  "xoltec",
+  "zamurai"
+ ],
+ "all": {
+  "voice": "norska"
+ },
+ "types": {
+  "soldier": {
+   "health": 30,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_halberd"
+   },
+   "experience": 30
+  },
+  "soldier.elite": {
+   "health": 40,
+   "experience": 40
+  },
+  "archer": {
+   "health": 30,
+   "experience": 30
+  },
+  "archer.elite": {
+   "health": 40,
+   "experience": 40
+  },
+  "cavalry": {
+   "health": 65,
+   "speed": 0.3,
+   "damage": 3,
+   "equipment": {
+    "mainhand": "ancientwarfarenpc:iron_lance",
+    "offhand": "ancientwarfarenpc:shield_round_5"
+   },
+   "experience": 65
+  },
+  "siege_engineer": {
+   "health": 40,
+   "experience": 40
+  },
+  "priest": {
+   "health": 50,
+   "experience": 50
+  },
+  "civilian.female": {
+   "voice": "human_female"
+  }
+ }
+}

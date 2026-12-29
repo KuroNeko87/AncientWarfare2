@@ -1,0 +1,775 @@
+{
+ "priority": -100,
+ "rules": [
+  {
+   "original": "ebwizardry:arc",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:electrocute"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:arcane_jammer",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:counterspell"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:banish",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:slow"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:black_hole",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:black_hole"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:blink",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:teleport"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:blizzard",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:blizzard"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:chain_lightning",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:chain_lightning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:cobwebs",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:root"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:curse_of_enfeeblement",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:blight"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:curse_of_undeath",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:raise_dead"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:darkness_orb",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:wither_skull"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:dart",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:poison_arrow"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:decay",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:blight"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:decoy",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:invisibility"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:diamondflesh",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:fortify"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:disintegration",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:eldritch_blast"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:entrapment",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:arcane_shackle"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:fire_sigil",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:wall_of_fire"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:fireball",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:fireball"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:firebolt",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:firebolt"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:fireskin",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:heat_surge"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:flame_ray",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:fire_breath"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:font_of_vitality",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:cloud_of_regeneration"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:freeze",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:cone_of_cold"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:frost_ray",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ray_of_frost"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:frost_sigil",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:frostwave"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:greater_fireball",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:magma_bomb"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:greater_ward",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:fortify"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:hailstorm",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:blizzard"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ice_charge",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:icicle"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ice_lance",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ice_block"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ice_shroud",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:frostwave"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ice_statue",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ice_block"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:iceball",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:icicle"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ignite",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:firebolt"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:intimidate",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:slow"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:invisibility",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:invisibility"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ironflesh",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:oakskin"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:life_drain",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ray_of_siphoning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_arrow",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:lightning_lance"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_bolt",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:lightning_bolt"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_disc",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ball_lightning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_hammer",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:thunderstorm"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_ray",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:electrocute"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:lightning_web",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:chain_lightning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:magic_missile",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:magic_missile"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:mind_trick",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:slow"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:oakflesh",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:oakskin"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:paralysis",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:slow"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:poison",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:poison_splash"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:poison_bomb",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:acid_orb"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:reversal",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:cleanse"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ring_of_fire",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:heat_surge"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:slime",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:acid_orb"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:smoke_bomb",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:evasion"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:snare",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:root"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:spider_swarm",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:firefly_swarm"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:static_aura",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:charge"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_blaze",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:blaze_storm"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_ice_giant",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:summon_polar_bear"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_ice_wraith",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:icicle"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_lightning_wraith",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ball_lightning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_phoenix",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:flaming_barrage"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_shadow_wraith",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:summon_vex"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_skeleton",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:raise_dead"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_skeleton_legion",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:raise_dead"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_storm_elemental",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:ball_lightning"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_wither_skeleton",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:raise_dead"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:summon_zombie",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:raise_dead"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:thunderbolt",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:lightning_bolt"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:thunderstorm",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:thunderstorm"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:tornado",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:gust"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:ward",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:fortify"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:whirlwind",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:gust"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:wither",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:wither_skull"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:wither_skull",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:wither_skull"
+    }
+   ],
+   "fallback": "none"
+  },
+  {
+   "original": "ebwizardry:*",
+   "type": "spell",
+   "replacements": [
+    {
+     "id": "irons_spellbooks:magic_missile"
+    }
+   ],
+   "fallback": "none"
+  }
+ ]
+}

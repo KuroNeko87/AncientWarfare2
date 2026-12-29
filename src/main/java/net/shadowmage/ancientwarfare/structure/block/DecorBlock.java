@@ -300,20 +300,18 @@ public class DecorBlock extends Block {
 			return state;
 		}
 		if (state.hasProperty(TOTEM_PART)) { // the two sides of a totem change places
-			state = state.setValue(TOTEM_PART, switch (state.getValue(TOTEM_PART)) {
+			Totem part = state.getValue(TOTEM_PART);
+			if (part == Totem.WINGS || part == Totem.IRMINSUL_SIDE) { // these point away from the middle, across the direction their model faces
+				state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite());
+			}
+			state = state.setValue(TOTEM_PART, switch (part) {
 				case ELEPHANT_LEFT -> Totem.ELEPHANT_RIGHT;
 				case ELEPHANT_RIGHT -> Totem.ELEPHANT_LEFT;
 				case XOLTEC_IDOL_BODY_LEFT -> Totem.XOLTEC_IDOL_BODY_RIGHT;
 				case XOLTEC_IDOL_BODY_RIGHT -> Totem.XOLTEC_IDOL_BODY_LEFT;
 				case XOLTEC_IDOL_HEAD_LEFT -> Totem.XOLTEC_IDOL_HEAD_RIGHT;
 				case XOLTEC_IDOL_HEAD_RIGHT -> Totem.XOLTEC_IDOL_HEAD_LEFT;
-				case WINGS, IRMINSUL_SIDE -> {
-					// These point away from the middle, across the direction their model faces.
-					BlockState turned = state.setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite());
-					state = turned;
-					yield turned.getValue(TOTEM_PART);
-				}
-				default -> state.getValue(TOTEM_PART);
+				default -> part;
 			});
 		}
 		if (state.hasProperty(STONE_COFFIN_PART)) { // the two long halves change places, so the first piece is now on the other side
