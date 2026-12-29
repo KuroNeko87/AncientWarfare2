@@ -42,8 +42,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Many chest tables reworked or added | `58d2358bf`, `652d69bd1`, `a394262e7`, `38290a359`, `ca5ea8caf` | Yes, converted |
 | Building pack renamed from `MohawkyPack1.12.2V72` to `MohawkyPackTweaked1.12.2V75`. Demon buildings added, some empty ruins removed, coal in the Volcano Island replaced, water and Cursed Mobs creatures fixed | `467134fe3`, `4e42aafdb`, `d394ebc37`, `05a034b33` | Yes, all 1,471 convert |
 | Lava buildings; bad template files are reported instead of crashing | `5d46ee53a`, `362903c4b` | Bad files are reported. Lava placement waits for world generation |
-| Dragons of Ice and Fire no longer come back endlessly | `4f4551c59` to `80e1c9382` | Spawner counts are limited here for every creature; not tested with Ice and Fire |
-| Russian translation | `7829ad004` | No. Only English so far |
+| Dragons of Ice and Fire no longer come back endlessly | `e1f7176bb`, `5b50e2f2a`, `455ea495f`, `08620a11b` | Spawner counts are limited here for every creature; not tested with Ice and Fire |
+| Russian translation | `4f4551c59` | No. Only English so far |
 
 ## Step 3: what this port changed
 
@@ -125,7 +125,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-29 | this entry's commit | Change record, decision log and comparison with the Remastered port. No change to the mod |
+| 2026-12-29 | `9bfee9f3d` and after | Change record, decision log and comparison with the Remastered port. No change to the mod |
 | 2026-12-29 | `a0636f0cc`, `1ff3ef55e` | Food bundle. Names of converted creatures of other mods no longer get lost |
 | 2026-12-29 | `ef32c2e40`, `15bc64e2e` | Large buildings over time, survival construction, gates, sound blocks, replacement weights, example packs. Undo no longer leaves fire pits behind |
 | 2026-12-29 | `a3c1db89d`, `34e7ebfd4` | Faction NPCs, weapons, shields, voices, skins, spells |
