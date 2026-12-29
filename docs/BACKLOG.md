@@ -31,5 +31,5 @@ Then convert a small fixture set, including `CovenMushroomVillage`, before any b
 - **Claims:** FTB Chunks' `shouldPreventInteraction` answers "allowed" for any entity that is not a `ServerPlayer`. Workers, quarries, builders and vehicles must be checked as their owner. Unknown owner means deny.
 - **World height:** the pack's Lithosphere worlds run from Y -64 to 512, while templates assume 0 to 255.
 - **Spacing:** Sparse Structures multiplies distances by 1.75 in this pack.
-- **Spells:** one provider interface. Iron's Spells 'n Spellbooks first, Spell Engine second, built-in caster as fallback.
+- **Spells:** one provider interface. Iron's Spells 'n Spellbooks first, Spell Engine second, built-in caster as fallback. Iron's Spells lets any mob cast through `IMagicEntity`. AW must stay loadable without it, so that interface cannot sit on an always-loaded NPC class.
 - **1.21.1 NeoForge comes next.** Recipes, network, capabilities and item data are kept in few classes for that move.
