@@ -112,7 +112,7 @@ public final class BuildingPlacer {
 		if (foundation > 0) {
 			foundation(level, building, box);
 		}
-		StructureRecords.Entry record = StructureRecords.of(level).add(building.id(), box, building.faction());
+		StructureRecords.Entry record = StructureRecords.of(level).add(level, building.id(), box, building.faction());
 		if (undo != null) {
 			undo.record = record;
 			undo.finish(level);

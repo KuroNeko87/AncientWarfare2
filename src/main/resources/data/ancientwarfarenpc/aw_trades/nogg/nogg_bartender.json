@@ -1,0 +1,57 @@
+{
+  "title": "Nogg Bartender",
+  "faction": "nogg",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_porkchop",
+          "count": 6
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread",
+          "count": 6
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato",
+          "count": 6
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 6000
+    }
+  ]
+}

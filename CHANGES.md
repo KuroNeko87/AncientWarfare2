@@ -24,9 +24,9 @@ The columns say whether the change is in this port yet. Its own release notes fo
 |---|---|---|
 | Empire, Sarkonid, Norska, Buffloka and Zimba are neutral at first. Standing can change with nearly every faction | `4e42aafdb` | Yes |
 | Buildings can be claimed while a few defenders are left; they flee. Weights per rank | `4e42aafdb`, `7438acadc` | Yes |
-| Defenders in the way glow for 5 minutes | `4e42aafdb` | When claiming at the flag, yes. Not when opening a chest |
-| Faction chests are protected unless the building is claimed or nobody is looking (stealing) | `4e42aafdb`, `7438acadc` | **No. Anybody can open them** |
-| Blocks of faction buildings take 100 times as long to mine | `AWCoreStatics` | **No** |
+| Defenders in the way glow for 5 minutes | `4e42aafdb` | Yes |
+| Faction chests are protected unless the building is claimed or nobody is looking (stealing) | `4e42aafdb`, `7438acadc` | Yes |
+| Blocks of faction buildings take 100 times as long to mine | `AWCoreStatics` | Yes |
 | Stealth: sneaking, invisibility and cover shorten the range at which NPCs notice | `ca9d44db5` | No |
 | Nemesis factions: killing one faction pleases its enemies | `a1aa11cd6` | No |
 | NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | No |
@@ -34,11 +34,11 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | `mob_replacement`: stand-ins for spawner creatures of missing mods | `d577bcf60` and later | Replaced by datapack rules for blocks, creatures, items, loot and spells |
 | `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
 | `faction_blacklist` for generation | `80e1c9382` | No (world generation) |
-| Demons immune to fire and lava | `d394ebc37` | No |
+| Demons immune to fire and lava | `d394ebc37` | Yes |
 | Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | No (owned NPCs) |
 | Move orders come before everything else | `c4ac27940` | No (owned NPCs) |
 | Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Loot table yes. Range is fixed at 20 blocks here |
-| Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | No (trading) |
+| Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | Yes, up to 64 times per click |
 | Every vehicle upgrade and armor value is a setting; turret jerk fixed; ram damage setting | `b85da0ade`, `d7c4c487f`, `1bfdf8c3b` | No (vehicles) |
 | Quarry fires harvest events | `9149c0f58` | No (automation) |
 | Many chest tables reworked or added | `58d2358bf`, `652d69bd1`, `a394262e7`, `38290a359`, `ca5ea8caf` | Yes, converted |
@@ -79,6 +79,19 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Loot can be personal to each player. With Lootr installed that is the default, and plain chests are handed to Lootr.
 - Traps can be switched off.
 
+**Trade and property**
+- The server alone decides about a trade. In 1.12.2 the client carried it out as well and could be ahead of the server.
+- An offer with an item that does not exist here is closed as a whole and kept in the save. Otherwise it would come cheaper than it was meant, or for nothing.
+- Old templates carry the clock of the world they were made in, which would keep a sold-out trader empty for good. A time further away than one round counts as one round, and traders of a new building start with full shelves.
+- An offer that needs a long time counts the time while nobody was near, without losing the part of a round that had passed.
+- What the player wears is not taken as payment. In 1.12.2 it was.
+- A trader stands still while serving, and says so when somebody else is being served.
+- Trade lists are datapack files, `aw_trades`. A trader can be given one by name (`trades`). Lists saved in game go to `aw_exports/trade_lists` instead of the config folder.
+- Creatures of other mods that stand in for the people of a building watch its chests as well.
+- A container that a player puts into a building later is never watched. In buildings placed before alpha 4, only containers that still hold loot are.
+- Breaking a protected wall also works out right on the client, because it is told about buildings within 96 blocks.
+- The multiplier for digging starts at 1, not 0.
+
 **NPCs**
 - 1.12.2 had one entity type per role with a faction inside, and so has this port. Factions are datapack files.
 - Casters use Iron's Spells 'n Spellbooks when it is there. Electroblob's Wizardry does not exist for 1.20.1.
@@ -103,8 +116,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Block `ancientwarfarestructure:building_marker`.
 - Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role in place of `npc_spawner`.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat`, `/aw faction`, `/awresearch list`.
-- Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`. See [docs/datapack-reference.md](docs/datapack-reference.md).
-- 569 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
+- 580 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.
 
 ### Converted data
@@ -116,6 +129,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 | Research, gated recipes | `convert_core_data.py` | Format, item names. Only recipes whose items exist |
 | Loot tables | `convert_loot_tables.py` | Item names; items of other or unported mods go through the replacement rules when rolled |
 | Factions, weapons, voices, skins | `convert_npc_data.py` | Registry files became one file per faction. Values unchanged |
+| 132 trade lists | in game, `/aw structure convert` with `faction_trade_lists.json` in `aw_exports/legacy_input` | One file per list, items renamed by the game itself. Names in lower case with underscores |
 | Block models, textures, sounds | `convert_structure_assets.py` | Same pictures, new paths. Only sounds that a template plays are included |
 | Building templates | in game, `/aw structure convert` | Blocks and creatures renamed to 1.20.1. The originals stay in the 1.12.x branch |
 | Replacement rules | `legacy_replacements.py` | New, written for this port |
@@ -123,7 +137,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Trading, dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, work sites, warehouses, mailboxes, torque, chunk loaders, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, work sites, warehouses, mailboxes, torque, chunk loaders, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -135,6 +149,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-29 | alpha 4 | M2d: trade with faction traders, the 132 trade lists of 1.12.2, guarded chests, slow digging, fireproof demons, `spawner_conquer_resistance`. The tests run in a flat world with a fixed seed |
 | 2026-12-29 | after `b5218c1f5` | Roadmap, issue register, test matrix, architecture, plans and audits; settings compared with the code again. No change to the mod |
 | 2026-12-29 | `b5218c1f5`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
 | 2026-12-29 | `5ef32e985`, alpha 2 | From the first test in game: the torch of the example farm hung on the door, its animals could step over the fence from a hay bale, and dying barbarians were silent. New: Better Combat for NPCs on the code of Bannerhost, entries for all weapons. Corrected: pace, reach and weapon effects of NPCs |

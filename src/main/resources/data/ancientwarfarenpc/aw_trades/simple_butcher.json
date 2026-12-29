@@ -1,0 +1,89 @@
+{
+  "title": "SimpleButcher",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:porkchop",
+          "count": 2
+        }
+      ],
+      "stock": 24,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:beef"
+        }
+      ],
+      "stock": 24,
+      "restock_ticks": 6003
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 8,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chicken",
+          "count": 3
+        }
+      ],
+      "stock": 24,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:rabbit",
+          "count": 2
+        }
+      ],
+      "stock": 24,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:mutton",
+          "count": 2
+        }
+      ],
+      "stock": 24,
+      "restock_ticks": 6000
+    }
+  ]
+}

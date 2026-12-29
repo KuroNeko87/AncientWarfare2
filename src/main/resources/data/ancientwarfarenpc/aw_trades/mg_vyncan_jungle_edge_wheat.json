@@ -1,0 +1,161 @@
+{
+  "title": "MG_VyncanJungleEdge_wheat",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:jungle_log",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 16
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 16
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:jungle_log",
+          "count": 12
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:furnace"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 16,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:grape_stem",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 8
+        }
+      ],
+      "stock": 12,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:wheat",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potato",
+          "count": 9
+        }
+      ],
+      "stock": 9,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 24
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bucket"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 10
+        }
+      ],
+      "stock": 15,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 7
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarestructure:loot_basket"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:hay_block",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:gold_nugget"
+        }
+      ],
+      "stock": 12,
+      "restock_ticks": 168000
+    }
+  ]
+}

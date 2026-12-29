@@ -1,0 +1,105 @@
+{
+  "title": "Bar drinks",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "harvestcraft:rootbeerfloatitem"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "rustic:fluid_bottle",
+          "nbt": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.75f}}}"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "harvestcraft:gingersodaitem"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "rustic:fluid_bottle",
+          "nbt": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.75f}}}"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 8,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "rustic:fluid_bottle",
+          "nbt": "{Fluid:{Amount:1000,FluidName:\"mead\",Tag:{Quality:0.75f}}}"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "rustic:fluid_bottle",
+          "nbt": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.75f}}}"
+        }
+      ],
+      "stock": 30,
+      "restock_ticks": 6000
+    }
+  ]
+}

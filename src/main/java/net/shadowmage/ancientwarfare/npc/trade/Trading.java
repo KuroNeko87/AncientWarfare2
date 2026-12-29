@@ -1,0 +1,132 @@
+package net.shadowmage.ancientwarfare.npc.trade;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.faction.Factions;
+import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
+
+/** The trade itself. Runs on the server only; clients just ask for the number of an offer. */
+public final class Trading {
+	/** A click with shift trades until something runs out, but no more often than this: some offers never run out. */
+	public static final int AT_ONCE = 64;
+
+	private Trading() {}
+
+	/** The same item with the same settings. Wear does not matter, as in 1.12.2. */
+	public static boolean same(ItemStack a, ItemStack b) {
+		return a.is(b.getItem()) && Objects.equals(settings(a), settings(b));
+	}
+
+	private static CompoundTag settings(ItemStack stack) {
+		CompoundTag tag = stack.getTag();
+		if (tag != null && stack.isDamageableItem() && tag.contains(ItemStack.TAG_DAMAGE)) {
+			tag = tag.copy();
+			tag.remove(ItemStack.TAG_DAMAGE);
+		}
+		return tag == null || tag.isEmpty() ? null : tag;
+	}
+
+	/** Backpack, hotbar and off hand. Not what the player wears: nobody means to sell the armor off his back. */
+	private static List<ItemStack> purse(Inventory inventory) {
+		return Stream.concat(inventory.items.stream(), inventory.offhand.stream()).toList();
+	}
+
+	public static int count(Player player, ItemStack wanted) {
+		return purse(player.getInventory()).stream().filter(s -> !s.isEmpty() && same(s, wanted)).mapToInt(ItemStack::getCount).sum();
+	}
+
+	/** The price with equal items added up, so that three and three of a thing are six. */
+	private static List<ItemStack> total(List<ItemStack> price) {
+		List<ItemStack> out = new ArrayList<>();
+		for (ItemStack stack : price) {
+			if (!stack.isEmpty()) {
+				out.stream().filter(s -> same(s, stack)).findFirst().ifPresentOrElse(s -> s.grow(stack.getCount()), () -> out.add(stack.copy()));
+			}
+		}
+		return out;
+	}
+
+	public static boolean canPay(Player player, Offer offer) {
+		return total(offer.price()).stream().allMatch(s -> count(player, s) >= s.getCount());
+	}
+
+	/** @return how many times the offer was carried out */
+	public static int trade(ServerPlayer player, FactionNpc trader, int index, boolean repeat) {
+		List<Offer> offers = trader.offers().list();
+		if (index < 0 || index >= offers.size() || !offers.get(index).usable() || offers.get(index).blank() || !player.isAlive() || player.isSpectator()) {
+			return 0;
+		}
+		Offer offer = offers.get(index);
+		long now = trader.level().getGameTime();
+		int done = 0;
+		while (done < (repeat ? AT_ONCE : 1)) {
+			offer.restock(now);
+			if (offer.stock() <= 0 || !canPay(player, offer)) {
+				break;
+			}
+			total(offer.price()).forEach(s -> take(player.getInventory(), s));
+			offer.sold(now);
+			offer.goods().stream().filter(s -> !s.isEmpty()).forEach(s -> give(player, s.copy()));
+			Standings.of(player.server).change(player.getUUID(), trader.faction(), Factions.get(trader.faction()).tradeChange());
+			done++;
+		}
+		if (done > 0) {
+			player.inventoryMenu.broadcastChanges();
+			trader.level().playSound(null, trader, AWStructureRegistries.COIN_STACK_INTERACT.get(), SoundSource.NEUTRAL, 0.6F, 1.0F);
+		}
+		return done;
+	}
+
+	private static void take(Inventory inventory, ItemStack wanted) {
+		int left = wanted.getCount();
+		for (ItemStack stack : purse(inventory)) {
+			if (left > 0 && !stack.isEmpty() && same(stack, wanted)) {
+				int part = Math.min(left, stack.getCount());
+				stack.shrink(part);
+				left -= part;
+			}
+		}
+		if (left > 0) {
+			throw new IllegalStateException("the price was counted before and is gone"); // cannot happen: nothing runs in between
+		}
+		inventory.setChanged();
+	}
+
+	private static void give(ServerPlayer player, ItemStack goods) {
+		Item item = goods.getItem();
+		int count = goods.getCount();
+		while (!goods.isEmpty()) { // the count in an offer may be more than one stack of the item
+			ItemStack part = goods.split(goods.getMaxStackSize());
+			boolean creative = player.getAbilities().instabuild;
+			player.getAbilities().instabuild = false; // in creative mode vanilla makes what does not fit disappear
+			try {
+				player.getInventory().add(part);
+			}
+			finally {
+				player.getAbilities().instabuild = creative;
+			}
+			if (!part.isEmpty()) {
+				player.drop(part, false);
+			}
+		}
+		player.awardStat(net.minecraft.stats.Stats.ITEM_PICKED_UP.get(item), count);
+	}
+
+	/** For screens: the items of one side without the gaps. */
+	public static List<ItemStack> shown(List<ItemStack> side) {
+		return Collections.unmodifiableList(side.stream().filter(s -> !s.isEmpty()).toList());
+	}
+}

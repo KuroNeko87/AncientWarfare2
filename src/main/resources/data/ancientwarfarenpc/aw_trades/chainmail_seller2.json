@@ -1,0 +1,73 @@
+{
+  "title": "ChainmailSeller2",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chainmail_helmet",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chainmail_chestplate",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chainmail_leggings",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chainmail_boots",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    }
+  ]
+}

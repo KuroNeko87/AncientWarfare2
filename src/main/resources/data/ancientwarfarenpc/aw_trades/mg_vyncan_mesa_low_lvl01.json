@@ -1,0 +1,165 @@
+{
+  "title": "MG_VyncanMesa_LowLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:red_sand",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 4
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato"
+        }
+      ],
+      "stock": 5,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:green_dye",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:fishing_rod",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:orange_terracotta",
+          "count": 12
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:dirt",
+          "count": 4
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:wheat",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potato"
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cod",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cod",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cod",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:potato",
+          "count": 4
+        },
+        {
+          "item": "minecraft:wheat",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bucket"
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 168000
+    }
+  ]
+}

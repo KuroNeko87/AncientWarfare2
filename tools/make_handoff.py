@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Packs a dated handoff: documents, source, history, jar, checksums. Nothing in it is ever overwritten later.
 
-usage: make_handoff.py <folder to write into> <milestone ID> <built jar> <summary.md of the test run> [private file ...]
+usage: make_handoff.py <folder to write into> <milestone ID> <built jar> [private file ...]
 
 Run in a clean checkout, after pushing. Files above 24 MB are cut into numbered parts with a script that puts them together.
 """
 import datetime, hashlib, pathlib, re, shutil, subprocess, sys, zipfile
 
 LIMIT = 24 * 1024 * 1024
-out_root, milestone, jar, summary, *private = sys.argv[1:]
+out_root, milestone, jar, *private = sys.argv[1:]
 root = pathlib.Path(__file__).resolve().parent.parent
 git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, check=True).stdout.strip()
 sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -42,7 +42,8 @@ if subprocess.run(["git", "-C", str(tmp / "restored"), "rev-parse", "HEAD"], cap
 add(tmp / "h.bundle", f"history-{head[:9]}.bundle")
 shutil.rmtree(tmp)
 add(jar, pathlib.Path(jar).name)
-shutil.copy(summary, d / "TEST-SUMMARY.md")
+# Never a text of its own: the first one had numbers nobody had measured.
+shutil.copy(root / "docs/TEST_MATRIX.md", d / "TEST-SUMMARY.md")
 for p in private: (d / "private").mkdir(exist_ok=True); shutil.copy(p, d / "private" / pathlib.Path(p).name)
 
 rebuild = "\n".join(f'  @{{ Name = "{n}"; Parts = {c}; Sha256 = "{h}" }}' for n, (c, h) in split.items())
@@ -80,7 +81,7 @@ version = re.search(r"mod_version=(\S+)", (root / "gradle.properties").read_text
 2. To play: put `{pathlib.Path(jar).name}` into the `mods` folder and remove older versions of it.
 3. To read: `documents.zip`, beginning with `PORT_STATUS.md` and `docs/INDEX.md`. The example datapacks are in there too.
 4. To go on developing: `source-{head[:9]}.zip` is the source as committed. With history: `git clone -b {branch} history-{head[:9]}.bundle AncientWarfare2`. Then read the files in `private`, which are not in the source.
-5. `TEST-SUMMARY.md` says what was tested on this build and what was not; `MANIFEST.md` what exactly this is.
+5. `TEST-SUMMARY.md` is the test matrix: what was tested, on which commit, and what was not; `MANIFEST.md` what exactly this is.
 
 This folder is never changed. A newer state comes as a new folder beside it.
 ''', "utf-8", newline="\n")

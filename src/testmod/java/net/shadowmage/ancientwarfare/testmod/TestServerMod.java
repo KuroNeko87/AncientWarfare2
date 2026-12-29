@@ -44,7 +44,9 @@ import net.shadowmage.ancientwarfare.gametest.CombatGameTests;
 import net.shadowmage.ancientwarfare.gametest.ConstructionGameTests;
 import net.shadowmage.ancientwarfare.gametest.EncounterGameTests;
 import net.shadowmage.ancientwarfare.gametest.GateGameTests;
+import net.shadowmage.ancientwarfare.gametest.PropertyGameTests;
 import net.shadowmage.ancientwarfare.gametest.ResearchGameTests;
+import net.shadowmage.ancientwarfare.gametest.TradeGameTests;
 
 import java.util.ArrayList;
 
@@ -57,7 +59,7 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, ResearchGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, PropertyGameTests.class, ResearchGameTests.class, TradeGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
 		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> {

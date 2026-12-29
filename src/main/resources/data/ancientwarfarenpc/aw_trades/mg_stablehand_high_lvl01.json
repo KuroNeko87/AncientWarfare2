@@ -1,0 +1,182 @@
+{
+  "title": "MG_Stablehand_HighLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:apple",
+          "count": 4
+        }
+      ],
+      "stock": 14,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 6,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 16
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 6,
+          "nbt": "{metal:\"silver\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chicken_spawn_egg",
+          "nbt": "{EntityTag:{id:\"minecraft:chicken\"}}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:lead"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:saddle"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 32,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:horse_spawn_egg",
+          "nbt": "{EntityTag:{id:\"minecraft:horse\"}}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    }
+  ]
+}

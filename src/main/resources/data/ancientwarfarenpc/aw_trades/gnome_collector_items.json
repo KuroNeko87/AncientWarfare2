@@ -1,0 +1,82 @@
+{
+  "title": "Gnome Collector Items",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:compass"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cookie",
+          "count": 7
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:clock"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cookie",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:shears",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:flint_and_steel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cookie"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 6000
+    }
+  ]
+}

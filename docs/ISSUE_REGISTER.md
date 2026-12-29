@@ -16,7 +16,10 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2C-06 | low | open | NPCs with a cleaver reach half a block further than in 1.12.2; with sickle, scythe and pitchfork it is as recorded | R0 | |
 | BUG-M2C-07 | low | open | The giant club's head points up when a slam with Better Combat ends, for players too. The old item model is held that way | R0 | |
 | BUG-M2C-08 | low | open | With bendy-lib, held items of NPCs may not follow a bent elbow. Not seen yet, bendy-lib is not in the reference pack | R0 | |
-| BUG-M2B-05 | medium | open | A spawner that has not been used adds the resistance of its creatures when a building is taken. In 1.12.2 it adds a fixed value of its own (`spawner_conquer_resistance`) | M2d | |
+| BUG-M2B-05 | low | fixed | The weight of an unused spawner when a building is taken was fixed at 1; the setting `spawner_conquer_resistance` was missing. (An earlier text here said it added the weight of its creatures. It never did.) | alpha 4 | `unusedSpawnersHaveTheirOwnWeight` |
+| BUG-M2D-01 | high | fixed before release | The converter took missing items out of offers one by one, so a price could lose half of what it asked | alpha 4 | `buildingsBringTheirOffers`, `tradersKeepTheirStockAndLostItemsStayClosed` |
+| BUG-M2D-02 | medium | fixed | Test setup: the test server made a new random world each time, and a test could stand beside lava. `shieldsStopBlows` failed once that way | alpha 4 | Flat world, fixed seed; T-01 |
+| BUG-M2D-03 | high | fixed | Handoff M2c: `TEST-SUMMARY.md` had numbers nobody had measured. Only that file; the documents were right. Corrected in `LATEST.md` | after `ca6c232a9` | The summary is now a copy of the test matrix |
 
 ## Environment, not this mod
 

@@ -9,13 +9,13 @@ core,04_tweaks,npc_dialogue,true,,,pending,M5,
 core,04_tweaks,nemesis_factions,true,,,pending,M5,
 core,04_tweaks,show_small_nemesis_rep_changes,false,,,pending,M5,
 core,04_tweaks,show_large_nemesis_rep_changes,true,,,pending,M5,
-core,04_tweaks,allow_stealing,true,,,pending,M2d,
-core,04_tweaks,loot_chest_protection,true,,,pending,M2d,
+core,04_tweaks,allow_stealing,true,ancientwarfare-structure-server.toml,property.allow_stealing,ported,M2d,
+core,04_tweaks,loot_chest_protection,true,ancientwarfare-structure-server.toml,property.loot_chest_protection,ported,M2d,
 core,04_tweaks,spawners_require_line_of_sight,true,data/<ns>/aw_encounters,activation.line_of_sight,inactive in 1.12.2,M2b,commented out in the baseline; each encounter can ask for it
-core,04_tweaks,demons_immune_to_fire,true,,,pending,M2d,
+core,04_tweaks,demons_immune_to_fire,true,ancientwarfare-npc-server.toml,npcs.demons_immune_to_fire,ported,M2d,
 core,04_tweaks,combat_NPCs_require_food,true,,,pending,M3b,
-core,04_tweaks,block_protection,true,,,pending,M2d,
-core,04_tweaks,block_protection_multiplier,100.0f,,,pending,M2d,
+core,04_tweaks,block_protection,true,ancientwarfare-structure-server.toml,property.block_protection,ported,M2d,
+core,04_tweaks,block_protection_multiplier,100.0f,ancientwarfare-structure-server.toml,property.block_protection_multiplier,ported,M2d,
 core,04_tweaks,invisibility_follow_range_penalty,0.1f,,,pending,M5,
 core,04_tweaks,sneaking_follow_range_penalty,0.5f,,,pending,M5,
 core,04_tweaks,obscured_follow_range_penalty,0.75f,,,pending,M5,
@@ -24,7 +24,7 @@ core,04_tweaks,floating_islands,false,,,inactive in 1.12.2,M6a,commented out in 
 core,04_tweaks,battering_ram_base_damage,5,,,pending,M7,
 core,04_tweaks,conquer_threshold,5,ancientwarfare-structure-server.toml,conquest.threshold,ported,M2b,found done on 2026-12-29
 core,04_tweaks,normal_conquer_resistance,1,ancientwarfare-structure-server.toml,conquest.normal,ported,M2b,found done on 2026-12-29
-core,04_tweaks,spawner_conquer_resistance,1,,,pending,M2d,
+core,04_tweaks,spawner_conquer_resistance,1,ancientwarfare-structure-server.toml,conquest.spawner,ported,M2d,
 core,04_tweaks,elite_conquer_resistance,2,ancientwarfare-structure-server.toml,conquest.elite,ported,M2b,found done on 2026-12-29
 core,04_tweaks,boss_conquer_resistance,5,ancientwarfare-structure-server.toml,conquest.boss,ported,M2b,found done on 2026-12-29
 core,04_tweaks,vehicle_upgrade_pitch_extension,3,,,pending,M7,
@@ -43,7 +43,7 @@ core,04_tweaks,vehicle_armor_obsidian_explosive_defense,7.0f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_general_defense,2.5f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_fire_defense,7.0f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_explosive_defense,2.5f,,,pending,M7,
-core,04_tweaks,highlight_duration,6000,,,pending,M2d,
+core,04_tweaks,highlight_duration,6000,ancientwarfare-structure-server.toml,conquest.highlight_duration,ported,M2d,
 core,04_tweaks,nemesis_rep_change,1,,,pending,M5,
 core,04_tweaks,mod_distance_from_spawn,defaultModDistanceFromSpawnArray,,,pending,M6a,
 core,04_tweaks,mob_replacement,defaultMobReplacementArray,data/<ns>/aw_replacements,ancientwarfare-compat-server.toml: replacements.overrides,replaced,M2,now replacement rules

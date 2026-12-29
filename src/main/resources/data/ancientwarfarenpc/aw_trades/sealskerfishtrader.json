@@ -1,0 +1,52 @@
+{
+  "title": "sealskerfishtrader",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:apple",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cod",
+          "count": 20
+        }
+      ],
+      "stock": 20,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cod",
+          "count": 20
+        }
+      ],
+      "stock": 20,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cod",
+          "count": 20
+        }
+      ],
+      "stock": 20,
+      "restock_ticks": 6000
+    }
+  ]
+}

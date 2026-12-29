@@ -1,0 +1,154 @@
+package net.shadowmage.ancientwarfare.npc.trade;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+
+import javax.annotation.Nullable;
+import java.util.List;
+
+/**
+ * What a trader gives for what, how often, and how fast it comes back. Saved in the words of 1.12.2.
+ * An offer with an item that does not exist here cannot be used, but is kept as it is: with half its price gone it would be a gift.
+ */
+public final class Offer {
+	/** Fields on each side, three by three. */
+	public static final int SLOTS = 9;
+	/** The most a trader can hold of one offer. */
+	public static final int MOST = 1_000_000;
+
+	private final NonNullList<ItemStack> price = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+	private final NonNullList<ItemStack> goods = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+	private int stock = 1;
+	private int most = 1;
+	private int restockTicks = 6000;
+	private long restockAt;
+	@Nullable
+	private CompoundTag unusable;
+
+	public static Offer read(CompoundTag tag) {
+		Offer offer = new Offer();
+		offer.most = Mth.clamp(tag.getInt("maxAvailable"), 0, MOST);
+		offer.stock = Mth.clamp(tag.getInt("currentAvailable"), 0, MOST);
+		offer.restockTicks = Math.max(-1, tag.getInt("refillFrequency"));
+		offer.restockAt = tag.getLong("refillTime");
+		if (!read(tag.getList("inputItems", Tag.TAG_COMPOUND), offer.price) || !read(tag.getList("outputItems", Tag.TAG_COMPOUND), offer.goods)) {
+			offer.unusable = tag.copy();
+		}
+		return offer;
+	}
+
+	private static boolean read(ListTag list, List<ItemStack> side) {
+		for (Tag t : list) {
+			ItemStack stack = ItemStack.of((CompoundTag) t);
+			int slot = ((CompoundTag) t).getInt("slot");
+			if (slot < 0 || slot >= SLOTS || !side.get(slot).isEmpty()) {
+				slot = side.indexOf(ItemStack.EMPTY);
+			}
+			if (stack.isEmpty() || slot < 0) {
+				return false;
+			}
+			side.set(slot, stack);
+		}
+		return true;
+	}
+
+	public CompoundTag save() {
+		if (unusable != null) {
+			return unusable.copy();
+		}
+		CompoundTag tag = new CompoundTag();
+		tag.putInt("maxAvailable", most);
+		tag.putInt("currentAvailable", stock);
+		tag.putInt("refillFrequency", restockTicks);
+		tag.putLong("refillTime", restockAt);
+		tag.put("inputItems", save(price));
+		tag.put("outputItems", save(goods));
+		return tag;
+	}
+
+	private static ListTag save(List<ItemStack> side) {
+		ListTag list = new ListTag();
+		for (int i = 0; i < side.size(); i++) {
+			if (!side.get(i).isEmpty()) {
+				CompoundTag t = side.get(i).save(new CompoundTag());
+				t.putInt("slot", i);
+				list.add(t);
+			}
+		}
+		return list;
+	}
+
+	public boolean usable() {
+		return unusable == null;
+	}
+
+	public boolean blank() {
+		return usable() && price.stream().allMatch(ItemStack::isEmpty) && goods.stream().allMatch(ItemStack::isEmpty);
+	}
+
+	/** May be changed by the editor. Never null, but with empty places. */
+	public List<ItemStack> price() {
+		return price;
+	}
+
+	public List<ItemStack> goods() {
+		return goods;
+	}
+
+	public int stock() {
+		return stock;
+	}
+
+	public int most() {
+		return most;
+	}
+
+	public int restockTicks() {
+		return restockTicks;
+	}
+
+	public long restockAt() {
+		return restockAt;
+	}
+
+	public void setMost(int value) {
+		most = Mth.clamp(value, 0, MOST);
+		stock = most;
+	}
+
+	/** @param ticks until one more is there; 0: never runs out, -1: never comes back */
+	public void setRestockTicks(int ticks) {
+		restockTicks = Math.max(-1, ticks);
+		restockAt = 0L;
+	}
+
+	/** @return whether there is more in stock than before */
+	public boolean restock(long now) {
+		int before = stock;
+		if (restockTicks == 0) {
+			stock = most;
+		} else if (restockTicks > 0 && stock < most) {
+			// A time further away than one round comes from another world: old templates carry the clock of the world they were made in.
+			if (restockAt <= 0L || restockAt > now + restockTicks) {
+				restockAt = now + restockTicks;
+			}
+			if (restockAt <= now) {
+				long rounds = 1L + (now - restockAt) / restockTicks;
+				stock = (int) Math.min(most, stock + rounds);
+				restockAt += rounds * restockTicks;
+			}
+		}
+		return stock != before;
+	}
+
+	void sold(long now) {
+		if (restockTicks != 0) {
+			stock--;
+			restockAt = now + restockTicks;
+		}
+	}
+}

@@ -1,0 +1,260 @@
+{
+  "title": "MG_MidLvl_TaigaBuyer01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "rustic:ironberries",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:brown_mushroom",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:red_mushroom",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:log",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"gold\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "nbt": "{metal:\"gold\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:spruce_log",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:mossy_cobblestone",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:granite",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 6,
+          "nbt": "{metal:\"gold\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:coarse_dirt",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 6,
+          "nbt": "{metal:\"gold\"}"
+        },
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:andesite",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 9,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 9,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 100,
+      "restock_ticks": 6000
+    }
+  ]
+}

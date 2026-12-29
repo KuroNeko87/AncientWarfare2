@@ -6,14 +6,16 @@ IDs are never reused. State: open, active, done, dropped.
 
 | ID | Milestone | State | Item |
 |---|---|---|---|
-| W-001 | M2d | open | Trading with faction traders: screen, stock, refill, standing |
-| W-002 | M2d | open | Trade lists as datapack files; the lists recorded in old templates keep working |
-| W-003 | M2d | open | Changing a trader's offers in creative mode |
-| W-004 | M2d | open | Faction loot chests are shut until the building is taken or nobody looks |
-| W-005 | M2d | open | Witnesses and defenders in the way glow |
-| W-006 | M2d | open | Blocks of faction buildings take longer to mine |
-| W-007 | M2d | open | Demons do not burn |
-| W-008 | M2d | open | Recount the templates that only lack trading |
+| W-001 | M2d | done | Trading with faction traders: screen, stock, refill, standing |
+| W-002 | M2d | done | Trade lists as datapack files; the lists recorded in old templates keep working |
+| W-003 | M2d | done | Changing a trader's offers in creative mode |
+| W-004 | M2d | done | Faction loot chests are shut until the building is taken or nobody looks |
+| W-005 | M2d | done | Witnesses and defenders in the way glow |
+| W-006 | M2d | done | Blocks of faction buildings take longer to mine |
+| W-007 | M2d | done | Demons do not burn |
+| W-008 | M2d | done | Recount the templates that only lack trading |
+| W-094 | M3a | open | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
+| W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
 | W-010 | M2e | open | Undo for buildings placed over time, also after a restart |
 | W-011 | M2e | open | Settings screens for spawner, loot chest, sound block and gate |
 | W-012 | M2e | open | Statues |

@@ -16,6 +16,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.npc.trade.TradeLists;
 
 @Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID)
 public final class NpcEvents {
@@ -24,11 +25,13 @@ public final class NpcEvents {
 	@SubscribeEvent
 	public static void addReloadListeners(AddReloadListenerEvent event) {
 		event.addListener(new Factions(event.getConditionContext()));
+		event.addListener(new TradeLists(event.getConditionContext()));
 	}
 
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event) {
 		Factions.clear();
+		TradeLists.clear();
 	}
 
 	private static RequiredArgumentBuilder<CommandSourceStack, String> faction() {

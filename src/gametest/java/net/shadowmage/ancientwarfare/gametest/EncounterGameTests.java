@@ -81,13 +81,13 @@ public class EncounterGameTests {
 	private static final String EMPTY = "gametest/wide";
 	private static final BlockPos MID = new BlockPos(4, 1, 4);
 
-	private static void check(boolean ok, String message) {
+	static void check(boolean ok, String message) {
 		if (!ok) {
 			throw new net.minecraft.gametest.framework.GameTestAssertException(message);
 		}
 	}
 
-	private static CompoundTag snbt(String text) {
+	static CompoundTag snbt(String text) {
 		try {
 			return TagParser.parseTag(text);
 		}
@@ -97,7 +97,7 @@ public class EncounterGameTests {
 	}
 
 	/** A real player in survival mode, standing in the test area. */
-	private static ServerPlayer player(GameTestHelper h, BlockPos at) {
+	static ServerPlayer player(GameTestHelper h, BlockPos at) {
 		ServerPlayer player = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "t" + h.getLevel().random.nextInt(1_000_000)));
 		Connection connection = new Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
@@ -120,7 +120,7 @@ public class EncounterGameTests {
 		player.server.getPlayerList().remove(player);
 	}
 
-	private static String settings(String entity, int min, int max, int total, String more, String custom) {
+	static String settings(String entity, int min, int max, int total, String more, String custom) {
 		return "{playerRange:4,minDelay:10,maxDelay:10,spawnDelay:10,transparent:1b" + more + ",spawnGroups:[{groupWeight:1,settingsList:[{entityId:\"" + entity + "\",minToSpawn:" + min
 				+ ",maxToSpawn:" + max + ",remainingSpawnCount:" + total + ",customTag:{" + custom + "}}]}]}";
 	}
@@ -319,7 +319,7 @@ public class EncounterGameTests {
 
 	// ---- loot
 
-	private static void use(GameTestHelper h, ServerPlayer player, BlockPos at) {
+	static void use(GameTestHelper h, ServerPlayer player, BlockPos at) {
 		BlockPos pos = h.absolutePos(at);
 		h.getLevel().getBlockState(pos).use(h.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
 	}
@@ -420,7 +420,7 @@ public class EncounterGameTests {
 		h.succeed();
 	}
 
-	private static BuildingDefinition building(String faction) {
+	static BuildingDefinition building(String faction) {
 		return BuildingDefinition.fromJson(new ResourceLocation("awtest:test"), JsonParser.parseString("{\"entrance\":{\"pos\":[0,0,0],\"facing\":\"south\"},\"faction\":\"" + faction + "\"}").getAsJsonObject());
 	}
 
@@ -678,7 +678,7 @@ public class EncounterGameTests {
 			npc[0].setTarget(h.getTick() % each > 10 ? player : null); // a shield needs a moment to work
 			player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc[0].getEyePosition());
 			player.doTick();
-			check(player.getHealth() >= player.getMaxHealth(), arms[turn] + " went through the shield in tick " + h.getTick() % each + ", " + player.getLastDamageSource() + ", blocking " + player.isBlocking());
+			check(player.getHealth() >= player.getMaxHealth(), arms[turn] + " went through the shield in tick " + h.getTick() % each + ", " + player.getLastDamageSource() + ", blocking " + player.isBlocking() + " at " + h.relativePos(player.blockPosition()).toShortString() + " in " + player.getFeetBlockState());
 			int wear = player.getOffhandItem().getDamageValue();
 			if (wear > state[1]) {
 				state[1] = wear;

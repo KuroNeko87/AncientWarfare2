@@ -1,0 +1,163 @@
+{
+  "title": "MG_Buffloka_LowLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato",
+          "count": 2
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:carrot",
+          "count": 2
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:poppy",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potato"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:wildberries",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:torch",
+          "count": 4
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:dandelion",
+          "count": 6
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:crafting_table"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:chicken",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        },
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 720000
+    }
+  ]
+}

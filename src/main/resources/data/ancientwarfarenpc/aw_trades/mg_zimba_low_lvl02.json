@@ -1,0 +1,163 @@
+{
+  "title": "MG_Zimba_LowLvl02",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 12
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:chicken",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:acacia_log",
+          "count": 3
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:dandelion",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 8
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:dirt",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:tomato_seeds",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:crafting_table"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:carrot"
+        },
+        {
+          "item": "minecraft:potato"
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 720000
+    }
+  ]
+}

@@ -83,7 +83,8 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | 44 factions, 15 roles, equipment, skins, voices, standings | Ported, tested | Datapack files. `archerShootsAndPriestHeals`, `enemiesFightAndFriendsDoNot`, client pictures |
 | Better Combat (new) | Ported, tested | Code of Bannerhost. `CombatGameTests` with and without it, and pictures of an NPC next to a player doing the same swing | With bendy-lib, held items may not follow bent elbows |
 | Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
-| Trading, bard songs, siege engines, dialogue | Not started | Trade lists are kept in the data |
+| Trading with faction traders, 132 trade lists, changing offers in creative mode | Ported, tested | `TradeGameTests`, client run with the mouse. Two real clients at one trader: not tested | Lists are datapack files |
+| Bard songs, siege engines, dialogue | Not started | |
 | Player-owned NPCs, workers, orders, town hall | Not started | |
 
 ## Behaviour this fork added (since upstream `446b7db2c`)
@@ -96,8 +97,8 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Five factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Standings ported as data; the rest of the behaviour is not compared yet |
 | Nemesis factions | `AWCoreStatics`, `NpcFaction` | Not started |
 | Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Not started |
-| Protected faction chests, stealing when unwatched, highlighted witnesses | `ConquerHelper`, `EventHandler` | Not started: **faction chests are open to everybody** |
-| Slow mining in faction buildings (`block_protection`) | `AWCoreStatics`, `EventHandler` | Not started |
+| Protected faction chests, stealing when unwatched, highlighted witnesses | `ConquerHelper`, `EventHandler` | Ported, tested: `PropertyGameTests` |
+| Slow mining in faction buildings (`block_protection`) | `AWCoreStatics`, `EventHandler` | Ported, tested: `PropertyGameTests`, client run |
 | `mob_replacement` for missing creatures | `AWCoreStatics`, `SpawnerSettings` | Replaced by the datapack rules |
 | Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
 | Faction blacklist for generation | `WorldGenStructureManager` | Not started |

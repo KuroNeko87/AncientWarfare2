@@ -114,19 +114,24 @@ public final class PackWriter {
 					building.lootTable(), building.worldgen()).toJson()) + "\n");
 			files++;
 		}
+		meta(pack, "Buildings: " + id.getNamespace());
+		return files;
+	}
+
+	/** Makes the folder a datapack, unless it is one already. */
+	public static void meta(Path pack, String description) throws IOException {
 		Path meta = pack.resolve("pack.mcmeta");
 		if (!Files.exists(meta)) {
 			JsonObject inner = new JsonObject();
 			inner.addProperty("pack_format", SharedConstants.getCurrentVersion().getPackVersion(PackType.SERVER_DATA));
-			inner.addProperty("description", "Buildings: " + id.getNamespace());
+			inner.addProperty("description", description);
 			JsonObject outer = new JsonObject();
 			outer.add("pack", inner);
 			text(meta, GSON.toJson(outer) + "\n");
 		}
-		return files;
 	}
 
-	private static void text(Path file, String text) throws IOException {
+	public static void text(Path file, String text) throws IOException {
 		Files.createDirectories(file.getParent());
 		Path temp = file.resolveSibling(file.getFileName() + ".tmp");
 		Files.writeString(temp, text, StandardCharsets.UTF_8);

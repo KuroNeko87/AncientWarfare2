@@ -515,6 +515,16 @@ quark:* = | flint |
 silentgems:* = @valuable amethyst_shard | amethyst_shard |
 charm:charged_emerald = | emerald |
 primitivemobs:goblin_mace = | stone_axe |
+minecraftfuture:campfire = | campfire |
+minecraftfuture:flowerblue = | cornflower |
+minecraftfuture:flowerwhite = | lily_of_the_valley |
+minecraftfuture:brick_wall = | brick_wall |
+minecraftfuture:stone_brick_wall = | stone_brick_wall |
+pirates:compass = | compass |
+charm:bound_compass = | compass |
+charm:gold_lantern = | lantern |
+traverse:fir_planks = | spruce_planks |
+solcarrot:food_book = | book |
 """
 
 LOOT = """

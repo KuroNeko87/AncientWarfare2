@@ -1,0 +1,141 @@
+{
+  "title": "PotionSeller",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:night_vision\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 15,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:invisibility\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 5,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:leaping\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:fire_resistance\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:swiftness\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 4,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:water_breathing\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 6,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:healing\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 7,
+          "nbt": "{metal:\"gold\"}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:potion",
+          "nbt": "{Potion:\"minecraft:regeneration\"}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    }
+  ]
+}

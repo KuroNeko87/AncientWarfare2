@@ -28,7 +28,7 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** Converts every .aws file in aw_exports/legacy_input into one datapack and writes a report of all that did not carry over. */
+/** Converts every .aws file in aw_exports/legacy_input, and the trade lists if they lie there, into one datapack and writes a report of all that did not carry over. */
 public final class BulkConverter {
 	private static final AtomicBoolean RUNNING = new AtomicBoolean();
 
@@ -77,7 +77,8 @@ public final class BulkConverter {
 		try (Stream<Path> walk = Files.walk(input())) {
 			files = walk.filter(p -> p.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".aws")).sorted().toList();
 		}
-		if (files.isEmpty()) {
+		int lists = Files.exists(input().resolve(LegacyTrades.FILE)) ? LegacyTrades.convert(input().resolve(LegacyTrades.FILE), BuildingExporter.root().resolve(namespace), namespace, server.getFixerUpper(), overwrite) : 0;
+		if (files.isEmpty() && lists == 0) {
 			throw new IOException("put .aws files into " + BuildingExporter.root().getFileName() + "/legacy_input first");
 		}
 		Path pack = BuildingExporter.root().resolve(namespace);
@@ -140,6 +141,7 @@ public final class BulkConverter {
 		Files.writeString(reports.resolve("convert-" + namespace + "-waiting.txt"),
 				waiting.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).map(e -> e.getValue() + "\t" + e.getKey())
 						.collect(Collectors.joining("\n", "Ancient Warfare content the port does not have yet, by number of uses\n", "\n")), StandardCharsets.UTF_8);
+		AncientWarfareCore.LOG.info("Converted {} templates and {} trade lists", converted, lists);
 		return new Summary(converted, failed, withNotes, BuildingExporter.root().getFileName() + "/reports/" + csv.getFileName());
 	}
 

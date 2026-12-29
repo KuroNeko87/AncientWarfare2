@@ -11,10 +11,12 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -34,6 +36,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
@@ -60,7 +63,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
@@ -71,10 +76,14 @@ import net.shadowmage.ancientwarfare.npc.faction.Faction;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.npc.faction.NpcTraits;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.npc.trade.Offers;
+import net.shadowmage.ancientwarfare.npc.trade.TradeLists;
+import net.shadowmage.ancientwarfare.npc.trade.TradeMenu;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 import net.shadowmage.ancientwarfare.structure.encounter.SpellCasting;
 
 import javax.annotation.Nullable;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,7 +96,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	private static final EntityDataAccessor<Float> THINNESS = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<CompoundTag> SKIN = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.COMPOUND_TAG);
 	/** Of 1.12.2 NPCs, for later: nothing reads these yet, but they must not get lost. */
-	private static final List<String> KEPT = List.of("tradeList", "tuneData", "npcAIOrders", "spells");
+	private static final List<String> KEPT = List.of("tuneData", "npcAIOrders", "spells");
 	private static final double BASE_HEIGHT = 1.8D;
 
 	private final NpcRole role;
@@ -98,6 +107,14 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	private final Map<UUID, Long> revenge = new HashMap<>();
 	private final CompoundTag kept = new CompoundTag();
 	private boolean customEquipment;
+	private Offers offers = new Offers();
+	/** A list from a datapack this trader is still to get. */
+	@Nullable
+	private ResourceLocation tradeList;
+	/** Saved without a single offer: such traders go away, as in 1.12.2. */
+	private boolean nothingToSell;
+	@Nullable
+	private Player customer;
 	private boolean mountGiven;
 	private int mountSearch;
 	private int mountTries = 5;
@@ -132,7 +149,12 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(0, new OpenDoorGoal(this, true));
 		switch (role.way) {
-			case NONE -> goalSelector.addGoal(1, new PanicGoal(this, 1.25D));
+			case NONE -> {
+				goalSelector.addGoal(1, new PanicGoal(this, 1.25D));
+				if (role == NpcRole.TRADER) {
+					goalSelector.addGoal(2, new Serve(this));
+				}
+			}
 			case MELEE -> goalSelector.addGoal(3, new Melee(this));
 			case BOW -> goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0D, 20, 60, 20.0F));
 			case POTIONS -> {
@@ -299,6 +321,89 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		}
 	}
 
+	// ---- trading
+
+	public Offers offers() {
+		return offers;
+	}
+
+	public void setOffers(Offers offers) {
+		this.offers = offers;
+		tradeList = null;
+	}
+
+	@Nullable
+	public Player customer() {
+		return customer;
+	}
+
+	/** @return false if somebody else is being served */
+	public boolean startTrade(ServerPlayer player) {
+		if (role != NpcRole.TRADER || !isAlive() || customer != null && customer != player) {
+			return false;
+		}
+		customer = player;
+		NetworkHooks.openScreen(player, new SimpleMenuProvider((id, inventory, p) -> new TradeMenu(id, inventory, this), getDisplayName()), buf -> {
+			buf.writeVarInt(getId());
+			buf.writeBoolean(TradeMenu.mayEdit(player));
+		});
+		if (!(player.containerMenu instanceof TradeMenu)) {
+			customer = null; // another mod said no
+		} else {
+			customer = player; // closing the previous window of the same player set it to null
+		}
+		return true;
+	}
+
+	public void endTrade(Player player) {
+		if (customer == player) {
+			customer = null;
+		}
+	}
+
+	private void tradeTick() {
+		if (tradeList != null) {
+			TradeLists.TradeList list = TradeLists.all().get(tradeList);
+			if (list != null) {
+				setOffers(list.create());
+			} else if (tickCount % 1200 == 1) {
+				AncientWarfareCore.LOG.warn("A trader at {} waits for the trade list {}, which no datapack has", blockPosition().toShortString(), tradeList);
+			}
+		} else if (nothingToSell && offers.isEmpty()) {
+			discard();
+		}
+		if (customer != null && (customer.isRemoved() || !(customer.containerMenu instanceof TradeMenu))) {
+			customer = null;
+		}
+	}
+
+	/** Stands still and looks at the customer. */
+	private static final class Serve extends Goal {
+		private final FactionNpc npc;
+
+		private Serve(FactionNpc npc) {
+			this.npc = npc;
+			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+		}
+
+		@Override
+		public boolean canUse() {
+			return npc.customer != null;
+		}
+
+		@Override
+		public void start() {
+			npc.getNavigation().stop();
+		}
+
+		@Override
+		public void tick() {
+			if (npc.customer != null) {
+				npc.getLookControl().setLookAt(npc.customer, 30.0F, 30.0F);
+			}
+		}
+	}
+
 	// ---- fighting
 
 	/** Walks up to the enemy and stops where the weapon reaches him. {@link MeleeAction} does the hitting. */
@@ -427,6 +532,9 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 			} else if (mountSearch > 0) {
 				findMount();
 			}
+			if (role == NpcRole.TRADER) {
+				tradeTick();
+			}
 			if (tickCount % 600 == 0) {
 				revenge.values().removeIf(until -> until < level().getGameTime());
 			}
@@ -516,6 +624,11 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	}
 
 	@Override
+	public boolean fireImmune() {
+		return super.fireImmune() || faction().equals("demon") && AWNpcConfig.FIREPROOF_DEMONS.get();
+	}
+
+	@Override
 	public MobType getMobType() {
 		return !level().isClientSide && traits().undead() ? MobType.UNDEAD : MobType.UNDEFINED;
 	}
@@ -570,6 +683,13 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	public void addAdditionalSaveData(CompoundTag tag) {
 		super.addAdditionalSaveData(tag);
 		tag.merge(kept);
+		if (role == NpcRole.TRADER) {
+			if (tradeList != null) {
+				tag.putString("trades", tradeList.toString());
+			} else {
+				tag.put("tradeList", offers.save());
+			}
+		}
 		tag.putString("factionName", faction());
 		tag.putFloat("npcHeight", height());
 		tag.putFloat("npcThinness", thinness());
@@ -625,6 +745,11 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 				kept.put(key, tag.get(key).copy());
 			}
 		}
+		if (role == NpcRole.TRADER) {
+			offers = Offers.read(tag.getCompound("tradeList"));
+			nothingToSell = tag.contains("tradeList");
+			tradeList = tag.contains("trades") ? ResourceLocation.tryParse(tag.getString("trades")) : null;
+		}
 		revenge.clear();
 		CompoundTag hunted = tag.getCompound("revenge");
 		hunted.getAllKeys().forEach(id -> revenge.put(UUID.fromString(id), hunted.getLong(id)));
@@ -633,9 +758,11 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 
 	@Override
 	protected net.minecraft.world.InteractionResult mobInteract(Player player, InteractionHand hand) {
-		if (role == NpcRole.TRADER && hand == InteractionHand.MAIN_HAND && !level().isClientSide) {
-			player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.no_trade_yet"), true);
-			return net.minecraft.world.InteractionResult.CONSUME;
+		if (role == NpcRole.TRADER && hand == InteractionHand.MAIN_HAND && isAlive() && !player.isSecondaryUseActive()) {
+			if (player instanceof ServerPlayer visitor && !startTrade(visitor)) {
+				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.trader_busy", getDisplayName()), true);
+			}
+			return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
 		}
 		return super.mobInteract(player, hand);
 	}

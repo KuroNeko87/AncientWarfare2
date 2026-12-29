@@ -1,0 +1,160 @@
+{
+  "title": "MG_VyncanJungleEdge_lowLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 5
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 5,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:grape_stem",
+          "count": 6
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:grape_stem",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "stock": 2,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:jungle_log",
+          "count": 6
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:fishing_rod",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:string",
+          "count": 4
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cod",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:carrot"
+        }
+      ],
+      "stock": 1,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    }
+  ]
+}

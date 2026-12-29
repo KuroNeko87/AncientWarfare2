@@ -124,7 +124,7 @@ public class BuildJobs extends SavedData {
 		if (done.building.foundation().depth() > 0) {
 			BuildingPlacer.foundation(level, done.building, done.box());
 		}
-		StructureRecords.of(level).add(done.building.id(), done.box(), done.building.faction());
+		StructureRecords.of(level).add(level, done.building.id(), done.box(), done.building.faction());
 		tell(level, job, Component.translatable("message.ancientwarfarestructure.job_done", done.building.title()));
 		done.report.chat(12).forEach(line -> tell(level, job, line));
 	}

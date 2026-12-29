@@ -1,0 +1,159 @@
+{
+  "title": "MG_VyncanJungleEdge_Sugarcane",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:sugar_cane",
+          "count": 8
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:dandelion",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:sand",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:poppy",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:sand",
+          "count": 3
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:grape_stem",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:sand",
+          "count": 8
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cookie",
+          "count": 2
+        }
+      ],
+      "stock": 20,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato"
+        }
+      ],
+      "stock": 14,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 20,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar",
+          "count": 6
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar",
+          "count": 9
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarestructure:loot_basket"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:sugar_cane",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bucket"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    }
+  ]
+}

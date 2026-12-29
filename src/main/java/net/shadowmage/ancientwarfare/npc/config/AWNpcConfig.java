@@ -17,6 +17,7 @@ public final class AWNpcConfig {
 	public static final ForgeConfigSpec.IntValue HOME_RANGE;
 	public static final ForgeConfigSpec.IntValue REVENGE_SECONDS;
 	public static final ForgeConfigSpec.IntValue ALARM_RANGE;
+	public static final ForgeConfigSpec.BooleanValue FIREPROOF_DEMONS;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -25,6 +26,7 @@ public final class AWNpcConfig {
 		HOME_RANGE = b.comment("How far NPCs go from the place where they came into the world.").defineInRange("home_range", 30, 4, 256);
 		FIGHT_MONSTERS = b.comment("NPCs attack the creatures their faction dislikes (its \"targets\" tag), not only players and other factions.").define("fight_creatures", true);
 		FIGHT_FACTIONS = b.comment("NPCs attack members of enemy factions.").define("fight_other_factions", true);
+		FIREPROOF_DEMONS = b.comment("Fire and lava do nothing to people of the demon faction.").define("demons_immune_to_fire", true);
 		ALARM_RANGE = b.comment("Members of a faction within this range help one that is attacked.").defineInRange("alarm_range", 24, 0, 128);
 		REVENGE_SECONDS = b.comment("How long a faction hunts a player who killed one of them nearby, whatever it thought of the player before.").defineInRange("revenge_seconds", 300, 0, 86400);
 		BETTER_COMBAT = b.comment("With Better Combat installed, NPCs swing weapons as it does for players: its animations, sounds, reach and damage of each swing,",

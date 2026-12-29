@@ -1,0 +1,85 @@
+{
+  "title": "Gnome Collector foods",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:beef"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:mushroom_stew"
+        },
+        {
+          "item": "minecraft:mushroom_stew"
+        },
+        {
+          "item": "minecraft:mushroom_stew"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:beef"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:brown_mushroom",
+          "count": 16
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:beef"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:red_mushroom",
+          "count": 16
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cookie"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:egg",
+          "count": 16
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cookie"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:string",
+          "count": 32
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 6000
+    }
+  ]
+}

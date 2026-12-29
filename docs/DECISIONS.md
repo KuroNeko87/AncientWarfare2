@@ -59,6 +59,12 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 39 | Better Combat and playerAnimator are compiled against, from Modrinth's Maven, and never shipped. Unknown versions switch the animations off and say so in the log | The mod must start with any version of them | Shipping them; copying their code | Port |
 | 40 | With Better Combat, NPCs have a slowest pace, a shortest wind-up and a pause after a blocked blow, all settings | Measured with a real client: a player who struck after each blow of a captain blocked 5 of the next 29, because Better Combat holds the shield down after a swing and the shield then needs 5 ticks. With the three values he blocked 13 of 13 | The pace of the weapon as in 1.12.2 (still there without Better Combat); only a slower pace, which was not enough (1 of 19); less damage | Port, after the owner's test |
 | 41 | The guards of the example buildings are there for neutral players too. In old buildings, spawners behave as recorded | The Empire is neutral at first, so the tower looked empty but for its captain | Making the Empire hostile in the example | Port |
+| 44 | An offer is changed as a whole or not at all, and a closed one stays in the save | Dropping one missing item from the price would make a gift of the rest. Kept, it opens again when the mod is there | Dropping the item; dropping the offer | Port |
+| 45 | Traders trade with everybody, also with somebody their faction is after | So it is in 1.12.2 | Refusing enemies | Port |
+| 46 | A chest is refused by whoever of the building sees the player, friend or enemy, except traders and bards | So it is in 1.12.2. The first plan of M2d said "whoever would attack", which was wrong | Only enemies | Port |
+| 47 | Which containers belong to a building is written down when it is placed, not marked on the block | Lootr and other mods put blocks of their own in the place, and a mark on the block would be lost | Data on the block | Port |
+| 48 | A trader without a single offer goes away after loading, as in 1.12.2; one with only closed offers stays | 13 traders in old templates have no offers | Keeping all; an empty window | Port |
+| 49 | Hoppers and pipes under a guarded vanilla chest are not stopped. The mod's own loot containers give them nothing | The same as in 1.12.2. Stopping them means changing vanilla's hopper, and one has to dig through a slow wall first | Changing the hopper | Port |
 
 ## Working on it
 

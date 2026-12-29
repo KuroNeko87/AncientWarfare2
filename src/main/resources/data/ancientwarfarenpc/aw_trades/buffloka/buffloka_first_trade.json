@@ -1,0 +1,22 @@
+{
+  "title": "buffloka first trade",
+  "faction": "buffloka",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:wheat",
+          "count": 4
+        }
+      ],
+      "stock": 2000,
+      "restock_ticks": 100
+    }
+  ]
+}

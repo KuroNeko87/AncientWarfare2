@@ -55,9 +55,10 @@ public final class Conquest {
 		}
 		for (AdvancedSpawnerBlockEntity spawner : SpawnerScheduler.inside(level, box)) {
 			Encounter e = spawner.encounter();
-			if (e != null && e.conquest().resistance() > 0 && spawner.fights()) {
+			int worth = e == null ? 0 : e.conquest().resistance() < 0 ? AWStructureConfig.SPAWNER_RESISTANCE.get() : e.conquest().resistance();
+			if (worth > 0 && spawner.fights()) {
 				spawners.add(spawner);
-				resistance += e.conquest().resistance();
+				resistance += worth;
 			}
 		}
 		return new Defence(true, resistance, creatures, spawners);
@@ -80,7 +81,7 @@ public final class Conquest {
 			return;
 		}
 		if (!defence.beaten()) {
-			defence.creatures.forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 6000)));
+			defence.creatures.forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, Math.max(1, AWStructureConfig.HIGHLIGHT.get()))));
 			defence.spawners.forEach(s -> level.sendParticles(player, ParticleTypes.FLAME, true, s.getBlockPos().getX() + 0.5D, s.getBlockPos().getY() + 1.2D, s.getBlockPos().getZ() + 0.5D, 30, 0.3D, 0.5D, 0.3D, 0.01D));
 			player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.defended", defence.creatures.size(), defence.spawners.size(), defence.resistance,
 					AWStructureConfig.CONQUEST_THRESHOLD.get()).withStyle(ChatFormatting.RED), true);

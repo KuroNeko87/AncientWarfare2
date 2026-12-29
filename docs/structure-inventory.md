@@ -11,11 +11,11 @@ Converting a file says nothing about whether the building does its job, so the t
 | 1. Converts without an error | 1,471 of 1,471 | The file can be placed |
 | 2. Nothing from other mods is left without a rule | 1,471 | Replacements exist; 585 templates contain at least one |
 | 3. Nothing of Ancient Warfare's own is left out | 1,327 | Blocks, creatures and items all exist |
-| 4. Everything of Ancient Warfare's own also works | 1,277 | No feature in the table below is partial or missing |
+| 4. Everything of Ancient Warfare's own also works | 1,312 | No feature in the table below is partial or missing |
 
 40 templates are held at level 2 only by items in chests or hands, not by a block or creature.
 
-Level 4 is judged from the table and only looks at what stands in the building itself. Bards, traders and siege engineers that come out of spawners are not counted, although they lack the same features.
+Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist; such buildings count as complete.
 
 It is not a play test: about 20 converted buildings have been placed and looked at or undone.
 
@@ -25,12 +25,11 @@ It is not a play test: about 20 converted buildings have been placed and looked 
 
 | Content | State | Uses | Templates | Alone | Importance (1-5) | For | Still needed |
 |---|---|---|---|---|---|---|---|
-| `vehicle` | missing | 438 | 88 | 71 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
-| `faction.trader` | partial | 168 | 60 | 47 | 3 | Trade | Trading is not ported; the trade lists are kept |
-| `faction npcs` | partial | 51 | 18 | 9 | 5 | Recorded people outside spawners | Bard songs and siege engines |
+| `vehicle` | missing | 438 | 88 | 79 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
+| `faction npcs` | partial | 51 | 18 | 10 | 5 | Recorded people outside spawners | Bard songs and siege engines |
 | `auto_crafting` | missing | 10 | 7 | 6 | 2 | Workshops | Automation and research |
 | `statue` | missing | 26 | 8 | 5 | 2 | Posed figures | Statue renderer; the poses are in the templates |
-| `stake` | partial | 27 | 7 | 3 | 1 | Burning at the stake | The figure on it is not shown |
+| `stake` | partial | 27 | 7 | 4 | 1 | Burning at the stake | The figure on it is not shown |
 | `hand_cranked_generator` | missing | 6 | 2 | 1 | 1 | Workshops | Torque network |
 | `windmill_blade` | missing | 225 | 1 | 1 | 1 | One windmill | Torque network |
 | `missile` | missing | 3 | 1 | 1 | 1 | Shots frozen in flight | Vehicles module |
@@ -53,6 +52,7 @@ It is not a play test: about 20 converted buildings have been placed and looked 
 | `brazier_flame` | ported | 1,470 | 137 |  | 2 | Furniture and decoration |  |
 | `sound_block` | ported | 146 | 102 |  | 2 | Bells, drums and ambience |  |
 | `altar_long_cloth` | ported | 416 | 96 |  | 2 | Furniture and decoration |  |
+| `faction.trader` | ported | 168 | 60 |  | 3 | Trade |  |
 | `altar_lectern` | ported | 272 | 88 |  | 2 | Furniture and decoration |  |
 | `gravestone` | ported | 1,113 | 57 |  | 3 | Decoration and traps |  |
 | `altar_short_cloth` | ported | 343 | 79 |  | 2 | Furniture and decoration |  |

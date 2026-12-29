@@ -31,6 +31,11 @@ public class FlagBlock extends DecorBlock implements EntityBlock {
 		this.protects = protects;
 	}
 
+	/** Whether this is the flag that guards a building, not just a banner. */
+	public boolean protects() {
+		return protects;
+	}
+
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new FlagBlockEntity(pos, state);

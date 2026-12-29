@@ -100,6 +100,7 @@ public final class StructureClient {
 
 	@SubscribeEvent
 	public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+		net.shadowmage.ancientwarfare.structure.conquest.Protection.show(List.of());
 		GhostRenderer.set(null);
 		messages = List.of();
 		buildings = List.of();

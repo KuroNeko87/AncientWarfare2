@@ -1,6 +1,6 @@
 # Datapack reference
 
-Files with an unknown or misspelt key are rejected with a message in the log. After `/reload`, a set with any error is not used and the previous one stays.
+Files with an unknown or misspelt key are rejected with a message in the log. After `/reload`, a set with any error is not used and the previous one stays. Factions and trade lists are the exception: there only the bad file is left out.
 All file types accept Forge `conditions`. Working examples of everything here are in `examples/`.
 
 ## `data/<namespace>/aw_buildings/<name>.json`
@@ -154,3 +154,34 @@ In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` i
 ## `data/<namespace>/aw_factions/<name>.json`
 
 The 44 factions, and any you add. `_defaults.json` holds what all share. The built-in files in `data/ancientwarfarenpc/aw_factions` are the best reference; they carry standings, equipment and traits for each of the 15 roles, voices and looks. What a faction hunts or spares outside its own kind is in the entity tags `ancientwarfarenpc:targets/hostile` and `targets/friendly`.
+
+## `data/<namespace>/aw_trades/<name>.json`
+
+What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfarenpc`.
+
+```json
+{
+  "title": "Baker",
+  "faction": "empire",
+  "offers": [
+    {
+      "price": [{"item": "ancientwarfarenpc:coin", "count": 3, "nbt": "{metal:\"copper\"}"}],
+      "goods": ["minecraft:bread"],
+      "stock": 12,
+      "restock_ticks": 6000
+    }
+  ]
+}
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `title` | file name | For people who read the file |
+| `faction` | all | Only traders of this faction are offered the list in the editor |
+| `price`, `goods` | required | Up to 9 items each, up to 64 of one. `nbt` must match exactly in a price; wear on a tool does not matter. An empty price is a gift |
+| `stock` | 1 | How often until it is sold out |
+| `restock_ticks` | 6000 | Until one more is there. 0: never runs out, -1: never comes back |
+
+Items go through the replacement rules. An offer with an item nothing stands in for is closed until the item exists.
+
+A trader gets a list with `trades`: `/summon ancientwarfarenpc:faction.trader ~ ~ ~ {factionName:"empire",trades:"ancientwarfarenpc:simple_grocer"}`. The same key works in the `nbt` of an encounter. In creative mode the window of a trader has an Edit button to change offers, load lists and save them to `aw_exports/trade_lists`.

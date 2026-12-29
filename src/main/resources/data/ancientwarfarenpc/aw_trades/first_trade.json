@@ -1,0 +1,22 @@
+{
+  "title": "first trade",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_sword",
+          "count": 2,
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ],
+      "stock": 2000,
+      "restock_ticks": 100
+    }
+  ]
+}

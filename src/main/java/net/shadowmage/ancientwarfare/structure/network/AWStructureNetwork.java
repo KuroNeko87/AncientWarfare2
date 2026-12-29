@@ -49,6 +49,7 @@ import net.shadowmage.ancientwarfare.structure.building.PlacementReport;
 import net.shadowmage.ancientwarfare.structure.building.Survey;
 import net.shadowmage.ancientwarfare.structure.client.StructureClient;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
+import net.shadowmage.ancientwarfare.structure.conquest.Protection;
 import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlockEntity;
 import net.shadowmage.ancientwarfare.structure.construction.DraftingStationBlock;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
@@ -67,7 +68,7 @@ import java.util.function.Supplier;
 
 /** Building tool packets. Every request is checked again on the server; clients only send ids, names and button presses. */
 public final class AWStructureNetwork {
-	private static final String VERSION = "1";
+	private static final String VERSION = "2";
 	/** Vanilla refuses packets above 1 MiB. */
 	private static final int MAX_PREVIEW_BYTES = 900_000;
 	/** What a plan is drawn on. */
@@ -88,6 +89,22 @@ public final class AWStructureNetwork {
 		CHANNEL.registerMessage(6, DraftAction.class, DraftAction::write, DraftAction::read, DraftAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 		CHANNEL.registerMessage(7, SiteAction.class, SiteAction::write, SiteAction::read, SiteAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 		CHANNEL.registerMessage(8, SiteState.class, SiteState::write, SiteState::read, SiteState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(9, Zones.class, Zones::write, Zones::read, Zones::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+	}
+
+	public static void zones(ServerPlayer player, List<Protection.Zone> zones) {
+		send(player, new Zones(zones));
+	}
+
+	public record Zones(List<Protection.Zone> zones) {
+		void write(FriendlyByteBuf buf) {buf.writeCollection(zones, (b, z) -> z.write(b));}
+
+		static Zones read(FriendlyByteBuf buf) {return new Zones(buf.readList(Protection.Zone::read));}
+
+		void handle(Supplier<NetworkEvent.Context> context) {
+			context.get().enqueueWork(() -> Protection.show(zones));
+			context.get().setPacketHandled(true);
+		}
 	}
 
 	/** Recording and placing buildings is for operators in creative mode. */

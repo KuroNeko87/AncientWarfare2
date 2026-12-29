@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ShieldItem;
@@ -28,6 +29,7 @@ public final class NpcClient {
 	@SubscribeEvent
 	public static void setup(FMLClientSetupEvent event) {
 		event.enqueueWork(NpcAnimator::setup);
+		event.enqueueWork(() -> MenuScreens.register(AncientWarfareNpc.TRADE_MENU.get(), TradeScreen::new));
 		event.enqueueWork(() -> AncientWarfareNpc.items().filter(ShieldItem.class::isInstance).forEach(shield -> ItemProperties.register(shield, new ResourceLocation("blocking"),
 				(stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F)));
 	}

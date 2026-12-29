@@ -378,9 +378,59 @@
       "fallback": "minecraft:emerald"
     },
     {
+      "original": "charm:bound_compass",
+      "type": "item",
+      "fallback": "minecraft:compass"
+    },
+    {
+      "original": "charm:gold_lantern",
+      "type": "item",
+      "fallback": "minecraft:lantern"
+    },
+    {
       "original": "primitivemobs:goblin_mace",
       "type": "item",
       "fallback": "minecraft:stone_axe"
+    },
+    {
+      "original": "minecraftfuture:campfire",
+      "type": "item",
+      "fallback": "minecraft:campfire"
+    },
+    {
+      "original": "minecraftfuture:flowerblue",
+      "type": "item",
+      "fallback": "minecraft:cornflower"
+    },
+    {
+      "original": "minecraftfuture:flowerwhite",
+      "type": "item",
+      "fallback": "minecraft:lily_of_the_valley"
+    },
+    {
+      "original": "minecraftfuture:brick_wall",
+      "type": "item",
+      "fallback": "minecraft:brick_wall"
+    },
+    {
+      "original": "minecraftfuture:stone_brick_wall",
+      "type": "item",
+      "fallback": "minecraft:stone_brick_wall"
+    },
+    {
+      "original": "pirates:compass",
+      "type": "item",
+      "fallback": "minecraft:compass"
+    },
+    {
+      "original": "traverse:fir_planks",
+      "type": "item",
+      "fallback": "minecraft:spruce_planks"
+    },
+    {
+      "original": "solcarrot:food_book",
+      "type": "item",
+      "fallback": "minecraft:book"
     }
   ]
 }

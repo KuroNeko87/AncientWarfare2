@@ -1,0 +1,160 @@
+{
+  "title": "MG_VyncanMesaMine_MidLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:red_sand",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_pickaxe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 32
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 10
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:stone_pickaxe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 15,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:orange_terracotta",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:baked_potato"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:diorite",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bread"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:coal",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 720000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:coal",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:iron_pickaxe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_ore",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:iron_pickaxe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_ore",
+          "count": 3
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_chicken"
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:slate",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_chicken",
+          "count": 2
+        }
+      ],
+      "stock": 10,
+      "restock_ticks": 168000
+    }
+  ]
+}

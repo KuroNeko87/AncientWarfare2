@@ -51,6 +51,8 @@ public class ClientSmoke {
 	private static boolean exampled;
 	private static int exampledAt;
 	private static int furnishedAt;
+	private static boolean traded;
+	private static int tradedAt;
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -99,6 +101,13 @@ public class ClientSmoke {
 	private static void step(Minecraft mc, int t) {
 		if ("combat".equals(System.getProperty("aw.smoke"))) { // -Psmoke=combat: only the fighting
 			if (t > 100 && CombatSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
+		if ("trade".equals(System.getProperty("aw.smoke"))) { // -Psmoke=trade: only trade and property
+			if (t > 100 && TradeSmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");
 				mc.stop();
 			}
@@ -195,7 +204,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !exampled) {
 					exampled = ExamplesSmoke.step(mc, t - furnishedAt);
 					exampledAt = t;
-				} else if (t > 480 && CombatSmoke.step(mc, t - exampledAt)) {
+				} else if (t > 480 && !traded) {
+					traded = TradeSmoke.step(mc, t - exampledAt);
+					tradedAt = t;
+				} else if (t > 480 && CombatSmoke.step(mc, t - tradedAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

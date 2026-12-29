@@ -32,6 +32,12 @@ public final class AWStructureConfig {
 	public static final ForgeConfigSpec.IntValue NORMAL_RESISTANCE;
 	public static final ForgeConfigSpec.IntValue ELITE_RESISTANCE;
 	public static final ForgeConfigSpec.IntValue BOSS_RESISTANCE;
+	public static final ForgeConfigSpec.IntValue SPAWNER_RESISTANCE;
+	public static final ForgeConfigSpec.IntValue HIGHLIGHT;
+	public static final ForgeConfigSpec.BooleanValue CHEST_PROTECTION;
+	public static final ForgeConfigSpec.BooleanValue ALLOW_STEALING;
+	public static final ForgeConfigSpec.BooleanValue BLOCK_PROTECTION;
+	public static final ForgeConfigSpec.DoubleValue BLOCK_PROTECTION_FACTOR;
 	public static final ForgeConfigSpec.EnumValue<PerPlayer> LOOT_PER_PLAYER;
 	public static final ForgeConfigSpec.BooleanValue LOOTR_HANDOVER;
 	public static final ForgeConfigSpec.BooleanValue LOOT_TRAPS;
@@ -80,6 +86,14 @@ public final class AWStructureConfig {
 		NORMAL_RESISTANCE = b.defineInRange("normal", 1, 0, 1000);
 		ELITE_RESISTANCE = b.defineInRange("elite", 2, 0, 1000);
 		BOSS_RESISTANCE = b.defineInRange("boss", 5, 0, 1000);
+		SPAWNER_RESISTANCE = b.comment("For each spawner of enemies that has not been used up, whatever would come out of it. An encounter file can set its own.").defineInRange("spawner", 1, 0, 1000);
+		HIGHLIGHT = b.comment("How long those glow who keep you from taking a building or opening a chest, in ticks. 6000 is five minutes.").defineInRange("highlight_duration", 6000, 0, 1_000_000);
+		b.pop();
+		b.comment("What belongs to a building until somebody takes it at its flag.").push("property");
+		CHEST_PROTECTION = b.comment("Containers that came with a building cannot simply be opened.").define("loot_chest_protection", true);
+		ALLOW_STEALING = b.comment("On: they open while nobody of the building sees you. Off: only after the building is taken and nobody who fights is left. Means nothing without loot_chest_protection.").define("allow_stealing", true);
+		BLOCK_PROTECTION = b.comment("Walls and loot containers of a building with a flag are slow to dig through.").define("block_protection", true);
+		BLOCK_PROTECTION_FACTOR = b.comment("How many times as long it takes.").defineInRange("block_protection_multiplier", 100.0D, 1.0D, 1_000_000.0D);
 		b.pop();
 		b.push("loot");
 		LOOT_PER_PLAYER = b.comment("AUTO: each player gets their own loot if Lootr is installed.").defineEnum("per_player", PerPlayer.AUTO);

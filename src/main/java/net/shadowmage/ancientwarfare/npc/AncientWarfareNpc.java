@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -32,6 +34,8 @@ import net.shadowmage.ancientwarfare.npc.faction.Standings;
 import net.shadowmage.ancientwarfare.npc.item.ClubItem;
 import net.shadowmage.ancientwarfare.npc.item.CoinItem;
 import net.shadowmage.ancientwarfare.npc.item.LongWeaponItem;
+import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
+import net.shadowmage.ancientwarfare.npc.trade.TradeMenu;
 import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 
 import java.util.Arrays;
@@ -47,6 +51,7 @@ public class AncientWarfareNpc {
 	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
 	private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MOD_ID);
 	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MOD_ID);
+	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
 	private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 	/** Each has the sounds &lt;name&gt;_attack, _hurt and _death, as far as they exist. */
 	private static final List<String> VOICES = List.of("barbarian", "brigand", "coven_dryad", "coven_familiar", "coven_puppet", "coven_satyr", "coven_scarecrow", "coven_witch", "ent", "gargoyle", "giant", "gnome",
@@ -59,6 +64,8 @@ public class AncientWarfareNpc {
 	public static final Map<NpcRole, RegistryObject<EntityType<FactionNpc>>> PEOPLE = new EnumMap<>(NpcRole.class);
 	public static final RegistryObject<Item> FOOD_BUNDLE = ITEMS.register("food_bundle", () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(15).saturationMod(1.0F).meat().build())));
 	public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties()));
+
+	public static final RegistryObject<MenuType<TradeMenu>> TRADE_MENU = MENUS.register("trade", () -> IForgeMenuType.create(TradeMenu::new));
 
 	static {
 		for (NpcRole role : NpcRole.values()) {
@@ -126,6 +133,8 @@ public class AncientWarfareNpc {
 		ITEMS.register(bus);
 		ENTITIES.register(bus);
 		SOUNDS.register(bus);
+		MENUS.register(bus);
+		AWNpcNetwork.register();
 		TABS.register(bus);
 		bus.addListener((EntityAttributeCreationEvent event) -> PEOPLE.values().forEach(type -> event.put(type.get(), FactionNpc.attributes().build())));
 		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, AWNpcConfig.SPEC, "ancientwarfare-npc-server.toml");

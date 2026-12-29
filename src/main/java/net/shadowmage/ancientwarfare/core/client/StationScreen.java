@@ -4,11 +4,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
-import net.shadowmage.ancientwarfare.core.menu.StationMenu;
 
 /** Draws a vanilla-style panel and slots, so layouts need no background texture. */
-public abstract class StationScreen<T extends StationMenu<?>> extends AbstractContainerScreen<T> {
+public abstract class StationScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
 	protected static final int TEXT = 0x404040;
 
 	protected StationScreen(T menu, Inventory inventory, Component title) {

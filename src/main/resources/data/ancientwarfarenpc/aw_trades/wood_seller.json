@@ -1,0 +1,90 @@
+{
+  "title": "wood seller",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 10,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "stock": 50,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:spruce_log",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 10,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "stock": 50,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:jungle_log",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 50,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:acacia_log",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 2,
+          "nbt": "{metal:\"silver\"}"
+        }
+      ],
+      "stock": 50,
+      "restock_ticks": 6000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:dark_oak_log",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 15,
+          "nbt": "{metal:\"copper\"}"
+        }
+      ],
+      "stock": 50,
+      "restock_ticks": 6000
+    }
+  ]
+}

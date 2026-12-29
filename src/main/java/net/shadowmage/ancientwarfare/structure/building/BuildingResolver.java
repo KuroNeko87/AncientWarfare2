@@ -26,6 +26,7 @@ import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Resolution;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.npc.trade.Offers;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounter;
 import net.shadowmage.ancientwarfare.structure.loot.LootSettings;
@@ -367,6 +368,10 @@ public final class BuildingResolver {
 					}
 				}
 			} else if (value instanceof CompoundTag child) {
+				if (key.equals("tradeList")) { // a price must never lose one of its items
+					Offers.resolve(child, this::item, offer -> report.note("an offer of a trader is closed: not all of its items exist"));
+					continue;
+				}
 				if (key.equals("SpawnData") || key.equals("data")) {
 					CompoundTag spawned = child.getCompound("entity");
 					if (spawned.contains("id")) {

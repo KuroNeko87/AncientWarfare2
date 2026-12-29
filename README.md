@@ -1,6 +1,6 @@
 # Ancient Warfare 2 for Minecraft 1.20.1
 
-A Forge port of Ancient Warfare 2: Tweaked, the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction and faction NPCs work. Trading, workers, automation, vehicles and world generation do not exist yet. See [PORT_STATUS.md](PORT_STATUS.md) for progress, [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) for the plan and [docs/INDEX.md](docs/INDEX.md) for everything else.
+A Forge port of Ancient Warfare 2: Tweaked, the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction, faction NPCs and trade work. Workers, automation, vehicles and world generation do not exist yet. See [PORT_STATUS.md](PORT_STATUS.md) for progress, [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) for the plan and [docs/INDEX.md](docs/INDEX.md) for everything else.
 
 **Forking or comparing?** [CHANGES.md](CHANGES.md) lists what differs from the original and from Tweaked, [docs/DECISIONS.md](docs/DECISIONS.md) says why, and [docs/remaster-comparison.md](docs/remaster-comparison.md) covers the other 1.20.1 port.
 

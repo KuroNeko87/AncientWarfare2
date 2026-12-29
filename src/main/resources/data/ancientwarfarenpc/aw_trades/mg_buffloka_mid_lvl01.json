@@ -1,0 +1,169 @@
+{
+  "title": "MG_Buffloka_MidLvl01",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 8
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:bard_instrument"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_chicken"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bow",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:bread",
+          "count": 16
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:leather",
+          "count": 4
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:lead",
+          "count": 2
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_beef"
+        },
+        {
+          "item": "minecraft:leather"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        },
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:mutton",
+          "count": 3
+        }
+      ],
+      "stock": 5,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:stone_spear"
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "rustic:fluid_bottle",
+          "count": 4,
+          "nbt": "{Fluid:{Amount:1000,FluidName:\"oliveoil\"}}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cod",
+          "count": 13
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    }
+  ]
+}

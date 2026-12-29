@@ -88,7 +88,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 
 	public record Rearm(RearmMode mode, int cooldown) {}
 
-	/** {@code resistance}: weight of this spawner when someone tries to claim the building. */
+	/** {@code resistance}: weight of this spawner when someone tries to claim the building; -1 for the one in the settings. */
 	public record Conquest(int resistance, boolean endsWhenConquered) {}
 
 	public record Reward(int experience, @Nullable ResourceLocation lootTable) {}
@@ -129,7 +129,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 				in(GsonHelper.getAsInt(s, "range", 4), 0, 32, "spawn range"), GsonHelper.getAsInt(s, "y_offset", 0),
 				new Scaling(GsonHelper.getAsDouble(c, "count_per_player", 0), GsonHelper.getAsDouble(c, "health_per_player", 0), GsonHelper.getAsDouble(c, "damage_per_player", 0)),
 				new Rearm(one(RearmMode.class, GsonHelper.getAsString(r, "mode", "never")), in(GsonHelper.getAsInt(r, "cooldown", 24000), 20, Integer.MAX_VALUE, "cooldown")),
-				new Conquest(GsonHelper.getAsInt(q, "resistance", 1), GsonHelper.getAsBoolean(q, "ends_when_conquered", true)),
+				new Conquest(q.has("resistance") ? in(GsonHelper.getAsInt(q, "resistance"), 0, 1000, "resistance") : -1, GsonHelper.getAsBoolean(q, "ends_when_conquered", true)),
 				new Reward(GsonHelper.getAsInt(w, "experience", 0), w.has("loot_table") ? id(GsonHelper.getAsString(w, "loot_table")) : null));
 	}
 
@@ -209,7 +209,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 		return new Encounter(pools, null, new Activation(tag.getInt("playerRange"), false, redstone, tag.getBoolean("lightSensitive") ? 7 : 15, tag.getBoolean("debugMode"), true),
 				new Timing(new Range(min, Math.max(min, tag.getInt("maxDelay"))), Math.max(0, tag.getInt("spawnDelay"))),
 				new Limits(tag.getInt("mobRange") > 0 ? tag.getInt("maxNearbyMonsters") : 0, tag.getInt("mobRange"), 0), Mth.clamp(tag.getInt("spawnRange"), 0, 32),
-				tag.getInt("spawnYOffset"), new Scaling(0, 0, 0), new Rearm(RearmMode.NEVER, 24000), new Conquest(1, true), new Reward(tag.getInt("xpToDrop"), null));
+				tag.getInt("spawnYOffset"), new Scaling(0, 0, 0), new Rearm(RearmMode.NEVER, 24000), new Conquest(-1, true), new Reward(tag.getInt("xpToDrop"), null));
 	}
 
 	/** A guard post: one creature, once. The old spawner put these back if the creature despawned. */

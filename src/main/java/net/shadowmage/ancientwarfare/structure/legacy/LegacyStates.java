@@ -100,7 +100,15 @@ final class LegacyStates {
 			ListTag list = new ListTag();
 			list.add(tag.copy());
 			chest.put("Items", list);
-			return insideFile(chest, null).getList("Items", Tag.TAG_COMPOUND).getCompound(0);
+			CompoundTag item = insideFile(chest, null).getList("Items", Tag.TAG_COMPOUND).getCompound(0);
+			CompoundTag settings = item.getCompound("tag");
+			if (item.getString("id").startsWith("ancientwarfarestructure:") && settings.contains("variant")) { // the wood of our furniture
+				CompoundTag state = new CompoundTag();
+				state.put("variant", settings.get("variant"));
+				settings.put("BlockStateTag", state);
+				settings.remove("variant");
+			}
+			return item;
 		}).copy();
 	}
 

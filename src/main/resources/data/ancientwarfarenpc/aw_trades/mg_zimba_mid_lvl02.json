@@ -1,0 +1,169 @@
+{
+  "title": "MG_Zimba_MidLvl02",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarenpc:bard_instrument"
+        }
+      ],
+      "stock": 3,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "ancientwarfarestructure:loot_basket"
+        }
+      ],
+      "stock": 5,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_hoe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:cooked_porkchop"
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:stone_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:leather",
+          "count": 3
+        }
+      ],
+      "stock": 8,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 4
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:feather",
+          "count": 12
+        }
+      ],
+      "stock": 5,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:iron_spear"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:leather",
+          "count": 8
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:bow",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:arrow",
+          "count": 16
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_axe",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:beef",
+          "count": 5
+        }
+      ],
+      "stock": 6,
+      "restock_ticks": 168000
+    },
+    {
+      "price": [
+        {
+          "item": "minecraft:iron_shovel",
+          "nbt": "{Damage:0}"
+        },
+        {
+          "item": "minecraft:iron_shovel",
+          "nbt": "{Damage:0}"
+        }
+      ],
+      "goods": [
+        {
+          "item": "minecraft:chicken",
+          "count": 2
+        },
+        {
+          "item": "minecraft:porkchop",
+          "count": 2
+        }
+      ],
+      "stock": 4,
+      "restock_ticks": 168000
+    }
+  ]
+}
