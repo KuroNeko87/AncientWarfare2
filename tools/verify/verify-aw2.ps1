@@ -192,10 +192,10 @@ try {
       $dir = New-Server 'V3-server' @($jar.FullName) $forge
       [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
       $code = Invoke-Logged $java "-Xmx3G @$list nogui" $dir 'V3-server.log' 10 (Join-Path $dir 'commands.txt')
-      $log = Join-Path $dir 'logs/latest.log'
+      $log = Join-Path $out 'V3-server.log' # not logs/latest.log: Minecraft starts a new one at midnight
       $errors = Get-LogErrors $log
       $up = (Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet)
-      if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server/logs)" }
+      if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server.log)" }
       elseif ($errors.Count) { Add-Result 'V3-server' 'FAIL' "started, but with $($errors.Count) errors: $(($errors | Select-Object -First 3) -join ' | ')" }
       else { Add-Result 'V3-server' 'PASS' "started on Forge $forgeVersion without errors" }
 
