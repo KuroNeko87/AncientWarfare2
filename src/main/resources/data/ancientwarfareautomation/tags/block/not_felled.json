@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#dynamictrees:branches",
+   "required": false
+  },
+  {
+   "id": "#dynamictrees:stripped_branches",
+   "required": false
+  }
+ ]
+}

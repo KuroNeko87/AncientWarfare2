@@ -108,6 +108,8 @@ soils = [b for s in read(old / "registry/tree_farm/tree_soil_blocks.json")["soil
 farming(soils + ["minecraft:crimson_nylium", "minecraft:warped_nylium"], "tree/soil", kind="tree_soil")
 farming("minecraft:sweet_berry_bush", "fruit/sweet_berries", kind="fruit", ripe={"age": "3"}, picked={"age": "1"})
 farming(["minecraft:cave_vines", "minecraft:cave_vines_plant"], "fruit/glow_berries", kind="fruit", ripe={"berries": "true"}, picked={"berries": "false"})
+# Their wood is worked out from the whole tree by their own mod; block by block it would be lost. Until M3b-5 the tree farm leaves them alone.
+write(data / "tags/blocks/not_felled.json", {"values": [{"id": f"#dynamictrees:{t}", "required": False} for t in ("branches", "stripped_branches")]})
 write(data / "tags/items/saplings.json", {"values": [s["sapling"]["name"] for s in read(old / "registry/tree_farm/saplings.json")["saplings"]]})
 write(data / "tags/blocks/gourds.json", {"values": []}); write(data / "tags/items/plants.json", {"values": []})
 

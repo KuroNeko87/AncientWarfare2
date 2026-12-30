@@ -233,4 +233,24 @@ public class OrchardGameTests {
 			npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_HOE));
 		}).thenWaitUntil(() -> h.assertTrue(fruit.energy() > 0.0D, "no farmer comes")).thenSucceed();
 	}
+
+	/** BUG-M3B-01: things in the tags for plants that are no blocks, as the seeds of Dynamic Trees, stopped the server. And trees that would be lost are left alone. */
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 300)
+	public static void whatOnlyItsModCanPlant(GameTestHelper h) {
+		TreeFarmBlockEntity farm = site(h, AncientWarfareAutomation.TREE_FARM.get(), absent(), Blocks.GRASS_BLOCK);
+		boolean dynamic = net.neoforged.fml.ModList.get().isLoaded("dynamictrees");
+		Item seed = !dynamic ? Items.BRICK : net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("dynamictrees:oak_seed"));
+		Block branch = !dynamic ? Blocks.OAK_WOOD : net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("dynamictrees:oak_branch"));
+		check(seed != Items.AIR && branch != Blocks.AIR && branch.defaultBlockState().is(net.minecraft.tags.BlockTags.LOGS), "the names have changed");
+		check(!farm.plants.isItemValid(0, new ItemStack(seed)), "takes " + seed);
+		farm.plants.setStackInSlot(0, new ItemStack(seed, 4)); // as if it lay there from before
+		farm.plants.setStackInSlot(1, new ItemStack(Items.OAK_SAPLING, 40));
+		h.setBlock(FOOT, branch);
+		h.onEachTick(() -> farm.addEnergyFromWorker(1.0D));
+		h.runAtTickTime(200, () -> {
+			check(h.getBlockState(FOOT).is(branch), "felled " + branch);
+			check(count(farm.plants, seed) == 4 && standing(h, Blocks.OAK_SAPLING) == 27, standing(h, Blocks.OAK_SAPLING) + " saplings, " + count(farm.plants, seed) + " seeds");
+			h.succeed();
+		});
+	}
 }

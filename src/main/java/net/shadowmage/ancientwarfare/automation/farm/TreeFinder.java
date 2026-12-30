@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +34,9 @@ final class TreeFinder {
 
 	static Tree find(ServerLevel level, BlockPos from) {
 		BlockState state = level.getBlockState(from);
+		if (state.is(AncientWarfareAutomation.NOT_FELLED)) {
+			return Tree.NONE;
+		}
 		if (state.is(Blocks.CHORUS_PLANT)) {
 			return new Tree(chorus(level, from), List.of());
 		}

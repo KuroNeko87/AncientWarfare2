@@ -202,6 +202,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |
 | 2026-12-30 | `b0d265200`, after alpha 9 | X-04: upgrades of work sites save the 5 to 35 % that were meant, with settings and the old way as an option. M3b-2: tree farm and fruit farm. First pages of the [wiki](docs/wiki/Home.md), with all settings |
 | 2026-12-30 | `8fcfbc70c`, after alpha 9 | M3b-1, first part: crop farm with area, storage, sides and upgrades for size, tools and enchanted tools; workers and researchers at work; work orders with night shift; nine machine parts; `aw_farming` datapack files. New mod id in the jar: `ancientwarfareautomation`, as in 1.12.2 |
 | 2026-12-30 | `9b3f35e39`, after alpha 9 | Hired people have a permanent identity, beyond what 1.12.2 had: [docs/hired-people.md](docs/hired-people.md). The baton keeps people who are packed up, fallen or away, and has a new command "Show the group" with a list to remove them. Copied contracts bring somebody new. A new owner starts without the orders of the last one. Buildings with hired people in them bring new persons each time. New public class `npc.api.HiredPeople`. NPC network version 3: server and clients need the same version. A baton used with this version is empty in alpha 9 |

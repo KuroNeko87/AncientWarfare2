@@ -45,6 +45,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-N0-04 | medium | fixed before release | Replacement rules and encounters with conditions were refused | alpha 9 | `conditionsDecideWhetherAFileCounts`, schema check |
 | BUG-N0-05 | low | open | Bottles of Rustic (wine, oil) in old loot become an "Uncraftable Potion" where that mod is missing. Since alpha 1 | M6b | |
 | BUG-N0-06 | low | fixed before release | A building counted as undefended in the tick it was placed, because spawners report a tick later on NeoForge | alpha 9 | `buildingIsClaimedOnceItsDefendersAreBeaten` |
+| BUG-M3B-01 | high | fixed the same day, before release | A tree farm took whatever has the tag `saplings` for a block. Seeds of Dynamic Trees have it and are none: the server stopped as soon as the farm planted one, or picked one up. Its branches have the tag `logs`, and would have been cut without giving wood | after alpha 9, found by reading the mod's files when the owner asked about it | `whatOnlyItsModCanPlant`, also with Dynamic Trees 1.7.2 |
 
 ## Environment, not this mod
 

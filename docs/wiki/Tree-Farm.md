@@ -17,6 +17,7 @@ With **shears** in *Tools* you get the leaves themselves instead of saplings, fo
 |---|---|
 | All trees of the game, cherry and mangrove too | |
 | Trees of other mods | Logs and leaves are recognized by their tags |
+| Dynamic Trees | Not yet. Its trees are left alone and its seeds are not taken |
 | Large mushrooms, crimson and warped fungi | With their caps and shroomlights |
 | Chorus | Only branches that have finished growing. The flower is kept |
 

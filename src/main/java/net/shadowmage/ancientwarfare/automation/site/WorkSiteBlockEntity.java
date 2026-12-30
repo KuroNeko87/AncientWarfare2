@@ -303,7 +303,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			stack.shrink(1);
 			return true;
 		}
-		BlockState state = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
+		if (!(stack.getItem() instanceof BlockItem item)) {
+			return false; // tags also name things that only their own mod can plant
+		}
+		BlockState state = item.getBlock().defaultBlockState();
 		if (!state.canSurvive(level, pos) || !level.isUnobstructed(state, pos, CollisionContext.empty()) || !level.setBlock(pos, state, Block.UPDATE_ALL)) {
 			return false;
 		}

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.neoforged.neoforge.common.SpecialPlantable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -53,8 +54,7 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 
 	@Override
 	protected boolean isPlant(ItemStack stack) {
-		return stack.is(ItemTags.SAPLINGS) || stack.is(AncientWarfareAutomation.SAPLINGS)
-				|| stack.getItem() instanceof BlockItem item && (item.getBlock() instanceof SaplingBlock || item.getBlock() instanceof MushroomBlock || item.getBlock() instanceof FungusBlock);
+		return stack.getItem() instanceof SpecialPlantable || stack.getItem() instanceof BlockItem item && (stack.is(ItemTags.SAPLINGS) || stack.is(AncientWarfareAutomation.SAPLINGS) || item.getBlock() instanceof SaplingBlock || item.getBlock() instanceof MushroomBlock || item.getBlock() instanceof FungusBlock);
 	}
 
 	private static boolean isShears(ItemStack stack) {

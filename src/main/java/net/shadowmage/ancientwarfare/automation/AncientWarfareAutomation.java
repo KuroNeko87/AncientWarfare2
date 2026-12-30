@@ -55,6 +55,8 @@ public class AncientWarfareAutomation {
 
 	/** Fruit that stems of other mods bring forth. */
 	public static final TagKey<Block> GOURDS = TagKey.create(Registries.BLOCK, id("gourds"));
+	/** Trees that would give nothing if they were taken apart block by block. */
+	public static final TagKey<Block> NOT_FELLED = TagKey.create(Registries.BLOCK, id("not_felled"));
 	/** Blocks that crop farms may plant besides what grows in stages. */
 	public static final TagKey<Item> PLANTS = TagKey.create(Registries.ITEM, id("plants"));
 	/** What tree farms may plant besides saplings and mushrooms. */
