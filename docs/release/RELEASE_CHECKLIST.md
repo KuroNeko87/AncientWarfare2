@@ -5,7 +5,8 @@ Nothing here is started. A release needs the owner's word for each of tag, publi
 ## R0: is it ready to be judged?
 - [ ] Every row of parity.md, config-map.csv and BACKLOG.md is done, dropped with a reason, or accepted as a known limit
 - [ ] No open critical or high issue
-- [ ] Licenses and credits: every file from elsewhere is named in CHANGES.md; nothing of the reference pack in the jar
+- [ ] Licenses and credits: every file from elsewhere is named in CHANGES.md; nothing of the reference pack in the jar (`tools/check_artifact.py`)
+- [ ] License review of the integration with Better Combat (W-111)
 
 ## R1: does it hold?
 - [ ] Full reference pack starts, runs an hour, and restarts

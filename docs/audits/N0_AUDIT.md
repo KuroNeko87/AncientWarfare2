@@ -40,4 +40,4 @@ BUG-N0-01 to -06 in [ISSUE_REGISTER.md](../ISSUE_REGISTER.md). One concerns all 
 
 - The owner's computer (N0-7), two real clients, long play, sounds, performance on this version (W-117).
 - Lootr and horses of other mods have not been tried on 1.21.1 (W-110).
-- **For the owner before a release:** Better Combat for 1.21.1 is marked "All Rights Reserved" (W-111).
+- License review of the integration with Better Combat before a release (W-111). Nothing of that mod is in our jar; what remains is a question about our own license. [Facts](../better-combat.md)

@@ -33,6 +33,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 78 | The converters of 1.12.2 data still write the format of 1.20.1, and `convert_datapack_1_21.py` turns that into 1.21.1. `tools/regenerate.py` runs all of it and compares | One tool for our data and for everybody's datapacks, tested on 1,147 files | Changing each converter | Port |
 | 79 | Items of a loot table get their components before their number | 1.21 refuses components for a pile that is larger than the item allows, and two potions of healing became two of nothing | Leaving the order of 1.12.2 | Port |
 | 80 | The owner's prompt for ongoing ports is adopted. Its records map to the files here, see [INDEX.md](INDEX.md); its phases to our milestones, see [MASTER_ROADMAP.md](MASTER_ROADMAP.md) | The same way of working in all his ports | Renaming files and milestones | Owner |
+| 81 | The integration with Better Combat stays as it is: optional, against its interfaces, nothing copied or passed on. The question about the GPL is reviewed before a release and does not hold up development. [Facts](better-combat.md) | "All Rights Reserved" does not by itself forbid working together with a separately installed mod | Removing or rewriting it now | Owner |
 
 ## Missing content
 

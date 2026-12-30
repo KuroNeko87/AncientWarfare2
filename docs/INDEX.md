@@ -22,6 +22,7 @@ One place for each topic. If two files disagree, the one listed here for the top
 | What stands in for content of missing mods? | [replacement-matrix.csv](replacement-matrix.csv), [block-replacements.csv](block-replacements.csv), [entity-replacements.csv](entity-replacements.csv) |
 | Plans and reviews of milestones | [plans/](plans), [audits/](audits) |
 | What has to happen before a release? | [release/RELEASE_CHECKLIST.md](release/RELEASE_CHECKLIST.md) |
+| How do we use Better Combat, and what do we not ship? | [better-combat.md](better-combat.md) |
 | What is in the 1.21.1 pack? | [pack-1.21.md](pack-1.21.md) |
 | How does the other 1.20.1 port differ? | [remaster-comparison.md](remaster-comparison.md) |
 

@@ -79,7 +79,7 @@ foreach ($w in $whole) {
   Write-Host "Put together: $($w.Name)" -ForegroundColor Green
 }
 ''', "utf-8", newline="\r\n")
-how = (f"clone `{since.name}` from the older handoff that has it (`git clone -b {branch} {since.name} AncientWarfare2`), then inside it `git pull <this folder>/history-{head[:9]}.bundle {branch}`" if since
+how = (f"clone `{since.name}` from the older handoff that has it (`git clone {since.name} AncientWarfare2`), then inside it `git fetch <this folder>/history-{head[:9]}.bundle {branch}:{branch}` and `git switch {branch}`" if since
        else f"`git clone -b {branch} history-{head[:9]}.bundle AncientWarfare2`")
 version = re.search(r"mod_version=(\S+)", (root / "gradle.properties").read_text())[1]
 (d / "START-HERE.md").write_text(f'''# Ancient Warfare 2 for 1.21.1, handoff {milestone}

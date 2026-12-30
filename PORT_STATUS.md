@@ -9,7 +9,7 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Work sites, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | The verification script on Windows for alpha 9; the license of Better Combat before a release (W-111) |
+| Waiting for the owner | The verification script on Windows for alpha 9; the license review W-111 before a release |
 | Next step | M3b: read how the work sites of 1.12.2 choose, harvest and replant, then the plan |
 
 ## Commands
@@ -23,6 +23,7 @@ gradlew gametestJar                    tests as a mod for a finished server: bui
 gradlew runClient -Psmoke=people         hired people and town hall only
 gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons only, with Better Combat
 python tools/regenerate.py <1.12.2 checkout> .      all generated data: compares, --write to write it
+python tools/check_artifact.py <our jar> [other jars]   nothing of other mods in the jar
 python tools/convert_datapack_1_21.py <old pack> <new pack>   any datapack of 1.20.1
 python tools/make_schemas.py             JSON Schemas; --check before a commit
 python tools/roadmap_stats.py          numbers in docs/MASTER_ROADMAP.md; --check before a commit

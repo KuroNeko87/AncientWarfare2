@@ -71,7 +71,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-093 | R2 | open | Clean checkout build, packaged candidate, documentation |
 
 | W-110 | M6b | open | The integration step for the 1.21.1 pack: 580 replacement rules against the mods it has, compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
-| W-111 | R0 | open | Better Combat for 1.21.1 says "All Rights Reserved". Whether a GPL mod with many authors may be built against its classes has to be settled before a release; otherwise its data files are read without them (X-02) |
+| W-111 | R0 | open | License review of the integration with Better Combat, before a release. Settled: nothing of it is copied, embedded or passed on, checked by `tools/check_artifact.py`. Open: whether our GPL allows distributing code that names its classes, and which of the two licenses in its jar holds. It does not stop development, and the integration stays. [Facts and questions](better-combat.md) |
 | W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
 | W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Pages come with each milestone from M3b on; the rest is written for R2 |
 | W-114 | R2 | open | Somebody who has only the jar, the guides and the examples changes a setting, makes, overrides and disables entries, connects a mod and finds a mistake |
