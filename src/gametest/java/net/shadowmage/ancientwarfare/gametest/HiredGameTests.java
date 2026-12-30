@@ -69,7 +69,7 @@ public class HiredGameTests {
 	private static final BlockPos MID = new BlockPos(4, 1, 4);
 	/** What the tests' own providers say. */
 	private static final Map<Set<UUID>, Relation> RELATIONS = new ConcurrentHashMap<>();
-	private static final Map<BlockPos, Verdict> LAND = new ConcurrentHashMap<>();
+	static final Map<BlockPos, Verdict> LAND = new ConcurrentHashMap<>();
 
 	@BeforeBatch(batch = BATCH)
 	public static void begin(ServerLevel level) {
@@ -121,7 +121,7 @@ public class HiredGameTests {
 		return player.containerMenu instanceof NpcMenu menu ? menu : null;
 	}
 
-	private static int lying(GameTestHelper h, Item item) {
+	static int lying(GameTestHelper h, Item item) {
 		return h.getLevel().getEntitiesOfClass(ItemEntity.class, EncounterGameTests.area(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(9, 8, 9))).inflate(1.0D)).stream().map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 

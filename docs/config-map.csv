@@ -1,7 +1,7 @@
 module,legacy_category,legacy_key,legacy_default,new_file,new_key,status,milestone,note
 core,02_server_settings,energy_per_work_unit,energyPerWorkUnit,ancientwarfare-core-server.toml,work.energy_per_work_unit,ported,M1,
 core,01_shared_settings,debug_ouput,false,,,pending,M6b,
-core,02_server_settings,fire_block_break_events,fireBlockBreakEvents,,,pending,M3b,
+core,02_server_settings,fire_block_break_events,fireBlockBreakEvents,ancientwarfare-automation-server.toml,fire_block_break_events,ported,M3b,work sites; vehicles follow with M7
 core,02_server_settings,include_research_in_chests,includeResearchInChests,,,pending,M6b,
 core,06_research,use_research_system,useResearchSystem,ancientwarfare-core-server.toml,research.use_research_system,ported,M1,
 core,06_research,use_research_resources,enableResearchResourceUse,ancientwarfare-core-server.toml,research.use_research_resources,ported,M1,
@@ -70,7 +70,7 @@ automation,02_server_settings,stirling_generator_output_factor,stirling_generato
 automation,02_server_settings,waterwheel_generator_output_factor,waterwheel_generator_output,,,pending,M4,
 automation,02_server_settings,hand_cranked_generator_output_factor,hand_cranked_generator_output,,,pending,M4,
 automation,02_server_settings,windmill_per_size_output_factor,windmill_per_size_output,,,pending,M4,
-automation,03_client_settings,render_work_bounds,true);,,,pending,M3b,
+automation,03_client_settings,render_work_bounds,true);,ancientwarfare-automation-client.toml,render_work_bounds,ported,M3b,only while something that belongs to it is held
 automation,02_server_settings,animal_farm_pickups,animal_farm_pickups,,,pending,M3b,
 automation,03_client_settings,enable_client_energy_animations,enable_energy_client_updates,,,pending,M4,
 npc,02_server_settings,npc_max_level,maxNpcLevel,,,replaced,M3a,deprecated in 1.12; the two below count
@@ -80,9 +80,9 @@ npc,02_server_settings,npc_xp_per_attack,npcXpFromAttack,ancientwarfare-npc-serv
 npc,02_server_settings,npc_xp_per_kill,npcXpFromKill,ancientwarfare-npc-server.toml,experience.xp_per_kill,ported,M3a,
 npc,02_server_settings,npc_level_damage_multiplier,npcLevelDamageMultiplier,ancientwarfare-npc-server.toml,experience.damage_per_level,ported,M3a,
 npc,02_server_settings,npc_xp_per_trade,npcXpFromTrade,ancientwarfare-npc-server.toml,experience.xp_per_trade,ported,M3a,
-npc,02_server_settings,npc_xp_per_work,npcXpFromWork,,,pending,M3b,
+npc,02_server_settings,npc_xp_per_work,npcXpFromWork,ancientwarfare-npc-server.toml,experience.xp_per_work,ported,M3b,
 npc,02_server_settings,npc_xp_per_item_moved,npcXpFromMoveItem,,,pending,M4,
-npc,02_server_settings,npc_work_ticks,npcWorkTicks,,,pending,M3b,
+npc,02_server_settings,npc_work_ticks,npcWorkTicks,ancientwarfare-npc-server.toml,hired.work_ticks,ported,M3b,
 npc,02_server_settings,allow_upkeep_any_inventory,npcAllowUpkeepAnyInventory,ancientwarfare-npc-server.toml,hired.allow_upkeep_any_inventory,ported,M3a,
 npc,02_server_settings,npc_keep_equipment,npcKeepEquipment,ancientwarfare-npc-server.toml,hired.keep_equipment,ported,M3a,
 npc,02_server_settings,town_hall_max_range,townMaxRange,ancientwarfare-npc-server.toml,hired.town_hall_max_range,ported,M3a,

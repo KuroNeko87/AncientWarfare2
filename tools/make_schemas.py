@@ -105,7 +105,12 @@ research = {"type": "object", "required": ["time"], "properties": {
     "time": whole(1, text="Ticks"), "dependencies": many(ID), **conditions,
     "resources": many({"type": "object", "required": ["ingredient"], "properties": {"ingredient": {"type": ["object", "array"], "description": "As in a recipe"}, "count": whole(1, 576)}})}}
 
-SCHEMAS = {"aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+farming = closed(["kind", "block"], **conditions, comment=comment,
+    kind=one("keep_bottom", "tall", "ripe", "take", "soil", "ignore", text="keep_bottom: like sugar cane. tall: several blocks high. ripe: ready with certain properties. take: as it stands, never planted. soil: ground. ignore: left alone"),
+    block=d({"type": "string", "pattern": r"^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"}, "An id or a #tag. An id goes before a tag"), height=d(whole(1, 16), "For tall"),
+    ripe=d(table({"type": ["string", "boolean", "number"]}), "For ripe: the block properties"), tilled=d(ID, "For soil: what a hoe makes of it. Without it, things are planted on it as it is"))
+
+SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():

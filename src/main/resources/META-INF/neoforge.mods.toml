@@ -58,3 +58,17 @@ type="required"
 versionRange="[${mod_version}]"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="ancientwarfareautomation"
+version="${mod_version}"
+displayName="Ancient Warfare 2: Automation"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.21.1 port by KuroNeko87"
+description='''Work sites for hired workers. Part of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfareautomation]]
+modId="ancientwarfarenpc"
+type="required"
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"

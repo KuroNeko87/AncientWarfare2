@@ -61,6 +61,9 @@ public final class AWCoreRegistries {
 	public static final DeferredHolder<Item, Item> ENGINEERING_STATION_ITEM = ITEMS.register("engineering_station", () -> new BlockItem(ENGINEERING_STATION.get(), new Item.Properties()));
 	public static final DeferredHolder<Item, Item> RESEARCH_STATION_ITEM = ITEMS.register("research_station", () -> new BlockItem(RESEARCH_STATION.get(), new Item.Properties()));
 	public static final DeferredHolder<Item, Item> RESEARCH_BOOK = ITEMS.register("research_book", () -> new ResearchBookItem(new Item.Properties().stacksTo(1)));
+	/** Parts of machines; one item with damage values in 1.12.2. */
+	public static final java.util.List<DeferredHolder<Item, Item>> PARTS = java.util.stream.Stream.of("gear", "bearings", "shaft").flatMap(p -> java.util.stream.Stream.of("wooden", "iron", "steel").map(m -> m + "_" + p))
+			.map(n -> ITEMS.register(n, () -> new Item(new Item.Properties()))).toList();
 	public static final DeferredHolder<Item, Item> STEEL_INGOT = ITEMS.register("steel_ingot", () -> new Item(new Item.Properties()));
 	public static final Map<String, DeferredHolder<Item, Item>> HAMMERS = new LinkedHashMap<>();
 	public static final Map<String, DeferredHolder<Item, Item>> QUILLS = new LinkedHashMap<>();

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  " P ",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "ancientwarfare:iron_shaft"
+ }
+}

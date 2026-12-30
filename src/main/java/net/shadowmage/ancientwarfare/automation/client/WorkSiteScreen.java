@@ -1,0 +1,171 @@
+package net.shadowmage.ancientwarfare.automation.client;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.shadowmage.ancientwarfare.automation.network.AWAutomationNetwork;
+import net.shadowmage.ancientwarfare.automation.site.Store;
+import net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity;
+import net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu;
+import net.shadowmage.ancientwarfare.core.client.StationScreen;
+
+import java.util.List;
+
+/** Three pages: the storage, the area seen from above, and which side of the block leads where. */
+public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
+	private enum Page { STORAGE, AREA, SIDES }
+
+	private static final int GRID = 8;
+	private static final int GRID_X = 24;
+	private static final int GRID_Y = 72;
+	private Page page = Page.STORAGE;
+	private List<Store> sides = List.of();
+
+	public WorkSiteScreen(WorkSiteMenu menu, Inventory inventory, Component title) {
+		super(menu, inventory, title);
+		imageWidth = 176;
+		imageHeight = 216;
+		inventoryLabelY = 122;
+	}
+
+	private static Component text(String key, Object... args) {
+		return Component.translatable("gui.ancientwarfareautomation." + key, args);
+	}
+
+	private void ask(WorkSiteMenu.Request what, int number) {
+		PacketDistributor.sendToServer(new AWAutomationNetwork.SiteRequest(menu.containerId, what, number));
+	}
+
+	private void button(Component label, int x, int y, int w, WorkSiteMenu.Request what, int number) {
+		addRenderableWidget(Button.builder(label, b -> ask(what, number)).bounds(leftPos + x, topPos + y, w, 14).build());
+	}
+
+	@Override
+	protected void init() {
+		super.init();
+		menu.showSlots(page == Page.STORAGE);
+		for (Page p : Page.values()) {
+			addRenderableWidget(Button.builder(text("page." + p.name().toLowerCase(java.util.Locale.ROOT)), b -> {
+				page = p;
+				rebuildWidgets();
+			}).bounds(leftPos + 7 + p.ordinal() * 54, topPos + 5, 53, 14).build()).active = p != page;
+		}
+		WorkSiteBlockEntity site = menu.site;
+		if (site == null) {
+			return;
+		}
+		if (page == Page.AREA) {
+			Direction[] ways = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+			for (int i = 0; i < 4; i++) {
+				button(text("move." + ways[i].getName()), 7 + i * 41, 24, 39, WorkSiteMenu.Request.MOVE, ways[i].get3DDataValue());
+			}
+			for (int i = 0; i < 2; i++) {
+				button(text("smaller." + (i == 0 ? "x" : "z")), 7 + i * 82, 41, 39, WorkSiteMenu.Request.SMALLER, i);
+				button(text("larger." + (i == 0 ? "x" : "z")), 48 + i * 82, 41, 39, WorkSiteMenu.Request.LARGER, i);
+			}
+		} else if (page == Page.SIDES) {
+			sides = shownSides(site);
+			for (Store.Side side : Store.Side.values()) {
+				button(Component.translatable(site.store(side).key()), 84, 28 + side.ordinal() * 18, 84, WorkSiteMenu.Request.SIDE, side.ordinal());
+			}
+		}
+	}
+
+	private static List<Store> shownSides(WorkSiteBlockEntity site) {
+		return java.util.Arrays.stream(Store.Side.values()).map(site::store).toList();
+	}
+
+	@Override
+	protected void containerTick() {
+		if (page == Page.SIDES && menu.site != null && !shownSides(menu.site).equals(sides)) {
+			rebuildWidgets();
+		}
+	}
+
+	/** The field of the area under the mouse, or -1. */
+	private int field(double mouseX, double mouseY) {
+		if (page != Page.AREA || menu.site == null || menu.site.min() == null) {
+			return -1;
+		}
+		int x = (int) Math.floor((mouseX - leftPos - GRID_X) / GRID);
+		int z = (int) Math.floor((mouseY - topPos - GRID_Y) / GRID);
+		BlockPos size = menu.site.max().subtract(menu.site.min());
+		return x >= 0 && z >= 0 && x <= size.getX() && z <= size.getZ() ? z * WorkSiteBlockEntity.ROW + x : -1;
+	}
+
+	@Override
+	public boolean mouseClicked(double x, double y, int button) {
+		int field = field(x, y);
+		if (field >= 0) {
+			ask(WorkSiteMenu.Request.FIELD, field);
+			return true;
+		}
+		return super.mouseClicked(x, y, button);
+	}
+
+	@Override
+	protected void renderBg(GuiGraphics graphics, float partial, int mouseX, int mouseY) {
+		if (page == Page.STORAGE) {
+			super.renderBg(graphics, partial, mouseX, mouseY);
+			return;
+		}
+		int x = leftPos, y = topPos, r = x + imageWidth, b = y + imageHeight;
+		graphics.fill(x, y, r, b, 0xFF000000);
+		graphics.fill(x + 1, y + 1, r - 1, b - 1, 0xFFC6C6C6);
+		WorkSiteBlockEntity site = menu.site;
+		if (page != Page.AREA || site == null || site.min() == null) {
+			return;
+		}
+		int hovered = field(mouseX, mouseY);
+		for (int z = 0; z <= site.max().getZ() - site.min().getZ(); z++) {
+			for (int f = 0; f <= site.max().getX() - site.min().getX(); f++) {
+				int field = z * WorkSiteBlockEntity.ROW + f;
+				int fx = x + GRID_X + f * GRID;
+				int fy = y + GRID_Y + z * GRID;
+				graphics.fill(fx, fy, fx + GRID - 1, fy + GRID - 1, site.isOn(field) ? hovered == field ? 0xFF7FBF5F : 0xFF5F9F3F : hovered == field ? 0xFFA0A0A0 : 0xFF808080);
+			}
+		}
+		int sx = x + GRID_X + (site.getBlockPos().getX() - site.min().getX()) * GRID;
+		int sy = y + GRID_Y + (site.getBlockPos().getZ() - site.min().getZ()) * GRID;
+		graphics.fill(sx, sy, sx + GRID - 1, sy + GRID - 1, 0xFF8B5A2B);
+	}
+
+	@Override
+	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+		switch (page) {
+			case STORAGE -> {
+				graphics.drawString(font, text("storage"), 8, 22, TEXT, false);
+				Component energy = text("energy", menu.energy());
+				graphics.drawString(font, energy, imageWidth - 8 - font.width(energy), 22, TEXT, false);
+				graphics.drawString(font, text("plants"), 8, 90, TEXT, false);
+				graphics.drawString(font, text("tools"), 116, 90, TEXT, false);
+				graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
+			}
+			case AREA -> {
+				if (menu.site != null && menu.site.min() != null) {
+					BlockPos size = menu.site.max().subtract(menu.site.min());
+					graphics.drawString(font, text("size", size.getX() + 1, size.getZ() + 1, menu.site.widest()), 8, 59, TEXT, false);
+				}
+			}
+			case SIDES -> {
+				for (Store.Side side : Store.Side.values()) {
+					graphics.drawString(font, Component.translatable(side.key()), 8, 31 + side.ordinal() * 18, TEXT, false);
+				}
+			}
+		}
+	}
+
+	@Override
+	protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+		super.renderTooltip(graphics, mouseX, mouseY);
+		int field = field(mouseX, mouseY);
+		if (field >= 0) {
+			BlockPos p = menu.site.min().offset(field % WorkSiteBlockEntity.ROW, 0, field / WorkSiteBlockEntity.ROW);
+			graphics.renderTooltip(font, text(menu.site.isOn(field) ? "field_on" : "field_off", p.getX(), p.getZ()), mouseX, mouseY);
+		}
+	}
+}

@@ -175,6 +175,27 @@ One choice from every pool is rolled. A choice without a `table` is nothing. Cho
 
 In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` is an item that may be missing: it goes through the replacement rules, and steps aside if nothing stands in.
 
+## `data/<namespace>/aw_farming/<name>.json`
+
+What crop farms know beyond ordinary crops. Whatever grows in stages like wheat, and pumpkins and melons beside their stems, needs no file. Fruit of other mods' stems goes into the block tag `ancientwarfareautomation:gourds`, plants without stages that may be sown into the item tag `ancientwarfareautomation:plants`.
+
+```json
+{ "kind": "keep_bottom", "block": "minecraft:sugar_cane" }
+{ "kind": "ripe", "block": "minecraft:nether_wart", "ripe": { "age": "3" } }
+{ "kind": "soil", "block": "minecraft:dirt", "tilled": "minecraft:farmland" }
+```
+
+| `kind` | |
+|---|---|
+| `keep_bottom` | Harvested above the lowest block |
+| `tall` | Harvested as a whole, `height` blocks |
+| `ripe` | Harvested when the block has the properties in `ripe` |
+| `take` | Taken as it stands, never planted |
+| `soil` | Ground to plant on. With `tilled`, it is made into that first |
+| `ignore` | Left alone |
+
+`block` is an id or a `#tag`; an id goes before a tag. **To switch one off,** put a file with the same name into your datapack that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`; to change one, write it anew under the same name. `/reload` is enough.
+
 ## `data/<namespace>/aw_factions/<name>.json`
 
 The 44 factions, and any you add. `_defaults.json` holds what all share. The built-in files in `data/ancientwarfarenpc/aw_factions` are the best reference; they carry standings, equipment and traits for each of the 15 roles, voices and looks. What a faction hunts or spares outside its own kind is in the entity tags `ancientwarfarenpc:targets/hostile` and `targets/friendly`.

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.minecraft.world.item.TieredItem;
+import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import java.util.Optional;
 import net.shadowmage.ancientwarfare.npc.person.People;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
@@ -94,6 +96,11 @@ public class HiredNpc extends Npc {
 	@Nullable
 	private UUID following;
 	int patrolIndex;
+	int workIndex;
+	/** For how long it has been at the present place of its work order. */
+	int workTime;
+	/** Got wet, and stays inside until the rain is over. */
+	private boolean rainedOn;
 
 	public HiredNpc(EntityType<? extends HiredNpc> type, Level level, HiredKind kind) {
 		super(type, level);
@@ -136,6 +143,9 @@ public class HiredNpc extends Npc {
 		}
 		if (kind == HiredKind.PRIEST) {
 			goalSelector.addGoal(12, new HiredGoals.Revive(this));
+		}
+		if (kind == HiredKind.WORKER) {
+			goalSelector.addGoal(12, new HiredGoals.Work(this));
 		}
 		goalSelector.addGoal(13, new HiredGoals.GoHome(this));
 		goalSelector.addGoal(20, new LookAtPlayerGoal(this, Player.class, 3.0F));
@@ -340,6 +350,8 @@ public class HiredNpc extends Npc {
 		papers[which] = stack;
 		if (which == ORDERS) {
 			patrolIndex = 0;
+			workIndex = 0;
+			workTime = 0;
 		}
 	}
 
@@ -414,9 +426,42 @@ public class HiredNpc extends Npc {
 		}
 	}
 
-	/** Soldiers keep watch; others go to bed. */
+	/** Soldiers keep watch; others go to bed, by day if their work order says so. */
 	boolean isBedtime() {
-		return kind != HiredKind.COMBAT && level().isNight();
+		Orders.Work order = kind == HiredKind.WORKER ? Orders.Work.read(papers[ORDERS]) : null;
+		return kind != HiredKind.COMBAT && level().isNight() != (order != null && order.night());
+	}
+
+	/** Neither works at night nor in the rain. */
+	boolean shouldBeHome() {
+		return isBedtime() || rainedOn;
+	}
+
+	// ---- work
+
+	/** What it can do with the thing in its hand; null for nothing. */
+	@Nullable
+	public IWorkSite.WorkType workType() {
+		return kind != HiredKind.WORKER ? null : switch (subtype()) {
+			case "farmer" -> IWorkSite.WorkType.FARMING;
+			case "lumberjack" -> IWorkSite.WorkType.FORESTRY;
+			case "miner" -> IWorkSite.WorkType.MINING;
+			case "craftsman" -> IWorkSite.WorkType.CRAFTING;
+			case "researcher" -> IWorkSite.WorkType.RESEARCH;
+			default -> null;
+		};
+	}
+
+	/** How much one hands over compared to somebody new with bare hands. */
+	public double effectiveness() {
+		return 1.0D + levels().level() * 0.05D + (getMainHandItem().getItem() instanceof TieredItem tool ? tool.getTier().getSpeed() * 0.05D : 0.0D);
+	}
+
+	/** Whether it could and may work there; the owner of the site is asked each time. Loads nothing. */
+	@Nullable
+	public IWorkSite workSite(BlockPos pos) {
+		return level() instanceof ServerLevel server && owner != null && server.isLoaded(pos) && server.getBlockEntity(pos) instanceof IWorkSite site && site.getWorkType() == workType() && site.owner() != null
+				&& Access.relation(server.getServer(), owner, site.owner()).mayCommand() ? site : null;
 	}
 
 	// ---- food
@@ -709,6 +754,7 @@ public class HiredNpc extends Npc {
 	@Override
 	public void aiStep() {
 		if (level() instanceof ServerLevel && isAlive()) {
+			rainedOn = level().isRaining() && (rainedOn || level().isRainingAt(blockPosition()));
 			if (food > 0 && !isSleeping()) {
 				food--;
 			}
@@ -791,6 +837,8 @@ public class HiredNpc extends Npc {
 			tag.putBoolean("donotpursue", true);
 		}
 		tag.putInt("patrolIndex", patrolIndex);
+		tag.putInt("workIndex", workIndex);
+		tag.putInt("workTime", workTime);
 		if (!skin().isEmpty()) {
 			tag.put("skinSettings", skin().copy());
 		}
@@ -825,6 +873,8 @@ public class HiredNpc extends Npc {
 		following = tag.hasUUID("following") ? tag.getUUID("following") : null;
 		standGround = tag.getBoolean("donotpursue");
 		patrolIndex = tag.getInt("patrolIndex");
+		workIndex = tag.getInt("workIndex");
+		workTime = tag.getInt("workTime");
 		setSkin(tag.getCompound("skinSettings"));
 		applyLevels();
 	}

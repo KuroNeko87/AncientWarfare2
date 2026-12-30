@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.core.api.IWorkSite;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -417,6 +419,138 @@ final class HiredGoals {
 		public void stop() {
 			super.stop();
 			npc.task(NpcTask.PATROL, false);
+		}
+	}
+
+	/** Goes to the places of its work order, or else to the nearest one that needs somebody with such a tool, and hands over energy there. */
+	static final class Work extends Walk {
+		private static final int LOOK_EVERY = 200;
+		private static final int WIDE = 40;
+		private static final int HIGH = 20;
+		@Nullable
+		private BlockPos found;
+		private int nextLook;
+		private int busy;
+
+		Work(HiredNpc npc) {
+			super(npc);
+		}
+
+		private boolean ready() {
+			return !npc.hungry() && !npc.shouldBeHome() && !npc.alarmed() && npc.workType() != null;
+		}
+
+		@Override
+		public boolean canUse() {
+			if (!ready()) {
+				return false;
+			}
+			Orders.Work order = Orders.Work.read(npc.paper(HiredNpc.ORDERS));
+			if (order != null) {
+				found = null;
+				return order.in(npc.level());
+			}
+			if (found == null && npc.tickCount >= nextLook) {
+				nextLook = npc.tickCount + LOOK_EVERY;
+				found = nearest();
+			}
+			return found != null;
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		/** Among what is loaded. */
+		@Nullable
+		private BlockPos nearest() {
+			BlockPos here = npc.blockPosition();
+			BlockPos best = null;
+			ServerLevel level = (ServerLevel) npc.level();
+			for (int x = here.getX() - WIDE >> 4; x <= here.getX() + WIDE >> 4; x++) {
+				for (int z = here.getZ() - WIDE >> 4; z <= here.getZ() + WIDE >> 4; z++) {
+					LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+					for (BlockPos pos : chunk == null ? List.<BlockPos>of() : List.copyOf(chunk.getBlockEntities().keySet())) {
+						if (Math.abs(pos.getX() - here.getX()) <= WIDE && Math.abs(pos.getZ() - here.getZ()) <= WIDE && Math.abs(pos.getY() - here.getY()) <= HIGH
+								&& (best == null || pos.distSqr(here) < best.distSqr(here))) {
+							IWorkSite site = npc.workSite(pos);
+							if (site != null && site.hasWork()) {
+								best = pos;
+							}
+						}
+					}
+				}
+			}
+			return best;
+		}
+
+		private boolean needed(BlockPos pos) {
+			IWorkSite site = npc.workSite(pos);
+			return site != null && site.hasWork();
+		}
+
+		private void next(Orders.Work order) {
+			List<Orders.Place> places = order.places();
+			int next = (npc.workIndex + 1) % places.size();
+			if (order.turn() == Orders.Turn.NEED) {
+				next = 0;
+				for (int i = places.size() - 1; i >= 0; i--) {
+					next = needed(places.get(i).pos()) ? i : next;
+				}
+			}
+			npc.workIndex = next;
+			npc.workTime = 0;
+			busy = 0;
+		}
+
+		@Override
+		public void tick() {
+			npc.task(NpcTask.WORK, true);
+			Orders.Work order = Orders.Work.read(npc.paper(HiredNpc.ORDERS));
+			if (order != null && !order.in(npc.level())) {
+				return;
+			}
+			if (order != null) {
+				npc.workIndex = Math.floorMod(npc.workIndex, order.places().size());
+			}
+			BlockPos pos = order == null ? found : order.places().get(npc.workIndex).pos();
+			if (pos == null) {
+				return;
+			}
+			npc.getLookControl().setLookAt(Vec3.atCenterOf(pos));
+			if (!walk(pos, AWNpcConfig.ACTION_RANGE.get())) {
+				busy = 0;
+				return;
+			}
+			boolean several = order != null && order.places().size() > 1;
+			if (several && order.turn() == Orders.Turn.TIMED && ++npc.workTime > order.places().get(npc.workIndex).ticks()) {
+				next(order);
+				return;
+			}
+			IWorkSite site = npc.workSite(pos);
+			if (site != null && site.hasWork() && busy % 10 == 0) {
+				npc.swing(InteractionHand.MAIN_HAND);
+			}
+			if (++busy < AWNpcConfig.WORK_TICKS.get()) {
+				return;
+			}
+			busy = 0;
+			if (site != null && site.hasWork()) {
+				site.addEnergyFromWorker(npc.effectiveness());
+				npc.addExperience(AWNpcConfig.XP_PER_WORK.get());
+			} else if (order == null) {
+				found = null;
+			} else if (several && order.turn() != Orders.Turn.TIMED) {
+				next(order);
+			}
+		}
+
+		@Override
+		public void stop() {
+			super.stop();
+			busy = 0;
+			npc.task(NpcTask.WORK, false);
 		}
 	}
 

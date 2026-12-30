@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import java.util.Locale;
+import net.minecraft.util.StringRepresentable;
 import java.util.Optional;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.Codec;
@@ -95,7 +97,76 @@ public final class Orders {
 		}
 	}
 
+	// ---- work
+
+	/** Which place comes next. */
+	public enum Turn implements StringRepresentable {
+		/** The first in the list that needs somebody. */
+		NEED,
+		/** The next one, when there is nothing to do here. */
+		ROUTE,
+		/** The next one after the time that is written beside each. */
+		TIMED;
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+	}
+
+	/** @param ticks how long to stay, if the order goes by time */
+	public record Place(BlockPos pos, int ticks) {
+		static final Codec<Place> CODEC = RecordCodecBuilder.create(i -> i.group(BlockPos.CODEC.fieldOf("pos").forGetter(Place::pos), Codec.intRange(0, MAX_STAY).optionalFieldOf("ticks", DEFAULT_STAY).forGetter(Place::ticks)).apply(i, Place::new));
+	}
+
+	public static final int MAX_PLACES = 8;
+	public static final int DEFAULT_STAY = 1200;
+	public static final int MAX_STAY = 20 * 60 * 60;
+
+	/** @param night works at night and sleeps by day */
+	public record Work(@Nullable ResourceLocation dimension, List<Place> places, Turn turn, boolean night) {
+		static final Codec<Work> CODEC = RecordCodecBuilder.create(i -> i.group(ResourceLocation.CODEC.optionalFieldOf("dimension").forGetter(w -> Optional.ofNullable(w.dimension)),
+				Place.CODEC.sizeLimitedListOf(MAX_PLACES).optionalFieldOf("places", List.of()).forGetter(Work::places), StringRepresentable.fromEnum(Turn::values).optionalFieldOf("turn", Turn.ROUTE).forGetter(Work::turn),
+				Codec.BOOL.optionalFieldOf("night", false).forGetter(Work::night)).apply(i, (dimension, places, turn, night) -> new Work(dimension.orElse(null), places, turn, night)));
+		private static final Work BLANK = new Work(null, List.of(), Turn.ROUTE, false);
+
+		public Work {
+			places = List.copyOf(places);
+		}
+
+		/** Null if that is no work order. */
+		@Nullable
+		public static Work read(ItemStack stack) {
+			return stack.getItem() instanceof OrderItem order && order.kind == OrderItem.Kind.WORK ? stack.getOrDefault(NpcComponents.WORK, BLANK) : null;
+		}
+
+		public void write(ItemStack stack) {
+			stack.set(NpcComponents.WORK, this);
+		}
+
+		public boolean in(Level level) {
+			return level.dimension().location().equals(dimension) && !places.isEmpty();
+		}
+
+		public Work with(List<Place> places) {
+			return new Work(dimension, places, turn, night);
+		}
+	}
+
+	/** Adds a place; one in another dimension begins a new list. @return false if there are too many */
+	public static boolean addPlace(ItemStack stack, Level level, BlockPos pos) {
+		Work old = Work.read(stack);
+		List<Place> places = new ArrayList<>(old.in(level) ? old.places : List.of());
+		if (places.size() >= MAX_PLACES) {
+			return false;
+		}
+		places.add(new Place(pos.immutable(), DEFAULT_STAY));
+		new Work(level.dimension().location(), places, old.turn, old.night).write(stack);
+		return true;
+	}
+
 	public static void clear(ItemStack stack) {
+		stack.remove(NpcComponents.WORK);
 		stack.remove(NpcComponents.PATROL);
 		stack.remove(NpcComponents.UPKEEP);
 	}
@@ -105,6 +176,10 @@ public final class Orders {
 		Upkeep upkeep = Upkeep.read(stack);
 		if (upkeep != null) {
 			return upkeep.in(level) ? List.of(upkeep.pos) : List.of();
+		}
+		Work work = Work.read(stack);
+		if (work != null) {
+			return work.in(level) ? work.places.stream().map(Place::pos).toList() : List.of();
 		}
 		Patrol patrol = Patrol.read(stack);
 		return patrol.in(level) ? patrol.points : List.of();

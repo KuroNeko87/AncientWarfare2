@@ -110,7 +110,7 @@ public class NpcMenu extends AbstractContainerMenu {
 			int i = getContainerSlot();
 			if (i >= BODY.length) {
 				return stack.getItem() instanceof OrderItem order && npc instanceof HiredNpc hired
-						&& (i == BODY.length ? order.kind == OrderItem.Kind.PATROL && hired.kind() == HiredKind.COMBAT : order.kind == OrderItem.Kind.UPKEEP);
+						&& (i == BODY.length ? order.kind == (hired.kind() == HiredKind.COMBAT ? OrderItem.Kind.PATROL : OrderItem.Kind.WORK) && hired.kind() != HiredKind.PRIEST : order.kind == OrderItem.Kind.UPKEEP);
 			}
 			return BODY[i].getType() == EquipmentSlot.Type.HAND || stack.canEquip(BODY[i], npc);
 		}
@@ -142,7 +142,7 @@ public class NpcMenu extends AbstractContainerMenu {
 				addSlot(new GearSlot(carried, i, 8, 18 + i * 18));
 			}
 			if (npc instanceof HiredNpc hired) {
-				if (hired.kind() == HiredKind.COMBAT) {
+				if (hired.kind() != HiredKind.PRIEST) {
 					addSlot(new GearSlot(carried, BODY.length, 80, 90));
 				}
 				addSlot(new GearSlot(carried, BODY.length + 1, 80, 108));

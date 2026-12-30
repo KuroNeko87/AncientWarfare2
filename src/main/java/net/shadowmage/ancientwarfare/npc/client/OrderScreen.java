@@ -42,7 +42,7 @@ class OrderScreen extends Screen {
 	}
 
 	private Object content() {
-		return paper().getItem() instanceof OrderItem order ? order.kind == OrderItem.Kind.PATROL ? Orders.Patrol.read(paper()) : String.valueOf(Orders.Upkeep.read(paper())) : null;
+		return paper().getItem() instanceof OrderItem order ? order.kind == OrderItem.Kind.WORK ? Orders.Work.read(paper()) : order.kind == OrderItem.Kind.PATROL ? Orders.Patrol.read(paper()) : String.valueOf(Orders.Upkeep.read(paper())) : null;
 	}
 
 	private void ask(OrderItem.Change change, int index) {
@@ -66,6 +66,19 @@ class OrderScreen extends Screen {
 				int y = 36 + (i - scroll) * ROW;
 				button(Component.literal("\u2191"), 154, y, 20, OrderItem.Change.UP, i).active = i > 0;
 				button(Component.literal("\u2193"), 176, y, 20, OrderItem.Change.DOWN, i).active = i < patrol.points().size() - 1;
+				button(Component.literal("x"), 198, y, 20, OrderItem.Change.REMOVE, i);
+			}
+		} else if (shown instanceof Orders.Work work) {
+			button(text("turn." + work.turn().getSerializedName()), 0, 34, 138, OrderItem.Change.TURN, 0);
+			button(text(work.night() ? "night" : "day"), 142, 34, 78, OrderItem.Change.SHIFT, 0);
+			for (int i = 0; i < work.places().size(); i++) {
+				int y = 56 + i * ROW;
+				if (work.turn() == Orders.Turn.TIMED) {
+					button(Component.literal("-"), 110, y, 20, OrderItem.Change.SHORTER, i);
+					button(Component.literal("+"), 132, y, 20, OrderItem.Change.LONGER, i);
+				}
+				button(Component.literal("\u2191"), 154, y, 20, OrderItem.Change.UP, i).active = i > 0;
+				button(Component.literal("\u2193"), 176, y, 20, OrderItem.Change.DOWN, i).active = i < work.places().size() - 1;
 				button(Component.literal("x"), 198, y, 20, OrderItem.Change.REMOVE, i);
 			}
 		} else if (Orders.Upkeep.read(paper()) != null) {
@@ -106,6 +119,15 @@ class OrderScreen extends Screen {
 			}
 			if (points.isEmpty()) {
 				graphics.drawCenteredString(font, text("no_points"), width / 2, 50, 0xC0C0C0);
+			}
+		} else if (shown instanceof Orders.Work work) {
+			for (int i = 0; i < work.places().size(); i++) {
+				Orders.Place place = work.places().get(i);
+				String line = place.pos().toShortString() + (work.turn() == Orders.Turn.TIMED ? "  " + place.ticks() / 1200 + " min" : "");
+				graphics.drawString(font, line, x, 61 + i * ROW, 0xE0E0E0);
+			}
+			if (work.places().isEmpty()) {
+				graphics.drawCenteredString(font, text("no_places"), width / 2, 70, 0xC0C0C0);
 			}
 		} else if (upkeep != null) {
 			graphics.drawString(font, text("larder", upkeep.pos().toShortString()), x, 41, 0xE0E0E0);

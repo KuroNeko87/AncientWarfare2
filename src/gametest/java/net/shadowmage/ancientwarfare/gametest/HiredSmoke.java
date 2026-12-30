@@ -314,7 +314,91 @@ final class HiredSmoke {
 				});
 			}
 			case 315 -> ClientSmoke.shot(mc, "72_items");
-			case 320 -> {
+			// a farm and those who work there
+			case 320 -> ClientSmoke.server(mc, p -> {
+				ServerLevel level = p.serverLevel();
+				for (BlockPos q : BlockPos.betweenClosed(at(-4, 5).below(), at(4, 12).below())) {
+					level.setBlockAndUpdate(q, Blocks.GRASS_BLOCK.defaultBlockState());
+				}
+				hold(p, new ItemStack(item("ancientwarfareautomation:crop_farm")));
+				p.setYRot(0);
+				p.setYHeadRot(0);
+				use(p, at(0, 3).below());
+				var farm = (net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity) level.getBlockEntity(at(0, 3));
+				farm.plants.setStackInSlot(0, new ItemStack(Items.WHEAT_SEEDS, 64));
+				farm.tools.setStackInSlot(0, new ItemStack(Items.BONE_MEAL, 16));
+				farm.turnField(17);
+				for (int x : new int[] {-2, 2}) {
+					HiredNpc npc = NpcContractItem.hire(level, NpcContractItem.of(HiredKind.WORKER), at(x, 2), Owner.of(p));
+					npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_HOE));
+					npc.setFood(6000);
+				}
+				hold(p, new ItemStack(item("ancientwarfare:iron_hammer")));
+				p.teleportTo(level, home.getX() + 5.5D, home.getY() + 3.0D, home.getZ() + 0.5D, 45, 35);
+				p.getAbilities().flying = true;
+				p.onUpdateAbilities();
+			});
+			case 520 -> {
+				ClientSmoke.shot(mc, "73_farm");
+				var farm = (net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity) mc.level.getBlockEntity(at(0, 3));
+				ClientSmoke.check(farm != null && farm.min() != null && !farm.isOn(17) && farm.isOn(16), "the client knows the area");
+				int tilled = 0;
+				for (BlockPos q : BlockPos.betweenClosed(farm.min().below(), farm.max().below())) {
+					tilled += mc.level.getBlockState(q).is(Blocks.FARMLAND) ? 1 : 0;
+				}
+				ClientSmoke.check(tilled > 3, "workers till the field: " + tilled);
+				ClientSmoke.server(mc, p -> {
+					p.teleportTo(p.serverLevel(), home.getX() + 0.5D, home.getY(), home.getZ() + 1.0D, 0, 20);
+					hold(p, ItemStack.EMPTY);
+					EncounterGameTests.click(p.level().getBlockState(at(0, 3)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 3)));
+				});
+			}
+			case 530 -> {
+				opened(mc, "WorkSiteScreen");
+				ClientSmoke.shot(mc, "74_site_storage");
+				press(mc, "Area");
+			}
+			case 535 -> press(mc, "X -");
+			case 542 -> {
+				ClientSmoke.shot(mc, "75_site_area");
+				var farm = ((net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu) mc.player.containerMenu).site;
+				ClientSmoke.check(farm.max().getX() - farm.min().getX() == 5, "the area became smaller: " + farm.min() + farm.max());
+				press(mc, "Sides");
+			}
+			case 545 -> ((Button) mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("Closed")).findFirst().orElseThrow()).onPress();
+			case 552 -> {
+				ClientSmoke.shot(mc, "76_site_sides");
+				ClientSmoke.check(mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("Harvest")).count() == 2, "a side was opened");
+				mc.screen.onClose();
+				ClientSmoke.server(mc, p -> {
+					ItemStack paper = new ItemStack(AncientWarfareNpc.WORK_ORDER.get());
+					Orders.addPlace(paper, p.level(), at(0, 3));
+					Orders.addPlace(paper, p.level(), at(3, 3));
+					((net.shadowmage.ancientwarfare.npc.item.OrderItem) paper.getItem()).change(paper, net.shadowmage.ancientwarfare.npc.item.OrderItem.Change.TURN, 0);
+					hold(p, paper);
+				});
+			}
+			case 560 -> mc.player.getMainHandItem().use(mc.level, mc.player, InteractionHand.MAIN_HAND);
+			case 566 -> {
+				opened(mc, "OrderScreen");
+				ClientSmoke.shot(mc, "77_work_order");
+				press(mc, "By day");
+			}
+			case 574 -> {
+				ClientSmoke.check(Orders.Work.read(mc.player.getMainHandItem()).night(), "the shift was changed");
+				mc.screen.onClose();
+				ClientSmoke.server(mc, p -> {
+					int i = 0;
+					for (String id : "ancientwarfareautomation:crop_farm ancientwarfare:wooden_gear ancientwarfare:iron_bearings ancientwarfare:steel_shaft ancientwarfarenpc:work_order".split(" ")) {
+						p.getInventory().setItem(i++, new ItemStack(item(id)));
+					}
+					p.getInventory().setItem(i++, net.shadowmage.ancientwarfare.automation.item.SiteUpgradeItem.of(net.shadowmage.ancientwarfare.automation.item.SiteUpgrade.SIZE_MEDIUM));
+					p.getInventory().setItem(i, net.shadowmage.ancientwarfare.automation.item.SiteUpgradeItem.of(net.shadowmage.ancientwarfare.automation.item.SiteUpgrade.TOOL_QUALITY_3));
+				});
+			}
+			case 582 -> {
+				ClientSmoke.shot(mc, "78_work_items");
+				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
 				return true;
 			}
 			default -> {}

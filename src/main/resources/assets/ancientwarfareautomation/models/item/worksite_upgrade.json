@@ -1,0 +1,71 @@
+{
+ "parent": "ancientwarfareautomation:item/worksite_upgrade_size_medium",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.0
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_size_medium"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.01
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_size_large"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.02
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_quarry_medium"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.03
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_quarry_large"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.04
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_enchanted_tools_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.05
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_enchanted_tools_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.06
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_tool_quality_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.07
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_tool_quality_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.08
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_tool_quality_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.09
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_basic_chunk_loader"
+  },
+  {
+   "predicate": {
+    "ancientwarfareautomation:upgrade": 0.1
+   },
+   "model": "ancientwarfareautomation:item/worksite_upgrade_quarry_chunk_loader"
+  }
+ ]
+}

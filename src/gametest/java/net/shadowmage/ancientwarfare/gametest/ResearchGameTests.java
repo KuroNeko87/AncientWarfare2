@@ -127,7 +127,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 31, "expected 31 gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 40, "expected 40 gated recipes, got " + recipes.size());
 		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
 			ResearchRecipe recipe = holder.value();
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());
@@ -475,6 +475,11 @@ public class ResearchGameTests {
 		for (String name : ("engineering_station research_station research_book steel_ingot wooden_hammer stone_hammer iron_hammer gold_hammer diamond_hammer "
 				+ "wooden_quill stone_quill iron_quill gold_quill diamond_quill").split(" ")) {
 			if (!BuiltInRegistries.ITEM.containsKey(id(name))) {
+				missing.add(name);
+			}
+		}
+		for (String name : "ancientwarfareautomation:crop_farm ancientwarfareautomation:worksite_upgrade ancientwarfarenpc:work_order".split(" ")) {
+			if (!BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(name))) {
 				missing.add(name);
 			}
 		}

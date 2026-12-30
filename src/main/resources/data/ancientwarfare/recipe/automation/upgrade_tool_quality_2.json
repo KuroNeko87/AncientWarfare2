@@ -1,0 +1,24 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:construction",
+ "pattern": [
+  "PSA"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:diamond_pickaxe"
+  },
+  "A": {
+   "item": "minecraft:diamond_axe"
+  },
+  "S": {
+   "item": "minecraft:diamond_shovel"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:worksite_upgrade",
+  "components": {
+   "ancientwarfareautomation:site_upgrade": "tool_quality_2"
+  }
+ }
+}

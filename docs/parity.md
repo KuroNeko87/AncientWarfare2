@@ -85,9 +85,10 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
 | Trading with faction traders, 132 trade lists, changing offers in creative mode | Ported, tested | `TradeGameTests`, client run with the mouse. Two real clients at one trader: not tested | Lists are datapack files |
 | Bard songs, siege engines, dialogue | Not started | |
-| Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Workers wait for work sites (M3b), engineers for siege engines (M7) |
+| Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Engineers wait for siege engines (M7) |
 | Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns: M6a |
 | Permanent identity of hired people, list of the baton's group | New, tested | Not in 1.12.2, where the baton forgot people who were packed up or revived. [hired-people.md](hired-people.md), `PersonGameTests` |
+| Crop farm; workers at work sites; work orders; upgrades for size, tools and enchanted tools; machine parts | Ported, tested | `WorkGameTests`, client run. The other five work sites, chunk loader upgrades: M3b-2 to M3b-4. Driving sites by torque: M4 |
 | Teams and claims | New, tested | [faction-integrations.md](faction-integrations.md). 1.12.2 knew teams of the scoreboard and FTB, but no claims |
 | Skins of players by name | Not started | Any of the mod's own skins can be chosen. The rest: M6b |
 | Traders, couriers, bards and siege engineers of players; work, trade and routing orders | Not started | M3b, M4, M5, M7 |

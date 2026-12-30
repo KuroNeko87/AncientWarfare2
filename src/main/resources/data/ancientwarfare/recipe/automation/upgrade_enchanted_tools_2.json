@@ -1,0 +1,30 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:mass_production",
+ "pattern": [
+  "B B",
+  "III"
+ ],
+ "key": {
+  "B": {
+   "type": "neoforge:components",
+   "items": "minecraft:enchanted_book",
+   "components": {
+    "minecraft:stored_enchantments": {
+     "levels": {
+      "minecraft:fortune": 2
+     }
+    }
+   }
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:worksite_upgrade",
+  "components": {
+   "ancientwarfareautomation:site_upgrade": "enchanted_tools_2"
+  }
+ }
+}

@@ -39,6 +39,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 84 | People of older worlds take the UUID of their present body as identity | Old batons remember that very UUID, so they stay right even if somebody is packed up or revived first. Nothing has to be rewritten | A random one, and exchanging it in the baton at its next use: too late for whoever was packed up before | Port |
 | 85 | Whoever is away stays in the baton's group, counts towards the 64 and is removed only by the player, in a list that opens with a new command of the wheel | A group that forgets on its own is what was to be repaired. No new key, see 67 | Not counting them; removing the lost by themselves | Owner; the list: Port |
 | 86 | Two loaded bodies with one identity both stay. The one the world knows is found. Only a contract makes a new identity | A chunk that loads must never make the original somebody else, and nobody disappears | Changing or removing the later one | Port, by the owner's rules |
+| 87 | Work sites do not remember who works there. Workers carry their order or look for a place each time | There is nothing that could be wrong after packing, revival or a sale, and the owner is asked at each delivery | A list of workers in the site, by person | Port |
+| 88 | What crop farms know is one kind of datapack file, `aw_farming`, for exceptions only | Ordinary crops of any mod are recognized by their stages, so most need no file | Three lists as in 1.12.2; one entry for every crop | Port |
+| 89 | Machine parts are nine items | Recipes and research of this and other mods ask for gears by tag, and a tag holds items, not components | One item with a component, as with upgrades and coins | Port |
 
 ## Missing content
 

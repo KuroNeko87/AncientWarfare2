@@ -1,0 +1,5 @@
+{
+ "kind": "soil",
+ "block": "minecraft:dirt",
+ "tilled": "minecraft:farmland"
+}

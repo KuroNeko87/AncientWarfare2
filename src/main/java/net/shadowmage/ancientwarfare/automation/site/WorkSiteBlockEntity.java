@@ -1,0 +1,555 @@
+package net.shadowmage.ancientwarfare.automation.site;
+
+import com.mojang.authlib.GameProfile;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.shadowmage.ancientwarfare.automation.config.AWAutomationConfig;
+import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
+import net.shadowmage.ancientwarfare.automation.item.SiteUpgradeItem;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.core.api.IWorkSite;
+import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
+
+import javax.annotation.Nullable;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
+
+/**
+ * What all work sites share: energy that workers bring, an area, storage, upgrades. It acts for its owner; every block it changes is asked about,
+ * because the area may reach into somebody else's land. It loads no chunks to look at its area.
+ */
+public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSite, MenuProvider {
+	/** Fields are counted in rows of this length, whatever size the area has. */
+	public static final int ROW = 16;
+	private static final int PAUSE = 20;
+
+	/** One thing to do. @see #next() */
+	protected interface Job {
+		/** @return false if nothing came of it; then nothing is paid and the site waits a moment */
+		boolean run(ServerLevel level);
+	}
+
+	public final ItemStackHandler main = new Part(27) {};
+	public final ItemStackHandler plants = new Part(3) {
+		@Override
+		public boolean isItemValid(int slot, ItemStack stack) {
+			return isPlant(stack);
+		}
+	};
+	public final ItemStackHandler tools = new Part(3) {
+		@Override
+		public boolean isItemValid(int slot, ItemStack stack) {
+			return isTool(stack);
+		}
+	};
+	private final Map<Store.Side, Store> sides = new EnumMap<>(Store.Side.class);
+	private final Set<SiteUpgrade> upgrades = EnumSet.noneOf(SiteUpgrade.class);
+	private final Queue<BlockPos> toLookAt = new ArrayDeque<>();
+	/** Fields that are not worked, counted from the corner of the area. */
+	private final BitSet off = new BitSet(ROW * ROW);
+	@Nullable
+	private Owner owner;
+	private double energy;
+	@Nullable
+	private BlockPos min;
+	@Nullable
+	private BlockPos max;
+	private int wait = PAUSE;
+	private int activeCheck;
+
+	private class Part extends ItemStackHandler {
+		Part(int size) {
+			super(size);
+		}
+
+		@Override
+		protected void onContentsChanged(int slot) {
+			setChanged();
+		}
+
+		@Override
+		public void deserializeNBT(HolderLookup.Provider registries, CompoundTag tag) {
+			if (tag.getInt("Size") == getSlots()) {
+				super.deserializeNBT(registries, tag);
+			}
+		}
+	}
+
+	protected WorkSiteBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+		Arrays.stream(Store.Side.values()).forEach(s -> sides.put(s, Store.NONE));
+		sides.put(Store.Side.BOTTOM, Store.MAIN);
+		sides.put(Store.Side.FRONT, Store.PLANTS);
+		sides.put(Store.Side.TOP, Store.TOOLS);
+	}
+
+	// ---- what a kind of site decides
+
+	/** What to do now, the most important first; null if there is nothing. */
+	@Nullable
+	protected abstract Job next();
+
+	/** Looks at one field of the area and notes what there is to do. */
+	protected abstract void look(ServerLevel level, BlockPos field);
+
+	/** The area or its fields have changed: forget what is no longer in it. */
+	protected abstract void areaChanged();
+
+	protected abstract boolean isPlant(ItemStack stack);
+
+	protected abstract boolean isTool(ItemStack stack);
+
+	/** In units; one worker brings about 50 each time. */
+	protected double cost() {
+		return Math.max(0.0D, AWCoreConfig.ENERGY_PER_WORK_UNIT.get() - SiteUpgrade.saving(upgrades));
+	}
+
+	protected Set<SiteUpgrade> possibleUpgrades() {
+		return EnumSet.of(SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3);
+	}
+
+	// ---- the work
+
+	void tick() {
+		if (!(level instanceof ServerLevel server) || stopped()) {
+			return;
+		}
+		if (wait > 0) {
+			wait--;
+		} else {
+			if (--activeCheck < 0) {
+				activeCheck = 60;
+				boolean active = energy > 0.0D;
+				if (getBlockState().getValue(WorkSiteBlock.ACTIVE) != active) {
+					server.setBlock(worldPosition, getBlockState().setValue(WorkSiteBlock.ACTIVE, active), Block.UPDATE_CLIENTS);
+				}
+			}
+			Job job = owner == null ? null : next();
+			if (job != null && cost() <= energy) {
+				if (job.run(server)) {
+					energy -= cost();
+					setChanged();
+				} else {
+					wait = PAUSE;
+				}
+			}
+		}
+		if (min == null || owner == null) {
+			return;
+		}
+		if (toLookAt.isEmpty()) {
+			for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+				if (isField(p)) {
+					toLookAt.add(p.immutable());
+				}
+			}
+		}
+		BlockPos field = toLookAt.poll();
+		if (field != null && level.isLoaded(field)) {
+			look(server, field);
+		}
+		if (level.getGameTime() % 20 == 0) {
+			gather(server);
+		}
+	}
+
+	private boolean stopped() {
+		return level.getDirectSignalTo(worldPosition) != 0;
+	}
+
+	/** What lies in the area goes into the storage as far as there is room. */
+	private void gather(ServerLevel level) {
+		for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, AABB.encapsulatingFullBlocks(min, max), ItemEntity::isAlive)) {
+			if (may(item.blockPosition())) {
+				ItemStack left = put(item.getItem().copy(), plants, main);
+				if (left.isEmpty()) {
+					item.discard();
+				} else if (left.getCount() != item.getItem().getCount()) {
+					item.setItem(left);
+				}
+			}
+		}
+	}
+
+	/** Whether the owner may change the block there, by all who protect land. */
+	protected final boolean may(BlockPos pos) {
+		return level instanceof ServerLevel server && Access.allows(server, pos, owner, Access.Action.CHANGE);
+	}
+
+	/** Somebody for the parts of the game that want a player. */
+	protected final FakePlayer hand(ServerLevel level) {
+		return FakePlayerFactory.get(level, owner == null || owner.name().isEmpty() ? new GameProfile(net.minecraft.Util.NIL_UUID, "[AncientWarfare]") : new GameProfile(owner.id(), owner.name()));
+	}
+
+	/** What the block gives, with the site's tools. */
+	protected final List<ItemStack> drops(ServerLevel level, BlockPos pos, BlockState state) {
+		ItemStack tool = new ItemStack(Items.DIAMOND_HOE);
+		int fortune = SiteUpgrade.fortune(upgrades);
+		if (fortune > 0) {
+			tool.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), fortune);
+		}
+		return new ArrayList<>(Block.getDrops(state, level, pos, level.getBlockEntity(pos), null, tool));
+	}
+
+	/** Takes the block away without drops, if nobody objects. */
+	protected final boolean take(ServerLevel level, BlockPos pos, BlockState state) {
+		if (!may(pos) || AWAutomationConfig.BREAK_EVENTS.get() && CommonHooks.fireBlockBreak(level, GameType.SURVIVAL, hand(level), pos, state).isCanceled()) {
+			return false;
+		}
+		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+		return level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), Block.UPDATE_ALL);
+	}
+
+	/** Whether all of it fits, plants first into their own places. */
+	protected final boolean fits(List<ItemStack> stacks) {
+		ItemStackHandler p = copy(plants);
+		ItemStackHandler m = copy(main);
+		return stacks.stream().allMatch(s -> put(s.copy(), p, m).isEmpty());
+	}
+
+	protected final void store(ServerLevel level, BlockPos at, List<ItemStack> stacks) {
+		for (ItemStack s : stacks) {
+			Containers.dropItemStack(level, at.getX(), at.getY(), at.getZ(), put(s, plants, main));
+		}
+	}
+
+	private static ItemStackHandler copy(ItemStackHandler from) {
+		ItemStackHandler to = new ItemStackHandler(from.getSlots());
+		for (int i = 0; i < from.getSlots(); i++) {
+			to.setStackInSlot(i, from.getStackInSlot(i).copy());
+		}
+		return to;
+	}
+
+	private ItemStack put(ItemStack stack, IItemHandler plants, IItemHandler main) {
+		ItemStack left = isPlant(stack) ? net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(plants, stack, false) : stack;
+		return net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(main, left, false);
+	}
+
+	// ---- energy
+
+	/** As in 1.12.2 this asks only whether energy is wanted, not whether anything grows. */
+	@Override
+	public boolean hasWork() {
+		return level != null && energy < most() && !stopped();
+	}
+
+	private static double most() {
+		return AWCoreConfig.ENERGY_PER_WORK_UNIT.get() * 3.0D;
+	}
+
+	public double energy() {
+		return energy;
+	}
+
+	@Override
+	public void addEnergyFromPlayer(Player player) {
+		if (mayUse(player)) {
+			addEnergyFromWorker(1.0D);
+		}
+	}
+
+	@Override
+	public void addEnergyFromWorker(double effectiveness) {
+		energy = Math.clamp(energy + AWCoreConfig.ENERGY_PER_WORK_UNIT.get() * effectiveness, 0.0D, most());
+		setChanged();
+	}
+
+	// ---- whose it is
+
+	@Nullable
+	@Override
+	public Owner owner() {
+		return owner;
+	}
+
+	/** Placed by somebody who looked that way. The first area is that of 1.12.2: seven wide, four deep. */
+	public void begin(Owner owner, Direction ahead) {
+		this.owner = owner;
+		BlockPos a = worldPosition.relative(ahead).relative(ahead.getCounterClockWise(), 2);
+		BlockPos b = worldPosition.relative(ahead, 4).relative(ahead.getClockWise(), 4);
+		setArea(a, b);
+	}
+
+	public boolean mayUse(Player player) {
+		return level instanceof ServerLevel server && Access.mayCommand(server.getServer(), owner, player);
+	}
+
+	public Component refusal() {
+		return Component.translatable("message.ancientwarfareautomation.not_yours", getBlockState().getBlock().getName(), owner == null ? "" : owner.name());
+	}
+
+	// ---- the area
+
+	@Nullable
+	public BlockPos min() {
+		return min;
+	}
+
+	@Nullable
+	public BlockPos max() {
+		return max;
+	}
+
+	public int widest() {
+		return upgrades.contains(SiteUpgrade.SIZE_LARGE) ? 16 : upgrades.contains(SiteUpgrade.SIZE_MEDIUM) ? 9 : 5;
+	}
+
+	private void setArea(BlockPos a, BlockPos b) {
+		min = BlockPos.min(a, b);
+		max = BlockPos.max(a, b);
+		toLookAt.clear();
+		areaChanged();
+		tell();
+	}
+
+	/** It has to touch the site and must not cover it. */
+	private boolean fitsHere(BlockPos a, BlockPos b) {
+		int x = worldPosition.getX();
+		int z = worldPosition.getZ();
+		boolean touches = a.getX() <= x + 1 && b.getX() >= x - 1 && a.getZ() <= z + 1 && b.getZ() >= z - 1;
+		boolean covers = a.getX() <= x && b.getX() >= x && a.getZ() <= z && b.getZ() >= z;
+		return touches && !covers && a.getX() <= b.getX() && a.getZ() <= b.getZ();
+	}
+
+	/** One block that way, if it still touches the site. */
+	public void move(Direction to) {
+		if (min != null && to.getAxis().isHorizontal() && fitsHere(min.relative(to), max.relative(to))) {
+			setArea(min.relative(to), max.relative(to));
+		}
+	}
+
+	/** Larger or smaller along one axis, on the side away from the site. */
+	public void resize(Direction.Axis axis, boolean larger) {
+		if (min == null || !axis.isHorizontal()) {
+			return;
+		}
+		int size = max.get(axis) - min.get(axis) + 1;
+		if (larger ? size >= widest() : size <= 1) {
+			return;
+		}
+		Direction down = Direction.get(Direction.AxisDirection.NEGATIVE, axis);
+		boolean atMin = min.get(axis) < worldPosition.get(axis);
+		BlockPos a = atMin ? min.relative(down, larger ? 1 : -1) : min;
+		BlockPos b = atMin ? max : max.relative(down, larger ? -1 : 1);
+		if (fitsHere(a, b)) {
+			setArea(a, b);
+		}
+	}
+
+	/** Counted from the corner of the area, in rows of {@link #ROW}. */
+	public boolean isOn(int field) {
+		return !off.get(field);
+	}
+
+	public void turnField(int field) {
+		if (field >= 0 && field < ROW * ROW) {
+			off.flip(field);
+			toLookAt.clear();
+			areaChanged();
+			tell();
+		}
+	}
+
+	/** In the area and switched on. */
+	protected final boolean isField(BlockPos p) {
+		return min != null && p.getX() >= min.getX() && p.getX() <= max.getX() && p.getZ() >= min.getZ() && p.getZ() <= max.getZ() && isOn((p.getZ() - min.getZ()) * ROW + p.getX() - min.getX());
+	}
+
+	// ---- upgrades
+
+	public Set<SiteUpgrade> upgrades() {
+		return upgrades;
+	}
+
+	/** Lesser ones that it replaces come out. @return false if it is of no use here */
+	public boolean improve(SiteUpgrade upgrade) {
+		if (!possibleUpgrades().contains(upgrade) || upgrades.contains(upgrade) || upgrades.stream().anyMatch(u -> u.beats(upgrade))) {
+			return false;
+		}
+		for (SiteUpgrade old : List.copyOf(upgrades)) {
+			if (upgrade.beats(old)) {
+				upgrades.remove(old);
+				spill(SiteUpgradeItem.of(old));
+			}
+		}
+		upgrades.add(upgrade);
+		tell();
+		return true;
+	}
+
+	// ---- sides
+
+	public Store store(Store.Side side) {
+		return sides.get(side);
+	}
+
+	public void nextStore(Store.Side side) {
+		sides.put(side, Store.values()[(sides.get(side).ordinal() + 1) % Store.values().length]);
+		if (level != null) {
+			level.invalidateCapabilities(worldPosition);
+		}
+		tell();
+	}
+
+	/** For hoppers and pipes. */
+	@Nullable
+	public IItemHandler through(@Nullable Direction side) {
+		return side == null ? null : switch (sides.get(Store.Side.of(getBlockState().getValue(WorkSiteBlock.FACING), side))) {
+			case NONE -> null;
+			case MAIN -> main;
+			case PLANTS -> plants;
+			case TOOLS -> tools;
+		};
+	}
+
+	@Override
+	public void setBlockState(BlockState state) {
+		boolean turned = getBlockState().getValue(WorkSiteBlock.FACING) != state.getValue(WorkSiteBlock.FACING);
+		super.setBlockState(state);
+		if (turned && level != null) {
+			level.invalidateCapabilities(worldPosition);
+		}
+	}
+
+	private void spill(ItemStack stack) {
+		if (level != null && !stack.isEmpty()) {
+			Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
+		}
+	}
+
+	/** Everything comes out once. */
+	void spill() {
+		for (ItemStackHandler part : List.of(main, plants, tools)) {
+			for (int i = 0; i < part.getSlots(); i++) {
+				ItemStack stack = part.getStackInSlot(i);
+				part.setStackInSlot(i, ItemStack.EMPTY);
+				spill(stack);
+			}
+		}
+		upgrades.forEach(u -> spill(SiteUpgradeItem.of(u)));
+		upgrades.clear();
+	}
+
+	// ---- window, saving, sending
+
+	@Override
+	public Component getDisplayName() {
+		return getBlockState().getBlock().getName();
+	}
+
+	@Override
+	public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+		return new WorkSiteMenu(id, inventory, this);
+	}
+
+	private void tell() {
+		setChanged();
+		if (level != null && !level.isClientSide) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		}
+	}
+
+	/** What the client knows too. The area is stored as distances from the block, so that it is right wherever a building is placed. */
+	private void writeShown(CompoundTag tag) {
+		Owner.write(tag, owner);
+		tag.putIntArray("upgrades", upgrades.stream().mapToInt(Enum::ordinal).toArray());
+		if (min != null) {
+			BlockPos a = min.subtract(worldPosition);
+			BlockPos b = max.subtract(worldPosition);
+			tag.putIntArray("area", new int[] {a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ()});
+		}
+		tag.putLongArray("fieldsOff", off.toLongArray());
+		tag.putIntArray("sides", sides.values().stream().mapToInt(Enum::ordinal).toArray());
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		writeShown(tag);
+		tag.putDouble("storedEnergy", energy);
+		tag.put("mainInventory", main.serializeNBT(registries));
+		tag.put("plantableInventory", plants.serializeNBT(registries));
+		tag.put("miscInventory", tools.serializeNBT(registries));
+	}
+
+	@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		owner = Owner.read(tag);
+		upgrades.clear();
+		for (int i : tag.getIntArray("upgrades")) {
+			if (i >= 0 && i < SiteUpgrade.values().length) {
+				upgrades.add(SiteUpgrade.values()[i]);
+			}
+		}
+		int[] a = tag.getIntArray("area");
+		boolean there = a.length == 6 && Arrays.stream(a).allMatch(i -> Math.abs(i) <= 128);
+		min = there ? worldPosition.offset(a[0], a[1], a[2]) : null;
+		max = there ? worldPosition.offset(a[3], a[4], a[5]) : null;
+		off.clear();
+		off.or(BitSet.valueOf(tag.getLongArray("fieldsOff")));
+		int[] s = tag.getIntArray("sides");
+		if (s.length == Store.Side.values().length && Arrays.stream(s).allMatch(i -> i >= 0 && i < Store.values().length)) {
+			for (Store.Side side : Store.Side.values()) {
+				sides.put(side, Store.values()[s[side.ordinal()]]);
+			}
+		}
+		energy = Math.max(0.0D, tag.getDouble("storedEnergy"));
+		main.deserializeNBT(registries, tag.getCompound("mainInventory"));
+		plants.deserializeNBT(registries, tag.getCompound("plantableInventory"));
+		tools.deserializeNBT(registries, tag.getCompound("miscInventory"));
+	}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		CompoundTag tag = super.getUpdateTag(registries);
+		writeShown(tag);
+		return tag;
+	}
+
+	@Nullable
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+}

@@ -1,0 +1,24 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:engineering",
+ "pattern": [
+  "PSA"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:iron_pickaxe"
+  },
+  "A": {
+   "item": "minecraft:iron_axe"
+  },
+  "S": {
+   "item": "minecraft:iron_shovel"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:worksite_upgrade",
+  "components": {
+   "ancientwarfareautomation:site_upgrade": "tool_quality_1"
+  }
+ }
+}

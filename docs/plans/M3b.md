@@ -37,7 +37,7 @@ Each is finished and tested before the next.
 
 | Step | Contents |
 |---|---|
-| M3b-1 | What all sites share: energy, owner, area, storage and sides, upgrades, windows, drawn borders. Crop farm. Workers at work, work order, night shift |
+| M3b-1 (built 2026-12-30, wiki page open) | What all sites share: energy, owner, area, storage and sides, upgrades, windows, drawn borders. Crop farm. Workers at work, work order, night shift |
 | M3b-2 | Tree farm and fruit farm |
 | M3b-3 | Animal farm and fish farm |
 | M3b-4 | Quarry, its events, upgrades that keep chunks loaded |

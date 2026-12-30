@@ -112,7 +112,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Barbarians die with the human voice, as in 1.12.2. Dryads and satyrs have no recorded attack there and make the ordinary sound of a blow.
 
 **Hired people**
-- Soldiers, workers and priests come from a contract (`npc_spawner`), are dressed and named in a window, get levels, eat, patrol, sleep and flee as in 1.12.2. Workers have no work sites yet.
+- Soldiers, workers and priests come from a contract (`npc_spawner`), are dressed and named in a window, get levels, eat, patrol, sleep and flee as in 1.12.2.
 - Who may command them, use a gate or a town hall is decided in one place, for scoreboard teams, FTB Teams, and Open Parties and Claims. Allies are spared but may not command. Offline owners count. See [docs/faction-integrations.md](docs/faction-integrations.md).
 - What they do to blocks is checked against FTB Chunks, Open Parties and Claims and spawn protection in the name of their owner. In 1.12.2 nothing was checked. If nobody can answer, the answer is no.
 - Soldiers attack strangers on sight, as in 1.12.2, but now never where PvP is not allowed, and it can be switched off (`attack_strangers`).
@@ -133,6 +133,14 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - NPCs with shields raise them, which the port had left out. In 1.12.2 a shield stayed up as long as somebody kept striking; here it comes down after a second and stays down for two. An axe knocks it away. `use_shields` switches it off.
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
+
+**Work sites** (so far: the crop farm)
+- Energy, costs, stores and the first area are those of 1.12.2. Moving and resizing the area is decided by the server.
+- Each block a site changes is checked in the name of its owner, also where its area reaches into somebody else's claim. In 1.12.2 only a break event was sent.
+- A place of a work order that goes "by time" is left when the time is up. In 1.12.2 the clock started anew with every delivery, so nobody ever left. New places start with one minute instead of none.
+- The farm plants what grows in stages, cane, cactus and what a datapack names; no flowers and saplings, which 1.12.2 would sow too. It plants the same crop again, and plants through grass that stands in the way.
+- Borders of areas show while a hammer, an upgrade, a work order or a farm is in the hand, not always.
+- The machine parts are nine items instead of one with nine damage values, because item tags cannot tell components apart. Crop farms in old buildings belong to nobody and stand still.
 
 **Integrations**
 - Every use of another mod has one switch, `integrations` in `ancientwarfare-core-server.toml`, and `/aw compat integrations` shows its state. `use_better_combat` of earlier alphas is now `integrations.better_combat`.
@@ -190,6 +198,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after alpha 9 | M3b-1, first part: crop farm with area, storage, sides and upgrades for size, tools and enchanted tools; workers and researchers at work; work orders with night shift; nine machine parts; `aw_farming` datapack files. New mod id in the jar: `ancientwarfareautomation`, as in 1.12.2 |
 | 2026-12-30 | after alpha 9 | Hired people have a permanent identity, beyond what 1.12.2 had: [docs/hired-people.md](docs/hired-people.md). The baton keeps people who are packed up, fallen or away, and has a new command "Show the group" with a list to remove them. Copied contracts bring somebody new. A new owner starts without the orders of the last one. Buildings with hired people in them bring new persons each time. New public class `npc.api.HiredPeople`. NPC network version 3: server and clients need the same version. A baton used with this version is empty in alpha 9 |
 | 2026-12-30 | `443299f94`, `43e192a13`, `aee6d4edd`, alpha 9 | N0: Minecraft 1.21.1 and NeoForge. Data components, payloads, tags for the kinds of items, datapack converter, one script for all generated data. What players notice is under "Different between alpha 8 and alpha 9"; what was found on the way is BUG-N0-01 to -06 in the issue register |
 | 2026-12-29 | `8fe78c283` to `fbbe272c6`, alpha 5 | M2e-1: large buildings can be taken back. Every old template placed and taken back by script, and what that found: walls, fences and torches of large buildings, contents of chests in the way, spawners and dried farmland left behind by undo, things lying around afterwards. Recorded late: `fe6396a4d` (nobody climbs out of a coffin when a building is taken back) and `98bd0ee9e` (vines turned back to their trunks) |

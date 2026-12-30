@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.blockentity;
 
+import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
@@ -136,7 +137,18 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 	public boolean hasWork() {return energy < MAX_ENERGY;}
 
 	@Override
-	public void addEnergyFromPlayer(Player player) {addEnergy(AWCoreConfig.ENERGY_PER_WORK_UNIT.get());}
+	public void addEnergyFromPlayer(Player player) {addEnergyFromWorker(1.0D);}
+
+	@Override
+	public void addEnergyFromWorker(double effectiveness) {addEnergy(AWCoreConfig.ENERGY_PER_WORK_UNIT.get() * effectiveness);}
+
+	/** Whoever's book lies there. */
+	@Nullable
+	@Override
+	public Owner owner() {
+		UUID researcher = researcher();
+		return researcher == null ? null : new Owner(researcher, "");
+	}
 
 	@Override
 	protected void bookChanged() {

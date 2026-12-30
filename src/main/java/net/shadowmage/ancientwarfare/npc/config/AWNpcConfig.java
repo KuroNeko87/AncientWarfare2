@@ -26,6 +26,8 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue XP_PER_ATTACK;
 	public static final ModConfigSpec.IntValue XP_PER_KILL;
 	public static final ModConfigSpec.IntValue XP_PER_TRADE;
+	public static final ModConfigSpec.IntValue XP_PER_WORK;
+	public static final ModConfigSpec.IntValue WORK_TICKS;
 	public static final ModConfigSpec.DoubleValue LEVEL_DAMAGE;
 	public static final ModConfigSpec.BooleanValue ATTACK_STRANGERS;
 	public static final ModConfigSpec.BooleanValue SOLDIERS_EAT;
@@ -64,6 +66,7 @@ public final class AWNpcConfig {
 		XP_PER_ATTACK = b.comment("For each blow that hits.").defineInRange("xp_per_attack", 1, 0, 10000);
 		XP_PER_KILL = b.defineInRange("xp_per_kill", 5, 0, 10000);
 		XP_PER_TRADE = b.comment("For a trader, each time somebody buys.").defineInRange("xp_per_trade", 1, 0, 10000);
+		XP_PER_WORK = b.comment("For a worker, each time energy is handed over to a work site.").defineInRange("xp_per_work", 1, 0, 10000);
 		LEVEL_DAMAGE = b.comment("Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10.").defineInRange("damage_per_level", 0.05D, 0.0D, 10.0D);
 		b.pop();
 		b.comment("Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml.").push("hired");
@@ -76,6 +79,7 @@ public final class AWNpcConfig {
 				() -> List.of("minecraft:apple=3000", "minecraft:mushroom_stew=4500", "minecraft:rotten_flesh=0", "minecraft:poisonous_potato=0", "minecraft:spider_eye=0"),
 				o -> o instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+=\\d{1,8}"));
 		ACTION_RANGE = b.comment("How near, in blocks, an NPC has to be to take food or lie down.").defineInRange("action_range", 3, 2, 16);
+		WORK_TICKS = b.comment("How long a worker takes to hand over energy to a work site once, in ticks. More: slower.").defineInRange("work_ticks", 50, 1, 12000);
 		KEEP_EQUIPMENT = b.comment("Who dies near a town hall keeps the equipment for the day a priest brings them back. Off: it drops.").define("keep_equipment", false);
 		KEEP_ORDERS = b.comment("The same for written orders.").define("keep_orders", true);
 		PACK_CREATIVE_ONLY = b.comment("Only players in creative mode can put an NPC back into its contract.").define("pack_up_creative_only", false);

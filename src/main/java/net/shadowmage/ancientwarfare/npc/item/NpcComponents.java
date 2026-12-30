@@ -28,6 +28,7 @@ public final class NpcComponents {
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<CustomData>> PORTRAIT = register("npc_portrait", b -> b.persistent(CustomData.CODEC).networkSynchronized(CustomData.STREAM_CODEC));
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Orders.Patrol>> PATROL = register("patrol", b -> b.persistent(Orders.Patrol.CODEC));
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Orders.Upkeep>> UPKEEP = register("upkeep", b -> b.persistent(Orders.Upkeep.CODEC));
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Orders.Work>> WORK = register("work", b -> b.persistent(Orders.Work.CODEC));
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<CommandBatonItem.Mode>> BATON_MODE = register("baton_mode", b -> b.persistent(StringRepresentable.fromEnum(CommandBatonItem.Mode::values))
 			.networkSynchronized(ByteBufCodecs.idMapper(i -> CommandBatonItem.Mode.values()[i], CommandBatonItem.Mode::ordinal)));
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<CommandBatonItem.Member>>> BATON_GROUP = register("baton_group", b -> b.persistent(CommandBatonItem.Member.CODEC.sizeLimitedListOf(CommandBatonItem.MAX_GROUP))

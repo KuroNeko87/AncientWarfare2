@@ -1,0 +1,79 @@
+package net.shadowmage.ancientwarfare.automation.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
+import net.shadowmage.ancientwarfare.automation.config.AWAutomationConfig;
+import net.shadowmage.ancientwarfare.automation.item.SiteUpgradeItem;
+import net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity;
+import net.shadowmage.ancientwarfare.core.item.HammerItem;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+
+@EventBusSubscriber(modid = AncientWarfareAutomation.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+public final class AutomationClient {
+	private AutomationClient() {}
+
+	@SubscribeEvent
+	public static void screens(RegisterMenuScreensEvent event) {
+		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
+	}
+
+	@SubscribeEvent
+	public static void setup(FMLClientSetupEvent event) {
+		event.enqueueWork(() -> ItemProperties.register(AncientWarfareAutomation.UPGRADE.get(), AncientWarfareAutomation.id("upgrade"), (stack, level, entity, seed) -> SiteUpgradeItem.upgrade(stack) == null ? 0.0F : SiteUpgradeItem.upgrade(stack).ordinal() / 100.0F));
+	}
+
+	@EventBusSubscriber(modid = AncientWarfareAutomation.MOD_ID, value = Dist.CLIENT)
+	public static final class InWorld {
+		private InWorld() {}
+
+		private static boolean shows(Item item) {
+			return item instanceof HammerItem || item instanceof SiteUpgradeItem || item == AncientWarfareNpc.WORK_ORDER.get() || item == AncientWarfareAutomation.CROP_FARM.get().asItem();
+		}
+
+		/** Borders of the work sites around, while one holds something that has to do with them. */
+		@SubscribeEvent
+		public static void areas(RenderLevelStageEvent event) {
+			LocalPlayer player = Minecraft.getInstance().player;
+			if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || player == null || !AWAutomationConfig.SHOW_AREAS.get() || !shows(player.getMainHandItem().getItem())) {
+				return;
+			}
+			PoseStack pose = event.getPoseStack();
+			Vec3 camera = event.getCamera().getPosition();
+			var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+			VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+			pose.pushPose();
+			pose.translate(-camera.x, -camera.y, -camera.z);
+			BlockPos here = player.blockPosition();
+			for (int x = (here.getX() >> 4) - 4; x <= (here.getX() >> 4) + 4; x++) {
+				for (int z = (here.getZ() >> 4) - 4; z <= (here.getZ() >> 4) + 4; z++) {
+					LevelChunk chunk = player.level().getChunkSource().getChunkNow(x, z);
+					for (BlockEntity be : chunk == null ? java.util.List.<BlockEntity>of() : chunk.getBlockEntities().values()) {
+						if (be instanceof WorkSiteBlockEntity site && site.min() != null) {
+							LevelRenderer.renderLineBox(pose, lines, AABB.encapsulatingFullBlocks(site.min(), site.max()).inflate(0.01D), 1.0F, 1.0F, 1.0F, 0.9F);
+						}
+					}
+				}
+			}
+			pose.popPose();
+			buffers.endBatch(RenderType.lines());
+		}
+	}
+}

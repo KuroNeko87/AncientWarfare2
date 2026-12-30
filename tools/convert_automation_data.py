@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Deterministic 1.12.2 -> 1.20.1 converter for work sites, their upgrades, machine parts, and what crop farms know.
+
+usage: convert_automation_data.py <1.12.2 checkout> <port checkout>
+"""
+import json, pathlib, shutil, sys
+
+old = pathlib.Path(sys.argv[1]) / "src/main/resources/assets/ancientwarfare"
+res = pathlib.Path(sys.argv[2]) / "src/main/resources"
+NS = "ancientwarfareautomation"
+data, assets, core = res / f"data/{NS}", res / f"assets/{NS}", res / "assets/ancientwarfare"
+def write(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+def copy(a, b): b.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(a, b)
+def read(path): return json.loads(path.read_text("utf-8"))
+lang = {}
+for line in (old / "lang/en_US.lang").read_text("utf-8-sig").splitlines():
+    if "=" in line: k, v = line.split("=", 1); lang[k.strip()] = v.strip()
+text = {}
+
+# ---- machine parts: one item with damage values in 1.12.2, nine items here, because tags cannot tell components apart
+PARTS = [f"{m}_{p}" for p in ("gear", "bearings", "shaft") for m in ("wooden", "iron", "steel")]
+for i, n in enumerate(PARTS):
+    copy(old / f"textures/items/automation/{n}.png", core / f"textures/item/automation/{n}.png")
+    write(core / f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"ancientwarfare:item/automation/{n}"}})
+    text[f"item.ancientwarfare.{n}"] = lang[f"item.component.{i}.name"].replace("Set Set", "Set")
+for p, group in (("gear", "gears"), ("bearings", "bearings"), ("shaft", "shafts")):
+    for m, material in (("wooden", "wood"), ("iron", "iron"), ("steel", "steel")):
+        write(res / f"data/forge/tags/items/{group}/{material}.json", {"values": [f"ancientwarfare:{m}_{p}"]})
+
+ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "GEARWOOD": "forge:gears/wood",
+       "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray"}
+def part(o):
+    n = o["item"]
+    if n == "#PAPER": return {"item": "minecraft:paper"}
+    if n.startswith("#"): return {"tag": ORE[n[1:]]}
+    if o.get("type") == "ancientwarfare:item_nbt_relaxed":
+        if n != "minecraft:enchanted_book" or ",id:35s" not in o["nbt"]: raise SystemExit(f"unknown {o}")
+        return {"type": "neoforge:components", "items": n, "components": {"minecraft:stored_enchantments": {"levels": {"minecraft:fortune": int(o["nbt"].split("lvl:")[1][0])}}}}
+    if n.startswith("minecraft:") and n.split("_")[-1] in ("pickaxe", "axe", "shovel", "hoe"): return {"item": n}
+    raise SystemExit(f"unmapped item {n}")
+def recipe(file, name, result, gated=True):
+    r = read(old / f"{'research_recipes' if gated else 'recipes'}/{file}.json")
+    head = {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}"} if gated else {"type": "minecraft:crafting_shaped", "category": "misc"}
+    write(res / f"data/ancientwarfare/recipes/{name}.json", {**head, "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})
+for n in PARTS: recipe(f"automation/{n}", f"automation/{n}", {"item": f"ancientwarfare:{n}"}, False)
+recipe("npc/work_order", "npc/work_order", {"item": "ancientwarfarenpc:work_order"})
+
+# ---- work sites
+SITES = ["crop_farm"]
+TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
+for site in SITES:
+    t = {k: f"{NS}:block/{v.split('/')[-1]}" for k, v in read(old / f"blockstates/automation/{site}.json")["defaults"]["textures"].items()}
+    idle = f"{site}_rear_inactive"
+    for f in [v.split("/")[-1] for v in t.values()] + [idle]:
+        copy(old / f"textures/blocks/automation/{f}.png", assets / f"textures/block/{f}.png")
+        meta = old / f"textures/blocks/automation/{f}.png.mcmeta"
+        if meta.exists(): write(assets / f"textures/block/{f}.png.mcmeta", read(meta))
+    write(assets / f"models/block/{site}.json", {"parent": "minecraft:block/cube", "textures": {**t, "south": f"{NS}:block/{idle}"}})
+    write(assets / f"models/block/{site}_active.json", {"parent": "minecraft:block/cube", "textures": t})
+    write(assets / f"models/item/{site}.json", {"parent": f"{NS}:block/{site}"})
+    write(assets / f"blockstates/{site}.json", {"variants": {f"active={a},facing={d}": {"model": f"{NS}:block/{site}{'_active' if a == 'true' else ''}", **({"y": y} if y else {})} for a in ("false", "true") for d, y in TURN.items()}})
+    write(data / f"loot_tables/blocks/{site}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{site}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    text[f"block.{NS}.{site}"] = lang[f"tile.{site}.name"]
+    recipe(f"automation/worksite/{site}", f"automation/{site}", {"item": f"{NS}:{site}"})
+p = res / "data/minecraft/tags/blocks/mineable/axe.json"
+write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:{s}" for s in SITES})})
+
+# ---- upgrades. The order is that of the damage values
+UPGRADES = "size_medium size_large quarry_medium quarry_large enchanted_tools_1 enchanted_tools_2 tool_quality_1 tool_quality_2 tool_quality_3 basic_chunk_loader quarry_chunk_loader".split()
+PICTURES = "bounds_medium bounds_large quarry_medium quarry_large enchanted_tools_1 enchanted_tools_2 quality_tools_1 quality_tools_2 quality_tools_3 chunkloader_basic chunkloader_quarry".split()
+LATER = {"quarry_medium", "quarry_large", "basic_chunk_loader", "quarry_chunk_loader"}  # come with the quarry and the chunk loaders
+for i, (n, picture) in enumerate(zip(UPGRADES, PICTURES)):
+    copy(old / f"textures/items/automation/upgrade_{picture}.png", assets / f"textures/item/upgrade_{n}.png")
+    write(assets / f"models/item/worksite_upgrade_{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/upgrade_{n}"}})
+    text[f"item.{NS}.worksite_upgrade.{n}"] = lang[f"item.worksite_upgrade.{i}.name"]
+    if n not in LATER: recipe(f"automation/worksite/upgrade/{n}", f"automation/upgrade_{n}", {"item": f"{NS}:worksite_upgrade", "nbt": {"upgrade": n}})
+write(assets / "models/item/worksite_upgrade.json", {"parent": f"{NS}:item/worksite_upgrade_size_medium", "overrides": [{"predicate": {f"{NS}:upgrade": i / 100}, "model": f"{NS}:item/worksite_upgrade_{n}"} for i, n in enumerate(UPGRADES)]})
+
+# ---- what crop farms know beyond ordinary crops
+RENAMED = {"minecraft:reeds": "minecraft:sugar_cane", "minecraft:grass": "minecraft:grass_block", "minecraft:grass_path": "minecraft:dirt_path"}
+KIND = {"keep_bottom": "keep_bottom", "mature_defined": "ripe", "break_only": "take", "tall": "tall"}
+def farming(block, **o):
+    block = RENAMED.get(block, block)
+    write(data / f"aw_farming/{block.strip('#').split(':')[1]}.json", {"kind": o.pop("kind"), "block": block, **o})
+for c in read(old / "registry/crop_farm/crop_blocks.json")["crops"]:
+    more = {"ripe": {k: str(v) for k, v in c["mature"].items()}} if "mature" in c else {"height": c["properties"]["height"]} if c["type"] == "tall" else {}
+    farming(c["crop"], kind=KIND[c["type"]], **more)
+for s in read(old / "registry/crop_farm/soil_blocks.json")["soils"]: farming(s["name"], kind="soil")
+farming("minecraft:red_sand", kind="soil")  # was the same block as sand
+for s in read(old / "registry/crop_farm/tillable_blocks.json")["tillable_mapping"]: farming(s["tillable"], kind="soil", tilled=RENAMED.get(s["tilled"], s["tilled"]))
+farming("minecraft:torchflower", kind="take")  # newer than 1.12.2: this crop turns into another block when it is ripe
+write(data / "tags/blocks/gourds.json", {"values": []}); write(data / "tags/items/plants.json", {"values": []})
+
+# ---- the work order
+npc = res / "assets/ancientwarfarenpc"
+copy(old / "textures/items/npc/work_order.png", npc / "textures/item/work_order.png")
+write(npc / "models/item/work_order.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "ancientwarfarenpc:item/work_order"}})
+
+more = json.loads((pathlib.Path(__file__).parent / "lang_automation_en_us.json").read_text("utf-8"))
+write(assets / "lang/en_us.json", {**text, **more})
+print(f"{len(PARTS)} parts, {len(SITES)} work sites, {len(UPGRADES)} upgrades, {len(list((data / 'aw_farming').glob('*.json')))} farming files")

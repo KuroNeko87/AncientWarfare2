@@ -1,0 +1,64 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_farming.schema.json",
+ "title": "Ancient Warfare 2: What crop farms know",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "kind",
+  "block"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "kind": {
+   "enum": [
+    "keep_bottom",
+    "tall",
+    "ripe",
+    "take",
+    "soil",
+    "ignore"
+   ],
+   "description": "keep_bottom: like sugar cane. tall: several blocks high. ripe: ready with certain properties. take: as it stands, never planted. soil: ground. ignore: left alone"
+  },
+  "block": {
+   "type": "string",
+   "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "An id or a #tag. An id goes before a tag"
+  },
+  "height": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 16,
+   "description": "For tall"
+  },
+  "ripe": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "string",
+     "boolean",
+     "number"
+    ]
+   },
+   "description": "For ripe: the block properties"
+  },
+  "tilled": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "For soil: what a hoe makes of it. Without it, things are planted on it as it is"
+  }
+ }
+}
