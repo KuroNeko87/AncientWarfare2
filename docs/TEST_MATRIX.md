@@ -23,6 +23,7 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 | T-05 | Weapons, stances and a duel with sword and shield | Dev client, Better Combat | `gradlew runClient -Psmoke=combat -PwithBetterCombat` | Block and strike in turn: 13 of 13 blows stopped (alpha 2: 5 of 29). Not repeated since | `b5218c1f5` |
 | T-06 | Every old template converts | Jar, clean dedicated server | `/aw structure convert <folder> true` | 1,471 of 1,471 | `98bd0ee9e` |
 | T-07 | Every change is recorded; every open point has a milestone | Any | `python tools/check_change_record.py`, `python tools/roadmap_stats.py --check` | Passed | see handoff |
+| T-08 | T-01, T-02, the jar alone on a clean Forge server, all tests with the jar on that server, T-04 and T-05, in one go | Windows on the owner's computer; tried on Linux with PowerShell 7.4 | `powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula` | @@ | @@ |
 
 ## By script on a server, now and then
 

@@ -81,6 +81,12 @@ function Read-Log([string] $log) {
   if (Test-Path -LiteralPath $file) { return @(Get-Content -LiteralPath $file -Encoding UTF8) }
   return @()
 }
+# What Gradle says went wrong, for the summary
+function Get-Cause([string] $log) {
+  $lines = @(Read-Log "$log.err") + @(Read-Log $log)
+  for ($i = 0; $i -lt $lines.Count - 1; $i++) { if ($lines[$i] -match 'What went wrong') { return "$(($lines[($i + 1)..([Math]::Min($i + 3, $lines.Count - 1))] | ForEach-Object { $_.Trim() }) -join ' ')" } }
+  return ''
+}
 function Get-Failures([string[]] $lines) {
   return @($lines | Where-Object { $_ -match '(LogTestReporter\S*: |\) )?(\S+) failed! ' -and $_ -match 'LogTestReporter' } | ForEach-Object { ($_ -replace '^.*LogTestReporter\S*\s*', '').Trim() })
 }
@@ -90,7 +96,7 @@ function Add-Tests([string] $id, [string] $log, [int] $code, [string] $where) {
   $failed = Get-Failures $lines
   if ($code -eq 0 -and $passed) { $null = $passed -match 'All (\d+) required'; Add-Result $id 'PASS' "$($Matches[1]) of $($Matches[1]) game tests $where" }
   elseif ($failed.Count) { Add-Result $id 'FAIL' "$($failed.Count) game tests failed $where : $($failed -join ' | ')" }
-  else { Add-Result $id 'FAIL' "the tests did not finish (exit code $code, see $log)" }
+  else { Add-Result $id 'FAIL' "the tests did not finish (exit code $code, see $log) $(Get-Cause $log)" }
 }
 function Add-Client([string] $id, [string] $log, [string] $arguments, [string] $what) {
   $run = Join-Path $clone 'run/client'
@@ -106,7 +112,7 @@ function Add-Client([string] $id, [string] $log, [string] $arguments, [string] $
   if (Test-Path -LiteralPath (Join-Path $run 'screenshots')) { Copy-Item -Recurse -LiteralPath (Join-Path $run 'screenshots') -Destination (Join-Path $out "$id-pictures") }
   foreach ($sub in 'logs', 'crash-reports') { if (Test-Path -LiteralPath (Join-Path $run $sub)) { Copy-Item -Recurse -Force -LiteralPath (Join-Path $run $sub) -Destination (Join-Path $out "$id-$sub"); Remove-Item -Recurse -Force -LiteralPath (Join-Path $run $sub) } }
   if ($bad.Count) { Add-Result $id 'FAIL' "$ok checks passed, $($bad.Count) failed ($what): $($bad -join ' | ')" }
-  elseif (-not $done) { Add-Result $id 'FAIL' "the client stopped after $ok checks, before the end (exit code $code, see $log)" }
+  elseif (-not $done) { Add-Result $id 'FAIL' "the client stopped after $ok checks, before the end (exit code $code, see $log) $(Get-Cause $log)" }
   else { Add-Result $id 'PASS' "$ok checks ($what)" }
 }
 function New-Server([string] $name, [string[]] $mods, [string] $forge) {
@@ -121,8 +127,8 @@ function New-Server([string] $name, [string[]] $mods, [string] $forge) {
 }
 function Get-LogErrors([string] $file) {
   if (-not (Test-Path -LiteralPath $file)) { return @("no $file") }
-  # Without internet access to Mojang's or Forge's servers there are harmless complaints from these three.
-  return @(Get-Content -LiteralPath $file -Encoding UTF8 | Where-Object { $_ -match '/(ERROR|FATAL)\]' -and $_ -notmatch 'Yggdrasil|VersionChecker|HangingEntity' })
+  # Minecraft's own: no answer from Mojang or Forge, a frame without a wall, a flat world without a recipe for its layers.
+  return @(Get-Content -LiteralPath $file -Encoding UTF8 | Where-Object { $_ -match '/(ERROR|FATAL)\]' -and $_ -notmatch 'Yggdrasil|VersionChecker|HangingEntity|No key layers in MapLike' })
 }
 
 try {
@@ -143,10 +149,15 @@ try {
   $facts['Commit'] = "$(& git -C $clone log -1 --format='%h %s')"
   $facts['Branch'] = $Branch
   Write-Log "testing $($facts['Commit'])"
+  $newest = Join-Path $clone 'tools/verify/verify-aw2.ps1'
+  if ((Test-Path -LiteralPath $newest) -and ((Get-Content -Raw -LiteralPath $newest) -replace "`r", '') -ne ((Get-Content -Raw -LiteralPath $PSCommandPath) -replace "`r", '')) {
+    $facts['Note'] = 'this script differs from the one in the branch'
+    Write-Log $facts['Note'] 'Yellow'
+  }
   $code = Invoke-Gradle 'build gametestJar' 'V1-build.log' 40
   $jar = @(Get-ChildItem -Path (Join-Path $clone 'build/libs') -Filter '*.jar' -ErrorAction SilentlyContinue) | Select-Object -First 1
   $testJar = @(Get-ChildItem -Path (Join-Path $clone 'build/testlibs') -Filter '*.jar' -ErrorAction SilentlyContinue) | Select-Object -First 1
-  if ($code -ne 0 -or -not $jar -or -not $testJar) { Add-Result 'V1-build' 'FAIL' "the build failed (exit code $code, V1-build.log)"; throw 'stopped' }
+  if ($code -ne 0 -or -not $jar -or -not $testJar) { Add-Result 'V1-build' 'FAIL' "the build failed (exit code $code, V1-build.log) $(Get-Cause 'V1-build.log')"; throw 'stopped' }
   New-Item -ItemType Directory -Force -Path (Join-Path $out 'release') | Out-Null
   Copy-Item -LiteralPath $jar.FullName -Destination (Join-Path $out 'release')
   $facts['Jar'] = "release/$($jar.Name)"

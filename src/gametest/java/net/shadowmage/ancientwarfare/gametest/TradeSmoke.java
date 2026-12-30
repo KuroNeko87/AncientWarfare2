@@ -140,6 +140,8 @@ final class TradeSmoke {
 				ClientSmoke.check(trader.offers().list().stream().anyMatch(o -> o.goods().get(0).is(Items.ORANGE_CARPET)), "a list can be loaded by its name");
 				ClientSmoke.shot(mc, "46_loaded");
 				mc.player.closeContainer();
+			}
+			case 165 -> { // the server hears of the closed window a moment later
 				ClientSmoke.server(mc, p -> {
 					ClientSmoke.check(trader.customer() == null, "the trader is free again");
 					trader.discard();

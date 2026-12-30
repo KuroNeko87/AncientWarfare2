@@ -8,6 +8,7 @@ One place for each topic. If two files disagree, the one listed here for the top
 | Where is this going, how far is it, in numbers? | [MASTER_ROADMAP.md](MASTER_ROADMAP.md) |
 | What is missing, and whose turn is it? | [BACKLOG.md](BACKLOG.md) |
 | What is broken? | [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
+| How do I test a milestone on my own computer? | [tools/verify/verify-aw2.ps1](../tools/verify/verify-aw2.ps1), usage at its top |
 | What was tested, and what never? | [TEST_MATRIX.md](TEST_MATRIX.md), [performance-baseline.md](performance-baseline.md) |
 | What changed, where does the code come from, under which license? | [CHANGES.md](../CHANGES.md) |
 | Why is it like this? | [DECISIONS.md](DECISIONS.md) |

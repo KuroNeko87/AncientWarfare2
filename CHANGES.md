@@ -154,6 +154,7 @@ Newest first. One entry per pushed milestone.
 | Date | Commit | What |
 |---|---|---|
 | 2026-12-29 | `8fe78c283` to `fbbe272c6`, alpha 5 | M2e-1: large buildings can be taken back. Every old template placed and taken back by script, and what that found: walls, fences and torches of large buildings, contents of chests in the way, spawners and dried farmland left behind by undo, things lying around afterwards. Recorded late: `fe6396a4d` (nobody climbs out of a coffin when a building is taken back) and `98bd0ee9e` (vines turned back to their trunks) |
+| 2026-12-29 | After alpha 5, the mod itself unchanged | `tools/verify/verify-aw2.ps1` runs all automatic checks on a Windows computer, client included, and writes a summary. The scripted client no longer takes the mouse. The test mod can run all tests by itself and stop the server (`-Dawtest.auto=true`) |
 | 2026-12-29 | `73f980034`, alpha 4 | M2d: trade with faction traders, the 132 trade lists of 1.12.2, guarded chests, slow digging, fireproof demons, `spawner_conquer_resistance`. The tests run in a flat world with a fixed seed |
 | 2026-12-29 | after `b5218c1f5` | Roadmap, issue register, test matrix, architecture, plans and audits; settings compared with the code again. No change to the mod |
 | 2026-12-29 | `b5218c1f5`, alpha 3 | From the second test in game: shields could not be raised in time against NPCs with Better Combat, and the guards of the example buildings stayed away from neutral players |
