@@ -225,7 +225,7 @@ public final class BuildPlan {
 			Vec3 at = StructureTemplate.transform(new Vec3(p.getDouble(0) + place.at().getX(), p.getDouble(1) + place.at().getY(), p.getDouble(2) + place.at().getZ()), settings.getMirror(), settings.getRotation(),
 					settings.getRotationPivot()).add(Vec3.atLowerCornerOf(origin));
 			CompoundTag nbt = e.getCompound("nbt").copy();
-			nbt.remove("UUID");
+			withoutIdentity(nbt);
 			ListTag pos = new ListTag();
 			List.of(at.x, at.y, at.z).forEach(d -> pos.add(net.minecraft.nbt.DoubleTag.valueOf(d)));
 			nbt.put("Pos", pos);
@@ -240,6 +240,15 @@ public final class BuildPlan {
 			});
 		}
 		return creatures;
+	}
+
+	/** A building is placed more than once, but nobody lives twice. */
+	public static void withoutIdentity(CompoundTag entity) {
+		entity.remove("UUID");
+		if (entity.getString("id").startsWith("ancientwarfarenpc:aw_npc_")) {
+			entity.remove("person");
+		}
+		entity.getList("Passengers", Tag.TAG_COMPOUND).forEach(t -> withoutIdentity((CompoundTag) t));
 	}
 
 	/** A plain cube, which looks the same whatever is beside it. Walls, fences and stairs are none, although the game lets them hide faces. */

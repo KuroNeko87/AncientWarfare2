@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/N0.md) on 2026-12-30. Build 3.0.0-alpha.9.
 
-**Result: verified by automated tests on Linux. Not yet run on Windows or played by a person.** Everything alpha 8 could do on 1.20.1 works on 1.21.1. Nothing was left out and nothing was added.
+**Result: verified by automated tests on Linux and Windows. Run on Windows on the same day, all passed. Not yet played by a person.** Everything alpha 8 could do on 1.20.1 works on 1.21.1. Nothing was left out and nothing was added.
 
 ## Acceptance
 
@@ -14,7 +14,7 @@ Checked against [the plan](../plans/N0.md) on 2026-12-30. Build 3.0.0-alpha.9.
 | N0-4 | Teams and claims | T-32, T-33, with the versions of the 1.21.1 pack |
 | N0-5 | All templates | T-35, T-36 |
 | N0-6 | Generated data | T-37 |
-| N0-7 | The owner's computer | **open** |
+| N0-7 | The owner's computer | Verification script passed completely on 2026-12-30, commit `f60037288`: V0 to V5, 141 of 141 game tests three times, 68, 14 and 6 client checks. A look in game by hand: open |
 
 ## Tests that had to change, and why
 
@@ -38,6 +38,6 @@ BUG-N0-01 to -06 in [ISSUE_REGISTER.md](../ISSUE_REGISTER.md). One concerns all 
 
 ## Left open
 
-- The owner's computer (N0-7), two real clients, long play, sounds, performance on this version (W-117).
+- A look in game (N0-7), two real clients, long play, sounds, performance on this version (W-117).
 - Lootr and horses of other mods have not been tried on 1.21.1 (W-110).
 - License review of the integration with Better Combat before a release (W-111). Nothing of that mod is in our jar; what remains is a question about our own license. [Facts](../better-combat.md)

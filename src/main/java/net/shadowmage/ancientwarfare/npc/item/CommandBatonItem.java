@@ -1,5 +1,16 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import java.util.Optional;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import net.shadowmage.ancientwarfare.npc.person.People;
+import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.core.UUIDUtil;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -45,7 +56,9 @@ public class CommandBatonItem extends SwordItem {
 	public static final int MAX_GROUP = 64;
 
 	public enum Mode implements StringRepresentable {
-		CLEAR, ATTACK, MOVE, SET_HOME, CLEAR_HOME, SET_UPKEEP, CLEAR_UPKEEP;
+		CLEAR, ATTACK, MOVE, SET_HOME, CLEAR_HOME, SET_UPKEEP, CLEAR_UPKEEP,
+		/** Shows who is in the group, to remove people who are not here. */
+		MEMBERS;
 
 		public Component text() {
 			return Component.translatable("baton.ancientwarfarenpc." + name().toLowerCase(java.util.Locale.ROOT));
@@ -59,6 +72,35 @@ public class CommandBatonItem extends SwordItem {
 		/** Whether it matters where the player points. */
 		boolean aimed() {
 			return this == ATTACK || this == MOVE || this == SET_HOME || this == SET_UPKEEP;
+		}
+	}
+
+	/** Somebody in the group. The name is only for the list, while they are away. */
+	public record Member(UUID person, Component name) {
+		private static final Codec<Member> FULL = RecordCodecBuilder.create(i -> i.group(UUIDUtil.CODEC.fieldOf("person").forGetter(Member::person),
+				ComponentSerialization.CODEC.optionalFieldOf("name", Component.empty()).forGetter(Member::name)).apply(i, Member::new));
+		/** Alpha 9 wrote only the UUID. */
+		public static final Codec<Member> CODEC = Codec.withAlternative(FULL, UUIDUtil.CODEC, id -> new Member(id, Component.empty()));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Member> STREAM_CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Member::person, ComponentSerialization.STREAM_CODEC, Member::name, Member::new);
+
+		static Member of(HiredNpc npc) {
+			return new Member(npc.person(), npc.getName().copy());
+		}
+
+		public Component label() {
+			return name.getString().isEmpty() ? Component.translatable("gui.ancientwarfarenpc.group.somebody") : name;
+		}
+	}
+
+	public enum Whereabouts {
+		HERE, ELSEWHERE,
+		/** Has a body, but not in a loaded place. */
+		FAR,
+		/** Has no body: packed up, waiting for a priest, or lost. */
+		GONE, NOT_YOURS;
+
+		public Component text() {
+			return Component.translatable("gui.ancientwarfarenpc.group." + name().toLowerCase(java.util.Locale.ROOT));
 		}
 	}
 
@@ -80,23 +122,49 @@ public class CommandBatonItem extends SwordItem {
 		stack.set(NpcComponents.BATON_MODE, mode);
 	}
 
-	public static List<UUID> group(ItemStack stack) {
+	/** Everybody who was added, present or not. */
+	public static List<Member> members(ItemStack stack) {
 		return stack.getOrDefault(NpcComponents.BATON_GROUP, List.of());
 	}
 
-	private static void setGroup(ItemStack stack, List<UUID> ids) {
-		stack.set(NpcComponents.BATON_GROUP, List.copyOf(ids));
+	/** Who they are; not the UUIDs of entities. */
+	public static List<UUID> group(ItemStack stack) {
+		return members(stack).stream().map(Member::person).toList();
 	}
 
-	/** Those of the group who are here, alive and still listen to this player. */
-	private static List<HiredNpc> present(ServerPlayer player, ItemStack stack) {
-		List<HiredNpc> out = new ArrayList<>();
-		for (UUID id : group(stack)) {
-			if (player.serverLevel().getEntity(id) instanceof HiredNpc npc && npc.isAlive() && npc.mayCommand(player)) {
-				out.add(npc);
-			}
+	private static void setGroup(ItemStack stack, List<Member> members) {
+		stack.set(NpcComponents.BATON_GROUP, List.copyOf(members));
+	}
+
+	/** Strikes one person off the list, wherever they are, or everybody. */
+	public static void leave(ItemStack stack, Optional<UUID> person) {
+		setGroup(stack, person.isEmpty() ? List.of() : members(stack).stream().filter(m -> !m.person().equals(person.get())).toList());
+	}
+
+	/** Where somebody of the group is, as seen by this player. Loads nothing. */
+	public static Whereabouts whereabouts(ServerPlayer player, UUID person) {
+		HiredNpc npc = People.find(player.server, person);
+		if (npc == null) {
+			return People.hasBody(player.server, person) ? Whereabouts.FAR : Whereabouts.GONE;
 		}
-		return out;
+		return !npc.mayCommand(player) ? Whereabouts.NOT_YOURS : npc.level() == player.level() ? Whereabouts.HERE : Whereabouts.ELSEWHERE;
+	}
+
+	/** Those of the group who are here, alive and listen to this player now. */
+	private static List<HiredNpc> present(ServerPlayer player, ItemStack stack) {
+		return group(stack).stream().filter(id -> whereabouts(player, id) == Whereabouts.HERE).map(id -> People.find(player.server, id)).toList();
+	}
+
+	private static void showGroup(ServerPlayer player, ItemStack stack) {
+		Map<UUID, Whereabouts> places = new LinkedHashMap<>();
+		List<Member> members = new ArrayList<>();
+		for (Member m : members(stack)) {
+			Whereabouts place = whereabouts(player, m.person());
+			places.put(m.person(), place);
+			members.add(place == Whereabouts.HERE || place == Whereabouts.ELSEWHERE ? Member.of(People.find(player.server, m.person())) : m); // may have a new name
+		}
+		setGroup(stack, members);
+		AWNpcNetwork.send(player, new AWNpcNetwork.ShowGroup(stack == player.getOffhandItem() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND, places));
 	}
 
 	private static HitResult look(Player player) {
@@ -112,19 +180,20 @@ public class CommandBatonItem extends SwordItem {
 	/** One click, wherever it came from. */
 	public static void point(ServerPlayer player, ItemStack stack, HitResult at) {
 		Entity target = at instanceof EntityHitResult hit ? hit.getEntity() : null;
-		if (target instanceof HiredNpc npc && !player.isSecondaryUseActive()) {
+		boolean list = mode(stack) == Mode.MEMBERS && !members(stack).isEmpty(); // then a click anywhere only shows it
+		if (target instanceof HiredNpc npc && !player.isSecondaryUseActive() && !list) {
 			if (!npc.mayCommand(player)) {
 				player.displayClientMessage(npc.refusal(), true);
 				return;
 			}
-			List<UUID> group = new ArrayList<>(present(player, stack).stream().map(Entity::getUUID).toList());
-			boolean added = !group.remove(npc.getUUID());
+			List<Member> group = new ArrayList<>(members(stack));
+			boolean added = !group.removeIf(m -> m.person().equals(npc.person()));
 			if (added && group.size() >= MAX_GROUP) {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.group_full", MAX_GROUP), true);
 				return;
 			}
 			if (added) {
-				group.add(npc.getUUID());
+				group.add(Member.of(npc));
 			}
 			setGroup(stack, group);
 			player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.group_" + (added ? "added" : "removed"), npc.getDisplayName(), group.size()), true);
@@ -135,16 +204,21 @@ public class CommandBatonItem extends SwordItem {
 	}
 
 	private static void command(ServerPlayer player, ItemStack stack, Mode mode, @Nullable BlockPos pos, @Nullable LivingEntity target) {
+		int all = members(stack).size();
+		if (mode == Mode.MEMBERS && all > 0) {
+			showGroup(player, stack);
+			return;
+		}
 		List<HiredNpc> group = present(player, stack);
-		String problem = group.isEmpty() ? "group_empty" : mode.aimed() && pos == null && target == null ? "points_nowhere"
+		String problem = all == 0 ? "group_empty" : group.isEmpty() ? "group_away" : mode.aimed() && pos == null && target == null ? "points_nowhere"
 				: (mode == Mode.SET_HOME || mode == Mode.SET_UPKEEP) && pos == null ? "needs_block" : mode == Mode.SET_UPKEEP && !Food.isLarder((ServerLevel) player.level(), pos) ? "no_larder" : null;
 		if (problem != null) {
-			player.displayClientMessage(Component.translatable("message.ancientwarfarenpc." + problem, pos == null ? "" : pos.toShortString()), true);
+			player.displayClientMessage(Component.translatable("message.ancientwarfarenpc." + problem, pos == null ? "" : pos.toShortString(), 0, all), true);
 			return;
 		}
 		BlockPos goal = pos == null || mode == Mode.SET_UPKEEP ? pos : pos.above();
 		group.forEach(npc -> npc.obey(mode, goal, target));
-		player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.commanded", mode.text(), group.size()), true);
+		player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.commanded" + (group.size() < all ? "_some" : ""), mode.text(), group.size(), all), true);
 	}
 
 	@Override

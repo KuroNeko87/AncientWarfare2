@@ -117,6 +117,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - What they do to blocks is checked against FTB Chunks, Open Parties and Claims and spawn protection in the name of their owner. In 1.12.2 nothing was checked. If nobody can answer, the answer is no.
 - Soldiers attack strangers on sight, as in 1.12.2, but now never where PvP is not allowed, and it can be switched off (`attack_strangers`).
 - The command baton needs no key: a click on your people adds or removes them, a click on anything else gives the command there, sneaking and turning the wheel changes it. The server looks for itself where the player points; in 1.12.2 the client said so.
+- Whoever is packed up, revived or was away stays in the baton's group. In 1.12.2 they had to be added again. "Show the group" on the wheel lists everybody and removes people who are not here.
+- A contract that was copied in creative mode brings somebody new if the first one is alive, also far away.
 - An order takes a point with an ordinary click on a block, not with a key. A chest can be written down without opening.
 - A worker who sees an enemy calls soldiers nearby, and they attack that enemy. In 1.12.2 they walked to the worker. Workers do not flee from people who cannot fight, nor from players who have done nothing.
 - A commander strengthens soldiers of the same side only. In 1.12.2 those of everybody.
@@ -188,6 +190,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after alpha 9 | Hired people have a permanent identity, beyond what 1.12.2 had: [docs/hired-people.md](docs/hired-people.md). The baton keeps people who are packed up, fallen or away, and has a new command "Show the group" with a list to remove them. Copied contracts bring somebody new. A new owner starts without the orders of the last one. Buildings with hired people in them bring new persons each time. New public class `npc.api.HiredPeople`. NPC network version 3: server and clients need the same version. A baton used with this version is empty in alpha 9 |
 | 2026-12-30 | `443299f94`, `43e192a13`, `aee6d4edd`, alpha 9 | N0: Minecraft 1.21.1 and NeoForge. Data components, payloads, tags for the kinds of items, datapack converter, one script for all generated data. What players notice is under "Different between alpha 8 and alpha 9"; what was found on the way is BUG-N0-01 to -06 in the issue register |
 | 2026-12-29 | `8fe78c283` to `fbbe272c6`, alpha 5 | M2e-1: large buildings can be taken back. Every old template placed and taken back by script, and what that found: walls, fences and torches of large buildings, contents of chests in the way, spawners and dried farmland left behind by undo, things lying around afterwards. Recorded late: `fe6396a4d` (nobody climbs out of a coffin when a building is taken back) and `98bd0ee9e` (vines turned back to their trunks) |
 | 2026-12-29 | After alpha 5, the mod itself unchanged | `tools/verify/verify-aw2.ps1` runs all automatic checks on a Windows computer, client included, and writes a summary. The scripted client no longer takes the mouse. The test mod can run all tests by itself and stop the server (`-Dawtest.auto=true`) |

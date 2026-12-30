@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.npc.network;
 
+import java.util.UUID;
+import java.util.Optional;
+import java.util.Map;
+import net.shadowmage.ancientwarfare.npc.client.NpcScreens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -29,7 +33,7 @@ import java.util.function.Consumer;
 
 /** Packets about NPCs. A request counts only for the menu the player has open or the item in the hand; the menu or item checks the rest. */
 public final class AWNpcNetwork {
-	private static final String VERSION = "2";
+	private static final String VERSION = "3";
 
 	private AWNpcNetwork() {}
 
@@ -44,6 +48,8 @@ public final class AWNpcNetwork {
 		registrar.playToServer(TownHallRequest.TYPE, TownHallRequest.CODEC, TownHallRequest::handle);
 		registrar.playToClient(TownHallMessage.TYPE, TownHallMessage.CODEC, TownHallMessage::handle);
 		registrar.playToServer(TurnBaton.TYPE, TurnBaton.CODEC, TurnBaton::handle);
+		registrar.playToClient(ShowGroup.TYPE, ShowGroup.CODEC, ShowGroup::handle);
+		registrar.playToServer(LeaveGroup.TYPE, LeaveGroup.CODEC, LeaveGroup::handle);
 		registrar.playToServer(ChangeOrder.TYPE, ChangeOrder.CODEC, ChangeOrder::handle);
 		registrar.playToClient(Views.Message.TYPE, Views.Message.CODEC, (m, context) -> Views.show(m));
 	}
@@ -89,6 +95,10 @@ public final class AWNpcNetwork {
 	}
 
 	private static final class OnClient {
+		private static void show(ShowGroup message) {
+			NpcScreens.group(message.hand, message.places);
+		}
+
 		private static void show(OffersMessage message) {
 			if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.containerMenu instanceof TradeMenu menu && menu.containerId == message.containerId && message.offers != null) {
 				menu.show(message.offers, message.lists);
@@ -259,6 +269,50 @@ public final class AWNpcNetwork {
 			withPlayer(context, player -> {
 				if (player.getMainHandItem().getItem() instanceof CommandBatonItem) {
 					CommandBatonItem.turn(player, player.getMainHandItem(), forward ? 1 : -1);
+				}
+			});
+		}
+	}
+
+	/** Opens the list of a baton's group. */
+	public record ShowGroup(InteractionHand hand, Map<UUID, CommandBatonItem.Whereabouts> places) implements CustomPacketPayload {
+		public static final Type<ShowGroup> TYPE = new Type<>(AncientWarfareNpc.id("show_group"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, ShowGroup> CODEC = StreamCodec.ofMember(ShowGroup::write, ShowGroup::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
+			buf.writeEnum(hand);
+			buf.writeMap(places, (b, id) -> b.writeUUID(id), FriendlyByteBuf::writeEnum);
+		}
+
+		static ShowGroup read(RegistryFriendlyByteBuf buf) {return new ShowGroup(buf.readEnum(InteractionHand.class), buf.readMap(b -> b.readUUID(), b -> b.readEnum(CommandBatonItem.Whereabouts.class)));}
+
+		void handle(IPayloadContext context) {
+			OnClient.show(this);
+		}
+	}
+
+	/** Somebody is struck off the baton's list, or everybody. */
+	public record LeaveGroup(InteractionHand hand, Optional<UUID> person) implements CustomPacketPayload {
+		public static final Type<LeaveGroup> TYPE = new Type<>(AncientWarfareNpc.id("leave_group"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, LeaveGroup> CODEC = StreamCodec.ofMember(LeaveGroup::write, LeaveGroup::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
+			buf.writeEnum(hand);
+			buf.writeOptional(person, (b, id) -> b.writeUUID(id));
+		}
+
+		static LeaveGroup read(RegistryFriendlyByteBuf buf) {return new LeaveGroup(buf.readEnum(InteractionHand.class), buf.readOptional(b -> b.readUUID()));}
+
+		void handle(IPayloadContext context) {
+			withPlayer(context, player -> {
+				if (player.getItemInHand(hand).getItem() instanceof CommandBatonItem) {
+					CommandBatonItem.leave(player.getItemInHand(hand), person);
 				}
 			});
 		}

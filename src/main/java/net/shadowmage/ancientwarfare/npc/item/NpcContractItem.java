@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import java.util.UUID;
+import net.shadowmage.ancientwarfare.npc.person.People;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.RegistryAccess;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
@@ -64,6 +66,14 @@ public class NpcContractItem extends Item {
 		return portrait == null ? null : equipped(portrait.copyTag());
 	}
 
+	/** Who is packed up in there; null if nobody, or if that was before there were persons. */
+	@Nullable
+	public static UUID person(ItemStack stack) {
+		CustomData portrait = stack.get(NpcComponents.PORTRAIT);
+		CompoundTag tag = portrait == null ? null : portrait.copyTag();
+		return tag != null && tag.hasUUID("person") ? tag.getUUID("person") : null;
+	}
+
 	/** With stand-ins for equipment that is not in this game; what has none is left out. */
 	private static CompoundTag equipped(CompoundTag portrait) {
 		for (String key : List.of("HandItems", "ArmorItems")) {
@@ -79,7 +89,10 @@ public class NpcContractItem extends Item {
 		return portrait;
 	}
 
-	/** Puts the person into the world. @return null if there is no room or the contract names nobody */
+	/**
+	 * Puts the person into the world. A copy of somebody who is in the world already becomes a person of its own; nobody disappears for that.
+	 * @return null if there is no room or the contract names nobody; the contract is as it was, whatever happens
+	 */
 	@Nullable
 	public static HiredNpc hire(ServerLevel level, ItemStack stack, BlockPos feet, @Nullable Owner owner) {
 		HiredKind kind = kind(stack);
@@ -90,6 +103,9 @@ public class NpcContractItem extends Item {
 		CompoundTag portrait = portrait(stack);
 		if (portrait != null) {
 			npc.resemble(portrait);
+			if (npc.person() != null && People.hasBody(level.getServer(), npc.person())) {
+				npc.becomeSomebodyNew();
+			}
 		}
 		npc.setOwner(owner);
 		npc.moveTo(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
@@ -114,9 +130,14 @@ public class NpcContractItem extends Item {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.not_here"), true);
 				return InteractionResult.FAIL;
 			}
-			if (hire(level, context.getItemInHand(), feet, owner) == null) {
+			HiredNpc npc = hire(level, context.getItemInHand(), feet, owner);
+			if (npc == null) {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.no_room"), true);
 				return InteractionResult.FAIL;
+			}
+			UUID was = person(context.getItemInHand());
+			if (was != null && !was.equals(npc.person())) {
+				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.copy", npc.getDisplayName()), true);
 			}
 			if (!player.getAbilities().instabuild) {
 				context.getItemInHand().shrink(1);

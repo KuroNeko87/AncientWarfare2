@@ -26,7 +26,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-35 | Every old template converts | Jar, dedicated server | `/aw structure convert <folder> true` | 1,471 of 1,471, 0 failed | `ed2dcfb`, alpha 9 |
 | T-36 | Every old template placed, compared with its file, taken back. No other mods, flat world | Jar, dedicated server | `/awtest templates awlegacy 0` | 1,471 of 1,471, none failed; all but 10 taken back without a trace. Apart from the 156 islands: 1,289 complete, 26 lack less than 1 % (alpha 7: 1,283 and 32). On 137 islands sand still hung in the air when it was compared, because the server had no player and no forced chunk; 19 repeated with one were as in alpha 7. [template-run.csv](template-run.csv) | `ed2dcfb`, alpha 9 |
 | T-37 | Generated data is the same as in the repository | Any | `python tools/regenerate.py <1.12.2 checkout> .` | 1,147 files, none differs | `ed2dcfb`, alpha 9 |
-| T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | Linux: all 10 passed, 14 minutes. **Windows: not yet** | `ed2dcfb`, alpha 9 |
+| T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | Linux: all 10 passed, 14 minutes. Windows, 2026-12-30: all 10 passed, `f60037288` | `ed2dcfb`, alpha 9 |
 
 ## Automated, 1.20.1
 

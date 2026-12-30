@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import java.util.Optional;
+import net.shadowmage.ancientwarfare.npc.person.People;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -67,6 +69,8 @@ import java.util.UUID;
 public class HiredNpc extends Npc {
 	private static final TagKey<EntityType<?>> ENEMIES = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "targets/hostile"));
 	private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(HiredNpc.class, EntityDataSerializers.STRING);
+	/** Who this is, for life. The UUID of the entity is only that of the present body. */
+	private static final EntityDataAccessor<Optional<UUID>> PERSON = SynchedEntityData.defineId(HiredNpc.class, EntityDataSerializers.OPTIONAL_UUID);
 	/** Slots behind the six of the body. */
 	public static final int ORDERS = 0;
 	public static final int UPKEEP = 1;
@@ -106,6 +110,7 @@ public class HiredNpc extends Npc {
 	protected void defineSynchedData(SynchedEntityData.Builder data) {
 		super.defineSynchedData(data);
 		data.define(OWNER_NAME, "");
+		data.define(PERSON, Optional.empty());
 	}
 
 	private void goals() {
@@ -147,6 +152,19 @@ public class HiredNpc extends Npc {
 
 	public HiredKind kind() {
 		return kind;
+	}
+
+	/** Null only before it has entered the world for the first time. Also known on the client. Other mods: {@link net.shadowmage.ancientwarfare.npc.api.HiredPeople}. */
+	@Nullable
+	public UUID person() {
+		return entityData.get(PERSON).orElse(null);
+	}
+
+	/** For a copy of somebody who is in the world already. Whoever is in the world stays who they are. */
+	public void becomeSomebodyNew() {
+		if (!isAddedToLevel()) {
+			entityData.set(PERSON, Optional.of(UUID.randomUUID()));
+		}
 	}
 
 	/** Such as "archer"; empty if it holds nothing useful. */
@@ -205,7 +223,18 @@ public class HiredNpc extends Npc {
 		return owner;
 	}
 
+	/** Another owner starts afresh: nothing the last one said or showed goes on. */
 	public void setOwner(@Nullable Owner owner) {
+		if (this.owner != null && (owner == null || !owner.id().equals(this.owner.id()))) {
+			command = null;
+			following = null;
+			larder = null;
+			townHall = null;
+			alarmed = false;
+			if (!level().isClientSide) {
+				setTarget(null);
+			}
+		}
 		this.owner = owner;
 		entityData.set(OWNER_NAME, owner == null ? "" : owner.name());
 	}
@@ -344,6 +373,7 @@ public class HiredNpc extends Npc {
 			case CLEAR_HOME -> setHome(null);
 			case SET_UPKEEP -> larder = pos == null ? larder : GlobalPos.of(level().dimension(), pos);
 			case CLEAR_UPKEEP -> larder = null;
+			case MEMBERS -> {} // only about the baton
 		}
 	}
 
@@ -637,12 +667,42 @@ public class HiredNpc extends Npc {
 
 	@Override
 	public void onAddedToLevel() {
+		if (person() == null && !level().isClientSide) {
+			becomeSomebodyNew();
+		}
 		super.onAddedToLevel();
-		if (!level().isClientSide) {
+		if (level() instanceof ServerLevel server) {
+			People.arrived(this, server);
 			applyLevels();
 			if (home != null) {
 				restrictTo(home, 50);
 			}
+		}
+	}
+
+	@Override
+	public void onRemovedFromLevel() {
+		super.onRemovedFromLevel();
+		if (!level().isClientSide) {
+			People.left(this);
+		}
+	}
+
+	/** Not called when a chunk goes to sleep. */
+	@Override
+	public void remove(RemovalReason reason) {
+		if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
+			People.gaveUp(this, server);
+		}
+		super.remove(reason);
+	}
+
+	/** The body lies there for another second, but a priest may be quicker. */
+	@Override
+	public void die(DamageSource source) {
+		super.die(source);
+		if (dead && level() instanceof ServerLevel server) {
+			People.gaveUp(this, server);
 		}
 	}
 
@@ -701,6 +761,9 @@ public class HiredNpc extends Npc {
 	@Override
 	public void addAdditionalSaveData(CompoundTag tag) {
 		super.addAdditionalSaveData(tag);
+		if (person() != null) {
+			tag.putUUID("person", person());
+		}
 		Owner.write(tag, owner);
 		tag.putInt("food", food);
 		if (!papers[ORDERS].isEmpty()) {
@@ -733,9 +796,24 @@ public class HiredNpc extends Npc {
 		}
 	}
 
+	/**
+	 * Whoever was saved before there were persons takes the UUID of the present body as their own. Batons of that time remember exactly this UUID, so they
+	 * stay right, also if somebody is packed up or dies before the baton is used again.
+	 */
+	@Override
+	public void load(CompoundTag tag) {
+		super.load(tag);
+		if (person() == null && tag.hasUUID("UUID")) {
+			entityData.set(PERSON, Optional.of(getUUID()));
+		}
+	}
+
 	@Override
 	public void readAdditionalSaveData(CompoundTag tag) {
 		super.readAdditionalSaveData(tag);
+		if (tag.hasUUID("person") && !isAddedToLevel()) {
+			entityData.set(PERSON, Optional.of(tag.getUUID("person")));
+		}
 		setOwner(Owner.read(tag));
 		setFood(tag.getInt("food"));
 		papers[ORDERS] = ItemData.read(tag.getCompound("ordersStack"), registryAccess());

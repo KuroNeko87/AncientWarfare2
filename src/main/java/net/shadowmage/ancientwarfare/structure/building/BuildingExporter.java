@@ -222,6 +222,7 @@ public final class BuildingExporter {
 				}
 				mod(type, "entity");
 				List.of("Pos", "Motion", "PortalCooldown", "FallDistance", "Air", "Fire", "HurtTime", "DeathTime", "Brain", "Leash").forEach(nbt::remove);
+				BuildPlan.withoutIdentity(nbt);
 				out.entity(entity.getX() - box.minX(), entity.getY() - box.minY(), entity.getZ() - box.minZ(), clean(nbt, type.toString()));
 			}
 		}

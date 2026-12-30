@@ -1,0 +1,78 @@
+# Who a hired NPC is
+
+Every soldier, worker and priest is a **person** with a UUID of their own, called `person`. The entity is only the **body** of the moment. 1.12.2 had no such thing: whatever remembered somebody lost them when they were packed up or revived. This is an addition, asked for by the owner, and the ground for work sites and for other mods.
+
+## What stays and what changes
+
+| | `person` | UUID of the entity |
+|---|---|---|
+| Chunk goes to sleep and wakes, server restarts, another dimension | same | same |
+| Packed into a contract and unpacked | same | **new** |
+| Died and revived at a town hall | same | **new** |
+| New owner, new name, other equipment or level | same | same |
+| Contract opened while the person is in the world already (a copy) | **new** | new |
+| Placed with a building or by a spawner | **new** each time | new |
+
+Level, equipment, food and everything else stay with the person: in the entity, the contract or the list of the town hall. Nothing of it is kept a second time.
+
+## Rules
+
+1. The identity is made when somebody enters the world without one, on the server. Once in the world it cannot be changed, not even with `/data`.
+2. A new body never takes the entity UUID of an old one. Minecraft refuses a second entity with the same UUID, so somebody revived while the old body still falls over would not appear.
+3. Being the same person gives nobody a right. Who may command is asked at each command, by the present owner and the teams ([faction-integrations.md](faction-integrations.md)).
+4. With a new owner, the order in hand, following, the place for food and the town hall of the last owner are gone. What the person carries stays, papers included. Batons cannot be reached, so they are checked when used.
+5. Nobody is removed and no contract is used up because of an identity.
+6. No chunk is loaded to look for somebody.
+
+## Copies
+
+The world remembers for each person which body they live in, also while that place is asleep (`data/ancientwarfare_people.dat`, two UUIDs for each living person, written with the world). If a contract is opened and its person has a body, a new person comes out, with the same skills, and the player is told.
+
+If something else copies an entity with all its data, such as a structure block, both stay. The body known to the world is the one that is found, by batons too. If it is asleep, the other one is found until it wakes. The log names both. Pack the wrong one up and open the contract: then it is somebody of their own.
+
+**Limits.** Somebody from an older world is known once their place has been loaded with this version. If the server crashes between two saves, the list may be a step behind the chunks and players: then somebody can come out of a contract as a new person. Skills and belongings are not touched by that, but batons and assignments have to be given again. A copy of a contract whose person has died or is packed up is not noticed, because nobody is there twice.
+
+## The baton
+
+The group holds persons, with their names for the list. Somebody who is packed up, fallen, asleep or in another dimension stays in it, counts towards the 64, and is not commanded. The command **Show the group** opens the list. It says who is here and who is not, removes single people, also lost ones, and clears the group.
+
+## Older worlds
+
+Whoever is loaded from a world without persons takes the UUID of the present body as `person`. Batons of that time remember exactly this UUID. So they stay right without being touched, also if somebody is packed up, dies or is revived before the baton is used. Contracts and town hall entries get a person when somebody comes out.
+
+**Cannot be repaired:** somebody who was *already* packed up or fallen when the world was updated. Neither the contract nor the town hall wrote down which body it was. They keep everything else and have to be added to the group again; the old entry can be removed in the list.
+
+## For other mods
+
+`net.shadowmage.ancientwarfare.npc.api.HiredPeople` is the only class of this that is meant for others, and it stays as it is:
+
+| Method | Answer |
+|---|---|
+| `personOf(Entity)` | The person, also on the client |
+| `personIn(ItemStack)` | Who is packed up in a contract |
+| `find(MinecraftServer, UUID)` | The loaded body in any dimension |
+| `ownerOf(Entity)` | The present owner |
+| `mayCommand(Entity, Player)` | Whether that player may give orders now. False if it cannot be found out |
+
+Remember the person, ask for the body when needed, ask `mayCommand` each time.
+
+In saved data: `person` in the entity, in the component `ancientwarfarenpc:npc_portrait` of a contract and in `portrait` of a town hall's `deathNotices`. In `ancientwarfarenpc:baton_group` a list of `{person, name}`; a plain UUID is read as well.
+
+## Cases
+
+| # | Case | Test in `PersonGameTests` |
+|---|---|---|
+| I1, I2 | All three kinds; packed and unpacked five times | `packingKeepsThePerson` |
+| I3, I4 | Fallen and revived three times, the old body still there; the baton afterwards | `revivalKeepsThePerson` |
+| I5, I6 | The absent stay in the group, count, and can be removed | `groupsRememberTheAbsent` |
+| I7 | People lost for good can be removed | `theLostCanBeRemoved` |
+| I8, I9 | A new owner, by contract and without; old baton and old window | `soldPeopleListenToTheNewOwner` |
+| I10, I11 | Copied contract, three times; while the first one is asleep | `copiesArePeopleOfTheirOwn` |
+| I12 | Two bodies with one identity | `twinsDoNotPushEachOtherOut` |
+| I13 | No room; turned away at the last moment | `contractsAreNeverUsedUpInVain` |
+| I14 | Two players, one person | `twoPlayersOnePerson` |
+| I15 | To the Nether and back | `journeysKeepThePerson` |
+| I16 | Saved, sent, edited | `savingKeepsThePerson` |
+| I17 | Entity, baton, contract and town hall of an older world | `oldWorldsGetPersons` |
+| I18 | Public class; buildings | `otherMobsHaveNoPerson` |
+| | Real server stopped and started: asleep, packed up, fallen, copied contract | `V3-restart` of the verify script |

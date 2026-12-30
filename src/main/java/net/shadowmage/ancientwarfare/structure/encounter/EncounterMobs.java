@@ -61,7 +61,7 @@ import java.util.function.BiPredicate;
 public final class EncounterMobs {
 	/** On every creature from a spawner: {rank, faction, post?}. */
 	public static final String TAG = "aw_encounter";
-	private static final Set<String> NEVER_FROM_TAG = Set.of("id", "UUID", "Pos", "Motion", "Passengers", "Dimension", "TileX", "TileY", "TileZ", "Leash");
+	private static final Set<String> NEVER_FROM_TAG = Set.of("id", "UUID", "person", "Pos", "Motion", "Passengers", "Dimension", "TileX", "TileY", "TileZ", "Leash");
 	/** Deaths remembered so that a spawner with a limit knows about creatures that died while it was unloaded. */
 	private static final int REMEMBERED_DEATHS = 4096;
 	private static final Set<UUID> DEAD = new LinkedHashSet<>();

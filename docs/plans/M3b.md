@@ -14,6 +14,8 @@ Written before the work, 2026-12-30, from the source of 1.12.2 (`automation/tile
 | Costs 50 | digging a block, a try at fishing, shearing, milking, breeding, culling |
 | Stops | with a strong redstone signal, without room for the harvest, when there is nothing to do |
 
+**Who works where** is remembered by the person, not the entity ([hired-people.md](../hired-people.md)), so a worker who was packed up or revived comes back to his place if his present owner may use the site. This is asked again each time work is handed over.
+
 **Finding work.** With a work order: up to 8 places in turn, by need, or for a set time each; day or night shift. Without one: the nearest site within 40 blocks (20 up and down) that has work for his tool and belongs to his owner's people, looked for every 200 ticks. Hungry workers and those who should be at home do not work.
 
 **Area.** 5 blocks wide, 9 and 16 with upgrades; the quarry 16, 32 and 64. In a farm each field of the area can be switched off.
@@ -67,6 +69,7 @@ A site acts for its owner, with the rules of M3a. New: every block a site change
 | B10 | Datapack reloaded: a crop is switched off, then on again | Counts at once |
 | B11 | Tall tree beside a house of the same wood | As far as 1.12.2 went, no further |
 | B12 | Culling and shearing | Drops exist once; no drops on the ground as well |
+| B13 | Assigned worker is packed up and unpacked, dies and is revived, is sold | The same place, the same place, no place |
 
 ## To be decided by the owner
 

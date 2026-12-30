@@ -185,6 +185,33 @@ final class HiredSmoke {
 				ClientSmoke.check(one(0).command() != null && one(0).command().pos().closerThan(at(0, 12), 2.0D), "commanded from afar to " + (one(0).command() == null ? null : one(0).command().pos()));
 				ClientSmoke.shot(mc, "65_moving");
 			}
+			// who is in the group, one of them packed up
+			case 120 -> ClientSmoke.server(mc, p -> {
+				one(1).packUp();
+				CommandBatonItem.setMode(p.getMainHandItem(), CommandBatonItem.Mode.MEMBERS);
+				p.getMainHandItem().use(p.level(), p, InteractionHand.MAIN_HAND);
+			});
+			case 130 -> {
+				opened(mc, "GroupScreen");
+				ClientSmoke.check(CommandBatonItem.members(mc.player.getMainHandItem()).get(0).label().getString().equals("Ulrich"), "the list has names: " + CommandBatonItem.members(mc.player.getMainHandItem()));
+				ClientSmoke.shot(mc, "65b_group_window");
+				((Button) mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("x")).skip(1).findFirst().orElseThrow()).onPress();
+			}
+			case 140 -> {
+				ClientSmoke.check(CommandBatonItem.group(mc.player.getMainHandItem()).size() == 2 && !CommandBatonItem.group(mc.player.getMainHandItem()).contains(one(1).person()), "one was removed: " + CommandBatonItem.group(mc.player.getMainHandItem()).size());
+				press(mc, "Remove all");
+			}
+			case 150 -> {
+				ClientSmoke.check(CommandBatonItem.group(mc.player.getMainHandItem()).isEmpty(), "all were removed");
+				mc.screen.onClose();
+				// Back from the contract, for the town hall later on.
+				ClientSmoke.server(mc, p -> {
+					HiredNpc back = NpcContractItem.hire(p.serverLevel(), NpcContractItem.of(HiredKind.COMBAT), at(-3, 4), Owner.of(p));
+					back.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+					back.setFood(6000);
+					PEOPLE.set(1, back);
+				});
+			}
 			// a patrol
 			case 170 -> ClientSmoke.server(mc, p -> {
 				hold(p, new ItemStack(AncientWarfareNpc.COMBAT_ORDER.get()));

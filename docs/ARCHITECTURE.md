@@ -19,6 +19,7 @@ Package `net.shadowmage.ancientwarfare`:
 | `structure.conquest` | Placed buildings, who owns them, taking them | World data per dimension |
 | `structure.construction`, `structure.gate` | Building in survival; gates | Block entity, entity |
 | `npc.entity`, `npc.faction` | One class for fifteen roles; what differs is data. Standings | Entity, world data |
+| `npc.person.People`, `npc.api.HiredPeople` | Who somebody is, apart from the entity: loaded bodies by person, and which body each person has. The second is for other mods | Saved data |
 | `npc.entity.HiredNpc`, `npc.menu`, `npc.item` | People of players: one class, three kinds, the tool decides the trade. Commands, written orders, contracts | Entity, items |
 | `npc.town` | Town hall: stores, alarm, the dead | Block entity |
 | `npc.combat` | How weapons are swung; from Bannerhost | |

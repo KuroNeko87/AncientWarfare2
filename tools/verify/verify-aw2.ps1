@@ -12,6 +12,7 @@
     V3-server  the finished jar alone on a real NeoForge server: starts, no errors, stops
     V3-tests   the finished jar on that server with all game tests
     V3-claims  parties and claims of Open Parties and Claims, which is downloaded for it
+    V3-restart hired people asleep, packed up and fallen, before and after the server was stopped and started again
     V4-client  scripted client with JEI: benches, building tools, examples, trade, settings, digging, gates, fighting
     V4-people  scripted client: hired people, their window, the baton, orders, town hall
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
@@ -179,7 +180,7 @@ try {
   Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
 
   # ---- V3
-  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
+  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
   else {
     $forgeVersion = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^neoforge_version=') -replace '^neoforge_version=', '')".Trim()
     $forge = Join-Path $cache "neoforge-$forgeVersion"
@@ -196,8 +197,8 @@ try {
         $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-neoforge-install.log' 15
       } catch { Write-Log "$_" 'Red' }
     }
-    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
-    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'the NeoForge server could not be installed (V3-neoforge-install.log)' } }
+    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'FAIL' 'the NeoForge server could not be installed (V3-neoforge-install.log)' } }
     else {
       $dir = New-Server 'V3-server' @($jar.FullName) $forge
       [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
@@ -242,6 +243,17 @@ try {
           else { Add-Result 'V3-claims' 'FAIL' "$((Get-Failures $lines) -join ' | ')" }
         }
       }
+
+      # The same world twice. Hired people have to be the same afterwards, wherever they were.
+      $dir = New-Server 'V3-restart' @($jar.FullName, $testJar.FullName) $forge
+      $good = 0
+      foreach ($part in 1, 2) {
+        $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=restart @$list nogui" $dir "V3-restart-$part.log" 10
+        $lines = Read-Log "V3-restart-$part.log"
+        if (@($lines | Where-Object { $_ -match $(if ($part -eq 1) { 'AWRESTART prepared' } else { 'AWRESTART found everybody' }) }).Count) { $good = $part } else { break }
+      }
+      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen are the same after a restart' }
+      else { Add-Result 'V3-restart' 'FAIL' "part $($good + 1) (V3-restart-$($good + 1).log, exit code $code): $((@($lines | Where-Object { $_ -match 'restart failed!' }) -replace '^.*restart failed! ', '') -join ' | ')" }
     }
   }
 
@@ -256,7 +268,7 @@ try {
   if ("$_" -ne 'stopped') { Add-Result 'script' 'FAIL' "$_ ($($_.InvocationInfo.ScriptLineNumber))" }
 } finally {
   Stop-Tree $script:running
-  foreach ($s in 'V3-server', 'V3-tests', 'V3-claims') { # only the link; what it points to stays
+  foreach ($s in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { # only the link; what it points to stays
     $link = Join-Path (Join-Path $out $s) 'libraries'
     if (Test-Path -LiteralPath $link) { (Get-Item -LiteralPath $link -Force).Delete() }
   }

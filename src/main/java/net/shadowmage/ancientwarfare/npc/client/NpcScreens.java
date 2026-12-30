@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import java.util.Map;
 import net.neoforged.neoforge.network.PacketDistributor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -35,6 +36,11 @@ import java.util.UUID;
 @EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, value = Dist.CLIENT)
 public final class NpcScreens {
 	private NpcScreens() {}
+
+	/** Opens who is in a baton's group. */
+	public static void group(InteractionHand hand, Map<UUID, CommandBatonItem.Whereabouts> places) {
+		Minecraft.getInstance().setScreen(new GroupScreen(hand, places));
+	}
 
 	public static void order(InteractionHand hand) {
 		Minecraft.getInstance().setScreen(new OrderScreen(hand));
@@ -80,7 +86,7 @@ public final class NpcScreens {
 		if (baton) {
 			Set<UUID> group = new HashSet<>(CommandBatonItem.group(held));
 			for (Entity e : group.isEmpty() ? List.<Entity>of() : Minecraft.getInstance().level.entitiesForRendering()) {
-				if (e instanceof HiredNpc && group.contains(e.getUUID())) {
+				if (e instanceof HiredNpc npc && group.contains(npc.person())) {
 					Vec3 moved = e.getPosition(event.getPartialTick().getGameTimeDeltaPartialTick(false)).subtract(e.position());
 					LevelRenderer.renderLineBox(pose, lines, e.getBoundingBox().move(moved).inflate(0.08D), 0.3F, 1.0F, 0.3F, 0.9F);
 				}

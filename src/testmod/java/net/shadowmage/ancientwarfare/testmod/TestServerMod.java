@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.testmod;
 
+import net.shadowmage.ancientwarfare.gametest.PersonGameTests;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -64,7 +65,7 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PersonGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
 		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))
@@ -97,6 +98,11 @@ public class TestServerMod {
 				}
 			}
 			TemplateRun.tick();
+			RestartRun.tick();
+			if ("restart".equals(System.getProperty("awtest.only")) && event.getServer().getTickCount() == 40) {
+				RestartRun.start(event.getServer().overworld());
+				return;
+			}
 			if (Boolean.getBoolean("awtest.auto") && event.getServer().getTickCount() == 40) { // -Dawtest.auto=true: runs all tests and stops the server
 				for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest" + (System.getProperty("awtest.only") == null ? "" : " only " + System.getProperty("awtest.only"))}) {
 					event.getServer().getCommands().performPrefixedCommand(event.getServer().createCommandSourceStack(), command);

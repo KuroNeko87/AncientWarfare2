@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.shadowmage.ancientwarfare.npc.person.People;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
@@ -47,6 +48,7 @@ public final class NpcEvents {
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event) {
 		Factions.clear();
+		People.clear();
 		TradeLists.clear();
 	}
 

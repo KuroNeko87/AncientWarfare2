@@ -65,7 +65,7 @@ import static net.shadowmage.ancientwarfare.gametest.EncounterGameTests.player;
 @PrefixGameTestTemplate(false)
 public class HiredGameTests {
 	private static final String EMPTY = "gametest/wide";
-	private static final String BATCH = "hired";
+	static final String BATCH = "hired";
 	private static final BlockPos MID = new BlockPos(4, 1, 4);
 	/** What the tests' own providers say. */
 	private static final Map<Set<UUID>, Relation> RELATIONS = new ConcurrentHashMap<>();
@@ -101,22 +101,22 @@ public class HiredGameTests {
 		left.forEach(Entity::discard); // they would fight each other now
 	}
 
-	private static void relate(ServerPlayer a, ServerPlayer b, Relation relation) {
+	static void relate(ServerPlayer a, ServerPlayer b, Relation relation) {
 		RELATIONS.put(Set.of(a.getUUID(), b.getUUID()), relation);
 	}
 
-	private static HiredNpc hire(GameTestHelper h, HiredKind kind, Owner owner, BlockPos at) {
+	static HiredNpc hire(GameTestHelper h, HiredKind kind, Owner owner, BlockPos at) {
 		HiredNpc npc = NpcContractItem.hire(h.getLevel(), NpcContractItem.of(kind), h.absolutePos(at), owner);
 		check(npc != null, "nobody came for " + kind);
 		return npc;
 	}
 
-	private static Owner absent() {
+	static Owner absent() {
 		UUID id = UUID.randomUUID();
 		return new Owner(id, "offline" + id.toString().substring(0, 6));
 	}
 
-	private static NpcMenu open(ServerPlayer player, HiredNpc npc) {
+	static NpcMenu open(ServerPlayer player, HiredNpc npc) {
 		npc.interact(player, InteractionHand.MAIN_HAND);
 		return player.containerMenu instanceof NpcMenu menu ? menu : null;
 	}
@@ -125,11 +125,11 @@ public class HiredGameTests {
 		return h.getLevel().getEntitiesOfClass(ItemEntity.class, EncounterGameTests.area(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(9, 8, 9))).inflate(1.0D)).stream().map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 
-	private static void kill(HiredNpc npc) {
+	static void kill(HiredNpc npc) {
 		npc.hurt(npc.damageSources().fellOutOfWorld(), 10000.0F);
 	}
 
-	private static ItemStack baton(CommandBatonItem.Mode mode) {
+	static ItemStack baton(CommandBatonItem.Mode mode) {
 		ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ancientwarfarenpc", "iron_command_baton")));
 		CommandBatonItem.setMode(stack, mode);
 		return stack;
@@ -141,7 +141,7 @@ public class HiredGameTests {
 		e.setHealth(1000.0F);
 	}
 
-	private static BlockHitResult at(GameTestHelper h, BlockPos pos) {
+	static BlockHitResult at(GameTestHelper h, BlockPos pos) {
 		BlockPos p = h.absolutePos(pos);
 		return new BlockHitResult(p.getCenter(), Direction.UP, p, false);
 	}
