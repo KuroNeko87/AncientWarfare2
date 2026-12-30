@@ -147,11 +147,10 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 	}
 
 	void handle(IPayloadContext context) {
-		ServerPlayer player = (ServerPlayer) context.player();
-		if (player == null) {
+		if (context.flow().isClientbound()) {
 			StructureClient.openSettings(this);
 		} else if (tag != null) {
-			apply(player);
+			apply((ServerPlayer) context.player());
 		}
 	}
 
