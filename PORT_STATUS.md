@@ -4,7 +4,7 @@ Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `port/1.20.1
 
 | | |
 |---|---|
-| Last verified | **M2e**, alpha 7, `7d43f710e`: building tools, by tests on Linux. [Review](docs/audits/M2e_AUDIT.md). Alpha 5 also by tests on Windows and played by the owner |
+| Last verified | **M2e**, alpha 7, `7d43f710e`: building tools, by tests on Linux and Windows and tried by the owner. [Review](docs/audits/M2e_AUDIT.md). |
 | Active | **M3a**: people one can hire, and who may do what. Plan to be written first |
 | Open defects | 4, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Workers, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |

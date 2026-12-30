@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M2e.md) on 2026-12-30. Builds 3.0.0-alpha.5 to alpha.7, `7d43f710e`.
 
-**Result: verified by automated tests. Alpha 5 (undo) was also played by the owner; alpha 6 and 7 not yet.** 115 of 115 game tests alone, with Better Combat, and beside 151 jars of the reference pack; 54 client checks.
+**Result: verified by automated tests on Linux and Windows, and tried by the owner in game (P-03, P-04).** 115 of 115 game tests alone, with Better Combat, and beside 151 jars of the reference pack; 54 client checks.
 
 Templates with nothing of Ancient Warfare missing or idle: 1,312 before, **1,320 of 1,471** now, by the statues. What the other 151 lack is in [structure-inventory.md](../structure-inventory.md); vehicles are the largest part.
 

@@ -67,7 +67,7 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2b | meet spawners, loot, gates, take buildings, build in survival | verified, retrospective | `a0636f0cc` |
 | M2c | meet 44 factions that fight, also with Better Combat | verified, retrospective | `b5218c1f5` |
 | M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, trade played by the owner in alpha 5 | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
-| M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified by tests, undo also played | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
+| M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
 
 ## Active: M3a, people
 
