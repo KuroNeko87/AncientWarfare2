@@ -123,7 +123,7 @@ final class FurnitureSmoke {
 				}
 				ClientSmoke.check(items > 0, "loot chest opened with " + items + " stacks");
 				ClientSmoke.shot(mc, "15_loot_chest");
-				mc.player.closeContainer();
+				ClientSmoke.close(mc);
 			}
 			case 135 -> ClientSmoke.server(mc, p -> {
 				List<ItemStack> stacks = new ArrayList<>();

@@ -33,6 +33,8 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-42 | Dynamic Trees 1.7.2: the tree farm neither fells its trees nor takes its seeds, and everything else works beside it | Jar, dedicated server; and without it in development | `/awtest` | 178 of 178, 178 of 178. Felling them as a whole: M3b-5 | `dfa94e5ac`, after alpha 9 |
 | T-43 | Animal farm and fish farm beside Livestock Overhaul 4.0.3 (geckolib 4.9.6, Patchouli 93) and Aquaculture 2.7.22: milk with rests, wool, a pair of male and female, culling; fish of Aquaculture | Finished jar, dedicated server | `/awtest` | 184 of 184. Four of them ended at once, because they need the game's own animals, which that mod takes away. Not run: chickens and mooshrooms of that mod, a person | `c7509481f`, after alpha 9 |
 | T-44 | M3b-3 and everything before it | Linux | `tools\verify\verify-aw2.ps1` | All 11 passed: 184 of 184 game tests in development, with Better Combat and with the finished jar; 86, 32 and 6 client checks. Not run: Windows, a person | `c7509481f`, after alpha 9 |
+| T-45 | M3b-4: quarry, chunk loaders, and everything before them | Linux | `tools\verify\verify-aw2.ps1` | V0 to V3, V4-people and V5 passed: 187 of 187 game tests in development, with Better Combat and with the finished jar; a quarry far from everybody digs on after a restart. V4-client failed 2 of 89: the test script closed a window and opened the next too fast. Not run: Windows, a person | `72c5aa3b0`, after alpha 9 |
+| T-46 | The client scripts after that was corrected; the mod is unchanged | Linux | `-Psmoke` three times, `=people`, `=combat` | 89 of 89 three times, 35 of 35, 6 of 6 | the commit after `72c5aa3b0` |
 
 ## Automated, 1.20.1
 

@@ -208,7 +208,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-30 | after `2855799d5`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
+| 2026-12-30 | `72c5aa3b0`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
 | 2026-12-30 | `c7509481f`, after alpha 9 | M3b-3: animal farm and fish farm, with animals of Livestock Overhaul and fish of Aquaculture. Work sites can have a page of settings |
 | 2026-12-30 | `dfa94e5ac`, after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |
 | 2026-12-30 | `b0d265200`, after alpha 9 | X-04: upgrades of work sites save the 5 to 35 % that were meant, with settings and the old way as an option. M3b-2: tree farm and fruit farm. First pages of the [wiki](docs/wiki/Home.md), with all settings |

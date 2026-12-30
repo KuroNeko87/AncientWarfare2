@@ -97,7 +97,7 @@ final class TradeSmoke {
 			case 85 -> {
 				ClientSmoke.shot(mc, "42_scrolled");
 				ClientSmoke.check(mc.screen.children().stream().noneMatch(c -> c instanceof Button), "no editing in survival");
-				mc.player.closeContainer();
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> p.setGameMode(GameType.CREATIVE));
 			}
 			case 95 -> openTrade(mc);
@@ -139,7 +139,7 @@ final class TradeSmoke {
 			case 160 -> {
 				ClientSmoke.check(trader.offers().list().stream().anyMatch(o -> o.goods().get(0).is(Items.ORANGE_CARPET)), "a list can be loaded by its name");
 				ClientSmoke.shot(mc, "46_loaded");
-				mc.player.closeContainer();
+				ClientSmoke.close(mc);
 			}
 			case 165 -> { // the server hears of the closed window a moment later
 				ClientSmoke.server(mc, p -> {

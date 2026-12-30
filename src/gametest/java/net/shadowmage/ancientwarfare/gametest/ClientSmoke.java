@@ -79,6 +79,11 @@ public class ClientSmoke {
 		if (mc.player == null || mc.level == null) {
 			return;
 		}
+		int now = mc.getSingleplayerServer().getTickCount();
+		if (now == serverTick) { // a slow window makes up for lost ticks all at once, and the server could not follow
+			return;
+		}
+		serverTick = now;
 		if (awaited != null) {
 			if (System.currentTimeMillis() < deadline && !awaited.getAsBoolean()) {
 				return;
@@ -94,10 +99,11 @@ public class ClientSmoke {
 		}
 	}
 
+	private static int serverTick;
 	private static java.util.function.BooleanSupplier awaited;
 	private static long deadline;
 
-	/** The next step comes when this is so, or after ten seconds. A slow computer runs many ticks at once, so counting them says nothing about what the server has done. */
+	/** The next step comes when this is so, or after ten seconds. */
 	static void await(java.util.function.BooleanSupplier what) {
 		awaited = what;
 		deadline = System.currentTimeMillis() + 10_000L;
@@ -239,7 +245,7 @@ public class ClientSmoke {
 			}
 			case 380 -> {
 				check(ClientResearch.entry(mc.player.getUUID()).completed().contains(INVENTION), "research finished while the screen was open");
-				mc.player.closeContainer();
+				close(mc);
 				server(mc, p -> open(p, at(p, 1)));
 			}
 			case 400 -> {

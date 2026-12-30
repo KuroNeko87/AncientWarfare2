@@ -57,4 +57,5 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | Open Parties and Claims cannot start in Forge's game test server (it has no player cache) | Tested in a finished server instead, `V3-claims` of the verify script |
 | 3 GB are not enough for the server with 151 jars | It runs out of memory while loading; 5 GB are fine |
 | A client script that closes a window and opens the next at once: the server may hear of the closing last and closes the new one | `ClientSmoke.close` waits until the server knows. A person cannot be that fast |
+| A slow window makes up for lost ticks all at once, so a client script that counts ticks runs ahead of the server | The scripts take one step for each tick of the server. On a computer without a graphics card the whole tour takes 6 minutes instead of 1.5 |
 | `oldGuardWaitsForAPlayerAndComesOnce` failed once in 19 runs on 2026-12-30: the guard had come and was not found near its post, and the test's player stood elsewhere | Not explained. Look here first if it happens again |
