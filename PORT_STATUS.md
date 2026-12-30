@@ -4,12 +4,12 @@ Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `port/1.20.1
 
 | | |
 |---|---|
-| Last verified | **M2e-1**, alpha 5, `fbbe272c6`: large buildings can be taken back, every old template placed by script. **M2d**, alpha 4: trade and property. By tests, not yet played |
-| Active | **M2e**, building tools, part 2 of 4. Plan: [docs/plans/M2e.md](docs/plans/M2e.md) |
+| Last verified | **M2e-2**, alpha 6, `e46c25fec`: settings screens and marker kinds, by tests. Alpha 5 (large buildings, trade, property) by tests on Linux and Windows and played by the owner |
+| Active | **M2e**, building tools, part 3 of 4. Plan: [docs/plans/M2e.md](docs/plans/M2e.md) |
 | Open defects | 3, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Workers, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
-| Tests | 106 of 106 alone, with Better Combat, and beside 151 jars of the reference pack; 37 client checks. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
-| Next step | M2e-2: settings screens for spawner, loot chest, sound block and gate, then marker kinds |
+| Tests | 111 of 111 alone, with Better Combat, and beside 151 jars of the reference pack; 48 client checks. All at once: `tools/verify/verify-aw2.ps1`. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
+| Next step | M2e-3: statues with their poses, and figures tied to a stake |
 
 ## Commands
 

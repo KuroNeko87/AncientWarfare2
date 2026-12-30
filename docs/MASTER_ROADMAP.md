@@ -76,8 +76,8 @@ These were built before this roadmap existed. Their records were written afterwa
 | Part | Content | State | Acceptance |
 |---|---|---|---|
 | M2e-1 | Undo over time, every template placed by script: W-010, W-017 | verified by tests, `fbbe272c6` | Undo of a large building works across a restart; a result line for each of 1,471 templates |
-| M2e-2 | Settings screens, marker kinds: W-011, W-014 | active | Each setting of the commands can be changed in a window |
-| M2e-3 | Statues and figures: W-012, W-013 | planned | Recorded poses are shown |
+| M2e-2 | Settings screens, marker kinds: W-011, W-014 | verified by tests, `e46c25fec` | Each setting of the commands can be changed in a window |
+| M2e-3 | Statues and figures: W-012, W-013 | active | Recorded poses are shown |
 | M2e-4 | Schemas, jigsaw, three settings: W-015, W-016 | planned | The examples pass their schemas; a building of jigsaw pieces stands |
 
 ## Upcoming
@@ -109,7 +109,6 @@ These were built before this roadmap existed. Their records were written afterwa
 |---|---|---|
 | Construction sites in survival cannot be undone | Their materials come from the player; taking down by hand gives them back | R0 |
 | Integrations are switched in four different ways (spells, Lootr, FTB by events, Better Combat) | Each came with its feature | M3a, W-021 |
-| Encounter and loot settings only through commands | Screens were postponed | M2e, W-011 |
 | Better Combat and playerAnimator are used through internal classes | No API for mobs exists; failures switch the animations off | R0 |
 | Tests on the server with pack mods are started by hand | Needs the pack's jars, which are not in the repository | R1 |
 | All templates were placed by script in a flat world without other mods | Real terrain and stand-ins from the pack are not covered | M6a, R1 |
