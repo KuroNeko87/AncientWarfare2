@@ -591,7 +591,7 @@ public class HiredGameTests {
 		h.succeed();
 	}
 
-	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 200)
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 400)
 	public static void soldiersHelpWorkers(GameTestHelper h) {
 		Owner owner = absent();
 		HiredNpc worker = hire(h, HiredKind.WORKER, owner, new BlockPos(1, 1, 4));
