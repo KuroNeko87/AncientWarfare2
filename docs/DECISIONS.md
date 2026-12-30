@@ -48,6 +48,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 93 | Trees no file names: trunk is every log of the same mod except stripped ones, leaves are the tag `leaves` | 1.12.2 took everything of the material wood, planks and houses too. That material does not exist any more | Only the log one starts with, which leaves branches of mixed trees standing | Port |
 | 94 | The page of settings in the wiki is written from the files that the mod makes | It cannot be wrong about a default | By hand | Port |
 | 95 | A tree of Dynamic Trees will cost the tree farm energy by the amount of wood it gives, although it falls in one cut | A large tree stays more work than a small one, as with ordinary trees | One price for each cut | Owner |
+| 96 | Work that costs more than a site can store is paid for in parts, over several deliveries, and done when it is paid in full. The part already paid is saved | A large dynamic tree can cost several times the 150 units a site stores, and would otherwise stand forever or be too cheap | A larger store for such sites; a limit to the price | Owner |
 
 ## Missing content
 
