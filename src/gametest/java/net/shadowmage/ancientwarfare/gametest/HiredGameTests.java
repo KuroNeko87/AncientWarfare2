@@ -653,7 +653,42 @@ public class HiredGameTests {
 		h.succeed();
 	}
 
-	/** The time of day belongs to all tests, so sleeping is tried directly. */
+	@BeforeBatch(batch = "workersSleepAtNight")
+	public static void nightfall(ServerLevel level) {
+		level.setDayTime(14000L);
+		level.updateSkyBrightness();
+	}
+
+	@AfterBatch(batch = "workersSleepAtNight")
+	public static void morning(ServerLevel level) {
+		level.setDayTime(1000L);
+		level.updateSkyBrightness();
+	}
+
+	/** Two workers and one bed at home; a soldier stays up. In the morning the bed is free again. */
+	@GameTest(template = EMPTY, batch = "workersSleepAtNight", timeoutTicks = 500)
+	public static void workersSleepAtNight(GameTestHelper h) {
+		BlockPos head = new BlockPos(6, 1, 6);
+		var bed = Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.SOUTH);
+		h.setBlock(head.north(), bed);
+		h.setBlock(head, bed.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+		Owner owner = absent();
+		HiredNpc[] people = {hire(h, HiredKind.WORKER, owner, new BlockPos(1, 1, 1)), hire(h, HiredKind.WORKER, owner, new BlockPos(2, 1, 1)), hire(h, HiredKind.COMBAT, owner, new BlockPos(3, 1, 1))};
+		for (HiredNpc npc : people) {
+			npc.setFood(6000);
+			npc.setHome(h.absolutePos(MID));
+		}
+		h.runAtTickTime(300, () -> {
+			check((people[0].isSleeping() ? 1 : 0) + (people[1].isSleeping() ? 1 : 0) == 1 && !people[2].isSleeping(), "asleep: " + people[0].isSleeping() + ", " + people[1].isSleeping() + ", soldier " + people[2].isSleeping());
+			morning(h.getLevel());
+		});
+		h.runAtTickTime(400, () -> {
+			check(!people[0].isSleeping() && !people[1].isSleeping() && !h.getBlockState(head).getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED), "still in bed in the morning");
+			h.succeed();
+		});
+	}
+
+	/** Somebody is packed up in the middle of the night. */
 	@GameTest(template = EMPTY, batch = BATCH)
 	public static void bedsAreLeftClean(GameTestHelper h) {
 		h.setBlock(new BlockPos(4, 1, 5), Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
