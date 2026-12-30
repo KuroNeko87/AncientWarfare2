@@ -11,15 +11,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.Npc;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
@@ -51,6 +56,16 @@ public final class NpcEvents {
 		if (event.getSource().getEntity() instanceof Npc npc && npc != event.getEntity() && !npc.level().isClientSide) {
 			npc.killed(event.getEntity());
 		}
+	}
+
+	/** Creatures that go for players on sight also go for NPCs who would fight them. */
+	@SubscribeEvent
+	public static void joined(EntityJoinLevelEvent event) {
+		if (event.getLevel().isClientSide || !(event.getEntity() instanceof PathfinderMob mob) || mob instanceof Npc) {
+			return;
+		}
+		mob.targetSelector.getAvailableGoals().stream().filter(g -> g.getGoal() instanceof NearestAttackableTargetGoal<?>).mapToInt(WrappedGoal::getPriority).min()
+				.ifPresent(priority -> mob.targetSelector.addGoal(priority + 1, new NearestAttackableTargetGoal<>(mob, Npc.class, 10, true, false, e -> AWNpcConfig.HUNTED.get() && e instanceof Npc npc && npc.isEnemy(mob))));
 	}
 
 	@SubscribeEvent

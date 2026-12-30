@@ -485,6 +485,9 @@ public class HiredNpc extends Npc {
 			return InteractionResult.PASS;
 		}
 		if (player instanceof ServerPlayer visitor) {
+			if (owner != null && owner.id().equals(player.getUUID()) && !owner.name().equals(player.getGameProfile().getName())) {
+				setOwner(Owner.of(player)); // the player has a new name
+			}
 			if (!mayCommand(player)) {
 				player.displayClientMessage(refusal(), true);
 			} else if (!player.isSecondaryUseActive() && food < appetite() && needsFood() && Food.value(held) > 0) {

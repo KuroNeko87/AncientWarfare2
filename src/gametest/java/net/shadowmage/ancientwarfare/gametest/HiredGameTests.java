@@ -484,6 +484,32 @@ public class HiredGameTests {
 
 	// ---- what they do
 
+	/** Sending soldiers is no way around a faction's anger, and it stays with the owner. */
+	@GameTest(template = EMPTY, batch = BATCH)
+	public static void ownersAnswerForTheirSoldiers(GameTestHelper h) {
+		Owner owner = absent();
+		HiredNpc soldier = hire(h, HiredKind.COMBAT, owner, MID);
+		FactionNpc victim = h.spawn(AncientWarfareNpc.PEOPLE.get(NpcRole.SOLDIER).get(), new BlockPos(5, 1, 4));
+		FactionNpc witness = h.spawn(AncientWarfareNpc.PEOPLE.get(NpcRole.SOLDIER).get(), new BlockPos(7, 1, 7));
+		victim.join("empire");
+		witness.join("empire");
+		var standings = net.shadowmage.ancientwarfare.npc.faction.Standings.of(h.getLevel().getServer());
+		int before = standings.get(owner.id(), "empire");
+		check(before >= 0 && !witness.isEnemy(soldier) && !soldier.isEnemy(witness), "enemies from the start");
+		victim.hurt(victim.damageSources().mobAttack(soldier), 1000.0F);
+		check(!victim.isAlive() && standings.get(owner.id(), "empire") < before, "standing stayed at " + standings.get(owner.id(), "empire"));
+		check(witness.isEnemy(soldier), "the witness does not mind");
+		h.succeed();
+	}
+
+	@GameTest(template = EMPTY, batch = "monstersHuntWorkers", timeoutTicks = 200)
+	public static void monstersHuntWorkers(GameTestHelper h) {
+		HiredNpc worker = hire(h, HiredKind.WORKER, absent(), new BlockPos(1, 1, 4));
+		worker.setNoAi(true);
+		h.spawn(EntityType.HUSK, new BlockPos(7, 1, 4));
+		h.succeedWhen(() -> check(worker.getHealth() < worker.getMaxHealth(), "nobody has touched the worker"));
+	}
+
 	/** Alone, because the enemies of other tests would keep it from its duty. */
 	@GameTest(template = EMPTY, batch = "patrolsWalkTheirRoute", timeoutTicks = 500)
 	public static void patrolsWalkTheirRoute(GameTestHelper h) {

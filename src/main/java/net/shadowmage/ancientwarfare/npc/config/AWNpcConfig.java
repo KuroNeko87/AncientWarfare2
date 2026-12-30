@@ -19,6 +19,7 @@ public final class AWNpcConfig {
 	public static final ForgeConfigSpec.IntValue REVENGE_SECONDS;
 	public static final ForgeConfigSpec.IntValue ALARM_RANGE;
 	public static final ForgeConfigSpec.BooleanValue FIREPROOF_DEMONS;
+	public static final ForgeConfigSpec.BooleanValue HUNTED;
 	public static final ForgeConfigSpec.BooleanValue USE_SHIELDS;
 	public static final ForgeConfigSpec.IntValue COMBAT_MAX_LEVEL;
 	public static final ForgeConfigSpec.IntValue WORKER_MAX_LEVEL;
@@ -54,6 +55,7 @@ public final class AWNpcConfig {
 		MIN_WINDUP = b.comment("With Better Combat, a blow of an NPC lands at least this many ticks after it starts. A shield needs 5 ticks to work, so with 8 you can still raise it when you see the blow coming.")
 				.defineInRange("better_combat_min_windup", 8, 1, 100);
 		MELEE_REACH = b.comment("Added to the reach of NPCs in hand-to-hand combat, in blocks.").defineInRange("melee_reach_modifier", 0.0D, -10.0D, 10.0D);
+		HUNTED = b.comment("Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players.").define("creatures_attack_npcs", true);
 		USE_SHIELDS = b.comment("NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away.").define("use_shields", true);
 		b.pop();
 		b.comment("NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions.").push("experience");

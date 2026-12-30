@@ -123,6 +123,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Bowls and bottles of eaten food go back into the container.
 - A packed NPC does not fit into shulker boxes, and nobody can carry one in the hand.
 - Mercenaries that traders of old buildings sell can be bought: their equipment, name and levels are read from the old data.
+- Creatures that attack players on sight attack people of players and fighting people of factions as well (`creatures_attack_npcs`). So it is in 1.12.2; the port had left it out.
+- Kills by your soldiers change what a faction thinks of you, as in 1.12.2, and its people nearby hunt you and yours for it.
 - NPCs of factions gain experience too, traders by trading, as in 1.12.2.
 - NPCs with shields raise them, which the port had left out. In 1.12.2 a shield stayed up as long as somebody kept striking; here it comes down after a second and stays down for two. An axe knocks it away. `use_shields` switches it off.
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.

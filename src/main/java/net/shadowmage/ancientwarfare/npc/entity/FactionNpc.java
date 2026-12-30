@@ -244,7 +244,11 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 
 	/** Whether this NPC is after the player for a deed. */
 	public boolean hunts(Player player) {
-		return revenge.getOrDefault(player.getUUID(), 0L) > level().getGameTime();
+		return hunts(player.getUUID());
+	}
+
+	private boolean hunts(UUID player) {
+		return revenge.getOrDefault(player, 0L) > level().getGameTime();
 	}
 
 	public boolean isEnemy(LivingEntity other) {
@@ -260,7 +264,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			return AWNpcConfig.FIGHT_FACTIONS.get() && faction.enemies().contains(npc.faction());
 		}
 		if (other instanceof HiredNpc npc) { // the people of a player are met like the player
-			return npc.owner() != null && level() instanceof ServerLevel server && Standings.of(server.getServer()).hostile(npc.owner().id(), faction());
+			return npc.owner() != null && level() instanceof ServerLevel server && (hunts(npc.owner().id()) || Standings.of(server.getServer()).hostile(npc.owner().id(), faction()));
 		}
 		return AWNpcConfig.FIGHT_MONSTERS.get() && other.getType().is(faction.targets());
 	}
@@ -276,16 +280,20 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		return other instanceof FactionNpc npc ? npc.faction().equals(faction()) : super.isAlliedTo(other);
 	}
 
-	private void alarm(Player player, long until) {
+	private void alarm(UUID player, long until) {
 		int range = AWNpcConfig.ALARM_RANGE.get();
 		for (FactionNpc npc : level().getEntitiesOfClass(FactionNpc.class, new AABB(blockPosition()).inflate(range), n -> n.faction().equals(faction()))) {
-			npc.revenge.merge(player.getUUID(), until, Math::max);
+			npc.revenge.merge(player, until, Math::max);
 		}
 	}
 
+	/** Who has to answer for it: a player, also for what his people do. */
 	@Nullable
-	private static Player culprit(DamageSource source) {
-		return source.getEntity() instanceof Player player && !player.getAbilities().invulnerable ? player : null;
+	private static UUID culprit(DamageSource source) {
+		if (source.getEntity() instanceof HiredNpc npc) {
+			return npc.owner() == null ? null : npc.owner().id();
+		}
+		return source.getEntity() instanceof Player player && !player.getAbilities().invulnerable ? player.getUUID() : null;
 	}
 
 	@Override
@@ -294,7 +302,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			return false; // stray arrows and potions of comrades
 		}
 		boolean hurt = super.hurt(source, amount);
-		Player player = culprit(source);
+		UUID player = culprit(source);
 		if (hurt && player != null && !level().isClientSide) {
 			alarm(player, level().getGameTime() + AWNpcConfig.REVENGE_SECONDS.get());
 		}
@@ -304,10 +312,10 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		Player player = culprit(source);
+		UUID player = culprit(source);
 		if (player != null && level() instanceof ServerLevel server) {
 			alarm(player, level().getGameTime() + AWNpcConfig.REVENGE_SECONDS.get() * 20L);
-			Standings.of(server.getServer()).change(player.getUUID(), faction(), Factions.get(faction()).killChange());
+			Standings.of(server.getServer()).change(player, faction(), Factions.get(faction()).killChange());
 		}
 	}
 

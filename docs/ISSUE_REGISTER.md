@@ -38,6 +38,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-16 | medium | fixed | With some mods installed (seen beside the 151 jars of the pack) Minecraft does not upgrade old creatures. Converting templates there gave creatures with old names and settings, without a word. The converter now refuses and says where to do it | alpha 7 | T-03 |
 | BUG-M3A-01 | medium | fixed | NPCs with shields never raised them, unlike in 1.12.2, and nobody had written it down | alpha 8 | `shieldsGoUpAndComeDown` |
 | BUG-M3A-02 | medium | fixed | Gates, captured buildings and construction sites knew only scoreboard teams, or no team at all | alpha 8 | `AccessGameTests`, `scoreboardTeamsWork` |
+| BUG-M3A-03 | medium | fixed | Monsters ignored the people of factions unless struck; 1.12.2 makes them enemies. Not noticed since alpha 2 | alpha 8 | `monstersHuntWorkers` |
 
 ## Environment, not this mod
 
