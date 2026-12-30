@@ -38,7 +38,7 @@ def part(o):
     if o.get("type") == "ancientwarfare:item_nbt_relaxed":
         if n != "minecraft:enchanted_book" or ",id:35s" not in o["nbt"]: raise SystemExit(f"unknown {o}")
         return {"type": "neoforge:components", "items": n, "components": {"minecraft:stored_enchantments": {"levels": {"minecraft:fortune": int(o["nbt"].split("lvl:")[1][0])}}}}
-    if n.startswith("minecraft:") and n.split("_")[-1] in ("pickaxe", "axe", "shovel", "hoe"): return {"item": n}
+    if n.startswith("minecraft:") and n.split("_")[-1].split(":")[-1] in ("pickaxe", "axe", "shovel", "hoe", "apple"): return {"item": n}
     raise SystemExit(f"unmapped item {n}")
 def recipe(file, name, result, gated=True):
     r = read(old / f"{'research_recipes' if gated else 'recipes'}/{file}.json")
@@ -48,7 +48,7 @@ for n in PARTS: recipe(f"automation/{n}", f"automation/{n}", {"item": f"ancientw
 recipe("npc/work_order", "npc/work_order", {"item": "ancientwarfarenpc:work_order"})
 
 # ---- work sites
-SITES = ["crop_farm"]
+SITES = ["crop_farm", "tree_farm", "fruit_farm"]
 TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
 for site in SITES:
     t = {k: f"{NS}:block/{v.split('/')[-1]}" for k, v in read(old / f"blockstates/automation/{site}.json")["defaults"]["textures"].items()}
@@ -81,9 +81,9 @@ write(assets / "models/item/worksite_upgrade.json", {"parent": f"{NS}:item/works
 # ---- what crop farms know beyond ordinary crops
 RENAMED = {"minecraft:reeds": "minecraft:sugar_cane", "minecraft:grass": "minecraft:grass_block", "minecraft:grass_path": "minecraft:dirt_path"}
 KIND = {"keep_bottom": "keep_bottom", "mature_defined": "ripe", "break_only": "take", "tall": "tall"}
-def farming(block, **o):
-    block = RENAMED.get(block, block)
-    write(data / f"aw_farming/{block.strip('#').split(':')[1]}.json", {"kind": o.pop("kind"), "block": block, **o})
+def farming(block, file=None, **o):
+    block = RENAMED.get(block, block) if isinstance(block, str) else block
+    write(data / f"aw_farming/{file or block.strip('#').split(':')[1]}.json", {"kind": o.pop("kind"), "block": block, **o})
 for c in read(old / "registry/crop_farm/crop_blocks.json")["crops"]:
     more = {"ripe": {k: str(v) for k, v in c["mature"].items()}} if "mature" in c else {"height": c["properties"]["height"]} if c["type"] == "tall" else {}
     farming(c["crop"], kind=KIND[c["type"]], **more)
@@ -91,6 +91,24 @@ for s in read(old / "registry/crop_farm/soil_blocks.json")["soils"]: farming(s["
 farming("minecraft:red_sand", kind="soil")  # was the same block as sand
 for s in read(old / "registry/crop_farm/tillable_blocks.json")["tillable_mapping"]: farming(s["tillable"], kind="soil", tilled=RENAMED.get(s["tilled"], s["tilled"]))
 farming("minecraft:torchflower", kind="take")  # newer than 1.12.2: this crop turns into another block when it is ripe
+# ---- trees and fruit
+MORE_LEAVES = {"oak": ["azalea", "flowering_azalea"]}  # newer than 1.12.2; they grow on oak logs
+for t in read(old / "registry/tree_farm/tree_scanners.json")["tree_scanners"]:
+    kind = t["trunk"]["properties"]["variant"]
+    if t["leaf"]["properties"]["variant"] != kind: raise SystemExit(f"unknown tree {t}")
+    leaves = [f"minecraft:{k}_leaves" for k in [kind, *MORE_LEAVES.get(kind, [])]]
+    farming(f"minecraft:{kind}_log", f"tree/{kind}", kind="tree", leaves=leaves if len(leaves) > 1 else leaves[0], leaf_distance=t["max_leaf_distance"], search=t["next_block_search"])
+# Newer than 1.12.2, or known there by their material only.
+farming("minecraft:cherry_log", "tree/cherry", kind="tree", leaves="minecraft:cherry_leaves", leaf_distance=6, search="all_up_or_level")
+farming(["minecraft:mangrove_log", "minecraft:mangrove_roots"], "tree/mangrove", kind="tree", leaves="minecraft:mangrove_leaves", leaf_distance=6, search="all_around")
+for k in ("crimson", "warped"): farming(f"minecraft:{k}_stem", f"tree/{k}", kind="tree", leaves=[f"minecraft:{'nether' if k == 'crimson' else k}_wart_block", "minecraft:shroomlight"], leaf_distance=4, search="all_around")
+farming("minecraft:mushroom_stem", "tree/mushroom", kind="tree", leaves=["minecraft:red_mushroom_block", "minecraft:brown_mushroom_block"], leaf_distance=4, search="all_around")
+SOIL = {"minecraft:dirt": ["minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol", "minecraft:rooted_dirt", "minecraft:moss_block", "minecraft:mud"], "minecraft:grass": ["minecraft:grass_block"]}
+soils = [b for s in read(old / "registry/tree_farm/tree_soil_blocks.json")["soils"] for b in SOIL.get(s["name"], [s["name"]])]
+farming(soils + ["minecraft:crimson_nylium", "minecraft:warped_nylium"], "tree/soil", kind="tree_soil")
+farming("minecraft:sweet_berry_bush", "fruit/sweet_berries", kind="fruit", ripe={"age": "3"}, picked={"age": "1"})
+farming(["minecraft:cave_vines", "minecraft:cave_vines_plant"], "fruit/glow_berries", kind="fruit", ripe={"berries": "true"}, picked={"berries": "false"})
+write(data / "tags/items/saplings.json", {"values": [s["sapling"]["name"] for s in read(old / "registry/tree_farm/saplings.json")["saplings"]]})
 write(data / "tags/blocks/gourds.json", {"values": []}); write(data / "tags/items/plants.json", {"values": []})
 
 # ---- the work order
@@ -100,4 +118,4 @@ write(npc / "models/item/work_order.json", {"parent": "minecraft:item/generated"
 
 more = json.loads((pathlib.Path(__file__).parent / "lang_automation_en_us.json").read_text("utf-8"))
 write(assets / "lang/en_us.json", {**text, **more})
-print(f"{len(PARTS)} parts, {len(SITES)} work sites, {len(UPGRADES)} upgrades, {len(list((data / 'aw_farming').glob('*.json')))} farming files")
+print(f"{len(PARTS)} parts, {len(SITES)} work sites, {len(UPGRADES)} upgrades, {len(list((data / 'aw_farming').rglob('*.json')))} farming files")

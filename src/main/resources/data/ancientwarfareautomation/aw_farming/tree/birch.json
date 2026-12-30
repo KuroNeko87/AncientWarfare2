@@ -1,0 +1,7 @@
+{
+ "kind": "tree",
+ "block": "minecraft:birch_log",
+ "leaves": "minecraft:birch_leaves",
+ "leaf_distance": 3,
+ "search": "connected_up_or_level"
+}

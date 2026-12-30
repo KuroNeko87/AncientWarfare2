@@ -398,6 +398,33 @@ final class HiredSmoke {
 			}
 			case 582 -> {
 				ClientSmoke.shot(mc, "78_work_items");
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					int x = -3;
+					for (String id : "ancientwarfareautomation:crop_farm ancientwarfareautomation:tree_farm ancientwarfareautomation:fruit_farm".split(" ")) {
+						hold(p, new ItemStack(item(id)));
+						p.setYRot(0);
+						p.setYHeadRot(0);
+						level.setBlockAndUpdate(at(x, 6), Blocks.AIR.defaultBlockState());
+						use(p, at(x, 6).below());
+						x += 3;
+					}
+					hold(p, net.shadowmage.ancientwarfare.automation.item.SiteUpgradeItem.of(net.shadowmage.ancientwarfare.automation.item.SiteUpgrade.TOOL_QUALITY_3));
+					level.getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard);
+					level.setBlockAndUpdate(at(0, 3), Blocks.AIR.defaultBlockState());
+					p.teleportTo(level, home.getX() + 0.5D, home.getY() + 0.5D, home.getZ() + 2.5D, 0, 15);
+				});
+			}
+			case 595 -> {
+				ClientSmoke.shot(mc, "79_three_farms");
+				List<net.minecraft.network.chat.Component> lines = mc.player.getMainHandItem().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.NORMAL);
+				ClientSmoke.check(lines.stream().anyMatch(l -> l.getString().equals("Work costs 25 % less energy")), "the upgrade says what it saves: " + lines);
+				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(0, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 6))));
+			}
+			case 605 -> {
+				opened(mc, "WorkSiteScreen");
+				ClientSmoke.shot(mc, "80_tree_farm");
+				mc.screen.onClose();
 				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
 				return true;
 			}

@@ -5,11 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -21,16 +18,12 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.common.SpecialPlantable;
-import net.neoforged.neoforge.common.Tags;
 import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
 import net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -51,11 +44,6 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 	@Override
 	public WorkType getWorkType() {
 		return WorkType.FARMING;
-	}
-
-	@Override
-	protected double cost() {
-		return super.cost() / 5.0D;
 	}
 
 	@Override
@@ -86,10 +74,6 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		return isFertilizer(stack);
 	}
 
-	private static boolean isFertilizer(ItemStack stack) {
-		return stack.is(Items.BONE_MEAL) || stack.is(Tags.Items.FERTILIZERS);
-	}
-
 	private static boolean isGourd(BlockState state) {
 		return state.is(Blocks.PUMPKIN) || state.is(Blocks.MELON) || state.is(Blocks.CARVED_PUMPKIN) || state.is(AncientWarfareAutomation.GOURDS);
 	}
@@ -106,10 +90,6 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		}
 		IntegerProperty age = state.getBlock() instanceof BushBlock ? age(state) : null;
 		return age != null && state.getValue(age).equals(age.getPossibleValues().stream().max(Integer::compare).orElseThrow());
-	}
-
-	private static boolean isFree(BlockState state) {
-		return state.canBeReplaced() && state.getFluidState().isEmpty();
 	}
 
 	// ---- looking
@@ -169,24 +149,9 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 	@Nullable
 	@Override
 	protected Job next() {
-		return !harvest.isEmpty() ? this::harvest : !fertilize.isEmpty() && find(tools, CropFarmBlockEntity::isFertilizer) >= 0 ? this::fertilize : !plant.isEmpty() && find(plants, this::isPlant) >= 0 ? this::plant
+		Action todo = !harvest.isEmpty() ? this::harvest : !fertilize.isEmpty() && find(tools, WorkSiteBlockEntity::isFertilizer) >= 0 ? this::fertilize : !plant.isEmpty() && find(plants, this::isPlant) >= 0 ? this::plant
 				: !till.isEmpty() ? this::till : null;
-	}
-
-	private static int find(net.neoforged.neoforge.items.ItemStackHandler in, java.util.function.Predicate<ItemStack> what) {
-		for (int i = 0; i < in.getSlots(); i++) {
-			if (!in.getStackInSlot(i).isEmpty() && what.test(in.getStackInSlot(i))) {
-				return i;
-			}
-		}
-		return -1;
-	}
-
-	private static BlockPos first(Set<BlockPos> from) {
-		Iterator<BlockPos> it = from.iterator();
-		BlockPos pos = it.next();
-		it.remove();
-		return pos;
+		return todo == null ? null : new Job(0.2D, todo);
 	}
 
 	private boolean harvest(ServerLevel level) {
@@ -266,30 +231,6 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		return stack.getItem() instanceof SpecialPlantable || stack.getItem() instanceof BlockItem item && item.getBlock() == crop.getBlock();
 	}
 
-	/** Plants one of them. */
-	private boolean put(ServerLevel level, BlockPos pos, ItemStack stack) {
-		if (!isFree(level.getBlockState(pos)) || !may(pos)) {
-			return false;
-		}
-		if (stack.getItem() instanceof SpecialPlantable special) {
-			if (!special.canPlacePlantAtPosition(stack, level, pos, Direction.DOWN)) {
-				return false;
-			}
-			special.spawnPlantAtPosition(stack, level, pos, Direction.DOWN);
-			stack.shrink(1);
-			return true;
-		}
-		BlockState state = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
-		if (!state.canSurvive(level, pos) || !level.isUnobstructed(state, pos, CollisionContext.empty()) || !level.setBlock(pos, state, Block.UPDATE_ALL)) {
-			return false;
-		}
-		state.getBlock().setPlacedBy(level, pos, state, null, stack);
-		level.playSound(null, pos, state.getSoundType(level, pos, null).getPlaceSound(), SoundSource.BLOCKS, 0.7F, 0.8F);
-		level.gameEvent(null, GameEvent.BLOCK_PLACE, pos);
-		stack.shrink(1);
-		return true;
-	}
-
 	private boolean plant(ServerLevel level) {
 		BlockPos pos = first(plant);
 		for (int i = 0; i < plants.getSlots(); i++) {
@@ -304,17 +245,9 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 
 	private boolean fertilize(ServerLevel level) {
 		BlockPos pos = first(fertilize);
-		BlockState state = level.getBlockState(pos);
-		int slot = find(tools, CropFarmBlockEntity::isFertilizer);
-		if (slot < 0 || !grows(level, pos, state) || !may(pos)) {
+		if (!grows(level, pos, level.getBlockState(pos)) || !boneMeal(level, pos)) {
 			return false;
 		}
-		ItemStack stack = tools.getStackInSlot(slot).copy();
-		if (!BoneMealItem.applyBonemeal(stack, level, pos, hand(level))) {
-			return false;
-		}
-		tools.setStackInSlot(slot, stack);
-		level.levelEvent(net.minecraft.world.level.block.LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 15);
 		look(level, pos); // ripe now, or once more
 		return true;
 	}

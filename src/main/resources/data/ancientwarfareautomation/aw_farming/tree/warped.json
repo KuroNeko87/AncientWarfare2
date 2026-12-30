@@ -1,0 +1,10 @@
+{
+ "kind": "tree",
+ "block": "minecraft:warped_stem",
+ "leaves": [
+  "minecraft:warped_wart_block",
+  "minecraft:shroomlight"
+ ],
+ "leaf_distance": 4,
+ "search": "all_around"
+}

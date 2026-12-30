@@ -13,6 +13,7 @@ One place for each topic. If two files disagree, the one listed here for the top
 | What changed, where does the code come from, under which license? | [CHANGES.md](../CHANGES.md) |
 | Why is it like this? | [DECISIONS.md](DECISIONS.md) |
 | Which feature of 1.12.2 is there? | [parity.md](parity.md) |
+| How do I play it? What does each setting do? | [wiki/Home.md](wiki/Home.md), [wiki/Configuration.md](wiki/Configuration.md) |
 | Which setting became what? | [config-map.csv](config-map.csv) |
 | Which mods were tried? | [compat-matrix.csv](compat-matrix.csv), [compatibility-framework.md](compatibility-framework.md), [pack-migration-report.md](pack-migration-report.md) |
 | Who may command whom, and what do claims allow? | [faction-integrations.md](faction-integrations.md) |
@@ -38,6 +39,6 @@ One place for each topic. If two files disagree, the one listed here for the top
 | INTEROPERABILITY_MATRIX | [INTEROPERABILITY_MATRIX.md](INTEROPERABILITY_MATRIX.md); single jars in compat-matrix.csv |
 | MODERNIZATION_BACKLOG | [MODERNIZATION_BACKLOG.md](MODERNIZATION_BACKLOG.md) |
 | Release checklist and notes | release/ |
-| wiki | not begun, W-113 |
+| wiki | [wiki/Home.md](wiki/Home.md), begun; the rest W-113 |
 
 Not kept: `PORTING.md` and `DATAPACKS.md` (covered by CHANGES.md and the two guides), `dependencies.csv` (versions are in `gradle.properties` and the compatibility matrix), `LICENSE_AUDIT.md` (part of CHANGES.md until R0).

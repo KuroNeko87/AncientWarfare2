@@ -29,14 +29,29 @@
     "ripe",
     "take",
     "soil",
-    "ignore"
+    "ignore",
+    "tree",
+    "tree_soil",
+    "fruit"
    ],
-   "description": "keep_bottom: like sugar cane. tall: several blocks high. ripe: ready with certain properties. take: as it stands, never planted. soil: ground. ignore: left alone"
+   "description": "Crop farm: keep_bottom, tall, ripe, take, soil, ignore. Tree farm: tree, tree_soil. Fruit farm: fruit"
   },
   "block": {
-   "type": "string",
-   "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
-   "description": "An id or a #tag. An id goes before a tag"
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+     },
+     "minItems": 1
+    }
+   ],
+   "description": "An id or a #tag, or a list of them. Ids go before tags"
   },
   "height": {
    "type": "integer",
@@ -53,12 +68,65 @@
      "number"
     ]
    },
-   "description": "For ripe: the block properties"
+   "description": "For ripe and fruit: the block properties"
   },
   "tilled": {
    "type": "string",
    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
    "description": "For soil: what a hoe makes of it. Without it, things are planted on it as it is"
+  },
+  "leaves": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+     },
+     "minItems": 1
+    }
+   ],
+   "description": "An id or a #tag, or a list of them. Ids go before tags"
+  },
+  "leaf_distance": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 16,
+   "description": "For tree: how far leaves may be from the trunk. Default 5"
+  },
+  "search": {
+   "enum": [
+    "connected_up_or_level",
+    "connected_down_or_level",
+    "connected_around",
+    "all_up_or_level",
+    "all_around"
+   ],
+   "description": "For tree: where the next block may be. all: also over corners"
+  },
+  "picked": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "string",
+     "boolean",
+     "number"
+    ]
+   },
+   "description": "For fruit: the properties after picking"
+  },
+  "drop": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "For fruit: this item instead of what the block drops"
+  },
+  "keeps_one": {
+   "type": "boolean",
+   "description": "For fruit: one item goes back into the plant"
   }
  }
 }

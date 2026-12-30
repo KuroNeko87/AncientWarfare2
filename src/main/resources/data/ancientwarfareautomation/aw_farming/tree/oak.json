@@ -1,0 +1,11 @@
+{
+ "kind": "tree",
+ "block": "minecraft:oak_log",
+ "leaves": [
+  "minecraft:oak_leaves",
+  "minecraft:azalea_leaves",
+  "minecraft:flowering_azalea_leaves"
+ ],
+ "leaf_distance": 3,
+ "search": "connected_up_or_level"
+}

@@ -1,5 +1,12 @@
 package net.shadowmage.ancientwarfare.automation.site;
 
+import java.util.Iterator;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.SpecialPlantable;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BoneMealItem;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -62,11 +69,18 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	public static final int ROW = 16;
 	private static final int PAUSE = 20;
 
-	/** One thing to do. @see #next() */
-	protected interface Job {
+	/** Does one thing. @see #next() */
+	public interface Action {
 		/** @return false if nothing came of it; then nothing is paid and the site waits a moment */
 		boolean run(ServerLevel level);
 	}
+
+	/**
+	 * One thing to do. A site says only how much work it is; what that costs is worked out in one place for all sites, {@link WorkEnergy}.
+	 *
+	 * @param share of the ordinary cost, which is what a worker without experience brings at once; at most 1
+	 */
+	public record Job(double share, Action action) {}
 
 	public final ItemStackHandler main = new Part(27) {};
 	public final ItemStackHandler plants = new Part(3) {
@@ -138,11 +152,6 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 
 	protected abstract boolean isTool(ItemStack stack);
 
-	/** In units; one worker brings about 50 each time. */
-	protected double cost() {
-		return Math.max(0.0D, AWCoreConfig.ENERGY_PER_WORK_UNIT.get() - SiteUpgrade.saving(upgrades));
-	}
-
 	protected Set<SiteUpgrade> possibleUpgrades() {
 		return EnumSet.of(SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3);
 	}
@@ -164,9 +173,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 				}
 			}
 			Job job = owner == null ? null : next();
-			if (job != null && cost() <= energy) {
-				if (job.run(server)) {
-					energy -= cost();
+			double cost = job == null ? 0.0D : WorkEnergy.cost(upgrades, job.share); // once, so that what is asked for is what is paid
+			if (job != null && cost <= energy) {
+				if (job.action.run(server)) {
+					energy = Math.max(0.0D, energy - cost);
 					setChanged();
 				} else {
 					wait = PAUSE;
@@ -227,6 +237,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		if (fortune > 0) {
 			tool.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), fortune);
 		}
+		return drops(level, pos, state, tool);
+	}
+
+	protected static List<ItemStack> drops(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool) {
 		return new ArrayList<>(Block.getDrops(state, level, pos, level.getBlockEntity(pos), null, tool));
 	}
 
@@ -250,6 +264,69 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		for (ItemStack s : stacks) {
 			Containers.dropItemStack(level, at.getX(), at.getY(), at.getZ(), put(s, plants, main));
 		}
+	}
+
+	protected static int find(net.neoforged.neoforge.items.ItemStackHandler in, java.util.function.Predicate<ItemStack> what) {
+		for (int i = 0; i < in.getSlots(); i++) {
+			if (!in.getStackInSlot(i).isEmpty() && what.test(in.getStackInSlot(i))) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	protected static BlockPos first(Set<BlockPos> from) {
+		Iterator<BlockPos> it = from.iterator();
+		BlockPos pos = it.next();
+		it.remove();
+		return pos;
+	}
+
+	protected static boolean isFertilizer(ItemStack stack) {
+		return stack.is(Items.BONE_MEAL) || stack.is(Tags.Items.FERTILIZERS);
+	}
+
+	protected static boolean isFree(BlockState state) {
+		return state.canBeReplaced() && state.getFluidState().isEmpty();
+	}
+
+	/** Plants one of them. */
+	protected final boolean put(ServerLevel level, BlockPos pos, ItemStack stack) {
+		if (!isFree(level.getBlockState(pos)) || !may(pos)) {
+			return false;
+		}
+		if (stack.getItem() instanceof SpecialPlantable special) {
+			if (!special.canPlacePlantAtPosition(stack, level, pos, Direction.DOWN)) {
+				return false;
+			}
+			special.spawnPlantAtPosition(stack, level, pos, Direction.DOWN);
+			stack.shrink(1);
+			return true;
+		}
+		BlockState state = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
+		if (!state.canSurvive(level, pos) || !level.isUnobstructed(state, pos, CollisionContext.empty()) || !level.setBlock(pos, state, Block.UPDATE_ALL)) {
+			return false;
+		}
+		state.getBlock().setPlacedBy(level, pos, state, null, stack);
+		level.playSound(null, pos, state.getSoundType(level, pos, null).getPlaceSound(), SoundSource.BLOCKS, 0.7F, 0.8F);
+		level.gameEvent(null, GameEvent.BLOCK_PLACE, pos);
+		stack.shrink(1);
+		return true;
+	}
+
+	/** Uses one bone meal there. */
+	protected final boolean boneMeal(ServerLevel level, BlockPos pos) {
+		int slot = find(tools, WorkSiteBlockEntity::isFertilizer);
+		if (slot < 0 || !may(pos)) {
+			return false;
+		}
+		ItemStack stack = tools.getStackInSlot(slot).copy();
+		if (!BoneMealItem.applyBonemeal(stack, level, pos, hand(level))) {
+			return false;
+		}
+		tools.setStackInSlot(slot, stack);
+		level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 15);
+		return true;
 	}
 
 	private static ItemStackHandler copy(ItemStackHandler from) {

@@ -1,0 +1,178 @@
+# Configuration
+
+Every setting of the mod with its default, written by `tools/config_reference.py` from the files that the mod makes. All files are in `config/`. Those with `server` count for everybody on a server, and a world can have its own copy in `serverconfig/`; those with `client` are each player's own.
+
+A value that is out of range is put back to its default by NeoForge, with a line in the log. How work is paid for is explained on [Work sites](Work-Sites.md#what-work-costs).
+
+## Core: research, work, integrations (server)
+
+`ancientwarfare-core-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `research.use_research_system` | `true` | If false, gated recipes need no research and also work in a normal crafting table. Takes effect immediately. Default: true |
+| `research.use_research_resources` | `true` | If false, starting research consumes no items. Takes effect immediately. Default: true |
+| `research.energy_per_research_unit` | `1.0` | Energy (torque units) spent per tick of research progress. Default: 1.0 Range: 0.0 ~ 1600.0. |
+| `research.research_per_tick` | `1.0` | Energy a Research Bench gains each tick for every player who has it open. 0 means only quills, workers and torque power it. Default: 1.0 Range: 0.0 ~ 100.0. |
+| `work.energy_per_work_unit` | `50.0` | Energy a work site gains from one use of a quill or hammer. Default: 50.0 Range: 0.0 ~ 1600.0. |
+| **`[integrations]`** | | What this mod uses of others. AUTO: if it is installed. ON: the same, and a missing mod is reported as an error. OFF: never. /aw compat integrations shows what works and why not. Takes effect immediately. |
+| `integrations.scoreboard_teams` | `"AUTO"` | Teams of the /team command count as teams. One of: AUTO, ON, OFF. |
+| `integrations.ftb_teams` | `"AUTO"` | Members of an FTB team may command each other's people, allies are not attacked. One of: AUTO, ON, OFF. |
+| `integrations.ftb_chunks` | `"AUTO"` | People and machines do in a claim only what the claim allows their owner. OFF while the mod is installed: people and machines touch no block at all, because nobody can say whose land it is. One of: AUTO, ON, OFF. |
+| `integrations.open_parties` | `"AUTO"` | Parties and allied parties of Open Parties and Claims, like FTB Teams. One of: AUTO, ON, OFF. |
+| `integrations.open_claims` | `"AUTO"` | Claims of Open Parties and Claims, like FTB Chunks. OFF while the mod is installed: people and machines touch no block at all, because nobody can say whose land it is. One of: AUTO, ON, OFF. |
+| `integrations.better_combat` | `"AUTO"` | NPCs swing weapons with its animations, reach and pace. One of: AUTO, ON, OFF. |
+| `integrations.irons_spells` | `"AUTO"` | Creatures and NPCs with spells cast them. One of: AUTO, ON, OFF. |
+| `integrations.lootr` | `"AUTO"` | Loot chests of buildings are handed to Lootr, and per-player loot follows it. One of: AUTO, ON, OFF. |
+
+## Buildings (server)
+
+`ancientwarfare-structure-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `authoring.max_volume` | `4000000` | Largest building, in blocks including air, that can be recorded, previewed or placed at once. Range: 1 ~ 64000000. |
+| `authoring.permission_level` | `2` | Operator level needed to record, export, preview, place and undo buildings. Range: 1 ~ 4. |
+| `authoring.blocks_per_tick` | `4096` | Blocks placed per tick while a large building goes up. Lower it if the server lags during placement. Range: 16 ~ 1000000. |
+| `authoring.instant_volume` | `250000` | Buildings up to this many blocks (width x height x depth) are placed at once and can be undone. Larger ones go up over time. Range: 0 ~ 4000000. |
+| `authoring.remember_large_buildings` | `10` | How many larger buildings per dimension can be taken back, also after a restart. What stood there before is kept in the world folder under data/ancientwarfare_undo. 0: none. Range: 0 ~ 1000. |
+| `authoring.scanner_skipped_blocks` | `[]` | Blocks that are recorded as air when a building is exported, for example some that crash when they are copied. Ids, or patterns with *. |
+| **`[gates]`** | | Gates |
+| `gates.max_size` | `21` | Longest side of a gate that players may place. Range: 1 ~ 64. |
+| `gates.guards_open_gates` | `true` | People of a faction open their own gates when they walk up to them, and close them behind them. Drawbridges only move for players and redstone. |
+| `gates.health.vertical_wooden` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.vertical_iron` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.single_wood` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.single_iron` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.double_wood` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.double_iron` | `80` |  Range: 1 ~ 100000. |
+| `gates.health.drawbridge` | `80` |  Range: 1 ~ 100000. |
+| **`[construction]`** | | Building in survival, with materials. |
+| `construction.ticks_per_block` | `5` | Ticks between two blocks of a construction site. Range: 1 ~ 1200. |
+| `construction.free` | `false` | Construction sites need no materials. |
+| `construction.clear_ground` | `true` | Construction sites dig away what is in the way. What they dig up drops. Off: they wait until a player has cleared the place. |
+| **`[spawners]`** | | Advanced spawners. The defaults repeat 1.12.2. |
+| `spawners.search_interval` | `5` | Ticks between searches for spawners near players. Range: 1 ~ 100. |
+| `spawners.checks_per_tick` | `32` | Most spawners worked on per tick, per dimension. The rest wait for the next tick. Range: 1 ~ 10000. |
+| `spawners.spawns_per_tick` | `24` | Most creatures spawned per tick, per dimension. A single wave may go over it. Range: 1 ~ 10000. |
+| `spawners.rearm_old_spawners` | `0` | Ticks until a used-up spawner of an old building starts again, except single guards. 0: never, as in 1.12.2. 24000 is one day. Spawners with an encounter file use the setting in that file. Range: > 0. |
+| `spawners.extra_count_per_player` | `0.0` | Share of extra creatures per additional player nearby. 0.5 means half as many again. Single guards and bosses stay single. Range: 0.0 ~ 10.0. |
+| `spawners.extra_health_per_player` | `0.0` | Share of extra health per additional player nearby. Range: 0.0 ~ 10.0. |
+| `spawners.excluded_entities` | `[]` | Creatures that no spawner or trap may bring, and that the settings windows do not offer. Their spawners stay as they are. Ids, or patterns with *. To put another creature in their place use a replacement rule with "when_present". |
+| `spawners.difficulty.easy_health` | `1.0` |  Range: 0.1 ~ 100.0. |
+| `spawners.difficulty.easy_damage` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `spawners.difficulty.normal_health` | `1.0` |  Range: 0.1 ~ 100.0. |
+| `spawners.difficulty.normal_damage` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `spawners.difficulty.hard_health` | `1.0` |  Range: 0.1 ~ 100.0. |
+| `spawners.difficulty.hard_damage` | `1.0` |  Range: 0.0 ~ 100.0. |
+| **`[conquest]`** | | Claiming a building. Each living defender and each unused spawner adds its resistance; the total must stay below the threshold. |
+| `conquest.threshold` | `5` |  Range: 1 ~ 100000. |
+| `conquest.normal` | `1` |  Range: 0 ~ 1000. |
+| `conquest.elite` | `2` |  Range: 0 ~ 1000. |
+| `conquest.boss` | `5` |  Range: 0 ~ 1000. |
+| `conquest.spawner` | `1` | For each spawner of enemies that has not been used up, whatever would come out of it. An encounter file can set its own. Range: 0 ~ 1000. |
+| `conquest.highlight_duration` | `6000` | How long those glow who keep you from taking a building or opening a chest, in ticks. 6000 is five minutes. Range: 0 ~ 1000000. |
+| **`[property]`** | | What belongs to a building until somebody takes it at its flag. |
+| `property.loot_chest_protection` | `true` | Containers that came with a building cannot simply be opened. |
+| `property.allow_stealing` | `true` | On: they open while nobody of the building sees you. Off: only after the building is taken and nobody who fights is left. Means nothing without loot_chest_protection. |
+| `property.block_protection` | `true` | Walls and loot containers of a building with a flag are slow to dig through. |
+| `property.block_protection_multiplier` | `100.0` | How many times as long it takes. Range: 1.0 ~ 1000000.0. |
+| `loot.per_player` | `"AUTO"` | AUTO: each player gets their own loot if Lootr is installed. One of: AUTO, ALWAYS, NEVER. |
+| `loot.hand_chests_to_lootr` | `true` | Turn loot chests without traps or messages into vanilla chests when a building is placed, so that Lootr takes them over completely. |
+| `loot.excluded_loot_tables` | `[]` | Loot tables that the settings window of a loot chest does not offer. Tables of blocks are never offered. Ids, or patterns with *. |
+| `loot.traps` | `true` | Allow potion traps and creatures in loot containers. |
+
+## People (server)
+
+`ancientwarfare-npc-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `npcs.vanilla_equipment_drop_chance` | `true` | NPCs drop what they carry as rarely as zombies do. Off: always. |
+| `npcs.home_range` | `30` | How far NPCs go from the place where they came into the world. Range: 4 ~ 256. |
+| `npcs.fight_creatures` | `true` | NPCs attack the creatures their faction dislikes (its "targets" tag), not only players and other factions. |
+| `npcs.fight_other_factions` | `true` | NPCs attack members of enemy factions. |
+| `npcs.demons_immune_to_fire` | `true` | Fire and lava do nothing to people of the demon faction. |
+| `npcs.alarm_range` | `24` | Members of a faction within this range help one that is attacked. Range: 0 ~ 128. |
+| `npcs.revenge_seconds` | `300` | How long a faction hunts a player who killed one of them nearby, whatever it thought of the player before. Range: 0 ~ 86400. |
+| `npcs.better_combat_min_interval` | `20` | With Better Combat, an NPC waits at least this many ticks from one blow to the next, however fast its weapon is. 1: the pace of the weapon, 12 for a sword. Range: 1 ~ 200. |
+| `npcs.better_combat_blocked_pause` | `10` | With Better Combat, an NPC whose blow is stopped by a shield needs this many ticks more before the next one. Better Combat keeps your shield down for most of the time after your own swing, so without this pause you could either block or strike, but not both. Range: 0 ~ 200. |
+| `npcs.better_combat_min_windup` | `8` | With Better Combat, a blow of an NPC lands at least this many ticks after it starts. A shield needs 5 ticks to work, so with 8 you can still raise it when you see the blow coming. Range: 1 ~ 100. |
+| `npcs.melee_reach_modifier` | `0.0` | Added to the reach of NPCs in hand-to-hand combat, in blocks. Range: -10.0 ~ 10.0. |
+| `npcs.creatures_attack_npcs` | `true` | Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players. |
+| `npcs.use_shields` | `true` | NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away. |
+| **`[experience]`** | | NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions. |
+| `experience.combat_max_level` | `10` |  Range: 0 ~ 1000. |
+| `experience.worker_max_level` | `10` | Everybody who does not fight. Range: 0 ~ 1000. |
+| `experience.xp_per_attack` | `1` | For each blow that hits. Range: 0 ~ 10000. |
+| `experience.xp_per_kill` | `5` |  Range: 0 ~ 10000. |
+| `experience.xp_per_trade` | `1` | For a trader, each time somebody buys. Range: 0 ~ 10000. |
+| `experience.damage_per_level` | `0.05` | Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10. Range: 0.0 ~ 10.0. |
+| `experience.xp_per_work` | `1` | For a worker, each time energy is handed over to a work site. Range: 0 ~ 10000. |
+| **`[hired]`** | | Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml. |
+| `hired.attack_strangers` | `true` | Soldiers attack players who are neither on their owner's team nor allies, and the people of such players, on sight. Never where fights between players are not allowed. Off: only when these started it or the owner orders it. |
+| `hired.combat_npcs_require_food` | `true` | Soldiers need food like everybody else. |
+| `hired.allow_upkeep_any_inventory` | `true` | Food can be fetched from any container. Off: only from a town hall. |
+| `hired.food_multiplier` | `350` | How many ticks one point of nourishment feeds an NPC. Range: 0 ~ 1000000. |
+| `hired.food_values` | `["minecraft:apple=3000", "minecraft:mushroom_stew=4500", "minecraft:rotten_flesh ...` | How many ticks an item feeds an NPC, for items where the rule above does not fit. 0: not eaten. |
+| `hired.action_range` | `3` | How near, in blocks, an NPC has to be to take food or lie down. Range: 2 ~ 16. |
+| `hired.keep_equipment` | `false` | Who dies near a town hall keeps the equipment for the day a priest brings them back. Off: it drops. |
+| `hired.keep_orders` | `true` | The same for written orders. |
+| `hired.pack_up_creative_only` | `false` | Only players in creative mode can put an NPC back into its contract. |
+| `hired.town_hall_max_range` | `100` | The farthest a town hall can be set to look for NPCs, in blocks. Range: 8 ~ 256. |
+| `hired.town_hall_ticks` | `100` | How often it looks, in ticks. Range: 20 ~ 12000. |
+| `hired.work_ticks` | `50` | How long a worker takes to hand over energy to a work site once, in ticks. More: slower. Range: 1 ~ 12000. |
+| `standing.change_factor` | `1.0` | Multiplies every change of standing. 0: opinions never change. Range: 0.0 ~ 100.0. |
+
+## People (client)
+
+`ancientwarfare-npc-client.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `overhead.tasks` | `true` | Icons for what your own people are doing. |
+| `overhead.friendly_names` | `false` | Names of all NPCs that are not hostile to you. Off: only of the one you look at, if it has a name of its own. |
+| `overhead.hostile_names` | `false` | Names of hostile NPCs, in red. |
+| `overhead.friendly_health` | `true` | Health behind these names. |
+| `overhead.hostile_health` | `true` |  |
+| `overhead.team_colors` | `true` | Names of other players' people in the colour of the owner's scoreboard team. |
+
+## Work sites (server)
+
+`ancientwarfare-automation-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `fire_block_break_events` | `true` | Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects. Claims of FTB Chunks and Open Parties and Claims are asked in any case. |
+| **`[energy]`** | | What work costs. A work site pays base * (1 - efficiency) * multiplier for each thing it does; the base follows from energy_per_work_unit in ancientwarfare-core-server.toml. Changes count at once. |
+| `energy.consumption_multiplier` | `1.0` | Multiplies what all work sites pay. 2: everything takes twice the work. Not more than 3, because a site stores no more energy than that needs. Range: 0.01 ~ 3.0. |
+| `energy.max_efficiency` | `0.35` | The largest saving of all upgrades together, as a part of the cost. 0.35: the best tools and the best enchantment. Raise this too if you raise the values below. Range: 0.0 ~ 0.95. |
+| `energy.legacy_efficiency` | `false` | Count as 1.12.2 did by mistake: an upgrade takes 0.05 to 0.25 units off a cost of 50, which is next to nothing. |
+| **`[energy.efficiency]`** | | What each upgrade saves, as a part of the cost. 0.25: a quarter. |
+| `energy.efficiency.enchanted_tools_1` | `0.05` |  Range: 0.0 ~ 0.95. |
+| `energy.efficiency.enchanted_tools_2` | `0.1` |  Range: 0.0 ~ 0.95. |
+| `energy.efficiency.tool_quality_1` | `0.05` |  Range: 0.0 ~ 0.95. |
+| `energy.efficiency.tool_quality_2` | `0.15` |  Range: 0.0 ~ 0.95. |
+| `energy.efficiency.tool_quality_3` | `0.25` |  Range: 0.0 ~ 0.95. |
+
+## Work sites (client)
+
+`ancientwarfare-automation-client.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `render_work_bounds` | `true` | Show the area of work sites while you hold a hammer, an upgrade or a work order. |
+
+## Stand-ins for missing mods (server)
+
+`ancientwarfare-compat-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `replacements.mode` | `"FALLBACK"` | What to do with content from mods that are not installed. STRICT: refuse a building unless everything has a real replacement. FALLBACK: also accept each rule's fallback block or creature. Refuse only if no rule covers something. PERMISSIVE: always place, leave out what no rule covers, and list it. One of: STRICT, FALLBACK, PERMISSIVE. |
+| `replacements.functional_waystones` | `true` | Allow working waystones in placed buildings. If false, the rule's next choice or fallback is used. |
+| `replacements.functional_enchanting` | `true` | Allow working enchanting and spell-inscription blocks in placed buildings. |
+| `replacements.valuable_blocks` | `true` | Allow ore, gold piles and similar valuable blocks as replacements. |
+| `replacements.disabled_mods` | `[]` | Mod ids whose blocks, items and creatures are never used as replacements. Example: ["iceandfire"] |
+| `replacements.overrides` | `[]` | Replacements that beat every datapack rule, as "type original=replacement". Example: ["block ebwizardry:crystal_flower=minecraft:blue_orchid"] |
+| `replacements.weights` | `["primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemob ...` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. The strong ones in the built-in rules, with the weight they have there. The other choices of their rules add up to 90. |

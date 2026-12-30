@@ -7,10 +7,10 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Last verified | **N0**, alpha 9: everything of alpha 8 on Minecraft 1.21.1, by tests on Linux and Windows. [Review](docs/audits/N0_AUDIT.md) |
 | Active | **M3b**: work sites, and people who work at them. [Plan](docs/plans/M3b.md). Done before it: [permanent identity of hired people](docs/hired-people.md) |
 | Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | Five of six work sites, warehouses and machines, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Does not exist yet | Three of six work sites, warehouses and machines, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | A look at alpha 9 in game; whether tool upgrades of work sites save energy as meant (X-04); the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | Rest of M3b-1: a look at the crop farm in game, first wiki page. Then M3b-2: tree farm and fruit farm |
+| Waiting for the owner | A look at alpha 9 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Next step | M3b-3: animal farm and fish farm |
 
 ## Commands
 
@@ -25,6 +25,7 @@ gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons on
 python tools/regenerate.py <1.12.2 checkout> .      all generated data: compares, --write to write it
 python tools/check_artifact.py <our jar> [other jars]   nothing of other mods in the jar
 python tools/convert_datapack_1_21.py <old pack> <new pack>   any datapack of 1.20.1
+python tools/config_reference.py <folder with the settings files>   docs/wiki/Configuration.md
 python tools/make_schemas.py             JSON Schemas; --check before a commit
 python tools/roadmap_stats.py          numbers in docs/MASTER_ROADMAP.md; --check before a commit
 python tools/check_change_record.py    commits that forgot CHANGES.md

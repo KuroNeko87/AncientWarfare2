@@ -1,0 +1,10 @@
+{
+ "kind": "tree",
+ "block": "minecraft:mushroom_stem",
+ "leaves": [
+  "minecraft:red_mushroom_block",
+  "minecraft:brown_mushroom_block"
+ ],
+ "leaf_distance": 4,
+ "search": "all_around"
+}

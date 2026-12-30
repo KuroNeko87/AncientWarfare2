@@ -1,0 +1,7 @@
+{
+ "kind": "tree",
+ "block": "minecraft:jungle_log",
+ "leaves": "minecraft:jungle_leaves",
+ "leaf_distance": 6,
+ "search": "all_up_or_level"
+}

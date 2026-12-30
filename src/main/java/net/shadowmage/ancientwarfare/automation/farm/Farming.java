@@ -12,6 +12,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -22,6 +23,7 @@ import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -29,7 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/** What crop farms know beyond ordinary crops, from data/&lt;namespace&gt;/aw_farming. Ordinary crops need no file. */
+/** What the farms know beyond the ordinary, from data/&lt;namespace&gt;/aw_farming. Crops that grow in stages, and trees of logs and leaves, need no file. */
 public class Farming extends SimpleJsonResourceReloadListener {
 	public enum Kind {
 		/** Harvested above the lowest block, like sugar cane. */
@@ -42,18 +44,69 @@ public class Farming extends SimpleJsonResourceReloadListener {
 		TAKE,
 		/** No crop: ground that something can be planted on, or that can be tilled. */
 		SOIL,
-		/** Left alone. */
-		IGNORE;
+		/** Left alone by the crop farm. */
+		IGNORE,
+		/** For the tree farm: a trunk and the leaves that belong to it. */
+		TREE,
+		/** Ground for saplings. */
+		TREE_SOIL,
+		/** For the fruit farm: picked when ripe, and the plant stays. */
+		FRUIT;
 
 		String key() {
 			return name().toLowerCase(Locale.ROOT);
 		}
 	}
 
-	/** @param block an id, or a #tag */
-	public record Entry(Kind kind, String block, int height, Map<String, String> ripe, @Nullable Block tilled) {
+	/** Where the next block of a tree may be, seen from one. */
+	public enum Search {
+		CONNECTED_UP_OR_LEVEL, CONNECTED_DOWN_OR_LEVEL, CONNECTED_AROUND, ALL_UP_OR_LEVEL, ALL_AROUND;
+
+		String key() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+
+		boolean takes(int x, int y, int z) {
+			int steps = Math.abs(x) + Math.abs(y) + Math.abs(z);
+			return steps > 0 && switch (this) {
+				case CONNECTED_UP_OR_LEVEL -> steps == 1 && y >= 0;
+				case CONNECTED_DOWN_OR_LEVEL -> steps == 1 && y <= 0;
+				case CONNECTED_AROUND -> steps == 1;
+				case ALL_UP_OR_LEVEL -> y >= 0;
+				case ALL_AROUND -> true;
+			};
+		}
+	}
+
+	/** Ids and #tags. */
+	public record Blocks(List<String> names) {
+		boolean has(BlockState state) {
+			for (String n : names) {
+				if (n.startsWith("#") ? state.is(TagKey.create(Registries.BLOCK, ResourceLocation.parse(n.substring(1)))) : BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(n)) {
+					return true;
+				}
+			}
+			return false;
+		}
+	}
+
+	/** @param leaves how far they may be from the trunk is in {@code height}; @param picked what the block looks like afterwards; @param drop instead of what the block drops; @param keepsOne one goes back into the plant */
+	public record Entry(Kind kind, Blocks block, int height, Map<String, String> ripe, @Nullable Block tilled, Blocks leaves, Search search, Map<String, String> picked, @Nullable Item drop, boolean keepsOne) {
 		boolean matches(BlockState state) {
-			return block.startsWith("#") ? state.is(TagKey.create(Registries.BLOCK, ResourceLocation.parse(block.substring(1)))) : BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(block);
+			return block.has(state);
+		}
+
+		/** As it is after picking. Properties the block does not have were refused when the file was read, or are left out for tags. */
+		BlockState picked(BlockState state) {
+			for (Map.Entry<String, String> e : picked.entrySet()) {
+				Property<?> p = state.getBlock().getStateDefinition().getProperty(e.getKey());
+				state = p == null ? state : with(state, p, e.getValue());
+			}
+			return state;
+		}
+
+		private static <T extends Comparable<T>> BlockState with(BlockState state, Property<T> p, String value) {
+			return p.getValue(value).map(v -> state.setValue(p, v)).orElse(state);
 		}
 
 		public boolean isRipe(BlockState state) {
@@ -70,6 +123,9 @@ public class Farming extends SimpleJsonResourceReloadListener {
 
 	private static volatile List<Entry> crops = List.of();
 	private static volatile List<Entry> soils = List.of();
+	private static volatile List<Entry> trees = List.of();
+	private static volatile List<Entry> treeSoils = List.of();
+	private static volatile List<Entry> fruits = List.of();
 	private final ICondition.IContext conditions;
 
 	public Farming(ICondition.IContext conditions) {
@@ -78,8 +134,26 @@ public class Farming extends SimpleJsonResourceReloadListener {
 	}
 
 	public static void clear() {
-		crops = List.of();
-		soils = List.of();
+		use(List.of());
+	}
+
+	/** The tree this block is a trunk of, if a file names it. */
+	@Nullable
+	public static Entry tree(BlockState state) {
+		return find(trees, state);
+	}
+
+	public static boolean isPartOfTree(BlockState state) {
+		return trees.stream().anyMatch(t -> t.matches(state) || t.leaves.has(state));
+	}
+
+	public static boolean isTreeSoil(BlockState state) {
+		return find(treeSoils, state) != null;
+	}
+
+	@Nullable
+	public static Entry fruit(BlockState state) {
+		return find(fruits, state);
 	}
 
 	/** Null for ordinary crops and everything that is no crop. */
@@ -108,14 +182,21 @@ public class Farming extends SimpleJsonResourceReloadListener {
 		List<String> errors = new ArrayList<>();
 		use(parse(files, conditions, errors));
 		errors.forEach(e -> AncientWarfareCore.LOG.error("Farming file {}", e));
-		AncientWarfareCore.LOG.info("Loaded {} special crops and {} kinds of soil", crops.size(), soils.size());
+		AncientWarfareCore.LOG.info("Loaded {} special crops, {} kinds of soil, {} of trees, {} of ground for trees, {} of fruit", crops.size(), soils.size(), trees.size(), treeSoils.size(), fruits.size());
 	}
 
 	public static void use(List<Entry> entries) {
 		// A block that is named goes before a tag that has it, whatever the files are called.
-		List<Entry> sorted = entries.stream().sorted(java.util.Comparator.comparing(e -> e.block.startsWith("#"))).toList();
-		crops = sorted.stream().filter(e -> e.kind != Kind.SOIL).toList();
-		soils = sorted.stream().filter(e -> e.kind == Kind.SOIL).toList();
+		List<Entry> sorted = entries.stream().sorted(java.util.Comparator.comparing(e -> e.block.names.stream().anyMatch(n -> n.startsWith("#")))).toList();
+		crops = only(sorted, EnumSet.of(Kind.KEEP_BOTTOM, Kind.TALL, Kind.RIPE, Kind.TAKE, Kind.IGNORE));
+		soils = only(sorted, EnumSet.of(Kind.SOIL));
+		trees = only(sorted, EnumSet.of(Kind.TREE));
+		treeSoils = only(sorted, EnumSet.of(Kind.TREE_SOIL));
+		fruits = only(sorted, EnumSet.of(Kind.FRUIT));
+	}
+
+	private static List<Entry> only(List<Entry> all, Set<Kind> kinds) {
+		return all.stream().filter(e -> kinds.contains(e.kind)).toList();
 	}
 
 	public static List<Entry> parse(Map<ResourceLocation, JsonElement> files, ICondition.IContext conditions, List<String> errors) {
@@ -134,28 +215,77 @@ public class Farming extends SimpleJsonResourceReloadListener {
 	}
 
 	private static Entry fromJson(JsonObject json) {
-		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "kind", "block", "height", "ripe", "tilled"), "farming file");
-		String name = GsonHelper.getAsString(json, "kind");
-		Kind kind = java.util.Arrays.stream(Kind.values()).filter(k -> k.key().equals(name)).findFirst().orElseThrow(() -> new JsonParseException("unknown kind " + name));
-		String block = GsonHelper.getAsString(json, "block");
-		boolean tag = block.startsWith("#");
-		ResourceLocation id = ResourceLocation.parse(tag ? block.substring(1) : block);
-		if (!tag && !BuiltInRegistries.BLOCK.containsKey(id)) {
-			throw new JsonParseException("there is no block " + id + "; name its mod in the conditions if it may be missing");
-		}
-		int height = GsonHelper.getAsInt(json, "height", 1);
+		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "kind", "block", "height", "ripe", "tilled", "leaves", "leaf_distance", "search", "picked", "drop", "keeps_one"), "farming file");
+		Kind kind = choice(json, "kind", Kind.values(), Kind::key, null);
+		boolean tree = kind == Kind.TREE;
+		boolean fruit = kind == Kind.FRUIT;
+		Blocks block = blocks(json, "block");
+		int height = GsonHelper.getAsInt(json, tree ? "leaf_distance" : "height", tree ? 5 : 1);
 		if (height < 1 || height > 16 || kind == Kind.TALL && !json.has("height")) {
-			throw new JsonParseException("height must be from 1 to 16");
-		}
-		Map<String, String> ripe = new HashMap<>();
-		if (kind == Kind.RIPE) {
-			GsonHelper.getAsJsonObject(json, "ripe").entrySet().forEach(e -> ripe.put(e.getKey(), e.getValue().getAsString()));
+			throw new JsonParseException((tree ? "leaf_distance" : "height") + " must be from 1 to 16");
 		}
 		Block tilled = null;
 		if (json.has("tilled")) {
 			ResourceLocation to = ResourceLocation.parse(GsonHelper.getAsString(json, "tilled"));
 			tilled = BuiltInRegistries.BLOCK.getOptional(to).orElseThrow(() -> new JsonParseException("there is no block " + to));
 		}
-		return new Entry(kind, (tag ? "#" : "") + id, height, Map.copyOf(ripe), tilled);
+		Item drop = null;
+		if (json.has("drop")) {
+			ResourceLocation what = ResourceLocation.parse(GsonHelper.getAsString(json, "drop"));
+			drop = BuiltInRegistries.ITEM.getOptional(what).orElseThrow(() -> new JsonParseException("there is no item " + what));
+		}
+		return new Entry(kind, block, height, kind == Kind.RIPE || fruit ? properties(json, "ripe", block) : Map.of(), tilled, tree ? blocks(json, "leaves") : new Blocks(List.of()),
+				tree ? choice(json, "search", Search.values(), Search::key, Search.CONNECTED_UP_OR_LEVEL) : Search.CONNECTED_UP_OR_LEVEL, fruit ? properties(json, "picked", block) : Map.of(), drop, GsonHelper.getAsBoolean(json, "keeps_one", false));
+	}
+
+	private static <T> T choice(JsonObject json, String key, T[] all, java.util.function.Function<T, String> name, @Nullable T otherwise) {
+		if (otherwise != null && !json.has(key)) {
+			return otherwise;
+		}
+		String text = GsonHelper.getAsString(json, key);
+		return java.util.Arrays.stream(all).filter(k -> name.apply(k).equals(text)).findFirst().orElseThrow(() -> new JsonParseException("unknown " + key + " " + text));
+	}
+
+	/** One or a list. */
+	private static Blocks blocks(JsonObject json, String key) {
+		JsonElement e = json.get(key);
+		if (e == null) {
+			throw new JsonParseException(key + " is missing");
+		}
+		List<String> out = new ArrayList<>();
+		for (JsonElement one : e.isJsonArray() ? e.getAsJsonArray() : List.of(e)) {
+			String text = GsonHelper.convertToString(one, key);
+			boolean tag = text.startsWith("#");
+			ResourceLocation id = ResourceLocation.parse(tag ? text.substring(1) : text);
+			if (!tag && !BuiltInRegistries.BLOCK.containsKey(id)) {
+				throw new JsonParseException("there is no block " + id + "; name its mod in the conditions if it may be missing");
+			}
+			out.add((tag ? "#" : "") + id);
+		}
+		if (out.isEmpty()) {
+			throw new JsonParseException(key + " is empty");
+		}
+		return new Blocks(List.copyOf(out));
+	}
+
+	/** Checked against the blocks that are named one by one. */
+	private static Map<String, String> properties(JsonObject json, String key, Blocks blocks) {
+		Map<String, String> out = new HashMap<>();
+		GsonHelper.getAsJsonObject(json, key).entrySet().forEach(e -> out.put(e.getKey(), e.getValue().getAsString()));
+		if (out.isEmpty()) {
+			throw new JsonParseException(key + " is empty");
+		}
+		for (String name : blocks.names) {
+			if (!name.startsWith("#")) {
+				Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(name));
+				out.forEach((k, v) -> {
+					Property<?> p = block.getStateDefinition().getProperty(k);
+					if (p == null || p.getValue(v).isEmpty()) {
+						throw new JsonParseException(name + " has no " + k + " = " + v);
+					}
+				});
+			}
+		}
+		return Map.copyOf(out);
 	}
 }

@@ -1,0 +1,7 @@
+{
+ "kind": "tree",
+ "block": "minecraft:dark_oak_log",
+ "leaves": "minecraft:dark_oak_leaves",
+ "leaf_distance": 4,
+ "search": "all_up_or_level"
+}

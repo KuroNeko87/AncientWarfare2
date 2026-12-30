@@ -11,7 +11,8 @@ Written before the work, 2026-12-30, from the source of 1.12.2 (`automation/tile
 | Effectiveness | 1 + 0.05 for each level + 0.05 times the speed of the tool |
 | Kind of work follows from the tool in the hand | hoe: farming; axe: forestry; pickaxe: mining; hammer: crafting; quill: research |
 | Costs 10 | tilling, planting, fertilizing, harvesting a crop |
-| Costs 50 | digging a block, a try at fishing, shearing, milking, breeding, culling |
+| Costs 50 | digging a block, a try at fishing, shearing, milking, breeding, culling; shearing leaves, planting and fertilizing trees; everything at the fruit farm |
+| Costs 25, 5 | felling a log; a leaf |
 | Stops | with a strong redstone signal, without room for the harvest, when there is nothing to do |
 
 **Who works where** is remembered by the person, not the entity ([hired-people.md](../hired-people.md)), so a worker who was packed up or revived comes back to his place if his present owner may use the site. This is asked again each time work is handed over.
@@ -37,8 +38,8 @@ Each is finished and tested before the next.
 
 | Step | Contents |
 |---|---|
-| M3b-1 (built 2026-12-30, wiki page open) | What all sites share: energy, owner, area, storage and sides, upgrades, windows, drawn borders. Crop farm. Workers at work, work order, night shift |
-| M3b-2 | Tree farm and fruit farm |
+| M3b-1 (built 2026-12-30) | What all sites share: energy, owner, area, storage and sides, upgrades, windows, drawn borders. Crop farm. Workers at work, work order, night shift |
+| M3b-2 (built 2026-12-30) | Tree farm and fruit farm |
 | M3b-3 | Animal farm and fish farm |
 | M3b-4 | Quarry, its events, upgrades that keep chunks loaded |
 | M3b-5 | Seasons, freshness, crops of other mods; working hours by dimension |
@@ -73,4 +74,4 @@ A site acts for its owner, with the rules of M3a. New: every block a site change
 
 ## To be decided by the owner
 
-**Tool upgrades save almost nothing in 1.12.2, by a slip.** The code says `50 * 1 - bonus` where `50 * (1 - bonus)` was meant. The best two upgrades together, 10 % and 25 %, therefore lower the cost of a block from 50 to 49.65 instead of to 32.5. They still do their other work: more drops, harder blocks. Until there is a decision, it is made as 1.12.2 plays, and the intended way is written down as X-04.
+**Decided on 2026-12-30 (X-04):** upgrades save what 1.12.2 meant, 5 to 35 %, and `legacy_efficiency` brings back what it did. See decision 90.

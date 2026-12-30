@@ -2,7 +2,6 @@ package net.shadowmage.ancientwarfare.automation.item;
 
 import net.minecraft.util.StringRepresentable;
 
-import java.util.Collection;
 import java.util.Locale;
 import java.util.Set;
 
@@ -20,21 +19,6 @@ public enum SiteUpgrade implements StringRepresentable {
 			case TOOL_QUALITY_3 -> other == TOOL_QUALITY_1 || other == TOOL_QUALITY_2;
 			default -> false;
 		};
-	}
-
-	/** Taken from the energy an action costs, in units. In 1.12.2 it was meant to be a share, see X-04 in docs/MODERNIZATION_BACKLOG.md. */
-	private double saving() {
-		return switch (this) {
-			case ENCHANTED_TOOLS_1, TOOL_QUALITY_1 -> 0.05D;
-			case ENCHANTED_TOOLS_2 -> 0.1D;
-			case TOOL_QUALITY_2 -> 0.15D;
-			case TOOL_QUALITY_3 -> 0.25D;
-			default -> 0.0D;
-		};
-	}
-
-	public static double saving(Collection<SiteUpgrade> upgrades) {
-		return upgrades.stream().mapToDouble(SiteUpgrade::saving).sum();
 	}
 
 	public static int fortune(Set<SiteUpgrade> upgrades) {

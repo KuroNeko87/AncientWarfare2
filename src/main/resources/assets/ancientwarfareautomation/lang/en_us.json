@@ -9,6 +9,8 @@
  "item.ancientwarfare.iron_shaft": "Iron Torque Shaft",
  "item.ancientwarfare.steel_shaft": "Steel Torque Shaft",
  "block.ancientwarfareautomation.crop_farm": "Crop Farm",
+ "block.ancientwarfareautomation.tree_farm": "Tree Farm",
+ "block.ancientwarfareautomation.fruit_farm": "Fruit Farm",
  "item.ancientwarfareautomation.worksite_upgrade.size_medium": "Medium Bounds Upgrade",
  "item.ancientwarfareautomation.worksite_upgrade.size_large": "Large Bounds Upgrade",
  "item.ancientwarfareautomation.worksite_upgrade.quarry_medium": "Medium Quarry Upgrade",
@@ -28,8 +30,13 @@
  "gui.ancientwarfareautomation.page.area": "Area",
  "gui.ancientwarfareautomation.page.sides": "Sides",
  "gui.ancientwarfareautomation.storage": "Harvest",
- "gui.ancientwarfareautomation.plants": "Seeds",
- "gui.ancientwarfareautomation.tools": "Bone meal",
+ "gui.ancientwarfareautomation.plants.crop_farm": "Seeds",
+ "gui.ancientwarfareautomation.plants.tree_farm": "Saplings",
+ "gui.ancientwarfareautomation.plants.fruit_farm": "Cocoa beans",
+ "gui.ancientwarfareautomation.tools.crop_farm": "Bone meal",
+ "gui.ancientwarfareautomation.tools.tree_farm": "Tools",
+ "gui.ancientwarfareautomation.tools.fruit_farm": "Bone meal",
+ "tooltip.ancientwarfareautomation.saves": "Work costs %s %% less energy",
  "gui.ancientwarfareautomation.energy": "Energy: %s",
  "gui.ancientwarfareautomation.size": "%1$s x %2$s, grows up to %3$s",
  "gui.ancientwarfareautomation.field_on": "%1$s, %2$s: is worked",
@@ -50,6 +57,6 @@
  "gui.ancientwarfareautomation.side.right": "Right",
  "gui.ancientwarfareautomation.store.none": "Closed",
  "gui.ancientwarfareautomation.store.main": "Harvest",
- "gui.ancientwarfareautomation.store.plants": "Seeds",
- "gui.ancientwarfareautomation.store.tools": "Bone meal"
+ "gui.ancientwarfareautomation.store.plants": "Plants",
+ "gui.ancientwarfareautomation.store.tools": "Tools"
 }

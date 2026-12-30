@@ -134,8 +134,12 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
-**Work sites** (so far: the crop farm)
-- Energy, costs, stores and the first area are those of 1.12.2. Moving and resizing the area is decided by the server.
+**Work sites** (so far: crop farm, tree farm, fruit farm)
+- **Upgrades for tools now save what was meant.** A slip in 1.12.2 took 0.05 to 0.35 units off a cost of 50 instead of 5 to 35 percent. With the best two, energy now goes about 54 % further. `legacy_efficiency` brings the old way back, and each value is a setting. [How it is worked out](docs/wiki/Work-Sites.md#what-work-costs)
+- Cocoa beans are used up when the fruit farm plants them. In 1.12.2 they were not, and grew out of nothing.
+- The tree farm does not take stripped logs and planks for a tree that no file names; 1.12.2 took all wood that touched. Leaves that withered in the meantime cost no time. It plants on the ground only, not hanging.
+- New: cherry, mangrove, crimson and warped trees, sweet berries and glow berries.
+- Energy, basic costs, stores and the first area are those of 1.12.2. Moving and resizing the area is decided by the server.
 - Each block a site changes is checked in the name of its owner, also where its area reaches into somebody else's claim. In 1.12.2 only a break event was sent.
 - A place of a work order that goes "by time" is left when the time is up. In 1.12.2 the clock started anew with every delivery, so nobody ever left. New places start with one minute instead of none.
 - The farm plants what grows in stages, cane, cactus and what a datapack names; no flowers and saplings, which 1.12.2 would sow too. It plants the same crop again, and plants through grass that stands in the way.
@@ -198,6 +202,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after alpha 9 | X-04: upgrades of work sites save the 5 to 35 % that were meant, with settings and the old way as an option. M3b-2: tree farm and fruit farm. First pages of the [wiki](docs/wiki/Home.md), with all settings |
 | 2026-12-30 | `8fcfbc70c`, after alpha 9 | M3b-1, first part: crop farm with area, storage, sides and upgrades for size, tools and enchanted tools; workers and researchers at work; work orders with night shift; nine machine parts; `aw_farming` datapack files. New mod id in the jar: `ancientwarfareautomation`, as in 1.12.2 |
 | 2026-12-30 | `9b3f35e39`, after alpha 9 | Hired people have a permanent identity, beyond what 1.12.2 had: [docs/hired-people.md](docs/hired-people.md). The baton keeps people who are packed up, fallen or away, and has a new command "Show the group" with a list to remove them. Copied contracts bring somebody new. A new owner starts without the orders of the last one. Buildings with hired people in them bring new persons each time. New public class `npc.api.HiredPeople`. NPC network version 3: server and clients need the same version. A baton used with this version is empty in alpha 9 |
 | 2026-12-30 | `443299f94`, `43e192a13`, `aee6d4edd`, alpha 9 | N0: Minecraft 1.21.1 and NeoForge. Data components, payloads, tags for the kinds of items, datapack converter, one script for all generated data. What players notice is under "Different between alpha 8 and alpha 9"; what was found on the way is BUG-N0-01 to -06 in the issue register |

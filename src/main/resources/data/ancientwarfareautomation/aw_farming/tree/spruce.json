@@ -1,0 +1,7 @@
+{
+ "kind": "tree",
+ "block": "minecraft:spruce_log",
+ "leaves": "minecraft:spruce_leaves",
+ "leaf_distance": 5,
+ "search": "connected_up_or_level"
+}

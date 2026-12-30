@@ -45,7 +45,7 @@ public final class AutomationClient {
 		private InWorld() {}
 
 		private static boolean shows(Item item) {
-			return item instanceof HammerItem || item instanceof SiteUpgradeItem || item == AncientWarfareNpc.WORK_ORDER.get() || item == AncientWarfareAutomation.CROP_FARM.get().asItem();
+			return item instanceof HammerItem || item instanceof SiteUpgradeItem || item == AncientWarfareNpc.WORK_ORDER.get() || net.minecraft.world.level.block.Block.byItem(item) instanceof net.shadowmage.ancientwarfare.automation.site.WorkSiteBlock;
 		}
 
 		/** Borders of the work sites around, while one holds something that has to do with them. */

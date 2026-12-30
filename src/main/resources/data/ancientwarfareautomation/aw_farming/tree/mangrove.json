@@ -1,0 +1,10 @@
+{
+ "kind": "tree",
+ "block": [
+  "minecraft:mangrove_log",
+  "minecraft:mangrove_roots"
+ ],
+ "leaves": "minecraft:mangrove_leaves",
+ "leaf_distance": 6,
+ "search": "all_around"
+}

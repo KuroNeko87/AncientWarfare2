@@ -1,0 +1,10 @@
+{
+ "kind": "tree",
+ "block": "minecraft:crimson_stem",
+ "leaves": [
+  "minecraft:nether_wart_block",
+  "minecraft:shroomlight"
+ ],
+ "leaf_distance": 4,
+ "search": "all_around"
+}

@@ -85,11 +85,11 @@ public class WorkGameTests {
 		}
 	}
 
-	private static BlockState ripe(Block crop) {
+	static BlockState ripe(Block crop) {
 		return ((CropBlock) crop).getStateForAge(((CropBlock) crop).getMaxAge());
 	}
 
-	private static int count(ItemStackHandler in, Item item) {
+	static int count(ItemStackHandler in, Item item) {
 		int n = 0;
 		for (int i = 0; i < in.getSlots(); i++) {
 			n += in.getStackInSlot(i).is(item) ? in.getStackInSlot(i).getCount() : 0;
@@ -412,11 +412,28 @@ public class WorkGameTests {
 		ICondition.IContext none = ICondition.IContext.EMPTY;
 		Map<ResourceLocation, com.google.gson.JsonElement> files = new java.util.HashMap<>();
 		Map.of("ok", "{\"kind\":\"tall\",\"block\":\"#minecraft:crops\",\"height\":2}", "off", "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}],\"kind\":\"soil\",\"block\":\"minecraft:gravel\"}", "kind", "{\"kind\":\"x\",\"block\":\"minecraft:dirt\"}",
-				"block", "{\"kind\":\"soil\",\"block\":\"nomod:dirt\"}", "key", "{\"kind\":\"soil\",\"block\":\"minecraft:dirt\",\"hight\":2}", "height", "{\"kind\":\"tall\",\"block\":\"minecraft:dirt\"}")
+				"block", "{\"kind\":\"soil\",\"block\":\"nomod:dirt\"}", "key", "{\"kind\":\"soil\",\"block\":\"minecraft:dirt\",\"hight\":2}", "height", "{\"kind\":\"tall\",\"block\":\"minecraft:dirt\"}", "ripe", "{\"kind\":\"fruit\",\"block\":\"minecraft:cocoa\",\"ripe\":{\"age\":\"9\"},\"picked\":{\"age\":\"0\"}}",
+				"leaves", "{\"kind\":\"tree\",\"block\":\"minecraft:oak_log\"}")
 				.forEach((k, v) -> files.put(ResourceLocation.fromNamespaceAndPath("t", k), JsonParser.parseString(v)));
 		List<Farming.Entry> read = Farming.parse(files, none, errors);
-		check(read.size() == 1 && read.get(0).height() == 2 && errors.size() == 4, read + " " + errors);
+		check(read.size() == 1 && read.get(0).height() == 2 && errors.size() == 6, read + " " + errors);
 		check(Farming.crop(Blocks.SUGAR_CANE.defaultBlockState()) != null && Farming.crop(Blocks.WHEAT.defaultBlockState()) == null && Farming.soil(Blocks.DIRT.defaultBlockState()).tilled() == Blocks.FARMLAND, "the mod's own files are not loaded");
 		h.succeed();
+	}
+
+	/** At a research station with the owner's book, or that of somebody of the team; not without one. */
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 600)
+	public static void researchersHelpWithResearch(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(1, 1, 1));
+		BlockPos at = new BlockPos(5, 1, 5);
+		h.setBlock(at, net.shadowmage.ancientwarfare.core.init.AWCoreRegistries.RESEARCH_STATION.get());
+		var station = (net.shadowmage.ancientwarfare.core.blockentity.ResearchStationBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(at));
+		HiredNpc npc = farmer(h, Owner.of(player), new BlockPos(3, 1, 3));
+		npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.shadowmage.ancientwarfare.core.init.AWCoreRegistries.QUILLS.get("iron").get()));
+		check(npc.workSite(h.absolutePos(at)) == null, "works without a book");
+		ItemStack book = new ItemStack(net.shadowmage.ancientwarfare.core.init.AWCoreRegistries.RESEARCH_BOOK.get());
+		net.shadowmage.ancientwarfare.core.item.ResearchBookItem.bind(book, player);
+		station.book.setStackInSlot(0, book);
+		h.succeedWhen(() -> h.assertTrue(station.energy() > 0.0D, "no researcher comes"));
 	}
 }

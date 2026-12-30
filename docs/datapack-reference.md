@@ -177,7 +177,7 @@ In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` i
 
 ## `data/<namespace>/aw_farming/<name>.json`
 
-What crop farms know beyond ordinary crops. Whatever grows in stages like wheat, and pumpkins and melons beside their stems, needs no file. Fruit of other mods' stems goes into the block tag `ancientwarfareautomation:gourds`, plants without stages that may be sown into the item tag `ancientwarfareautomation:plants`.
+What the farms know beyond the ordinary. For the crop farm: whatever grows in stages like wheat, and pumpkins and melons beside their stems, needs no file. Fruit of other mods' stems goes into the block tag `ancientwarfareautomation:gourds`, plants without stages that may be sown into the item tag `ancientwarfareautomation:plants`.
 
 ```json
 { "kind": "keep_bottom", "block": "minecraft:sugar_cane" }
@@ -194,7 +194,25 @@ What crop farms know beyond ordinary crops. Whatever grows in stages like wheat,
 | `soil` | Ground to plant on. With `tilled`, it is made into that first |
 | `ignore` | Left alone |
 
-`block` is an id or a `#tag`; an id goes before a tag. **To switch one off,** put a file with the same name into your datapack that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`; to change one, write it anew under the same name. `/reload` is enough.
+`block` is an id, a `#tag` or a list of them; ids go before tags.
+
+**Trees and fruit.** Trees whose logs and leaves have the tags `logs` and `leaves` need no file. Saplings that are neither saplings nor mushrooms go into the item tag `ancientwarfareautomation:saplings`.
+
+```json
+{ "kind": "tree", "block": "minecraft:jungle_log", "leaves": "minecraft:jungle_leaves", "leaf_distance": 6, "search": "all_up_or_level" }
+{ "kind": "tree_soil", "block": ["minecraft:dirt", "minecraft:grass_block"] }
+{ "kind": "fruit", "block": "minecraft:sweet_berry_bush", "ripe": { "age": "3" }, "picked": { "age": "1" } }
+```
+
+| | |
+|---|---|
+| `leaf_distance` | How far leaves may be from the trunk, 1 to 16. Default 5 |
+| `search` | Where the next block of the tree may be: `connected_up_or_level` (default), `connected_down_or_level`, `connected_around`, or over corners as well with `all_up_or_level`, `all_around` |
+| `ripe`, `picked` | Properties of the block when it can be picked, and what they become |
+| `drop` | This item instead of what the block drops |
+| `keeps_one` | One item of the harvest goes back into the plant |
+
+**To switch one off,** put a file with the same name into your datapack that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`; to change one, write it anew under the same name. `/reload` is enough.
 
 ## `data/<namespace>/aw_factions/<name>.json`
 

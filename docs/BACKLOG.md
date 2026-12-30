@@ -35,7 +35,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-022 | M3a | done | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |
 | W-023 | M3a | done | Move orders come first (Tweaked) |
 | W-024 | M3a | done | `docs/faction-integrations.md` |
-| W-030 | M3b | open | Work sites: crops, trees, animals, fish, mushrooms and the like |
+| W-030 | M3b | open | Work sites: crops and trees are done; animals, fish, mushrooms and the like |
 | W-031 | M3b | open | Mine and quarry; the quarry fires harvest events (Tweaked) |
 | W-032 | M3a | done | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
 | W-033 | M3b | open | Seasons, food freshness, crops of Farmer's Delight and others |
@@ -73,7 +73,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-110 | M6b | open | The integration step for the 1.21.1 pack: 580 replacement rules against the mods it has, compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
 | W-111 | R0 | open | License review of the integration with Better Combat, before a release. Settled: nothing of it is copied, embedded or passed on, checked by `tools/check_artifact.py`. Open: whether our GPL allows distributing code that names its classes, and which of the two licenses in its jar holds. It does not stop development, and the integration stays. [Facts and questions](better-combat.md) |
 | W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
-| W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Pages come with each milestone from M3b on; the rest is written for R2 |
+| W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Begun with M3b: workers, work sites, three farms, all settings. More pages come with each milestone; the rest is written for R2 |
 | W-114 | R2 | open | Somebody who has only the jar, the guides and the examples changes a setting, makes, overrides and disables entries, connects a mod and finds a mistake |
 | W-115 | R0 | open | Parity gate: every feature and setting of 1.12.2 with its evidence, in `docs/audits/PARITY_GATE.md`, accepted by the owner |
 | W-116 | R0 | open | 1.20.1: blank enchanted books in old loot (BUG-N0-01), with the next fix of that version, if there is one |

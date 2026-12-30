@@ -1,0 +1,10 @@
+{
+ "kind": "fruit",
+ "block": "minecraft:sweet_berry_bush",
+ "ripe": {
+  "age": "3"
+ },
+ "picked": {
+  "age": "1"
+ }
+}

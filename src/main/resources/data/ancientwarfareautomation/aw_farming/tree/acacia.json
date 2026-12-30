@@ -1,0 +1,7 @@
+{
+ "kind": "tree",
+ "block": "minecraft:acacia_log",
+ "leaves": "minecraft:acacia_leaves",
+ "leaf_distance": 4,
+ "search": "all_up_or_level"
+}

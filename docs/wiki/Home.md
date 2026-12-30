@@ -1,0 +1,22 @@
+# Ancient Warfare 2 for Minecraft 1.21.1
+
+For players, server owners and authors of datapacks. The wiki grows with the milestones; so far it covers work.
+
+| For players | |
+|---|---|
+| [Workers](Workers.md) | Hiring somebody, tools, food, sleep, work orders |
+| [Work sites](Work-Sites.md) | What all sites have in common: energy, area, storage, sides, upgrades |
+| [Crop farm](Crop-Farm.md) · [Tree farm](Tree-Farm.md) · [Fruit farm](Fruit-Farm.md) | The three sites there are so far |
+
+| For server owners | |
+|---|---|
+| [Configuration](Configuration.md) | Every setting |
+| [Teams and claims](../faction-integrations.md) | Who may command whom, and where people may work |
+
+| For authors of datapacks and mods | |
+|---|---|
+| [Farming files](../datapack-reference.md#datanamespaceaw_farmingnamejson) | Crops, soil, trees and fruit of other mods |
+| [Datapack reference](../datapack-reference.md) | All other formats |
+| [Hired people](../hired-people.md) | Who an NPC is, for other mods |
+
+What differs from 1.12.2 is in [CHANGES.md](../../CHANGES.md).

@@ -1,5 +1,12 @@
 package net.shadowmage.ancientwarfare.automation.item;
 
+import java.util.Locale;
+import java.util.List;
+import java.util.EnumSet;
+import net.shadowmage.ancientwarfare.automation.site.WorkEnergy;
+import net.shadowmage.ancientwarfare.automation.config.AWAutomationConfig;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -47,6 +54,14 @@ public class SiteUpgradeItem extends Item {
 			}
 		}
 		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		double saving = upgrade(stack) == null || !AWAutomationConfig.SERVER.isLoaded() ? 0.0D : WorkEnergy.efficiency(EnumSet.of(upgrade(stack)));
+		if (saving > 0.0D && !AWAutomationConfig.LEGACY_EFFICIENCY.get()) {
+			tooltip.add(Component.translatable("tooltip.ancientwarfareautomation.saves", String.format(Locale.ROOT, "%.4s", saving * 100.0D).replaceAll("\\.0*$", "")).withStyle(ChatFormatting.GRAY));
+		}
 	}
 
 	@Override

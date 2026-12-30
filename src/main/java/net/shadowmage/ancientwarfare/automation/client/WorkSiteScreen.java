@@ -36,6 +36,11 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 		return Component.translatable("gui.ancientwarfareautomation." + key, args);
 	}
 
+	/** Such as "crop_farm". */
+	private String kind() {
+		return menu.site == null ? "crop_farm" : net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(menu.site.getBlockState().getBlock()).getPath();
+	}
+
 	private void ask(WorkSiteMenu.Request what, int number) {
 		PacketDistributor.sendToServer(new AWAutomationNetwork.SiteRequest(menu.containerId, what, number));
 	}
@@ -141,8 +146,8 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 				graphics.drawString(font, text("storage"), 8, 22, TEXT, false);
 				Component energy = text("energy", menu.energy());
 				graphics.drawString(font, energy, imageWidth - 8 - font.width(energy), 22, TEXT, false);
-				graphics.drawString(font, text("plants"), 8, 90, TEXT, false);
-				graphics.drawString(font, text("tools"), 116, 90, TEXT, false);
+				graphics.drawString(font, text("plants." + kind()), 8, 90, TEXT, false);
+				graphics.drawString(font, text("tools." + kind()), 116, 90, TEXT, false);
 				graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
 			}
 			case AREA -> {
