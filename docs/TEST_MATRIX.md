@@ -20,10 +20,10 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 | T-02 | The same with Better Combat 1.9.0, playerAnimator 1.0.2-rc1, Cloth Config 11.1.136 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | 106 of 106 passed | `fbbe272c6` |
 | T-03 | The same tests beside 151 jars of the reference pack | Jar, dedicated server 47.4.28, 5 GB, flat world | `/awtest` from the test mod | 106 of 106 passed | `fbbe272c6` |
 | T-04 | Client check: benches, tools, building tools, furniture, people, examples, construction, gates, trade, digging, weapons | Dev client, JEI, software rendering | `gradlew runClient -PwithJei -Psmoke` | 37 checks passed, 42 pictures | `fbbe272c6` |
-| T-05 | Weapons, stances and a duel with sword and shield | Dev client, Better Combat | `gradlew runClient -Psmoke=combat -PwithBetterCombat` | Block and strike in turn: 13 of 13 blows stopped (alpha 2: 5 of 29). Not repeated since | `b5218c1f5` |
+| T-05 | Weapons, stances and a duel with sword and shield | Dev client, Better Combat | `gradlew runClient -Psmoke=combat -PwithBetterCombat` | Block and strike in turn: 13 of 13 blows stopped (alpha 2: 5 of 29). Repeated with alpha 5: 13 of 13 | `60ab2ca` |
 | T-06 | Every old template converts | Jar, clean dedicated server | `/aw structure convert <folder> true` | 1,471 of 1,471 | `98bd0ee9e` |
 | T-07 | Every change is recorded; every open point has a milestone | Any | `python tools/check_change_record.py`, `python tools/roadmap_stats.py --check` | Passed | see handoff |
-| T-08 | T-01, T-02, the jar alone on a clean Forge server, all tests with the jar on that server, T-04 and T-05, in one go | Windows on the owner's computer; tried on Linux with PowerShell 7.4 | `powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula` | @@ | @@ |
+| T-08 | T-01, T-02, the jar alone on a clean Forge server, all tests with the jar on that server, T-04 and T-05, in one go | Windows on the owner's computer; tried on Linux with PowerShell 7.4 | `powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula` | Linux: all 8 passed, 12 minutes. Windows: not run yet | `60ab2ca` |
 
 ## By script on a server, now and then
 
