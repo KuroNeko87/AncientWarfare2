@@ -16,14 +16,15 @@ IDs are never reused. State: open, active, done, dropped.
 | W-008 | M2d | done | Recount the templates that only lack trading |
 | W-094 | M3a | open | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
 | W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
-| W-010 | M2e | active | Undo for buildings placed over time, also after a restart |
+| W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
+| W-010 | M2e | done | Undo for buildings placed over time, also after a restart |
 | W-011 | M2e | open | Settings screens for spawner, loot chest, sound block and gate |
 | W-012 | M2e | open | Statues |
 | W-013 | M2e | open | Figures tied to a stake |
 | W-014 | M2e | open | Marker kinds for gates, beds and guard posts |
 | W-015 | M2e | open | JSON Schema files for the datapack formats |
 | W-016 | M2e | open | Buildings from jigsaw pieces: untested |
-| W-017 | M2e | active | Place and undo every converted template by script and record the result |
+| W-017 | M2e | done | Place and undo every converted template by script and record the result |
 | W-020 | M3a | open | Player-owned NPCs: hiring, orders, command baton, levels, equipment, medics |
 | W-021 | M3a | open | Integration framework: providers with auto/on/off, status command |
 | W-022 | M3a | open | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |

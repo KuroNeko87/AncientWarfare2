@@ -17,7 +17,7 @@ Converting a file says nothing about whether the building does its job, so the t
 
 Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist; such buildings count as complete.
 
-It is not a play test: about 20 converted buildings have been placed and looked at or undone.
+It is not a play test: a script has placed every building and taken it back (template-run.csv), but only about 20 were looked at.
 
 ## Ranked by what is still missing
 

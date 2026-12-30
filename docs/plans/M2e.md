@@ -12,7 +12,9 @@ Written before the work, 2026-12-29. **A player can** finish and repair any buil
 
 ## Undo of large buildings
 
-What was there before is written to a file of the world, piece by piece, while the building goes up, so that neither memory nor a restart matters. Undo runs over ticks like the building itself.
+**Done in alpha 5.** U1, U3 to U6 have game tests, U2 is T-28. U7 (disk full) follows from the order of work and was not provoked. U8 limits the number, not the size on disk.
+
+What was there before is written to files of the world before the first block changes (changed while building it, decision 50), so that neither memory nor a restart matters. Undo runs over ticks like the building itself.
 
 | # | Case | Expected |
 |---|---|---|

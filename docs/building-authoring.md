@@ -21,7 +21,7 @@ The preview does not draw chests, banners, signs or fluids. They are still place
 
 ## Large buildings
 
-Up to `authoring.instant_volume` (250,000 blocks, counting air) a building appears at once and can be undone. Anything larger goes up piece by piece, `authoring.blocks_per_tick` blocks at a time, in a queue for each dimension. The queue is saved with the world and carries on after a restart. `/aw structure jobs` shows it, `/aw structure jobs cancel` stops the first one and leaves what stands. **These cannot be undone.**
+Up to `authoring.instant_volume` (250,000 blocks, counting air) a building appears at once. Anything larger goes up piece by piece, `authoring.blocks_per_tick` blocks at a time, in a queue for each dimension. The queue is saved with the world and carries on after a restart. `/aw structure jobs` shows it, `/aw structure jobs cancel` stops the first one and leaves what stands. Undo takes back the newest building, large or small, also while it is still going up and after a restart; for the last ten large ones per dimension (`authoring.remember_large_buildings`). If something newer stands on the same ground, that has to go first.
 
 ## Building in survival
 

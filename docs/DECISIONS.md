@@ -36,7 +36,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | # | Decision | Why | Rejected | By |
 |---|---|---|---|---|
 | 18 | Vanilla structure files and datapacks instead of `.aws` | Other tools and mods can read them | A new private format | Port |
-| 19 | Large buildings are built over time, one after another, and cannot be undone | One tick froze the server. Keeping millions of old blocks for undo costs too much memory | Undo for everything | Port |
+| 19 | Large buildings are built over time, one after another. (Until alpha 5 they could not be undone; see 50) | One tick froze the server | Placing all at once | Port |
 | 20 | Construction sites act as the player who placed them and ask for each block | Claims must hold. An action that cannot be checked is refused | Acting as the server | Owner |
 | 21 | Sites take materials while building and never build loot, spawners or creatures | Materials must not become treasure | Payment beforehand (1.12.2) | Port |
 | 22 | A gate is an entity plus invisible blocks | Pathfinding, light and other mods meet ordinary blocks | Only an entity | Port |

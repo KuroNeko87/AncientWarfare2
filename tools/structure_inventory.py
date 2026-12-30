@@ -85,7 +85,7 @@ out = ["# Ancient Warfare content in the old templates", "",
        f"{len(items_only):,} templates are held at level 2 only by items in chests or hands, not by a block or creature.", "",
        "Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.",
        "",
-       "It is not a play test: about 20 converted buildings have been placed and looked at or undone.", "",
+       "It is not a play test: a script has placed every building and taken it back (template-run.csv), but only about 20 were looked at.", "",
        "## Ranked by what is still missing", "",
        "*Alone* counts the templates in which this is the only gap, which is how many reach level 4 when it is done (as far as blocks and creatures go).", "",
        "| Content | State | Uses | Templates | Alone | Importance (1-5) | For | Still needed |", "|---|---|---|---|---|---|---|---|"]

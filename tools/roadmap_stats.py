@@ -56,7 +56,7 @@ done = states["ported"] + states["replaced"] + states["inactive in 1.12.2"]
 text = "\n\n".join([
     "**Old templates.** Four different questions, never to be mixed up:",
     table([["Converted: the file is read without an error", level(1) + " of 1,471"], ["Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list", level(4) + " of 1,471"],
-           ["Placed in a world and looked at or undone", placed[1]], ["Played", played[1]]], ["Question", "Templates"]),
+           ["Placed by script, compared with the file and taken back. Nobody has walked through them", placed[1]], ["Played", played[1]]], ["Question", "Templates"]),
     "**Features** (rows of [parity.md](parity.md), which are of very different size):",
     table([[s, c["ported"], c["partly"], c["missing"], sum(c.values())] for s, c in parity.items()] + [["Automation, Vehicles", 0, 0, "all", "not listed one by one yet"]], ["Module", "Ported", "Partly", "Not started", "Rows"]),
     f"**Settings of 1.12.2:** {done} of {len(settings)} settled ({states['ported']} ported, {states['replaced']} replaced by datapack features, {states['inactive in 1.12.2']} were already switched off in the old code), {states['pending']} open. Every open one has its milestone:",
