@@ -66,18 +66,12 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2 | record, export, place and undo buildings; use old templates | verified, retrospective | `7b35915c8` |
 | M2b | meet spawners, loot, gates, take buildings, build in survival | verified, retrospective | `a0636f0cc` |
 | M2c | meet 44 factions that fight, also with Better Combat | verified, retrospective | `b5218c1f5` |
-| M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, not yet played | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
+| M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, trade played by the owner in alpha 5 | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
+| M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified by tests, undo also played | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
 
-## Active: M2e, building tools
+## Active: M3a, people
 
-**A player can** finish and repair any building with the tools in game, and take back a mistake of any size. Plan: [plans/M2e.md](plans/M2e.md).
-
-| Part | Content | State | Acceptance |
-|---|---|---|---|
-| M2e-1 | Undo over time, every template placed by script: W-010, W-017 | verified by tests, `fbbe272c6` | Undo of a large building works across a restart; a result line for each of 1,471 templates |
-| M2e-2 | Settings screens, marker kinds: W-011, W-014 | verified by tests, `e46c25fec` | Each setting of the commands can be changed in a window |
-| M2e-3 | Statues and figures: W-012, W-013 | active | Recorded poses are shown |
-| M2e-4 | Schemas, jigsaw, three settings: W-015, W-016 | planned | The examples pass their schemas; a building of jigsaw pieces stands |
+**A player can** hire people and decide who may do what. The plan is written first, from how 1.12.2 does it.
 
 ## Upcoming
 

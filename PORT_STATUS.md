@@ -4,12 +4,12 @@ Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `port/1.20.1
 
 | | |
 |---|---|
-| Last verified | **M2e-2**, alpha 6, `e46c25fec`: settings screens and marker kinds, by tests. Alpha 5 (large buildings, trade, property) by tests on Linux and Windows and played by the owner |
-| Active | **M2e**, building tools, part 3 of 4. Plan: [docs/plans/M2e.md](docs/plans/M2e.md) |
-| Open defects | 3, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
+| Last verified | **M2e**, alpha 7, `7d43f710e`: building tools, by tests on Linux. [Review](docs/audits/M2e_AUDIT.md). Alpha 5 also by tests on Windows and played by the owner |
+| Active | **M3a**: people one can hire, and who may do what. Plan to be written first |
+| Open defects | 4, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Workers, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
-| Tests | 111 of 111 alone, with Better Combat, and beside 151 jars of the reference pack; 48 client checks. All at once: `tools/verify/verify-aw2.ps1`. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
-| Next step | M2e-3: statues with their poses, and figures tied to a stake |
+| Tests | 115 of 115 alone, with Better Combat, and beside 151 jars of the reference pack; 54 client checks. All at once: `tools/verify/verify-aw2.ps1`. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
+| Next step | M3a: read how 1.12.2 hires, commands and houses people, then the plan |
 
 ## Commands
 
