@@ -12,7 +12,23 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 | Looked at by hand | about 20 of 1,471 | 2026-12-29, `15bc64e2e` (rec.) |
 | Played (entered, fought in, looted, taken) by a person | 0 of 1,471 | the example buildings are not old templates |
 
-## Automated
+## On Minecraft 1.21.1, from alpha 9
+
+NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says nothing about this version.
+
+| ID | What | Environment | Command | Last result | Build |
+|---|---|---|---|---|---|
+| T-30 | All game tests | Dev server, no other mods | `gradlew runGameTestServer` | @T30 | @B |
+| T-31 | The same with Better Combat 2.4.0, playerAnimator 2.0.4, Cloth Config 15.0.166 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | @T31 | @B |
+| T-32 | Parties and claims of Open Parties and Claims 0.34.1, with an offline owner | Jar, dedicated server | `/awtest only claims` | @T32 | @B |
+| T-33 | All game tests with FTB Teams 2101.1.12, FTB Chunks 2101.1.25, Iron's Spells 3.16.5 and what they need | Jar, dedicated server | `/awtest` | @T33 | @B |
+| T-34 | Client check: the tour of T-04 with JEI; hired people and town hall; weapons and a duel with Better Combat | Dev client, software rendering | `gradlew runClient -PwithJei -Psmoke`, `-Psmoke=people`, `-Psmoke=combat -PwithBetterCombat` | @T34 | @B |
+| T-35 | Every old template converts | Jar, dedicated server | `/aw structure convert <folder> true` | @T35 | @B |
+| T-36 | Every old template placed, compared with its file, taken back. No other mods, flat world | Jar, dedicated server | `/awtest templates awlegacy 0` | @T36 | @B |
+| T-37 | Generated data is the same as in the repository | Any | `python tools/regenerate.py <1.12.2 checkout> .` | @T37 | @B |
+| T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | @T38 | @B |
+
+## Automated, 1.20.1
 
 | ID | What | Environment | Command | Last result | Build |
 |---|---|---|---|---|---|

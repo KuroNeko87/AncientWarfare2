@@ -39,6 +39,12 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M3A-01 | medium | fixed | NPCs with shields never raised them, unlike in 1.12.2, and nobody had written it down | alpha 8 | `shieldsGoUpAndComeDown` |
 | BUG-M3A-02 | medium | fixed | Gates, captured buildings and construction sites knew only scoreboard teams, or no team at all | alpha 8 | `AccessGameTests`, `scoreboardTeamsWork` |
 | BUG-M3A-03 | medium | fixed | Monsters ignored the people of factions unless struck; 1.12.2 makes them enemies. Not noticed since alpha 2 | alpha 8 | `monstersHuntWorkers` |
+| BUG-N0-01 | medium | fixed for 1.21.1, open for 1.20.1 | Enchanted books and gear of old loot tables were blank: the tables name enchantments by the numbers of 1.12.2, which nobody translated. Since alpha 1 | alpha 9 | `allOldLootTablesWork` looks at every book |
+| BUG-N0-02 | medium | fixed before release | Potions in piles lost what is in them: 1.21 refuses components for a pile larger than the item allows | alpha 9 | `allOldLootTablesWork` looks at every potion |
+| BUG-N0-03 | high | fixed before release | No settings window of a block opened: the client took the answer for a request | alpha 9 | T-34 |
+| BUG-N0-04 | medium | fixed before release | Replacement rules and encounters with conditions were refused | alpha 9 | `conditionsDecideWhetherAFileCounts`, schema check |
+| BUG-N0-05 | low | open | Bottles of Rustic (wine, oil) in old loot become an "Uncraftable Potion" where that mod is missing. Since alpha 1 | M6b | |
+| BUG-N0-06 | low | fixed before release | A building counted as undefended in the tick it was placed, because spawners report a tick later on NeoForge | alpha 9 | `buildingIsClaimedOnceItsDefendersAreBeaten` |
 
 ## Environment, not this mod
 
@@ -46,5 +52,6 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 |---|---|
 | Immersive Optimization freezes creatures where no player is near | Tests by command without a player nearby prove nothing |
 | Mods in the pack arm every zombie | A test must empty its hands first |
+| 1.21 builds invisible walls around each test. Who starts in one cannot walk, about every twentieth time | The arena of our tests is 16 blocks wide now, and tests wait until the ground around them is loaded |
 | Open Parties and Claims cannot start in Forge's game test server (it has no player cache) | Tested in a finished server instead, `V3-claims` of the verify script |
 | 3 GB are not enough for the server with 151 jars | It runs out of memory while loading; 5 GB are fine |

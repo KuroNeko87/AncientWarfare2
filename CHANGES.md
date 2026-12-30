@@ -8,7 +8,8 @@ For anybody who wants to use, fork or continue this version. It says where the c
 |---|---|---|---|
 | 1. Ancient Warfare 2 | Shadowmage, then P3pp3rF1y and contributors | 1.12.2 | upstream up to `446b7db2c` (2021-08-21) |
 | 2. Ancient Warfare 2: Tweaked | blahthebiste, Lumberjacksparrow, StarChaserStudio, Valentin Cadin, The Oddly Seagull, WinDanesz, K-LAgama, DevMaster1015 and the author "a" | 1.12.2, AW 2.10.2 | `446b7db2c` to `fb348b771` (2026-09-28) |
-| 3. This port | KuroNeko87 | 1.20.1 Forge | branch `port/1.20.1`, from `fb348b771` |
+| 3. This port | KuroNeko87 | 1.20.1 Forge, alpha 1 to 8 | branch `port/1.20.1`, from `fb348b771` |
+| 4. The same on | KuroNeko87 | 1.21.1 NeoForge, from alpha 9 | branch `port/1.21.1`, from `129a82d61` |
 
 KuroNeko87's `1.12.x` branch is the Tweaked version unchanged. All commits are in this repository's history, so any line can be traced with `git log` or `git blame`.
 
@@ -52,7 +53,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 ### Different for players
 
 **General**
-- Forge 47.4, Minecraft 1.20.1, Java 17. JEI is optional; no other mod is required.
+- NeoForge 21.1, Minecraft 1.21.1, Java 21 (Forge 47.4, Minecraft 1.20.1 and Java 17 up to alpha 8). JEI is optional; no other mod is required.
+- **Worlds of the 1.20.1 alphas are not supported.** Coins, contracts, orders and plans in them would lose what they hold, because the old form is read only from 1.12.2 templates.
 - **Worlds and player data from 1.12.2 are not converted.** Old building templates are.
 - The mod IDs `ancientwarfare`, `ancientwarfarestructure` and `ancientwarfarenpc` are the same as before. The automation and vehicle IDs come back with their content.
 
@@ -138,6 +140,14 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
 - Scanners that builders forgot inside templates are left out.
 
+### Different between alpha 8 and alpha 9
+
+- All weapons reach exactly as far as in 1.12.2, with Better Combat too. Alphas 2 to 8 took half a block off there.
+- Enchanted books and gear in old chests have their enchantments again. In alphas 1 to 8 they were blank.
+- Equal coins, contracts and plans are told apart by data components; commands and datapacks write `[ancientwarfarenpc:metal="gold"]` instead of `{metal:"gold"}`.
+- Settings of a server are in `config/ancientwarfare-*-server.toml`. A file of the same name in `world/serverconfig` counts for that world only. On 1.20.1 they were only there.
+- Datapacks have to be converted, see [docs/datapack-reference.md](docs/datapack-reference.md).
+
 ### New content that 1.12.2 did not have
 
 - Block `ancientwarfarestructure:building_marker`.
@@ -158,7 +168,9 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 | Factions, weapons, voices, skins | `convert_npc_data.py` | Registry files became one file per faction. Values unchanged |
 | 132 trade lists | in game, `/aw structure convert` with `faction_trade_lists.json` in `aw_exports/legacy_input` | One file per list, items renamed by the game itself. Names in lower case with underscores |
 | Block models, textures, sounds | `convert_structure_assets.py` | Same pictures, new paths. Only sounds that a template plays are included |
-| Building templates | in game, `/aw structure convert` | Blocks and creatures renamed to 1.20.1. The originals stay in the 1.12.x branch |
+| Building templates | in game, `/aw structure convert` | Blocks and creatures renamed to 1.21.1. The originals stay in the 1.12.x branch |
+| All of the above but the last | `convert_datapack_1_21.py`, run by `regenerate.py` | From the format of 1.20.1 to that of 1.21.1 |
+| Kinds of weapons, shields, tools | `item_tags.py` | New; since 1.21 Minecraft wants tags for it |
 | Replacement rules | `legacy_replacements.py` | New, written for this port |
 | How Better Combat swings the weapons | `weapon_attributes.py` | New, written for this port |
 
@@ -176,6 +188,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | After `129a82d61`, alpha 9 | N0: Minecraft 1.21.1 and NeoForge. Data components, payloads, tags for the kinds of items, datapack converter, one script for all generated data. What players notice is under "Different between alpha 8 and alpha 9"; what was found on the way is BUG-N0-01 to -06 in the issue register |
 | 2026-12-29 | `8fe78c283` to `fbbe272c6`, alpha 5 | M2e-1: large buildings can be taken back. Every old template placed and taken back by script, and what that found: walls, fences and torches of large buildings, contents of chests in the way, spawners and dried farmland left behind by undo, things lying around afterwards. Recorded late: `fe6396a4d` (nobody climbs out of a coffin when a building is taken back) and `98bd0ee9e` (vines turned back to their trunks) |
 | 2026-12-29 | After alpha 5, the mod itself unchanged | `tools/verify/verify-aw2.ps1` runs all automatic checks on a Windows computer, client included, and writes a summary. The scripted client no longer takes the mouse. The test mod can run all tests by itself and stop the server (`-Dawtest.auto=true`) |
 | 2026-12-29 | Alpha 6 | M2e-2: settings screens for spawner, loot containers, sound block and gate; building markers for guards, traders and encounter files, which take the building's faction if they have none of their own. Fixed: NPCs from markers always belonged to the empire; scanner and builder could not click a spawner. Clicking a spawner no longer prints its settings in chat (`/aw encounter info` still does). Network version 3: server and clients need the same alpha |

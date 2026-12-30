@@ -50,7 +50,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 24 done, 39 open. **Defects:** 30 fixed, 4 open. **Automated game tests:** 140.
+**Work items:** 24 done, 47 open. **Defects:** 30 fixed, 5 open. **Automated game tests:** 141.
 
 <!-- stats:end -->
 
@@ -68,6 +68,7 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, trade played by the owner in alpha 5 | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
 | M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
 | M3a | hire people and decide who may do what | verified by tests on Linux | `cbe23c21a`. [Audit](audits/M3a_AUDIT.md) |
+| N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux | [Audit](audits/N0_AUDIT.md) |
 
 ## Active: M3b, work
 
@@ -77,17 +78,32 @@ These were built before this roadmap existed. Their records were written afterwa
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M3b | live from the work of others | M3a | Harvest and replant; seasons respected; freshness and salted items survive the way from field to chest |
+| M3b | live from the work of others | N0 | Harvest and replant; seasons respected; freshness and salted items survive the way from field to chest |
 | M4 | store, craft and drive machines | M3a | Sided storage; Forge Energy and Create; simultaneous transfers; unload and restart; nothing doubled, no energy from nothing |
 | M5 | talk, sneak, make enemies of enemies | M2d, M3a | Dialogue, standing, stealth, theft with witnesses, bards, spells; friendly fire; the fork's defaults |
 | M6a | discover living settlements | M2e, M5 | Fixed seeds and fresh chunks; height and spacing right; territories; town hall |
 | M6b | shape economy and integrations | M4, M6a | Pack recipes and data checked; no money loops; loot, Jade, KubeJS; remaining parity and settings settled |
 | M7 | drive siege engines and boats | M3a | Crew, movement, damage, protected targets, saving; a large battle measured |
-| R0 | - | M2 to M7 | Parity, licenses and issues reviewed; every open point accepted or fixed |
+| R0 | - | M2 to M7 | Parity, licenses and issues reviewed; every open point accepted or fixed; the parity gate accepted by the owner |
 | R1 | - | R0 | The full pack, two independent clients, long play, performance |
 | R2 | - | R1 | Clean checkout builds the candidate; that exact jar is tested; documents ready. [Checklist](release/RELEASE_CHECKLIST.md) |
 | R3 | - | R2, the owner's word | Published and the published file checked |
-| N0 | - | R3 | Separate plan for NeoForge 1.21.1 |
+
+M0 to M3a were built for 1.20.1 and Forge; that version stays at alpha 8. From N0 on everything is for 1.21.1 and NeoForge.
+
+## The owner's phases and these milestones
+
+His prompt for ongoing ports counts P0 to P10. They run through our milestones rather than one after the other:
+
+| Phase | Here | State |
+|---|---|---|
+| P0 assessment, P1 setup | M0; for 1.21.1 [plans/N0.md](plans/N0.md) and [pack-1.21.md](pack-1.21.md) | done |
+| P2 code, P3 data, P4 tests | N0 for what exists; then within M3b to M7 | done for N0. Of P3 an example that overrides and disables is missing (W-112) |
+| P5 integrations | Teams, claims, Better Combat, Iron's Spells, JEI done; the rest M6b (W-110) | partly |
+| P6 audit, parity gate | R0 (W-115) | open |
+| P7 documentation, wiki | From M3b on; complete in R2 (W-113, W-114) | open |
+| P8 candidate | R1, R2 | open |
+| P9 publication, P10 afterwards | R3, on the owner's word | open |
 
 ## Dependencies and blockers
 

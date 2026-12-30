@@ -31,7 +31,8 @@ with tempfile.TemporaryDirectory() as t:
         run("convert_datapack_1_21.py", example, after / "examples" / example.name)
         (after / "examples" / example.name / "conversion-report.txt").unlink(missing_ok=True)
     pairs += [(f, port / f.relative_to(after)) for f in (after / "examples").rglob("*") if f.is_file()]
-    changed = [(a, b) for a, b in sorted(pairs) if not b.is_file() or a.read_bytes() != b.read_bytes()]
+    same = lambda a, b: a.read_bytes() == b.read_bytes() or a.suffix in (".json", ".mcmeta", ".md") and a.read_bytes().replace(b"\r", b"") == b.read_bytes().replace(b"\r", b"")
+    changed = [(a, b) for a, b in sorted(pairs) if not b.is_file() or not same(a, b)]
     for a, b in changed:
         print(("new      " if not b.is_file() else "different"), b.relative_to(port).as_posix())
         if write: b.parent.mkdir(parents=True, exist_ok=True); shutil.copy(a, b)

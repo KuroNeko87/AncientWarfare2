@@ -22,7 +22,7 @@ head, branch = git("rev-parse", "HEAD"), git("rev-parse", "--abbrev-ref", "HEAD"
 try: remote = git("ls-remote", "origin", f"refs/heads/{branch}").split()[0]
 except Exception: remote = "not reachable"
 stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%MZ")
-name = f"AW2-1.20.1-{milestone}-{stamp}-{head[:9]}"
+name = f"AW2-1.21.1-{milestone}-{stamp}-{head[:9]}"
 d = pathlib.Path(out_root) / name; d.mkdir(parents=True)
 split = {}
 
@@ -82,7 +82,7 @@ foreach ($w in $whole) {
 how = (f"clone `{since.name}` from the older handoff that has it (`git clone -b {branch} {since.name} AncientWarfare2`), then inside it `git pull <this folder>/history-{head[:9]}.bundle {branch}`" if since
        else f"`git clone -b {branch} history-{head[:9]}.bundle AncientWarfare2`")
 version = re.search(r"mod_version=(\S+)", (root / "gradle.properties").read_text())[1]
-(d / "START-HERE.md").write_text(f'''# Ancient Warfare 2 for 1.20.1, handoff {milestone}
+(d / "START-HERE.md").write_text(f'''# Ancient Warfare 2 for 1.21.1, handoff {milestone}
 
 1. Run `Rebuild-And-Verify.ps1` (right click, Run with PowerShell). It checks every file and puts the mod's jar together.
 2. To play: put `{pathlib.Path(jar).name}` into the `mods` folder and remove older versions of it.

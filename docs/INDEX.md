@@ -22,6 +22,20 @@ One place for each topic. If two files disagree, the one listed here for the top
 | What stands in for content of missing mods? | [replacement-matrix.csv](replacement-matrix.csv), [block-replacements.csv](block-replacements.csv), [entity-replacements.csv](entity-replacements.csv) |
 | Plans and reviews of milestones | [plans/](plans), [audits/](audits) |
 | What has to happen before a release? | [release/RELEASE_CHECKLIST.md](release/RELEASE_CHECKLIST.md) |
+| What is in the 1.21.1 pack? | [pack-1.21.md](pack-1.21.md) |
 | How does the other 1.20.1 port differ? | [remaster-comparison.md](remaster-comparison.md) |
+
+## For readers who look for other names
+
+| Asked for | Here |
+|---|---|
+| PROJECT_STATUS | PORT_STATUS.md |
+| DECISION_LOG | DECISIONS.md |
+| PARITY_MATRIX | parity.md, config-map.csv, template-inventory.csv |
+| PORTING (deliberate differences from the original, by subsystem) | CHANGES.md, "Different for players" |
+| INTEROPERABILITY_MATRIX | [INTEROPERABILITY_MATRIX.md](INTEROPERABILITY_MATRIX.md); single jars in compat-matrix.csv |
+| MODERNIZATION_BACKLOG | [MODERNIZATION_BACKLOG.md](MODERNIZATION_BACKLOG.md) |
+| Release checklist and notes | release/ |
+| wiki | not begun, W-113 |
 
 Not kept: `PORTING.md` and `DATAPACKS.md` (covered by CHANGES.md and the two guides), `dependencies.csv` (versions are in `gradle.properties` and the compatibility matrix), `LICENSE_AUDIT.md` (part of CHANGES.md until R0).

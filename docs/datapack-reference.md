@@ -1,13 +1,31 @@
 # Datapack reference
 
 Files with an unknown or misspelt key are rejected with a message in the log. After `/reload`, a set with any error is not used and the previous one stays. Factions and trade lists are the exception: there only the bad file is left out.
-All file types accept Forge `conditions`, and `$schema`: with it, editors such as VS Code complete keys and mark mistakes while you type. The schemas are in [schemas/](schemas):
+All file types accept `neoforge:conditions`, as recipes do, and `$schema`: with it, editors such as VS Code complete keys and mark mistakes while you type. The schemas are in [schemas/](schemas):
 
 ```json
-{"$schema": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_encounters.schema.json", "pools": []}
+{"$schema": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_encounters.schema.json", "pools": []}
 ```
 
  Working examples of everything here are in `examples/`.
+
+## Coming from 1.20.1
+
+`python tools/convert_datapack_1_21.py <old pack> <new pack>` writes a copy for 1.21.1 and leaves the old pack as it is. It converts vanilla's files as well as those of this mod and lists in `conversion-report.txt` what it could not decide. Item data that it does not know is kept as `minecraft:custom_data` and listed.
+
+| | Alpha 8, 1.20.1 | From alpha 9, 1.21.1 |
+|---|---|---|
+| Folders | `structures`, `loot_tables`, `recipes`, `advancements`, `tags/items`, `tags/blocks` | `structure`, `loot_table`, `recipe`, `advancement`, `tags/item`, `tags/block` |
+| Tags | `forge:ingots/iron` | `c:ingots/iron` |
+| Result of a recipe | `"result": {"item": "minecraft:stick", "count": 4}` | `"result": {"id": "minecraft:stick", "count": 4}` |
+| Conditions | `"conditions": [{"type": "forge:mod_loaded", "modid": "create"}]` | `"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}]` |
+| Goods of a trader | `{"item": "ancientwarfarenpc:coin", "count": 3, "nbt": "{metal:\"copper\"}"}` | `{"item": "ancientwarfarenpc:coin", "count": 3, "components": {"ancientwarfarenpc:metal": "copper"}}` |
+| Equipment in an encounter | `{"item": "minecraft:iron_sword", "nbt": {"Damage": 20}}` | `{"item": "minecraft:iron_sword", "components": {"minecraft:damage": 20}}` |
+| `pack_format` | 15 | 48 |
+
+The `nbt` of a creature in an encounter is still NBT: creatures have no components.
+
+Own components: `ancientwarfarenpc:metal` (`copper`, `silver`, `gold`, `ancient`) on coins; `ancientwarfarestructure:building` on a construction plan.
 
 ## `data/<namespace>/aw_buildings/<name>.json`
 
@@ -32,7 +50,7 @@ Optional. Any structure can be previewed and placed by its own ID without this f
 
 | Key | Default | |
 |---|---|---|
-| `template` | the file's own ID | `data/<ns>/structures/<path>.nbt` |
+| `template` | the file's own ID | `data/<ns>/structure/<path>.nbt` |
 | `tiles` | none | `{"size": [x,y,z], "tile": 48}`: pieces are `<template>/x_y_z.nbt` |
 | `entrance.pos` | front middle, bottom layer | Position inside the building. Its height is ground level |
 | `entrance.facing` | `south` | Points out of the building |
@@ -171,7 +189,7 @@ What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfar
   "faction": "empire",
   "offers": [
     {
-      "price": [{"item": "ancientwarfarenpc:coin", "count": 3, "nbt": "{metal:\"copper\"}"}],
+      "price": [{"item": "ancientwarfarenpc:coin", "count": 3, "components": {"ancientwarfarenpc:metal": "copper"}}],
       "goods": ["minecraft:bread"],
       "stock": 12,
       "restock_ticks": 6000
@@ -184,7 +202,7 @@ What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfar
 |---|---|---|
 | `title` | file name | For people who read the file |
 | `faction` | all | Only traders of this faction are offered the list in the editor |
-| `price`, `goods` | required | Up to 9 items each, up to 64 of one. `nbt` must match exactly in a price; wear on a tool does not matter. An empty price is a gift |
+| `price`, `goods` | required | Up to 9 items each, up to 64 of one. `components` must match exactly in a price; wear on a tool does not matter. An empty price is a gift |
 | `stock` | 1 | How often until it is sold out |
 | `restock_ticks` | 6000 | Until one more is there. 0: never runs out, -1: never comes back |
 

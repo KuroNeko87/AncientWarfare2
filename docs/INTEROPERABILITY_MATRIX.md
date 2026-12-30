@@ -1,0 +1,16 @@
+# Working together with other mods
+
+What a player can do across mods, and how sure we are. **Coexistence**: both run. **Integration**: one uses the other. **Interoperability**: a player finishes something that needs both, with the right costs and permissions. Versions are those for Minecraft 1.21.1. Jars nobody has looked at are in [compat-matrix.csv](compat-matrix.csv), which still describes the 1.20.1 pack.
+
+| What | With | Who decides | Switch | Without it | Claim | Evidence | Missing |
+|---|---|---|---|---|---|---|---|
+| Members command each other's people, allies are spared | FTB Teams 2101.1.12 | FTB Teams | `integrations.ftb_teams` | Scoreboard teams, owner alone | Interoperability | T-33 | Two real clients |
+| People touch only chests and blocks their absent owner may touch | FTB Chunks 2101.1.25 | FTB Chunks | `integrations.ftb_chunks`; off closes the land | Spawn protection only | Interoperability | T-33 | Two real clients |
+| Both of these | Open Parties and Claims 0.34.1 | that mod | `integrations.open_parties`, `open_claims` | as above | Interoperability | T-32 | Two real clients |
+| Casters of factions cast its spells | Iron's Spells 3.16.5 | that mod | `integrations.irons_spells` | They fight without spells | Integration | T-33 | Playing against one |
+| People swing weapons like players, shields stop them | Better Combat 2.4.0, playerAnimator 2.0.4 | Its weapon files; blows are ours | `integrations.better_combat` | Blows of 1.12.2 | Integration | T-31, T-34 | |
+| Gated recipes are shown, and moved into the bench | JEI 19.76.1 | the server | none | Recipes only in game | Integration | T-34 | |
+| Loot for each player | Lootr | Lootr | `integrations.lootr`, `per_player` | Shared loot | Not tested on 1.21.1 | | W-110 |
+| Horses that are replaced | mods with own horses | that mod | none | Vanilla horses | Not tested on 1.21.1 | | W-110 |
+
+Every key is explained in `ancientwarfare-core-server.toml`; `/aw compat integrations` says what is active and why not. For authors of datapacks: tags, recipes, loot tables and [our own files](datapack-reference.md) need no Java.

@@ -1,8 +1,8 @@
-# Parity: Ancient Warfare 2 1.12.2 to 1.20.1
+# Parity: Ancient Warfare 2 1.12.2 to 1.21.1
 
 Baseline: branch `1.12.x`, `fb348b77144d7337d32f011bfc8a114a53a238c9` (AW 2.10.2). It was still the newest commit on 2026-12-29.
 
-**Parity is not reached.** Only the parts marked *Ported* exist in 1.20.1. "Tested" means an automated test or scripted run covers it; nothing here is based on a successful launch alone.
+**Parity is not reached.** Only the parts marked *Ported* exist. "Tested" means an automated test or scripted run covers it; nothing here is based on a successful launch alone.
 
 ## What the baseline contains
 

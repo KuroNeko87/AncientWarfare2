@@ -70,6 +70,15 @@ IDs are never reused. State: open, active, done, dropped.
 | W-092 | R1 | open | Two independent clients; long play; normal terrain; chunk unloading |
 | W-093 | R2 | open | Clean checkout build, packaged candidate, documentation |
 
+| W-110 | M6b | open | The integration step for the 1.21.1 pack: 580 replacement rules against the mods it has, compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
+| W-111 | R0 | open | Better Combat for 1.21.1 says "All Rights Reserved". Whether a GPL mod with many authors may be built against its classes has to be settled before a release; otherwise its data files are read without them (X-02) |
+| W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
+| W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Pages come with each milestone from M3b on; the rest is written for R2 |
+| W-114 | R2 | open | Somebody who has only the jar, the guides and the examples changes a setting, makes, overrides and disables entries, connects a mod and finds a mistake |
+| W-115 | R0 | open | Parity gate: every feature and setting of 1.12.2 with its evidence, in `docs/audits/PARITY_GATE.md`, accepted by the owner |
+| W-116 | R0 | open | 1.20.1: blank enchanted books in old loot (BUG-N0-01), with the next fix of that version, if there is one |
+| W-117 | R1 | open | Performance on 1.21.1. The [baseline](performance-baseline.md) is from 1.20.1, alpha 2 |
+
 ## Facts that shape later milestones
 
 - **Claims:** FTB Chunks' `shouldPreventInteraction` answers "allowed" for any entity that is not a `ServerPlayer`. Workers, quarries, builders and vehicles are checked as their owner, through `Access`. Unknown owner means deny.
@@ -77,4 +86,4 @@ IDs are never reused. State: open, active, done, dropped.
 - **Spacing:** Sparse Structures multiplies distances by 1.75 in this pack.
 - **Spells:** Iron's Spells lets any mob cast through `IMagicEntity`. AW must stay loadable without it, so that interface cannot sit on an always-loaded NPC class.
 - **Twilight Forest:** its sky is fixed at 13000, so working hours must use the day counter.
-- **NeoForge 1.21.1** follows the accepted Forge release and gets its own plan then. Recipes, network, capabilities and item data are kept in few classes for that move.
+- **NeoForge 1.21.1** is the target since alpha 9. The facts above come from the 1.20.1 pack; check them again before relying on them.

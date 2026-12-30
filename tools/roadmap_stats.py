@@ -7,7 +7,7 @@ usage: roadmap_stats.py          write
 import collections, csv, datetime, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MILESTONES = "M0 M1 M2 M2b M2c M2d M2e M3a M3b M4 M5 M6a M6b M7 R0 R1 R2 R3 N0".split()
+MILESTONES = "M0 M1 M2 M2b M2c M2d M2e M3a N0 M3b M4 M5 M6a M6b M7 R0 R1 R2 R3".split()
 read = lambda p: (ROOT / p).read_text("utf-8")
 problems = []
 

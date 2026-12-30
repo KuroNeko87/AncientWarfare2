@@ -153,9 +153,12 @@ final class TemplateRun {
 			return;
 		}
 		// No pause until the next tick: thousands of ticks are spent waiting for things to fall and dry.
-		net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.server.MinecraftServer.class, level.getServer(), net.minecraft.Util.getMillis() - 50L, "f_129726_");
+		if (!level.getServer().tickRateManager().isSprinting()) {
+			level.getServer().tickRateManager().requestGameToSprint(1_000_000);
+		}
 		if (next >= all.size()) {
 			System.out.println("AWTEMPLATES DONE");
+			level.getServer().tickRateManager().stopSprinting();
 			all = null;
 			return;
 		}
@@ -194,7 +197,9 @@ final class TemplateRun {
 					stage = 1;
 				}
 				case 1 -> {
-					if (idle()) {
+					// Sand that stands on air sinks, column by column, which may take longer than the building.
+					if (idle() && ++waited >= 40 && (waited >= 1000 || level.getEntities(net.minecraft.world.entity.EntityType.FALLING_BLOCK, e -> true).isEmpty())) {
+						waited = 0;
 						compare(building);
 						people = creatures().size();
 						BuildingPlacer.takeBack(level, WHO);

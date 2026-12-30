@@ -10,13 +10,29 @@ Why this port is the way it is. New entries go at the end and keep their number.
 |---|---|---|---|---|
 | 1 | Start from the Tweaked 1.12.2 fork at `fb348b771` | Its friendlier factions are the point of this version | Upstream (lacks them); the Remastered port (unknown changes, see 2) | Owner |
 | 2 | Do not use the Remastered port as a source | When the work started nobody could say what it had changed. It turned out to come from the original, without any Tweaked change | Copying parts of it | Owner |
-| 3 | 1.20.1 Forge first, 1.21.1 NeoForge later | The pack is on 1.20.1 | Both at once | Owner |
+| 3 | *Replaced by 70.* 1.20.1 Forge first, 1.21.1 NeoForge later | The pack is on 1.20.1 | Both at once | Owner |
 | 4 | Rewrite in modules instead of translating file by file | Most 1.12.2 classes rest on code that no longer exists | Mechanical translation | Port |
 | 5 | Keep the old mod IDs and names | Templates and datapacks refer to them | One namespace for everything | Port |
 | 6 | Register a mod ID only when its module has content | An empty mod claims something that is not there | Five IDs from the start | Port |
 | 7 | One jar without required libraries | Fewer ways to break a pack | GeckoLib or similar | Port |
 | 8 | Never bundle other mods. Reach optional ones without needing them | Licenses, and the mod must start alone | | Owner |
 | 9 | Convert data with scripts that can be run again | Every change can be read and repeated | Editing by hand | Port |
+
+## The move to 1.21.1
+
+| # | Decision | Why | Rejected | By |
+|---|---|---|---|---|
+| 70 | From alpha 9 on, development is on Minecraft 1.21.1 and NeoForge. 1.20.1 stays at alpha 8 and gets fixes only | The owner's new pack is on 1.21.1. Work sites, automation and vehicles would otherwise be written twice | Finishing 1.20.1 first | Owner |
+| 71 | The code of alpha 8 is moved, not started anew | Its rules were checked against 1.12.2 and have 140 tests; only what touches Minecraft had to change | Starting from the 1.12.2 source again | Owner, on advice |
+| 72 | Commands to one's people stay those of 1.12.2. Bannerhost is no part of this | Parity comes first; Bannerhost gets an interface of its own, made separately | Replacing the baton now | Owner |
+| 73 | Which mods stand in for others is decided in the integration step. Until then only what the 1.21.1 pack has is written down, in [pack-1.21.md](pack-1.21.md) | The pack is still changing | New rules now | Owner |
+| 74 | Items keep their data in data components, one for each fact, and only the converter and the tools read the old form | Minecraft offers it, other mods and datapacks can read it, and equal items stack | One component that holds the old NBT | Owner's standard |
+| 75 | Weapons reach exactly as far as in 1.12.2, stated as the attribute `entity_interaction_range`, with and without Better Combat | Better Combat 2 adds to the attribute instead of replacing it, so the half block of 38 is not needed | Keeping the correction | Port |
+| 76 | Undead of factions state what follows from being undead one by one: harmed by healing, healed by harm, no poison, no regeneration, no drowning, more damage from Smite | `MobType` is gone, and Minecraft's entity tag cannot depend on the faction | Making all people of factions undead by tag; a type for each faction | Port |
+| 77 | Our weapons and shields are in `minecraft:swords`, `minecraft:enchantable/durability`, `c:tools/melee_weapon` and `c:tools/shield` | Up to 1.20.1 enchantments followed from the class of the item | Own enchantment rules | Port |
+| 78 | The converters of 1.12.2 data still write the format of 1.20.1, and `convert_datapack_1_21.py` turns that into 1.21.1. `tools/regenerate.py` runs all of it and compares | One tool for our data and for everybody's datapacks, tested on 1,147 files | Changing each converter | Port |
+| 79 | Items of a loot table get their components before their number | 1.21 refuses components for a pile that is larger than the item allows, and two potions of healing became two of nothing | Leaving the order of 1.12.2 | Port |
+| 80 | The owner's prompt for ongoing ports is adopted. Its records map to the files here, see [INDEX.md](INDEX.md); its phases to our milestones, see [MASTER_ROADMAP.md](MASTER_ROADMAP.md) | The same way of working in all his ports | Renaming files and milestones | Owner |
 
 ## Missing content
 
@@ -55,7 +71,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 35 | NPCs fight with Better Combat on the code of Bannerhost (KuroNeko87, GPL-3.0-only, version 0.2.2, commit `91dca00`) | It already solves this for soldiers and is tested there. Both mods then fight alike in one pack | A first version written for this port alone, replaced the same day; Better Combat's own attack code, which works for players only | Owner |
 | 36 | Added to Bannerhost's code here: stance between blows, movement of the whole body, wind-up in step with the animation, swing sounds. Left out: ignoring the short invulnerability after a hit | The additions make an NPC look like a player doing the same swing. Without that pause, a castle full of guards would kill in a moment | Its behaviour unchanged | Port |
 | 37 | Spears are one-handed in Better Combat | Its own spear needs both hands and would switch off the shield that about 20 faction roles, and players, carry with a spear | The standard two-handed spear | Port |
-| 38 | Range with Better Combat: half a block less than the reach in 1.12.2, but never less than its own weapon of that kind | It gives a sword 2.5 where the game gives 3, so lengths stay in proportion | The values of its presets | Port |
+| 38 | *Replaced by 75.* Range with Better Combat: half a block less than the reach in 1.12.2, but never less than its own weapon of that kind | It gives a sword 2.5 where the game gives 3, so lengths stay in proportion | The values of its presets | Port |
 | 39 | Better Combat and playerAnimator are compiled against, from Modrinth's Maven, and never shipped. Unknown versions switch the animations off and say so in the log | The mod must start with any version of them | Shipping them; copying their code | Port |
 | 40 | With Better Combat, NPCs have a slowest pace, a shortest wind-up and a pause after a blocked blow, all settings | Measured with a real client: a player who struck after each blow of a captain blocked 5 of the next 29, because Better Combat holds the shield down after a swing and the shield then needs 5 ticks. With the three values he blocked 13 of 13 | The pace of the weapon as in 1.12.2 (still there without Better Combat); only a slower pace, which was not enough (1 of 19); less damage | Port, after the owner's test |
 | 41 | The guards of the example buildings are there for neutral players too. In old buildings, spawners behave as recorded | The Empire is neutral at first, so the tower looked empty but for its captain | Making the Empire hostile in the example | Port |
