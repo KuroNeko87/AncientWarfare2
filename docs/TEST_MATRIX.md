@@ -37,6 +37,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-46 | The client scripts after that was corrected; the mod is unchanged | Linux | `-Psmoke` three times, `=people`, `=combat` | 89 of 89 three times, 35 of 35, 6 of 6 | `88922de0a` |
 | T-47 | M3b-5 beside Dynamic Trees 1.7.2, Dynamic Trees Plus 1.3.2, Farmer's Delight 1.3.4, Farm & Charm 1.1.32, Serene Seasons 10.1.0.9, Quality Food 2.4.7, Livestock Overhaul 4.0.3, Aquaculture 2.7.22, all at once | Finished jar, dedicated server | `/awtest` | 194 of 195; the one, `blowsKeepTheirPace`, passed three times on its own (BUG-M3B-02). Four of them need the game's own animals and ended at once. Not run: a person, the whole pack | `318e9b5bd`, after alpha 9 |
 | T-48 | M3b-5 and everything before it | Linux | `tools\verify\verify-aw2.ps1` | 10 of 11 passed: 195 of 195 game tests in development and with Better Combat; 89, 35 and 6 client checks. V3-tests 194 of 195: `workCostsEnergy` counted farmland that had dried out again. With that test corrected, the finished jar 195 of 195, then 194 with BUG-M3B-02. Not run: Windows, a person | `318e9b5bd`, after alpha 9 |
+| T-49 | The checkpoint of M3b: everything | Linux; Windows on the owner's computer: open | `tools\verify\verify-aw2.ps1` | Linux: all 11 passed, 197 of 197 game tests in development, with Better Combat and with the finished jar; 89, 35 and 6 client checks | `78d3699d2`, alpha 10 |
 
 ## Automated, 1.20.1
 
