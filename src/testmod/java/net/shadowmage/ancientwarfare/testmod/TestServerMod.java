@@ -89,6 +89,11 @@ public class TestServerMod {
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
 			if (event.phase == TickEvent.Phase.END) {
 				TemplateRun.tick();
+				if (Boolean.getBoolean("awtest.auto") && event.getServer().getTickCount() == 40) { // -Dawtest.auto=true: runs all tests and stops the server
+					for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest"}) {
+						event.getServer().getCommands().performPrefixedCommand(event.getServer().createCommandSourceStack(), command);
+					}
+				}
 			}
 			if (event.phase == TickEvent.Phase.START) {
 				started = System.nanoTime();
@@ -103,6 +108,9 @@ public class TestServerMod {
 				if (tracker != null && tracker.isDone()) {
 					System.out.println("AWTEST DONE: " + tracker.getTotalCount() + " tests, " + tracker.getFailedRequiredCount() + " failed");
 					tracker = null;
+					if (Boolean.getBoolean("awtest.auto")) {
+						event.getServer().halt(false);
+					}
 				}
 			}
 		});

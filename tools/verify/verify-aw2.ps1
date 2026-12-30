@@ -1,0 +1,235 @@
+<#
+  Ancient Warfare 2 verification: one run per milestone checkpoint. Results in verification\<stamp>\summary.md, every log and
+  picture next to it, and the tested jar under release\. Nothing is pushed or published, and no launcher instance is read or changed.
+
+  It fetches the branch from GitHub into a temporary folder and tests that, so nothing has to be applied or committed first.
+
+  Checks
+    V0-jdk     a JDK 17
+    V1-build   gradlew build from a fresh clone
+    V2-tests   all game tests on a development server
+    V2-combat  the same with Better Combat
+    V3-server  the finished jar alone on a real Forge server: starts, no errors, stops
+    V3-tests   the finished jar on that server with all game tests
+    V4-client  scripted client with JEI: benches, building tools, examples, trade, digging, gates, fighting
+    V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
+
+  V3 needs -AcceptMinecraftEula: it writes eula=true for the test server, which accepts https://aka.ms/MinecraftEULA.
+  V4 and V5 open a game window for a few minutes each. The game does not take the mouse, so you can go on working in other
+  windows; only do not close it, and do not type or click into it.
+
+  Usage:
+    powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula
+      [-SkipClient]  without V4 and V5, so that no window opens     [-KeepClone]  leave the temporary folder
+      [-JavaHome <JDK 17>] [-Source <repository>] [-Branch <name>]
+#>
+param(
+  [string] $JavaHome = (Join-Path $PSScriptRoot '..\..\..\jdk-17-dev'),
+  [switch] $AcceptMinecraftEula,
+  [switch] $SkipClient,
+  [switch] $KeepClone,
+  [string] $Source = 'https://github.com/KuroNeko87/AncientWarfare2.git',
+  [string] $Branch = 'port/1.20.1'
+)
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$windows = $env:OS -eq 'Windows_NT'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$began = Get-Date
+$stamp = $began.ToString('yyyyMMdd-HHmmss')
+$out = Join-Path (Join-Path $root 'verification') $stamp
+$cache = Join-Path (Join-Path $root 'verification') 'cache'
+$clone = Join-Path ([IO.Path]::GetTempPath()) "aw2-verify-$stamp"
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+$results = New-Object System.Collections.Generic.List[object]
+$facts = [ordered]@{}
+$script:running = $null
+
+function Write-Log([string] $text, [string] $color = 'Gray') {
+  Write-Host $text -ForegroundColor $color
+  Add-Content -LiteralPath (Join-Path $out 'console.log') -Value $text -Encoding UTF8
+}
+function Add-Result([string] $id, [string] $status, [string] $detail) {
+  $results.Add([pscustomobject]@{ Id = $id; Status = $status; Detail = $detail })
+  $c = 'Green'; if ($status -eq 'FAIL') { $c = 'Red' } elseif ($status -ne 'PASS') { $c = 'Yellow' }
+  Write-Log "[$id] $status - $detail" $c
+}
+function Stop-Tree($p) {
+  if (-not $p -or $p.HasExited) { return }
+  if ($windows) { Start-Process taskkill.exe -ArgumentList "/T /F /PID $($p.Id)" -NoNewWindow -Wait -RedirectStandardOutput (Join-Path $out 'taskkill.txt') -RedirectStandardError (Join-Path $out 'taskkill.err') }
+  else { $p.Kill($true) }
+}
+# Runs a program with its output in a file. Returns the exit code, or -1 if it had to be stopped.
+function Invoke-Logged([string] $exe, [string] $arguments, [string] $folder, [string] $log, [int] $minutes, [string] $stdin = '') {
+  $file = Join-Path $out $log
+  $more = @{}
+  if ($stdin) { $more['RedirectStandardInput'] = $stdin }
+  $p = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $folder -NoNewWindow -PassThru -RedirectStandardOutput $file -RedirectStandardError "$file.err" @more
+  $null = $p.Handle # otherwise Windows PowerShell forgets the exit code
+  $script:running = $p
+  if (-not $p.WaitForExit($minutes * 60000)) { Write-Log "$log : still running after $minutes minutes, stopping it" 'Yellow'; Stop-Tree $p; return -1 }
+  $p.WaitForExit()
+  $script:running = $null
+  return $p.ExitCode
+}
+function Invoke-Gradle([string] $tasks, [string] $log, [int] $minutes) {
+  if ($windows) { return Invoke-Logged 'cmd.exe' "/c gradlew.bat --no-daemon --console=plain $tasks" $clone $log $minutes }
+  return Invoke-Logged 'bash' "gradlew --no-daemon --console=plain $tasks" $clone $log $minutes
+}
+function Read-Log([string] $log) {
+  $file = Join-Path $out $log
+  if (Test-Path -LiteralPath $file) { return @(Get-Content -LiteralPath $file -Encoding UTF8) }
+  return @()
+}
+function Get-Failures([string[]] $lines) {
+  return @($lines | Where-Object { $_ -match '(LogTestReporter\S*: |\) )?(\S+) failed! ' -and $_ -match 'LogTestReporter' } | ForEach-Object { ($_ -replace '^.*LogTestReporter\S*\s*', '').Trim() })
+}
+function Add-Tests([string] $id, [string] $log, [int] $code, [string] $where) {
+  $lines = Read-Log $log
+  $passed = @($lines | Where-Object { $_ -match 'All (\d+) required tests passed' }) | Select-Object -Last 1
+  $failed = Get-Failures $lines
+  if ($code -eq 0 -and $passed) { $null = $passed -match 'All (\d+) required'; Add-Result $id 'PASS' "$($Matches[1]) of $($Matches[1]) game tests $where" }
+  elseif ($failed.Count) { Add-Result $id 'FAIL' "$($failed.Count) game tests failed $where : $($failed -join ' | ')" }
+  else { Add-Result $id 'FAIL' "the tests did not finish (exit code $code, see $log)" }
+}
+function Add-Client([string] $id, [string] $log, [string] $arguments, [string] $what) {
+  $run = Join-Path $clone 'run/client'
+  New-Item -ItemType Directory -Force -Path $run | Out-Null
+  [IO.File]::WriteAllText((Join-Path $run 'options.txt'), "onboardAccessibility:false`npauseOnLostFocus:false`ntutorialStep:none`nguiScale:2`nfullscreen:false`nsoundCategory_master:0.0`n")
+  if (Test-Path -LiteralPath (Join-Path $run 'screenshots')) { Remove-Item -Recurse -Force -LiteralPath (Join-Path $run 'screenshots') }
+  Write-Log "[$id] a game window opens now. Work on in other windows, it does not take the mouse; just do not close it" 'Cyan'
+  $code = Invoke-Gradle "runClient $arguments" $log 20
+  $lines = Read-Log $log
+  $ok = @($lines | Where-Object { $_ -match 'AW SMOKE ok ' }).Count
+  $bad = @($lines | Where-Object { $_ -match 'AW SMOKE FAIL' } | ForEach-Object { ($_ -replace '^.*AW SMOKE FAIL', '').Trim() })
+  $done = @($lines | Where-Object { $_ -match 'AW SMOKE DONE' }).Count
+  if (Test-Path -LiteralPath (Join-Path $run 'screenshots')) { Copy-Item -Recurse -LiteralPath (Join-Path $run 'screenshots') -Destination (Join-Path $out "$id-pictures") }
+  foreach ($sub in 'logs', 'crash-reports') { if (Test-Path -LiteralPath (Join-Path $run $sub)) { Copy-Item -Recurse -Force -LiteralPath (Join-Path $run $sub) -Destination (Join-Path $out "$id-$sub"); Remove-Item -Recurse -Force -LiteralPath (Join-Path $run $sub) } }
+  if ($bad.Count) { Add-Result $id 'FAIL' "$ok checks passed, $($bad.Count) failed ($what): $($bad -join ' | ')" }
+  elseif (-not $done) { Add-Result $id 'FAIL' "the client stopped after $ok checks, before the end (exit code $code, see $log)" }
+  else { Add-Result $id 'PASS' "$ok checks ($what)" }
+}
+function New-Server([string] $name, [string[]] $mods, [string] $forge) {
+  $dir = Join-Path $out $name
+  New-Item -ItemType Directory -Force -Path (Join-Path $dir 'mods') | Out-Null
+  if ($windows) { New-Item -ItemType Junction -Path (Join-Path $dir 'libraries') -Target (Join-Path $forge 'libraries') | Out-Null }
+  else { New-Item -ItemType SymbolicLink -Path (Join-Path $dir 'libraries') -Target (Join-Path $forge 'libraries') | Out-Null }
+  foreach ($m in $mods) { Copy-Item -LiteralPath $m -Destination (Join-Path $dir 'mods') }
+  [IO.File]::WriteAllText((Join-Path $dir 'eula.txt'), "eula=true`n")
+  [IO.File]::WriteAllText((Join-Path $dir 'server.properties'), "server-port=25621`nserver-ip=127.0.0.1`nonline-mode=false`nlevel-type=minecraft\:flat`nlevel-seed=12345`ngenerate-structures=false`nspawn-protection=0`nview-distance=8`nsimulation-distance=8`nmax-tick-time=-1`nsync-chunk-writes=false`n")
+  return $dir
+}
+function Get-LogErrors([string] $file) {
+  if (-not (Test-Path -LiteralPath $file)) { return @("no $file") }
+  # Without internet access to Mojang's or Forge's servers there are harmless complaints from these three.
+  return @(Get-Content -LiteralPath $file -Encoding UTF8 | Where-Object { $_ -match '/(ERROR|FATAL)\]' -and $_ -notmatch 'Yggdrasil|VersionChecker|HangingEntity' })
+}
+
+try {
+  # ---- V0
+  $java = Join-Path $JavaHome $(if ($windows) { 'bin/java.exe' } else { 'bin/java' })
+  $release = Join-Path $JavaHome 'release'
+  $version = if (Test-Path -LiteralPath $release) { (@(Get-Content -LiteralPath $release) -match '^JAVA_VERSION=') -replace '[^0-9._]', '' | Select-Object -First 1 } else { '' }
+  if ("$version" -notmatch '^_?17\.') { Add-Result 'V0-jdk' 'FAIL' "no JDK 17 at $JavaHome (use -JavaHome)"; throw 'stopped' }
+  $JavaHome = (Resolve-Path -LiteralPath $JavaHome).Path; $java = (Resolve-Path -LiteralPath $java).Path
+  $env:JAVA_HOME = $JavaHome
+  Add-Result 'V0-jdk' 'PASS' "JDK $("$version".TrimStart('_'))"
+  if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Add-Result 'V1-build' 'FAIL' 'git is not on PATH'; throw 'stopped' }
+
+  # ---- V1
+  Write-Log "fetching $Branch (about 200 MB)"
+  $code = Invoke-Logged 'git' "-c core.longpaths=true clone --quiet --depth 1 --single-branch --branch $Branch `"$Source`" `"$clone`"" $out 'V1-clone.log' 30
+  if ($code -ne 0) { Add-Result 'V1-build' 'FAIL' 'the branch could not be fetched (V1-clone.log.err)'; throw 'stopped' }
+  $facts['Commit'] = "$(& git -C $clone log -1 --format='%h %s')"
+  $facts['Branch'] = $Branch
+  Write-Log "testing $($facts['Commit'])"
+  $code = Invoke-Gradle 'build gametestJar' 'V1-build.log' 40
+  $jar = @(Get-ChildItem -Path (Join-Path $clone 'build/libs') -Filter '*.jar' -ErrorAction SilentlyContinue) | Select-Object -First 1
+  $testJar = @(Get-ChildItem -Path (Join-Path $clone 'build/testlibs') -Filter '*.jar' -ErrorAction SilentlyContinue) | Select-Object -First 1
+  if ($code -ne 0 -or -not $jar -or -not $testJar) { Add-Result 'V1-build' 'FAIL' "the build failed (exit code $code, V1-build.log)"; throw 'stopped' }
+  New-Item -ItemType Directory -Force -Path (Join-Path $out 'release') | Out-Null
+  Copy-Item -LiteralPath $jar.FullName -Destination (Join-Path $out 'release')
+  $facts['Jar'] = "release/$($jar.Name)"
+  $facts['SHA-256'] = (Get-FileHash -LiteralPath $jar.FullName -Algorithm SHA256).Hash.ToLower()
+  Add-Result 'V1-build' 'PASS' "$($jar.Name), $([math]::Round($jar.Length / 1MB, 1)) MB"
+
+  # ---- V2
+  Add-Tests 'V2-tests' 'V2-tests.log' (Invoke-Gradle 'runGameTestServer' 'V2-tests.log' 20) 'on a development server'
+  Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
+
+  # ---- V3
+  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
+  else {
+    $forgeVersion = "1.20.1-$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^forge_version=') -replace '^forge_version=', '')".Trim()
+    $forge = Join-Path $cache "forge-$forgeVersion"
+    $list = "libraries/net/minecraftforge/forge/$forgeVersion/$(if ($windows) { 'win_args.txt' } else { 'unix_args.txt' })"
+    $free = $true
+    try { $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 25621); $l.Start(); $l.Stop() } catch { $free = $false }
+    if (-not (Test-Path -LiteralPath (Join-Path $forge $list))) {
+      Write-Log "installing the Forge $forgeVersion server (once)"
+      New-Item -ItemType Directory -Force -Path $forge | Out-Null
+      $installer = Join-Path $forge 'installer.jar'
+      try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -UseBasicParsing -Uri "https://maven.minecraftforge.net/net/minecraftforge/forge/$forgeVersion/forge-$forgeVersion-installer.jar" -OutFile $installer
+        $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-forge-install.log' 15
+      } catch { Write-Log "$_" 'Red' }
+    }
+    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'FAIL' 'the Forge server could not be installed (V3-forge-install.log)' } }
+    else {
+      $dir = New-Server 'V3-server' @($jar.FullName) $forge
+      [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
+      $code = Invoke-Logged $java "-Xmx3G @$list nogui" $dir 'V3-server.log' 10 (Join-Path $dir 'commands.txt')
+      $log = Join-Path $dir 'logs/latest.log'
+      $errors = Get-LogErrors $log
+      $up = (Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet)
+      if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server/logs)" }
+      elseif ($errors.Count) { Add-Result 'V3-server' 'FAIL' "started, but with $($errors.Count) errors: $(($errors | Select-Object -First 3) -join ' | ')" }
+      else { Add-Result 'V3-server' 'PASS' "started on Forge $forgeVersion without errors" }
+
+      $dir = New-Server 'V3-tests' @($jar.FullName, $testJar.FullName) $forge
+      $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true @$list nogui" $dir 'V3-tests.log' 15
+      $lines = Read-Log 'V3-tests.log'
+      $line = @($lines | Where-Object { $_ -match 'AWTEST DONE: (\d+) tests, (\d+) failed' }) | Select-Object -Last 1
+      if (-not $line) { Add-Result 'V3-tests' 'FAIL' "the tests did not finish (exit code $code, V3-tests.log)" }
+      else {
+        $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'; $all = [int] $Matches[1]; $lost = [int] $Matches[2]
+        if ($lost -eq 0 -and $all -gt 0) { Add-Result 'V3-tests' 'PASS' "$all of $all game tests with the finished jar" }
+        else { Add-Result 'V3-tests' 'FAIL' "$lost of $all failed: $((Get-Failures $lines) -join ' | ')" }
+      }
+    }
+  }
+
+  # ---- V4, V5
+  if ($SkipClient) { foreach ($id in 'V4-client', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
+  else {
+    Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour'
+    Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat'
+  }
+} catch {
+  if ("$_" -ne 'stopped') { Add-Result 'script' 'FAIL' "$_ ($($_.InvocationInfo.ScriptLineNumber))" }
+} finally {
+  Stop-Tree $script:running
+  foreach ($s in 'V3-server', 'V3-tests') { # only the link; what it points to stays
+    $link = Join-Path (Join-Path $out $s) 'libraries'
+    if (Test-Path -LiteralPath $link) { (Get-Item -LiteralPath $link -Force).Delete() }
+  }
+  if ((Test-Path -LiteralPath $clone) -and -not $KeepClone) {
+    try { Remove-Item -Recurse -Force -LiteralPath $clone } catch { Write-Log "the temporary folder could not be removed: $clone" 'Yellow' }
+  }
+  $failed = @($results | Where-Object { $_.Status -eq 'FAIL' }).Count
+  $skipped = @($results | Where-Object { $_.Status -eq 'SKIP' }).Count
+  $verdict = if ($failed) { "$failed FAILED" } elseif ($skipped) { "passed, $skipped skipped" } else { 'ALL PASSED' }
+  $md = New-Object System.Collections.Generic.List[string]
+  $md.Add('# Ancient Warfare 2 verification'); $md.Add(''); $md.Add("**$verdict** on $($began.ToString('yyyy-MM-dd HH:mm')), $([math]::Round(((Get-Date) - $began).TotalMinutes)) minutes"); $md.Add('')
+  $md.Add('| | |'); $md.Add('|---|---|')
+  foreach ($k in $facts.Keys) { $md.Add("| $k | $($facts[$k]) |") }
+  $md.Add(''); $md.Add('| Check | Result | Detail |'); $md.Add('|---|---|---|')
+  foreach ($r in $results) { $md.Add("| $($r.Id) | $($r.Status) | $($r.Detail -replace '\|', '/') |") }
+  [IO.File]::WriteAllText((Join-Path $out 'summary.md'), ($md -join "`n") + "`n")
+  Write-Log ''
+  Write-Log "$verdict - $(Join-Path $out 'summary.md')" $(if ($failed) { 'Red' } else { 'Green' })
+  if ($facts['Jar']) { Write-Log "jar to play with: $(Join-Path $out $facts['Jar'])" }
+}
+exit $(if ($failed) { 1 } else { 0 })

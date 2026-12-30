@@ -56,10 +56,17 @@ public class ClientSmoke {
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
-		if (!ENABLED || event.phase != TickEvent.Phase.END) {
+		if (!ENABLED) {
 			return;
 		}
 		Minecraft mc = Minecraft.getInstance();
+		mc.setWindowActive(false); // or the game would catch the mouse of whoever works on this computer meanwhile
+		if (mc.mouseHandler.isMouseGrabbed()) {
+			mc.mouseHandler.releaseMouse();
+		}
+		if (event.phase != TickEvent.Phase.END) {
+			return;
+		}
 		if (!started && mc.screen instanceof TitleScreen) {
 			started = true;
 			mc.options.pauseOnLostFocus = false;
