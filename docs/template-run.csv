@@ -5,19 +5,19 @@ awnation_coven/coven_portal_hell_shrine,"77,55,77",true,71872,0,complete,complet
 awnation_coven/coven_pumpkin_crypt,"23,30,23",false,6150,0,complete,complete,
 awnation_coven/coven_pumpkin_spawner,"16,23,16",false,1869,0,complete,complete,
 awnation_coven/coven_small_tower,"22,39,22",false,4861,1,complete,complete,
-awnation_coven/coven_warlocks_great_tower,"25,88,25",false,10959,25,complete,complete,
-awnation_coven/coven_wickerman_birchwoods,"13,23,20",false,1662,12,complete,complete,
-awnation_coven/coven_wickerman_oak_woods,"26,30,28",false,5437,23,complete,complete,
+awnation_coven/coven_warlocks_great_tower,"25,88,25",false,10959,19,complete,complete,
+awnation_coven/coven_wickerman_birchwoods,"13,23,20",false,1662,9,complete,complete,
+awnation_coven/coven_wickerman_oak_woods,"26,30,28",false,5437,18,complete,complete,
 awnation_coven/coven_wickerman_plains,"13,17,20",false,1739,12,complete,complete,
 awnation_coven/coven_witch_house1,"15,29,15",false,2361,2,complete,complete,
-awnation_coven/coven_witch_house2,"26,54,23",false,9918,41,complete,complete,
+awnation_coven/coven_witch_house2,"26,54,23",false,9918,24,complete,complete,
 awnation_coven/coven_witch_house3,"21,45,24",false,3780,2,complete,complete,
-awnation_coven/coven_witch_house_jungle,"31,36,33",false,10349,27,complete,complete,
+awnation_coven/coven_witch_house_jungle,"31,36,33",false,10349,28,complete,complete,
 awnation_coven/coven_witch_house_small_pumpkin,"15,25,15",false,2760,0,complete,complete,
-awnation_coven/coven_witch_house_wart_farm,"38,85,23",false,14357,40,complete,complete,
+awnation_coven/coven_witch_house_wart_farm,"38,85,23",false,14357,51,complete,complete,
 awnation_coven/coven_witch_ring,"91,191,90",true,22695,4,complete,complete,
 awnation_coven/coven_witchbane_burning_oak,"20,25,24",false,3507,0,complete,complete,
-awnation_dwarf/dwarf_abandoned_guard_tower,"29,100,30",false,30260,21,complete,complete,
+awnation_dwarf/dwarf_abandoned_guard_tower,"29,100,30",false,30260,29,complete,complete,
 awnation_dwarf/dwarf_anti_dragon_tower,"32,46,31",false,10874,0,complete,complete,
 awnation_dwarf/dwarf_ballistae_tower,"13,50,13",false,3497,1,complete,complete,
 awnation_dwarf/dwarf_barracks,"21,24,19",false,3855,0,complete,complete,
@@ -97,7 +97,7 @@ awnation_empire/empire_village_and_lords_castle,"100,51,65",true,91470,3,complet
 awnation_empire/empire_village_and_marquis_castle,"100,51,65",true,92913,4,complete,complete,
 awnation_empire/empire_village_with_bishops_church,"58,52,74",false,61124,10,complete,complete,
 awnation_empire/empire_village_with_mill,"57,45,72",false,57433,9,complete,complete,
-awnation_empire/empire_village_with_prison,"85,53,93",true,109729,31,complete,complete,
+awnation_empire/empire_village_with_prison,"85,53,93",true,109729,31,complete,partly,"not as before: 1 inside, 0 beside, first: air became infested_stone_bricks at 3, -55, -73;"
 awnation_empire/empire_village_with_tower_toll,"84,53,93",true,110255,5,complete,complete,
 awnation_empire/empire_village_with_watchtower,"68,36,65",false,56415,2,complete,complete,
 awnation_empire/empire_watch_tower,"11,24,13",false,951,0,complete,complete,
@@ -105,7 +105,7 @@ awnation_empire/empire_well,"10,23,10",false,1274,0,complete,complete,
 awnation_empire_coastal/empire_coast_watch_tower,"9,36,10",false,1085,0,complete,complete,
 awnation_empire_coastal/empire_coastal_wizards_tower,"23,81,23",false,13814,0,complete,complete,
 awnation_empire_coastal/empire_colony_city,"122,64,67",true,112089,32,complete,complete,
-awnation_empire_coastal/empire_colony_city_large,"108,49,105",true,189733,62,complete,complete,
+awnation_empire_coastal/empire_colony_city_large,"108,49,105",true,189733,59,nearly,complete,"1 blocks are not there, first: stone_bricks became infested_stone_bricks at 39, 5, 88;"
 awnation_empire_coastal/empire_lighthouse,"10,48,15",false,3455,0,complete,complete,
 awnation_empire_coastal/empire_small_colony,"41,36,63",false,21618,3,complete,complete,
 awnation_empire_coastal/empire_trading_colony,"56,37,71",false,38569,7,complete,complete,
@@ -268,7 +268,7 @@ awnation_norska_coastal/norska_raiding_ship,"27,36,58",false,9352,0,complete,com
 awnation_reiksgard/reiksgard_small_bastion_fort,"132,46,132",true,139636,54,complete,complete,
 awnation_sarkonid/sarkonid_assassin_stronghold,"69,72,81",true,46495,12,complete,complete,
 awnation_sarkonid/sarkonid_brewery_bumgurn,"24,36,23",false,4606,0,complete,complete,
-awnation_sarkonid/sarkonid_farm_aloe_vera_rustic,"26,22,26",false,4366,27,complete,complete,
+awnation_sarkonid/sarkonid_farm_aloe_vera_rustic,"26,22,26",false,4366,34,complete,complete,
 awnation_sarkonid/sarkonid_farm_chicken,"22,17,13",false,1932,0,complete,complete,
 awnation_sarkonid/sarkonid_farm_cocoa_oasis,"22,27,35",false,4821,0,complete,complete,
 awnation_sarkonid/sarkonid_farm_cow,"21,19,16",false,2298,0,complete,complete,
@@ -352,7 +352,7 @@ awpowers_ishtari/ishtari_tomb_small_urns,"11,20,29",false,2143,3,complete,comple
 awpowers_malice/malice_barons_castle,"75,64,79",true,163805,3,complete,complete,
 awpowers_malice/malice_beach_serpent_temple,"52,71,52",false,58613,12,complete,complete,
 awpowers_malice/malice_demon_worshipper_temple,"25,49,44",false,17959,6,complete,complete,
-awpowers_malice/malice_evil_swamp_castle,"55,76,48",false,59682,25,nearly,complete,"226 blocks are not there, first: vine became air at 31, 15, 1;"
+awpowers_malice/malice_evil_swamp_castle,"55,76,48",false,59682,25,complete,complete,
 awpowers_malice/malice_fane_of_evil,"19,33,16",false,2932,0,complete,complete,
 awpowers_malice/malice_great_crypts,"76,107,82",true,383587,92,complete,complete,
 awpowers_malice/malice_great_temple_of_malice,"59,46,59",false,53698,1,complete,complete,
@@ -365,7 +365,7 @@ awpowers_malice/malice_tower,"24,41,26",false,6263,10,complete,complete,
 awpowers_malice/malice_travelling_knight_pavilion,"24,25,24",false,3886,0,complete,complete,
 awpowers_undead/barrow_mound_plains,"44,51,21",false,8001,18,complete,complete,
 awpowers_undead/cursed_dragon_skeleton,"42,20,15",false,4157,0,complete,complete,
-awpowers_undead/snow_barrow_lair,"44,114,21",false,8703,40,complete,complete,
+awpowers_undead/snow_barrow_lair,"44,114,21",false,8703,42,complete,complete,
 awpowers_undead/undead_church_of_the_liche,"25,41,38",false,10578,6,complete,complete,
 awpowers_undead/undead_gogbone_knight_graveyard,"20,14,20",false,2260,0,complete,complete,
 awpowers_undead/undead_gogbone_knight_tower,"16,42,16",false,5114,0,complete,complete,
@@ -389,7 +389,7 @@ awpowers_wizardly/wizardly_groundkeeper,"33,34,47",false,20421,8,complete,comple
 awtribal_barbarian/barbarian_broch1,"35,35,33",false,11416,0,complete,complete,
 awtribal_barbarian/barbarian_broch2,"23,33,27",false,6710,0,complete,complete,
 awtribal_barbarian/barbarian_broch3,"23,24,26",false,4269,0,complete,complete,
-awtribal_barbarian/barbarian_capital,"99,50,75",true,168556,2,nearly,complete,"38 blocks are not there, first: wall_torch became air at 91, 23, 34;"
+awtribal_barbarian/barbarian_capital,"99,50,75",true,168556,52,nearly,complete,"52 blocks are not there, first: wall_torch became air at 91, 23, 34;"
 awtribal_barbarian/barbarian_circle_elder_thing,"34,20,33",false,6637,0,complete,complete,
 awtribal_barbarian/barbarian_citadel,"47,45,47",false,38558,4,complete,complete,
 awtribal_barbarian/barbarian_hillfort1,"70,35,70",false,57566,0,complete,complete,
@@ -451,22 +451,22 @@ awtribal_gnome/gnome_warren_plains,"18,20,17",false,3259,0,complete,complete,
 awtribal_gremlin/nogg_village_gremlin_infested,"42,26,44",false,13708,4,complete,complete,
 awtribal_hobbit/hobbit_lone_farm,"41,27,40",false,8556,0,complete,complete,
 awtribal_kong/kong_great_temple,"36,40,35",false,13901,0,complete,complete,
-awtribal_kong/kong_infested_ruined_jungle_castle,"47,91,63",true,87495,1,nearly,complete,"18 blocks are not there, first: vine became air at 16, 16, 28;"
+awtribal_kong/kong_infested_ruined_jungle_castle,"47,91,63",true,87495,1,nearly,complete,"17 blocks are not there, first: vine became air at 16, 16, 28;"
 awtribal_kong/kong_jungle_temple_large,"57,43,74",false,39038,0,nearly,complete,"1 blocks are not there, first: vine became air at 22, 22, 71;"
 awtribal_kong/kong_jungle_temple_small,"25,24,17",false,3187,0,complete,complete,
 awtribal_kong/kong_jungle_wizards_tower,"26,64,39",false,11937,4,complete,complete,
-awtribal_kong/kong_metal_worker,"23,46,19",false,3983,1,partly,complete,"110 blocks are not there, first: vine became air at 7, 4, 5;"
-awtribal_kong/kong_pantry,"24,22,22",false,3776,0,nearly,complete,"25 blocks are not there, first: vine became air at 18, 4, 2;"
-awtribal_kong/kong_sacred_tree_village1,"62,104,54",true,76415,0,partly,complete,"6223 blocks are not there, first: vine became air at 30, 15, 4;"
-awtribal_kong/kong_sacred_tree_village2,"51,67,40",false,32985,0,partly,complete,"1723 blocks are not there, first: vine became air at 7, 8, 0;"
+awtribal_kong/kong_metal_worker,"23,46,19",false,3983,1,complete,complete,
+awtribal_kong/kong_pantry,"24,22,22",false,3776,0,complete,complete,
+awtribal_kong/kong_sacred_tree_village1,"62,104,54",true,76415,0,nearly,complete,"87 blocks are not there, first: vine became air at 5, 15, 47;"
+awtribal_kong/kong_sacred_tree_village2,"51,67,40",false,32985,0,nearly,complete,"4 blocks are not there, first: vine became air at 34, 27, 12;"
 awtribal_kong/kong_shamans_lodge,"17,21,15",false,1934,0,complete,complete,
 awtribal_kong/kong_skull_temple,"90,84,73",true,163800,0,complete,complete,
-awtribal_kong/kong_thatched_treehouse_village,"47,43,35",false,20251,12,complete,complete,
-awtribal_kong/kong_trader,"14,28,16",false,1757,0,nearly,complete,"16 blocks are not there, first: vine became air at 7, 4, 7;"
-awtribal_kong/kong_treehouse1,"15,27,14",false,1655,0,partly,complete,"28 blocks are not there, first: vine became air at 6, 4, 5;"
-awtribal_kong/kong_treehouse10,"15,27,14",false,1671,0,partly,complete,"26 blocks are not there, first: vine became air at 6, 4, 5;"
+awtribal_kong/kong_thatched_treehouse_village,"47,43,35",false,20251,16,complete,complete,
+awtribal_kong/kong_trader,"14,28,16",false,1757,0,complete,complete,
+awtribal_kong/kong_treehouse1,"15,27,14",false,1655,0,complete,complete,
+awtribal_kong/kong_treehouse10,"15,27,14",false,1671,0,complete,complete,
 awtribal_kong/kong_treehouse2,"18,35,19",false,3365,0,complete,complete,
-awtribal_kong/kong_treehouse3,"26,24,20",false,3924,0,partly,complete,"75 blocks are not there, first: vine became air at 18, 4, 4;"
+awtribal_kong/kong_treehouse3,"26,24,20",false,3924,0,complete,complete,
 awtribal_kong/kong_treehouse4,"23,31,23",false,5136,0,complete,complete,
 awtribal_kong/kong_treehouse5,"18,34,17",false,3347,0,complete,complete,
 awtribal_kong/kong_treehouse6,"30,34,18",false,5079,0,complete,complete,
@@ -519,7 +519,7 @@ awtribal_orc_forest/orc_village_tower_roofed_forest,"31,75,39",false,11659,0,com
 awtribal_orc_forest/orc_watchtower_roofed_forest,"14,22,11",false,1064,0,complete,complete,
 awtribal_orc_ruined/orc_abandoned_open_cast_mine_huge,"63,89,63",true,191360,86,nearly,complete,"40 blocks are not there, first: water became air at 39, 16, 6;"
 awtribal_orc_ruined/orc_balrog_temple_huge,"53,77,51",false,76216,25,complete,complete,
-awtribal_orc_ruined/orc_fortress_mesa,"23,31,24",false,5328,11,complete,complete,
+awtribal_orc_ruined/orc_fortress_mesa,"23,31,24",false,5328,14,complete,complete,
 awtribal_orc_ruined/orc_raiders_generic,"7,44,7",false,276,0,complete,complete,
 awtribal_orc_ruined/orc_ruin_and_warren_small_generic,"14,29,30",false,4333,2,complete,complete,
 awtribal_orc_ruined/orc_ruin_circle_medium_generic,"29,23,29",false,5991,1,complete,complete,
@@ -680,7 +680,7 @@ empire/empire_town_gen_melon_field,"13,22,18",false,869,0,complete,complete,
 empire/empire_town_gen_mill_new_fangled,"19,49,19",false,2761,1,complete,complete,
 empire/empire_town_gen_mill_traditional,"27,43,25",false,3997,0,complete,complete,
 empire/empire_town_gen_mine,"21,54,33",false,22729,0,complete,complete,
-empire/empire_town_gen_mixed_field_large,"29,26,25",false,2353,24,complete,complete,
+empire/empire_town_gen_mixed_field_large,"29,26,25",false,2353,0,complete,complete,
 empire/empire_town_gen_mixed_field_medium,"17,31,13",false,562,0,complete,complete,
 empire/empire_town_gen_mixed_field_small,"13,31,11",false,500,0,complete,complete,
 empire/empire_town_gen_pig_pen,"5,4,15",false,201,0,complete,complete,
@@ -741,16 +741,16 @@ generic/waystones_shrine_desert_city,"17,20,19",false,2955,0,complete,complete,
 generic/waystones_shrine_desert_town,"9,15,9",false,776,0,complete,complete,
 mod_dungeon_mobs_lairs/dmobscockroacher_umbar_hulk_nest,"15,44,16",false,4214,0,complete,complete,
 mod_dungeon_mobs_lairs/dmobscollapsed_tower_and_dungeon,"47,55,44",false,68285,24,complete,complete,
-mod_dungeon_mobs_lairs/dmobsilithid_jungle_spire,"21,73,21",false,5975,0,partly,complete,"262 blocks are not there, first: vine became air at 16, 7, 10;"
+mod_dungeon_mobs_lairs/dmobsilithid_jungle_spire,"21,73,21",false,5975,0,nearly,complete,"1 blocks are not there, first: vine became air at 15, 42, 9;"
 mod_electroblobs_towers/ars_magica_old_tower_mob_spawner,"18,70,18",false,3353,51,complete,complete,
 mod_electroblobs_towers/ebevil_wizards_tower_nagas,"37,97,43",false,41961,1,complete,complete,
 mod_electroblobs_towers/elbars_magica_loot_tower_new,"19,29,16",false,3500,1,complete,complete,
-mod_electroblobs_towers/elbearth_mage_good_wizard_mansion,"32,64,23",false,11902,8,complete,complete,
+mod_electroblobs_towers/elbearth_mage_good_wizard_mansion,"32,64,23",false,11902,7,nearly,partly,"1 blocks are not there, first: stone_bricks became infested_stone_bricks at 4, 13, 12; not as before: 1 inside, 0 beside, first: air became infested_stone_bricks at -11, -46, -10;"
 mod_electroblobs_towers/elbevil_wizards_tower_floating,"32,143,31",false,7601,49,complete,complete,
 mod_electroblobs_towers/elbgood_wizard_floating_tower_plains,"17,63,18",false,6055,1,complete,complete,
 mod_electroblobs_towers/elbgood_wizard_spire_plains,"52,79,23",false,15511,10,complete,complete,
 mod_electroblobs_towers/elbice_mage_spire_cold_norska,"26,103,30",false,14733,1,complete,complete,
-mod_electroblobs_towers/elbmalice_library_of_evil,"49,87,71",true,41494,13,nearly,complete,"9 blocks are not there, first: vine became air at 18, 46, 45;"
+mod_electroblobs_towers/elbmalice_library_of_evil,"49,87,71",true,41494,13,nearly,complete,"6 blocks are not there, first: vine became air at 18, 46, 45;"
 mod_electroblobs_towers/elbmalice_wizards_tower,"54,134,37",true,29977,6,complete,complete,
 mod_electroblobs_towers/elbminossian_wizard_tower,"23,42,23",false,4720,0,complete,complete,
 mod_electroblobs_towers/elbminossian_wizard_tower_medium,"21,40,21",false,5653,0,complete,complete,
@@ -775,36 +775,36 @@ mod_grimoire_of_gaia_goblins/goggoblin_town_large2_feral,"43,18,36",false,10906,
 mod_grimoire_of_gaia_goblins/goggoblin_village_large_feral,"32,18,25",false,5564,0,complete,complete,
 mod_grimoire_of_gaia_goblins/goggoblin_village_medium_feral,"25,18,25",false,4253,0,complete,complete,
 mod_grimoire_of_gaia_goblins/goggoblin_village_small_feral,"18,17,16",false,1808,0,complete,complete,
-mod_grimoire_of_gaia_lairs/gogabandoned_wizards_tower_floating,"34,169,36",false,13845,0,nearly,complete,"52 blocks are not there, first: vine became air at 21, 123, 12;"
+mod_grimoire_of_gaia_lairs/gogabandoned_wizards_tower_floating,"34,169,36",false,13845,0,complete,complete,
 mod_grimoire_of_gaia_lairs/gogbeach_temple_mermaids,"15,41,15",false,4132,1,complete,complete,
-mod_grimoire_of_gaia_lairs/gogevil_lair_plains_oak,"54,114,53",true,50585,2,nearly,complete,"2 blocks are not there, first: vine became air at 31, 56, 16;"
-mod_grimoire_of_gaia_lairs/gogfairy_circle,"43,37,47",false,45593,168,complete,complete,
+mod_grimoire_of_gaia_lairs/gogevil_lair_plains_oak,"54,114,53",true,50585,2,complete,complete,
+mod_grimoire_of_gaia_lairs/gogfairy_circle,"43,37,47",false,45593,153,complete,complete,
 mod_grimoire_of_gaia_lairs/gogflesh_lich_lair,"38,62,60",false,54519,2,complete,complete,
-mod_grimoire_of_gaia_lairs/goggiant_mushroom_vindicators,"25,28,25",false,10080,40,complete,complete,
-mod_grimoire_of_gaia_lairs/goggoblin_nest_birch_woods,"16,21,16",false,2399,4,complete,complete,
-mod_grimoire_of_gaia_lairs/goggryphon_nest,"38,52,42",false,12796,2,partly,complete,"143 blocks are not there, first: vine became air at 7, 5, 20;"
+mod_grimoire_of_gaia_lairs/goggiant_mushroom_vindicators,"25,28,25",false,10080,39,complete,complete,
+mod_grimoire_of_gaia_lairs/goggoblin_nest_birch_woods,"16,21,16",false,2399,0,complete,complete,
+mod_grimoire_of_gaia_lairs/goggryphon_nest,"38,52,42",false,12796,2,nearly,complete,"1 blocks are not there, first: vine became air at 22, 29, 21;"
 mod_grimoire_of_gaia_lairs/goglighthouse_abandoned_sharko,"18,70,17",false,8790,7,complete,complete,
 mod_grimoire_of_gaia_lairs/gogmine_abandoned_brigand_and_orcs,"47,107,37",false,65085,11,complete,complete,
 mod_grimoire_of_gaia_lairs/gogminotaur_beach_temple,"15,22,15",false,1407,0,complete,complete,
 mod_grimoire_of_gaia_lairs/gogminotaur_lair,"42,27,42",false,15224,26,complete,complete,
 mod_grimoire_of_gaia_lairs/gogselkie_beach_temple,"13,25,14",false,1868,0,complete,complete,
-mod_grimoire_of_gaia_lairs/gogspriggan_tree,"27,22,25",false,5375,6,complete,complete,
+mod_grimoire_of_gaia_lairs/gogspriggan_tree,"27,22,25",false,5375,3,complete,complete,
 mod_grimoire_of_gaia_lairs/gogszygany_vampire_camp,"37,36,27",false,7326,0,complete,complete,
 mod_grimoire_of_gaia_lairs/gogtomb_of_dikkus_vampire_lair,"21,27,22",false,4022,1,complete,complete,
 mod_grimoire_of_gaia_lairs/gogvampire_tower_small,"53,75,33",false,18621,3,complete,complete,
 mod_grimoire_of_gaia_lairs/gogwitch_spire_beach_house,"30,88,16",false,6696,1,complete,complete,
 mod_grimoire_of_gaia_lairs/gogwitch_spire_birchwoods,"29,99,57",false,27349,7,complete,complete,
 mod_grimoire_of_gaia_lairs/gogwitch_spire_oak_woods,"37,102,31",false,13533,0,complete,complete,
-mod_grimoire_of_gaia_lairs/gogwitch_spire_plains,"34,92,43",false,23650,33,complete,complete,
+mod_grimoire_of_gaia_lairs/gogwitch_spire_plains,"34,92,43",false,23650,42,complete,complete,
 mod_grimoire_of_gaia_lairs/gogwitch_spire_savanna,"43,95,43",false,26170,13,complete,complete,
 mod_grimoire_of_gaia_lairs/gogwitch_spire_spruce_woods,"31,98,38",false,15284,5,complete,complete,
-mod_grimoire_of_gaia_lairs/gogwitch_spire_swamp,"34,88,43",false,23875,34,complete,complete,
+mod_grimoire_of_gaia_lairs/gogwitch_spire_swamp,"34,88,43",false,23875,38,complete,complete,
 mod_grimoire_of_gaia_lairs/gogyeti_spire_cave,"13,78,12",false,3379,0,complete,complete,
 mod_grimoire_of_gaia_orcs/gogorc_siege_camp,"41,17,46",false,12211,0,complete,complete,
 mod_grimoire_of_gaia_orcs/gogorc_tower,"11,34,11",false,1585,0,complete,complete,
 mod_grimoire_of_gaia_orcs/gogorc_war_camp,"69,24,63",false,45115,1,complete,complete,
-mod_ice_fire_lairs/ice_and_fire_barbarian_dragon_worshippers,"90,91,75",true,192700,1,complete,partly,"not as before: 343 inside, 0 beside, first: air became lava[level=6] at -4, -60, -14;"
-mod_ice_fire_lairs/ice_and_fire_brigand_cyclops_wizard_circle,"31,19,33",false,9395,0,complete,partly,"not as before: 150 inside, 0 beside, first: air became lava[level=6] at -5, -60, -12;"
+mod_ice_fire_lairs/ice_and_fire_barbarian_dragon_worshippers,"90,91,75",true,192700,1,complete,complete,
+mod_ice_fire_lairs/ice_and_fire_brigand_cyclops_wizard_circle,"31,19,33",false,9395,0,complete,complete,
 mod_ice_fire_lairs/ice_and_fire_cyclops_shattered_dome,"58,37,59",false,29691,0,complete,complete,
 mod_ice_fire_lairs/ice_and_fire_desert_fire_dragon_ruin,"125,92,132",true,381599,12,nearly,complete,"2 blocks are not there, first: sand became air at 23, 19, 5;"
 mod_ice_fire_lairs/ice_and_fire_dragon_mound_desert_fire_dragon,"43,48,42",false,36698,28,complete,complete,
@@ -830,7 +830,7 @@ mod_ice_fire_lairs/ice_and_fire_troll_cave_plains_oak,"40,63,46",false,27050,0,c
 mod_ice_fire_lairs/ice_and_fire_undead_mausoleum,"39,63,34",false,32019,18,complete,complete,
 mod_ice_fire_lairs/ice_and_fire_undead_scuttler_tower,"24,26,23",false,3188,0,complete,complete,
 mod_ice_fire_lairs/ice_and_fire_volcano_large_fire_dragon,"103,94,104",true,498689,10,complete,partly,"not as before: 137 inside, 20 beside, first: air became lava[level=6] at 49, -60, -98;"
-mod_ice_fire_lairs/ice_and_fire_volcano_medium_fire_dragon,"71,79,83",true,223009,26,nearly,complete,"1 blocks are not there, first: gravel became air at 68, 4, 74;"
+mod_ice_fire_lairs/ice_and_fire_volcano_medium_fire_dragon,"71,79,83",true,223009,25,nearly,partly,"1 blocks are not there, first: gravel became air at 68, 4, 74; 1 creatures or items left: [item];"
 mod_ice_fire_lairs/ice_and_fire_volcano_small_fire_dragon,"42,57,43",false,42854,9,complete,complete,
 mod_mowzies_mobs_boss_lairs/mozfrostmaw_cave,"32,19,28",false,5063,2,complete,complete,
 mod_mowzies_mobs_boss_lairs/mozmobs_frostmaw_tower,"51,65,53",false,46921,3,complete,complete,
@@ -857,18 +857,18 @@ monster_dungeons_and_lairs/sea_gods_temple,"21,23,20",false,3942,0,complete,comp
 monster_natural_lairs/creature_of_the_black_lagoon,"18,25,18",false,3805,0,complete,complete,
 monster_natural_lairs/forest_evoker_lair,"40,17,47",false,19198,17,complete,complete,
 monster_natural_lairs/frog_pond,"18,28,18",false,3514,0,complete,complete,
-monster_natural_lairs/giant_mushroom_brown_lair,"33,34,33",false,12100,43,complete,complete,
-monster_natural_lairs/giant_mushroom_lair_swamp,"34,36,34",false,15676,113,complete,complete,
-monster_natural_lairs/giant_mushroom_lair_swamp_swamp_witch,"34,36,34",false,15678,82,complete,complete,
-monster_natural_lairs/giant_mushroom_vindicators,"25,28,25",false,9935,45,complete,complete,
+monster_natural_lairs/giant_mushroom_brown_lair,"33,34,33",false,12100,42,complete,complete,
+monster_natural_lairs/giant_mushroom_lair_swamp,"34,36,34",false,15676,81,complete,complete,
+monster_natural_lairs/giant_mushroom_lair_swamp_swamp_witch,"34,36,34",false,15678,45,complete,complete,
+monster_natural_lairs/giant_mushroom_vindicators,"25,28,25",false,9935,50,complete,complete,
 monster_natural_lairs/huorn_glade_roofed_forest,"16,23,15",false,2177,0,complete,complete,
-monster_natural_lairs/lady_of_the_lake,"52,31,52",false,23177,57,complete,complete,
+monster_natural_lairs/lady_of_the_lake,"52,31,52",false,23177,54,complete,complete,
 monster_natural_lairs/monster_lair_gremlin_nest_spruce,"16,17,17",false,2032,1,complete,complete,
-monster_natural_lairs/monster_lair_hill_giant_oak_wood,"16,13,16",false,1707,26,nearly,complete,"12 blocks are not there, first: red_mushroom became air at 7, 6, 8;"
+monster_natural_lairs/monster_lair_hill_giant_oak_wood,"16,13,16",false,1707,14,complete,complete,
 monster_natural_lairs/monster_lair_savanna_ogres,"17,16,16",false,1954,0,complete,complete,
 monster_natural_lairs/monster_lair_stomy_lumpy_savanna,"16,18,16",false,2503,0,complete,complete,
-monster_natural_lairs/monster_lair_vanilla_birchhill,"41,55,42",false,15211,9,nearly,complete,"12 blocks are not there, first: vine became air at 34, 7, 20;"
-monster_natural_lairs/monster_lair_vanilla_oakhill,"41,69,42",false,15284,24,nearly,complete,"12 blocks are not there, first: vine became air at 34, 7, 20;"
+monster_natural_lairs/monster_lair_vanilla_birchhill,"41,55,42",false,15211,9,complete,complete,
+monster_natural_lairs/monster_lair_vanilla_oakhill,"41,69,42",false,15284,24,complete,complete,
 monster_natural_lairs/owlbear_pack_birch_hills,"16,26,16",false,2463,0,complete,complete,
 monster_natural_lairs/templeof_the_chicken_god,"15,25,15",false,1904,0,complete,complete,
 monster_natural_lairs/tumulus_birch_forests,"29,63,31",false,7577,0,complete,complete,
@@ -906,7 +906,7 @@ nogg/nogg_town_gen_house9,"17,15,17",false,2255,0,complete,complete,
 nogg/nogg_town_gen_inn,"21,15,26",false,4085,6,complete,complete,
 nogg/nogg_town_gen_inn_the_mucky_duck,"37,30,36",false,12681,3,complete,complete,
 nogg/nogg_town_gen_lamp_post,"3,8,3",false,35,0,complete,complete,
-nogg/nogg_town_gen_large_field_wheat,"17,4,22",false,967,210,complete,complete,
+nogg/nogg_town_gen_large_field_wheat,"17,4,22",false,967,2,complete,complete,
 nogg/nogg_town_gen_lumberjacks,"40,19,24",false,7223,1,complete,complete,
 nogg/nogg_town_gen_market_place,"16,9,16",false,1496,0,complete,complete,
 nogg/nogg_town_gen_market_square,"28,18,27",false,5505,0,complete,complete,
@@ -1049,7 +1049,155 @@ ocean_islands/islands_abandoned_haunted_birch_forest,"207,122,255",true,1181045,
 ocean_islands/islands_angry_birds,"151,94,146",true,656769,2,nearly,complete,"1777 blocks are not there, first: sand became air at 46, 46, 25;"
 ocean_islands/islands_archer_wonder,"44,166,41",true,92433,0,complete,complete,
 ocean_islands/islands_barren_island_huge,"218,156,244",true,2476752,3665,nearly,complete,"4675 blocks are not there, first: sand became air at 7, 0, 83;"
-ocean_islands/islands_brigands_shipwrecked,"105,132,119",true,389277,13,nearly,complete,"587 blocks are not there, first: sand became air at 31, 45, 28;"
+ocean_islands/islands_brigands_shipwrecked,"105,132,119",true,389277,13,nearly,complete,"586 blocks are not there, first: sand became air at 31, 45, 28;"
+ocean_islands/islands_castaway1,"110,61,134",true,367838,4,partly,complete,"4829 blocks are not there, first: sand became air at 23, 41, 7;"
+ocean_islands/islands_castaway10,"129,67,91",true,345930,0,nearly,complete,"763 blocks are not there, first: sand became air at 43, 45, 9;"
+ocean_islands/islands_castaway2,"81,69,97",true,191097,0,nearly,complete,"63 blocks are not there, first: sand became air at 20, 44, 5;"
+ocean_islands/islands_castaway3,"137,69,70",true,250061,5,nearly,complete,"235 blocks are not there, first: sand became air at 16, 46, 11;"
+ocean_islands/islands_castaway4,"43,68,44",false,44249,0,complete,complete,
+ocean_islands/islands_castaway5,"86,69,94",true,172949,0,nearly,complete,"36 blocks are not there, first: sand became air at 34, 47, 6;"
+ocean_islands/islands_castaway6,"81,69,108",true,269958,0,nearly,complete,"226 blocks are not there, first: sand became air at 35, 44, 9;"
+ocean_islands/islands_castaway7,"84,61,136",true,329574,0,nearly,complete,"349 blocks are not there, first: sand became air at 33, 37, 5;"
+ocean_islands/islands_castaway8,"141,67,116",true,380101,0,nearly,complete,"167 blocks are not there, first: sand became air at 47, 45, 28;"
+ocean_islands/islands_castaway9,"74,62,67",true,96720,1,nearly,complete,"19 blocks are not there, first: sand became air at 10, 47, 24;"
+ocean_islands/islands_cave_apes_jungle,"59,133,57",true,155581,41,nearly,complete,"20 blocks are not there, first: sand became air at 3, 35, 31;"
+ocean_islands/islands_cobrakar_jungle_caves,"256,111,337",true,2522883,64893,partly,complete,"71603 blocks are not there, first: sand became air at 23, 0, 176;"
+ocean_islands/islands_crabman_caverns,"182,90,154",true,1185189,0,complete,complete,
+ocean_islands/islands_deep_ones_cthulhu_temple,"144,82,113",true,559660,1,complete,complete,
+ocean_islands/islands_deep_ones_shipwreck,"145,97,112",true,683433,34,nearly,partly,"512 blocks are not there, first: sand became air at 71, 43, 11; not as before: 11 inside, 0 beside, first: air became sand at 66, -59, -60;"
+ocean_islands/islands_desert_island_castaway,"317,77,149",true,1649685,16577,partly,complete,"19640 blocks are not there, first: sand became air at 60, 0, 26;"
+ocean_islands/islands_empire_city,"216,138,202",true,1969153,114,nearly,complete,"73 blocks are not there, first: sand became air at 185, 47, 111;"
+ocean_islands/islands_empire_honorguard,"178,149,131",true,1287039,56,complete,complete,
+ocean_islands/islands_eroded_cliffs_forest,"318,118,332",true,2310432,52324,partly,complete,"55931 blocks are not there, first: sand became air at 32, 0, 171;"
+ocean_islands/islands_fire_giant_volcano_rocky,"249,182,262",true,3284486,8616,nearly,complete,"10457 blocks are not there, first: gravel became air at 93, 46, 24;"
+ocean_islands/islands_forest_archway,"175,136,158",true,1039172,10941,partly,complete,"11566 blocks are not there, first: sand became air at 41, 29, 18;"
+ocean_islands/islands_forest_spires2_cluster,"87,132,118",true,328604,0,complete,complete,
+ocean_islands/islands_forest_spires3_cluster,"164,144,180",true,1166666,3188,nearly,complete,"3252 blocks are not there, first: gravel became air at 30, 0, 19;"
+ocean_islands/islands_forest_spires4_cluster,"134,140,160",true,624202,1,complete,complete,
+ocean_islands/islands_forest_spires8_cluster,"222,138,136",true,948681,50,nearly,complete,"19 blocks are not there, first: gravel became air at 190, 49, 122;"
+ocean_islands/islands_forestisle_no_mobs,"172,106,145",true,504463,17,nearly,complete,"8 blocks are not there, first: water became air at 73, 40, 34;"
+ocean_islands/islands_giant_land_taiga,"336,210,371",true,4189554,3470,nearly,complete,"3582 blocks are not there, first: gravel became air at 18, 0, 209;"
+ocean_islands/islands_gogmermaid_rock,"32,68,33",false,14165,1,complete,complete,
+ocean_islands/islands_gogsharko_crab_island,"117,84,137",true,548233,3,nearly,complete,"223 blocks are not there, first: sand became air at 38, 41, 12;"
+ocean_islands/islands_gogsharko_rock,"44,83,44",false,44202,0,complete,complete,
+ocean_islands/islands_gogspectacular,"358,137,375",true,4212896,5688,nearly,partly,"6403 blocks are not there, first: sand became air at 42, 0, 236; not as before: 181 inside, 0 beside, first: air became water[level=3] at 71, -59, -36;"
+ocean_islands/islands_gremlin_shipwreck,"134,87,143",true,638013,24,nearly,partly,"72 blocks are not there, first: gravel became air at 16, 35, 41; not as before: 6 inside, 0 beside, first: air became sand at -69, -59, -104;"
+ocean_islands/islands_griffon_roosts_rocky,"134,74,152",true,547248,176,nearly,complete,"224 blocks are not there, first: gravel became air at 44, 24, 9;"
+ocean_islands/islands_guardians_sea_tower,"71,94,52",true,140516,14,nearly,complete,"12 blocks are not there, first: sand became air at 3, 35, 36;"
+ocean_islands/islands_hill_giants_rocky,"241,92,244",true,2167186,4554,nearly,complete,"5214 blocks are not there, first: gravel became air at 84, 24, 34;"
+ocean_islands/islands_huorn_jungle,"107,85,131",true,465961,6,nearly,complete,"9 blocks are not there, first: vine became air at 46, 52, 43;"
+ocean_islands/islands_hyenamen,"115,80,126",true,356218,24,nearly,complete,"61 blocks are not there, first: sand became air at 95, 46, 66;"
+ocean_islands/islands_ice_and_fire_cyclops,"146,112,148",true,775764,6,nearly,complete,"546 blocks are not there, first: sand became air at 6, 24, 31;"
+ocean_islands/islands_ice_and_fire_cyclops_and_hydra,"67,129,59",true,200407,12,nearly,complete,"14 blocks are not there, first: gravel became air at 37, 56, 50;"
+ocean_islands/islands_ice_and_fire_cyclops_double,"146,132,148",true,903329,12,nearly,complete,"216 blocks are not there, first: sand became air at 7, 35, 45;"
+ocean_islands/islands_ice_and_fire_cyclops_mountain,"149,168,149",true,1183648,75,nearly,partly,"1179 blocks are not there, first: sand became air at 5, 13, 12; not as before: 130 inside, 0 beside, first: air became lava[level=8] at -3, -57, -71;"
+ocean_islands/islands_ice_and_fire_cyclops_tribe,"149,92,142",true,704834,20,nearly,complete,"207 blocks are not there, first: sand became air at 107, 41, 7;"
+ocean_islands/islands_ice_and_fire_dragon_volcano,"149,129,143",true,895284,53,nearly,partly,"598 blocks are not there, first: sand became air at 12, 32, 44; not as before: 31208 inside, 0 beside, first: air became lava[level=8] at 60, -44, -114;"
+ocean_islands/islands_ice_and_fire_everything,"331,134,253",true,4072451,13564,nearly,partly,"14166 blocks are not there, first: gravel became air at 155, 0, 95; not as before: 696 inside, 0 beside, first: air became lava[level=8] at -62, -28, -137;"
+ocean_islands/islands_ice_and_fire_fire_dragon1,"108,93,57",true,273377,22,complete,complete,
+ocean_islands/islands_ice_and_fire_siren_rock,"31,74,32",false,16698,3,complete,complete,
+ocean_islands/islands_ice_and_fire_two_sirens,"43,86,46",false,44282,2,complete,complete,
+ocean_islands/islands_ice_dragon_double_dragon,"215,234,221",true,1895745,6599,nearly,partly,"7365 blocks are not there, first: gravel became air at 12, 0, 160; not as before: 268 inside, 0 beside, first: air became water[level=8] at 85, -59, 69;"
+ocean_islands/islands_ice_dragon_single_dragon,"177,218,134",true,1221387,2,nearly,complete,"30 blocks are not there, first: gravel became air at 90, 84, 42;"
+ocean_islands/islands_ice_dragon_small_double,"129,118,51",true,137378,0,complete,complete,
+ocean_islands/islands_ice_dragon_small_short,"51,79,49",false,34882,2,complete,complete,
+ocean_islands/islands_ice_dragon_small_tall,"66,117,51",true,101917,0,complete,complete,
+ocean_islands/islands_jagged_rocks_peaked_island,"356,231,330",true,4206049,138,nearly,complete,"209 blocks are not there, first: sand became air at 136, 39, 185;"
+ocean_islands/islands_jungle1,"76,141,82",true,237826,20,nearly,partly,"19 blocks are not there, first: gravel became sand at 35, 35, 6; not as before: 146 inside, 0 beside, first: air became lava[level=6] at 37, -59, -55;"
+ocean_islands/islands_jungle2,"64,134,87",true,287432,17,nearly,partly,"19 blocks are not there, first: sand became air at 11, 37, 11; not as before: 65 inside, 0 beside, first: air became lava[level=8] at 4, -47, -32;"
+ocean_islands/islands_jungle_mountain_no_mobs,"245,200,255",true,3185840,7025,nearly,complete,"7515 blocks are not there, first: sand became air at 11, 0, 94;"
+ocean_islands/islands_jungle_volcano,"149,118,142",true,755582,19,nearly,partly,"110 blocks are not there, first: sand became air at 95, 41, 10; not as before: 4 inside, 0 beside, first: air became lava[level=8] at 20, -31, -62;"
+ocean_islands/islands_kong_apes_jungle,"115,80,122",true,434927,24,nearly,complete,"689 blocks are not there, first: sand became air at 42, 45, 1;"
+ocean_islands/islands_kong_great_temple,"231,111,232",true,2022845,5362,nearly,complete,"5513 blocks are not there, first: gravel became air at 35, 0, 71;"
+ocean_islands/islands_kong_jungle,"136,109,112",true,284132,27,nearly,complete,"200 blocks are not there, first: gravel became air at 19, 1, 25;"
+ocean_islands/islands_kong_temple_jungle,"102,135,95",true,336018,99,nearly,partly,"386 blocks are not there, first: gravel became air at 39, 30, 35; not as before: 12 inside, 0 beside, first: air became sand at -49, -59, 58;"
+ocean_islands/islands_lair_of_the_were_rabbit_rocky,"172,82,196",true,1109226,2946,nearly,complete,"3039 blocks are not there, first: gravel became air at 75, 0, 35;"
+ocean_islands/islands_leviathan_skeleton,"211,43,35",true,4123,0,complete,complete,
+ocean_islands/islands_lizardman,"221,154,235",true,1876566,2631,nearly,partly,"2638 blocks are not there, first: gravel became air at 20, 0, 74; not as before: 65548 inside, 0 beside, first: air became water[level=1] at -93, -29, -161;"
+ocean_islands/islands_lizardman_crags,"186,173,204",true,1701925,804,nearly,partly,"870 blocks are not there, first: gravel became air at 70, 0, 53; not as before: 3881 inside, 0 beside, first: air became water[level=7] at -4, -59, -96;"
+ocean_islands/islands_lizardman_temples,"359,132,375",true,3922097,9366,nearly,partly,"9746 blocks are not there, first: sand became air at 32, 0, 214; not as before: 303 inside, 5 beside, first: air became sand at 80, -59, -44;"
+ocean_islands/islands_lizardman_tombs,"221,148,235",true,1883166,2590,nearly,partly,"2614 blocks are not there, first: gravel became air at 20, 0, 74; not as before: 8828 inside, 0 beside, first: air became water[level=3] at 81, -59, -104;"
+ocean_islands/islands_lizardman_tower,"219,156,220",true,1921749,6649,nearly,partly,"6953 blocks are not there, first: sand became air at 19, 0, 59; not as before: 35540 inside, 24 beside, first: air became water[level=1] at -114, -26, -161;"
+ocean_islands/islands_locusta,"142,85,91",true,422743,3,nearly,complete,"22 blocks are not there, first: sand became air at 54, 43, 88;"
+ocean_islands/islands_malice_cthulhu_temple,"44,90,48",false,60239,2,complete,complete,
+ocean_islands/islands_minossian_caves,"186,122,97",true,949760,43,nearly,partly,"315 blocks are not there, first: gravel became air at 102, 41, 2; not as before: 31 inside, 0 beside, first: air became sand at -95, -59, -77;"
+ocean_islands/islands_minossian_temple1,"69,98,79",true,155290,25,nearly,partly,"30 blocks are not there, first: sand became air at 39, 42, 9; not as before: 11 inside, 0 beside, first: air became sand at 3, -59, -69;"
+ocean_islands/islands_minossian_temple2,"63,95,74",true,150924,41,nearly,complete,"41 blocks are not there, first: sand became air at 13, 47, 45;"
+ocean_islands/islands_minossian_temple_crypts,"76,126,117",true,346066,66,nearly,partly,"169 blocks are not there, first: sand became air at 46, 34, 8; not as before: 5 inside, 0 beside, first: air became sand at 27, -59, -46;"
+ocean_islands/islands_minossian_temples_double,"141,87,96",true,297564,75,nearly,partly,"68 blocks are not there, first: sand became air at 54, 38, 27; not as before: 57 inside, 0 beside, first: air became sand at -54, -59, -34;"
+ocean_islands/islands_mountain_one,"177,219,134",true,1263034,2,complete,complete,
+ocean_islands/islands_mountain_two,"215,232,221",true,1926033,6478,nearly,complete,"6473 blocks are not there, first: sand became air at 12, 0, 160;"
+ocean_islands/islands_mowbarakoa_volcano,"164,125,153",true,616272,3411,nearly,complete,"4440 blocks are not there, first: sand became air at 30, 0, 1;"
+ocean_islands/islands_mownaga_roost_temple,"41,143,44",true,89531,25,nearly,complete,"22 blocks are not there, first: sand became air at 31, 40, 39;"
+ocean_islands/islands_no_mobs_forest1,"88,76,70",true,109435,197,nearly,partly,"269 blocks are not there, first: sand became air at 13, 4, 8; not as before: 111 inside, 0 beside, first: air became sand at 16, -59, -69;"
+ocean_islands/islands_no_mobs_forest3,"139,82,95",true,350273,53,nearly,partly,"297 blocks are not there, first: sand became air at 10, 5, 10; not as before: 22 inside, 0 beside, first: air became gravel at 10, -59, -56;"
+ocean_islands/islands_no_mobs_forest4,"96,83,145",true,367403,120,nearly,complete,"288 blocks are not there, first: sand became air at 19, 7, 3;"
+ocean_islands/islands_no_mobs_jungle1,"65,94,112",true,98111,7,nearly,complete,"26 blocks are not there, first: sand became air at 43, 1, 1;"
+ocean_islands/islands_no_mobs_jungle2,"102,105,95",true,161019,48,nearly,partly,"126 blocks are not there, first: sand became air at 9, 14, 37; not as before: 2 inside, 0 beside, first: air became sand at 9, -59, 92;"
+ocean_islands/islands_no_mobs_jungle3,"62,98,83",true,122804,4,nearly,complete,"15 blocks are not there, first: sand became air at 9, 1, 11;"
+ocean_islands/islands_no_mobs_jungle4,"59,110,57",true,99426,14,nearly,complete,"31 blocks are not there, first: sand became air at 3, 12, 31;"
+ocean_islands/islands_no_mobs_jungle5,"76,114,82",true,125249,9,nearly,complete,"19 blocks are not there, first: gravel became sand at 35, 8, 6;"
+ocean_islands/islands_no_mobs_jungle6,"67,88,59",true,90035,81,nearly,partly,"100 blocks are not there, first: sand became air at 44, 2, 0; not as before: 8 inside, 0 beside, first: air became sticky_piston[extended=false,facing=south] at 16, -12, -25;"
+ocean_islands/islands_no_mobs_jungle7,"122,44,95",true,104734,97,nearly,partly,"127 blocks are not there, first: sand became air at 5, 2, 25; not as before: 66 inside, 0 beside, first: air became sand at -21, -59, -94;"
+ocean_islands/islands_no_mobs_plains1,"43,75,40",false,35206,0,complete,complete,
+ocean_islands/islands_no_mobs_plains2,"141,56,96",true,115368,58,nearly,complete,"63 blocks are not there, first: sand became air at 54, 9, 27;"
+ocean_islands/islands_no_mobs_plains3,"70,57,51",false,43299,1,complete,complete,
+ocean_islands/islands_no_mobs_plains4,"40,76,43",false,36346,0,complete,complete,
+ocean_islands/islands_no_mobs_plains5,"51,129,56",true,151878,25,nearly,complete,"27 blocks are not there, first: sand became air at 36, 44, 8;"
+ocean_islands/islands_nogg_city_isle,"231,94,231",true,1830692,8434,nearly,complete,"8675 blocks are not there, first: gravel became air at 45, 0, 76;"
+ocean_islands/islands_obsidian_crags_huge,"341,171,323",true,2874828,1482,nearly,partly,"1506 blocks are not there, first: gravel became air at 213, 0, 167; not as before: 1023 inside, 0 beside, first: air became lava[level=8] at 93, -43, -45;"
+ocean_islands/islands_ocean_gods_temple,"144,79,113",true,558435,76,nearly,partly,"286 blocks are not there, first: sand became air at 20, 45, 31; not as before: 4 inside, 0 beside, first: air became sand at 64, -59, -61;"
+ocean_islands/islands_pirate_admiral_wreck,"63,78,51",true,62928,59,nearly,complete,"52 blocks are not there, first: sand became air at 25, 47, 14;"
+ocean_islands/islands_pirate_city,"94,76,93",true,11075,2,complete,complete,
+ocean_islands/islands_pirate_forest1,"88,77,70",true,109400,203,nearly,partly,"236 blocks are not there, first: sand became air at 13, 4, 8; not as before: 134 inside, 0 beside, first: air became sand at 16, -59, -69;"
+ocean_islands/islands_pirate_forest2,"65,79,60",true,72222,247,nearly,complete,"221 blocks are not there, first: sand became air at 7, 6, 17;"
+ocean_islands/islands_pirate_island_castle,"151,138,101",true,481908,41,nearly,partly,"2 blocks are not there, first: water became air at 89, 37, 82; not as before: 315 inside, 0 beside, first: air became water[level=7] at 54, -59, -24;"
+ocean_islands/islands_pirate_shipwreck_palm_island,"144,70,113",true,557925,18,nearly,partly,"443 blocks are not there, first: sand became air at 45, 41, 15; not as before: 12 inside, 0 beside, first: air became sand at 64, -59, -61;"
+ocean_islands/islands_rocky_spires_huge,"382,165,342",true,3318664,3091,nearly,complete,"3173 blocks are not there, first: gravel became air at 99, 44, 218;"
+ocean_islands/islands_ruined_city_no_mobs,"172,59,163",true,156697,5,complete,complete,
+ocean_islands/islands_ruined_city_with_mobs,"129,60,178",true,530603,22,nearly,complete,"109 blocks are not there, first: water became air at 15, 22, 93;"
+ocean_islands/islands_ryleh_dungeon,"169,104,194",true,874539,52,nearly,complete,"182 blocks are not there, first: sand became air at 25, 0, 33;"
+ocean_islands/islands_sarkonid_great_temple,"109,171,107",true,221246,10,nearly,complete,"6 blocks are not there, first: water became air at 38, 38, 41;"
+ocean_islands/islands_sarkonid_ocean_fort_small,"37,81,45",false,62125,0,complete,complete,
+ocean_islands/islands_sarkonid_tomb_temple,"150,154,83",true,125970,31,complete,complete,
+ocean_islands/islands_savanna_spires_four,"192,160,162",true,714318,1676,nearly,complete,"1671 blocks are not there, first: sand became air at 44, 0, 4;"
+ocean_islands/islands_savanna_spires_king_solomons_mines,"258,169,296",true,3277301,165,nearly,partly,"248 blocks are not there, first: lava became air at 74, 0, 144; not as before: 154 inside, 0 beside, first: air became water[level=8] at -148, -59, -135;"
+ocean_islands/islands_savanna_spires_one_large,"105,161,95",true,521541,68,nearly,partly,"10 blocks are not there, first: sand became air at 102, 49, 27; not as before: 1 inside, 0 beside, first: air became infested_stone at 12, 2, -34;"
+ocean_islands/islands_savanna_spires_one_medium,"66,126,58",true,154339,1,complete,complete,
+ocean_islands/islands_savanna_spires_one_small,"46,104,38",false,44570,0,complete,complete,
+ocean_islands/islands_savanna_spires_three,"211,145,117",true,475453,57,nearly,complete,"33 blocks are not there, first: gravel became air at 52, 53, 43;"
+ocean_islands/islands_savanna_spires_zimba_temple,"194,110,155",true,815101,63,nearly,complete,"1107 blocks are not there, first: sand became air at 47, 35, 29;"
+ocean_islands/islands_savanna_spires_zimba_tombs,"318,161,264",true,2476455,26912,partly,complete,"28110 blocks are not there, first: sand became air at 69, 0, 103;"
+ocean_islands/islands_savanna_volcano,"296,177,184",true,2467536,18415,nearly,complete,"18832 blocks are not there, first: sand became air at 87, 0, 32;"
+ocean_islands/islands_savanna_zimba_temples,"294,130,323",true,2955042,4463,nearly,complete,"4704 blocks are not there, first: gravel became air at 42, 0, 162;"
+ocean_islands/islands_sea_beast_skeleton,"49,31,117",false,2137,4,complete,complete,
+ocean_islands/islands_sea_ghouls,"133,130,142",true,512150,72,nearly,complete,"40 blocks are not there, first: sand became air at 43, 30, 39;"
+ocean_islands/islands_sea_rocks_cavern_isle,"178,129,194",true,1414472,9265,nearly,complete,"9235 blocks are not there, first: sand became air at 41, 0, 37;"
+ocean_islands/islands_sea_rocks_large_rock,"105,131,78",true,326968,0,nearly,complete,"1 blocks are not there, first: gravel became air at 52, 48, 9;"
+ocean_islands/islands_sea_rocks_no_mobs,"129,117,51",true,137378,0,complete,complete,
+ocean_islands/islands_sea_rocks_obsidian,"189,67,235",true,735490,1366,nearly,complete,"1377 blocks are not there, first: gravel became air at 36, 0, 74;"
+ocean_islands/islands_sea_rocks_obsidian2,"189,67,235",true,735490,1366,nearly,complete,"1367 blocks are not there, first: gravel became air at 36, 0, 74;"
+ocean_islands/islands_sea_rocks_obsidian3,"189,67,235",true,735490,1366,nearly,complete,"1367 blocks are not there, first: gravel became air at 36, 0, 74;"
+ocean_islands/islands_sea_rocks_obsidian4,"189,67,235",true,735490,1366,nearly,complete,"1367 blocks are not there, first: gravel became air at 36, 0, 74;"
+ocean_islands/islands_sea_rocks_one_hole_spire,"79,101,66",true,131714,8,nearly,complete,"3 blocks are not there, first: gravel became air at 15, 25, 60;"
+ocean_islands/islands_sea_rocks_small_isle,"120,95,134",true,750890,0,nearly,complete,"12 blocks are not there, first: gravel became air at 26, 49, 5;"
+ocean_islands/islands_sea_rocks_small_rock,"51,87,52",false,90899,0,complete,complete,
+ocean_islands/islands_sea_rocks_two_hole_spires,"159,100,168",true,488609,228,nearly,complete,"256 blocks are not there, first: gravel became air at 12, 25, 25;"
+ocean_islands/islands_sea_serpent_atoll,"120,99,110",true,264175,19,complete,complete,
+ocean_islands/islands_sheep_fang_island,"188,142,174",true,1363417,1,complete,complete,
+ocean_islands/islands_spinosaur_temple,"148,110,86",true,527635,181,nearly,complete,"341 blocks are not there, first: sand became air at 26, 15, 5;"
+ocean_islands/islands_spire_group_jungle,"182,136,212",true,655313,2602,nearly,complete,"2600 blocks are not there, first: sand became air at 74, 0, 55;"
+ocean_islands/islands_triple_arch_jungle,"162,138,128",true,376296,40,nearly,complete,"149 blocks are not there, first: sand became air at 5, 49, 5;"
+ocean_islands/islands_undead_crypt_ruin,"36,84,36",false,45319,3,complete,complete,
+ocean_islands/islands_undead_isle_of_doktor_death,"151,118,153",true,737457,6,nearly,complete,"612 blocks are not there, first: sand became air at 9, 29, 47;"
+ocean_islands/islands_undead_shipwreck,"144,95,164",true,755782,2741,nearly,complete,"2900 blocks are not there, first: gravel became air at 38, 32, 43;"
+ocean_islands/islands_volcano_barren,"143,124,134",true,523100,22,nearly,complete,"80 blocks are not there, first: gravel became air at 1, 9, 41;"
+ocean_islands/islands_volcano_cavern_trolls,"151,91,155",true,1085834,46,nearly,partly,"673 blocks are not there, first: sand became air at 7, 36, 38; not as before: 581 inside, 0 beside, first: air became lava[level=8] at 1, -30, -118;"
+ocean_islands/islands_volcano_coal_fires,"199,105,212",true,1440712,1,nearly,partly,"84 blocks are not there, first: fire became air at 45, 46, 40; not as before: 27 inside, 0 beside, first: air became lava[level=8] at -22, -33, -111;"
+ocean_islands/islands_volcano_no_mobs_plains,"151,57,155",true,436440,27,nearly,partly,"707 blocks are not there, first: sand became air at 7, 2, 38; not as before: 157 inside, 0 beside, first: air became lava[level=6] at 24, -59, -113;"
+ocean_islands/islands_vyncan_settlement,"281,101,204",true,952317,9492,partly,complete,"9573 blocks are not there, first: sand became air at 108, 0, 43;"
+ocean_islands/islands_waterfall_undead,"83,97,97",true,264569,6,complete,complete,
+ocean_islands/islands_where_has_all_the_rum_gone,"107,71,122",true,388033,24,complete,complete,
 ocean_ships/deep_ones_sinking_ship,"113,89,35",true,2465,4,complete,complete,
 ocean_ships/dwarf_small_iron_clad,"15,18,51",false,3451,0,complete,complete,
 ocean_ships/empire_coastal_trader_boat,"36,19,17",false,3414,0,complete,complete,
@@ -1074,7 +1222,7 @@ old/wall_cobble_lgate,"16,7,5",false,302,2,complete,complete,
 old/wall_cobble_rgate,"16,7,5",false,299,0,complete,complete,
 old/wall_cobble_straight,"16,7,5",false,315,0,complete,complete,
 ruins_desert/desert_skeleton_beast_giant_baboon,"34,18,16",false,3973,0,complete,complete,
-ruins_swamps/ruined_city_swamp_variant,"129,46,178",true,499005,17,nearly,complete,"48 blocks are not there, first: water became air at 49, 20, 32;"
+ruins_swamps/ruined_city_swamp_variant,"129,46,178",true,499005,17,nearly,complete,"50 blocks are not there, first: water became air at 49, 20, 32;"
 ruins_swamps/ruined_town_large,"60,17,70",false,12456,0,complete,complete,
 ruins_swamps/ruined_town_swamp_and_beach_large,"59,61,67",false,77059,0,complete,complete,
 ruins_swamps/ruined_town_zombie_villagers,"60,45,70",false,54037,0,complete,complete,
@@ -1096,7 +1244,7 @@ sarkonid/sarkonid_town_gen_fill_field1,"9,8,13",false,734,0,complete,complete,
 sarkonid/sarkonid_town_gen_fill_field2,"9,8,9",false,503,0,complete,complete,
 sarkonid/sarkonid_town_gen_fill_field3,"9,8,9",false,503,0,complete,complete,
 sarkonid/sarkonid_town_gen_fill_field4_rustic,"13,8,11",false,900,0,nearly,complete,"8 blocks are not there, first: farmland became dirt at 3, 5, 2;"
-sarkonid/sarkonid_town_gen_fill_field5_rustic,"11,8,18",false,1314,17,complete,complete,
+sarkonid/sarkonid_town_gen_fill_field5_rustic,"11,8,18",false,1314,22,complete,complete,
 sarkonid/sarkonid_town_gen_fill_hay_shack,"5,8,4",false,120,0,complete,complete,
 sarkonid/sarkonid_town_gen_fill_lamp_post1,"3,10,3",false,58,0,complete,complete,
 sarkonid/sarkonid_town_gen_fill_lamp_post2,"3,10,3",false,58,0,complete,complete,
@@ -1152,7 +1300,7 @@ survival_airships/airship9_medium,"42,27,19",false,1999,0,complete,complete,
 survival_airships/airship_flight_tower_small,"24,41,14",false,2345,0,complete,complete,
 survival_balloons/ballloon_small_blue_white,"17,55,18",false,760,3,complete,complete,
 survival_balloons/balloon_gondola_red,"25,81,25",false,2529,28,complete,complete,
-survival_balloons/balloon_large_red,"68,83,58",true,50012,0,complete,complete,
+survival_balloons/balloon_large_red,"68,83,58",true,50012,1,complete,complete,
 survival_balloons/balloon_large_white,"45,85,36",false,3384,35,complete,complete,
 survival_balloons/balloon_medium_brown_white,"30,78,29",false,1544,31,complete,complete,
 survival_balloons/balloon_medium_red_white,"34,78,37",false,1956,13,complete,complete,

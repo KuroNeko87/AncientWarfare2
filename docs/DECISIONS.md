@@ -68,6 +68,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 50 | What stands in the way of a large building is written to files of the world before the first block changes, and what was built is written too when it stands | Neither memory nor a restart matters, a full disk stops the work before anything is lost, and undo can tell a player's work from the building's | Writing piece by piece while building; keeping it in memory | Port |
 | 51 | Of two buildings on the same ground the newer goes first, whoever placed it | The older files know nothing of the newer building and would tear a hole into it | Allowing it with a warning | Port |
 | 52 | Undo takes away sand, gravel and the like if the building brought the same kind, also where it had put nothing itself | They fall. Leaving them buried a place under thousands of blocks | Leaving them; following every grain | Port |
+| 53 | Vines are turned only where they have no hold as recorded and fit completely when turned | In several templates every single vine fits after a quarter turn, so it is an old fault of the scanner and not a wish of the builder | Leaving them; turning whole templates | Port |
 
 ## Working on it
 

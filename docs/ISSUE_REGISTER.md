@@ -27,6 +27,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-05 | low | fixed | Undo left things lying around that fell off a moment later | alpha 5 | T-27 |
 | BUG-M2E-06 | high | fixed | A command block of an old template stopped the whole building: its name was plain text. 3 templates could not be placed, one lost 113,661 blocks | alpha 5 | T-27 |
 | BUG-M2E-07 | medium | fixed | Undo left sand and gravel that had fallen, and creatures in parts of the world that were not awake | alpha 5 | T-27 |
+| BUG-M2E-08 | medium | fixed | Taking back one half of a coffin opened the other and let out whoever was in it | alpha 5 | `nobodyClimbsOutOfACoffinThatIsTakenBack`, T-27 |
+| BUG-M2E-09 | medium | fixed | Vines of 62 templates floated a quarter turn beside their trunk and fell at once. A fault of 1.12.2's scanner | alpha 5 | `legacyVinesHangOnTheirTrunk`, T-27 |
 
 ## Environment, not this mod
 

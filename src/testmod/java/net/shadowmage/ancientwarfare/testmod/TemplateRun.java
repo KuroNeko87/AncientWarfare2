@@ -55,6 +55,7 @@ final class TemplateRun {
 	/** A number for all that stands between two corners. */
 	static int look(ServerLevel level, BlockPos a, BlockPos b) {
 		long[] sum = look(level, BoundingBox.fromCorners(a, b));
+		java.util.stream.StreamSupport.stream(BlockPos.betweenClosed(a, b).spliterator(), false).filter(p -> level.getBlockState(p) != ground(p)).limit(25).forEach(p -> System.out.println("AWODD " + p.toShortString() + " " + level.getBlockState(p)));
 		System.out.println("AWLOOK " + Long.toHexString(sum[0]) + " blocks " + sum[1]);
 		return 1;
 	}

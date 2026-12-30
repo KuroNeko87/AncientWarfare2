@@ -67,6 +67,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - The builder also mirrors, moves, undoes and previews, and works with any structure in any datapack.
 - Buildings above 250,000 blocks go up over time and survive a restart. They can be taken back as well, also after a restart and while they are still going up; what stood there before is kept in the world folder under `data/ancientwarfare_undo`, for the last ten per dimension.
 - What has nothing to hold on to, such as a vine recorded without its tree or a torch on the side of a stair, stays until something beside it changes, as in 1.12.2. Up to alpha 4 it vanished.
+- 27,163 vines in 62 old templates are turned by a quarter or half when converted, because a scanner of that time had recorded them wrong and they floated beside their trunk, in 1.12.2 as well. Only vines that have no hold as recorded, and have one when turned, are changed; the converter's report names the templates.
+- Undo takes sand and gravel with it if the building brought the same kind.
 - Buildings are no longer placed in a single tick when they are large.
 - Before placing, everything missing is listed. Templates of missing mods are no longer skipped: rules pick stand-ins.
 - Survival construction takes materials while it builds, from containers beside the site. In 1.12.2 the drafting station took them beforehand. A plan costs paper. Loot, spawners and creatures are never built from materials.

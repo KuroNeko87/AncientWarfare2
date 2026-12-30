@@ -63,6 +63,8 @@ public class BuildJobs extends SavedData {
 		}
 	}
 
+	/** Layers remembered below a building, where its sand may trickle to. */
+	private static final int BELOW = 4;
 	/** Time per tick for files, in nanoseconds. At least one cube is done in any case. */
 	private static final long REMEMBERING = 10_000_000L;
 
@@ -135,7 +137,7 @@ public class BuildJobs extends SavedData {
 	public void add(ServerLevel level, BuildPlan plan, @Nullable UUID player) {
 		boolean remember = AWStructureConfig.LARGE_UNDO.get() > 0;
 		BoundingBox box = plan.box();
-		BoundingBox area = new BoundingBox(box.minX(), Math.max(level.getMinBuildHeight(), box.minY() - plan.building.foundation().depth()), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+		BoundingBox area = new BoundingBox(box.minX(), Math.max(level.getMinBuildHeight(), box.minY() - Math.max(BELOW, plan.building.foundation().depth())), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
 		waiting.add(new Job(player, plan.save(), remember ? new Journal(player, plan.building.title(), box, area) : null, remember ? Phase.SAVE : Phase.BUILD));
 		setDirty();
 	}

@@ -32,6 +32,8 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 | T-22 | Castle with 24 people out, saved, restarted | 24 afterwards, none doubled | `15bc64e2e` (rec.) |
 | T-23 | Performance | [performance-baseline.md](performance-baseline.md) | `a0636f0cc`, alpha 2 |
 | T-24 | Animals stay in the pen of the example farm: four farms, four turns, four minutes | 20 of 20 | `5ef32e985` |
+| T-27 | Every old template placed, compared with its file, taken back, and the ground compared with before | @T27@ | @SHA@ |
+| T-28 | A building of 2.4 million blocks: server stopped while it went up, and again while it was taken back | It went on both times; 0 blocks left over from a player's view, a chest in its way came back once | `8fe78c283` minus later fixes |
 | T-26 | A trader with a sold and a closed offer, and a building, over a restart of a finished server | Stock and both offers unchanged, building recorded | `73f980034` |
 | T-25 | Everybody is in the example watchtower for a neutral player | 1 captain, 3 soldiers, 2 archers | `b5218c1f5` |
 
