@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
@@ -81,6 +82,7 @@ public final class Trading {
 			offer.sold(now);
 			offer.goods().stream().filter(s -> !s.isEmpty()).forEach(s -> give(player, s.copy()));
 			Standings.of(player.server).change(player.getUUID(), trader.faction(), Factions.get(trader.faction()).tradeChange());
+			trader.addExperience(AWNpcConfig.XP_PER_TRADE.get());
 			done++;
 		}
 		if (done > 0) {

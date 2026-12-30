@@ -6,6 +6,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.shadowmage.ancientwarfare.npc.item.NpcContractItem;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -48,7 +49,7 @@ public final class Offer {
 			if (slot < 0 || slot >= SLOTS || !side.get(slot).isEmpty()) {
 				slot = side.indexOf(ItemStack.EMPTY);
 			}
-			if (stack.isEmpty() || slot < 0) {
+			if (stack.isEmpty() || slot < 0 || stack.getItem() instanceof NpcContractItem && NpcContractItem.kind(stack) == null) { // such as people of factions, whom nobody can hire yet
 				return false;
 			}
 			side.set(slot, stack);

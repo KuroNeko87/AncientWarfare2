@@ -2,6 +2,8 @@ package net.shadowmage.ancientwarfare.npc.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.util.List;
+
 /** ancientwarfare-npc-server.toml */
 public final class AWNpcConfig {
 	public static final ForgeConfigSpec SPEC;
@@ -9,7 +11,6 @@ public final class AWNpcConfig {
 	public static final ForgeConfigSpec.DoubleValue STANDING_FACTOR;
 	public static final ForgeConfigSpec.BooleanValue FIGHT_MONSTERS;
 	public static final ForgeConfigSpec.BooleanValue FIGHT_FACTIONS;
-	public static final ForgeConfigSpec.BooleanValue BETTER_COMBAT;
 	public static final ForgeConfigSpec.IntValue MIN_INTERVAL;
 	public static final ForgeConfigSpec.IntValue MIN_WINDUP;
 	public static final ForgeConfigSpec.IntValue BLOCKED_PAUSE;
@@ -18,6 +19,24 @@ public final class AWNpcConfig {
 	public static final ForgeConfigSpec.IntValue REVENGE_SECONDS;
 	public static final ForgeConfigSpec.IntValue ALARM_RANGE;
 	public static final ForgeConfigSpec.BooleanValue FIREPROOF_DEMONS;
+	public static final ForgeConfigSpec.BooleanValue USE_SHIELDS;
+	public static final ForgeConfigSpec.IntValue COMBAT_MAX_LEVEL;
+	public static final ForgeConfigSpec.IntValue WORKER_MAX_LEVEL;
+	public static final ForgeConfigSpec.IntValue XP_PER_ATTACK;
+	public static final ForgeConfigSpec.IntValue XP_PER_KILL;
+	public static final ForgeConfigSpec.IntValue XP_PER_TRADE;
+	public static final ForgeConfigSpec.DoubleValue LEVEL_DAMAGE;
+	public static final ForgeConfigSpec.BooleanValue ATTACK_STRANGERS;
+	public static final ForgeConfigSpec.BooleanValue SOLDIERS_EAT;
+	public static final ForgeConfigSpec.BooleanValue UPKEEP_ANYWHERE;
+	public static final ForgeConfigSpec.IntValue FOOD_FACTOR;
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FOOD_VALUES;
+	public static final ForgeConfigSpec.IntValue ACTION_RANGE;
+	public static final ForgeConfigSpec.BooleanValue KEEP_EQUIPMENT;
+	public static final ForgeConfigSpec.BooleanValue KEEP_ORDERS;
+	public static final ForgeConfigSpec.BooleanValue PACK_CREATIVE_ONLY;
+	public static final ForgeConfigSpec.IntValue TOWN_RANGE;
+	public static final ForgeConfigSpec.IntValue TOWN_INTERVAL;
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -29,14 +48,37 @@ public final class AWNpcConfig {
 		FIREPROOF_DEMONS = b.comment("Fire and lava do nothing to people of the demon faction.").define("demons_immune_to_fire", true);
 		ALARM_RANGE = b.comment("Members of a faction within this range help one that is attacked.").defineInRange("alarm_range", 24, 0, 128);
 		REVENGE_SECONDS = b.comment("How long a faction hunts a player who killed one of them nearby, whatever it thought of the player before.").defineInRange("revenge_seconds", 300, 0, 86400);
-		BETTER_COMBAT = b.comment("With Better Combat installed, NPCs swing weapons as it does for players: its animations, sounds, reach and damage of each swing,",
-				"a moment of wind-up, and wide swings that hit several enemies. Off: they fight as without that mod.").define("use_better_combat", true);
 		MIN_INTERVAL = b.comment("With Better Combat, an NPC waits at least this many ticks from one blow to the next, however fast its weapon is. 1: the pace of the weapon, 12 for a sword.").defineInRange("better_combat_min_interval", 20, 1, 200);
 		BLOCKED_PAUSE = b.comment("With Better Combat, an NPC whose blow is stopped by a shield needs this many ticks more before the next one. Better Combat keeps your shield down",
 				"for most of the time after your own swing, so without this pause you could either block or strike, but not both.").defineInRange("better_combat_blocked_pause", 10, 0, 200);
 		MIN_WINDUP = b.comment("With Better Combat, a blow of an NPC lands at least this many ticks after it starts. A shield needs 5 ticks to work, so with 8 you can still raise it when you see the blow coming.")
 				.defineInRange("better_combat_min_windup", 8, 1, 100);
 		MELEE_REACH = b.comment("Added to the reach of NPCs in hand-to-hand combat, in blocks.").defineInRange("melee_reach_modifier", 0.0D, -10.0D, 10.0D);
+		USE_SHIELDS = b.comment("NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away.").define("use_shields", true);
+		b.pop();
+		b.comment("NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions.").push("experience");
+		COMBAT_MAX_LEVEL = b.defineInRange("combat_max_level", 10, 0, 1000);
+		WORKER_MAX_LEVEL = b.comment("Everybody who does not fight.").defineInRange("worker_max_level", 10, 0, 1000);
+		XP_PER_ATTACK = b.comment("For each blow that hits.").defineInRange("xp_per_attack", 1, 0, 10000);
+		XP_PER_KILL = b.defineInRange("xp_per_kill", 5, 0, 10000);
+		XP_PER_TRADE = b.comment("For a trader, each time somebody buys.").defineInRange("xp_per_trade", 1, 0, 10000);
+		LEVEL_DAMAGE = b.comment("Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10.").defineInRange("damage_per_level", 0.05D, 0.0D, 10.0D);
+		b.pop();
+		b.comment("Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml.").push("hired");
+		ATTACK_STRANGERS = b.comment("Soldiers attack players who are neither on their owner's team nor allies, and the people of such players, on sight. Never where fights between players are not allowed.",
+				"Off: only when these started it or the owner orders it.").define("attack_strangers", true);
+		SOLDIERS_EAT = b.comment("Soldiers need food like everybody else.").define("combat_npcs_require_food", true);
+		UPKEEP_ANYWHERE = b.comment("Food can be fetched from any container. Off: only from a town hall.").define("allow_upkeep_any_inventory", true);
+		FOOD_FACTOR = b.comment("How many ticks one point of nourishment feeds an NPC.").defineInRange("food_multiplier", 350, 0, 1000000);
+		FOOD_VALUES = b.comment("How many ticks an item feeds an NPC, for items where the rule above does not fit. 0: not eaten.").defineListAllowEmpty(List.of("food_values"),
+				() -> List.of("minecraft:apple=3000", "minecraft:mushroom_stew=4500", "minecraft:rotten_flesh=0", "minecraft:poisonous_potato=0", "minecraft:spider_eye=0"),
+				o -> o instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+=\\d{1,8}"));
+		ACTION_RANGE = b.comment("How near, in blocks, an NPC has to be to take food or lie down.").defineInRange("action_range", 3, 2, 16);
+		KEEP_EQUIPMENT = b.comment("Who dies near a town hall keeps the equipment for the day a priest brings them back. Off: it drops.").define("keep_equipment", false);
+		KEEP_ORDERS = b.comment("The same for written orders.").define("keep_orders", true);
+		PACK_CREATIVE_ONLY = b.comment("Only players in creative mode can put an NPC back into its contract.").define("pack_up_creative_only", false);
+		TOWN_RANGE = b.comment("The farthest a town hall can be set to look for NPCs, in blocks.").defineInRange("town_hall_max_range", 100, 8, 256);
+		TOWN_INTERVAL = b.comment("How often it looks, in ticks.").defineInRange("town_hall_ticks", 100, 20, 12000);
 		b.pop();
 		b.push("standing");
 		STANDING_FACTOR = b.comment("Multiplies every change of standing. 0: opinions never change.").defineInRange("change_factor", 1.0D, 0.0D, 100.0D);

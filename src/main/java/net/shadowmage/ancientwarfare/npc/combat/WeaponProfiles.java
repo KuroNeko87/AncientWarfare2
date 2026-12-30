@@ -2,8 +2,7 @@
 package net.shadowmage.ancientwarfare.npc.combat;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.ModList;
-import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 
 import javax.annotation.Nullable;
@@ -21,11 +20,11 @@ public final class WeaponProfiles {
 	public static WeaponProfile of(ItemStack stack) {
 		if (!looked) {
 			looked = true;
-			if (ModList.get().isLoaded("bettercombat")) {
+			if (Integration.BETTER_COMBAT.installed()) {
 				guarded(() -> source = BetterCombatWeapons.source());
 			}
 		}
-		if (source == null || stack.isEmpty() || !AWNpcConfig.BETTER_COMBAT.get()) {
+		if (source == null || stack.isEmpty() || !Integration.BETTER_COMBAT.active()) {
 			return null;
 		}
 		WeaponProfile[] found = {null};
@@ -38,7 +37,7 @@ public final class WeaponProfiles {
 			what.run();
 		} catch (LinkageError | RuntimeException e) {
 			source = null;
-			AncientWarfareCore.LOG.warn("This version of Better Combat is not known. NPCs fight without it", e);
+			Integration.BETTER_COMBAT.failed(e);
 		}
 	}
 }

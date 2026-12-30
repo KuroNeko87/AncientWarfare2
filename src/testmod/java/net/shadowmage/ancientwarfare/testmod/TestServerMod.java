@@ -39,11 +39,13 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLLoader;
 
+import net.shadowmage.ancientwarfare.gametest.AccessGameTests;
 import net.shadowmage.ancientwarfare.gametest.BuildingGameTests;
 import net.shadowmage.ancientwarfare.gametest.CombatGameTests;
 import net.shadowmage.ancientwarfare.gametest.ConstructionGameTests;
 import net.shadowmage.ancientwarfare.gametest.EncounterGameTests;
 import net.shadowmage.ancientwarfare.gametest.GateGameTests;
+import net.shadowmage.ancientwarfare.gametest.HiredGameTests;
 import net.shadowmage.ancientwarfare.gametest.PropertyGameTests;
 import net.shadowmage.ancientwarfare.gametest.ResearchGameTests;
 import net.shadowmage.ancientwarfare.gametest.SettingsGameTests;
@@ -60,14 +62,11 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
-		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> {
-			tracker = new MultipleTestTracker(GameTestRunner.runTests(new ArrayList<>(GameTestRegistry.getAllTestFunctions()), new BlockPos(0, -59, 0), Rotation.NONE,
-					c.getSource().getLevel(), GameTestTicker.SINGLETON, 8));
-			return tracker.getTotalCount();
-		})
+		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))
+				.then(Commands.literal("only").then(Commands.argument("names", StringArgumentType.word()).executes(c -> run(c.getSource().getLevel(), StringArgumentType.getString(c, "names")))))
 				.then(Commands.literal("player").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> join(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))
 				.then(Commands.literal("measure").then(Commands.argument("ticks", IntegerArgumentType.integer(20)).then(Commands.argument("name", StringArgumentType.word()).executes(c -> {
 					times = new long[IntegerArgumentType.getInteger(c, "ticks")];
@@ -91,7 +90,7 @@ public class TestServerMod {
 			if (event.phase == TickEvent.Phase.END) {
 				TemplateRun.tick();
 				if (Boolean.getBoolean("awtest.auto") && event.getServer().getTickCount() == 40) { // -Dawtest.auto=true: runs all tests and stops the server
-					for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest"}) {
+					for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest" + (System.getProperty("awtest.only") == null ? "" : " only " + System.getProperty("awtest.only"))}) {
 						event.getServer().getCommands().performPrefixedCommand(event.getServer().createCommandSourceStack(), command);
 					}
 				}
@@ -115,6 +114,13 @@ public class TestServerMod {
 				}
 			}
 		});
+	}
+
+	/** @param part of the names of the tests to run, in lower case */
+	private int run(ServerLevel level, String part) {
+		var tests = new ArrayList<>(GameTestRegistry.getAllTestFunctions().stream().filter(t -> t.getTestName().contains(part) || t.getBatchName().toLowerCase(java.util.Locale.ROOT).contains(part)).toList());
+		tracker = new MultipleTestTracker(GameTestRunner.runTests(tests, new BlockPos(0, -59, 0), Rotation.NONE, level, GameTestTicker.SINGLETON, 8));
+		return tracker.getTotalCount();
 	}
 
 	private long started;

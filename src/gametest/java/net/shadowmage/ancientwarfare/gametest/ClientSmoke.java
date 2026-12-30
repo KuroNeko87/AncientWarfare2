@@ -54,7 +54,9 @@ public class ClientSmoke {
 	private static boolean traded;
 	private static int tradedAt;
 	private static boolean set;
+	private static boolean hired;
 	private static int setAt;
+	private static int hiredAt;
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -157,6 +159,13 @@ public class ClientSmoke {
 			}
 			return;
 		}
+		if ("people".equals(System.getProperty("aw.smoke"))) { // -Psmoke=people: only hired people
+			if (t > 100 && HiredSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		boolean jei = ModList.get().isLoaded("jei");
 		switch (t) {
 			case 60 -> server(mc, p -> {
@@ -254,7 +263,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !set) {
 					set = SettingsSmoke.step(mc, t - tradedAt);
 					setAt = t;
-				} else if (t > 480 && CombatSmoke.step(mc, t - setAt)) {
+				} else if (t > 480 && !hired) {
+					hired = HiredSmoke.step(mc, t - setAt);
+					hiredAt = t;
+				} else if (t > 480 && CombatSmoke.step(mc, t - hiredAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

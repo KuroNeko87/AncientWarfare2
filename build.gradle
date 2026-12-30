@@ -70,7 +70,10 @@ dependencies {
     if (project.hasProperty('withJei')) {
         runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
     }
-    // The same for Better Combat, whose animations NPCs use. -PwithBetterCombat puts it in development runs.
+    // Parties and claims of Open Parties and Claims. FTB Teams and FTB Chunks are called by name instead, see decision 63.
+    // It cannot start in Forge's game test server; tools/verify tests with it in a finished server.
+    compileOnly fg.deobf("maven.modrinth:open-parties-and-claims:${open_pac_version}")
+    // The same as for JEI for Better Combat, whose animations NPCs use. -PwithBetterCombat puts it in development runs.
     compileOnly fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
     compileOnly fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
     compileOnly fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}") // named by Better Combat's config class

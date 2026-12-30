@@ -1,0 +1,28 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "ancientwarfarenpc:item/spawner_base",
+  "layer1": "ancientwarfarenpc:item/spawner_overlay_bottom",
+  "layer2": "ancientwarfarenpc:item/spawner_overlay_top"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.1
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_combat"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.2
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_worker"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.3
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_priest"
+  }
+ ]
+}

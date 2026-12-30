@@ -11,8 +11,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
-import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
-import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -59,13 +58,24 @@ public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<Re
 		skins = loaded;
 	}
 
+	/** In the list to choose from: whatever fits what the NPC does. */
+	static final String USUAL = "-";
+
+	/** Every skin as "kind/name", for the list to choose from. */
+	static List<String> all() {
+		List<String> out = new ArrayList<>();
+		skins.forEach((kind, list) -> list.forEach(t -> out.add(kind + "/" + t.getPath().substring(t.getPath().lastIndexOf('/') + 1).replace(".png", ""))));
+		out.sort(null);
+		return out;
+	}
+
 	/** Always the same one for the same NPC. */
-	private static ResourceLocation pick(String kind, FactionNpc npc) {
+	private static ResourceLocation pick(String kind, Npc npc) {
 		List<ResourceLocation> list = skins.getOrDefault(kind, List.of());
 		return list.isEmpty() ? DEFAULT : list.get((int) Math.floorMod(npc.getUUID().getLeastSignificantBits(), (long) list.size()));
 	}
 
-	static ResourceLocation of(FactionNpc npc) {
+	static ResourceLocation of(Npc npc) {
 		CompoundTag set = npc.skin();
 		if (set.getString("skinTypeSelected").equals("npc_type")) {
 			String one = set.getString("npcTypeSkin");
@@ -78,10 +88,10 @@ public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<Re
 			}
 			return pick(set.getString("npcTypeName"), npc);
 		}
-		return pick(npc.faction() + "." + npc.role().key(), npc);
+		return pick(npc.skinKind(), npc);
 	}
 
-	static boolean slim(FactionNpc npc) {
-		return npc.skin().isEmpty() ? npc.role() == NpcRole.CIVILIAN_FEMALE : npc.skin().getBoolean("isAlexModel");
+	static boolean slim(Npc npc) {
+		return npc.slim();
 	}
 }

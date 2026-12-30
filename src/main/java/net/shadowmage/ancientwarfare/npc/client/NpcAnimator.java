@@ -6,7 +6,7 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraftforge.fml.ModList;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.npc.combat.WeaponSwing;
-import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
 
 import javax.annotation.Nullable;
 import java.util.function.Consumer;
@@ -23,7 +23,7 @@ public abstract class NpcAnimator {
 	}
 
 	public static void swing(WeaponSwing swing) {
-		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(swing.entity()) instanceof FactionNpc npc) {
+		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(swing.entity()) instanceof Npc npc) {
 			with(a -> a.start(npc, swing));
 		}
 	}
@@ -44,15 +44,15 @@ public abstract class NpcAnimator {
 		}
 	}
 
-	protected abstract void start(FactionNpc npc, WeaponSwing swing);
+	protected abstract void start(Npc npc, WeaponSwing swing);
 
 	/** First of all, once for each picture. */
-	protected abstract void prepare(FactionNpc npc, float partial);
+	protected abstract void prepare(Npc npc, float partial);
 
 	/** Moves and turns the whole NPC. */
 	protected abstract void body(PoseStack stack);
 
-	protected abstract void pose(FactionNpc npc, PlayerModel<FactionNpc> model);
+	protected abstract void pose(Npc npc, PlayerModel<Npc> model);
 
 	/** Moves and turns the item in one hand. */
 	protected abstract void heldItem(boolean left, PoseStack stack);

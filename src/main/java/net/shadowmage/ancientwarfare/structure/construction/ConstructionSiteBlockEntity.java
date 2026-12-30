@@ -34,6 +34,8 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.structure.block.ColoredBlock;
 import net.shadowmage.ancientwarfare.structure.block.FlagBlock;
 import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
@@ -89,7 +91,7 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 	}
 
 	public boolean mayManage(Player player) {
-		return player.getUUID().equals(owner.getId()) || player.hasPermissions(2);
+		return player.hasPermissions(2) || level instanceof ServerLevel server && Access.mayCommand(server.getServer(), new Owner(owner.getId(), owner.getName()), player);
 	}
 
 	public boolean finished() {
@@ -211,7 +213,7 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 
 	/** @return true if the new block may go there now */
 	private boolean clear(ServerLevel level, BlockPos pos, BlockState there, FakePlayer worker) {
-		if (!level.mayInteract(worker, pos)) {
+		if (!level.mayInteract(worker, pos) || !Access.allows(level, pos, new Owner(owner.getId(), owner.getName()), Access.Action.CHANGE)) {
 			stop(Status.PROTECTED, Component.literal(pos.toShortString()), WAIT * 5);
 			return false;
 		}

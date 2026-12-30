@@ -23,19 +23,18 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 |---|---|---|---|---|
 | Core | 5 | 4 | 2 | 11 |
 | Structures | 12 | 1 | 1 | 14 |
-| NPCs | 4 | 0 | 2 | 6 |
-| Tweaked's own changes | 4 | 1 | 10 | 15 |
+| NPCs | 7 | 0 | 3 | 10 |
+| Tweaked's own changes | 7 | 1 | 7 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 32 of 163 settled (27 ported, 3 replaced by datapack features, 2 were already switched off in the old code), 131 open. Every open one has its milestone:
+**Settings of 1.12.2:** 56 of 163 settled (49 ported, 5 replaced by datapack features, 2 were already switched off in the old code), 107 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M3a | 18 |
-| M3b | 10 |
+| M3b | 6 |
 | M4 | 23 |
 | M5 | 10 |
-| M6a | 15 |
+| M6a | 13 |
 | M6b | 3 |
 | M7 | 52 |
 
@@ -44,14 +43,14 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | State | Jars |
 |---|---|
 | Untested | 470 |
-| Loads together | 66 |
+| Loads together | 64 |
 | not assessed | 54 |
 | Tested coexistence | 44 |
 | Datapack compatibility | 40 |
-| Partially integrated | 2 |
+| Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 16 done, 44 open. **Defects:** 27 fixed, 4 open. **Automated game tests:** 115.
+**Work items:** 24 done, 39 open. **Defects:** 29 fixed, 4 open. **Automated game tests:** 137.
 
 <!-- stats:end -->
 

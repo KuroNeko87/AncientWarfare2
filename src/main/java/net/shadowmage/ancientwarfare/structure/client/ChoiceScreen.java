@@ -11,7 +11,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /** Picks one name out of many. A name that is not in the list, for example of a mod that is not installed, can be typed. */
-class ChoiceScreen extends ToolScreen {
+public class ChoiceScreen extends ToolScreen {
 	private static final int WIDTH = 300;
 	private final Screen parent;
 	private final List<String> ids;
@@ -19,7 +19,7 @@ class ChoiceScreen extends ToolScreen {
 	private final Consumer<String> chosen;
 	private EditBox search;
 
-	ChoiceScreen(Screen parent, Component title, List<String> ids, String current, Consumer<String> chosen) {
+	public ChoiceScreen(Screen parent, Component title, List<String> ids, String current, Consumer<String> chosen) {
 		super(title);
 		this.parent = parent;
 		this.ids = ids;

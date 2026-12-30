@@ -3,13 +3,20 @@ package net.shadowmage.ancientwarfare.core.command;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,6 +27,9 @@ import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Integration;
+import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.config.AWCompatConfig;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule.Option;
@@ -31,6 +41,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -44,6 +55,10 @@ public final class CompatCommand {
 		dispatcher.register(Commands.literal("aw").requires(s -> s.hasPermission(2)).then(Commands.literal("compat")
 				.then(Commands.literal("list").executes(CompatCommand::list))
 				.then(Commands.literal("status").executes(CompatCommand::status))
+				.then(Commands.literal("integrations").executes(CompatCommand::integrations))
+				.then(Commands.literal("access").then(Commands.argument("owner", GameProfileArgument.gameProfile())
+						.then(Commands.literal("player").then(Commands.argument("other", GameProfileArgument.gameProfile()).executes(CompatCommand::explainPlayer)))
+						.then(Commands.literal("block").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(CompatCommand::explainBlock)))))
 				.then(Commands.literal("validate").executes(CompatCommand::validate))
 				.then(Commands.literal("report").executes(CompatCommand::report))
 				.then(Commands.literal("reload").requires(s -> s.hasPermission(3)).executes(CompatCommand::reload))));
@@ -94,6 +109,58 @@ public final class CompatCommand {
 		}
 		say(c, Component.translatable("commands.ancientwarfare.compat.status", AWCompatConfig.mode().name(), rules.size(), real, fallback, empty));
 		return rules.size();
+	}
+
+	/** Every integration with its state, and why it does not work if it does not. */
+	private static int integrations(CommandContext<CommandSourceStack> c) {
+		int active = 0;
+		for (Integration i : Integration.values()) {
+			Integration.State state = i.state();
+			active += state == Integration.State.ACTIVE ? 1 : 0;
+			ChatFormatting color = switch (state) {
+				case ACTIVE -> ChatFormatting.GREEN;
+				case ABSENT -> i.mode() == Integration.Mode.ON ? ChatFormatting.RED : ChatFormatting.GRAY;
+				case OFF -> i.protects ? ChatFormatting.RED : ChatFormatting.YELLOW;
+				case FAILED -> ChatFormatting.RED;
+			};
+			MutableComponent line = Component.literal(i.key()).append(" (" + i.mode() + "): ")
+					.append(Component.translatable("commands.ancientwarfare.compat.integration." + state.name().toLowerCase(Locale.ROOT), i.mod == null ? "minecraft" : i.mod, i.mod == null ? "1.20.1" : i.version(), String.valueOf(i.failure())).withStyle(color));
+			if (i.protects && (state == Integration.State.OFF || state == Integration.State.FAILED)) {
+				line.append(" ").append(Component.translatable("commands.ancientwarfare.compat.integration.closed"));
+			}
+			say(c, line.withStyle(s -> s.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(i.purpose)))));
+		}
+		return active;
+	}
+
+	private static Owner profile(CommandContext<CommandSourceStack> c, String name) throws CommandSyntaxException {
+		GameProfile p = GameProfileArgument.getGameProfiles(c, name).iterator().next();
+		return new Owner(p.getId(), p.getName());
+	}
+
+	private static int say(CommandContext<CommandSourceStack> c, String about, List<Access.Answer> answers) {
+		say(c, Component.literal(about));
+		for (Access.Answer a : answers) {
+			String who = a.provider().isEmpty() ? "=" : a.provider() + ":";
+			say(c, Component.literal("  " + who + " " + a.answer()).withStyle(a.provider().isEmpty() ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+		}
+		return answers.size();
+	}
+
+	private static int explainPlayer(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+		Owner owner = profile(c, "owner");
+		Owner other = profile(c, "other");
+		return say(c, owner.name() + " > " + other.name(), Access.explain(c.getSource().getServer(), owner, other));
+	}
+
+	private static int explainBlock(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+		Owner owner = profile(c, "owner");
+		BlockPos pos = BlockPosArgument.getLoadedBlockPos(c, "pos");
+		int lines = 0;
+		for (Access.Action action : Access.Action.values()) {
+			lines += say(c, owner.name() + " " + action.name().toLowerCase(Locale.ROOT) + " " + pos.toShortString(), Access.explain(c.getSource().getLevel(), pos, owner, action));
+		}
+		return lines;
 	}
 
 	/** Names that belong to an installed mod but do not exist there: a misspelling, or the mod changed. */

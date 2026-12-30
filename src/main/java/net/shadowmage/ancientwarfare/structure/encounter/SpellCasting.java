@@ -8,8 +8,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fml.ModList;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
@@ -52,16 +52,16 @@ public final class SpellCasting {
 	public static Provider provider() {
 		if (!searched) {
 			searched = true;
-			if (ModList.get().isLoaded("irons_spellbooks")) {
+			if (Integration.IRONS_SPELLS.installed()) {
 				try {
 					provider = new IronsSpells();
 				}
 				catch (ReflectiveOperationException | LinkageError e) {
-					AncientWarfareCore.LOG.error("Iron's Spells is installed but its API is not the expected one; creatures will not cast its spells", e);
+					Integration.IRONS_SPELLS.failed(e);
 				}
 			}
 		}
-		return provider;
+		return Integration.IRONS_SPELLS.active() ? provider : null;
 	}
 
 	/** @param spells list of {id, level, cooldown} */

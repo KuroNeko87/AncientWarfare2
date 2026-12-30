@@ -9,6 +9,7 @@ Package `net.shadowmage.ancientwarfare`:
 | Package | Holds | Saved in |
 |---|---|---|
 | `core.research`, `core.menu`, `core.recipe` | Goals, queue, two benches, gated recipes | World data, by player UUID |
+| `core.access` | Who belongs with whom, whose land it is, switches of all integrations. `core.compat` holds the classes that name other mods | |
 | `core.replace` | Rules for content of missing mods | Datapacks |
 | `core.network`, `structure.network` | Two channels. Clients send only IDs and wishes; the server works out the rest | |
 | `structure.building` | Datapack buildings, placing at once or over time, undo | Region files per dimension |
@@ -18,6 +19,8 @@ Package `net.shadowmage.ancientwarfare`:
 | `structure.conquest` | Placed buildings, who owns them, taking them | World data per dimension |
 | `structure.construction`, `structure.gate` | Building in survival; gates | Block entity, entity |
 | `npc.entity`, `npc.faction` | One class for fifteen roles; what differs is data. Standings | Entity, world data |
+| `npc.entity.HiredNpc`, `npc.menu`, `npc.item` | People of players: one class, three kinds, the tool decides the trade. Commands, written orders, contracts | Entity, items |
+| `npc.town` | Town hall: stores, alarm, the dead | Block entity |
 | `npc.combat` | How weapons are swung; from Bannerhost | |
 
 ## Rules

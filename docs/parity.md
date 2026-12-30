@@ -85,7 +85,11 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
 | Trading with faction traders, 132 trade lists, changing offers in creative mode | Ported, tested | `TradeGameTests`, client run with the mouse. Two real clients at one trader: not tested | Lists are datapack files |
 | Bard songs, siege engines, dialogue | Not started | |
-| Player-owned NPCs, workers, orders, town hall | Not started | |
+| Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Workers wait for work sites (M3b), engineers for siege engines (M7) |
+| Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns: M6a |
+| Teams and claims | New, tested | [faction-integrations.md](faction-integrations.md). 1.12.2 knew teams of the scoreboard and FTB, but no claims |
+| Skins of players by name | Not started | Any of the mod's own skins can be chosen. The rest: M6b |
+| Traders, couriers, bards and siege engineers of players; work, trade and routing orders | Not started | M3b, M4, M5, M7 |
 
 ## Behaviour this fork added (since upstream `446b7db2c`)
 
@@ -103,9 +107,9 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
 | Faction blacklist for generation | `WorldGenStructureManager` | Not started |
 | Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
-| NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Not started |
-| Move orders come first | `NpcPlayerOwned` | Not started |
-| Demons immune to fire | `NpcFaction` | Not started |
+| NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Ported, tested: `nothingIsLostOrDoubledInDeath` |
+| Move orders come first | `NpcPlayerOwned` | Ported, tested: `moveOrdersComeFirst` |
+| Demons immune to fire | `NpcFaction` | Ported (M2d) |
 | Lava structures, bad template handling | `StructureValidatorLava`, `TemplateLoader` | Not started |
 | Quarry fires harvest events | `WorkSiteQuarry` | Not started |
 

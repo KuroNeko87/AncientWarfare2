@@ -1,6 +1,10 @@
 package net.shadowmage.ancientwarfare.core.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.shadowmage.ancientwarfare.core.access.Integration;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /** Per-world rules. Forge sends these to connected clients. Legacy keys are listed in docs/config-map.csv. */
 public final class AWCoreConfig {
@@ -10,6 +14,8 @@ public final class AWCoreConfig {
 	public static final ForgeConfigSpec.DoubleValue ENERGY_PER_WORK_UNIT;
 	public static final ForgeConfigSpec.DoubleValue ENERGY_PER_RESEARCH_UNIT;
 	public static final ForgeConfigSpec.DoubleValue RESEARCH_PER_TICK;
+
+	public static final Map<Integration, ForgeConfigSpec.EnumValue<Integration.Mode>> INTEGRATIONS = new EnumMap<>(Integration.class);
 
 	static {
 		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -26,6 +32,13 @@ public final class AWCoreConfig {
 		b.push("work");
 		ENERGY_PER_WORK_UNIT = b.comment("Energy a work site gains from one use of a quill or hammer. Default: 50.0")
 				.defineInRange("energy_per_work_unit", 50.0D, 0.0D, 1600.0D);
+		b.pop();
+		b.comment("What this mod uses of others. AUTO: if it is installed. ON: the same, and a missing mod is reported as an error. OFF: never.",
+				"/aw compat integrations shows what works and why not. Takes effect immediately.").push("integrations");
+		for (Integration i : Integration.values()) {
+			String off = i.protects ? " OFF while the mod is installed: people and machines touch no block at all, because nobody can say whose land it is." : "";
+			INTEGRATIONS.put(i, b.comment(i.purpose + "." + off).defineEnum(i.key(), Integration.Mode.AUTO));
+		}
 		b.pop();
 		SPEC = b.build();
 	}

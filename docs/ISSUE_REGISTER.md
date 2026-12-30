@@ -36,6 +36,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-14 | low | fixed | Two converted stakes burned that had been out in 1.12.2, and the stake of the bishops' village | alpha 7 | `statuesAndStakesKeepTheirFigures` |
 | BUG-M2E-15 | low | open | The game test `damagedMemoryChangesNothing` failed once, in a run in which other tests had failed and left players behind. Not seen again in more than ten runs; it now says what differs | R0 | |
 | BUG-M2E-16 | medium | fixed | With some mods installed (seen beside the 151 jars of the pack) Minecraft does not upgrade old creatures. Converting templates there gave creatures with old names and settings, without a word. The converter now refuses and says where to do it | alpha 7 | T-03 |
+| BUG-M3A-01 | medium | fixed | NPCs with shields never raised them, unlike in 1.12.2, and nobody had written it down | alpha 8 | `shieldsGoUpAndComeDown` |
+| BUG-M3A-02 | medium | fixed | Gates, captured buildings and construction sites knew only scoreboard teams, or no team at all | alpha 8 | `AccessGameTests`, `scoreboardTeamsWork` |
 
 ## Environment, not this mod
 
@@ -43,4 +45,5 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 |---|---|
 | Immersive Optimization freezes creatures where no player is near | Tests by command without a player nearby prove nothing |
 | Mods in the pack arm every zombie | A test must empty its hands first |
+| Open Parties and Claims cannot start in Forge's game test server (it has no player cache) | Tested in a finished server instead, `V3-claims` of the verify script |
 | 3 GB are not enough for the server with 151 jars | It runs out of memory while loading; 5 GB are fine |

@@ -23,8 +23,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.ModList;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
@@ -178,7 +178,7 @@ public final class LootSettings {
 		return switch (AWStructureConfig.LOOT_PER_PLAYER.get()) {
 			case ALWAYS -> true;
 			case NEVER -> false;
-			case AUTO -> ModList.get().isLoaded("lootr");
+			case AUTO -> Integration.LOOTR.active();
 		};
 	}
 

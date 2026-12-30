@@ -41,8 +41,9 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.Team;
 import net.minecraftforge.network.NetworkHooks;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
@@ -236,21 +237,16 @@ public class GateEntity extends Entity {
 			return true;
 		}
 		if (owner != null) {
-			return owned(owner, ownerName, player);
+			return level() instanceof ServerLevel server && Access.mayCommand(server.getServer(), new Owner(owner, ownerName), player);
 		}
 		if (level() instanceof ServerLevel server) {
 			StructureRecords.Entry building = StructureRecords.of(server).at(blockPosition());
 			if (building != null && building.claimed()) {
-				return owned(building.owner(), building.ownerName(), player);
+				return Access.mayCommand(server.getServer(), Owner.of(building.owner(), building.ownerName()), player);
 			}
 			return faction.isEmpty() || Standings.of(server.getServer()).get(player.getUUID(), faction) > 0;
 		}
 		return false;
-	}
-
-	private static boolean owned(@Nullable UUID owner, String name, Player player) {
-		Team team = player.getTeam();
-		return player.getUUID().equals(owner) || team != null && team.getPlayers().contains(name);
 	}
 
 	/** Sneaking with an empty hand takes a gate of one's own down. Operators in creative mode get its settings instead. */

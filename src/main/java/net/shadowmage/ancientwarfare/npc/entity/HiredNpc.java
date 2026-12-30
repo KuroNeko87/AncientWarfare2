@@ -1,0 +1,743 @@
+package net.shadowmage.ancientwarfare.npc.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.util.ITeleporter;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.core.access.Relation;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
+import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
+import net.shadowmage.ancientwarfare.npc.item.NpcContractItem;
+import net.shadowmage.ancientwarfare.npc.item.Orders;
+import net.shadowmage.ancientwarfare.npc.menu.NpcMenu;
+import net.shadowmage.ancientwarfare.npc.town.TownHallBlockEntity;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Somebody who works for a player. Whatever it does to the world, it does in the name of its {@link Owner}, who may be offline; {@link Access}
+ * is asked every time. {@link HiredKind} says what it can be, the thing in its hand what it is.
+ */
+public class HiredNpc extends Npc {
+	private static final TagKey<EntityType<?>> ENEMIES = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(AncientWarfareNpc.MOD_ID, "targets/hostile"));
+	private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(HiredNpc.class, EntityDataSerializers.STRING);
+	/** Slots behind the six of the body. */
+	public static final int ORDERS = 0;
+	public static final int UPKEEP = 1;
+
+	private final HiredKind kind;
+	@Nullable
+	private Owner owner;
+	private final ItemStack[] papers = {ItemStack.EMPTY, ItemStack.EMPTY};
+	private int food;
+	@Nullable
+	private BlockPos home;
+	@Nullable
+	private GlobalPos townHall;
+	/** Where food is fetched without a written order: what the baton said, or else the town hall. */
+	@Nullable
+	private GlobalPos larder;
+	private boolean alarmed;
+	private boolean standGround;
+	@Nullable
+	private NpcCommand command;
+	@Nullable
+	private UUID following;
+	int patrolIndex;
+
+	public HiredNpc(EntityType<? extends HiredNpc> type, Level level, HiredKind kind) {
+		super(type, level);
+		this.kind = kind;
+		if (!level.isClientSide) {
+			goals();
+		}
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			setDropChance(slot, 0.0F); // what happens to them is decided in dropAllDeathLoot()
+		}
+	}
+
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		entityData.define(OWNER_NAME, "");
+	}
+
+	private void goals() {
+		goalSelector.addGoal(0, new FloatGoal(this));
+		goalSelector.addGoal(0, new OpenDoorGoal(this, true));
+		goalSelector.addGoal(1, new HiredGoals.Obey(this)); // before fighting: who is told to go goes, as in the Tweaked fork
+		boolean fights = kind == HiredKind.COMBAT;
+		if (!fights) {
+			goalSelector.addGoal(2, new HiredGoals.Follow(this));
+			goalSelector.addGoal(3, new HiredGoals.Flee(this));
+			goalSelector.addGoal(4, new HiredGoals.Shelter(this));
+		}
+		goalSelector.addGoal(5, new HiredGoals.FetchFood(this));
+		goalSelector.addGoal(6, new HiredGoals.Hungry(this));
+		if (fights) {
+			goalSelector.addGoal(7, new ShieldGoal(this));
+			goalSelector.addGoal(8, new HiredGoals.Fight(this));
+			goalSelector.addGoal(8, new HiredGoals.Shoot(this));
+			goalSelector.addGoal(9, new HiredGoals.Follow(this));
+			goalSelector.addGoal(10, new HiredGoals.Shelter(this));
+			goalSelector.addGoal(11, new HealGoal(this, () -> is("medic"), this::isFriend, () -> 0.5F));
+			goalSelector.addGoal(12, new HiredGoals.Patrol(this));
+		}
+		if (kind == HiredKind.PRIEST) {
+			goalSelector.addGoal(12, new HiredGoals.Revive(this));
+		}
+		goalSelector.addGoal(13, new HiredGoals.GoHome(this));
+		goalSelector.addGoal(20, new LookAtPlayerGoal(this, Player.class, 3.0F));
+		goalSelector.addGoal(21, new WaterAvoidingRandomStrollGoal(this, 0.6D, 0.002F));
+		goalSelector.addGoal(22, new RandomLookAroundGoal(this));
+		if (fights) {
+			targetSelector.addGoal(1, new HiredGoals.HelpOwner(this));
+			targetSelector.addGoal(2, new HurtByTargetGoal(this));
+			targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, this::isEnemy));
+		}
+	}
+
+	// ---- who it is
+
+	public HiredKind kind() {
+		return kind;
+	}
+
+	/** Such as "archer"; empty if it holds nothing useful. */
+	public String subtype() {
+		return kind.trade(getMainHandItem());
+	}
+
+	boolean is(String subtype) {
+		return subtype().equals(subtype);
+	}
+
+	@Override
+	public String skinKind() {
+		String subtype = subtype();
+		return subtype.isEmpty() ? kind.key() : kind.key() + "." + subtype;
+	}
+
+	@Override
+	protected String voice() {
+		return slim() ? "human_female" : "human";
+	}
+
+	@Override
+	protected boolean fighter() {
+		return kind == HiredKind.COMBAT;
+	}
+
+	@Override
+	protected Component getTypeName() {
+		return Component.translatable("entity.ancientwarfarenpc." + skinKind());
+	}
+
+	@Override
+	protected void levelled() {
+		applyLevels();
+	}
+
+	/** Damage depends on the experience in the present trade. */
+	private void applyLevels() {
+		base(Attributes.MAX_HEALTH, kind.health + levels().level());
+		base(Attributes.ATTACK_DAMAGE, 1.0D + levels().level(trade()) * AWNpcConfig.LEVEL_DAMAGE.get());
+	}
+
+	@Override
+	public void onEquipItem(EquipmentSlot slot, ItemStack old, ItemStack now) {
+		super.onEquipItem(slot, old, now);
+		if (slot == EquipmentSlot.MAINHAND && !level().isClientSide && isAddedToWorld()) {
+			applyLevels();
+		}
+	}
+
+	// ---- whose it is
+
+	@Nullable
+	public Owner owner() {
+		return owner;
+	}
+
+	public void setOwner(@Nullable Owner owner) {
+		this.owner = owner;
+		entityData.set(OWNER_NAME, owner == null ? "" : owner.name());
+	}
+
+	/** For the label over its head; also known on the client. */
+	public String ownerName() {
+		return entityData.get(OWNER_NAME);
+	}
+
+	/** Only on the server. */
+	public boolean mayCommand(Player player) {
+		return level() instanceof ServerLevel server && Access.mayCommand(server.getServer(), owner, player);
+	}
+
+	@Override
+	public boolean mayDress(Player player) {
+		return mayCommand(player);
+	}
+
+	/** To whom the creature belongs, if anybody. */
+	@Nullable
+	private static Owner ownerOf(Entity e) {
+		if (e instanceof Player player) {
+			return Owner.of(player);
+		}
+		if (e instanceof HiredNpc npc) {
+			return npc.owner;
+		}
+		return e instanceof OwnableEntity pet && pet.getOwnerUUID() != null ? new Owner(pet.getOwnerUUID(), pet.getOwner() instanceof Player p ? p.getGameProfile().getName() : "") : null;
+	}
+
+	/** Between this NPC's owner and whoever the creature belongs to; null if it belongs to nobody. */
+	@Nullable
+	public Relation relation(Entity other) {
+		Owner theirs = ownerOf(other);
+		if (theirs == null || !(level() instanceof ServerLevel server)) {
+			return null;
+		}
+		return owner == null ? Relation.UNKNOWN : Access.relation(server.getServer(), owner, theirs);
+	}
+
+	public boolean isFriend(LivingEntity other) {
+		Relation relation = relation(other);
+		return relation != null && relation.friendly();
+	}
+
+	/** Fights between players, also by their people, only where both the server and the land allow them. */
+	private boolean mayFight(LivingEntity other) {
+		return !(other instanceof Player || other instanceof HiredNpc) || level() instanceof ServerLevel server && Access.allows(server, other.blockPosition(), owner, Access.Action.FIGHT_PLAYERS);
+	}
+
+	@Override
+	public boolean isEnemy(LivingEntity other) {
+		if (other == this || !(level() instanceof ServerLevel server)) {
+			return false;
+		}
+		if (other instanceof Player || other instanceof HiredNpc) {
+			return AWNpcConfig.ATTACK_STRANGERS.get() && !(other instanceof Player p && (p.isCreative() || p.isSpectator())) && relation(other) == Relation.NONE && mayFight(other);
+		}
+		if (other instanceof FactionNpc npc) {
+			return owner != null && Standings.of(server.getServer()).hostile(owner.id(), npc.faction());
+		}
+		return other.getType().is(ENEMIES) && !isFriend(other);
+	}
+
+	/** Also whom it may be ordered to attack and whom its stray blows can hit. */
+	@Override
+	public boolean canAttack(LivingEntity target) {
+		return super.canAttack(target) && !isFriend(target) && mayFight(target);
+	}
+
+	@Override
+	public boolean isAlliedTo(Entity other) {
+		return super.isAlliedTo(other) || level() instanceof ServerLevel && other instanceof LivingEntity living && isFriend(living);
+	}
+
+	@Override
+	public boolean hurt(DamageSource source, float amount) {
+		if (source.getEntity() instanceof LivingEntity attacker && attacker != this && level() instanceof ServerLevel server) {
+			if (isFriend(attacker)) {
+				return false;
+			}
+			Owner theirs = attacker instanceof Player || attacker instanceof HiredNpc ? ownerOf(attacker) : null;
+			if (theirs != null && !Access.allows(server, blockPosition(), theirs, Access.Action.FIGHT_PLAYERS)) {
+				return false;
+			}
+		}
+		return super.hurt(source, amount);
+	}
+
+	@Override
+	public boolean addEffect(MobEffectInstance effect, @Nullable Entity from) {
+		return !(from instanceof LivingEntity thrower && !effect.getEffect().isBeneficial() && isFriend(thrower)) && super.addEffect(effect, from);
+	}
+
+	// ---- orders
+
+	public ItemStack paper(int which) {
+		return papers[which];
+	}
+
+	public void setPaper(int which, ItemStack stack) {
+		papers[which] = stack;
+		if (which == ORDERS) {
+			patrolIndex = 0;
+		}
+	}
+
+	@Nullable
+	public NpcCommand command() {
+		return command;
+	}
+
+	/** Everything the baton can say. The caller has checked who is speaking. */
+	public void obey(CommandBatonItem.Mode mode, @Nullable BlockPos pos, @Nullable LivingEntity target) {
+		switch (mode) {
+			case CLEAR -> {
+				command = null;
+				following = null;
+				setTarget(null);
+			}
+			case ATTACK -> {
+				if (target == null) {
+					command = pos == null ? null : new NpcCommand(NpcCommand.Type.ATTACK_AREA, pos, null);
+				} else if (kind == HiredKind.COMBAT && canAttack(target)) {
+					command = null;
+					setTarget(target);
+				}
+			}
+			case MOVE -> {
+				if (target != this) {
+					command = target != null ? new NpcCommand(NpcCommand.Type.GUARD, null, target.getUUID()) : pos == null ? null : new NpcCommand(NpcCommand.Type.MOVE, pos, null);
+				}
+			}
+			case SET_HOME -> setHome(pos);
+			case CLEAR_HOME -> setHome(null);
+			case SET_UPKEEP -> larder = pos == null ? larder : GlobalPos.of(level().dimension(), pos);
+			case CLEAR_UPKEEP -> larder = null;
+		}
+	}
+
+	void done() {
+		command = null;
+	}
+
+	@Nullable
+	public UUID following() {
+		return following;
+	}
+
+	public void follow(@Nullable Player player) {
+		following = player == null ? null : player.getUUID();
+	}
+
+	public boolean standsGround() {
+		return standGround;
+	}
+
+	public void setStandGround(boolean stand) {
+		standGround = stand;
+	}
+
+	// ---- home
+
+	@Nullable
+	public BlockPos home() {
+		return home;
+	}
+
+	public void setHome(@Nullable BlockPos pos) {
+		home = pos == null ? null : pos.immutable();
+		if (home == null) {
+			clearRestriction();
+		} else {
+			restrictTo(home, 50);
+		}
+	}
+
+	/** Soldiers keep watch; others go to bed. */
+	boolean isBedtime() {
+		return kind != HiredKind.COMBAT && level().isNight();
+	}
+
+	// ---- food
+
+	public int food() {
+		return food;
+	}
+
+	public void setFood(int ticks) {
+		food = Math.max(0, ticks);
+	}
+
+	public boolean needsFood() {
+		return kind != HiredKind.COMBAT || AWNpcConfig.SOLDIERS_EAT.get();
+	}
+
+	public boolean hungry() {
+		return needsFood() && food == 0;
+	}
+
+	/** For how long it eats at a time. */
+	public int appetite() {
+		Orders.Upkeep order = Orders.Upkeep.read(papers[UPKEEP]);
+		return order == null ? Orders.DEFAULT_UPKEEP : order.amount();
+	}
+
+	/** Where food is, if in this dimension. */
+	@Nullable
+	public BlockPos larder() {
+		Orders.Upkeep order = Orders.Upkeep.read(papers[UPKEEP]);
+		if (order != null) {
+			return order.in(level()) ? order.pos() : null;
+		}
+		GlobalPos at = larder != null ? larder : townHall;
+		return at != null && at.dimension() == level().dimension() ? at.pos() : null;
+	}
+
+	/** Eats out of the container there until full. */
+	void eatFrom(BlockPos pos) {
+		if (level() instanceof ServerLevel server && Access.allows(server, pos, owner, Access.Action.USE)) {
+			Orders.Upkeep order = Orders.Upkeep.read(papers[UPKEEP]);
+			var from = Food.larder(server, pos, order == null ? null : order.side());
+			if (from != null) {
+				setFood(food + Food.take(server, pos, from, appetite() - food));
+			}
+		}
+	}
+
+	// ---- town hall
+
+	/** The nearest one it hears of becomes its own. */
+	public void heard(TownHallBlockEntity hall) {
+		GlobalPos there = GlobalPos.of(level().dimension(), hall.getBlockPos());
+		TownHallBlockEntity mine = townHall();
+		if (mine == null || distanceToSqr(there.pos().getCenter()) < distanceToSqr(mine.getBlockPos().getCenter())) {
+			townHall = there;
+			mine = hall;
+		}
+		alarmed = mine.alarm();
+	}
+
+	/** Null as well if it stands in a place that is not loaded. */
+	@Nullable
+	public TownHallBlockEntity townHall() {
+		if (townHall == null || !(level() instanceof ServerLevel server)) {
+			return null;
+		}
+		if (townHall.dimension() != level().dimension()) {
+			townHall = null;
+			return null;
+		}
+		if (!level().isLoaded(townHall.pos())) {
+			return null;
+		}
+		if (level().getBlockEntity(townHall.pos()) instanceof TownHallBlockEntity hall && hall.owner() != null && owner != null && Access.relation(server.getServer(), owner, hall.owner()).mayCommand()) {
+			return hall;
+		}
+		townHall = null;
+		alarmed = false;
+		return null;
+	}
+
+	boolean alarmed() {
+		return alarmed;
+	}
+
+	// ---- windows and hands
+
+	/** What somebody hears who has no say here. */
+	public Component refusal() {
+		return Component.translatable("message.ancientwarfarenpc." + (owner == null ? "nobodys" : "not_yours"), getDisplayName(), ownerName());
+	}
+
+	@Override
+	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+		ItemStack held = player.getItemInHand(hand);
+		if (held.getItem() instanceof CommandBatonItem) {
+			return InteractionResult.PASS; // the baton does the rest
+		}
+		if (hand != InteractionHand.MAIN_HAND || !isAlive()) {
+			return InteractionResult.PASS;
+		}
+		if (player instanceof ServerPlayer visitor) {
+			if (!mayCommand(player)) {
+				player.displayClientMessage(refusal(), true);
+			} else if (!player.isSecondaryUseActive() && food < appetite() && needsFood() && Food.value(held) > 0) {
+				setFood(food + Food.value(held));
+				ItemStack rest = held.getCraftingRemainingItem();
+				if (!player.getAbilities().instabuild) {
+					held.shrink(1);
+					if (!rest.isEmpty()) {
+						player.getInventory().placeItemBackInInventory(rest);
+					}
+				}
+				playSound(net.minecraft.sounds.SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+			} else if (player.isSecondaryUseActive()) {
+				boolean stop = player.getUUID().equals(following);
+				follow(stop ? null : player);
+				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc." + (stop ? "stays" : "follows"), getDisplayName()), true);
+			} else {
+				NpcMenu.open(visitor, this);
+			}
+		}
+		return InteractionResult.sidedSuccess(level().isClientSide);
+	}
+
+	@Override
+	public boolean canBeLeashed(Player player) {
+		return false;
+	}
+
+	@Override
+	public ItemStack getPickResult() {
+		return NpcContractItem.of(kind);
+	}
+
+	// ---- coming and going
+
+	/** All that makes this NPC itself, without place and time. */
+	public CompoundTag portrait() {
+		CompoundTag tag = new CompoundTag();
+		addAdditionalSaveData(tag);
+		List.of("home", "townHall", "larder", "command", "following", "SleepingX", "SleepingY", "SleepingZ", "Leash", "HurtTime", "DeathTime", "HurtByTimestamp", "FallFlying", "ActiveEffects", "PersistenceRequired",
+				"owner", "ownerName", "Brain").forEach(tag::remove);
+		if (hasCustomName()) {
+			tag.putString("name", Component.Serializer.toJson(getCustomName()));
+		}
+		tag.putFloat("Health", Math.max(1.0F, getHealth()));
+		return tag;
+	}
+
+	public void resemble(CompoundTag portrait) {
+		readAdditionalSaveData(portrait);
+		if (portrait.contains("name")) {
+			setCustomName(NpcContractItem.name(portrait.getString("name")));
+		}
+	}
+
+	/** Back into a contract with everything it carries. The caller has checked who asks. @return empty if it is not there any more */
+	public ItemStack packUp() {
+		if (level().isClientSide || !isAlive() || isRemoved()) {
+			return ItemStack.EMPTY;
+		}
+		stopSleepingIfNeeded();
+		stopRiding();
+		ItemStack contract = NpcContractItem.of(kind);
+		NpcContractItem.setPortrait(contract, portrait());
+		discard();
+		return contract;
+	}
+
+	private void stopSleepingIfNeeded() {
+		if (isSleeping()) {
+			stopSleeping();
+		}
+	}
+
+	private void drop(ItemStack stack) {
+		if (!stack.isEmpty() && !net.minecraft.world.item.enchantment.EnchantmentHelper.hasVanishingCurse(stack)) {
+			spawnAtLocation(stack);
+		}
+	}
+
+	/** Every thing it has is either kept with the town hall for a priest or dropped, never both. */
+	@Override
+	protected void dropAllDeathLoot(DamageSource source) {
+		TownHallBlockEntity hall = townHall();
+		boolean keepGear = hall != null && AWNpcConfig.KEEP_EQUIPMENT.get();
+		boolean keepPapers = hall != null && AWNpcConfig.KEEP_ORDERS.get();
+		String subtype = subtype(); // both change with empty hands
+		Component name = getDisplayName().copy();
+		Component cause = source.getLocalizedDeathMessage(this);
+		List<ItemStack> drops = new ArrayList<>();
+		if (!keepGear) {
+			for (EquipmentSlot slot : EquipmentSlot.values()) {
+				drops.add(getItemBySlot(slot));
+				setItemSlot(slot, ItemStack.EMPTY);
+			}
+		}
+		if (!keepPapers) {
+			for (int i = 0; i < papers.length; i++) {
+				drops.add(papers[i]);
+				papers[i] = ItemStack.EMPTY;
+			}
+		}
+		if (hall != null) {
+			hall.mourn(this, subtype, name, cause);
+			for (EquipmentSlot slot : EquipmentSlot.values()) {
+				setItemSlot(slot, ItemStack.EMPTY);
+			}
+			papers[ORDERS] = ItemStack.EMPTY;
+			papers[UPKEEP] = ItemStack.EMPTY;
+		}
+		drops.forEach(this::drop);
+		super.dropAllDeathLoot(source);
+	}
+
+	@Override
+	protected ResourceLocation getDefaultLootTable() {
+		return BuiltInLootTables.EMPTY;
+	}
+
+	@Override
+	public boolean removeWhenFarAway(double distance) {
+		return false;
+	}
+
+	@Override
+	public boolean requiresCustomPersistence() {
+		return true;
+	}
+
+	/** Places in the old world mean nothing in the new one. */
+	@Nullable
+	@Override
+	public Entity changeDimension(ServerLevel to, ITeleporter teleporter) {
+		Entity there = super.changeDimension(to, teleporter);
+		if (there instanceof HiredNpc npc && npc != this) {
+			npc.command = null;
+			npc.setHome(npc.blockPosition());
+		}
+		return there;
+	}
+
+	@Override
+	public void onAddedToWorld() {
+		super.onAddedToWorld();
+		if (!level().isClientSide) {
+			applyLevels();
+			if (home != null) {
+				restrictTo(home, 50);
+			}
+		}
+	}
+
+	@Override
+	public void aiStep() {
+		if (level() instanceof ServerLevel && isAlive()) {
+			if (food > 0 && !isSleeping()) {
+				food--;
+			}
+			if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && !hungry()) {
+				heal(1.0F);
+			}
+			if (tickCount % 40 == 0 && is("commander")) {
+				encourage();
+			}
+			if (tickCount % 20 == 0 && getTarget() != null && !canAttack(getTarget())) {
+				setTarget(null); // peace was made, or the enemy stepped onto protected land
+			}
+		}
+		super.aiStep();
+	}
+
+	/** A commander makes the soldiers around stronger. */
+	private void encourage() {
+		double range = getAttributeValue(Attributes.FOLLOW_RANGE) / 2.0D;
+		for (HiredNpc npc : level().getEntitiesOfClass(HiredNpc.class, new AABB(blockPosition()).inflate(range, range / 2.0D, range), n -> n != this && n.kind == HiredKind.COMBAT && !n.is("commander"))) {
+			Relation relation = relation(npc);
+			if (relation != null && relation.mayCommand()) {
+				npc.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false));
+			}
+		}
+	}
+
+	@Override
+	public void performRangedAttack(LivingEntity target, float power) {
+		int highest = Math.max(1, AWNpcConfig.COMBAT_MAX_LEVEL.get());
+		shoot(target, power, 8.0F * (1.0F - (float) Math.sqrt(Math.min(1.0D, (double) levels().level() / highest))));
+	}
+
+	// ---- saving
+
+	private static CompoundTag write(GlobalPos pos) {
+		CompoundTag tag = NbtUtils.writeBlockPos(pos.pos());
+		tag.putString("dim", pos.dimension().location().toString());
+		return tag;
+	}
+
+	@Nullable
+	private static GlobalPos readPos(CompoundTag tag, String key) {
+		CompoundTag t = tag.getCompound(key);
+		ResourceLocation dimension = ResourceLocation.tryParse(t.getString("dim"));
+		return !tag.contains(key) || dimension == null ? null : GlobalPos.of(net.minecraft.resources.ResourceKey.create(Registries.DIMENSION, dimension), NbtUtils.readBlockPos(t));
+	}
+
+	@Override
+	public void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		Owner.write(tag, owner);
+		tag.putInt("food", food);
+		if (!papers[ORDERS].isEmpty()) {
+			tag.put("ordersStack", papers[ORDERS].save(new CompoundTag()));
+		}
+		if (!papers[UPKEEP].isEmpty()) {
+			tag.put("upkeepStack", papers[UPKEEP].save(new CompoundTag()));
+		}
+		if (home != null) {
+			tag.put("home", NbtUtils.writeBlockPos(home));
+		}
+		if (townHall != null) {
+			tag.put("townHall", write(townHall));
+		}
+		if (larder != null) {
+			tag.put("larder", write(larder));
+		}
+		if (command != null) {
+			tag.put("command", command.save());
+		}
+		if (following != null) {
+			tag.putUUID("following", following);
+		}
+		if (standGround) {
+			tag.putBoolean("donotpursue", true);
+		}
+		tag.putInt("patrolIndex", patrolIndex);
+		if (!skin().isEmpty()) {
+			tag.put("skinSettings", skin().copy());
+		}
+	}
+
+	@Override
+	public void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		setOwner(Owner.read(tag));
+		setFood(tag.getInt("food"));
+		papers[ORDERS] = ItemStack.of(tag.getCompound("ordersStack"));
+		papers[UPKEEP] = ItemStack.of(tag.getCompound("upkeepStack"));
+		setHome(tag.contains("home", net.minecraft.nbt.Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(tag.getCompound("home")) : null);
+		townHall = readPos(tag, "townHall");
+		larder = readPos(tag, "larder");
+		command = NpcCommand.read(tag.getCompound("command"));
+		following = tag.hasUUID("following") ? tag.getUUID("following") : null;
+		standGround = tag.getBoolean("donotpursue");
+		patrolIndex = tag.getInt("patrolIndex");
+		setSkin(tag.getCompound("skinSettings"));
+		applyLevels();
+	}
+}

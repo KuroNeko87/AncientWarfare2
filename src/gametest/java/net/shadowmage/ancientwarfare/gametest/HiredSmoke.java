@@ -1,0 +1,296 @@
+package net.shadowmage.ancientwarfare.gametest;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.config.AWNpcClientConfig;
+import net.shadowmage.ancientwarfare.npc.entity.HiredKind;
+import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
+import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
+import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
+import net.shadowmage.ancientwarfare.npc.item.NpcContractItem;
+import net.shadowmage.ancientwarfare.npc.item.Orders;
+import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
+import net.shadowmage.ancientwarfare.npc.network.Views;
+import net.shadowmage.ancientwarfare.npc.town.TownHallBlockEntity;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Hires people with real clicks and requests, dresses and commands them, and looks at every window. */
+final class HiredSmoke {
+	private static BlockPos home;
+	private static final List<HiredNpc> PEOPLE = new ArrayList<>();
+
+	private HiredSmoke() {}
+
+	private static BlockPos at(int x, int z) {
+		return home.offset(x, 0, z);
+	}
+
+	private static void press(Minecraft mc, String text) {
+		((Button) mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals(text)).findFirst()
+				.orElseThrow(() -> new IllegalStateException("no button " + text + " in " + mc.screen))).onPress();
+	}
+
+	private static void opened(Minecraft mc, String type) {
+		ClientSmoke.check(mc.screen != null && mc.screen.getClass().getSimpleName().equals(type), type + " open" + (mc.screen == null ? ", but nothing is" : ": " + mc.screen.getClass().getSimpleName()));
+	}
+
+	private static Item item(String id) {
+		return ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+	}
+
+	private static void hold(ServerPlayer p, ItemStack stack) {
+		p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+	}
+
+	private static BlockHitResult hit(BlockPos pos) {
+		return new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
+	}
+
+	private static void use(ServerPlayer p, BlockPos pos) {
+		ItemStack stack = p.getMainHandItem();
+		if (!stack.onItemUseFirst(new UseOnContext(p, InteractionHand.MAIN_HAND, hit(pos))).consumesAction()) {
+			stack.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, hit(pos)));
+		}
+	}
+
+	private static HiredNpc one(int i) {
+		return PEOPLE.get(i);
+	}
+
+	/** @return true when finished */
+	static boolean step(Minecraft mc, int t) {
+		switch (t) {
+			case 5 -> {
+				mc.setScreen(null);
+				ClientSmoke.server(mc, p -> {
+					p.setGameMode(GameType.CREATIVE);
+					p.getInventory().clearContent();
+					home = p.blockPosition().offset(-40, 0, 40).atY(-60);
+					ServerLevel level = p.serverLevel();
+					level.setDayTime(1000);
+					for (BlockPos q : BlockPos.betweenClosed(home.offset(-9, 0, -4), home.offset(9, 6, 14))) {
+						level.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
+					}
+					p.teleportTo(level, home.getX() + 0.5D, home.getY(), home.getZ() - 1.5D, 0, 12);
+					int x = -5;
+					for (HiredKind kind : new HiredKind[] {HiredKind.COMBAT, HiredKind.COMBAT, HiredKind.COMBAT, HiredKind.WORKER, HiredKind.WORKER, HiredKind.PRIEST}) {
+						hold(p, NpcContractItem.of(kind));
+						use(p, at(x, 4).below());
+						HiredNpc npc = level.getEntitiesOfClass(HiredNpc.class, new net.minecraft.world.phys.AABB(at(x, 4))).stream().findFirst().orElseThrow(() -> new IllegalStateException("nobody came"));
+						npc.setNoAi(true);
+						npc.moveTo(at(x, 4).getX() + 0.5D, at(x, 4).getY(), at(x, 4).getZ() + 0.5D, 180, 0);
+						npc.setYHeadRot(180);
+						npc.setYBodyRot(180);
+						PEOPLE.add(npc);
+						x += 2;
+					}
+					one(0).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item("ancientwarfarenpc:iron_halberd")));
+					one(0).setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(item("ancientwarfarenpc:iron_shield")));
+					one(0).setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+					one(0).setFood(2500);
+					one(0).addExperience(60);
+					one(1).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+					one(2).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item("ancientwarfarenpc:diamond_command_baton")));
+					one(3).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_PICKAXE));
+					one(4).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_HOE));
+					hold(p, ItemStack.EMPTY);
+				});
+			}
+			case 40 -> {
+				ClientSmoke.shot(mc, "60_people");
+				ClientSmoke.check(Views.of(mc.level.getEntity(one(0).getId())) == Views.View.MINE, "the client knows whose people they are");
+				ClientSmoke.server(mc, p -> one(0).interact(p, InteractionHand.MAIN_HAND));
+			}
+			case 50 -> {
+				opened(mc, "NpcScreen");
+				((EditBox) mc.screen.children().stream().filter(c -> c instanceof EditBox).findFirst().orElseThrow()).setValue("Ulrich");
+				press(mc, "Hold position");
+			}
+			case 60 -> {
+				ClientSmoke.shot(mc, "61_npc_window");
+				ClientSmoke.check(one(0).hasCustomName() && one(0).getName().getString().equals("Ulrich") && one(0).standsGround(), "name and order arrived: " + one(0).getName().getString());
+				mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, 0, 0, ClickType.QUICK_MOVE, mc.player);
+			}
+			case 66 -> {
+				ClientSmoke.check(one(0).getMainHandItem().isEmpty() && mc.player.getInventory().countItem(item("ancientwarfarenpc:iron_halberd")) == 1, "the halberd came out of the window once");
+				int slot = mc.player.containerMenu.slots.stream().filter(s -> s.getItem().is(item("ancientwarfarenpc:iron_halberd"))).findFirst().orElseThrow().index;
+				mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, slot, 0, ClickType.QUICK_MOVE, mc.player);
+				press(mc, "Look");
+			}
+			case 72 -> {
+				opened(mc, "ChoiceScreen");
+				((EditBox) mc.screen.children().stream().filter(c -> c instanceof EditBox).findFirst().orElseThrow()).setValue("empire.soldier/");
+			}
+			case 76 -> {
+				ClientSmoke.shot(mc, "62_looks");
+				var list = (net.minecraft.client.gui.components.ObjectSelectionList<?>) mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.ObjectSelectionList<?>).findFirst().orElseThrow();
+				list.children().get(0).mouseClicked(0, 0, 0);
+			}
+			case 84 -> {
+				opened(mc, "NpcScreen");
+				ClientSmoke.check(one(0).skin().getString("npcTypeName").equals("empire.soldier") && one(0).getMainHandItem().is(item("ancientwarfarenpc:iron_halberd")), "the look was chosen: " + one(0).skin());
+				ClientSmoke.shot(mc, "63_dressed");
+				mc.screen.onClose();
+			}
+			// the baton
+			case 90 -> ClientSmoke.server(mc, p -> {
+				ItemStack baton = new ItemStack(item("ancientwarfarenpc:iron_command_baton"));
+				CommandBatonItem.setMode(baton, CommandBatonItem.Mode.CLEAR);
+				hold(p, baton);
+				for (int i : new int[] {0, 1, 2}) {
+					CommandBatonItem.point(p, baton, new EntityHitResult(one(i)));
+				}
+			});
+			case 94 -> AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TurnBaton(true));
+			case 98 -> AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TurnBaton(true));
+			case 104 -> {
+				ItemStack baton = mc.player.getMainHandItem();
+				ClientSmoke.check(CommandBatonItem.mode(baton) == CommandBatonItem.Mode.MOVE && CommandBatonItem.group(baton).size() == 3, "the wheel turned the baton: " + CommandBatonItem.mode(baton) + ", " + CommandBatonItem.group(baton).size());
+				ClientSmoke.shot(mc, "64_group");
+				ClientSmoke.server(mc, p -> {
+					PEOPLE.forEach(n -> n.setNoAi(false));
+					PEOPLE.forEach(n -> n.setFood(6000));
+					// Aimed by looking, as with a real click into the distance.
+					p.lookAt(EntityAnchorArgument.Anchor.EYES, at(0, 12).below().getCenter().add(0.0D, 0.5D, 0.0D));
+					p.getMainHandItem().use(p.level(), p, InteractionHand.MAIN_HAND);
+				});
+			}
+			case 110 -> {
+				ClientSmoke.check(one(0).command() != null && one(0).command().pos().closerThan(at(0, 12), 2.0D), "commanded from afar to " + (one(0).command() == null ? null : one(0).command().pos()));
+				ClientSmoke.shot(mc, "65_moving");
+			}
+			// a patrol
+			case 170 -> ClientSmoke.server(mc, p -> {
+				hold(p, new ItemStack(AncientWarfareNpc.COMBAT_ORDER.get()));
+				for (BlockPos pos : new BlockPos[] {at(-6, 3), at(6, 3), at(6, 10), at(-6, 10)}) {
+					use(p, pos.below());
+				}
+				p.lookAt(EntityAnchorArgument.Anchor.EYES, at(0, 6).getCenter());
+			});
+			case 180 -> {
+				ClientSmoke.shot(mc, "66_route");
+				mc.player.getMainHandItem().use(mc.level, mc.player, InteractionHand.MAIN_HAND);
+			}
+			case 186 -> {
+				opened(mc, "OrderScreen");
+				press(mc, "\u2193");
+			}
+			case 194 -> {
+				ClientSmoke.check(Orders.Patrol.read(mc.player.getMainHandItem()).points().size() == 4 && Orders.Patrol.read(mc.player.getMainHandItem()).points().get(0).equals(at(6, 3).below()), "the order was changed: "
+						+ Orders.Patrol.read(mc.player.getMainHandItem()).points());
+				ClientSmoke.shot(mc, "67_order");
+				mc.screen.onClose();
+				ClientSmoke.server(mc, p -> {
+					one(0).setStandGround(false);
+					one(0).setPaper(HiredNpc.ORDERS, p.getMainHandItem().copy());
+					hold(p, ItemStack.EMPTY);
+				});
+			}
+			case 230 -> {
+				ClientSmoke.shot(mc, "68_patrol");
+				ClientSmoke.check((one(0).tasks() & net.shadowmage.ancientwarfare.npc.entity.NpcTask.PATROL.bit()) != 0, "patrols");
+			}
+			// the town hall
+			case 235 -> ClientSmoke.server(mc, p -> {
+				p.level().setBlockAndUpdate(at(0, 1), AncientWarfareNpc.TOWN_HALL.get().defaultBlockState());
+				TownHallBlockEntity hall = (TownHallBlockEntity) p.level().getBlockEntity(at(0, 1));
+				hall.setOwner(Owner.of(p));
+				hall.stores.setStackInSlot(0, new ItemStack(Items.BREAD, 32));
+				hall.setName("Westford");
+				hall.call();
+				PEOPLE.get(5).discard(); // or the dead would not stay so long
+				for (int i : new int[] {1, 4}) {
+					one(i).hurt(p.damageSources().fellOutOfWorld(), 1000.0F);
+				}
+				p.lookAt(EntityAnchorArgument.Anchor.EYES, at(0, 1).getCenter());
+			});
+			case 250 -> {
+				ClientSmoke.shot(mc, "69_town_hall_block");
+				ClientSmoke.server(mc, p -> p.level().getBlockState(at(0, 1)).use(p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 1))));
+			}
+			case 260 -> {
+				opened(mc, "TownHallScreen");
+				press(mc, "-");
+			}
+			case 268 -> {
+				ClientSmoke.shot(mc, "70_town_hall");
+				var menu = (net.shadowmage.ancientwarfare.npc.town.TownHallMenu) mc.player.containerMenu;
+				ClientSmoke.check(menu.range() == 92 && menu.dead().size() == 2 && menu.name().equals("Westford"), "town hall: range " + menu.range() + ", " + menu.dead().size() + " dead, " + menu.name());
+				mc.screen.onClose();
+			}
+			// names over heads, shields, people of factions
+			case 275 -> {
+				AWNpcClientConfig.FRIENDLY_NAMES.set(true);
+				AWNpcClientConfig.HOSTILE_NAMES.set(true);
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					level.setBlockAndUpdate(at(0, 1), Blocks.AIR.defaultBlockState());
+					PEOPLE.forEach(LivingEntity::discard);
+					Npc[] line = {AncientWarfareNpc.HIRED.get(HiredKind.COMBAT).get().create(level), AncientWarfareNpc.PEOPLE.get(NpcRole.SOLDIER).get().create(level)};
+					((net.shadowmage.ancientwarfare.npc.entity.FactionNpc) line[1]).join("empire");
+					((HiredNpc) line[0]).setOwner(Owner.of(p));
+					for (int i = 0; i < 2; i++) {
+						line[i].moveTo(at(i * 3 - 1, 3).getX() + 0.5D, home.getY(), at(0, 3).getZ() + 0.5D, 180, 0);
+						line[i].setYHeadRot(180);
+						line[i].setNoAi(true);
+						line[i].setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+						line[i].setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(item("ancientwarfarenpc:iron_shield")));
+						level.addFreshEntity(line[i]);
+						line[i].startUsingItem(InteractionHand.OFF_HAND);
+					}
+					PEOPLE.clear();
+					PEOPLE.add((HiredNpc) line[0]);
+					p.lookAt(EntityAnchorArgument.Anchor.EYES, at(0, 3).getCenter().add(0.0D, 0.6D, 0.0D));
+				});
+			}
+			case 305 -> {
+				ClientSmoke.shot(mc, "71_names_and_shields");
+				AWNpcClientConfig.FRIENDLY_NAMES.set(false);
+				AWNpcClientConfig.HOSTILE_NAMES.set(false);
+				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
+				// Every paper in the hotbar, to see the pictures on the contracts.
+				ClientSmoke.server(mc, p -> {
+					int i = 0;
+					for (HiredKind kind : HiredKind.values()) {
+						p.getInventory().setItem(i++, NpcContractItem.of(kind));
+					}
+					p.getInventory().setItem(i++, new ItemStack(AncientWarfareNpc.COMBAT_ORDER.get()));
+					p.getInventory().setItem(i++, new ItemStack(AncientWarfareNpc.UPKEEP_ORDER.get()));
+					p.getInventory().setItem(i++, new ItemStack(AncientWarfareNpc.TOWN_HALL.get()));
+					p.getInventory().setItem(i++, new ItemStack(item("ancientwarfarenpc:gold_command_baton")));
+				});
+			}
+			case 315 -> ClientSmoke.shot(mc, "72_items");
+			case 320 -> {
+				return true;
+			}
+			default -> {}
+		}
+		return false;
+	}
+}

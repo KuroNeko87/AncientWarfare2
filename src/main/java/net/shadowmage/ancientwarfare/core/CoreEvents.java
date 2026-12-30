@@ -4,9 +4,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.command.CompatCommand;
 import net.shadowmage.ancientwarfare.core.command.ResearchCommand;
 import net.shadowmage.ancientwarfare.core.network.AWNetwork;
@@ -45,6 +47,11 @@ public final class CoreEvents {
 	public static void registerCommands(RegisterCommandsEvent event) {
 		ResearchCommand.register(event.getDispatcher());
 		CompatCommand.register(event.getDispatcher());
+	}
+
+	@SubscribeEvent
+	public static void serverStarted(ServerStartedEvent event) {
+		Integration.check();
 	}
 
 	/** So a broken datapack in the next world cannot fall back to this world's goals. */

@@ -35,8 +35,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
 | `faction_blacklist` for generation | `80e1c9382` | No (world generation) |
 | Demons immune to fire and lava | `d394ebc37` | Yes |
-| Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | No (owned NPCs) |
-| Move orders come before everything else | `c4ac27940` | No (owned NPCs) |
+| Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | Yes |
+| Move orders come before everything else | `c4ac27940` | Yes |
 | Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Loot table yes. Range is fixed at 20 blocks here |
 | Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | Yes, up to 64 times per click |
 | Every vehicle upgrade and armor value is a setting; turret jerk fixed; ram damage setting | `b85da0ade`, `d7c4c487f`, `1bfdf8c3b` | No (vehicles) |
@@ -109,17 +109,38 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - All 28 weapons have a Better Combat entry (`data/ancientwarfarenpc/weapon_attributes`). Spears and lances are one-handed there, so that they go with a shield.
 - Barbarians die with the human voice, as in 1.12.2. Dryads and satyrs have no recorded attack there and make the ordinary sound of a blow.
 
+**Hired people**
+- Soldiers, workers and priests come from a contract (`npc_spawner`), are dressed and named in a window, get levels, eat, patrol, sleep and flee as in 1.12.2. Workers have no work sites yet.
+- Who may command them, use a gate or a town hall is decided in one place, for scoreboard teams, FTB Teams, and Open Parties and Claims. Allies are spared but may not command. Offline owners count. See [docs/faction-integrations.md](docs/faction-integrations.md).
+- What they do to blocks is checked against FTB Chunks, Open Parties and Claims and spawn protection in the name of their owner. In 1.12.2 nothing was checked. If nobody can answer, the answer is no.
+- Soldiers attack strangers on sight, as in 1.12.2, but now never where PvP is not allowed, and it can be switched off (`attack_strangers`).
+- The command baton needs no key: a click on your people adds or removes them, a click on anything else gives the command there, sneaking and turning the wheel changes it. The server looks for itself where the player points; in 1.12.2 the client said so.
+- An order takes a point with an ordinary click on a block, not with a key. A chest can be written down without opening.
+- A worker who sees an enemy calls soldiers nearby, and they attack that enemy. In 1.12.2 they walked to the worker. Workers do not flee from people who cannot fight, nor from players who have done nothing.
+- A commander strengthens soldiers of the same side only. In 1.12.2 those of everybody.
+- Whoever dies near no town hall drops orders as well, whatever the settings say; in 1.12.2 they were gone. "Give up" in the town hall gives back what was kept for the dead; in 1.12.2 it was deleted.
+- The dead remember their levels, name and look. They come back with half their health.
+- Bowls and bottles of eaten food go back into the container.
+- A packed NPC does not fit into shulker boxes, and nobody can carry one in the hand.
+- Mercenaries that traders of old buildings sell can be bought: their equipment, name and levels are read from the old data.
+- NPCs of factions gain experience too, traders by trading, as in 1.12.2.
+- NPCs with shields raise them, which the port had left out. In 1.12.2 a shield stayed up as long as somebody kept striking; here it comes down after a second and stays down for two. An axe knocks it away. `use_shields` switches it off.
+- Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
+- Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
+
+**Integrations**
+- Every use of another mod has one switch, `integrations` in `ancientwarfare-core-server.toml`, and `/aw compat integrations` shows its state. `use_better_combat` of earlier alphas is now `integrations.better_combat`.
+
 **Sounds, looks and other details**
 - A sound block forgets what a player has heard when they leave the world.
-- A figure tied to a stake is not shown.
 - A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
 - Scanners that builders forgot inside templates are left out.
 
 ### New content that 1.12.2 did not have
 
 - Block `ancientwarfarestructure:building_marker`.
-- Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role in place of `npc_spawner`.
-- Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat`, `/aw faction`, `/awresearch list`.
+- Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role of a faction. `npc_spawner` is the contract for people one hires.
+- Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
 - 580 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.

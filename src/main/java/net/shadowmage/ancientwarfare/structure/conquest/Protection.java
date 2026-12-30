@@ -37,7 +37,6 @@ import javax.annotation.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 import java.util.WeakHashMap;
 
 /** What a building does for its owners before it is taken: guards watch the chests, and walls are slow to dig through. */
@@ -197,10 +196,5 @@ public final class Protection {
 		if (event.getEntity() instanceof ServerPlayer player && SENT.remove(player) != null) {
 			AWStructureNetwork.zones(player, List.of());
 		}
-	}
-
-	/** The owner, and whoever is on the owner's scoreboard team. */
-	static boolean belongsTo(@Nullable UUID owner, String ownerName, Player player) {
-		return owner != null && (owner.equals(player.getUUID()) || player.getTeam() != null && player.getTeam().getPlayers().contains(ownerName));
 	}
 }

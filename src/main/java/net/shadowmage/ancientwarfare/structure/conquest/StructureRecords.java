@@ -11,6 +11,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.structure.block.FlagBlock;
 import net.shadowmage.ancientwarfare.structure.block.FlagBlockEntity;
 import net.shadowmage.ancientwarfare.structure.loot.LootContainer;
@@ -63,7 +65,7 @@ public class StructureRecords extends SavedData {
 		/** Whether the building still defends itself against this player. One without a flag never does. */
 		public boolean keepsOut(ServerLevel level, Player player) {
 			survey(level, false);
-			return flag != null && !Protection.belongsTo(owner, ownerName, player);
+			return flag != null && !Access.mayCommand(level.getServer(), Owner.of(owner, ownerName), player);
 		}
 
 		/** Containers that came with the building. */

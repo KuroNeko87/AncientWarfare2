@@ -9,13 +9,24 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
+import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
+import net.shadowmage.ancientwarfare.npc.menu.NpcMenu;
+import net.shadowmage.ancientwarfare.npc.network.Views;
 import net.shadowmage.ancientwarfare.npc.trade.TradeLists;
 
 @Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID)
@@ -32,6 +43,46 @@ public final class NpcEvents {
 	public static void serverStopped(ServerStoppedEvent event) {
 		Factions.clear();
 		TradeLists.clear();
+	}
+
+	/** Experience for whoever killed, by hand or from afar. */
+	@SubscribeEvent
+	public static void died(LivingDeathEvent event) {
+		if (event.getSource().getEntity() instanceof Npc npc && npc != event.getEntity() && !npc.level().isClientSide) {
+			npc.killed(event.getEntity());
+		}
+	}
+
+	@SubscribeEvent
+	public static void tick(TickEvent.PlayerTickEvent event) {
+		if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player && player.tickCount % 20 == 11) {
+			Views.tell(player);
+		}
+	}
+
+	/** With a baton in the hand a creature is pointed at, not mounted, milked or traded with. */
+	@SubscribeEvent
+	public static void point(PlayerInteractEvent.EntityInteract event) {
+		if (event.getItemStack().getItem() instanceof CommandBatonItem) {
+			event.setCanceled(true);
+			event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+			if (event.getEntity() instanceof ServerPlayer player) {
+				CommandBatonItem.point(player, event.getItemStack(), new EntityHitResult(event.getTarget()));
+			}
+		}
+	}
+
+	/** Operators in creative mode change what people of factions carry. */
+	@SubscribeEvent
+	public static void dress(PlayerInteractEvent.EntityInteract event) {
+		if (!event.isCanceled() && event.getTarget() instanceof FactionNpc npc && event.getHand() == InteractionHand.MAIN_HAND && event.getItemStack().isEmpty() && event.getEntity().isSecondaryUseActive()
+				&& event.getEntity().getAbilities().instabuild) {
+			event.setCanceled(true);
+			event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+			if (event.getEntity() instanceof ServerPlayer player) {
+				NpcMenu.open(player, npc);
+			}
+		}
 	}
 
 	private static RequiredArgumentBuilder<CommandSourceStack, String> faction() {

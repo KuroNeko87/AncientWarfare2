@@ -17,7 +17,7 @@ import net.bettercombat.logic.WeaponRegistry;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.shadowmage.ancientwarfare.npc.combat.WeaponSwing;
-import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -33,7 +33,7 @@ import java.util.WeakHashMap;
 final class KeyframeAnimator extends NpcAnimator {
 	private record Playing(KeyframeAnimation data, WeaponSwing swing, int startedAt) {
 		/** The moment to show now, or a negative number when it is over. */
-		private float moment(FactionNpc npc, float partial) {
+		private float moment(Npc npc, float partial) {
 			float age = Math.max(0.0F, npc.tickCount - startedAt + partial);
 			float turn = data.endTick * swing.strike();
 			// The part before the blow lands is squeezed or stretched into the wind-up, the rest into what is left of the time.
@@ -45,7 +45,7 @@ final class KeyframeAnimator extends NpcAnimator {
 	/** One animation at one moment. If not `whole`, it only turns the item. */
 	private record Layer(AnimationApplier applier, boolean whole) {}
 
-	private final Map<FactionNpc, Playing> playing = new WeakHashMap<>();
+	private final Map<Npc, Playing> playing = new WeakHashMap<>();
 	/** Of the NPC being drawn: the stance first, the blow over it. */
 	private final List<Layer> now = new ArrayList<>();
 
@@ -55,7 +55,7 @@ final class KeyframeAnimator extends NpcAnimator {
 	}
 
 	@Override
-	protected void start(FactionNpc npc, WeaponSwing swing) {
+	protected void start(Npc npc, WeaponSwing swing) {
 		KeyframeAnimation data = find(swing.animation());
 		if (data != null) {
 			playing.put(npc, new Playing(data, swing, npc.tickCount));
@@ -63,7 +63,7 @@ final class KeyframeAnimator extends NpcAnimator {
 	}
 
 	@Override
-	protected void prepare(FactionNpc npc, float partial) {
+	protected void prepare(Npc npc, float partial) {
 		now.clear();
 		if (!npc.isAlive() || npc.isUsingItem() || npc.getMainHandItem().getItem() instanceof ProjectileWeaponItem) {
 			return;
@@ -107,7 +107,7 @@ final class KeyframeAnimator extends NpcAnimator {
 	}
 
 	@Override
-	protected void pose(FactionNpc npc, PlayerModel<FactionNpc> model) {
+	protected void pose(Npc npc, PlayerModel<Npc> model) {
 		for (Layer layer : now) {
 			if (layer.whole) {
 				layer.applier.updatePart("head", model.head);

@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.config.AWCompatConfig;
-import net.minecraftforge.fml.ModList;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule.Option;
@@ -165,7 +165,7 @@ public final class BuildingResolver {
 
 	/** Lootr takes over vanilla chests only, and a chest with one table and nothing else loses nothing by becoming one. */
 	private static boolean plainLoot(CompoundTag nbt) {
-		if (!AWStructureConfig.LOOTR_HANDOVER.get() || !ModList.get().isLoaded("lootr") || !nbt.getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
+		if (!AWStructureConfig.LOOTR_HANDOVER.get() || !Integration.LOOTR.active() || !nbt.getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
 			return false;
 		}
 		LootSettings loot = new LootSettings();

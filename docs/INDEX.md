@@ -15,6 +15,7 @@ One place for each topic. If two files disagree, the one listed here for the top
 | Which feature of 1.12.2 is there? | [parity.md](parity.md) |
 | Which setting became what? | [config-map.csv](config-map.csv) |
 | Which mods were tried? | [compat-matrix.csv](compat-matrix.csv), [compatibility-framework.md](compatibility-framework.md), [pack-migration-report.md](pack-migration-report.md) |
+| Who may command whom, and what do claims allow? | [faction-integrations.md](faction-integrations.md) |
 | How is it built? | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | How do I write datapacks and buildings? | [datapack-reference.md](datapack-reference.md), [schemas/](schemas), [building-authoring.md](building-authoring.md), `examples/` |
 | What is in the old templates? | [structure-inventory.md](structure-inventory.md), [template-inventory.csv](template-inventory.csv) |

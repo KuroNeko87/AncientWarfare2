@@ -12,7 +12,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -21,24 +20,18 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -47,12 +40,8 @@ import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -64,13 +53,10 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
-import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
-import net.shadowmage.ancientwarfare.npc.combat.MeleeAction;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.faction.Faction;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
@@ -90,17 +76,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Everyone who belongs to a faction. {@link NpcRole} decides how they fight, {@link NpcTraits} what they are like. */
-public class FactionNpc extends PathfinderMob implements RangedAttackMob, EncounterMobs.Member {
+public class FactionNpc extends Npc implements EncounterMobs.Member {
 	private static final EntityDataAccessor<String> FACTION = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.STRING);
-	private static final EntityDataAccessor<Float> HEIGHT = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.FLOAT);
-	private static final EntityDataAccessor<Float> THINNESS = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.FLOAT);
-	private static final EntityDataAccessor<CompoundTag> SKIN = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.COMPOUND_TAG);
 	/** Of 1.12.2 NPCs, for later: nothing reads these yet, but they must not get lost. */
 	private static final List<String> KEPT = List.of("tuneData", "npcAIOrders", "spells");
-	private static final double BASE_HEIGHT = 1.8D;
 
 	private final NpcRole role;
-	private final MeleeAction melee = new MeleeAction(this);
 	@Nullable
 	private BlockPos home;
 	/** Players hunted for a deed, until this game time. */
@@ -122,10 +103,6 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	public FactionNpc(EntityType<? extends FactionNpc> type, Level level, NpcRole role) {
 		super(type, level);
 		this.role = role;
-		if (getNavigation() instanceof GroundPathNavigation ground) {
-			ground.setCanOpenDoors(true);
-			ground.setCanFloat(true);
-		}
 		if (!level.isClientSide) {
 			goals();
 		}
@@ -139,9 +116,6 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	protected void defineSynchedData() {
 		super.defineSynchedData();
 		entityData.define(FACTION, "");
-		entityData.define(HEIGHT, (float) BASE_HEIGHT);
-		entityData.define(THINNESS, 1.0F);
-		entityData.define(SKIN, new CompoundTag());
 	}
 
 	/** Called from here, because vanilla asks before the role is known. */
@@ -155,10 +129,13 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 					goalSelector.addGoal(2, new Serve(this));
 				}
 			}
-			case MELEE -> goalSelector.addGoal(3, new Melee(this));
+			case MELEE -> {
+				goalSelector.addGoal(2, new ShieldGoal(this));
+				goalSelector.addGoal(3, new Melee(this));
+			}
 			case BOW -> goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0D, 20, 60, 20.0F));
 			case POTIONS -> {
-				goalSelector.addGoal(2, new HealGoal(this));
+				goalSelector.addGoal(2, new HealGoal(this, () -> true, e -> e instanceof FactionNpc npc && npc.faction().equals(faction()), () -> (float) traits().healPerTry()));
 				goalSelector.addGoal(4, new RangedAttackGoal(this, 0.8D, 20, 80, 16.0F));
 			}
 			case SPELLS -> goalSelector.addGoal(4, new RangedAttackGoal(this, 0.85D, 40, 80, 16.0F));
@@ -190,19 +167,6 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		return Factions.get(faction()).people().get(role);
 	}
 
-	public float height() {
-		return entityData.get(HEIGHT);
-	}
-
-	public float thinness() {
-		return entityData.get(THINNESS);
-	}
-
-	/** The 1.12.2 skin settings; empty for the usual look of the faction. */
-	public CompoundTag skin() {
-		return entityData.get(SKIN);
-	}
-
 	public void setCustomEquipment() {
 		customEquipment = true;
 	}
@@ -221,9 +185,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		base(Attributes.KNOCKBACK_RESISTANCE, t.knockbackResistance());
 		setHealth(getMaxHealth());
 		xpReward = t.experience();
-		entityData.set(HEIGHT, t.minHeight() + random.nextFloat() * (t.maxHeight() - t.minHeight()));
-		entityData.set(THINNESS, t.thinness());
-		refreshDimensions();
+		setSize(t.minHeight() + random.nextFloat() * (t.maxHeight() - t.minHeight()), t.thinness());
 		if (!customEquipment) {
 			t.equipment().forEach((slot, id) -> {
 				Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ReplacementContext.NONE);
@@ -232,13 +194,6 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		}
 		for (EquipmentSlot slot : EquipmentSlot.values()) {
 			setDropChance(slot, AWNpcConfig.VANILLA_DROP_CHANCE.get() ? 0.085F : 1.0F);
-		}
-	}
-
-	private void base(Attribute attribute, double value) {
-		AttributeInstance instance = getAttribute(attribute);
-		if (instance != null) {
-			instance.setBaseValue(value);
 		}
 	}
 
@@ -252,6 +207,37 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 			}
 		}
 		return super.finalizeSpawn(level, difficulty, reason, group, tag);
+	}
+
+	@Override
+	public String skinKind() {
+		return faction() + "." + role.key();
+	}
+
+	@Override
+	public boolean slim() {
+		return skin().isEmpty() ? role == NpcRole.CIVILIAN_FEMALE : super.slim();
+	}
+
+	@Override
+	protected String voice() {
+		return traits().voice();
+	}
+
+	@Override
+	protected boolean fighter() {
+		return role.way != NpcRole.Way.NONE;
+	}
+
+	/** Operators in creative mode may change what it carries. */
+	@Override
+	public boolean mayDress(Player player) {
+		return player.getAbilities().instabuild && player.hasPermissions(2);
+	}
+
+	@Override
+	public void dressed() {
+		customEquipment = true;
 	}
 
 	// ---- friend and foe
@@ -273,6 +259,9 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		if (other instanceof FactionNpc npc) {
 			return AWNpcConfig.FIGHT_FACTIONS.get() && faction.enemies().contains(npc.faction());
 		}
+		if (other instanceof HiredNpc npc) { // the people of a player are met like the player
+			return npc.owner() != null && level() instanceof ServerLevel server && Standings.of(server.getServer()).hostile(npc.owner().id(), faction());
+		}
 		return AWNpcConfig.FIGHT_MONSTERS.get() && other.getType().is(faction.targets());
 	}
 
@@ -281,6 +270,7 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		return !(target instanceof FactionNpc npc && npc.faction().equals(faction())) && super.canAttack(target);
 	}
 
+	/** A comrade of the same faction. */
 	@Override
 	public boolean isAlliedTo(Entity other) {
 		return other instanceof FactionNpc npc ? npc.faction().equals(faction()) : super.isAlliedTo(other);
@@ -406,81 +396,10 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 
 	// ---- fighting
 
-	/** Walks up to the enemy and stops where the weapon reaches him. {@link MeleeAction} does the hitting. */
-	private static final class Melee extends MeleeAttackGoal {
-		private final MeleeAction action;
-
-		private Melee(FactionNpc npc) {
-			super(npc, 1.0D, false);
-			action = npc.melee;
-		}
-
-		@Override
-		protected double getAttackReachSqr(LivingEntity target) {
-			return action.reach(target) * action.reach(target);
-		}
-
-		/** Standing still in reach of the enemy is not the end of the fight. */
-		@Override
-		public boolean canContinueToUse() {
-			LivingEntity target = mob.getTarget();
-			return super.canContinueToUse() || target != null && target.isAlive() && mob.canAttack(target) && action.inReach(target);
-		}
-
-		@Override
-		protected void checkAndPerformAttack(LivingEntity target, double distance) {}
-
-		@Override
-		public void tick() {
-			super.tick();
-			LivingEntity target = mob.getTarget();
-			if (target != null) {
-				boolean inReach = action.inReach(target);
-				if (inReach) {
-					mob.getNavigation().stop();
-				}
-				action.tick(target, inReach);
-			}
-		}
-
-		@Override
-		public void stop() {
-			super.stop();
-			action.stop();
-		}
-	}
-
-	/** How this NPC hits. For tests. */
-	public MeleeAction melee() {
-		return melee;
-	}
-
-	@Override
-	public boolean doHurtTarget(Entity target) {
-		if (random.nextInt(5) == 0) {
-			playSound(voice("attack", SoundEvents.PLAYER_ATTACK_STRONG), 1.0F, 0.9F + random.nextFloat() * 0.3F);
-		}
-		if (!super.doHurtTarget(target)) {
-			return false;
-		}
-		if (target instanceof LivingEntity victim && !getMainHandItem().isEmpty()) {
-			getMainHandItem().getItem().hurtEnemy(getMainHandItem(), victim, this); // wear and what the weapon does besides, which vanilla mobs skip
-		}
-		return true;
-	}
-
 	@Override
 	public void performRangedAttack(LivingEntity target, float power) {
 		if (role.way == NpcRole.Way.BOW) {
-			AbstractArrow arrow = ProjectileUtil.getMobArrow(this, getProjectile(getMainHandItem()).isEmpty() ? new ItemStack(Items.ARROW) : getProjectile(getMainHandItem()), power);
-			double x = target.getX() - getX();
-			double y = target.getY(0.33D) - arrow.getY();
-			double z = target.getZ() - getZ();
-			double flat = Math.sqrt(x * x + z * z);
-			arrow.shoot(x, y + flat * 0.2D, z, 1.6F, 14 - level().getDifficulty().getId() * 4);
-			arrow.setBaseDamage(arrow.getBaseDamage() + Math.max(0.0D, getAttributeValue(Attributes.ATTACK_DAMAGE) - 1.0D) * 0.5D);
-			playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (random.nextFloat() * 0.4F + 0.8F));
-			level().addFreshEntity(arrow);
+			shoot(target, power, 14 - level().getDifficulty().getId() * 4);
 			return;
 		}
 		double x = target.getX() + target.getDeltaMovement().x - getX();
@@ -516,7 +435,6 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 
 	@Override
 	public void aiStep() {
-		updateSwingTime();
 		if (!level().isClientSide && isAlive() && !faction().isEmpty()) {
 			if (traits().burnsInSun() && isSunBurnTick()) {
 				ItemStack helmet = getItemBySlot(EquipmentSlot.HEAD);
@@ -634,42 +552,9 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 	}
 
 	@Override
-	public EntityDimensions getDimensions(Pose pose) {
-		float height = height();
-		return EntityDimensions.scalable((float) (height / BASE_HEIGHT * 0.6D * thinness()), height);
-	}
-
-	@Override
-	protected float getStandingEyeHeight(Pose pose, EntityDimensions size) {
-		return size.height * 0.9F;
-	}
-
-	@Override
-	public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-		super.onSyncedDataUpdated(key);
-		if (HEIGHT.equals(key) || THINNESS.equals(key)) {
-			refreshDimensions();
-		}
-	}
-
-	@Override
 	protected ResourceLocation getDefaultLootTable() {
 		ResourceLocation table = traits().lootTable();
 		return table == null || table.getPath().equals("empty") ? BuiltInLootTables.EMPTY : table;
-	}
-
-	private SoundEvent voice(String what, SoundEvent otherwise) {
-		return AncientWarfareNpc.voice(level().isClientSide ? "" : traits().voice(), what, otherwise);
-	}
-
-	@Override
-	protected SoundEvent getHurtSound(DamageSource source) {
-		return voice("hurt", SoundEvents.GENERIC_HURT);
-	}
-
-	@Override
-	protected SoundEvent getDeathSound() {
-		return voice("death", SoundEvents.GENERIC_DEATH);
 	}
 
 	@Override
@@ -733,12 +618,11 @@ public class FactionNpc extends PathfinderMob implements RangedAttackMob, Encoun
 		customEquipment = tag.getBoolean("hasCustomEquipment");
 		mountGiven = tag.getBoolean("mountGiven");
 		if (tag.contains("npcHeight")) {
-			entityData.set(HEIGHT, tag.getFloat("npcHeight"));
-			entityData.set(THINNESS, tag.getFloat("npcThinness"));
+			setSize(tag.getFloat("npcHeight"), tag.getFloat("npcThinness"));
 			xpReward = tag.getInt("npcExperience");
 		}
 		CompoundTag skin = tag.getCompound("skinSettings");
-		entityData.set(SKIN, skin.getString("skinTypeSelected").equals("default") ? new CompoundTag() : skin.copy());
+		setSkin(skin);
 		home = tag.contains("home") ? NbtUtils.readBlockPos(tag.getCompound("home")) : null;
 		for (String key : KEPT) {
 			if (tag.contains(key)) {

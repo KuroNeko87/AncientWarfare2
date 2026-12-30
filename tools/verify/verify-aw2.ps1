@@ -169,7 +169,7 @@ try {
   Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
 
   # ---- V3
-  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
+  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
   else {
     $forgeVersion = "1.20.1-$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^forge_version=') -replace '^forge_version=', '')".Trim()
     $forge = Join-Path $cache "forge-$forgeVersion"
@@ -186,8 +186,8 @@ try {
         $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-forge-install.log' 15
       } catch { Write-Log "$_" 'Red' }
     }
-    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
-    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests') { Add-Result $id 'FAIL' 'the Forge server could not be installed (V3-forge-install.log)' } }
+    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'the Forge server could not be installed (V3-forge-install.log)' } }
     else {
       $dir = New-Server 'V3-server' @($jar.FullName) $forge
       [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
@@ -209,6 +209,29 @@ try {
         if ($lost -eq 0 -and $all -gt 0) { Add-Result 'V3-tests' 'PASS' "$all of $all game tests with the finished jar" }
         else { Add-Result 'V3-tests' 'FAIL' "$lost of $all failed: $((Get-Failures $lines) -join ' | ')" }
       }
+
+      # Whose land is whose, asked of a real claim mod. It cannot run on the development server.
+      $pac = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^open_pac_version=') -replace '^open_pac_version=', '')".Trim()
+      $pacJar = Join-Path $cache "open-parties-and-claims-$pac.jar"
+      if (-not (Test-Path -LiteralPath $pacJar)) {
+        try {
+          [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+          Invoke-WebRequest -UseBasicParsing -Uri "https://api.modrinth.com/maven/maven/modrinth/open-parties-and-claims/$pac/open-parties-and-claims-$pac.jar" -OutFile $pacJar
+        } catch { Write-Log "$_" 'Red'; Remove-Item -LiteralPath $pacJar -ErrorAction SilentlyContinue }
+      }
+      if (-not (Test-Path -LiteralPath $pacJar)) { Add-Result 'V3-claims' 'FAIL' 'Open Parties and Claims could not be downloaded from Modrinth' }
+      else {
+        $dir = New-Server 'V3-claims' @($jar.FullName, $testJar.FullName, $pacJar) $forge
+        $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=claims @$list nogui" $dir 'V3-claims.log' 10
+        $lines = Read-Log 'V3-claims.log'
+        $line = @($lines | Where-Object { $_ -match 'AWTEST DONE: (\d+) tests, (\d+) failed' }) | Select-Object -Last 1
+        if (-not $line) { Add-Result 'V3-claims' 'FAIL' "the tests did not finish (exit code $code, V3-claims.log)" }
+        else {
+          $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'
+          if ([int] $Matches[2] -eq 0 -and [int] $Matches[1] -gt 0) { Add-Result 'V3-claims' 'PASS' "parties, allies and borders of Open Parties and Claims $($pac -replace '^forge-1\.20\.1-', '')" }
+          else { Add-Result 'V3-claims' 'FAIL' "$((Get-Failures $lines) -join ' | ')" }
+        }
+      }
     }
   }
 
@@ -222,7 +245,7 @@ try {
   if ("$_" -ne 'stopped') { Add-Result 'script' 'FAIL' "$_ ($($_.InvocationInfo.ScriptLineNumber))" }
 } finally {
   Stop-Tree $script:running
-  foreach ($s in 'V3-server', 'V3-tests') { # only the link; what it points to stays
+  foreach ($s in 'V3-server', 'V3-tests', 'V3-claims') { # only the link; what it points to stays
     $link = Join-Path (Join-Path $out $s) 'libraries'
     if (Test-Path -LiteralPath $link) { (Get-Item -LiteralPath $link -Force).Delete() }
   }

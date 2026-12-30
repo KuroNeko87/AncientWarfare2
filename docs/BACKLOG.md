@@ -14,11 +14,14 @@ IDs are never reused. State: open, active, done, dropped.
 | W-006 | M2d | done | Blocks of faction buildings take longer to mine |
 | W-007 | M2d | done | Demons do not burn |
 | W-008 | M2d | done | Recount the templates that only lack trading |
-| W-094 | M3a | open | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
+| W-094 | M3a | done | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
 | W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
 | W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
-| W-097 | M3a | open | Marker kinds for beds, workstations and patrols, once workers use them |
+| W-097 | M6a | open | Marker kinds for beds, workstations and patrols, once settlements use them |
 | W-098 | M6a | open | Replacement rules, biome palettes and building records for pieces that vanilla itself places (jigsaw, /place, world generation). Markers work there already |
+| W-099 | M4 | open | Traders and couriers of players: trade orders, routing orders, the routes between places |
+| W-100 | M3a | done | Town hall block: registers NPCs, alarm, list of the dead, revival by priests |
+| W-101 | M6b | open | Skins of players by name for NPCs |
 | W-010 | M2e | done | Undo for buildings placed over time, also after a restart |
 | W-011 | M2e | done | Settings screens for spawner, loot chest, sound block and gate |
 | W-012 | M2e | done | Statues |
@@ -27,14 +30,14 @@ IDs are never reused. State: open, active, done, dropped.
 | W-015 | M2e | done | JSON Schema files for the datapack formats |
 | W-016 | M2e | done | Buildings from jigsaw pieces |
 | W-017 | M2e | done | Place and undo every converted template by script and record the result |
-| W-020 | M3a | open | Player-owned NPCs: hiring, orders, command baton, levels, equipment, medics |
-| W-021 | M3a | open | Integration framework: providers with auto/on/off, status command |
-| W-022 | M3a | open | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |
-| W-023 | M3a | open | Move orders come first (Tweaked) |
-| W-024 | M3a | open | `docs/faction-integrations.md` |
+| W-020 | M3a | done | Player-owned NPCs: hiring, orders, command baton, levels, equipment, medics |
+| W-021 | M3a | done | Integration framework: providers with auto/on/off, status command |
+| W-022 | M3a | done | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |
+| W-023 | M3a | done | Move orders come first (Tweaked) |
+| W-024 | M3a | done | `docs/faction-integrations.md` |
 | W-030 | M3b | open | Work sites: crops, trees, animals, fish, mushrooms and the like |
 | W-031 | M3b | open | Mine and quarry; the quarry fires harvest events (Tweaked) |
-| W-032 | M3b | open | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
+| W-032 | M3a | done | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
 | W-033 | M3b | open | Seasons, food freshness, crops of Farmer's Delight and others |
 | W-034 | M3b | open | Working hours by dimension, for the Twilight Forest |
 | W-040 | M4 | open | Torque network, generators, conduits, storage |
@@ -50,7 +53,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-054 | M5 | open | Compare the rest of the friendlier behaviour of the fork; friendly fire |
 | W-055 | M5 | open | Spell Engine as second spell provider |
 | W-060 | M6a | open | World generation from the recorded settings, spacing applied once, correct height |
-| W-061 | M6a | open | Territories, towns, town hall |
+| W-061 | M6a | open | Territories and towns (the town hall block is in M3a) |
 | W-062 | M6a | open | Foundation: leveling, borders, biome block swaps |
 | W-063 | M6a | open | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
@@ -69,7 +72,7 @@ IDs are never reused. State: open, active, done, dropped.
 
 ## Facts that shape later milestones
 
-- **Claims:** FTB Chunks' `shouldPreventInteraction` answers "allowed" for any entity that is not a `ServerPlayer`. Workers, quarries, builders and vehicles must be checked as their owner. Unknown owner means deny.
+- **Claims:** FTB Chunks' `shouldPreventInteraction` answers "allowed" for any entity that is not a `ServerPlayer`. Workers, quarries, builders and vehicles are checked as their owner, through `Access`. Unknown owner means deny.
 - **World height:** the pack's Lithosphere worlds run from Y -64 to 512, while templates assume 0 to 255.
 - **Spacing:** Sparse Structures multiplies distances by 1.75 in this pack.
 - **Spells:** Iron's Spells lets any mob cast through `IMagicEntity`. AW must stay loadable without it, so that interface cannot sit on an always-loaded NPC class.

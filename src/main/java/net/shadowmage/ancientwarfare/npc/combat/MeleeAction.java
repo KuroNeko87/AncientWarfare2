@@ -17,7 +17,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.shadowmage.ancientwarfare.core.network.AWNetwork;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
-import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
 import net.shadowmage.ancientwarfare.npc.item.LongWeaponItem;
 
 import javax.annotation.Nullable;
@@ -39,7 +39,7 @@ public final class MeleeAction {
 	/** The last blow, for tests. */
 	public record Report(@Nullable String animation, int interval, int windup, boolean offHand, List<LivingEntity> hit) {}
 
-	private final FactionNpc npc;
+	private final Npc npc;
 	@Nullable
 	public Report last;
 	public int blows;
@@ -54,7 +54,7 @@ public final class MeleeAction {
 	@Nullable
 	private LivingEntity enemy;
 
-	public MeleeAction(FactionNpc npc) {
+	public MeleeAction(Npc npc) {
 		this.npc = npc;
 	}
 

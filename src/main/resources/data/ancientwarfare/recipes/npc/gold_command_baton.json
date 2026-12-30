@@ -1,0 +1,23 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:command",
+ "pattern": [
+  "  M",
+  " I ",
+  "S  "
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:rods/wooden"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "M": {
+   "tag": "forge:ingots/gold"
+  }
+ },
+ "result": {
+  "item": "ancientwarfarenpc:gold_command_baton"
+ }
+}

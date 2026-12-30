@@ -69,6 +69,14 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 51 | Of two buildings on the same ground the newer goes first, whoever placed it | The older files know nothing of the newer building and would tear a hole into it | Allowing it with a warning | Port |
 | 52 | Undo takes away sand, gravel and the like if the building brought the same kind, also where it had put nothing itself | They fall. Leaving them buried a place under thousands of blocks | Leaving them; following every grain | Port |
 | 53 | Vines are turned only where they have no hold as recorded and fit completely when turned | In several templates every single vine fits after a quarter turn, so it is an old fault of the scanner and not a wish of the builder | Leaving them; turning whole templates | Port |
+| 62 | One class, `Access`, answers who belongs with whom and who may do what where. Everybody asks it at the moment of the action | Rights must end when the team does, and one forgotten check opens every claim | Each feature with its own check; remembering answers | Port |
+| 63 | FTB Teams and FTB Chunks are called through their API by name; Open Parties and Claims is compiled against | FTB's Maven would be a third repository that every build depends on, and it could not be reached here. The other is on Modrinth, like Better Combat | A copy of FTB's classes; no FTB support | Port |
+| 64 | FTB Chunks' rules are read and applied here instead of asking its own check | That check lets everything through that is not a player who is online | A fake player, which the claim treats by other settings | Port |
+| 65 | Switching a claim provider off closes the land to people and machines instead of opening it | The owner's rule: disabling an integration must never be a way around protection | Treating it as absent | Owner |
+| 66 | Food and the town hall came forward to M3a; traders and couriers of players went to M4 | Hired people who cost nothing would be another game for one milestone, and two settings of M3a mean nothing without a town hall. Traders of players need routes between storages | As first planned | Port |
+| 67 | The baton and written orders work without extra keys | One key less in a pack with hundreds of mods, and nothing for the client to claim | The Z key of 1.12.2 | Port |
+| 68 | Shields come down again by themselves | In 1.12.2 they stayed up while somebody struck, so swords never got through; with the pace of today's fights that would be a wall | As in 1.12.2; no shields | Port |
+| 69 | Soldiers attack strangers on sight by default | So it is in 1.12.2. There is a setting, and land without PvP is respected | Off by default | Port |
 
 ## Working on it
 

@@ -75,7 +75,7 @@ def convert(name):
         e.pop("name", None); e["faces"] = {k: v for k, v in e["faces"].items() if v["texture"] != "#missing"}  # never painted
     for o in j.get("overrides", []): o["model"] = ref(o["model"])
     write(out / f"models/item/{name}.json", j)
-SKIP = re.compile(r"baton|order|food_bundle|coin")
+SKIP = re.compile(r"(routing|trade|work)_order|food_bundle|coin")  # orders of milestones to come
 for f in sorted((src / "models/item/npc").glob("*.json")):
     if not SKIP.search(f.stem): convert(f.stem)
 for f in sorted((src / "textures/items/npc").glob("*.png")):
@@ -93,6 +93,41 @@ for f in (out / "models/item").glob("*.json"):  # nothing may point at a missing
         if r.startswith(NS) and not (out / f"models/{r.split(':')[1]}.json").exists(): raise SystemExit(f"{f.name}: no model {r}")
     for t in j.get("textures", {}).values():
         if t.startswith(NS) and not (out / f"textures/{t.split(':')[1]}.png").exists(): raise SystemExit(f"{f.name}: no texture {t}")
+
+# ---- hired people: contracts, orders, town hall, icons
+SPAWNER = {"combat": "soldier", "worker": "miner", "priest": "priest"}
+paper = [f"{NS}:item/{n}" for n in ("spawner_base", "spawner_overlay_bottom", "spawner_overlay_top")]
+for n in ["spawner_base", "spawner_overlay_bottom", "spawner_overlay_top"] + [f"spawner_{v}" for v in SPAWNER.values()]:
+    shutil.copyfile(src / f"textures/items/npc/{n}.png", out / f"textures/item/{n}.png")
+def layers(*names): return {"parent": "minecraft:item/generated", "textures": {f"layer{i}": n for i, n in enumerate(names)}}
+write(out / "models/item/npc_spawner.json", {**layers(*paper), "overrides": [{"predicate": {f"{NS}:kind": (i + 1) / 10}, "model": f"{NS}:item/npc_spawner_{k}"} for i, k in enumerate(SPAWNER)]})
+for k, v in SPAWNER.items(): write(out / f"models/item/npc_spawner_{k}.json", layers(*paper, f"{NS}:item/spawner_{v}"))
+shutil.rmtree(out / "textures/gui/task", ignore_errors=True); (out / "textures/gui/task").mkdir(parents=True)
+for name, icon in {**{t: t for t in "attack upkeep home work patrol guard follow move alarm flee sleep".split()}, "hungry": "upkeep2"}.items():
+    shutil.copyfile(src / f"textures/entity/npc/ai/task_{icon}.png", out / f"textures/gui/task/{name}.png")
+hall = json.loads((src / "models/block/npc/town_hall.json").read_text("utf-8"))
+hall = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {k: f"{NS}:block/town_hall" for k in hall["textures"]}, "elements": hall["elements"]}
+for e in hall["elements"]: e.pop("name", None); e["faces"] = {k: v for k, v in e["faces"].items() if v["texture"] != "#missing"}
+write(out / "models/block/town_hall.json", hall); write(out / "models/item/town_hall.json", {"parent": f"{NS}:block/town_hall"})
+write(out / "blockstates/town_hall.json", {"variants": {"": {"model": f"{NS}:block/town_hall"}}})
+(out / "textures/block").mkdir(parents=True, exist_ok=True); shutil.copyfile(src / "textures/blocks/npc/town_hall.png", out / "textures/block/town_hall.png")
+(out / "textures/block/town_hall.png.mcmeta").write_text(json.dumps(json.loads((src / "textures/blocks/npc/town_hall.png.mcmeta").read_text("utf-8"))) + "\n", encoding="utf-8", newline="\n")
+write(res / f"data/{NS}/loot_tables/blocks/town_hall.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:town_hall"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+write(res / f"data/{NS}/tags/items/medic_tools.json", {"values": ["minecraft:apple"]})
+p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"; now = json.loads(p.read_text("utf-8"))["values"]
+write(p, {"values": sorted(set(now) | {f"{NS}:town_hall"})})
+ORE = {"INGOTGOLD": "forge:ingots/gold", "INGOTIRON": "forge:ingots/iron", "GEMDIAMOND": "forge:gems/diamond", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "LOGWOOD": "minecraft:logs", "CHEST": "forge:chests/wooden",
+       "PAPER": None, "DYERED": "forge:dyes/red", "DYEBLACK": "forge:dyes/black", "STONE": "forge:stone", "COBBLESTONE": "forge:cobblestone", "FOODBUNDLE": None}
+PLAIN = {"PAPER": "minecraft:paper", "FOODBUNDLE": f"{NS}:food_bundle"}
+def part(o):
+    n = o["item"]
+    if n.startswith("#"): return {"item": PLAIN[n[1:]]} if n[1:] in PLAIN else {"tag": ORE[n[1:]]}
+    if n in ("minecraft:stone", "minecraft:wooden_pickaxe", "minecraft:wooden_sword", "minecraft:book", "minecraft:stonebrick"): return {"item": n.replace("stonebrick", "stone_bricks")}
+    raise SystemExit(f"unmapped item {n}")
+for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "wooden stone iron gold diamond".split()] + ["combat_order", "upkeep_order", "town_hall"]:
+    r = json.loads((src / f"research_recipes/npc/{name}.json").read_text("utf-8"))
+    result = {"item": r["result"]["item"], **({"nbt": {"npcType": name[8:]}} if name.startswith("spawner_") else {})}
+    write(res / f"data/ancientwarfare/recipes/npc/{name}.json", {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}", "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})
 
 # ---- voices
 voices = {x["voice"] for f in (res / f"data/{NS}/aw_factions").glob("*.json") for x in [json.loads(f.read_text("utf-8"))] for x in [x.get("all", {}), *x.get("types", {}).values()] if "voice" in x}

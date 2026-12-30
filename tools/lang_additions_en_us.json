@@ -19,5 +19,10 @@
   "commands.ancientwarfare.compat.status": "Mode %1$s. %2$s rules: %3$s with an installed replacement, %4$s using their fallback, %5$s leave the place empty.",
   "commands.ancientwarfare.compat.broken": "Not found: %s",
   "commands.ancientwarfare.compat.validated": "Checked %1$s rules, %2$s broken names.",
-  "commands.ancientwarfare.compat.report": "Report written to %s"
+  "commands.ancientwarfare.compat.integration.active": "works (%1$s %2$s)",
+  "commands.ancientwarfare.compat.report": "Report written to %s",
+  "commands.ancientwarfare.compat.integration.absent": "%1$s is not installed",
+  "commands.ancientwarfare.compat.integration.off": "switched off (%1$s %2$s is installed)",
+  "commands.ancientwarfare.compat.integration.failed": "does not work with %1$s %2$s: %3$s",
+  "commands.ancientwarfare.compat.integration.closed": "People and machines touch no block until this changes."
 }
