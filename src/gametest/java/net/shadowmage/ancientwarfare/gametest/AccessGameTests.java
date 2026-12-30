@@ -173,6 +173,7 @@ public class AccessGameTests {
 		BlockPos inside = new BlockPos(x, origin.getY(), origin.getZ() + 4);
 		BlockPos outside = inside.west();
 		BlockPos.betweenClosed(outside.offset(-2, -1, -1), inside.offset(2, -1, 3)).forEach(p -> h.getLevel().setBlockAndUpdate(p, Blocks.STONE.defaultBlockState())); // may lie beside the floor of the test
+		BlockPos.betweenClosed(outside.offset(-2, 0, -1), inside.offset(2, 2, 3)).forEach(p -> h.getLevel().setBlockAndUpdate(p, Blocks.AIR.defaultBlockState())); // the wall around the test
 		land.claim(owner, new ChunkPos(inside));
 		for (BlockPos pos : new BlockPos[] {inside, outside}) {
 			h.getLevel().setBlockAndUpdate(pos, Blocks.CHEST.defaultBlockState());

@@ -587,7 +587,7 @@ def main():
     foreign = json.load(open(foreign))
     blocks = set(reg["blocks"]) | {"minecraft:air", "minecraft:light"}
     entities = {ns + ":" + p for ns, v in reg["ents"].items() for p in v} | set(reg.get("dumped", []))
-    own = pathlib.Path(port) / "src/main/resources/data/ancientwarfare/loot_tables"
+    own = pathlib.Path(port) / "src/main/resources/data/ancientwarfare/loot_table"
     known = {"block": blocks, "entity": entities, "item": set(reg["items"]), "loot_table": set(reg["loot"]) | {f"ancientwarfare:{f.relative_to(own).with_suffix('').as_posix()}" for f in own.rglob("*.json")}}
     problems, rows = [], []
     counts = {"block": foreign["b"], "entity": foreign["e"], "item": dict(tpl["items"]), "loot_table": dict(tpl["loot"])}

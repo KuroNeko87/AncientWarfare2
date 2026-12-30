@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -94,7 +95,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 
 	public record Reward(int experience, @Nullable ResourceLocation lootTable) {}
 
-	private static final Set<String> KEYS = Set.of("comment", "conditions", "pools", "budget", "activation", "timing", "limits", "spawn", "scaling", "rearm",
+	private static final Set<String> KEYS = Set.of("comment", DataFiles.CONDITIONS, "pools", "budget", "activation", "timing", "limits", "spawn", "scaling", "rearm",
 			"conquest", "reward");
 
 	public static Encounter fromJson(JsonObject json) {

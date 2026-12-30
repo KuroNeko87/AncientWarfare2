@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_trades.schema.json",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_trades.schema.json",
  "title": "Ancient Warfare 2: Trade list",
  "type": "object",
  "additionalProperties": false,
@@ -11,12 +11,12 @@
   "$schema": {
    "type": "string"
   },
-  "conditions": {
+  "neoforge:conditions": {
    "type": "array",
    "items": {
     "type": "object"
    },
-   "description": "Forge conditions: the file is used only if all are true"
+   "description": "NeoForge conditions: the file is used only if all are true"
   },
   "comment": {
    "description": "For people. Ignored"
@@ -71,9 +71,9 @@
            "minimum": 1,
            "maximum": 64
           },
-          "nbt": {
-           "type": "string",
-           "description": "SNBT. In a price it must match exactly"
+          "components": {
+           "type": "object",
+           "description": "Data components. In a price they must match exactly"
           }
          }
         }
@@ -108,9 +108,9 @@
            "minimum": 1,
            "maximum": 64
           },
-          "nbt": {
-           "type": "string",
-           "description": "SNBT. In a price it must match exactly"
+          "components": {
+           "type": "object",
+           "description": "Data components. In a price they must match exactly"
           }
          }
         }

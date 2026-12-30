@@ -82,7 +82,7 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 		if (!root.has("rules")) {
 			return List.of(fromJson(file.toString(), 0, root));
 		}
-		unknownKeys(root, Set.of("rules", "priority", "comment", "conditions"), "file");
+		unknownKeys(root, Set.of("rules", "priority", "comment", DataFiles.CONDITIONS), "file");
 		int priority = GsonHelper.getAsInt(root, "priority", 0);
 		List<ReplacementRule> out = new ArrayList<>();
 		JsonArray rules = GsonHelper.getAsJsonArray(root, "rules");
@@ -98,9 +98,9 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 	}
 
 	private static ReplacementRule fromJson(String source, int defaultPriority, JsonObject json) {
-		if (json.has("conditions")) {
+		if (json.has(DataFiles.CONDITIONS)) {
 			json = json.deepCopy();
-			json.remove("conditions"); // already handled by the loader
+			json.remove(DataFiles.CONDITIONS); // already handled by the loader
 		}
 		unknownKeys(json, KEYS, "rule");
 		ReplacementType type = ReplacementType.byKey(GsonHelper.getAsString(json, "type"));

@@ -112,6 +112,28 @@ public class BuildingGameTests {
 		return r;
 	}
 
+	private interface Parser {
+		Map<?, ?> parse(Map<ResourceLocation, JsonElement> files, ICondition.IContext conditions, List<String> errors);
+	}
+
+	/** Every kind of file of this mod can depend on another mod. */
+	@GameTest(template = EMPTY)
+	public static void conditionsDecideWhetherAFileCounts(GameTestHelper h) {
+		Map<String, Parser> kinds = Map.of("{\"template\":\"t:house\"", Buildings::parse, "{\"original\":\"t:a\",\"type\":\"block\",\"fallback\":\"minecraft:stone\"",
+				(f, c, e) -> Replacements.parse(f, c, e).values().stream().allMatch(List::isEmpty) ? Map.of() : Map.of(1, 1),
+				"{\"pools\":[{\"entries\":[{\"entity\":\"minecraft:zombie\"}]}]", net.shadowmage.ancientwarfare.structure.encounter.Encounters::parse, "{\"pools\":[[{\"table\":\"minecraft:chests/simple_dungeon\"}]]", net.shadowmage.ancientwarfare.structure.loot.LootPlans::parse,
+				"{\"offers\":[]", net.shadowmage.ancientwarfare.npc.trade.TradeLists::parse, "{\"enemies\":[]", net.shadowmage.ancientwarfare.npc.faction.Factions::parse);
+		kinds.forEach((text, parser) -> {
+			for (String mod : new String[] {"minecraft", "no_such_mod"}) {
+				List<String> errors = new ArrayList<>();
+				String json = text + ",\"neoforge:conditions\":[{\"type\":\"neoforge:mod_loaded\",\"modid\":\"" + mod + "\"}]}";
+				int found = parser.parse(Map.of(rl("t:file"), JsonParser.parseString(json)), ICondition.IContext.EMPTY, errors).size();
+				check(errors.isEmpty() && found == (mod.equals("minecraft") ? 1 : 0), json + " gave " + found + " " + errors);
+			}
+		});
+		h.succeed();
+	}
+
 	private static String parseError(String json) {
 		List<String> errors = new ArrayList<>();
 		Map<ResourceLocation, JsonElement> files = Map.of(rl("awtest:bad"), JsonParser.parseString(json));

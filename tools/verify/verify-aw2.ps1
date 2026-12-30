@@ -5,13 +5,15 @@
   It fetches the branch from GitHub into a temporary folder and tests that, so nothing has to be applied or committed first.
 
   Checks
-    V0-jdk     a JDK 17
+    V0-jdk     a JDK 21
     V1-build   gradlew build from a fresh clone
     V2-tests   all game tests on a development server
     V2-combat  the same with Better Combat
-    V3-server  the finished jar alone on a real Forge server: starts, no errors, stops
+    V3-server  the finished jar alone on a real NeoForge server: starts, no errors, stops
     V3-tests   the finished jar on that server with all game tests
-    V4-client  scripted client with JEI: benches, building tools, examples, trade, digging, gates, fighting
+    V3-claims  parties and claims of Open Parties and Claims, which is downloaded for it
+    V4-client  scripted client with JEI: benches, building tools, examples, trade, settings, digging, gates, fighting
+    V4-people  scripted client: hired people, their window, the baton, orders, town hall
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
 
   V3 needs -AcceptMinecraftEula: it writes eula=true for the test server, which accepts https://aka.ms/MinecraftEULA.
@@ -21,15 +23,15 @@
   Usage:
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula
       [-SkipClient]  without V4 and V5, so that no window opens     [-KeepClone]  leave the temporary folder
-      [-JavaHome <JDK 17>] [-Source <repository>] [-Branch <name>]
+      [-JavaHome <JDK 21>] [-Source <repository>] [-Branch <name>]
 #>
 param(
-  [string] $JavaHome = (Join-Path $PSScriptRoot '..\..\..\jdk-17-dev'),
+  [string] $JavaHome = '',
   [switch] $AcceptMinecraftEula,
   [switch] $SkipClient,
   [switch] $KeepClone,
   [string] $Source = 'https://github.com/KuroNeko87/AncientWarfare2.git',
-  [string] $Branch = 'port/1.20.1'
+  [string] $Branch = 'port/1.21.1'
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -127,16 +129,24 @@ function New-Server([string] $name, [string[]] $mods, [string] $forge) {
 }
 function Get-LogErrors([string] $file) {
   if (-not (Test-Path -LiteralPath $file)) { return @("no $file") }
-  # Minecraft's own: no answer from Mojang or Forge, a frame without a wall, a flat world without a recipe for its layers.
+  # Minecraft's own: no answer from Mojang or NeoForge, a frame without a wall, a flat world without a recipe for its layers.
   return @(Get-Content -LiteralPath $file -Encoding UTF8 | Where-Object { $_ -match '/(ERROR|FATAL)\]' -and $_ -notmatch 'Yggdrasil|VersionChecker|HangingEntity|No key layers in MapLike' })
 }
 
 try {
-  # ---- V0
+  # ---- V0: the newest JDK 21 beside the project, if none was named
+  if (-not $JavaHome) {
+    $near = Join-Path $root '..'
+    $JavaHome = @($near, (Join-Path $near 'java')) | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Directory } | Where-Object {
+      $file = Join-Path $_.FullName 'release'
+      (Test-Path -LiteralPath (Join-Path $_.FullName $(if ($windows) { 'bin/javac.exe' } else { 'bin/javac' }))) -and (Test-Path -LiteralPath $file) -and (@(Get-Content -LiteralPath $file) -match '^JAVA_VERSION="?21\.')
+    } | Sort-Object { [int] ((@(Get-Content -LiteralPath (Join-Path $_.FullName 'release')) -match '^JAVA_VERSION=')[0] -replace '^JAVA_VERSION="?21\.\d+\.(\d+).*$', '$1' -replace '\D.*$', '') } | Select-Object -Last 1 -ExpandProperty FullName
+    if (-not $JavaHome) { Add-Result 'V0-jdk' 'FAIL' 'no JDK 21 beside the project folder (use -JavaHome)'; throw 'stopped' }
+  }
   $java = Join-Path $JavaHome $(if ($windows) { 'bin/java.exe' } else { 'bin/java' })
   $release = Join-Path $JavaHome 'release'
   $version = if (Test-Path -LiteralPath $release) { (@(Get-Content -LiteralPath $release) -match '^JAVA_VERSION=') -replace '[^0-9._]', '' | Select-Object -First 1 } else { '' }
-  if ("$version" -notmatch '^_?17\.') { Add-Result 'V0-jdk' 'FAIL' "no JDK 17 at $JavaHome (use -JavaHome)"; throw 'stopped' }
+  if ("$version" -notmatch '^_?21(\.|$)') { Add-Result 'V0-jdk' 'FAIL' "no JDK 21 at $JavaHome (use -JavaHome)"; throw 'stopped' }
   $JavaHome = (Resolve-Path -LiteralPath $JavaHome).Path; $java = (Resolve-Path -LiteralPath $java).Path
   $env:JAVA_HOME = $JavaHome
   Add-Result 'V0-jdk' 'PASS' "JDK $("$version".TrimStart('_'))"
@@ -171,23 +181,23 @@ try {
   # ---- V3
   if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
   else {
-    $forgeVersion = "1.20.1-$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^forge_version=') -replace '^forge_version=', '')".Trim()
-    $forge = Join-Path $cache "forge-$forgeVersion"
-    $list = "libraries/net/minecraftforge/forge/$forgeVersion/$(if ($windows) { 'win_args.txt' } else { 'unix_args.txt' })"
+    $forgeVersion = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^neoforge_version=') -replace '^neoforge_version=', '')".Trim()
+    $forge = Join-Path $cache "neoforge-$forgeVersion"
+    $list = "libraries/net/neoforged/neoforge/$forgeVersion/$(if ($windows) { 'win_args.txt' } else { 'unix_args.txt' })"
     $free = $true
     try { $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 25621); $l.Start(); $l.Stop() } catch { $free = $false }
     if (-not (Test-Path -LiteralPath (Join-Path $forge $list))) {
-      Write-Log "installing the Forge $forgeVersion server (once)"
+      Write-Log "installing the NeoForge $forgeVersion server (once)"
       New-Item -ItemType Directory -Force -Path $forge | Out-Null
       $installer = Join-Path $forge 'installer.jar'
       try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-        Invoke-WebRequest -UseBasicParsing -Uri "https://maven.minecraftforge.net/net/minecraftforge/forge/$forgeVersion/forge-$forgeVersion-installer.jar" -OutFile $installer
-        $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-forge-install.log' 15
+        Invoke-WebRequest -UseBasicParsing -Uri "https://maven.neoforged.net/releases/net/neoforged/neoforge/$forgeVersion/neoforge-$forgeVersion-installer.jar" -OutFile $installer
+        $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-neoforge-install.log' 15
       } catch { Write-Log "$_" 'Red' }
     }
     if (-not $free) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
-    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'the Forge server could not be installed (V3-forge-install.log)' } }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims') { Add-Result $id 'FAIL' 'the NeoForge server could not be installed (V3-neoforge-install.log)' } }
     else {
       $dir = New-Server 'V3-server' @($jar.FullName) $forge
       [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
@@ -197,7 +207,7 @@ try {
       $up = (Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet)
       if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server.log)" }
       elseif ($errors.Count) { Add-Result 'V3-server' 'FAIL' "started, but with $($errors.Count) errors: $(($errors | Select-Object -First 3) -join ' | ')" }
-      else { Add-Result 'V3-server' 'PASS' "started on Forge $forgeVersion without errors" }
+      else { Add-Result 'V3-server' 'PASS' "started on NeoForge $forgeVersion without errors" }
 
       $dir = New-Server 'V3-tests' @($jar.FullName, $testJar.FullName) $forge
       $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true @$list nogui" $dir 'V3-tests.log' 15
@@ -228,7 +238,7 @@ try {
         if (-not $line) { Add-Result 'V3-claims' 'FAIL' "the tests did not finish (exit code $code, V3-claims.log)" }
         else {
           $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'
-          if ([int] $Matches[2] -eq 0 -and [int] $Matches[1] -gt 0) { Add-Result 'V3-claims' 'PASS' "parties, allies and borders of Open Parties and Claims $($pac -replace '^forge-1\.20\.1-', '')" }
+          if ([int] $Matches[2] -eq 0 -and [int] $Matches[1] -gt 0) { Add-Result 'V3-claims' 'PASS' "parties, allies and borders of Open Parties and Claims $($pac -replace '^neoforge-1\.21\.1-', '')" }
           else { Add-Result 'V3-claims' 'FAIL' "$((Get-Failures $lines) -join ' | ')" }
         }
       }
@@ -236,9 +246,10 @@ try {
   }
 
   # ---- V4, V5
-  if ($SkipClient) { foreach ($id in 'V4-client', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
+  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
   else {
     Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour'
+    Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall'
     Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat'
   }
 } catch {

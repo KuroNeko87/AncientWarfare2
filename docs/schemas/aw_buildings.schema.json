@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_buildings.schema.json",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_buildings.schema.json",
  "title": "Ancient Warfare 2: Building",
  "type": "object",
  "additionalProperties": false,
@@ -8,12 +8,12 @@
   "$schema": {
    "type": "string"
   },
-  "conditions": {
+  "neoforge:conditions": {
    "type": "array",
    "items": {
     "type": "object"
    },
-   "description": "Forge conditions: the file is used only if all are true"
+   "description": "NeoForge conditions: the file is used only if all are true"
   },
   "comment": {
    "description": "For people. Ignored"

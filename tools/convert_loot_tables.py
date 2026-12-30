@@ -159,7 +159,7 @@ for m in ("ancient", "gold", "silver", "copper"):
     write(blocks / f"coin_stack_{m}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "ancientwarfarenpc:coin", "functions":
         [{"function": "minecraft:set_nbt", "tag": '{metal:"%s"}' % m}] + [{"function": "minecraft:set_count", "count": n, "conditions": [{"condition": "minecraft:block_state_property",
         "block": f"ancientwarfarestructure:coin_stack_{m}", "properties": {"size": str(n)}}]} for n in range(8, 65, 8)]}]}]})
-for tool, names in (("axe", AXE), ("pickaxe", PICK)):
+for tool, names in (("axe", AXE + ["structure_builder_ticked"]), ("pickaxe", PICK)):
     p = res / f"minecraft/tags/blocks/mineable/{tool}.json"; now = json.loads(p.read_text("utf-8"))["values"] if p.exists() else []
     write(p, {"values": sorted(set(now) | {f"ancientwarfarestructure:{n}" for n in names})})
 print(f"{count} loot tables, {foreign} entries through replacement rules, {len(parts)} part tables; {dict(notes)}")

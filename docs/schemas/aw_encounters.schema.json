@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_encounters.schema.json",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_encounters.schema.json",
  "title": "Ancient Warfare 2: Encounter of an advanced spawner",
  "type": "object",
  "additionalProperties": false,
@@ -14,12 +14,12 @@
   "comment": {
    "description": "For people. Ignored"
   },
-  "conditions": {
+  "neoforge:conditions": {
    "type": "array",
    "items": {
     "type": "object"
    },
-   "description": "Forge conditions: the file is used only if all are true"
+   "description": "NeoForge conditions: the file is used only if all are true"
   },
   "pools": {
    "type": "array",
@@ -154,12 +154,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"
@@ -188,12 +185,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"
@@ -222,12 +216,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"
@@ -256,12 +247,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"
@@ -290,12 +278,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"
@@ -324,12 +309,9 @@
                "type": "string",
                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
               },
-              "nbt": {
-               "type": [
-                "object",
-                "string"
-               ],
-               "description": "NBT, as an object or as text"
+              "components": {
+               "type": "object",
+               "description": "Data components, as in /give or a loot table"
               },
               "drop_chance": {
                "type": "number"

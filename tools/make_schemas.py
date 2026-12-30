@@ -7,7 +7,7 @@ Checked: every file that ships with the mod or its examples passes; and the keys
 import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-RAW = "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/"
+RAW = "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/"
 ID = {"type": "string", "pattern": r"^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"}
 PATTERN = {"type": "string", "pattern": r"^([a-z0-9_.*-]+:)?[a-z0-9_./*-]+$", "description": "An id, or a pattern with *"}
 FREE = {"type": "object"}  # checked elsewhere, or by nobody
@@ -32,14 +32,15 @@ def closed(required=(), **keys):
 def snbt(text="NBT, as an object or as text"): return {"type": ["object", "string"], "description": text}
 
 
-conditions, comment = many(FREE, description="Forge conditions: the file is used only if all are true"), {"description": "For people. Ignored"}
+conditions, comment = {"neoforge:conditions": many(FREE, description="NeoForge conditions: the file is used only if all are true")}, {"description": "For people. Ignored"}
+PARTS = {"type": "object", "description": "Data components, as in /give or a loot table"}
 span = {"anyOf": [whole(0), many(whole(0), minItems=2, maxItems=2)], "description": "A number, or [smallest, largest]"}
 words = many(TEXT)
 strings = table({"type": ["string", "boolean", "number"]})
 xyz = many({"type": "integer"}, minItems=3, maxItems=3)
 
 building = closed(
-    conditions=conditions, comment=comment, template=d(ID, "The structure file. Default: the id of this file"),
+    **conditions, comment=comment, template=d(ID, "The structure file. Default: the id of this file"),
     tiles=closed(["size", "tile"], size=many(whole(1), minItems=3, maxItems=3), tile=d(whole(1), "Edge length of the pieces <template>/x_y_z.nbt")),
     title=TEXT, author=TEXT, category=TEXT, faction=TEXT, tier=whole(),
     entrance=closed(["pos", "facing"], pos=d(xyz, "Inside the building. Its height is the ground level"), facing=d(SIDE, "Points out of the building")),
@@ -60,17 +61,17 @@ rule_keys = dict(
     replacements=many(option), fallback=d({"anyOf": [{"const": "none"}, option]}, "Used when no replacement is there. \"none\" leaves the place empty on purpose"),
     per=one("structure", "block"), pick=one("weighted", "first"), contents=one("keep_items", "discard"), priority=whole(), comment=comment)
 rule = closed(["original", "type", "fallback"], **rule_keys)
-alone = {**rule, "properties": {**rule["properties"], "conditions": conditions}}
-replacements = {"if": {"required": ["rules"]}, "then": closed(["rules"], rules=many(rule), priority=whole(), comment=comment, conditions=conditions), "else": alone}
+alone = {**rule, "properties": {**rule["properties"], **conditions}}
+replacements = {"if": {"required": ["rules"]}, "then": closed(["rules"], rules=many(rule), priority=whole(), comment=comment, **conditions), "else": alone}
 
 encounter = closed(
-    ["pools"], comment=comment, conditions=conditions,
+    ["pools"], comment=comment, **conditions,
     pools=many(closed(
         ["entries"], weight=whole(1, 1_000_000), comment=comment, difficulties=many(one(*DIFFICULTY)), min_players=whole(), max_players=whole(),
         entries=many(closed(
             ["entity"], entity=ID, weight=whole(1, 1_000_000), count=span, total=d(whole(), "How many may ever come before a rest. Negative: no limit"), cost=whole(1, 10_000, "Points of the budget"),
             rank=one("normal", "elite", "boss"), faction=TEXT, name=TEXT, nbt=snbt(), comment=comment,
-            equipment=named(SLOTS, {"anyOf": [ID, closed(["item"], item=ID, nbt=snbt(), drop_chance=NUMBER)]}),
+            equipment=named(SLOTS, {"anyOf": [ID, closed(["item"], item=ID, components=PARTS, drop_chance=NUMBER)]}),
             spells=many(closed(["spell"], spell=ID, level=whole(1, 100), cooldown=whole(20, 72_000))), attributes=table(NUMBER, ID), boss_bar=BOOL), minItems=1)), minItems=1),
     budget=closed(["points"], points=whole(1, 10_000), per_player=whole(), difficulty=closed(peaceful=NUMBER, easy=NUMBER, normal=NUMBER, hard=NUMBER)),
     activation=closed(player_range=whole(1, 128), line_of_sight=BOOL, redstone=one("ignore", "while_powered", "pulse"), max_light=whole(), creative_players=BOOL,
@@ -80,7 +81,7 @@ encounter = closed(
     conquest=closed(resistance=whole(0, 1000), ends_when_conquered=BOOL), reward=closed(experience=whole(), loot_table=ID))
 
 loot = closed(
-    ["pools"], conditions=conditions, comment=comment,
+    ["pools"], **conditions, comment=comment,
     pools=many(many(closed(table=d(ID, "Without a table this choice is nothing"), weight=whole(1), rolls=span, difficulties=many(one(*DIFFICULTY)), factions=words, min_distance_from_spawn=whole(), comment=comment)), minItems=1),
     refill=whole(0, text="Ticks until there is loot again. 0: never"), per_player=BOOL, trap=d(ID, "A creature that jumps out"), message=TEXT)
 
@@ -90,18 +91,18 @@ person = closed(
     undead=BOOL, burns_in_sun=BOOL, voice=TEXT, mount=ID, loot_table=ID, height=d(many({"type": "number", "exclusiveMinimum": 0, "maximum": 40}, minItems=2, maxItems=2), "[smallest, largest]"), thinness=NUMBER, heal_per_try=NUMBER,
     equipment=named(SLOTS, ID), spells=many(ID), comment=comment)
 faction = closed(
-    conditions=conditions, comment=comment, color={"type": "string", "pattern": "^#?[0-9a-fA-F]{6}$"},
+    **conditions, comment=comment, color={"type": "string", "pattern": "^#?[0-9a-fA-F]{6}$"},
     standing=closed(start=d(whole(), "What a new player starts with. Below 0: war"), can_change=BOOL, kill=whole(), trade=whole()), enemies=words,
     targets={"type": "string", "pattern": "^#", "description": "Entity tag of what its people hunt"}, all=person,
     types={"type": "object", "additionalProperties": False, "properties": {r: person for r in roles}, "patternProperties": {r"^spellcaster\.": person}})
 
-ware = {"anyOf": [ID, closed(["item"], item=ID, count=whole(1, 64), nbt=d(TEXT, "SNBT. In a price it must match exactly"))]}
+ware = {"anyOf": [ID, closed(["item"], item=ID, count=whole(1, 64), components=d(PARTS, "Data components. In a price they must match exactly"))]}
 trades = closed(
-    ["offers"], conditions=conditions, comment=comment, title=TEXT, faction=d(TEXT, "Only its traders are offered the list"),
+    ["offers"], **conditions, comment=comment, title=TEXT, faction=d(TEXT, "Only its traders are offered the list"),
     offers=many(closed(["price", "goods"], comment=comment, price=many(ware, maxItems=9), goods=many(ware, maxItems=9), stock=whole(0, 1_000_000), restock_ticks=d(whole(), "0: never runs out. -1: never comes back"))))
 
 research = {"type": "object", "required": ["time"], "properties": {
-    "time": whole(1, text="Ticks"), "dependencies": many(ID), "conditions": conditions,
+    "time": whole(1, text="Ticks"), "dependencies": many(ID), **conditions,
     "resources": many({"type": "object", "required": ["ingredient"], "properties": {"ingredient": {"type": ["object", "array"], "description": "As in a recipe"}, "count": whole(1, 576)}})}}
 
 SCHEMAS = {"aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
@@ -127,7 +128,7 @@ for name in SCHEMAS:
 # The code rejects unknown keys. What it knows has to be what the schemas know.
 code = {}
 for f in sorted((root / "src/main/java").rglob("*.java")):
-    text = f.read_text("utf-8")
+    text = f.read_text("utf-8").replace("DataFiles.CONDITIONS", '"neoforge:conditions"')
     if "nknownKeys(" not in text: continue
     for m in re.finditer(r'(?:KEYS = |nknownKeys\([^;]*?|known\([^;]*?|object\([^;]*?)Set\.of\(((?:\s*"[^"]+",?)+)\s*\)', text): code[frozenset(re.findall(r'"([^"]+)"', m[1]))] = f.name
 for keys, where in code.items():
