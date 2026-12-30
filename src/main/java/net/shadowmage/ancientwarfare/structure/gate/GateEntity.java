@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -48,6 +49,7 @@ import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
 import net.shadowmage.ancientwarfare.structure.gate.GateType.Motion;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -197,8 +199,35 @@ public class GateEntity extends Entity {
 	// ---- who may use it
 
 	public void setOwner(Player player) {
-		owner = player.getUUID();
-		ownerName = player.getGameProfile().getName();
+		setOwner(player.getUUID(), player.getGameProfile().getName());
+	}
+
+	public void setOwner(@Nullable UUID id, String name) {
+		owner = id;
+		ownerName = name;
+	}
+
+	public String ownerName() {
+		return ownerName;
+	}
+
+	public void setFaction(String name) {
+		faction = name;
+	}
+
+	/** At least 1; at most what this kind of gate has when it is new. */
+	public void setHealth(int value) {
+		int most = AWStructureConfig.GATE_HEALTH.get(type).get();
+		health = value >= most ? -1 : Math.max(1, value);
+	}
+
+	public void takeDown(Player player) {
+		ItemStack stack = new ItemStack(AWStructureRegistries.GATE_ITEMS.get(type).get());
+		removeBlocks();
+		discard();
+		if (!player.isCreative()) {
+			spawnAtLocation(stack);
+		}
 	}
 
 	/** Its owner and their team; for a faction's gate its friends, and whoever has taken the building. Anybody, if it belongs to nobody. */
@@ -224,18 +253,17 @@ public class GateEntity extends Entity {
 		return player.getUUID().equals(owner) || team != null && team.getPlayers().contains(name);
 	}
 
-	/** Sneaking with an empty hand takes a gate of one's own down. */
+	/** Sneaking with an empty hand takes a gate of one's own down. Operators in creative mode get its settings instead. */
 	void used(Player player) {
 		if (!mayUse(player)) {
 			player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.gate.not_yours"), true);
 			return;
 		}
 		if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty() && (player.isCreative() || owner != null)) {
-			ItemStack stack = new ItemStack(AWStructureRegistries.GATE_ITEMS.get(type).get());
-			removeBlocks();
-			discard();
-			if (!player.isCreative()) {
-				spawnAtLocation(stack);
+			if (player instanceof ServerPlayer operator && player.canUseGameMasterBlocks()) {
+				BlockSettings.open(operator, this);
+			} else {
+				takeDown(player);
 			}
 			return;
 		}

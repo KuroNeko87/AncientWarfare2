@@ -25,13 +25,15 @@ class MarkerScreen extends ToolScreen {
 		super.init();
 		int x = width / 2 - 120;
 		addRenderableWidget(Button.builder(text("marker." + kind.getSerializedName()), b -> {
-			kind = kind == MarkerKind.LOOT ? MarkerKind.ENTITY : MarkerKind.LOOT;
-			b.setMessage(text("marker." + kind.getSerializedName()));
+			kind = MarkerKind.values()[(kind.ordinal() + 1) % MarkerKind.values().length];
+			rebuildWidgets();
 		}).bounds(x, 30, 240, 20).build());
-		id = field("marker.id", x, 58, 240, id == null ? marker.id() : id.getValue(), 256);
+		id = field("marker.id." + kind.getSerializedName(), x, 58, 240, id == null ? marker.id() : id.getValue(), 256);
 		faction = field("marker.faction", x, 90, 150, faction == null ? marker.faction() : faction.getValue(), 64);
 		count = field("marker.count", x + 160, 90, 80, count == null ? String.valueOf(marker.count()) : count.getValue(), 2);
 		count.setFilter(s -> s.chars().allMatch(Character::isDigit));
+		count.setEditable(kind == MarkerKind.ENTITY || kind == MarkerKind.GUARD);
+		faction.setEditable(kind != MarkerKind.ENCOUNTER);
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> save()).bounds(x, 126, 118, 20).build());
 		addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose()).bounds(x + 122, 126, 118, 20).build());
 		setInitialFocus(id);

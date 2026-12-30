@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:lapis_block/lapis_block",
+  "textures": {
+    "all": "minecraft:lapis_block/gold_lapis_block",
+    "particle": "minecraft:lapis_block/gold_lapis_block"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
+          "texture": "#all"
+        },
+        "east": {
+          "texture": "#all"
+        },
+        "west": {
+          "texture": "#all"
+        },
+        "up": {
+          "texture": "#all"
+        },
+        "down": {
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

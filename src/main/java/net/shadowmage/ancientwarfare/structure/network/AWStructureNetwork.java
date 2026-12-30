@@ -68,7 +68,7 @@ import java.util.function.Supplier;
 
 /** Building tool packets. Every request is checked again on the server; clients only send ids, names and button presses. */
 public final class AWStructureNetwork {
-	private static final String VERSION = "2";
+	private static final String VERSION = "3";
 	/** Vanilla refuses packets above 1 MiB. */
 	private static final int MAX_PREVIEW_BYTES = 900_000;
 	/** What a plan is drawn on. */
@@ -90,6 +90,7 @@ public final class AWStructureNetwork {
 		CHANNEL.registerMessage(7, SiteAction.class, SiteAction::write, SiteAction::read, SiteAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 		CHANNEL.registerMessage(8, SiteState.class, SiteState::write, SiteState::read, SiteState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 		CHANNEL.registerMessage(9, Zones.class, Zones::write, Zones::read, Zones::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(10, BlockSettings.class, BlockSettings::write, BlockSettings::read, BlockSettings::handle); // both ways
 	}
 
 	public static void zones(ServerPlayer player, List<Protection.Zone> zones) {
@@ -116,8 +117,13 @@ public final class AWStructureNetwork {
 		return false;
 	}
 
-	private static void send(ServerPlayer player, Object message) {
+	static void send(ServerPlayer player, Object message) {
 		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+	}
+
+	/** The building tools work on these blocks; anything else opens their settings. */
+	public static boolean holdsTool(Player player) {
+		return player.getMainHandItem().getItem() instanceof StructureScannerItem || player.getMainHandItem().getItem() instanceof StructureBuilderItem;
 	}
 
 	public static void messages(ServerPlayer player, List<Component> lines) {

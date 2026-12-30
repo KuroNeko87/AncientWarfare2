@@ -5,7 +5,14 @@ Needs creative mode and operator level 2 (`authoring.permission_level` in `ancie
 1. Build it in the world.
 2. Take the **Structure Scanner**. Click one corner block, then the opposite corner. A white outline shows the selection.
 3. Stand in front of the entrance, face the building and click the ground in the doorway. The green box is where a visitor stands. The small box shows which way is out. The height of the green box is the building's ground level.
-4. Optional: put **Building Markers** inside. A marker above a chest or barrel gives it a loot table. A marker anywhere else can spawn a creature or NPC by ID, with a faction and a count. Markers become the real thing once, when an exported building is placed, and then remove themselves.
+4. Optional: put **Building Markers** inside. Click one to choose what it does; click the top button for the next kind:
+   - **Loot** gives the chest or barrel below it a loot table.
+   - **Creature or NPC** spawns it as soon as the building stands.
+   - **Guards** come when the first player is within 48 blocks, friend or not, and count as defenders.
+   - **Trader** is a faction trader with a trade list, for example `ancientwarfarenpc:simple_grocer`.
+   - **Spawner** runs an encounter file.
+
+   A marker without a faction takes the building's, so one building can serve several. Gates need no marker: they are recorded as they stand. Markers become the real thing once, when an exported building is placed, and then remove themselves.
 5. Right-click with the scanner. Give it a name such as `mytown:watchtower`, tick what you want, press **Check**, then **Export**.
 6. Copy the folder `aw_exports/mytown` from the game folder into a world's `datapacks` folder and run `/reload`. That folder is the whole pack and can be shared as it is.
 
@@ -49,6 +56,18 @@ Water, fire and the second half of doors, beds and large furniture are free. Gra
 | `aw_faction_farm` | People and animals, night raiders, a crop from an optional mod with a replacement, loot for each player |
 | `aw_settlement` | Modules on a 12-block grid (wall, gate, corner tower, house, great hall) and two functions that put them together: `/function aw_settlement:small` and `large`. A module's entrance is its anchor, so turned pieces line up |
 
+## Settings of spawners, loot, sounds and gates
+
+In creative mode as an operator, with anything but a scanner or builder in hand:
+
+| Block | Open its settings |
+|---|---|
+| Advanced Spawner, Sound Block | Click it. A full block in hand becomes the look of a Sound Block instead |
+| Loot chest, basket, urn, coffin, gravestone | Sneak and click with an empty hand. A plain click opens it as a player would |
+| Gate | Sneak and click with an empty hand |
+
+**Done** sends what was changed and starts the block afresh: a spawner has its full number of creatures again, a chest can be looted again. Without a change nothing is sent. A name that is not in a list, for example of a mod that is not installed, can be typed. Anything too large for a screen belongs in a file, see the [datapack reference](datapack-reference.md).
+
 ## What an export leaves out
 
 Always: players, dropped items, projectiles, commands in command blocks, owners, UUIDs and locks. Items in containers are left out unless **Container contents** is ticked, and always if the container has an owner or lock. Everything left out is listed on the screen.
@@ -75,5 +94,5 @@ Anything longer than 48 blocks in any direction is cut into 48-block pieces auto
 
 - Workers. A construction site builds by itself; NPCs cannot carry materials or build yet.
 - World generation. Converted templates keep their old settings under `worldgen`, unused.
-- Gates, beds and guard posts as marker kinds. They come with the NPC and structure modules.
+- Marker kinds for beds, workstations and patrols. They come with the workers.
 - Moving the corners from the screen. Select again instead.

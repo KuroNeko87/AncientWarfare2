@@ -61,9 +61,9 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Foundation under buildings (`fill`) | Partly ported | `foundationFillsTheGap` | Leveling, borders and biome block swaps are kept as data only |
 | Survival construction, drafting station | Ported, tested | `siteTakesMaterialsAndNeverMakesTreasure`, `siteRespectsProtection`, client run, FTB Chunks claim on a server | The site takes materials while it builds; in 1.12 the station took them beforehand. A plan costs paper |
 | Large buildings | New, tested | `overTimeGivesTheSameAsAtOnce`, a 4.2 million block island across a server restart | 1.12 placed everything in one tick |
-| Gates and drawbridge | Ported, tested | `gatesBlockOpenAndBreak`, `drawbridgeCanBeWalkedOn`, `gatesTurnWithTheirBuilding`, `factionGatesKnowTheirFriends`, client run | See changes below. The gate's own screen is not ported |
-| Sound block | Ported | Conversion only; needs ears | No settings screen. What a player has already heard is forgotten when they leave |
-| Advanced spawner | Ported, tested | `EncounterGameTests`, also in the 153-jar server | Old settings work unchanged; datapack encounters add the rest. No settings screen, `/aw encounter` instead |
+| Gates and drawbridge | Ported, tested | `gatesBlockOpenAndBreak`, `drawbridgeCanBeWalkedOn`, `gatesTurnWithTheirBuilding`, `factionGatesKnowTheirFriends`, client run | See changes below. |
+| Sound block | Ported | Conversion only; needs ears | What a player has already heard is forgotten when they leave |
+| Advanced spawner | Ported, tested | `EncounterGameTests`, also in the 153-jar server | Old settings work unchanged; datapack encounters add the rest. Settings screen and `/aw encounter` |
 | Loot chest, basket, urn, gravestone, coffins | Ported, tested | `EncounterGameTests`, client run | Per-player loot, refill, Lootr handover |
 | Furniture, flags, totems, coins | Ported, tested | Client run | Statue is missing; a figure on a stake is not shown |
 | Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
@@ -74,7 +74,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 - **A gate belongs to its faction.** It opens for friends of the faction and for whoever has taken the building. In 1.12 nobody but creative players could use it.
 - **Guards open their own gates** and close them again (`gates.guards_open_gates`).
 - **Seven items instead of one with numbers.** Click two corners; the second click builds. In 1.12 a third click did.
-- Sneaking with an empty hand takes one's own gate down. In 1.12 its screen had a button.
+- Sneaking with an empty hand takes one's own gate down. In 1.12 its screen had a button. Operators in creative mode still get a screen that way.
 
 ## NPCs
 

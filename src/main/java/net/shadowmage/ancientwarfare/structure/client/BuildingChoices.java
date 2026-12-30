@@ -5,12 +5,12 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-/** The searchable list of buildings in the tool screens. */
+/** A searchable list of names in the tool screens. */
 class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 	/** A screen whose list is filled when the server answers. */
 	interface Holder {
@@ -18,12 +18,14 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 	}
 
 	private final Font font;
-	private final Supplier<ResourceLocation> current;
-	private final Consumer<ResourceLocation> chosen;
+	private final Supplier<List<String>> ids;
+	private final Supplier<String> current;
+	private final Consumer<String> chosen;
 
-	BuildingChoices(Minecraft mc, int width, int height, int top, int bottom, Supplier<ResourceLocation> current, Consumer<ResourceLocation> chosen) {
+	BuildingChoices(Minecraft mc, int width, int height, int top, int bottom, Supplier<List<String>> ids, Supplier<String> current, Consumer<String> chosen) {
 		super(mc, width, height, top, bottom, 12);
 		font = mc.font;
+		this.ids = ids;
 		this.current = current;
 		this.chosen = chosen;
 		setRenderBackground(false);
@@ -32,9 +34,9 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 
 	void fill(String filter) {
 		clearEntries();
-		ResourceLocation selected = current.get();
-		for (ResourceLocation id : StructureClient.buildings()) {
-			if (id.toString().contains(filter)) {
+		String selected = current.get();
+		for (String id : ids.get()) {
+			if (id.contains(filter)) {
 				Choice choice = new Choice(id);
 				addEntry(choice);
 				if (id.equals(selected)) {
@@ -64,20 +66,20 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 	}
 
 	class Choice extends ObjectSelectionList.Entry<Choice> {
-		private final ResourceLocation id;
+		private final String id;
 
-		Choice(ResourceLocation id) {
+		Choice(String id) {
 			this.id = id;
 		}
 
 		@Override
 		public Component getNarration() {
-			return Component.literal(id.toString());
+			return Component.literal(id);
 		}
 
 		@Override
 		public void render(GuiGraphics graphics, int index, int top, int left, int w, int h, int mouseX, int mouseY, boolean hovered, float partial) {
-			String shown = id.toString();
+			String shown = id;
 			if (font.width(shown) > w - 6) { // the end of the name says the most
 				shown = "..." + font.plainSubstrByWidth(shown, w - 12 - font.width("..."), true);
 			}

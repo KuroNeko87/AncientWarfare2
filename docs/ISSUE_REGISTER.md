@@ -29,6 +29,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-07 | medium | fixed | Undo left sand and gravel that had fallen, and creatures in parts of the world that were not awake | alpha 5 | T-27 |
 | BUG-M2E-08 | medium | fixed | Taking back one half of a coffin opened the other and let out whoever was in it | alpha 5 | `nobodyClimbsOutOfACoffinThatIsTakenBack`, T-27 |
 | BUG-M2E-09 | medium | fixed | Vines of 62 templates floated a quarter turn beside their trunk and fell at once. A fault of 1.12.2's scanner | alpha 5 | `legacyVinesHangOnTheirTrunk`, T-27 |
+| BUG-M2E-10 | medium | fixed | An NPC placed by a building marker belonged to the empire, whatever faction the marker named | alpha 6 | `markersBecomeGuardsAndTraders` |
+| BUG-M2E-11 | low | fixed | The Structure Scanner and Builder could not click a spawner | alpha 6 | none |
 
 ## Environment, not this mod
 

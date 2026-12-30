@@ -3,6 +3,7 @@ package net.shadowmage.ancientwarfare.structure.encounter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -24,6 +25,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
+import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 /** Invisible in most buildings. It has no drops, and gives its experience when broken. */
 public class AdvancedSpawnerBlock extends BaseEntityBlock {
@@ -89,11 +92,11 @@ public class AdvancedSpawnerBlock extends BaseEntityBlock {
 
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!player.canUseGameMasterBlocks()) {
+		if (!player.canUseGameMasterBlocks() || AWStructureNetwork.holdsTool(player)) {
 			return InteractionResult.PASS;
 		}
-		if (!level.isClientSide && level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner) {
-			spawner.describe().forEach(player::sendSystemMessage);
+		if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner) {
+			BlockSettings.open(server, spawner);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}

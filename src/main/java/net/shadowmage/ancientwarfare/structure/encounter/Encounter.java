@@ -206,7 +206,8 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 		}
 		Redstone redstone = !tag.getBoolean("respondToRedstone") ? Redstone.IGNORE : tag.getBoolean("redstoneMode") ? Redstone.PULSE : Redstone.WHILE_POWERED;
 		int min = Math.max(10, tag.getInt("minDelay"));
-		return new Encounter(pools, null, new Activation(tag.getInt("playerRange"), false, redstone, tag.getBoolean("lightSensitive") ? 7 : 15, tag.getBoolean("debugMode"), true),
+		return new Encounter(pools, null, new Activation(tag.getInt("playerRange"), false, redstone, tag.getBoolean("lightSensitive") ? 7 : 15, tag.getBoolean("debugMode"),
+						!tag.contains("ignoreFriends") || tag.getBoolean("ignoreFriends")),
 				new Timing(new Range(min, Math.max(min, tag.getInt("maxDelay"))), Math.max(0, tag.getInt("spawnDelay"))),
 				new Limits(tag.getInt("mobRange") > 0 ? tag.getInt("maxNearbyMonsters") : 0, tag.getInt("mobRange"), 0), Mth.clamp(tag.getInt("spawnRange"), 0, 32),
 				tag.getInt("spawnYOffset"), new Scaling(0, 0, 0), new Rearm(RearmMode.NEVER, 24000), new Conquest(-1, true), new Reward(tag.getInt("xpToDrop"), null));

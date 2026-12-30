@@ -14,6 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
+import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID, value = Dist.CLIENT)
 public final class StructureClient {
 	private static List<Component> messages = List.of();
-	private static List<ResourceLocation> buildings = List.of();
+	private static List<String> buildings = List.of();
 	private static boolean draftList;
 
 	private StructureClient() {}
@@ -63,6 +64,15 @@ public final class StructureClient {
 		Minecraft.getInstance().setScreen(new MarkerScreen(marker));
 	}
 
+	public static void openSettings(BlockSettings settings) {
+		Minecraft.getInstance().setScreen(switch (settings.kind()) {
+			case SPAWNER -> new SpawnerScreen(settings);
+			case LOOT -> new LootScreen(settings);
+			case SOUND -> new SoundScreen(settings);
+			case GATE -> new GateScreen(settings);
+		});
+	}
+
 	/** Shown in the open tool screen, otherwise in chat. */
 	public static void messages(List<Component> lines) {
 		messages = lines;
@@ -77,13 +87,13 @@ public final class StructureClient {
 	}
 
 	public static void setBuildings(List<ResourceLocation> ids) {
-		buildings = ids;
+		buildings = ids.stream().map(ResourceLocation::toString).toList();
 		if (Minecraft.getInstance().screen instanceof BuildingChoices.Holder screen) {
 			screen.refresh();
 		}
 	}
 
-	public static List<ResourceLocation> buildings() {
+	public static List<String> buildings() {
 		return buildings;
 	}
 

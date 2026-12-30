@@ -1,7 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
@@ -10,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
+import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -48,14 +48,13 @@ public interface LootContainer {
 		return player instanceof ServerPlayer found ? found : null;
 	}
 
-	/** Operators in creative mode see what is inside instead of setting it off. @return true if that is what happened */
+	/** Operators in creative mode who sneak get the settings instead of setting it off. @return true if that is what happened */
 	default boolean inspect(Player player) {
 		if (!player.canUseGameMasterBlocks() || !player.isSecondaryUseActive() || !player.getMainHandItem().isEmpty()) {
 			return false;
 		}
-		if (player instanceof ServerPlayer) {
-			BlockPos p = self().getBlockPos();
-			player.sendSystemMessage(Component.translatable("message.ancientwarfarestructure.loot", loot().describe(), "/aw loot set " + p.getX() + " " + p.getY() + " " + p.getZ()));
+		if (player instanceof ServerPlayer server) {
+			BlockSettings.open(server, self().getBlockPos(), this);
 		}
 		return true;
 	}

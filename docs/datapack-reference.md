@@ -94,7 +94,7 @@ A server can change how often a choice is made, or switch it off, without a data
 
 ## `data/<namespace>/aw_encounters/<name>.json`
 
-What an Advanced Spawner does. Give a spawner in a building the NBT `{encounter: "<namespace>:<name>"}`, or use `/aw encounter set`. Spawners from old templates keep their recorded settings and need no file.
+What an Advanced Spawner does. Give a spawner in a building the NBT `{encounter: "<namespace>:<name>"}`, or choose it in the settings of the spawner, or use `/aw encounter set`. Spawners from old templates keep their recorded settings and need no file.
 
 ```json
 {
@@ -134,7 +134,7 @@ A creature whose mod is missing goes through the replacement rules. If nothing s
 
 ## `data/<namespace>/aw_loot/<name>.json`
 
-What a loot chest, basket, urn, gravestone or coffin gives. In a building: `{lootSettings: {plan: "<namespace>:<name>"}}`, or `/aw loot set`.
+What a loot chest, basket, urn, gravestone or coffin gives. In a building: `{lootSettings: {plan: "<namespace>:<name>"}}`, or its settings screen, or `/aw loot set`.
 
 ```json
 {

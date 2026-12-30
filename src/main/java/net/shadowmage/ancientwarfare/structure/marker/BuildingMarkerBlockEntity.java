@@ -2,6 +2,7 @@ package net.shadowmage.ancientwarfare.structure.marker;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -25,10 +26,14 @@ import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Resolution;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
+import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlock;
+import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
+import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 public class BuildingMarkerBlockEntity extends BlockEntity {
 	public static final int MAX_COUNT = 16;
+	private static final ResourceLocation TRADER = new ResourceLocation("ancientwarfarenpc", "faction.trader");
 	private String id = "";
 	private String faction = "";
 	private int count = 1;
@@ -83,6 +88,22 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 		if (wanted == null || id.isEmpty()) {
 			return;
 		}
+		if (kind == MarkerKind.GUARD || kind == MarkerKind.ENCOUNTER) {
+			level.setBlock(worldPosition, AWStructureRegistries.ADVANCED_SPAWNER.get().defaultBlockState().setValue(AdvancedSpawnerBlock.TRANSPARENT, true), Block.UPDATE_ALL);
+			if (level.getBlockEntity(worldPosition) instanceof AdvancedSpawnerBlockEntity spawner) {
+				CompoundTag settings = kind == MarkerKind.GUARD ? post() : new CompoundTag();
+				settings.putBoolean("transparent", true);
+				spawner.configure(kind == MarkerKind.GUARD ? null : wanted, settings);
+			}
+			return;
+		}
+		if (kind == MarkerKind.TRADER) {
+			CompoundTag data = new CompoundTag();
+			data.putString("factionName", faction.isEmpty() ? "empire" : faction);
+			data.putString("trades", id);
+			EncounterMobs.trap(level, TRADER, data, worldPosition);
+			return;
+		}
 		ReplacementContext context = ReplacementContext.of(level, worldPosition, null, "", faction, 0);
 		Resolution r = Replacements.resolve(kind == MarkerKind.LOOT ? ReplacementType.LOOT_TABLE : ReplacementType.ENTITY, wanted, java.util.Map.of(), context, worldPosition);
 		if (r.empty()) {
@@ -99,11 +120,46 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 		}
 		EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(r.id());
 		for (int i = 0; type != null && i < count; i++) {
+			if (wanted.getNamespace().equals(TRADER.getNamespace()) && !faction.isEmpty()) { // one of our people, who have to know whose they are
+				CompoundTag data = new CompoundTag();
+				data.putString("factionName", faction);
+				EncounterMobs.trap(level, wanted, data, worldPosition);
+				continue;
+			}
 			Entity spawned = type.spawn(level, worldPosition, MobSpawnType.STRUCTURE);
 			if (spawned instanceof Mob mob) {
 				mob.setPersistenceRequired();
 			}
 		}
+	}
+
+	/** Each comes once, for friends of the faction as well, or a visitor would find the place deserted. */
+	private CompoundTag post() {
+		CompoundTag creature = new CompoundTag();
+		creature.putString("entityId", id);
+		creature.putInt("minToSpawn", count);
+		creature.putInt("maxToSpawn", count);
+		creature.putInt("remainingSpawnCount", count);
+		CompoundTag custom = new CompoundTag();
+		if (!faction.isEmpty()) {
+			custom.putString("factionName", faction);
+		}
+		creature.put("customTag", custom);
+		ListTag creatures = new ListTag();
+		creatures.add(creature);
+		CompoundTag group = new CompoundTag();
+		group.putInt("groupWeight", 1);
+		group.put("settingsList", creatures);
+		ListTag groups = new ListTag();
+		groups.add(group);
+		CompoundTag settings = new CompoundTag();
+		settings.putInt("playerRange", 48);
+		settings.putInt("minDelay", 20);
+		settings.putInt("maxDelay", 20);
+		settings.putInt("spawnRange", count > 1 ? 2 : 0);
+		settings.putBoolean("ignoreFriends", false);
+		settings.put("spawnGroups", groups);
+		return settings;
 	}
 
 	@Override

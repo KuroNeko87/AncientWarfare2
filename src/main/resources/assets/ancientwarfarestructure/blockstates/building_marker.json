@@ -5,6 +5,15 @@
     },
     "kind=entity": {
       "model": "ancientwarfarestructure:block/building_marker_entity"
+    },
+    "kind=guard": {
+      "model": "ancientwarfarestructure:block/building_marker_guard"
+    },
+    "kind=trader": {
+      "model": "ancientwarfarestructure:block/building_marker_trader"
+    },
+    "kind=encounter": {
+      "model": "ancientwarfarestructure:block/building_marker_encounter"
     }
   }
 }

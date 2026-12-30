@@ -53,6 +53,8 @@ public class ClientSmoke {
 	private static int furnishedAt;
 	private static boolean traded;
 	private static int tradedAt;
+	private static boolean set;
+	private static int setAt;
 
 	@SubscribeEvent
 	public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -115,6 +117,13 @@ public class ClientSmoke {
 		}
 		if ("trade".equals(System.getProperty("aw.smoke"))) { // -Psmoke=trade: only trade and property
 			if (t > 100 && TradeSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
+		if ("settings".equals(System.getProperty("aw.smoke"))) { // -Psmoke=settings: only the settings screens
+			if (t > 100 && SettingsSmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");
 				mc.stop();
 			}
@@ -214,7 +223,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !traded) {
 					traded = TradeSmoke.step(mc, t - exampledAt);
 					tradedAt = t;
-				} else if (t > 480 && CombatSmoke.step(mc, t - tradedAt)) {
+				} else if (t > 480 && !set) {
+					set = SettingsSmoke.step(mc, t - tradedAt);
+					setAt = t;
+				} else if (t > 480 && CombatSmoke.step(mc, t - setAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

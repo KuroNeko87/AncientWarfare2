@@ -133,6 +133,12 @@ public class ConstructionGameTests {
 		return out.toString();
 	}
 
+	private static String differences(String before, String after) {
+		java.util.List<String> a = before.lines().toList();
+		java.util.List<String> b = after.lines().toList();
+		return "gone " + a.stream().filter(l -> !b.contains(l)).toList() + " new " + b.stream().filter(l -> !a.contains(l)).toList();
+	}
+
 	private static boolean idle(GameTestHelper h) {
 		return BuildJobs.of(h.getLevel()).describe().get(0).getString().contains("othing");
 	}
@@ -231,7 +237,7 @@ public class ConstructionGameTests {
 				throw new java.io.UncheckedIOException(e);
 			}
 			BuildingPlacer.takeBack(h.getLevel(), who);
-		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> check(look(h).equals(built[0]), "U6: half taken back")).thenSucceed();
+		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> check(look(h).equals(built[0]), "U6: half taken back: " + differences(built[0], look(h)))).thenSucceed();
 	}
 
 	private static ConstructionSiteBlockEntity site(GameTestHelper h, BuildingDefinition hut, Spot spot, Player player, ItemStack... materials) throws Exception {

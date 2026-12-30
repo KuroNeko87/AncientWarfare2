@@ -239,7 +239,7 @@ public final class BuildingExporter {
 			return;
 		}
 		mods.add("ancientwarfarestructure");
-		if (marker.kind() == MarkerKind.ENTITY) {
+		if (marker.kind() == MarkerKind.ENTITY || marker.kind() == MarkerKind.GUARD) {
 			ResourceLocation id = ResourceLocation.tryParse(marker.id());
 			if (id != null) {
 				mod(id, "entity");

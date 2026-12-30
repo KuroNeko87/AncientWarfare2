@@ -17,11 +17,12 @@ IDs are never reused. State: open, active, done, dropped.
 | W-094 | M3a | open | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
 | W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
 | W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
+| W-097 | M3a | open | Marker kinds for beds, workstations and patrols, once workers use them |
 | W-010 | M2e | done | Undo for buildings placed over time, also after a restart |
-| W-011 | M2e | open | Settings screens for spawner, loot chest, sound block and gate |
+| W-011 | M2e | done | Settings screens for spawner, loot chest, sound block and gate |
 | W-012 | M2e | open | Statues |
 | W-013 | M2e | open | Figures tied to a stake |
-| W-014 | M2e | open | Marker kinds for gates, beds and guard posts |
+| W-014 | M2e | done | Marker kinds for guards, traders and encounters |
 | W-015 | M2e | open | JSON Schema files for the datapack formats |
 | W-016 | M2e | open | Buildings from jigsaw pieces: untested |
 | W-017 | M2e | done | Place and undo every converted template by script and record the result |

@@ -45,6 +45,7 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 |---|---|---|
 | P-01 | Owner, alpha 1, single player, Forge 47.4.32, Windows, no other mods: the three example packs | No errors; three findings, BUG-M2B-02, -03, BUG-M2C-01 |
 | P-02 | Owner, alpha 2, with Better Combat: watchtower in survival | No errors; two findings, BUG-M2C-03, -04 |
+| P-03 | Owner, alpha 5, Windows, own test instance: undo with a chest in the way, trading, a guarded chest | "All seems good". No findings |
 
 ## Never run
 

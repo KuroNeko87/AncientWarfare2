@@ -44,9 +44,9 @@ class BuilderScreen extends ToolScreen implements BuildingChoices.Holder {
 		int w = column();
 		search = field("builder.search", x, 22, w, search == null ? "" : search.getValue(), 100);
 		search.setResponder(s -> refresh());
-		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), () -> StructureBuilderItem.selected(stack), id -> {
-			stack.getOrCreateTag().putString("building", id.toString()); // the server confirms with its own copy
-			send(Button.SELECT, id.toString());
+		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), StructureClient::buildings, () -> String.valueOf(StructureBuilderItem.selected(stack)), id -> {
+			stack.getOrCreateTag().putString("building", id); // the server confirms with its own copy
+			send(Button.SELECT, id);
 		}));
 		choices.setLeftPos(x);
 		int right = x + w + 6;

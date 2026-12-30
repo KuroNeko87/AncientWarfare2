@@ -4,7 +4,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork.Draft;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork.DraftAction;
@@ -14,7 +13,7 @@ import java.util.Locale;
 /** The drafting station: what may be built, what it costs and what will be missing. */
 class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 	private final BlockPos pos;
-	private ResourceLocation selected;
+	private String selected;
 	private EditBox search;
 	private BuildingChoices choices;
 	private Button draw;
@@ -43,7 +42,7 @@ class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 		int w = column();
 		search = field("builder.search", x, 22, w, search == null ? "" : search.getValue(), 100);
 		search.setResponder(s -> refresh());
-		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), () -> selected, id -> {
+		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), StructureClient::buildings, () -> selected, id -> {
 			selected = id;
 			draw.active = true;
 			send(Draft.SELECT);
@@ -59,7 +58,7 @@ class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 	}
 
 	private void send(Draft action) {
-		AWStructureNetwork.CHANNEL.sendToServer(new DraftAction(pos, action, selected == null ? "" : selected.toString()));
+		AWStructureNetwork.CHANNEL.sendToServer(new DraftAction(pos, action, selected == null ? "" : selected));
 	}
 
 	@Override

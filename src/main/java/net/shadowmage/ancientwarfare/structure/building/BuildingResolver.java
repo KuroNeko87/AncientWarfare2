@@ -30,6 +30,7 @@ import net.shadowmage.ancientwarfare.npc.trade.Offers;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounter;
 import net.shadowmage.ancientwarfare.structure.loot.LootSettings;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -307,6 +308,9 @@ public final class BuildingResolver {
 			CompoundTag copy = nbt.copy();
 			name(copy);
 			walk(copy);
+			if (state.is(AWStructureRegistries.BUILDING_MARKER.get()) && copy.getString("faction").isEmpty()) {
+				copy.putString("faction", building.faction()); // the same tower may belong to anybody
+			}
 			if (copy.contains("spawnerSettings")) {
 				spawner(copy.getCompound("spawnerSettings"));
 			}

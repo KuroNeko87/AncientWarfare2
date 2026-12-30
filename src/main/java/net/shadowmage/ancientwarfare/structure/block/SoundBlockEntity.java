@@ -63,12 +63,30 @@ public class SoundBlockEntity extends SyncedBlockEntity {
 		changed();
 	}
 
+	/** New settings. A sound block that fell silent when its building was taken plays again. */
+	public void configure(CompoundTag settings, boolean keepDisguise) {
+		read(settings);
+		silenced = false;
+		disguise = keepDisguise ? disguise : null;
+		changed();
+	}
+
+	private void read(CompoundTag settings) {
+		if (!settings.equals(tunes)) { // starts over
+			index = -1;
+			wait = 0;
+			played = 0;
+			lastNear = -1;
+		}
+		tunes = settings;
+		entries = tunes.getList("entries", Tag.TAG_COMPOUND).stream().map(t -> new Entry(ResourceLocation.tryParse(((CompoundTag) t).getString("name")), ((CompoundTag) t).getInt("volume") / 100.0F))
+				.filter(e -> e.sound != null && !e.sound.getPath().isEmpty()).toList();
+	}
+
 	@Override
 	public void load(CompoundTag tag) {
 		super.load(tag);
-		tunes = tag.getCompound("tuneData");
-		entries = tunes.getList("entries", Tag.TAG_COMPOUND).stream().map(t -> new Entry(ResourceLocation.tryParse(((CompoundTag) t).getString("name")), ((CompoundTag) t).getInt("volume") / 100.0F))
-				.filter(e -> e.sound != null && !e.sound.getPath().isEmpty()).toList();
+		read(tag.getCompound("tuneData"));
 		silenced = tag.getBoolean("stoppedForAll");
 		disguise = tag.contains("disguise") ? NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("disguise")) : null;
 	}
