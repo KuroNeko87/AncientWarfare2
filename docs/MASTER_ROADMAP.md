@@ -27,11 +27,10 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tweaked's own changes | 8 | 1 | 6 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 61 of 163 settled (54 ported, 5 replaced by datapack features, 2 were already switched off in the old code), 102 open. Every open one has its milestone:
+**Settings of 1.12.2:** 62 of 163 settled (55 ported, 5 replaced by datapack features, 2 were already switched off in the old code), 101 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M3b | 1 |
 | M4 | 23 |
 | M5 | 10 |
 | M6a | 13 |
@@ -50,7 +49,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 29 done, 42 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 195.
+**Work items:** 29 done, 42 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 197.
 
 <!-- stats:end -->
 
@@ -68,17 +67,17 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, trade played by the owner in alpha 5 | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
 | M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
 | M3a | hire people and decide who may do what | verified by tests on Linux | `cbe23c21a`. [Audit](audits/M3a_AUDIT.md) |
-| N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux | [Audit](audits/N0_AUDIT.md) |
+| N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux and Windows | [Audit](audits/N0_AUDIT.md) |
+| M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux | [Audit](audits/M3b_AUDIT.md) |
 
-## Active: M3b, work
+## Active: M4, machines and storage
 
-**A player can** live from the work of others. The plan is written first, from how 1.12.2 does it.
+**A player can** store, craft and drive machines. The plan is written first, from how 1.12.2 does it.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M3b | live from the work of others | N0 | Harvest and replant; seasons respected; freshness and salted items survive the way from field to chest |
 | M4 | store, craft and drive machines | M3a | Sided storage; Forge Energy and Create; simultaneous transfers; unload and restart; nothing doubled, no energy from nothing |
 | M5 | talk, sneak, make enemies of enemies | M2d, M3a | Dialogue, standing, stealth, theft with witnesses, bards, spells; friendly fire; the fork's defaults |
 | M6a | discover living settlements | M2e, M5 | Fixed seeds and fresh chunks; height and spacing right; territories; town hall |

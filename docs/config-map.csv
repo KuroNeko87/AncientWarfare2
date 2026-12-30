@@ -90,7 +90,7 @@ npc,02_server_settings,town_hall_ticks,townUpdateFreq,ancientwarfare-npc-server.
 npc,03_client_settings,load_default_skin_pack,loadDefaultSkinPack,,,pending,M6b,
 npc,02_server_settings,archer_attack_range,archerRange,,,pending,M5,
 npc,03_client_settings,render_npc_ai,true);,ancientwarfare-npc-client.toml,overhead.tasks,ported,M3a,
-npc,03_client_settings,render_work_points,true);,,,pending,M3b,
+npc,03_client_settings,render_work_points,true);,ancientwarfare-npc-client.toml,render_work_points,ported,M3b,
 npc,03_client_settings,render_friendly_nameplates,false);,ancientwarfare-npc-client.toml,overhead.friendly_names,ported,M3a,
 npc,03_client_settings,render_hostile_nameplates,false);,ancientwarfare-npc-client.toml,overhead.hostile_names,ported,M3a,
 npc,03_client_settings,render_friendly_health,true);,ancientwarfare-npc-client.toml,overhead.friendly_health,ported,M3a,

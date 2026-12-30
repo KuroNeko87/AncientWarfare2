@@ -133,6 +133,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 
 | Setting | Default | |
 |---|---|---|
+| `render_work_points` | `true` | Show the places of a written order, with their numbers, while you hold it. |
 | `overhead.tasks` | `true` | Icons for what your own people are doing. |
 | `overhead.friendly_names` | `false` | Names of all NPCs that are not hostile to you. Off: only of the one you look at, if it has a name of its own. |
 | `overhead.hostile_names` | `false` | Names of hostile NPCs, in red. |

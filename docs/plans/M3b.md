@@ -1,5 +1,7 @@
 # M3b: work
 
+**Done on 2026-12-30.** [Review](../audits/M3b_AUDIT.md).
+
 Written before the work, 2026-12-30, from the source of 1.12.2 (`automation/tile/worksite`, `npc/ai/owned`). **A player can** set up a farm, a tree farm, a pasture, a fishing ground and a quarry, send workers there and live from what they bring in.
 
 ## How it works in 1.12.2, and will here

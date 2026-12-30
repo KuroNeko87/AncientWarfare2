@@ -383,6 +383,7 @@ final class HiredSmoke {
 					hold(p, paper);
 				});
 			}
+			case 558 -> ClientSmoke.shot(mc, "90_places_of_an_order");
 			case 560 -> mc.player.getMainHandItem().use(mc.level, mc.player, InteractionHand.MAIN_HAND);
 			case 566 -> {
 				opened(mc, "OrderScreen");

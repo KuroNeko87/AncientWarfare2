@@ -424,6 +424,33 @@ public class WorkGameTests {
 		h.succeed();
 	}
 
+	/** B10: a datapack switches cane off and on again, and /reload is enough. In a batch of its own, because everybody sees it. */
+	@GameTest(template = EMPTY, batch = "aReload", timeoutTicks = 1200)
+	public static void reloadedFilesCountAtOnce(GameTestHelper h) throws java.io.IOException {
+		var server = h.getLevel().getServer();
+		java.nio.file.Path pack = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.DATAPACK_DIR).resolve("aw_reload_test");
+		java.nio.file.Path file = pack.resolve("data/ancientwarfareautomation/aw_farming/sugar_cane.json");
+		java.nio.file.Files.createDirectories(file.getParent());
+		java.nio.file.Files.writeString(pack.resolve("pack.mcmeta"), "{\"pack\":{\"pack_format\":48,\"description\":\"test\"}}");
+		java.nio.file.Files.writeString(file, "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}]}");
+		CropFarmBlockEntity farm = farm(h, absent(), Blocks.SAND);
+		h.setBlock(new BlockPos(2, 0, 7), Blocks.WATER);
+		for (int y = 1; y < 4; y++) {
+			h.setBlock(new BlockPos(2, y, 6), Blocks.SUGAR_CANE);
+		}
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "reload");
+		BlockState cane = Blocks.SUGAR_CANE.defaultBlockState();
+		h.startSequence().thenWaitUntil(() -> h.assertTrue(Farming.crop(cane) == null, "B10: still there")).thenExecute(() -> farm.addEnergyFromWorker(3.0D)).thenIdle(100).thenExecute(() -> {
+			check(h.getBlockState(new BlockPos(2, 3, 6)).is(Blocks.SUGAR_CANE) && farm.energy() == 150.0D, "B10: harvested though it is switched off");
+			try {
+				org.apache.commons.io.FileUtils.deleteDirectory(pack.toFile());
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "reload");
+		}).thenWaitUntil(() -> h.assertTrue(Farming.crop(cane) != null && count(farm.main, Items.SUGAR_CANE) + count(farm.plants, Items.SUGAR_CANE) >= 2, "B10: not on again")).thenSucceed();
+	}
+
 	/** At a research station with the owner's book, or that of somebody of the team; not without one. */
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 600)
 	public static void researchersHelpWithResearch(GameTestHelper h) {

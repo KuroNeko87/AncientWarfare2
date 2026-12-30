@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.shadowmage.ancientwarfare.npc.config.AWNpcClientConfig;
+import net.minecraft.client.renderer.debug.DebugRenderer;
 import java.util.Map;
 import net.neoforged.neoforge.network.PacketDistributor;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -75,6 +77,9 @@ public final class NpcScreens {
 		ItemStack held = player.getMainHandItem();
 		boolean baton = held.getItem() instanceof CommandBatonItem;
 		if (!baton && !(held.getItem() instanceof OrderItem)) {
+			held = player.getOffhandItem();
+		}
+		if (!baton && !(held.getItem() instanceof OrderItem && AWNpcClientConfig.ORDER_POINTS.get())) {
 			return;
 		}
 		PoseStack pose = event.getPoseStack();
@@ -103,6 +108,12 @@ public final class NpcScreens {
 		}
 		pose.popPose();
 		buffers.endBatch(RenderType.lines());
+		List<BlockPos> points = baton ? List.of() : Orders.shown(held, player.level());
+		for (int i = 0; i < points.size(); i++) {
+			Vec3 at = points.get(i).getCenter();
+			DebugRenderer.renderFloatingText(new PoseStack(), buffers, Integer.toString(i + 1), at.x, at.y + 1.1D, at.z, 0xFFFFFFFF, 0.03F);
+		}
+		buffers.endBatch();
 	}
 
 	private static void line(PoseStack pose, VertexConsumer lines, BlockPos from, BlockPos to) {

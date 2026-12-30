@@ -230,4 +230,36 @@ public class QuarryGameTests {
 			h.succeed();
 		});
 	}
+
+	/** B9: whatever kind of site, an area that is not loaded stays so. */
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 400)
+	public static void farPlacesAreNotLoaded(GameTestHelper h) {
+		java.util.List<net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity> sites = new java.util.ArrayList<>();
+		int x = 1;
+		for (Block block : new Block[] {AncientWarfareAutomation.CROP_FARM.get(), AncientWarfareAutomation.TREE_FARM.get(), AncientWarfareAutomation.FRUIT_FARM.get(), AncientWarfareAutomation.ANIMAL_FARM.get(), AncientWarfareAutomation.FISH_FARM.get(), AncientWarfareAutomation.QUARRY.get()}) {
+			BlockPos pos = new BlockPos(x, 2, 2);
+			x += 2;
+			h.setBlock(pos, block);
+			var site = (net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(pos));
+			site.begin(absent(), Direction.SOUTH);
+			CompoundTag tag = site.saveWithoutMetadata(h.getLevel().registryAccess());
+			int[] area = tag.getIntArray("area");
+			for (int i : new int[] {0, 3}) {
+				area[i] += 3000 + x * 32;
+			}
+			tag.putIntArray("area", area);
+			tag.remove("current");
+			site.loadWithComponents(tag, h.getLevel().registryAccess());
+			site.main.setStackInSlot(0, new ItemStack(Items.STICK));
+			site.addEnergyFromWorker(3.0D);
+			sites.add(site);
+		}
+		h.runAtTickTime(300, () -> {
+			for (var site : sites) {
+				check(site.min().getX() > site.getBlockPos().getX() + 2000 && !h.getLevel().hasChunkAt(site.min()) && !h.getLevel().hasChunkAt(site.max()), site.getBlockState().getBlock() + " loaded its area");
+				check(site.energy() == 150.0D, site.getBlockState().getBlock() + " paid for nothing: " + site.energy());
+			}
+			h.succeed();
+		});
+	}
 }
