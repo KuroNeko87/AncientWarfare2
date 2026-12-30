@@ -65,7 +65,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Sound block | Ported | Conversion only; needs ears | What a player has already heard is forgotten when they leave |
 | Advanced spawner | Ported, tested | `EncounterGameTests`, also in the 153-jar server | Old settings work unchanged; datapack encounters add the rest. Settings screen and `/aw encounter` |
 | Loot chest, basket, urn, gravestone, coffins | Ported, tested | `EncounterGameTests`, client run | Per-player loot, refill, Lootr handover |
-| Furniture, flags, totems, coins | Ported, tested | Client run | Statue is missing; a figure on a stake is not shown |
+| Furniture, flags, totems, coins | Ported, tested | Client run, `statuesAndStakesKeepTheirFigures` | Statues can show any creature |
 | Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
 | World generation, territories, towns | Not started | | Old settings are kept under `worldgen` |
 

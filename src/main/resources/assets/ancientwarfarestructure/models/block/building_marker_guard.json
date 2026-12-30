@@ -1,8 +1,8 @@
 {
-  "parent": "minecraft:iron_block/iron_block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "minecraft:iron_block/gold_iron_block",
-    "particle": "minecraft:iron_block/gold_iron_block"
+    "all": "minecraft:block/iron_block",
+    "particle": "minecraft:block/iron_block"
   },
   "elements": [
     {

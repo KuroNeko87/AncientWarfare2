@@ -1,8 +1,8 @@
 {
-  "parent": "minecraft:emerald_block/emerald_block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "minecraft:emerald_block/gold_emerald_block",
-    "particle": "minecraft:emerald_block/gold_emerald_block"
+    "all": "minecraft:block/emerald_block",
+    "particle": "minecraft:block/emerald_block"
   },
   "elements": [
     {

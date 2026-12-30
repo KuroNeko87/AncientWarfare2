@@ -70,7 +70,9 @@ def convert(name):
     j.pop("credit", None); j.pop("__comment", None)
     if "parent" in j: j["parent"] = ref(j["parent"]) if "npc/" in j["parent"] else "minecraft:" + j["parent"].split(":")[-1]
     if "textures" in j: j["textures"] = {k: ref(v) for k, v in j["textures"].items()}
-    for e in j.get("elements", []): e.pop("name", None)
+    if "elements" in j and j.get("textures"): j["textures"].setdefault("particle", "#" + next(iter(j["textures"])))  # what flies off when it breaks
+    for e in j.get("elements", []):
+        e.pop("name", None); e["faces"] = {k: v for k, v in e["faces"].items() if v["texture"] != "#missing"}  # never painted
     for o in j.get("overrides", []): o["model"] = ref(o["model"])
     write(out / f"models/item/{name}.json", j)
 SKIP = re.compile(r"baton|order|food_bundle|coin")

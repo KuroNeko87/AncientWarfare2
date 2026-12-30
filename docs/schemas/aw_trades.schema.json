@@ -1,0 +1,134 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_trades.schema.json",
+ "title": "Ancient Warfare 2: Trade list",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "offers"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Forge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "title": {
+   "type": "string"
+  },
+  "faction": {
+   "type": "string",
+   "description": "Only its traders are offered the list"
+  },
+  "offers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "price",
+     "goods"
+    ],
+    "properties": {
+     "$schema": {
+      "type": "string"
+     },
+     "comment": {
+      "description": "For people. Ignored"
+     },
+     "price": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "item"
+         ],
+         "properties": {
+          "$schema": {
+           "type": "string"
+          },
+          "item": {
+           "type": "string",
+           "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+          },
+          "count": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 64
+          },
+          "nbt": {
+           "type": "string",
+           "description": "SNBT. In a price it must match exactly"
+          }
+         }
+        }
+       ]
+      },
+      "maxItems": 9
+     },
+     "goods": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "item"
+         ],
+         "properties": {
+          "$schema": {
+           "type": "string"
+          },
+          "item": {
+           "type": "string",
+           "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+          },
+          "count": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 64
+          },
+          "nbt": {
+           "type": "string",
+           "description": "SNBT. In a price it must match exactly"
+          }
+         }
+        }
+       ]
+      },
+      "maxItems": 9
+     },
+     "stock": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+     },
+     "restock_ticks": {
+      "type": "integer",
+      "description": "0: never runs out. -1: never comes back"
+     }
+    }
+   }
+  }
+ }
+}

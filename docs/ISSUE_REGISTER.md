@@ -31,6 +31,10 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-09 | medium | fixed | Vines of 62 templates floated a quarter turn beside their trunk and fell at once. A fault of 1.12.2's scanner | alpha 5 | `legacyVinesHangOnTheirTrunk`, T-27 |
 | BUG-M2E-10 | medium | fixed | An NPC placed by a building marker belonged to the empire, whatever faction the marker named | alpha 6 | `markersBecomeGuardsAndTraders` |
 | BUG-M2E-11 | low | fixed | The Structure Scanner and Builder could not click a spawner | alpha 6 | none |
+| BUG-M2E-12 | low | fixed | The marker kinds of alpha 6 were drawn with the pattern of a missing texture | alpha 7 | Client run: every block and item has its textures |
+| BUG-M2E-13 | low | fixed | Breaking spears, halberds, lances, cleavers, scythes, shields and invisible spawners sprayed the pattern of a missing texture; a few faces of long weapons had it too | alpha 7 | The same |
+| BUG-M2E-14 | low | fixed | Two converted stakes burned that had been out in 1.12.2, and the stake of the bishops' village | alpha 7 | `statuesAndStakesKeepTheirFigures` |
+| BUG-M2E-15 | low | open | The game test `damagedMemoryChangesNothing` failed once, in a run in which other tests had failed and left players behind. Not seen again in more than ten runs; it now says what differs | R0 | |
 
 ## Environment, not this mod
 

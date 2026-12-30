@@ -26,6 +26,7 @@ python tools/convert_structure_assets.py <1.12.2 checkout> .   models, sounds
 python tools/convert_loot_tables.py <1.12.2 checkout> .
 python tools/convert_npc_data.py <1.12.2 checkout> .           factions, skins
 python tools/make_examples.py .
+python tools/make_schemas.py             JSON Schemas; --check before a commit
 python tools/roadmap_stats.py          numbers in docs/MASTER_ROADMAP.md; --check before a commit
 python tools/check_change_record.py    commits that forgot CHANGES.md
 python tools/structure_inventory.py <1.12.2 checkout> <convert report csv> .

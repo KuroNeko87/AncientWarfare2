@@ -26,7 +26,7 @@ public record BuildingDefinition(ResourceLocation id, ResourceLocation template,
 		String faction, int tier, @Nullable Entrance entrance, List<String> requiredMods, boolean constructionEnabled, Foundation foundation,
 		List<Palette> palettes, @Nullable ResourceLocation lootTable, JsonObject worldgen) {
 
-	private static final Set<String> KEYS = Set.of("$schema", "conditions", "comment", "template", "tiles", "title", "author", "category", "faction", "tier",
+	private static final Set<String> KEYS = Set.of("conditions", "comment", "template", "tiles", "title", "author", "category", "faction", "tier",
 			"entrance", "required_mods", "construction", "foundation", "biome_palettes", "loot_table", "worldgen");
 
 	/** A building larger than one file: pieces are named template/x_y_z and start at multiples of {@code tile}. */

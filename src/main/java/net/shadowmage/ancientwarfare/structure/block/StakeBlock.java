@@ -1,6 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -11,13 +12,24 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
-/** Burns like the pits, but only at its foot. The figure that could be tied to it in 1.12.2 is not shown yet. */
-public class StakeBlock extends DecorBlock {
+import javax.annotation.Nullable;
+
+/** Burns like the pits, but only at its foot. Somebody can be tied to it. */
+public class StakeBlock extends DecorBlock implements EntityBlock {
 	public StakeBlock(Properties properties, Spec spec) {
 		super(properties, spec);
+	}
+
+	@Nullable
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return layout().isMain(state) ? new StakeBlockEntity(pos, state) : null;
 	}
 
 	@Override
@@ -26,6 +38,12 @@ public class StakeBlock extends DecorBlock {
 		ItemStack stack = player.getItemInHand(hand);
 		if (foot == null || !player.mayBuild()) {
 			return InteractionResult.PASS;
+		}
+		if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND && player.canUseGameMasterBlocks()) {
+			if (player instanceof ServerPlayer server && level.getBlockEntity(foot) instanceof StakeBlockEntity stake) {
+				BlockSettings.open(server, stake);
+			}
+			return InteractionResult.sidedSuccess(level.isClientSide);
 		}
 		BlockState main = level.getBlockState(foot);
 		boolean burning = main.getValue(DecorProperties.ON_FIRE);

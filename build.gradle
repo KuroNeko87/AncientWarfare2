@@ -14,7 +14,7 @@ sourceSets {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
         // The example datapacks are tested like everything else.
-        ['aw_watchtower', 'aw_faction_farm', 'aw_settlement'].each { resources.srcDir "examples/$it" }
+        ['aw_watchtower', 'aw_faction_farm', 'aw_settlement', 'aw_hamlet'].each { resources.srcDir "examples/$it" }
         resources.exclude 'pack.mcmeta'
     }
     // Entry point for running those tests in a finished server, see gametestJar.

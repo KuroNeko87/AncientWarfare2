@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/wooden_spear"
+  "0": "ancientwarfarenpc:item/wooden_spear",
+  "particle": "#0"
  },
  "elements": [
   {
@@ -121,15 +122,6 @@
      ],
      "rotation": 90,
      "texture": "#0"
-    },
-    "south": {
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ],
-     "texture": "#missing"
     },
     "west": {
      "uv": [

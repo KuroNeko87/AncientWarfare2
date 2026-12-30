@@ -118,10 +118,10 @@ structure,worldGenCategory,gate_double_wood_max_health,gateDoubleWoodMaxHealth,a
 structure,worldGenCategory,gate_double_iron_max_health,gateDoubleIronMaxHealth,ancientwarfare-structure-server.toml,gates.health.double_iron,ported,M2b,
 structure,worldGenCategory,drawbridge_max_health,drawbridgeMaxHealth,ancientwarfare-structure-server.toml,gates.health.drawbridge,ported,M2b,
 structure,worldGenCategory,collect_worldgen_statistics,collectWorldGenStatistics,,,pending,M6a,
-structure,excludedLootTables,excluded_loot_tables,new String[] {,,,pending,M2e,
+structure,excludedLootTables,excluded_loot_tables,new String[] {,ancientwarfare-structure-server.toml,loot.excluded_loot_tables,ported,M2e,The list starts empty: its old names were of tables of other mods
 structure,worldGenBlocks,skippable_blocks,defaultSkippableBlocks).getStringList();,,,pending,M6a,
-structure,excludedEntitiesCategory,excluded_entities,defaultExcludedEntities).getStringList();,,,pending,M2e,
-structure,scanSkippedBlocks,scanner_skipped_blocks,defaultSkippableBlocks,,,pending,M2e,
+structure,excludedEntitiesCategory,excluded_entities,defaultExcludedEntities).getStringList();,ancientwarfare-structure-server.toml,spawners.excluded_entities,ported,M2e,The list starts empty: only living creatures are offered
+structure,scanSkippedBlocks,scanner_skipped_blocks,defaultSkippableBlocks,ancientwarfare-structure-server.toml,authoring.scanner_skipped_blocks,ported,M2e,
 structure,blacklistedFactions,faction_blacklist,defaultFactionBlacklist,,,pending,M6a,
 vehicle,annotated,owned_soldiers_use_ammo,true,,,pending,M7,
 vehicle,annotated,vehicles_tear_up_grass,true,,,pending,M7,

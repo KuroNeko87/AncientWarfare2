@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 import java.util.List;
@@ -20,7 +21,7 @@ class SpawnerScreen extends SettingsScreen {
 
 	/** Everything alive, by name. */
 	static List<String> creatures() {
-		return BuiltInRegistries.ENTITY_TYPE.stream().filter(DefaultAttributes::hasSupplier).map(BuiltInRegistries.ENTITY_TYPE::getKey).map(ResourceLocation::toString).sorted().toList();
+		return BuiltInRegistries.ENTITY_TYPE.stream().filter(DefaultAttributes::hasSupplier).map(BuiltInRegistries.ENTITY_TYPE::getKey).filter(id -> !AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, id)).map(ResourceLocation::toString).sorted().toList();
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/obsidian_spear"
+  "0": "ancientwarfarenpc:item/obsidian_spear",
+  "particle": "#0"
  },
  "elements": [
   {

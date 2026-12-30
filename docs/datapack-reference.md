@@ -1,7 +1,13 @@
 # Datapack reference
 
 Files with an unknown or misspelt key are rejected with a message in the log. After `/reload`, a set with any error is not used and the previous one stays. Factions and trade lists are the exception: there only the bad file is left out.
-All file types accept Forge `conditions`. Working examples of everything here are in `examples/`.
+All file types accept Forge `conditions`, and `$schema`: with it, editors such as VS Code complete keys and mark mistakes while you type. The schemas are in [schemas/](schemas):
+
+```json
+{"$schema": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_encounters.schema.json", "pools": []}
+```
+
+ Working examples of everything here are in `examples/`.
 
 ## `data/<namespace>/aw_buildings/<name>.json`
 

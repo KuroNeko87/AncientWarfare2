@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/death_scythe"
+  "0": "ancientwarfarenpc:item/death_scythe",
+  "particle": "#0"
  },
  "elements": [
   {

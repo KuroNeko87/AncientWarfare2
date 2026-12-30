@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/giant_club"
+  "0": "ancientwarfarenpc:item/giant_club",
+  "particle": "#0"
  },
  "elements": [
   {
@@ -817,15 +818,6 @@
     ]
    },
    "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.3375
-     ],
-     "texture": "#missing"
-    },
     "east": {
      "uv": [
       6,
@@ -843,33 +835,6 @@
       10.75
      ],
      "texture": "#0"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.3375
-     ],
-     "texture": "#missing"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.25
-     ],
-     "texture": "#missing"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.25
-     ],
-     "texture": "#missing"
     }
    }
   },
@@ -894,24 +859,6 @@
     ]
    },
    "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.3375
-     ],
-     "texture": "#missing"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.3375
-     ],
-     "texture": "#missing"
-    },
     "south": {
      "uv": [
       5.25,
@@ -929,24 +876,6 @@
       10.8375
      ],
      "texture": "#0"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.25
-     ],
-     "texture": "#missing"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      0.25,
-      0.25
-     ],
-     "texture": "#missing"
     }
    }
   }

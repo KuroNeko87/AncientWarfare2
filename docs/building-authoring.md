@@ -48,13 +48,14 @@ Water, fire and the second half of doors, beds and large furniture are free. Gra
 
 ## Example datapacks
 
-`examples/` holds three packs to copy into `datapacks`, made by `tools/make_examples.py`:
+`examples/` holds four packs to copy into `datapacks`, made by `tools/make_examples.py`:
 
 | Pack | Shows |
 |---|---|
 | `aw_watchtower` | One building with foundation, biome palettes, three encounters, own loot, a flag to take it over |
 | `aw_faction_farm` | People and animals, night raiders, a crop from an optional mod with a replacement, loot for each player |
 | `aw_settlement` | Modules on a 12-block grid (wall, gate, corner tower, house, great hall) and two functions that put them together: `/function aw_settlement:small` and `large`. A module's entrance is its anchor, so turned pieces line up |
+| `aw_hamlet` | Vanilla jigsaw pieces with guards, traders and loot from Building Markers |
 
 ## Settings of spawners, loot, sounds and gates
 
@@ -65,12 +66,23 @@ In creative mode as an operator, with anything but a scanner or builder in hand:
 | Advanced Spawner, Sound Block | Click it. A full block in hand becomes the look of a Sound Block instead |
 | Loot chest, basket, urn, coffin, gravestone | Sneak and click with an empty hand. A plain click opens it as a player would |
 | Gate | Sneak and click with an empty hand |
+| Statue, Stake | Click it with an empty hand |
 
 **Done** sends what was changed and starts the block afresh: a spawner has its full number of creatures again, a chest can be looted again. Without a change nothing is sent. A name that is not in a list, for example of a mod that is not installed, can be typed. Anything too large for a screen belongs in a file, see the [datapack reference](datapack-reference.md).
+
+A **Statue** shows any creature. Of everything shaped like a person, of vexes and guardians each part can be moved and turned. The statue follows every change at once; **Done** keeps it, **Cancel** does not. The mouse wheel over a number changes it. Broken or picked with the middle button, the statue keeps its pose.
+
+## Jigsaw pieces
+
+Vanilla jigsaw blocks are exported as they are, so exported buildings can be pieces of a `template_pool`. Building Markers in them go off when the piece is placed, also by `/place jigsaw` and world generation. `examples/aw_hamlet` is a small one: `/place jigsaw aw_hamlet:square aw_hamlet:road 3`.
+
+What vanilla places itself does not go through Ancient Warfare: no replacement rules, no biome palettes, and it is not a building that can be taken over or undone. Give markers in such pieces a faction. Pieces are at most 48 blocks long, so tiled exports cannot be used.
 
 ## What an export leaves out
 
 Always: players, dropped items, projectiles, commands in command blocks, owners, UUIDs and locks. Items in containers are left out unless **Container contents** is ticked, and always if the container has an owner or lock. Everything left out is listed on the screen.
+
+Blocks listed in `authoring.scanner_skipped_blocks` (server settings) are recorded as air.
 
 **Vanilla only** refuses anything from a mod and writes one plain structure file without an Ancient Warfare definition. Markers become vanilla data structure blocks.
 

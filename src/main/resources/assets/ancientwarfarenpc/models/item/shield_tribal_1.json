@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/shield_tribal_1"
+  "0": "ancientwarfarenpc:item/shield_tribal_1",
+  "particle": "#0"
  },
  "elements": [
   {

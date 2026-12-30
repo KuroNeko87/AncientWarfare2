@@ -1,0 +1,53 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_research.schema.json",
+ "title": "Ancient Warfare 2: Research goal",
+ "type": "object",
+ "required": [
+  "time"
+ ],
+ "properties": {
+  "time": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "Ticks"
+  },
+  "dependencies": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   }
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Forge conditions: the file is used only if all are true"
+  },
+  "resources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "ingredient"
+    ],
+    "properties": {
+     "ingredient": {
+      "type": [
+       "object",
+       "array"
+      ],
+      "description": "As in a recipe"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 576
+     }
+    }
+   }
+  }
+ }
+}

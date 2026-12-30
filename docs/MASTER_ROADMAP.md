@@ -13,7 +13,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Question | Templates |
 |---|---|
 | Converted: the file is read without an error | 1,471 of 1,471 |
-| Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list | 1,312 of 1,471 |
+| Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list | 1,320 of 1,471 |
 | Placed by script, compared with the file and taken back. Nobody has walked through them | 1,471 of 1,471 |
 | Played | 0 of 1,471 |
 
@@ -27,11 +27,10 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tweaked's own changes | 4 | 1 | 10 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 29 of 163 settled (24 ported, 3 replaced by datapack features, 2 were already switched off in the old code), 134 open. Every open one has its milestone:
+**Settings of 1.12.2:** 32 of 163 settled (27 ported, 3 replaced by datapack features, 2 were already switched off in the old code), 131 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M2e | 3 |
 | M3a | 18 |
 | M3b | 10 |
 | M4 | 23 |
@@ -52,7 +51,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 2 |
 | Known conflict | 1 |
 
-**Work items:** 12 done, 47 open. **Defects:** 23 fixed, 3 open. **Automated game tests:** 111.
+**Work items:** 16 done, 44 open. **Defects:** 26 fixed, 4 open. **Automated game tests:** 115.
 
 <!-- stats:end -->
 

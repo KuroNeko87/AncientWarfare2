@@ -30,6 +30,7 @@ import net.shadowmage.ancientwarfare.npc.trade.Offers;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounter;
 import net.shadowmage.ancientwarfare.structure.loot.LootSettings;
+import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 import javax.annotation.Nullable;
@@ -311,6 +312,11 @@ public final class BuildingResolver {
 			if (state.is(AWStructureRegistries.BUILDING_MARKER.get()) && copy.getString("faction").isEmpty()) {
 				copy.putString("faction", building.faction()); // the same tower may belong to anybody
 			}
+			if (state.is(AWStructureRegistries.STAKE.get())) {
+				figure(copy, "entityName");
+			} else if (state.is(AWStructureRegistries.STATUE.get())) {
+				figure(copy.getCompound(StatueBlockEntity.POSE), "statueEntityName");
+			}
 			if (copy.contains("spawnerSettings")) {
 				spawner(copy.getCompound("spawnerSettings"));
 			}
@@ -345,6 +351,20 @@ public final class BuildingResolver {
 			report.note("old settings of " + (nbt.contains("id") ? nbt.getString("id") : name) + " left out");
 		}
 		return null;
+	}
+
+	/** Somebody else is shown if the creature does not exist here, or nobody. */
+	private void figure(CompoundTag tag, String key) {
+		ResourceLocation id = tag.getString(key).isEmpty() ? null : StatueBlockEntity.creature(tag.getString(key));
+		Resolution r = id == null ? null : Replacements.resolve(ReplacementType.ENTITY, id, context);
+		if (r != null && r.status() != Status.KEPT) {
+			record("entity", id, r);
+			if (r.empty()) {
+				tag.remove(key);
+			} else {
+				tag.putString(key, r.id().toString());
+			}
+		}
 	}
 
 	/** A name as plain text, as command blocks had it before 1.13, would stop the whole building. */

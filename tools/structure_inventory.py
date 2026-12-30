@@ -18,9 +18,9 @@ KNOWN = {
     "faction npcs": ("partial", 5, "Recorded people outside spawners", "Bard songs and siege engines"), "faction.trader": ("ported", 3, "Trade", ""),
     "vehicle": ("missing", 3, "Catapults, ballistae, rams and boats standing in castles and harbours", "Vehicles module: models, ammunition, crews, claims"), "missile": ("missing", 1, "Shots frozen in flight", "Vehicles module"),
     "windmill_blade": ("missing", 1, "One windmill", "Torque network"), "windmill_generator": ("missing", 2, "One windmill", "Torque network"), "hand_cranked_generator": ("missing", 1, "Workshops", "Torque network"),
-    "stirling_generator": ("missing", 1, "Workshops", "Torque network"), "auto_crafting": ("missing", 2, "Workshops", "Automation and research"), "statue": ("missing", 2, "Posed figures", "Statue renderer; the poses are in the templates"),
+    "stirling_generator": ("missing", 1, "Workshops", "Torque network"), "auto_crafting": ("missing", 2, "Workshops", "Automation and research"), "statue": ("ported", 2, "Posed figures", ""),
     "structure_scanner_block": ("ported", 1, "Tool its builder forgot. Left out on purpose and noted in the report", ""), "sound_block": ("ported", 2, "Bells, drums and ambience", ""),
-    "stake": ("partial", 1, "Burning at the stake", "The figure on it is not shown"), "drafting_station": ("ported", 3, "Survival construction", ""), "advanced_loot_chest": ("ported", 5, "Treasure", ""), "loot_basket": ("ported", 4, "Treasure", ""),
+    "stake": ("ported", 1, "Burning at the stake", ""), "drafting_station": ("ported", 3, "Survival construction", ""), "advanced_loot_chest": ("ported", 5, "Treasure", ""), "loot_basket": ("ported", 4, "Treasure", ""),
     "urn": ("ported", 4, "Treasure and traps", ""), "gravestone": ("ported", 3, "Decoration and traps", ""), "wooden_coffin": ("ported", 3, "Treasure and traps", ""), "stone_coffin": ("ported", 3, "Treasure and traps", ""),
     "protection_flag": ("ported", 4, "Taking a building over", ""),
 }

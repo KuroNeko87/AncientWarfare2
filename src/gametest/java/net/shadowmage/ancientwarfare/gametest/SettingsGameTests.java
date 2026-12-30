@@ -3,11 +3,13 @@ package net.shadowmage.ancientwarfare.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.ServerOpListEntry;
@@ -16,21 +18,32 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
+import net.shadowmage.ancientwarfare.structure.block.DecorProperties;
 import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StakeBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
+import net.shadowmage.ancientwarfare.structure.building.BuildingExporter;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.BuildingResolver;
 import net.shadowmage.ancientwarfare.structure.building.TemplateBuilder;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
+import net.shadowmage.ancientwarfare.structure.encounter.EncounterMobs;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounters;
 import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+import net.shadowmage.ancientwarfare.structure.legacy.AwsTemplate;
+import net.shadowmage.ancientwarfare.structure.legacy.LegacyConverter;
 import net.shadowmage.ancientwarfare.structure.loot.LootContainer;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlock;
 import net.shadowmage.ancientwarfare.structure.marker.MarkerKind;
@@ -144,6 +157,49 @@ public class SettingsGameTests {
 		h.succeed();
 	}
 
+	static final String SITTING = "{partTransforms:[{transform:{rotationX:1.0471976f,offsetY:0.0625f},name:\"Head\"},{transform:{rotationX:-1.3089969f,offsetY:0.125f,rotationY:0.7853982f,rotationZ:0.08726646f},name:\"Right Leg\"},"
+			+ "{transform:{offsetZ:-0.0625f,rotationX:-1.4835298f,offsetY:0.25f},name:\"Left Leg\"}],statueEntityName:\"Zombie Villager\",renderType:\"model\",overallTransform:{offsetY:-0.3125f,rotationY:5.0f}}";
+
+	/** Rules as they are in the old templates. The state recorded for a stake says it burns, whether it does or not. */
+	@GameTest(template = WIDE)
+	public static void statuesAndStakesKeepTheirFigures(GameTestHelper h) throws Exception {
+		String rule = "rule:\nplugin=blockTile\nnumber=%d\ndata:\nJSON:{blockState:{blockName:\"ancientwarfarestructure:%s,teData:{%s}}\n:enddata\n:endrule\n";
+		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=2,1,1\noffset=0,0,0\n:endheader\nlayer: 0\n1,2\n:endlayer\n"
+				+ String.format(rule, 1, "statue\"},facing:\"west\"", "facing:3b,id:\"ancientwarfarestructure:statue_tile\",entityStatueInfo:" + SITTING)
+				+ String.format(rule, 2, "stake\",properties:{visible:\"true\",on_fire:\"true\",part:\"bottom\",facing:\"west\"}}", "ForgeData:{},entityOnFire:1b,entityName:\"minecraft:zombie_pigman\",id:\"ancientwarfarestructure:stake_tile\",renderType:\"entity\",burns:0b");
+		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), new ResourceLocation("awtest:figures"), h.getLevel().getServer().getFixerUpper());
+		BuildingPlacer.place(h.getLevel(), BuildingResolver.resolve(EncounterGameTests.building("norska"), result.nbt(), ReplacementContext.NONE),
+				new BuildingPlacer.Spot(h.absolutePos(new BlockPos(2, 2, 2)), Rotation.CLOCKWISE_90, Mirror.NONE), null);
+		StatueBlockEntity statue = null;
+		StakeBlockEntity stake = null;
+		for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(new BlockPos(-4, 1, -4)), h.absolutePos(new BlockPos(9, 5, 9)))) {
+			statue = h.getLevel().getBlockEntity(p) instanceof StatueBlockEntity s ? s : statue;
+			stake = h.getLevel().getBlockEntity(p) instanceof StakeBlockEntity s ? s : stake;
+		}
+		check(statue != null && statue.creature().toString().equals("minecraft:zombie_villager") && statue.pose().equals(snbt(SITTING)), "statue " + (statue == null ? null : statue.pose()));
+		check(statue.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.NORTH, "west turned right is north, not " + statue.getBlockState());
+		check(stake != null && stake.creature().toString().equals("minecraft:zombified_piglin") && stake.onFire() && !stake.getBlockState().getValue(DecorProperties.ON_FIRE), "stake " + (stake == null ? null : stake.saveWithoutMetadata() + " " + stake.getBlockState()));
+		h.succeed();
+	}
+
+	@GameTest(template = WIDE)
+	public static void figureSettingsAreChecked(GameTestHelper h) {
+		ServerPlayer player = operator(h);
+		h.setBlock(MID, AWStructureRegistries.STATUE.get());
+		StatueBlockEntity statue = (StatueBlockEntity) h.getBlockEntity(MID);
+		check(settings(h, Kind.STATUE, SITTING).apply(player) && statue.pose().getCompound("overallTransform").getFloat("offsetY") == -0.3125F && statue.parts().size() == 3
+				&& statue.parts().getCompound(1).equals(snbt(SITTING).getList("partTransforms", Tag.TAG_COMPOUND).getCompound(1)), "a good pose was changed: " + statue.pose());
+		settings(h, Kind.STATUE, "{statueEntityName:\"minecraft:witch\",junk:1,overallTransform:{offsetX:900f,rotationY:725f,scale:-4f},partTransforms:[{name:\"Head\",transform:{offsetX:0f}}]}").apply(player);
+		check(statue.pose().equals(snbt("{renderType:\"model\",statueEntityName:\"minecraft:witch\",partTransforms:[],overallTransform:{offsetX:16f,rotationY:5f,scale:0.05f}}")), "stored as " + statue.pose());
+		h.setBlock(MID, AWStructureRegistries.STAKE.get());
+		check(settings(h, Kind.STAKE, "{creature:\"minecraft:witch\",onFire:1b,burns:1b}").apply(player), "refused");
+		check(((StakeBlockEntity) h.getBlockEntity(MID)).onFire() && h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "the stake does not burn");
+		settings(h, Kind.STAKE, "{creature:\"\",burns:0b}").apply(player);
+		check(((StakeBlockEntity) h.getBlockEntity(MID)).creature() == null && !h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "still somebody there");
+		leave(player);
+		h.succeed();
+	}
+
 	/** Guards and traders without a faction of their own belong to whoever has the building. */
 	@GameTest(template = WIDE, timeoutTicks = 200)
 	public static void markersBecomeGuardsAndTraders(GameTestHelper h) {
@@ -172,6 +228,54 @@ public class SettingsGameTests {
 			check(guards.size() == 2 && guards.stream().allMatch(n -> n.faction().equals("norska")), "guards: " + guards);
 			visitor[0].server.getPlayerList().remove(visitor[0]);
 			people(h).forEach(FactionNpc::discard);
+		});
+	}
+
+	/** A server owner's lists: not spawned, and recorded as air. */
+	@GameTest(template = WIDE)
+	public static void excludedThingsStayOut(GameTestHelper h) {
+		AWStructureConfig.EXCLUDED_ENTITIES.set(List.of("minecraft:cave_*"));
+		AWStructureConfig.SCANNER_SKIPPED.set(List.of("minecraft:sponge"));
+		try {
+			check(EncounterMobs.trap(h.getLevel(), new ResourceLocation("cave_spider"), new CompoundTag(), h.absolutePos(MID)) == null, "an excluded creature came");
+			check(!AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, new ResourceLocation("spider")), "too much is excluded");
+			h.setBlock(MID, Blocks.SPONGE);
+			h.setBlock(MID.east(), Blocks.STONE);
+			var result = BuildingExporter.validate(h.getLevel(), new BuildingExporter.Request(h.absolutePos(MID), h.absolutePos(MID.east()), h.absolutePos(MID), Direction.SOUTH, new ResourceLocation("awtest_skip:a"), "", "", "", "", false, false, false, false, false));
+			check(result.errors().isEmpty() && result.warnings().stream().anyMatch(w -> w.toString().contains("export.skipped")), "nobody says that the sponge is left out: " + result);
+		}
+		finally {
+			AWStructureConfig.EXCLUDED_ENTITIES.set(List.of());
+			AWStructureConfig.SCANNER_SKIPPED.set(List.of());
+		}
+		h.succeed();
+	}
+
+	/** The example hamlet, as /place jigsaw builds it, high above the other tests. */
+	@GameTest(template = WIDE, timeoutTicks = 200)
+	public static void jigsawPiecesWithMarkers(GameTestHelper h) {
+		var pool = h.getLevel().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolderOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, new ResourceLocation("aw_hamlet:square")));
+		BlockPos at = h.absolutePos(MID).above(90);
+		check(JigsawPlacement.generateJigsaw(h.getLevel(), pool, new ResourceLocation("aw_hamlet:road"), 3, at, false), "not built");
+		BoundingBox area = new BoundingBox(at).inflatedBy(28);
+		h.runAfterDelay(20, () -> {
+			int doors = 0;
+			int loot = 0;
+			int posts = 0;
+			for (BlockPos p : BlockPos.betweenClosed(area.minX(), at.getY() - 3, area.minZ(), area.maxX(), at.getY() + 12, area.maxZ())) {
+				var state = h.getLevel().getBlockState(p);
+				check(!state.is(Blocks.JIGSAW) && !state.is(AWStructureRegistries.BUILDING_MARKER.get()), state + " is still at " + p);
+				doors += state.is(Blocks.OAK_DOOR) ? 1 : 0;
+				var be = h.getLevel().getBlockEntity(p);
+				loot += be != null && be.saveWithoutMetadata().getString("LootTable").startsWith("minecraft:chests/village/") ? 1 : 0;
+				posts += be instanceof AdvancedSpawnerBlockEntity spawner && spawner.encounter().entries().get(0).faction().equals("norska") ? 1 : 0;
+			}
+			List<FactionNpc> traders = h.getLevel().getEntitiesOfClass(FactionNpc.class, AABB.of(area));
+			check(doors == 8 && loot == 4 && posts == 1, doors + " door halves, " + loot + " barrels with loot, " + posts + " guard posts");
+			check(traders.stream().allMatch(n -> n.role() == NpcRole.TRADER && n.faction().equals("norska") && !n.offers().list().isEmpty()), "traders " + traders);
+			traders.forEach(FactionNpc::discard);
+			BlockPos.betweenClosed(area.minX(), at.getY() - 3, area.minZ(), area.maxX(), at.getY() + 12, area.maxZ()).forEach(p -> h.getLevel().setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16));
+			h.succeed();
 		});
 	}
 

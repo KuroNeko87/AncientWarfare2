@@ -8,13 +8,20 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.shadowmage.ancientwarfare.structure.block.DecorProperties;
 import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StakeBlock;
+import net.shadowmage.ancientwarfare.structure.block.StakeBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
@@ -58,6 +65,12 @@ final class SettingsSmoke {
 			p.level().getBlockState(pos).use(p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
 			p.setShiftKeyDown(false);
 		});
+	}
+
+	private static void statue(ServerLevel level, int x, String pose) {
+		BlockPos at = home.offset(x, 0, 3);
+		level.setBlockAndUpdate(at, AWStructureRegistries.STATUE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+		((StatueBlockEntity) level.getBlockEntity(at)).configure(EncounterGameTests.snbt(pose));
 	}
 
 	private static void opened(Minecraft mc, String title) {
@@ -182,8 +195,84 @@ final class SettingsSmoke {
 				ClientSmoke.check(!buttons(mc, "Guards").isEmpty(), "marker kinds go round");
 				ClientSmoke.shot(mc, "57_marker");
 			}
-			case 191 -> mc.setScreen(null);
-			case 195 -> {
+			case 191 -> {
+				mc.setScreen(null);
+				ClientSmoke.check(ClientSmoke.withoutModel(mc).isEmpty(), "every block and item has its model: " + ClientSmoke.withoutModel(mc));
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					for (BlockPos q : BlockPos.betweenClosed(home.offset(-7, 0, 1), home.offset(7, 5, 8))) {
+						level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+					}
+					level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(16.0D)).forEach(net.minecraft.world.entity.Entity::discard); // from the chest; hands have to stay empty
+					p.getInventory().clearContent();
+					statue(level, -4, "{statueEntityName:\"Skeleton\"}");
+					statue(level, -2, SettingsGameTests.SITTING);
+					statue(level, 0, "{partTransforms:[{transform:{offsetZ:-0.1875f,rotationZ:0.08726646f},name:\"Head\"}],statueEntityName:\"Skeleton\",overallTransform:{offsetZ:-0.375f,rotationX:90.0f,offsetY:0.0625f,rotationY:-90.0f,rotationZ:-5.0f,scale:0.9f}}");
+					statue(level, 3, "{statueEntityName:\"Elder Guardian\",overallTransform:{scale:0.5f,offsetY:0.5f}}");
+					statue(level, 5, "{statueEntityName:\"minecraft:horse\"}");
+					int x = -4;
+					for (String who : List.of("minecraft:witch", "minecraft:villager", "minecraft:skeleton")) {
+						BlockState foot = AWStructureRegistries.STAKE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(DecorProperties.ON_FIRE, x == 0);
+						BlockPos at = home.offset(x, 0, 7);
+						level.setBlockAndUpdate(at, foot);
+						((StakeBlock) foot.getBlock()).layout().parts(foot).forEach((o, s) -> level.setBlock(at.offset(o), s, 3));
+						((StakeBlockEntity) level.getBlockEntity(at)).configure(new ResourceLocation(who), x == 0);
+						x += 4;
+					}
+					p.teleportTo(level, home.getX() + 0.5D, home.getY() + 1.5D, home.getZ() - 2.0D, 0, 12);
+					p.getAbilities().flying = true;
+					p.onUpdateAbilities();
+				});
+			}
+			case 215 -> {
+				ClientSmoke.shot(mc, "58_figures");
+				BlockPos sitting = home.offset(-2, 0, 3);
+				ClientSmoke.server(mc, p -> {
+					p.teleportTo(p.serverLevel(), home.getX() - 0.5D, home.getY(), home.getZ() + 0.5D, 0, 20);
+					p.level().getBlockState(sitting).use(p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(sitting), Direction.NORTH, sitting, false));
+				});
+			}
+			case 225 -> {
+				opened(mc, "Statue");
+				ClientSmoke.check(!buttons(mc, "Head").isEmpty(), "its parts are offered");
+				type(mc, "60", "20");
+				press(mc, ">");
+				press(mc, ">");
+				press(mc, ">");
+			}
+			case 228 -> {
+				type(mc, "0", "0.25");
+				ClientSmoke.shot(mc, "59_statue");
+			}
+			case 230 -> press(mc, "Done");
+			case 240 -> ClientSmoke.server(mc, p -> {
+				var pose = ((StatueBlockEntity) p.level().getBlockEntity(home.offset(-2, 0, 3))).pose();
+				ClientSmoke.check(Math.abs(pose.getList("partTransforms", Tag.TAG_COMPOUND).getCompound(0).getCompound("transform").getFloat("rotationX") - Math.toRadians(20)) < 0.001D
+						&& pose.getList("partTransforms", Tag.TAG_COMPOUND).getCompound(1).getCompound("transform").getFloat("rotationX") == -1.3089969F, "the pose arrived, the rest unchanged: " + pose);
+			});
+			case 245 -> use(mc, home.offset(-4, 0, 7), false);
+			case 255 -> {
+				opened(mc, "Stake");
+				ClientSmoke.shot(mc, "59b_stake");
+				mc.setScreen(null);
+			}
+			case 260 -> ClientSmoke.server(mc, p -> {
+				BlockPos at = home.offset(-60, 0, 0);
+				p.server.getCommands().performPrefixedCommand(p.server.createCommandSourceStack(), "place jigsaw aw_hamlet:square aw_hamlet:road 3 " + at.getX() + " " + (at.getY() - 1) + " " + at.getZ());
+				p.teleportTo(p.serverLevel(), at.getX() + 14.0D, at.getY() + 15.0D, at.getZ() + 26.0D, 150, 32);
+				p.setGameMode(GameType.SURVIVAL); // creative players wake no guards
+				p.getAbilities().mayfly = true;
+				p.getAbilities().flying = true;
+				p.onUpdateAbilities();
+			});
+			case 330 -> {
+				ClientSmoke.shot(mc, "60_hamlet");
+				ClientSmoke.server(mc, p -> {
+					int guards = p.serverLevel().getEntitiesOfClass(net.shadowmage.ancientwarfare.npc.entity.FactionNpc.class, p.getBoundingBox().inflate(48.0D), n -> n.role() == net.shadowmage.ancientwarfare.npc.entity.NpcRole.SOLDIER && n.faction().equals("norska")).size();
+					ClientSmoke.check(guards == 2, "the guards of the hamlet came: " + guards);
+				});
+			}
+			case 335 -> {
 				return true;
 			}
 			default -> {}

@@ -16,8 +16,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootDataType;
 import net.minecraftforge.network.NetworkEvent;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
+import net.shadowmage.ancientwarfare.structure.block.DecorProperties;
 import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StakeBlockEntity;
+import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
 import net.shadowmage.ancientwarfare.structure.client.StructureClient;
+import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.encounter.AdvancedSpawnerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.encounter.Encounters;
 import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
@@ -38,7 +42,7 @@ import java.util.function.Supplier;
  * @param second factions, or loot plans
  */
 public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<String> first, List<String> second) {
-	public enum Kind { SPAWNER, LOOT, SOUND, GATE }
+	public enum Kind { SPAWNER, LOOT, SOUND, GATE, STAKE, STATUE }
 
 	/** Clients may not send more than 32767 bytes at once. */
 	public static final int MAX_BYTES = 30_000;
@@ -70,7 +74,7 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 	public static void open(ServerPlayer player, BlockPos pos, LootContainer container) {
 		CompoundTag tag = container.loot().tag().copy();
 		List.of("looted", "trapSprung", "messageShown").forEach(tag::remove);
-		send(player, new BlockSettings(Kind.LOOT, pos, tag, ids(player.server.getLootData().getKeys(LootDataType.TABLE).stream().filter(id -> !id.getPath().startsWith("blocks/")).toList()),
+		send(player, new BlockSettings(Kind.LOOT, pos, tag, ids(player.server.getLootData().getKeys(LootDataType.TABLE).stream().filter(id -> !id.getPath().startsWith("blocks/") && !AWStructureConfig.lists(AWStructureConfig.EXCLUDED_LOOT, id)).toList()),
 				ids(LootPlans.all().keySet())));
 	}
 
@@ -88,6 +92,18 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 		tag.putString("faction", gate.faction());
 		tag.putInt("health", gate.health());
 		send(player, new BlockSettings(Kind.GATE, gate.blockPosition(), tag, List.of(), List.copyOf(Factions.all().keySet())));
+	}
+
+	public static void open(ServerPlayer player, StakeBlockEntity stake) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("creature", stake.creature() == null ? "" : stake.creature().toString());
+		tag.putBoolean("onFire", stake.onFire());
+		tag.putBoolean("burns", stake.getBlockState().getValue(DecorProperties.ON_FIRE));
+		send(player, new BlockSettings(Kind.STAKE, stake.getBlockPos(), tag));
+	}
+
+	public static void open(ServerPlayer player, StatueBlockEntity statue) {
+		send(player, new BlockSettings(Kind.STATUE, statue.getBlockPos(), statue.pose().copy()));
 	}
 
 	private static List<String> ids(Collection<ResourceLocation> ids) {
@@ -157,6 +173,15 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 		}
 		if (kind == Kind.SOUND && be instanceof SoundBlockEntity sound) {
 			sound.configure(sounds(tag.getCompound("tunes")), tag.getBoolean("disguised"));
+			return true;
+		}
+		if (kind == Kind.STAKE && be instanceof StakeBlockEntity stake) {
+			stake.configure(valid(tag.getString("creature")) ? new ResourceLocation(tag.getString("creature")) : null, tag.getBoolean("onFire"));
+			level.setBlockAndUpdate(pos, be.getBlockState().setValue(DecorProperties.ON_FIRE, tag.getBoolean("burns")));
+			return true;
+		}
+		if (kind == Kind.STATUE && be instanceof StatueBlockEntity statue) {
+			statue.configure(pose(tag));
 			return true;
 		}
 		return false;
@@ -255,6 +280,44 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 			}
 		}
 		out.put("entries", entries);
+		return out;
+	}
+
+	private static CompoundTag pose(CompoundTag in) {
+		CompoundTag out = new CompoundTag();
+		out.putString("renderType", "model");
+		out.putString("statueEntityName", StatueBlockEntity.creature(in.getString("statueEntityName")) == null ? "" : in.getString("statueEntityName"));
+		out.put("overallTransform", transform(in.getCompound("overallTransform"), 360.0F));
+		ListTag parts = new ListTag();
+		for (Tag t : in.getList("partTransforms", Tag.TAG_COMPOUND)) {
+			CompoundTag part = new CompoundTag();
+			part.putString("name", ((CompoundTag) t).getString("name"));
+			part.put("transform", transform(((CompoundTag) t).getCompound("transform"), Mth.TWO_PI));
+			if (parts.size() < LISTS && part.getString("name").length() <= 32 && !part.getCompound("transform").isEmpty()) {
+				parts.add(part);
+			}
+		}
+		out.put("partTransforms", parts);
+		return out;
+	}
+
+	/** Only what differs from nothing, as 1.12.2 stored it. */
+	private static CompoundTag transform(CompoundTag in, float turn) {
+		CompoundTag out = new CompoundTag();
+		for (String axis : List.of("X", "Y", "Z")) {
+			float offset = in.getFloat("offset" + axis);
+			float rotation = in.getFloat("rotation" + axis);
+			if (Float.isFinite(offset) && offset != 0.0F) {
+				out.putFloat("offset" + axis, Mth.clamp(offset, -16.0F, 16.0F));
+			}
+			if (Float.isFinite(rotation) && rotation != 0.0F) {
+				out.putFloat("rotation" + axis, rotation % turn);
+			}
+		}
+		float scale = StatueBlockEntity.scale(in);
+		if (Float.isFinite(scale) && scale != 1.0F) {
+			out.putFloat("scale", Mth.clamp(scale, 0.05F, 16.0F));
+		}
 		return out;
 	}
 

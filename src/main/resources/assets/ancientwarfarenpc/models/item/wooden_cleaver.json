@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/wooden_cleaver"
+  "0": "ancientwarfarenpc:item/wooden_cleaver",
+  "particle": "#0"
  },
  "elements": [
   {

@@ -99,7 +99,7 @@ public final class EncounterMobs {
 		if (r.status() == Replacements.Status.REMOVED) {
 			return new Outcome(null, false, true);
 		}
-		EntityType<?> type = r.empty() ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(r.id()).orElse(null);
+		EntityType<?> type = r.empty() || AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, r.id()) ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(r.id()).orElse(null);
 		Entity entity = type == null ? null : type.create(level);
 		if (entity == null) {
 			return new Outcome(null, true, false);
@@ -205,7 +205,7 @@ public final class EncounterMobs {
 		if (r.status() == Replacements.Status.REMOVED) {
 			return false;
 		}
-		Entity entity = r.empty() ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(r.id()).map(t -> t.create(level)).orElse(null);
+		Entity entity = r.empty() || AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, r.id()) ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(r.id()).map(t -> t.create(level)).orElse(null);
 		if (entity == null) {
 			return null;
 		}

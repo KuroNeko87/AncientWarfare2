@@ -163,6 +163,9 @@ public final class AWStructureRegistries {
 			.shape(DecorShapes.post(Block.box(2, 0, 0, 14, 2, 16), Block.box(5.5, 0, 5.5, 10.5, 16, 10.5), Shapes.or(Block.box(7, 0, 7, 9, 10, 9), Block.box(6, 10, 0, 10, 14, 16)))));
 	public static final RegistryObject<Block> STAKE = decor("stake", () -> new StakeBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F).lightLevel(s -> s.getValue(ON_FIRE) ? 15 : 0),
 			Spec.of(FACING, PART, VISIBLE, ON_FIRE).layout(Layout.STAKE).shape(DecorShapes::stake)));
+	public static final RegistryObject<BlockEntityType<StakeBlockEntity>> STAKE_BE = BLOCK_ENTITIES.register("stake_tile", () -> BlockEntityType.Builder.of(StakeBlockEntity::new, STAKE.get()).build(null));
+	public static final RegistryObject<Block> STATUE = decor("statue", () -> new StatueBlock(props(MapColor.STONE, SoundType.STONE, 2.0F), Spec.of(FACING).passable()));
+	public static final RegistryObject<BlockEntityType<StatueBlockEntity>> STATUE_BE = BLOCK_ENTITIES.register("statue_tile", () -> BlockEntityType.Builder.of(StatueBlockEntity::new, STATUE.get()).build(null));
 	public static final RegistryObject<Block> STRETCHING_RACK = wood("stretching_rack", Spec.of(FACING, RACK_PART, VISIBLE).layout(Layout.RACK).box(0, 0, 0, 16, 16, 16));
 	public static final RegistryObject<Block> TOTEM_BLOCK = decor("totem_part", () -> new DecorBlock(props(MapColor.WOOD, SoundType.WOOD, 2.0F),
 			Spec.of(FACING, VISIBLE, TOTEM_PART).layout(Layout.TOTEM).shape(DecorShapes::totem).facesAway()));

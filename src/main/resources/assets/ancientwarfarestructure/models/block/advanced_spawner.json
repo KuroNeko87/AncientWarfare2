@@ -2,7 +2,8 @@
  "render_type": "minecraft:cutout",
  "credit": "Made by Silentine,  with Blockbench",
  "textures": {
-  "main": "ancientwarfarestructure:block/advanced_spawner"
+  "main": "ancientwarfarestructure:block/advanced_spawner",
+  "particle": "ancientwarfarestructure:block/advanced_spawner"
  },
  "elements": [
   {

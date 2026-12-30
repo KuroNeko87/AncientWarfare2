@@ -1,7 +1,8 @@
 {
  "textures": {
   "0": "ancientwarfarenpc:item/shield_round_1",
-  "1": "ancientwarfarenpc:item/shield_handle"
+  "1": "ancientwarfarenpc:item/shield_handle",
+  "particle": "#0"
  },
  "elements": [
   {

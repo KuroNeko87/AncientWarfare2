@@ -60,9 +60,10 @@ abstract class SettingsScreen extends ToolScreen {
 			before = tag.copy();
 		}
 		layout();
-		int x = (width - WIDTH) / 2;
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> save()).bounds(x, height - 26, WIDTH / 2 - 2, 20).build());
-		addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose()).bounds(x + WIDTH / 2 + 2, height - 26, WIDTH / 2 - 2, 20).build());
+		int x = left();
+		int half = formWidth() / 2;
+		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> save()).bounds(x, height - 26, half - 2, 20).build());
+		addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose()).bounds(x + half + 2, height - 26, half - 2, 20).build());
 	}
 
 	private int bottom() {
@@ -110,8 +111,12 @@ abstract class SettingsScreen extends ToolScreen {
 		return addRenderableWidget(widget);
 	}
 
-	private int left() {
-		return (width - WIDTH) / 2;
+	int formWidth() {
+		return WIDTH;
+	}
+
+	int left() {
+		return (width - formWidth()) / 2;
 	}
 
 	void caption(int x, Component text) {
@@ -159,6 +164,40 @@ abstract class SettingsScreen extends ToolScreen {
 		EditBox box = box(x, width, String.valueOf(in.getInt(name)), 7, s -> in.putInt(name, s.isEmpty() || s.equals("-") ? 0 : Integer.parseInt(s)));
 		box.setFilter(s -> s.matches("-?\\d{0,6}"));
 		return box;
+	}
+
+	/** A number with a fraction. The mouse wheel over it changes it by {@code step}. */
+	void decimal(int x, int width, float value, float step, Consumer<Float> set) {
+		EditBox box = new EditBox(font, left() + x + 1, 0, width - 2, 16, CommonComponents.EMPTY) {
+			@Override
+			public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+				if (!isMouseOver(mouseX, mouseY)) {
+					return false;
+				}
+				setValue(plain(number(getValue()) + step * (float) Math.signum(amount)));
+				return true;
+			}
+		};
+		box.setMaxLength(8);
+		box.setValue(plain(value));
+		box.moveCursorToStart();
+		box.setFilter(s -> s.matches("-?\\d{0,3}(\\.\\d{0,4})?"));
+		box.setResponder(s -> set.accept(number(s)));
+		place(box);
+	}
+
+	private static String plain(float value) {
+		String text = String.format(java.util.Locale.ROOT, "%.4f", value).replaceAll("0+$", "").replaceAll("\\.$", "");
+		return text.equals("-0") ? "0" : text;
+	}
+
+	private static float number(String text) {
+		try {
+			return Float.parseFloat(text);
+		}
+		catch (NumberFormatException e) { // nothing yet, or only a sign
+			return 0.0F;
+		}
 	}
 
 	/** A caption with its number on the right half of the row. */
@@ -220,6 +259,9 @@ abstract class SettingsScreen extends ToolScreen {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+		if (placed.stream().anyMatch(p -> p.widget.visible && p.widget.mouseScrolled(mouseX, mouseY, amount))) {
+			return true;
+		}
 		scroll -= (int) Math.signum(amount) * 20;
 		layout();
 		return true;
@@ -238,7 +280,7 @@ abstract class SettingsScreen extends ToolScreen {
 		if (y > room) {
 			int height = Math.max(12, room * room / y);
 			int at = TOP + (room - height) * scroll / (y - room);
-			graphics.fill(left() + WIDTH + 4, at, left() + WIDTH + 7, at + height, 0xFFAAAAAA);
+			graphics.fill(left() + formWidth() + 4, at, left() + formWidth() + 7, at + height, 0xFFAAAAAA);
 		}
 		graphics.drawCenteredString(font, problem, width / 2, 16, 0xFF5555);
 	}

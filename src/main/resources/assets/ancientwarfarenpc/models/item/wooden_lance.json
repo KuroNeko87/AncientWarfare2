@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/wooden_lance"
+  "0": "ancientwarfarenpc:item/wooden_lance",
+  "particle": "#0"
  },
  "elements": [
   {
@@ -397,15 +398,6 @@
     ]
    },
    "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ],
-     "texture": "#missing"
-    },
     "east": {
      "uv": [
       14.5,

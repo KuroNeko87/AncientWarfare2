@@ -70,6 +70,8 @@ public final class StructureClient {
 			case LOOT -> new LootScreen(settings);
 			case SOUND -> new SoundScreen(settings);
 			case GATE -> new GateScreen(settings);
+			case STAKE -> new StakeScreen(settings);
+			case STATUE -> new StatueScreen(settings);
 		});
 	}
 

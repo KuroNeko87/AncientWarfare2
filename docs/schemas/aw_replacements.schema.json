@@ -1,0 +1,901 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_replacements.schema.json",
+ "title": "Ancient Warfare 2: Replacement rules",
+ "if": {
+  "required": [
+   "rules"
+  ]
+ },
+ "then": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rules"
+  ],
+  "properties": {
+   "$schema": {
+    "type": "string"
+   },
+   "rules": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "original",
+      "type",
+      "fallback"
+     ],
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "original": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.*-]+:)?[a-z0-9_./*-]+$",
+       "description": "An id, or a pattern with *"
+      },
+      "type": {
+       "enum": [
+        "block",
+        "item",
+        "entity",
+        "fluid",
+        "enchantment",
+        "effect",
+        "potion",
+        "profession",
+        "spell",
+        "biome",
+        "loot_table",
+        "recipe",
+        "weapon",
+        "armor",
+        "equipment",
+        "crop",
+        "block_entity",
+        "spawner"
+       ]
+      },
+      "original_properties": {
+       "type": "object",
+       "additionalProperties": {
+        "type": [
+         "string",
+         "boolean",
+         "number"
+        ]
+       }
+      },
+      "when_present": {
+       "type": "boolean",
+       "description": "Also when the original is installed"
+      },
+      "when": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "$schema": {
+         "type": "string"
+        },
+        "structures": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "categories": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "factions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "biomes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Ids or #tags"
+        },
+        "dimensions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "difficulties": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "min_tier": {
+         "type": "integer"
+        },
+        "max_tier": {
+         "type": "integer"
+        }
+       }
+      },
+      "replacements": {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "$schema": {
+            "type": "string"
+           },
+           "id": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "block": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "item": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "entity": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "weight": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "required_mod": {
+            "type": "string"
+           },
+           "required_mods": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "string"
+            },
+            "description": "Mod id: version range"
+           },
+           "properties": {
+            "type": "object",
+            "additionalProperties": {
+             "type": [
+              "string",
+              "boolean",
+              "number"
+             ]
+            }
+           },
+           "property_map": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+               "type": [
+                "string",
+                "boolean",
+                "number"
+               ]
+              }
+             }
+            },
+            "description": "{old property: {old value: {new property: new value}}}"
+           },
+           "feature": {
+            "type": "string"
+           },
+           "extra": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "offset"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "offset": {
+               "type": "array",
+               "items": {
+                "type": "integer"
+               },
+               "minItems": 3,
+               "maxItems": 3,
+               "description": "[right, up, forward]"
+              },
+              "block": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "properties": {
+               "type": "object",
+               "additionalProperties": {
+                "type": [
+                 "string",
+                 "boolean",
+                 "number"
+                ]
+               }
+              }
+             }
+            }
+           },
+           "any_facing": {
+            "type": "boolean"
+           },
+           "comment": {
+            "description": "For people. Ignored"
+           }
+          },
+          "oneOf": [
+           {
+            "required": [
+             "id"
+            ]
+           },
+           {
+            "required": [
+             "block"
+            ]
+           },
+           {
+            "required": [
+             "item"
+            ]
+           },
+           {
+            "required": [
+             "entity"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "fallback": {
+       "anyOf": [
+        {
+         "const": "none"
+        },
+        {
+         "anyOf": [
+          {
+           "type": "string",
+           "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "$schema": {
+             "type": "string"
+            },
+            "id": {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            "block": {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            "item": {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            "entity": {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            "weight": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "required_mod": {
+             "type": "string"
+            },
+            "required_mods": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "string"
+             },
+             "description": "Mod id: version range"
+            },
+            "properties": {
+             "type": "object",
+             "additionalProperties": {
+              "type": [
+               "string",
+               "boolean",
+               "number"
+              ]
+             }
+            },
+            "property_map": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+               "type": "object",
+               "additionalProperties": {
+                "type": [
+                 "string",
+                 "boolean",
+                 "number"
+                ]
+               }
+              }
+             },
+             "description": "{old property: {old value: {new property: new value}}}"
+            },
+            "feature": {
+             "type": "string"
+            },
+            "extra": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "offset"
+              ],
+              "properties": {
+               "$schema": {
+                "type": "string"
+               },
+               "offset": {
+                "type": "array",
+                "items": {
+                 "type": "integer"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "[right, up, forward]"
+               },
+               "block": {
+                "type": "string",
+                "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+               },
+               "properties": {
+                "type": "object",
+                "additionalProperties": {
+                 "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                 ]
+                }
+               }
+              }
+             }
+            },
+            "any_facing": {
+             "type": "boolean"
+            },
+            "comment": {
+             "description": "For people. Ignored"
+            }
+           },
+           "oneOf": [
+            {
+             "required": [
+              "id"
+             ]
+            },
+            {
+             "required": [
+              "block"
+             ]
+            },
+            {
+             "required": [
+              "item"
+             ]
+            },
+            {
+             "required": [
+              "entity"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "description": "Used when no replacement is there. \"none\" leaves the place empty on purpose"
+      },
+      "per": {
+       "enum": [
+        "structure",
+        "block"
+       ]
+      },
+      "pick": {
+       "enum": [
+        "weighted",
+        "first"
+       ]
+      },
+      "contents": {
+       "enum": [
+        "keep_items",
+        "discard"
+       ]
+      },
+      "priority": {
+       "type": "integer"
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    }
+   },
+   "priority": {
+    "type": "integer"
+   },
+   "comment": {
+    "description": "For people. Ignored"
+   },
+   "conditions": {
+    "type": "array",
+    "items": {
+     "type": "object"
+    },
+    "description": "Forge conditions: the file is used only if all are true"
+   }
+  }
+ },
+ "else": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "original",
+   "type",
+   "fallback"
+  ],
+  "properties": {
+   "$schema": {
+    "type": "string"
+   },
+   "original": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.*-]+:)?[a-z0-9_./*-]+$",
+    "description": "An id, or a pattern with *"
+   },
+   "type": {
+    "enum": [
+     "block",
+     "item",
+     "entity",
+     "fluid",
+     "enchantment",
+     "effect",
+     "potion",
+     "profession",
+     "spell",
+     "biome",
+     "loot_table",
+     "recipe",
+     "weapon",
+     "armor",
+     "equipment",
+     "crop",
+     "block_entity",
+     "spawner"
+    ]
+   },
+   "original_properties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": [
+      "string",
+      "boolean",
+      "number"
+     ]
+    }
+   },
+   "when_present": {
+    "type": "boolean",
+    "description": "Also when the original is installed"
+   },
+   "when": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "$schema": {
+      "type": "string"
+     },
+     "structures": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "categories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "factions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "biomes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids or #tags"
+     },
+     "dimensions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "difficulties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "min_tier": {
+      "type": "integer"
+     },
+     "max_tier": {
+      "type": "integer"
+     }
+    }
+   },
+   "replacements": {
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "$schema": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "block": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "item": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "entity": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "weight": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "required_mod": {
+         "type": "string"
+        },
+        "required_mods": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         },
+         "description": "Mod id: version range"
+        },
+        "properties": {
+         "type": "object",
+         "additionalProperties": {
+          "type": [
+           "string",
+           "boolean",
+           "number"
+          ]
+         }
+        },
+        "property_map": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+           "type": "object",
+           "additionalProperties": {
+            "type": [
+             "string",
+             "boolean",
+             "number"
+            ]
+           }
+          }
+         },
+         "description": "{old property: {old value: {new property: new value}}}"
+        },
+        "feature": {
+         "type": "string"
+        },
+        "extra": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "offset"
+          ],
+          "properties": {
+           "$schema": {
+            "type": "string"
+           },
+           "offset": {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "[right, up, forward]"
+           },
+           "block": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "properties": {
+            "type": "object",
+            "additionalProperties": {
+             "type": [
+              "string",
+              "boolean",
+              "number"
+             ]
+            }
+           }
+          }
+         }
+        },
+        "any_facing": {
+         "type": "boolean"
+        },
+        "comment": {
+         "description": "For people. Ignored"
+        }
+       },
+       "oneOf": [
+        {
+         "required": [
+          "id"
+         ]
+        },
+        {
+         "required": [
+          "block"
+         ]
+        },
+        {
+         "required": [
+          "item"
+         ]
+        },
+        {
+         "required": [
+          "entity"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fallback": {
+    "anyOf": [
+     {
+      "const": "none"
+     },
+     {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "$schema": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         },
+         "block": {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         },
+         "item": {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         },
+         "entity": {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         },
+         "weight": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "required_mod": {
+          "type": "string"
+         },
+         "required_mods": {
+          "type": "object",
+          "additionalProperties": {
+           "type": "string"
+          },
+          "description": "Mod id: version range"
+         },
+         "properties": {
+          "type": "object",
+          "additionalProperties": {
+           "type": [
+            "string",
+            "boolean",
+            "number"
+           ]
+          }
+         },
+         "property_map": {
+          "type": "object",
+          "additionalProperties": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+             "type": [
+              "string",
+              "boolean",
+              "number"
+             ]
+            }
+           }
+          },
+          "description": "{old property: {old value: {new property: new value}}}"
+         },
+         "feature": {
+          "type": "string"
+         },
+         "extra": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "offset"
+           ],
+           "properties": {
+            "$schema": {
+             "type": "string"
+            },
+            "offset": {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             },
+             "minItems": 3,
+             "maxItems": 3,
+             "description": "[right, up, forward]"
+            },
+            "block": {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            "properties": {
+             "type": "object",
+             "additionalProperties": {
+              "type": [
+               "string",
+               "boolean",
+               "number"
+              ]
+             }
+            }
+           }
+          }
+         },
+         "any_facing": {
+          "type": "boolean"
+         },
+         "comment": {
+          "description": "For people. Ignored"
+         }
+        },
+        "oneOf": [
+         {
+          "required": [
+           "id"
+          ]
+         },
+         {
+          "required": [
+           "block"
+          ]
+         },
+         {
+          "required": [
+           "item"
+          ]
+         },
+         {
+          "required": [
+           "entity"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "description": "Used when no replacement is there. \"none\" leaves the place empty on purpose"
+   },
+   "per": {
+    "enum": [
+     "structure",
+     "block"
+    ]
+   },
+   "pick": {
+    "enum": [
+     "weighted",
+     "first"
+    ]
+   },
+   "contents": {
+    "enum": [
+     "keep_items",
+     "discard"
+    ]
+   },
+   "priority": {
+    "type": "integer"
+   },
+   "comment": {
+    "description": "For people. Ignored"
+   },
+   "conditions": {
+    "type": "array",
+    "items": {
+     "type": "object"
+    },
+    "description": "Forge conditions: the file is used only if all are true"
+   }
+  }
+ }
+}

@@ -1,0 +1,2039 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_factions.schema.json",
+ "title": "Ancient Warfare 2: Faction",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Forge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "color": {
+   "type": "string",
+   "pattern": "^#?[0-9a-fA-F]{6}$"
+  },
+  "standing": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "start": {
+     "type": "integer",
+     "description": "What a new player starts with. Below 0: war"
+    },
+    "can_change": {
+     "type": "boolean"
+    },
+    "kill": {
+     "type": "integer"
+    },
+    "trade": {
+     "type": "integer"
+    }
+   }
+  },
+  "enemies": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "targets": {
+   "type": "string",
+   "pattern": "^#",
+   "description": "Entity tag of what its people hunt"
+  },
+  "all": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "enabled": {
+     "type": "boolean"
+    },
+    "health": {
+     "type": "number"
+    },
+    "speed": {
+     "type": "number"
+    },
+    "follow_range": {
+     "type": "number"
+    },
+    "damage": {
+     "type": "number"
+    },
+    "armor": {
+     "type": "number"
+    },
+    "armor_toughness": {
+     "type": "number"
+    },
+    "knockback_resistance": {
+     "type": "number"
+    },
+    "experience": {
+     "type": "integer"
+    },
+    "can_swim": {
+     "type": "boolean"
+    },
+    "can_break_doors": {
+     "type": "boolean"
+    },
+    "undead": {
+     "type": "boolean"
+    },
+    "burns_in_sun": {
+     "type": "boolean"
+    },
+    "voice": {
+     "type": "string"
+    },
+    "mount": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    "loot_table": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    "height": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 40
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[smallest, largest]"
+    },
+    "thinness": {
+     "type": "number"
+    },
+    "heal_per_try": {
+     "type": "number"
+    },
+    "equipment": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "mainhand": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "offhand": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "feet": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "legs": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "chest": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "head": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      }
+     }
+    },
+    "spells": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+     }
+    },
+    "comment": {
+     "description": "For people. Ignored"
+    }
+   }
+  },
+  "types": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "soldier": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "soldier.elite": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "archer": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "archer.elite": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "cavalry": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "mounted_archer": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "leader": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "leader.elite": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "priest": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "spellcaster": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "siege_engineer": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "bard": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "trader": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "civilian.female": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    },
+    "civilian.male": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    }
+   },
+   "patternProperties": {
+    "^spellcaster\\.": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "health": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      },
+      "follow_range": {
+       "type": "number"
+      },
+      "damage": {
+       "type": "number"
+      },
+      "armor": {
+       "type": "number"
+      },
+      "armor_toughness": {
+       "type": "number"
+      },
+      "knockback_resistance": {
+       "type": "number"
+      },
+      "experience": {
+       "type": "integer"
+      },
+      "can_swim": {
+       "type": "boolean"
+      },
+      "can_break_doors": {
+       "type": "boolean"
+      },
+      "undead": {
+       "type": "boolean"
+      },
+      "burns_in_sun": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "string"
+      },
+      "mount": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "loot_table": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "height": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[smallest, largest]"
+      },
+      "thinness": {
+       "type": "number"
+      },
+      "heal_per_try": {
+       "type": "number"
+      },
+      "equipment": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "mainhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "offhand": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "feet": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "legs": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "chest": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        }
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       }
+      },
+      "comment": {
+       "description": "For people. Ignored"
+      }
+     }
+    }
+   }
+  }
+ }
+}

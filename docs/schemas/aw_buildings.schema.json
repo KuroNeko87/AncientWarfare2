@@ -1,0 +1,183 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_buildings.schema.json",
+ "title": "Ancient Warfare 2: Building",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Forge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "template": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "The structure file. Default: the id of this file"
+  },
+  "tiles": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "size",
+    "tile"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "size": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "tile": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Edge length of the pieces <template>/x_y_z.nbt"
+    }
+   }
+  },
+  "title": {
+   "type": "string"
+  },
+  "author": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "faction": {
+   "type": "string"
+  },
+  "tier": {
+   "type": "integer"
+  },
+  "entrance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pos",
+    "facing"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "pos": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 3,
+     "maxItems": 3,
+     "description": "Inside the building. Its height is the ground level"
+    },
+    "facing": {
+     "enum": [
+      "north",
+      "south",
+      "east",
+      "west"
+     ],
+     "description": "Points out of the building"
+    }
+   }
+  },
+  "required_mods": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Written by the exporter for information"
+  },
+  "construction": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "enabled": {
+     "type": "boolean",
+     "description": "Players may build it from materials"
+    }
+   }
+  },
+  "foundation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "depth"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "depth": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "block": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    }
+   }
+  },
+  "biome_palettes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "blocks"
+    ],
+    "properties": {
+     "$schema": {
+      "type": "string"
+     },
+     "biomes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids or #tags"
+     },
+     "blocks": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      }
+     }
+    }
+   }
+  },
+  "loot_table": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "Used when the own loot table of a container is missing and no rule covers it"
+  },
+  "worldgen": {
+   "type": "object",
+   "description": "Not used yet"
+  }
+ }
+}

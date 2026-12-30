@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the three example datapacks into examples/. Usage: make_examples.py <port checkout>
+"""Writes the example datapacks into examples/. Usage: make_examples.py <port checkout>
 
 The buildings are drawn here rather than recorded in game so that the examples can be read, changed and rebuilt. Same input, same bytes.
 """
@@ -231,6 +231,22 @@ def farm():
            "replacements": [], "fallback": {"block": "minecraft:carrots", "properties": {"age": "7"}}})
 
 
+def cottage():
+    """A furnished house with its door to the south."""
+    house = Building(9, 9, 9); house.fill((1, 0, 1), (7, 0, 7), "cobblestone"); house.walls((1, 1, 1), (7, 3, 7), "oak_planks"); house.fill((2, 1, 2), (6, 3, 6), "air")
+    for x in (1, 7):
+        for z in (1, 7): house.fill((x, 1, z), (x, 3, z), "oak_log")
+    house.door(4, 1, 7, "north")
+    for i in range(5):
+        for z in range(0, 9):
+            if i < 4: house.set(i, 4 + i, z, "oak_stairs[facing=east]"); house.set(8 - i, 4 + i, z, "oak_stairs[facing=west]")
+            else: house.set(4, 7, z, "oak_planks"); house.set(4, 8, z, "oak_slab[type=bottom]")
+        for z in (1, 7):
+            for x in range(1 + i, 8 - i): house.set(x, 4 + i, z, "oak_planks")
+    house.set(2, 1, 2, "red_bed[facing=north,part=head]"); house.set(2, 1, 3, "red_bed[facing=north,part=foot]"); house.set(6, 1, 2, "crafting_table"); house.set(4, 3, 2, "wall_torch[facing=south]")
+    return house
+
+
 def settlement():
     p = Pack("aw_settlement", "Ancient Warfare example: a fortified settlement from modules")
     M = 12  # every module is a multiple of this wide
@@ -256,17 +272,7 @@ def settlement():
     corner.set(6, 6, 3, "air"); corner.set(6, 7, 3, "air"); corner.set(3, 3, 5, "wall_torch[facing=north]"); corner.spawner(4, 12, 4, "aw_settlement:tower_guard"); corner.air(1)
     p.building("corner", corner, (1, 1, 6), title="Settlement: Corner tower", category="fortification", **common)
 
-    house = Building(9, 9, 9); house.fill((1, 0, 1), (7, 0, 7), "cobblestone"); house.walls((1, 1, 1), (7, 3, 7), "oak_planks"); house.fill((2, 1, 2), (6, 3, 6), "air")
-    for x in (1, 7):
-        for z in (1, 7): house.fill((x, 1, z), (x, 3, z), "oak_log")
-    house.door(4, 1, 7, "north")
-    for i in range(5):
-        for z in range(0, 9):
-            if i < 4: house.set(i, 4 + i, z, "oak_stairs[facing=east]"); house.set(8 - i, 4 + i, z, "oak_stairs[facing=west]")
-            else: house.set(4, 7, z, "oak_planks"); house.set(4, 8, z, "oak_slab[type=bottom]")
-        for z in (1, 7):
-            for x in range(1 + i, 8 - i): house.set(x, 4 + i, z, "oak_planks")
-    house.set(2, 1, 2, "red_bed[facing=north,part=head]"); house.set(2, 1, 3, "red_bed[facing=north,part=foot]"); house.set(6, 1, 2, "crafting_table"); house.set(4, 3, 2, "wall_torch[facing=south]")
+    house = cottage()
     house.chest(6, 1, 6, "west", "aw_settlement:household"); house.spawner(4, 1, 4, "aw_settlement:townsfolk"); house.air(1)
     p.building("house", house, (4, 1, 8), title="Settlement: House", category="civil", **common)
 
@@ -327,4 +333,33 @@ def settlement():
     p.json("tags/functions/all.json", {"values": ["aw_settlement:small", "aw_settlement:large"]})
 
 
-watchtower(); farm(); settlement()
+def hamlet():
+    """Vanilla jigsaw pieces with Building Markers in them. Nothing in it is an Ancient Warfare building, so there are no aw_buildings files."""
+    p = Pack("aw_hamlet", "Ancient Warfare example: a hamlet put together by vanilla jigsaw blocks")
+    save = lambda name, b: b.save(p.dir / "data" / p.ns / "structures" / f"{name}.nbt")
+
+    def jigsaw(b, x, y, z, way, name, target, pool, final="minecraft:dirt_path"):
+        b.set(x, y, z, f"jigsaw[orientation={way}_up]", {"id": "minecraft:jigsaw", "name": name, "target": target, "pool": pool, "final_state": final, "joint": "aligned"})
+
+    def marker(b, x, y, z, kind, target, count=1):  # "armed" is what the exporter adds: it goes off once it is placed
+        b.set(x, y, z, f"{AW}building_marker[kind={kind}]", {"id": AW + "building_marker", "target": target, "faction": "norska", "count": count, "armed": True})
+
+    square = Building(13, 5, 13); square.fill((0, 0, 0), (12, 0, 12), "grass_block"); square.fill((6, 0, 0), (6, 0, 12), "dirt_path"); square.fill((0, 0, 6), (12, 0, 6), "dirt_path")
+    square.fill((5, 0, 5), (7, 1, 7), "cobblestone"); square.set(6, 1, 6, "water"); square.set(6, 0, 6, "cobblestone")
+    for x, z in ((5, 5), (7, 7)): square.set(x, 2, z, "oak_fence"); square.set(x, 3, z, "oak_fence"); square.set(x, 4, z, "lantern")
+    for way, x, z in (("north", 6, 0), ("south", 6, 12), ("west", 0, 6), ("east", 12, 6)): jigsaw(square, x, 0, z, way, "aw_hamlet:road", "aw_hamlet:door", "aw_hamlet:homes")
+    marker(square, 9, 1, 9, "guard", "ancientwarfarenpc:faction.soldier", 2); square.air(1); save("square", square)
+
+    for name in ("home", "shop"):
+        b = cottage(); jigsaw(b, 4, 0, 8, "south", "aw_hamlet:door", "aw_hamlet:road", "minecraft:empty")
+        b.set(6, 1, 5, "barrel[facing=up]"); marker(b, 6, 2, 5, "loot", "minecraft:chests/village/village_plains_house" if name == "home" else "minecraft:chests/village/village_weaponsmith")
+        if name == "shop": marker(b, 4, 1, 4, "trader", "ancientwarfarenpc:simple_grocer")
+        b.air(1); save(name, b)
+
+    def pool(name, *pieces):
+        p.json(f"worldgen/template_pool/{name}.json", {"fallback": "minecraft:empty", "elements": [{"weight": w, "element": {"element_type": "minecraft:single_pool_element", "location": f"aw_hamlet:{n}",
+               "projection": "rigid", "processors": "minecraft:empty"}} for n, w in pieces]})
+    pool("square", ("square", 1)); pool("homes", ("home", 2), ("shop", 1))
+
+
+watchtower(); farm(); settlement(); hamlet()

@@ -207,10 +207,10 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 		return List.copyOf(out);
 	}
 
-	/** A misspelt key would otherwise be ignored without anyone noticing. */
+	/** A misspelt key would otherwise be ignored without anyone noticing. "$schema" is for editors and may stand anywhere. */
 	public static void unknownKeys(JsonObject json, Set<String> known, String where) {
 		for (String key : json.keySet()) {
-			if (!known.contains(key)) {
+			if (!known.contains(key) && !key.equals("$schema")) {
 				throw new JsonParseException("unknown key '" + key + "' in " + where);
 			}
 		}

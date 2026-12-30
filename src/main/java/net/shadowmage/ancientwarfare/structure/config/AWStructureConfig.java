@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.config;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
 
 import java.util.EnumMap;
@@ -43,6 +45,10 @@ public final class AWStructureConfig {
 	public static final ForgeConfigSpec.BooleanValue LOOTR_HANDOVER;
 	public static final ForgeConfigSpec.BooleanValue LOOT_TRAPS;
 
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SCANNER_SKIPPED;
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_ENTITIES;
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_LOOT;
+
 	/** Whether each player finds their own loot in Ancient Warfare containers. */
 	public enum PerPlayer { AUTO, ALWAYS, NEVER }
 
@@ -55,6 +61,7 @@ public final class AWStructureConfig {
 		BLOCKS_PER_TICK = b.comment("Blocks placed per tick while a large building goes up. Lower it if the server lags during placement.").defineInRange("blocks_per_tick", 4096, 16, 1_000_000);
 		INSTANT_VOLUME = b.comment("Buildings up to this many blocks (width x height x depth) are placed at once and can be undone. Larger ones go up over time.").defineInRange("instant_volume", 250_000, 0, 4_000_000);
 		LARGE_UNDO = b.comment("How many larger buildings per dimension can be taken back, also after a restart. What stood there before is kept in the world folder under data/ancientwarfare_undo. 0: none.").defineInRange("remember_large_buildings", 10, 0, 1000);
+		SCANNER_SKIPPED = ids(b.comment("Blocks that are recorded as air when a building is exported, for example some that crash when they are copied. Ids, or patterns with *."), "scanner_skipped_blocks");
 		b.pop();
 		b.comment("Gates").push("gates");
 		GATE_SIZE = b.comment("Longest side of a gate that players may place.").defineInRange("max_size", 21, 1, 64);
@@ -77,6 +84,8 @@ public final class AWStructureConfig {
 				"Spawners with an encounter file use the setting in that file.").defineInRange("rearm_old_spawners", 0, 0, Integer.MAX_VALUE);
 		COUNT_PER_PLAYER = b.comment("Share of extra creatures per additional player nearby. 0.5 means half as many again. Single guards and bosses stay single.").defineInRange("extra_count_per_player", 0.0D, 0.0D, 10.0D);
 		HEALTH_PER_PLAYER = b.comment("Share of extra health per additional player nearby.").defineInRange("extra_health_per_player", 0.0D, 0.0D, 10.0D);
+		EXCLUDED_ENTITIES = ids(b.comment("Creatures that no spawner or trap may bring, and that the settings windows do not offer. Their spawners stay as they are. Ids, or patterns with *.",
+				"To put another creature in their place use a replacement rule with \"when_present\"."), "excluded_entities");
 		b.push("difficulty");
 		for (String d : List.of("easy", "normal", "hard")) {
 			HEALTH.put(d, b.defineInRange(d + "_health", 1.0D, 0.1D, 100.0D));
@@ -100,12 +109,26 @@ public final class AWStructureConfig {
 		b.push("loot");
 		LOOT_PER_PLAYER = b.comment("AUTO: each player gets their own loot if Lootr is installed.").defineEnum("per_player", PerPlayer.AUTO);
 		LOOTR_HANDOVER = b.comment("Turn loot chests without traps or messages into vanilla chests when a building is placed, so that Lootr takes them over completely.").define("hand_chests_to_lootr", true);
+		EXCLUDED_LOOT = ids(b.comment("Loot tables that the settings window of a loot chest does not offer. Tables of blocks are never offered. Ids, or patterns with *."), "excluded_loot_tables");
 		LOOT_TRAPS = b.comment("Allow potion traps and creatures in loot containers.").define("traps", true);
 		b.pop();
 		SPEC = b.build();
 	}
 
 	private AWStructureConfig() {}
+
+	private static ForgeConfigSpec.ConfigValue<List<? extends String>> ids(ForgeConfigSpec.Builder b, String name) {
+		return b.defineListAllowEmpty(List.of(name), List::of, o -> o instanceof String);
+	}
+
+	public static boolean lists(ForgeConfigSpec.ConfigValue<List<? extends String>> setting, ResourceLocation id) {
+		for (String text : setting.get()) {
+			if (text.equals(id.toString()) || text.contains("*") && ReplacementRule.glob(text).matcher(id.toString()).matches()) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	public static double healthFactor(String difficulty) {
 		return HEALTH.containsKey(difficulty) ? HEALTH.get(difficulty).get() : 1.0D;

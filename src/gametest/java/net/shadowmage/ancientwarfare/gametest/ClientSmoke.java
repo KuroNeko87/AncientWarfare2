@@ -97,6 +97,34 @@ public class ClientSmoke {
 		Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), c -> {});
 	}
 
+	static java.util.List<String> withoutModel(Minecraft mc) {
+		var manager = mc.getModelManager();
+		java.util.List<String> out = new java.util.ArrayList<>();
+		net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(b -> ours(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b))).flatMap(b -> b.getStateDefinition().getPossibleStates().stream())
+				.filter(s -> broken(manager.getMissingModel(), manager.getBlockModelShaper().getBlockModel(s), s)).forEach(s -> out.add(s.toString()));
+		net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i -> ours(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i)))
+				.filter(i -> broken(manager.getMissingModel(), mc.getItemRenderer().getItemModelShaper().getItemModel(i), null)).forEach(i -> out.add(i.toString()));
+		return out;
+	}
+
+	/** No model, or one with a texture that is not there. */
+	@SuppressWarnings("deprecation")
+	private static boolean broken(net.minecraft.client.resources.model.BakedModel missing, net.minecraft.client.resources.model.BakedModel model, net.minecraft.world.level.block.state.BlockState state) {
+		if (model == null || model == missing) {
+			return true;
+		}
+		var random = net.minecraft.util.RandomSource.create(1L);
+		var quads = new java.util.ArrayList<>(model.getQuads(state, null, random));
+		for (var side : net.minecraft.core.Direction.values()) {
+			quads.addAll(model.getQuads(state, side, random));
+		}
+		return quads.stream().anyMatch(q -> q.getSprite().contents().name().getPath().equals("missingno")) || model.getParticleIcon().contents().name().getPath().equals("missingno");
+	}
+
+	private static boolean ours(ResourceLocation id) {
+		return id.getNamespace().startsWith("ancientwarfare");
+	}
+
 	static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> action) {
 		mc.getSingleplayerServer().execute(() -> action.accept(mc.getSingleplayerServer().getPlayerList().getPlayers().get(0)));
 	}

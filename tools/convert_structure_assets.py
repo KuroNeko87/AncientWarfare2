@@ -71,6 +71,7 @@ def model(ref):
     if "parent" in j and j["parent"] != "block/block": raise SystemExit(f"model {ref} has parent {j['parent']}")
     j.pop("__comment", None); j.pop("parent", None)
     j["textures"] = {k: texture(v) for k, v in j.get("textures", {}).items()}
+    if j["textures"]: j["textures"].setdefault("particle", next(iter(j["textures"].values())))  # or breaking it sprays the pattern of a missing texture
     j.setdefault("display", BLOCK_DISPLAY)
     for e in j["elements"]:
         e.pop("name", None)
@@ -211,7 +212,9 @@ for n in sorted(used):
         f = src / "textures/blocks" / f"{n}{ext}"
         if f.exists():
             to = out / "textures/block" / f"{n.removeprefix('structure/')}{ext}"
-            to.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(f, to)
+            to.parent.mkdir(parents=True, exist_ok=True)
+            if ext == ".png": shutil.copyfile(f, to)
+            else: to.write_text(f.read_text("utf-8"), encoding="utf-8", newline="\n")
 for a, b in (("textures/model/structure", "textures/entity/coffin"), ("textures/entity/structure/banner", "textures/entity/banner")):
     (out / b).mkdir(parents=True, exist_ok=True)
     for f in (src / a).glob("*.png"): shutil.copyfile(f, out / b / f.name)
@@ -248,6 +251,8 @@ write("models/block/structure_builder_ticked.json", {"parent": "minecraft:block/
 write("models/block/sound_block.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "minecraft:block/note_block"}})
 for n in ("structure_builder_ticked", "sound_block"):
     write(f"blockstates/{n}.json", {"variants": {"": {"model": f"{NS}:block/{n}"}}}); write(f"models/item/{n}.json", {"parent": f"{NS}:block/{n}"})
+write("models/block/statue.json", {"textures": {"particle": "minecraft:block/stone"}}); write("blockstates/statue.json", {"variants": {"": {"model": f"{NS}:block/statue"}}})
+write("models/item/statue.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/armor_stand"}})  # 1.12.2 showed a stick
 write("blockstates/gate_proxy.json", {"variants": {"": {"model": f"{NS}:block/empty"}}})
 
 npc = out.parent / "ancientwarfarenpc"

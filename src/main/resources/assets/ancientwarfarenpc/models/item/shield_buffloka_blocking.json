@@ -1,6 +1,7 @@
 {
  "textures": {
-  "0": "ancientwarfarenpc:item/shield_buffloka"
+  "0": "ancientwarfarenpc:item/shield_buffloka",
+  "particle": "#0"
  },
  "elements": [
   {

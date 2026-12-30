@@ -1,0 +1,604 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/aw_encounters.schema.json",
+ "title": "Ancient Warfare 2: Encounter of an advanced spawner",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "pools"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Forge conditions: the file is used only if all are true"
+  },
+  "pools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "entries"
+    ],
+    "properties": {
+     "$schema": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     },
+     "comment": {
+      "description": "For people. Ignored"
+     },
+     "difficulties": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "peaceful",
+        "easy",
+        "normal",
+        "hard"
+       ]
+      }
+     },
+     "min_players": {
+      "type": "integer"
+     },
+     "max_players": {
+      "type": "integer"
+     },
+     "entries": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "entity"
+       ],
+       "properties": {
+        "$schema": {
+         "type": "string"
+        },
+        "entity": {
+         "type": "string",
+         "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "weight": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 1000000
+        },
+        "count": {
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": 0
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         ],
+         "description": "A number, or [smallest, largest]"
+        },
+        "total": {
+         "type": "integer",
+         "description": "How many may ever come before a rest. Negative: no limit"
+        },
+        "cost": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 10000,
+         "description": "Points of the budget"
+        },
+        "rank": {
+         "enum": [
+          "normal",
+          "elite",
+          "boss"
+         ]
+        },
+        "faction": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "nbt": {
+         "type": [
+          "object",
+          "string"
+         ],
+         "description": "NBT, as an object or as text"
+        },
+        "comment": {
+         "description": "For people. Ignored"
+        },
+        "equipment": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "mainhand": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          },
+          "offhand": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          },
+          "feet": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          },
+          "legs": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          },
+          "chest": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          },
+          "head": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "item"
+             ],
+             "properties": {
+              "$schema": {
+               "type": "string"
+              },
+              "item": {
+               "type": "string",
+               "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+              },
+              "nbt": {
+               "type": [
+                "object",
+                "string"
+               ],
+               "description": "NBT, as an object or as text"
+              },
+              "drop_chance": {
+               "type": "number"
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        "spells": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "spell"
+          ],
+          "properties": {
+           "$schema": {
+            "type": "string"
+           },
+           "spell": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+           },
+           "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+           },
+           "cooldown": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 72000
+           }
+          }
+         }
+        },
+        "attributes": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         },
+         "propertyNames": {
+          "type": "string",
+          "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+         }
+        },
+        "boss_bar": {
+         "type": "boolean"
+        }
+       }
+      },
+      "minItems": 1
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "budget": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "points"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "points": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10000
+    },
+    "per_player": {
+     "type": "integer"
+    },
+    "difficulty": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "peaceful": {
+       "type": "number"
+      },
+      "easy": {
+       "type": "number"
+      },
+      "normal": {
+       "type": "number"
+      },
+      "hard": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "activation": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "player_range": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 128
+    },
+    "line_of_sight": {
+     "type": "boolean"
+    },
+    "redstone": {
+     "enum": [
+      "ignore",
+      "while_powered",
+      "pulse"
+     ]
+    },
+    "max_light": {
+     "type": "integer"
+    },
+    "creative_players": {
+     "type": "boolean"
+    },
+    "ignore_friends": {
+     "type": "boolean",
+     "description": "Friends of the only faction in it do not wake it. Default true"
+    }
+   }
+  },
+  "timing": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "delay": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     ],
+     "description": "A number, or [smallest, largest]"
+    },
+    "first_delay": {
+     "type": "integer"
+    }
+   }
+  },
+  "limits": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "nearby": {
+     "type": "integer"
+    },
+    "nearby_range": {
+     "type": "integer"
+    },
+    "alive": {
+     "type": "integer"
+    }
+   }
+  },
+  "spawn": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "range": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 32
+    },
+    "y_offset": {
+     "type": "integer"
+    }
+   }
+  },
+  "scaling": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "count_per_player": {
+     "type": "number"
+    },
+    "health_per_player": {
+     "type": "number"
+    },
+    "damage_per_player": {
+     "type": "number"
+    }
+   }
+  },
+  "rearm": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "mode": {
+     "enum": [
+      "never",
+      "cooldown"
+     ]
+    },
+    "cooldown": {
+     "type": "integer",
+     "minimum": 20
+    }
+   }
+  },
+  "conquest": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "resistance": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "ends_when_conquered": {
+     "type": "boolean"
+    }
+   }
+  },
+  "reward": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "experience": {
+     "type": "integer"
+    },
+    "loot_table": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Writes docs/schemas/*.schema.json, one for each datapack format, and checks them.
+
+usage: make_schemas.py [--check]     needs the Python package jsonschema
+Checked: every file that ships with the mod or its examples passes; and the keys of every object are the ones the Java code accepts.
+"""
+import json, pathlib, re, sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+RAW = "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.20.1/docs/schemas/"
+ID = {"type": "string", "pattern": r"^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"}
+PATTERN = {"type": "string", "pattern": r"^([a-z0-9_.*-]+:)?[a-z0-9_./*-]+$", "description": "An id, or a pattern with *"}
+FREE = {"type": "object"}  # checked elsewhere, or by nobody
+TEXT, BOOL, NUMBER = {"type": "string"}, {"type": "boolean"}, {"type": "number"}
+SIDE = {"enum": ["north", "south", "east", "west"]}
+SLOTS = ["mainhand", "offhand", "feet", "legs", "chest", "head"]
+DIFFICULTY = ["peaceful", "easy", "normal", "hard"]
+objects = []  # key sets of all closed objects, for the comparison with the code
+
+
+def d(schema, text): return {**schema, "description": text}
+def whole(low=None, high=None, text=None):
+    return {"type": "integer", **({"minimum": low} if low is not None else {}), **({"maximum": high} if high is not None else {}), **({"description": text} if text else {})}
+def many(item, **more): return {"type": "array", "items": item, **more}
+def one(*values, text=None): return {"enum": list(values), **({"description": text} if text else {})}
+def table(value, keys=None): return {"type": "object", "additionalProperties": value, **({"propertyNames": keys} if keys else {})}
+def named(keys, value): return {"type": "object", "additionalProperties": False, "properties": {k: value for k in keys}}
+def closed(required=(), **keys):
+    keys = {k.rstrip("_"): v for k, v in keys.items()}
+    objects.append(frozenset(keys))
+    return {"type": "object", "additionalProperties": False, **({"required": list(required)} if required else {}), "properties": {"$schema": TEXT, **keys}}
+def snbt(text="NBT, as an object or as text"): return {"type": ["object", "string"], "description": text}
+
+
+conditions, comment = many(FREE, description="Forge conditions: the file is used only if all are true"), {"description": "For people. Ignored"}
+span = {"anyOf": [whole(0), many(whole(0), minItems=2, maxItems=2)], "description": "A number, or [smallest, largest]"}
+words = many(TEXT)
+strings = table({"type": ["string", "boolean", "number"]})
+xyz = many({"type": "integer"}, minItems=3, maxItems=3)
+
+building = closed(
+    conditions=conditions, comment=comment, template=d(ID, "The structure file. Default: the id of this file"),
+    tiles=closed(["size", "tile"], size=many(whole(1), minItems=3, maxItems=3), tile=d(whole(1), "Edge length of the pieces <template>/x_y_z.nbt")),
+    title=TEXT, author=TEXT, category=TEXT, faction=TEXT, tier=whole(),
+    entrance=closed(["pos", "facing"], pos=d(xyz, "Inside the building. Its height is the ground level"), facing=d(SIDE, "Points out of the building")),
+    required_mods=d(words, "Written by the exporter for information"), construction=closed(enabled=d(BOOL, "Players may build it from materials")),
+    foundation=closed(["depth"], depth=whole(0, 64), block=ID),
+    biome_palettes=many(closed(["blocks"], biomes=d(words, "Ids or #tags"), blocks=table(ID, ID))),
+    loot_table=d(ID, "Used when the own loot table of a container is missing and no rule covers it"), worldgen=d(FREE, "Not used yet"))
+
+option = {"anyOf": [ID, {**closed(
+    id=ID, block=ID, item=ID, entity=ID, weight=whole(1), required_mod=TEXT, required_mods=d(table(TEXT), "Mod id: version range"), properties=strings,
+    property_map=d(table(table(strings)), "{old property: {old value: {new property: new value}}}"), feature=TEXT,
+    extra=many(closed(["offset"], offset=d(xyz, "[right, up, forward]"), block=ID, properties=strings)), any_facing=BOOL, comment=comment),
+    "oneOf": [{"required": [k]} for k in ("id", "block", "item", "entity")]}]}
+rule_keys = dict(
+    original=PATTERN, type=one("block", "item", "entity", "fluid", "enchantment", "effect", "potion", "profession", "spell", "biome", "loot_table", "recipe", "weapon", "armor", "equipment", "crop", "block_entity", "spawner"),
+    original_properties=strings, when_present=d(BOOL, "Also when the original is installed"),
+    when=closed(structures=words, categories=words, factions=words, biomes=d(words, "Ids or #tags"), dimensions=words, difficulties=words, min_tier=whole(), max_tier=whole()),
+    replacements=many(option), fallback=d({"anyOf": [{"const": "none"}, option]}, "Used when no replacement is there. \"none\" leaves the place empty on purpose"),
+    per=one("structure", "block"), pick=one("weighted", "first"), contents=one("keep_items", "discard"), priority=whole(), comment=comment)
+rule = closed(["original", "type", "fallback"], **rule_keys)
+alone = {**rule, "properties": {**rule["properties"], "conditions": conditions}}
+replacements = {"if": {"required": ["rules"]}, "then": closed(["rules"], rules=many(rule), priority=whole(), comment=comment, conditions=conditions), "else": alone}
+
+encounter = closed(
+    ["pools"], comment=comment, conditions=conditions,
+    pools=many(closed(
+        ["entries"], weight=whole(1, 1_000_000), comment=comment, difficulties=many(one(*DIFFICULTY)), min_players=whole(), max_players=whole(),
+        entries=many(closed(
+            ["entity"], entity=ID, weight=whole(1, 1_000_000), count=span, total=d(whole(), "How many may ever come before a rest. Negative: no limit"), cost=whole(1, 10_000, "Points of the budget"),
+            rank=one("normal", "elite", "boss"), faction=TEXT, name=TEXT, nbt=snbt(), comment=comment,
+            equipment=named(SLOTS, {"anyOf": [ID, closed(["item"], item=ID, nbt=snbt(), drop_chance=NUMBER)]}),
+            spells=many(closed(["spell"], spell=ID, level=whole(1, 100), cooldown=whole(20, 72_000))), attributes=table(NUMBER, ID), boss_bar=BOOL), minItems=1)), minItems=1),
+    budget=closed(["points"], points=whole(1, 10_000), per_player=whole(), difficulty=closed(peaceful=NUMBER, easy=NUMBER, normal=NUMBER, hard=NUMBER)),
+    activation=closed(player_range=whole(1, 128), line_of_sight=BOOL, redstone=one("ignore", "while_powered", "pulse"), max_light=whole(), creative_players=BOOL,
+                      ignore_friends=d(BOOL, "Friends of the only faction in it do not wake it. Default true")),
+    timing=closed(delay=span, first_delay=whole()), limits=closed(nearby=whole(), nearby_range=whole(), alive=whole()), spawn=closed(range=whole(0, 32), y_offset=whole()),
+    scaling=closed(count_per_player=NUMBER, health_per_player=NUMBER, damage_per_player=NUMBER), rearm=closed(mode=one("never", "cooldown"), cooldown=whole(20)),
+    conquest=closed(resistance=whole(0, 1000), ends_when_conquered=BOOL), reward=closed(experience=whole(), loot_table=ID))
+
+loot = closed(
+    ["pools"], conditions=conditions, comment=comment,
+    pools=many(many(closed(table=d(ID, "Without a table this choice is nothing"), weight=whole(1), rolls=span, difficulties=many(one(*DIFFICULTY)), factions=words, min_distance_from_spawn=whole(), comment=comment)), minItems=1),
+    refill=whole(0, text="Ticks until there is loot again. 0: never"), per_player=BOOL, trap=d(ID, "A creature that jumps out"), message=TEXT)
+
+roles = re.findall(r'\b[A-Z_]+\("([a-z_.]+)", Way\.', (root / "src/main/java/net/shadowmage/ancientwarfare/npc/entity/NpcRole.java").read_text("utf-8"))
+person = closed(
+    enabled=BOOL, health=NUMBER, speed=NUMBER, follow_range=NUMBER, damage=NUMBER, armor=NUMBER, armor_toughness=NUMBER, knockback_resistance=NUMBER, experience=whole(), can_swim=BOOL, can_break_doors=BOOL,
+    undead=BOOL, burns_in_sun=BOOL, voice=TEXT, mount=ID, loot_table=ID, height=d(many({"type": "number", "exclusiveMinimum": 0, "maximum": 40}, minItems=2, maxItems=2), "[smallest, largest]"), thinness=NUMBER, heal_per_try=NUMBER,
+    equipment=named(SLOTS, ID), spells=many(ID), comment=comment)
+faction = closed(
+    conditions=conditions, comment=comment, color={"type": "string", "pattern": "^#?[0-9a-fA-F]{6}$"},
+    standing=closed(start=d(whole(), "What a new player starts with. Below 0: war"), can_change=BOOL, kill=whole(), trade=whole()), enemies=words,
+    targets={"type": "string", "pattern": "^#", "description": "Entity tag of what its people hunt"}, all=person,
+    types={"type": "object", "additionalProperties": False, "properties": {r: person for r in roles}, "patternProperties": {r"^spellcaster\.": person}})
+
+ware = {"anyOf": [ID, closed(["item"], item=ID, count=whole(1, 64), nbt=d(TEXT, "SNBT. In a price it must match exactly"))]}
+trades = closed(
+    ["offers"], conditions=conditions, comment=comment, title=TEXT, faction=d(TEXT, "Only its traders are offered the list"),
+    offers=many(closed(["price", "goods"], comment=comment, price=many(ware, maxItems=9), goods=many(ware, maxItems=9), stock=whole(0, 1_000_000), restock_ticks=d(whole(), "0: never runs out. -1: never comes back"))))
+
+research = {"type": "object", "required": ["time"], "properties": {
+    "time": whole(1, text="Ticks"), "dependencies": many(ID), "conditions": conditions,
+    "resources": many({"type": "object", "required": ["ingredient"], "properties": {"ingredient": {"type": ["object", "array"], "description": "As in a recipe"}, "count": whole(1, 576)}})}}
+
+SCHEMAS = {"aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+           "aw_factions": ("Faction", faction), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
+out, wrong = root / "docs/schemas", []
+for name, (title, schema) in SCHEMAS.items():
+    text = json.dumps({"$schema": "http://json-schema.org/draft-07/schema#", "$id": f"{RAW}{name}.schema.json", "title": f"Ancient Warfare 2: {title}", **schema}, indent=1) + "\n"
+    file = out / f"{name}.schema.json"
+    if "--check" in sys.argv:
+        if not file.exists() or file.read_text("utf-8") != text: wrong.append(f"{file.name} is out of date")
+    else:
+        out.mkdir(exist_ok=True); file.write_text(text, encoding="utf-8", newline="\n")
+
+import jsonschema
+checked = 0
+for name in SCHEMAS:
+    validator = jsonschema.Draft7Validator(json.loads((out / f"{name}.schema.json").read_text("utf-8")))
+    for base in (root / "src/main/resources/data", *sorted((root / "examples").glob("*/data"))):
+        for f in sorted(base.glob(f"*/{name}/**/*.json")):
+            checked += 1
+            for e in validator.iter_errors(json.loads(f.read_text("utf-8"))): wrong.append(f"{f.relative_to(root)}: {'/'.join(map(str, e.path))}: {e.message[:200]}")
+
+# The code rejects unknown keys. What it knows has to be what the schemas know.
+code = {}
+for f in sorted((root / "src/main/java").rglob("*.java")):
+    text = f.read_text("utf-8")
+    if "nknownKeys(" not in text: continue
+    for m in re.finditer(r'(?:KEYS = |nknownKeys\([^;]*?|known\([^;]*?|object\([^;]*?)Set\.of\(((?:\s*"[^"]+",?)+)\s*\)', text): code[frozenset(re.findall(r'"([^"]+)"', m[1]))] = f.name
+for keys, where in code.items():
+    if keys not in objects: wrong.append(f"{where} accepts {sorted(keys)}, no schema does")
+for keys in set(objects) - set(code): wrong.append(f"a schema accepts {sorted(keys)}, the code does not")
+print("\n".join(wrong) or f"{len(SCHEMAS)} schemas, {checked} files pass, {len(code)} kinds of object as in the code.")
+sys.exit(bool(wrong))

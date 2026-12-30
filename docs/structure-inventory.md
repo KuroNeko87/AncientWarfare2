@@ -10,12 +10,12 @@ Converting a file says nothing about whether the building does its job, so the t
 |---|---|---|
 | 1. Converts without an error | 1,471 of 1,471 | The file can be placed |
 | 2. Nothing from other mods is left without a rule | 1,471 | Replacements exist; 585 templates contain at least one |
-| 3. Nothing of Ancient Warfare's own is left out | 1,327 | Blocks, creatures and items all exist |
-| 4. Everything of Ancient Warfare's own also works | 1,312 | No feature in the table below is partial or missing |
+| 3. Nothing of Ancient Warfare's own is left out | 1,332 | Blocks, creatures and items all exist |
+| 4. Everything of Ancient Warfare's own also works | 1,320 | No feature in the table below is partial or missing |
 
-40 templates are held at level 2 only by items in chests or hands, not by a block or creature.
+41 templates are held at level 2 only by items in chests or hands, not by a block or creature.
 
-Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist; such buildings count as complete.
+Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.
 
 It is not a play test: a script has placed every building and taken it back (template-run.csv), but only about 20 were looked at.
 
@@ -25,11 +25,9 @@ It is not a play test: a script has placed every building and taken it back (tem
 
 | Content | State | Uses | Templates | Alone | Importance (1-5) | For | Still needed |
 |---|---|---|---|---|---|---|---|
-| `vehicle` | missing | 438 | 88 | 79 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
-| `faction npcs` | partial | 51 | 18 | 10 | 5 | Recorded people outside spawners | Bard songs and siege engines |
+| `vehicle` | missing | 438 | 88 | 81 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
+| `faction npcs` | partial | 51 | 18 | 12 | 5 | Recorded people outside spawners | Bard songs and siege engines |
 | `auto_crafting` | missing | 10 | 7 | 6 | 2 | Workshops | Automation and research |
-| `statue` | missing | 26 | 8 | 5 | 2 | Posed figures | Statue renderer; the poses are in the templates |
-| `stake` | partial | 27 | 7 | 4 | 1 | Burning at the stake | The figure on it is not shown |
 | `hand_cranked_generator` | missing | 6 | 2 | 1 | 1 | Workshops | Torque network |
 | `windmill_blade` | missing | 225 | 1 | 1 | 1 | One windmill | Torque network |
 | `missile` | missing | 3 | 1 | 1 | 1 | Shots frozen in flight | Vehicles module |
@@ -81,7 +79,9 @@ It is not a play test: a script has placed every building and taken it back (tem
 | `golden_idol` | ported | 40 | 11 |  | 2 | Furniture and decoration |  |
 | `goblin_totem_2` | ported | 45 | 10 |  | 2 | Furniture and decoration |  |
 | `goblin_totem_2_lit` | ported | 38 | 9 |  | 2 | Furniture and decoration |  |
+| `statue` | ported | 26 | 8 |  | 2 | Posed figures |  |
 | `structure_scanner_block` | ported | 15 | 13 |  | 1 | Tool its builder forgot. Left out on purpose and noted in the report |  |
 | `altar_sun` | ported | 13 | 6 |  | 2 | Furniture and decoration |  |
 | `gibbet` | ported | 28 | 5 |  | 2 | Furniture and decoration |  |
 | `coin_stack_ancient` | ported | 15 | 4 |  | 2 | Furniture and decoration |  |
+| `stake` | ported | 27 | 7 |  | 1 | Burning at the stake |  |

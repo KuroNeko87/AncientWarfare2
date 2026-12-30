@@ -147,13 +147,13 @@ def looks(block): return {"function": "minecraft:copy_state", "block": f"ancient
 def data(*keys): return {"function": "minecraft:copy_nbt", "source": "block_entity", "ops": [{"source": k, "target": f"BlockEntityTag.{k}", "op": "replace"} for k in keys]}
 AXE = "table chair bench stool scissor_seat tribal_stool tribal_chair wooden_throne wooden_post gibbet stake stretching_rack totem_part altar_lectern altar_long_cloth altar_short_cloth drafting_station decorative_flag protection_flag wooden_coffin advanced_loot_chest loot_basket".split()
 TOTEMS = "orc_totem_1 orc_totem_2 orc_totem_2_lit goblin_totem_1 goblin_totem_2 goblin_totem_2_lit".split()
-PICK = "golden_throne golden_idol iron_cage fire_pit brazier_flame brazier_ember altar_sun altar_candle gravestone stone_coffin urn advanced_spawner".split() + TOTEMS
+PICK = "golden_throne golden_idol iron_cage fire_pit brazier_flame brazier_ember altar_sun altar_candle gravestone stone_coffin urn advanced_spawner statue".split() + TOTEMS
 VARIANTS = {"table", "chair", "bench", "stool", "fire_pit", "gravestone", "wooden_coffin", "stone_coffin", "totem_part"}
 blocks = res / "ancientwarfarestructure/loot_tables/blocks"; shutil.rmtree(blocks, ignore_errors=True)
 for b in AXE + PICK:
     if b in ("urn", "advanced_spawner"): continue
     if b == "advanced_loot_chest": write(blocks / f"{b}.json", drop({"type": "minecraft:item", "name": "minecraft:chest"})); continue
-    fs = [looks(b)] if b in VARIANTS else [data("color", "flameColor", "flameSmoke")] if b in ("altar_candle", "altar_long_cloth", "altar_short_cloth") else [data("name")] if b.endswith("_flag") else []
+    fs = [looks(b)] if b in VARIANTS else [data("color", "flameColor", "flameSmoke")] if b in ("altar_candle", "altar_long_cloth", "altar_short_cloth") else [data("name")] if b.endswith("_flag") else [data("entityStatueInfo")] if b == "statue" else []
     write(blocks / f"{b}.json", drop(item(b, *fs)))
 for m in ("ancient", "gold", "silver", "copper"):
     write(blocks / f"coin_stack_{m}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "ancientwarfarenpc:coin", "functions":

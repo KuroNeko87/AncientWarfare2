@@ -16,7 +16,7 @@ One place for each topic. If two files disagree, the one listed here for the top
 | Which setting became what? | [config-map.csv](config-map.csv) |
 | Which mods were tried? | [compat-matrix.csv](compat-matrix.csv), [compatibility-framework.md](compatibility-framework.md), [pack-migration-report.md](pack-migration-report.md) |
 | How is it built? | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| How do I write datapacks and buildings? | [datapack-reference.md](datapack-reference.md), [building-authoring.md](building-authoring.md), `examples/` |
+| How do I write datapacks and buildings? | [datapack-reference.md](datapack-reference.md), [schemas/](schemas), [building-authoring.md](building-authoring.md), `examples/` |
 | What is in the old templates? | [structure-inventory.md](structure-inventory.md), [template-inventory.csv](template-inventory.csv) |
 | What stands in for content of missing mods? | [replacement-matrix.csv](replacement-matrix.csv), [block-replacements.csv](block-replacements.csv), [entity-replacements.csv](entity-replacements.csv) |
 | Plans and reviews of milestones | [plans/](plans), [audits/](audits) |

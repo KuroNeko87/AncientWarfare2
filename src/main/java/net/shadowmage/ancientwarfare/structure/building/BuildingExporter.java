@@ -188,6 +188,11 @@ public final class BuildingExporter {
 					continue;
 				}
 			}
+			if (AWStructureConfig.lists(AWStructureConfig.SCANNER_SKIPPED, BuiltInRegistries.BLOCK.getKey(state.getBlock()))) {
+				warn("skipped", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+				out.block(relative, NbtUtils.writeBlockState(Blocks.AIR.defaultBlockState()), null);
+				continue;
+			}
 			if (state.is(Blocks.MOVING_PISTON)) {
 				warn("moving", "");
 				out.block(relative, NbtUtils.writeBlockState(Blocks.AIR.defaultBlockState()), null);

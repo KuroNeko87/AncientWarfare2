@@ -288,7 +288,7 @@ awnation_sarkonid/sarkonid_oasis_castle,"49,35,51",false,14342,9,complete,comple
 awnation_sarkonid/sarkonid_pasha_castle,"41,42,31",false,12847,5,complete,complete,
 awnation_sarkonid/sarkonid_pasha_family_palace,"53,43,48",false,27871,1,complete,complete,
 awnation_sarkonid/sarkonid_seriso_cannon_factory,"23,26,24",false,4397,2,complete,complete,
-awnation_sarkonid/sarkonid_small_town,"116,68,116",true,163858,16,complete,complete,
+awnation_sarkonid/sarkonid_small_town,"116,68,116",true,163859,16,complete,complete,
 awnation_sarkonid/sarkonid_temple,"39,46,41",false,17868,1,complete,complete,
 awnation_sarkonid/sarkonid_watch_tower,"11,42,12",false,1475,0,complete,complete,
 awnation_witchbane/witchbane_abbey,"93,45,74",true,74908,14,complete,complete,
@@ -350,7 +350,7 @@ awpowers_ishtari/ishtari_tomb_small,"14,25,15",false,2083,0,complete,complete,
 awpowers_ishtari/ishtari_tomb_small_sphynx,"15,19,15",false,1589,0,complete,complete,
 awpowers_ishtari/ishtari_tomb_small_urns,"11,20,29",false,2143,3,complete,complete,
 awpowers_malice/malice_barons_castle,"75,64,79",true,163805,3,complete,complete,
-awpowers_malice/malice_beach_serpent_temple,"52,71,52",false,58613,12,complete,complete,
+awpowers_malice/malice_beach_serpent_temple,"52,71,52",false,58614,2,complete,complete,
 awpowers_malice/malice_demon_worshipper_temple,"25,49,44",false,17959,6,complete,complete,
 awpowers_malice/malice_evil_swamp_castle,"55,76,48",false,59682,25,complete,complete,
 awpowers_malice/malice_fane_of_evil,"19,33,16",false,2932,0,complete,complete,
@@ -372,7 +372,7 @@ awpowers_undead/undead_gogbone_knight_tower,"16,42,16",false,5114,0,complete,com
 awpowers_undead/undead_haunted_mansion,"38,53,23",false,12155,1,nearly,complete,"4 blocks are not there, first: vine became air at 15, 5, 14;"
 awpowers_undead/undead_lich_castle,"40,51,65",false,20815,0,complete,complete,
 awpowers_undead/undead_longfang_family_crypt,"20,22,21",false,3963,1,complete,complete,
-awpowers_undead/undead_mausoleum,"32,29,32",false,18726,0,complete,complete,
+awpowers_undead/undead_mausoleum,"32,29,32",false,18730,0,complete,complete,
 awpowers_undead/undead_mausoleum_of_misery,"18,19,18",false,2940,0,complete,complete,
 awpowers_undead/undead_necropli_large,"119,45,81",true,170574,4,nearly,complete,"6 blocks are not there, first: gravel became air at 81, 3, 4;"
 awpowers_undead/undead_necropoli_small,"51,44,74",false,59089,30,complete,complete,
@@ -750,19 +750,19 @@ mod_electroblobs_towers/elbevil_wizards_tower_floating,"32,143,31",false,7601,49
 mod_electroblobs_towers/elbgood_wizard_floating_tower_plains,"17,63,18",false,6055,1,complete,complete,
 mod_electroblobs_towers/elbgood_wizard_spire_plains,"52,79,23",false,15511,10,complete,complete,
 mod_electroblobs_towers/elbice_mage_spire_cold_norska,"26,103,30",false,14733,1,complete,complete,
-mod_electroblobs_towers/elbmalice_library_of_evil,"49,87,71",true,41494,13,nearly,complete,"6 blocks are not there, first: vine became air at 18, 46, 45;"
+mod_electroblobs_towers/elbmalice_library_of_evil,"49,87,71",true,41498,13,nearly,partly,"9 blocks are not there, first: vine became air at 18, 46, 45; not as before: 148 inside, 0 beside, first: air became water[level=7] at 6, -60, -53;"
 mod_electroblobs_towers/elbmalice_wizards_tower,"54,134,37",true,29977,6,complete,complete,
 mod_electroblobs_towers/elbminossian_wizard_tower,"23,42,23",false,4720,0,complete,complete,
 mod_electroblobs_towers/elbminossian_wizard_tower_medium,"21,40,21",false,5653,0,complete,complete,
 mod_electroblobs_towers/elbminossian_wizards_tower_large,"23,53,29",false,8584,0,complete,complete,
-mod_electroblobs_towers/elbnecromancers_skull_crypts,"40,63,52",false,75477,13,nearly,partly,"1 blocks are not there, first: stone became moving_piston at 20, 54, 27; not as before: 1 inside, 0 beside, first: air became stone at 0, -5, -23;"
+mod_electroblobs_towers/elbnecromancers_skull_crypts,"40,63,52",false,75484,13,nearly,partly,"1 blocks are not there, first: stone became moving_piston at 20, 54, 27; not as before: 1 inside, 0 beside, first: air became stone at 0, -5, -23;"
 mod_electroblobs_towers/elbnecromancers_tower,"41,99,43",false,30361,8,complete,complete,
 mod_electroblobs_towers/elbpyro_wizard_good_spire,"46,100,36",false,23667,4,complete,complete,
 mod_electroblobs_towers/elbpyromancers_house,"19,43,21",false,4891,3,complete,complete,
 mod_electroblobs_towers/elbsorcerors_spire_birch,"40,79,35",false,17390,0,complete,complete,
 mod_electroblobs_towers/elbstorm_mage_flying_tower,"17,104,16",false,2714,0,complete,complete,
 mod_electroblobs_towers/elbwizards_spire_plains,"24,105,20",false,8795,0,complete,partly,"not as before: 1 inside, 0 beside, first: air became jukebox[has_record=true] at -12, 19, -9;"
-mod_electroblobs_towers/elbwizards_tower_battle_tower,"27,93,27",false,19690,4,complete,complete,
+mod_electroblobs_towers/elbwizards_tower_battle_tower,"27,93,27",false,19693,4,complete,complete,
 mod_electroblobs_towers/elbwizards_tower_generic,"20,109,28",false,15732,8,complete,complete,
 mod_electroblobs_towers/elbwizards_tower_snow,"41,72,39",false,28916,4,complete,complete,
 mod_electroblobs_towers/empire_wizard_lava_tower_elbwizard,"124,139,76",true,118194,1,complete,complete,
@@ -1080,7 +1080,7 @@ ocean_islands/islands_giant_land_taiga,"336,210,371",true,4189554,3470,nearly,co
 ocean_islands/islands_gogmermaid_rock,"32,68,33",false,14165,1,complete,complete,
 ocean_islands/islands_gogsharko_crab_island,"117,84,137",true,548233,3,nearly,complete,"223 blocks are not there, first: sand became air at 38, 41, 12;"
 ocean_islands/islands_gogsharko_rock,"44,83,44",false,44202,0,complete,complete,
-ocean_islands/islands_gogspectacular,"358,137,375",true,4212896,5688,nearly,partly,"6403 blocks are not there, first: sand became air at 42, 0, 236; not as before: 181 inside, 0 beside, first: air became water[level=3] at 71, -59, -36;"
+ocean_islands/islands_gogspectacular,"358,137,375",true,4212896,5688,nearly,complete,"7430 blocks are not there, first: sand became air at 42, 0, 236;"
 ocean_islands/islands_gremlin_shipwreck,"134,87,143",true,638013,24,nearly,partly,"72 blocks are not there, first: gravel became air at 16, 35, 41; not as before: 6 inside, 0 beside, first: air became sand at -69, -59, -104;"
 ocean_islands/islands_griffon_roosts_rocky,"134,74,152",true,547248,176,nearly,complete,"224 blocks are not there, first: gravel became air at 44, 24, 9;"
 ocean_islands/islands_guardians_sea_tower,"71,94,52",true,140516,14,nearly,complete,"12 blocks are not there, first: sand became air at 3, 35, 36;"
@@ -1155,7 +1155,7 @@ ocean_islands/islands_pirate_island_castle,"151,138,101",true,481908,41,nearly,p
 ocean_islands/islands_pirate_shipwreck_palm_island,"144,70,113",true,557925,18,nearly,partly,"443 blocks are not there, first: sand became air at 45, 41, 15; not as before: 12 inside, 0 beside, first: air became sand at 64, -59, -61;"
 ocean_islands/islands_rocky_spires_huge,"382,165,342",true,3318664,3091,nearly,complete,"3173 blocks are not there, first: gravel became air at 99, 44, 218;"
 ocean_islands/islands_ruined_city_no_mobs,"172,59,163",true,156697,5,complete,complete,
-ocean_islands/islands_ruined_city_with_mobs,"129,60,178",true,530603,22,nearly,complete,"109 blocks are not there, first: water became air at 15, 22, 93;"
+ocean_islands/islands_ruined_city_with_mobs,"129,60,178",true,530603,22,nearly,complete,"103 blocks are not there, first: water became air at 15, 22, 93;"
 ocean_islands/islands_ryleh_dungeon,"169,104,194",true,874539,52,nearly,complete,"182 blocks are not there, first: sand became air at 25, 0, 33;"
 ocean_islands/islands_sarkonid_great_temple,"109,171,107",true,221246,10,nearly,complete,"6 blocks are not there, first: water became air at 38, 38, 41;"
 ocean_islands/islands_sarkonid_ocean_fort_small,"37,81,45",false,62125,0,complete,complete,
@@ -1462,8 +1462,8 @@ undead/undead_cemetary_skeleton_fountain,"25,27,13",false,4717,0,complete,comple
 undead/undead_cemetary_small_catacombs_main,"11,21,13",false,1432,0,complete,complete,
 undead/undead_cemetary_spire_tower,"6,38,6",false,686,0,complete,complete,
 undead/undead_cemetary_statue_lord_mortis,"10,24,7",false,650,0,complete,complete,
-undead/undead_cemetery_mausoleum,"32,24,32",false,18726,0,complete,complete,
-undead/undead_cemetery_mausoleum2,"32,15,32",false,10277,0,complete,complete,
+undead/undead_cemetery_mausoleum,"32,24,32",false,18730,0,complete,complete,
+undead/undead_cemetery_mausoleum2,"32,15,32",false,10279,0,complete,complete,
 undead_walls/undead_cemetary_wall_corner,"16,10,16",false,1396,0,complete,complete,
 undead_walls/undead_cemetary_wall_gate,"16,10,8",false,719,0,complete,complete,
 undead_walls/undead_cemetary_wall_gate_l,"16,10,8",false,720,0,complete,complete,

@@ -31,6 +31,8 @@ public final class StructureClientSetup {
 		event.registerBlockEntityRenderer(AWStructureRegistries.LOOT_CHEST_BE.get(), ChestRenderer::new);
 		event.registerBlockEntityRenderer(AWStructureRegistries.LOOT_DROP_BE.get(), CoffinRenderer::new);
 		event.registerBlockEntityRenderer(AWStructureRegistries.FLAG_BE.get(), FlagRenderer::new);
+		event.registerBlockEntityRenderer(AWStructureRegistries.STAKE_BE.get(), StakeRenderer::new);
+		event.registerBlockEntityRenderer(AWStructureRegistries.STATUE_BE.get(), StatueRenderer::new);
 	}
 
 	@SubscribeEvent

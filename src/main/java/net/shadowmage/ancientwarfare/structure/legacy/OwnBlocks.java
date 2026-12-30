@@ -94,9 +94,18 @@ final class OwnBlocks {
 			case "gravestone" -> properties.put("variant", String.valueOf(Math.max(1, data.getInt("variant"))));
 			case "totem_part" -> properties.put("variant", Totem.values()[Math.floorMod(tag.getByte("variant"), Totem.values().length)].getSerializedName());
 			case "stake" -> {
-				if (!data.getString("entityName").isEmpty()) {
-					note.accept("figure of a " + data.getString("entityName") + " on a stake is not shown yet");
+				boolean foot = "bottom".equals(properties.get("part"));
+				properties.put("on_fire", String.valueOf(foot && data.getBoolean("burns"))); // the recorded state always says true
+				String creature = data.getString("entityName");
+				if (foot && !creature.isEmpty()) {
+					nbt = new CompoundTag();
+					nbt.putString("entityName", creature.startsWith("minecraft:") ? renamed(creature, states) : creature);
+					nbt.putBoolean("entityOnFire", data.getBoolean("entityOnFire"));
 				}
+			}
+			case "statue" -> {
+				nbt = new CompoundTag();
+				nbt.put("entityStatueInfo", data.getCompound("entityStatueInfo").copy());
 			}
 			case "decorative_flag", "protection_flag" -> {
 				nbt = new CompoundTag();
@@ -121,7 +130,7 @@ final class OwnBlocks {
 		}
 		if (nbt != null) {
 			nbt.putString("id", NAMESPACE + switch (block) {
-				case "advanced_spawner", "advanced_loot_chest", "sound_block" -> block + "_tile";
+				case "advanced_spawner", "advanced_loot_chest", "sound_block", "stake", "statue" -> block + "_tile";
 				case "loot_basket" -> block;
 				case "urn", "gravestone", "wooden_coffin", "stone_coffin" -> "urn_tile";
 				case "decorative_flag", "protection_flag" -> "decorative_flag_tile";

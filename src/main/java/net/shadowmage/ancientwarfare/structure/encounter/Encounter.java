@@ -93,7 +93,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 
 	public record Reward(int experience, @Nullable ResourceLocation lootTable) {}
 
-	private static final Set<String> KEYS = Set.of("$schema", "comment", "conditions", "pools", "budget", "activation", "timing", "limits", "spawn", "scaling", "rearm",
+	private static final Set<String> KEYS = Set.of("comment", "conditions", "pools", "budget", "activation", "timing", "limits", "spawn", "scaling", "rearm",
 			"conquest", "reward");
 
 	public static Encounter fromJson(JsonObject json) {
