@@ -29,8 +29,8 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.access.Relation;
@@ -122,7 +122,7 @@ public class HiredGameTests {
 	}
 
 	private static int lying(GameTestHelper h, Item item) {
-		return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(9, 8, 9))).inflate(1.0D)).stream().map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
+		return h.getLevel().getEntitiesOfClass(ItemEntity.class, EncounterGameTests.area(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(9, 8, 9))).inflate(1.0D)).stream().map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 
 	private static void kill(HiredNpc npc) {
@@ -130,7 +130,7 @@ public class HiredGameTests {
 	}
 
 	private static ItemStack baton(CommandBatonItem.Mode mode) {
-		ItemStack stack = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("ancientwarfarenpc", "iron_command_baton")));
+		ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ancientwarfarenpc", "iron_command_baton")));
 		CommandBatonItem.setMode(stack, mode);
 		return stack;
 	}
@@ -148,11 +148,11 @@ public class HiredGameTests {
 
 	private static void larder(GameTestHelper h, BlockPos at, int bread) {
 		h.setBlock(at, Blocks.CHEST);
-		((ChestBlockEntity) h.getBlockEntity(at)).setItem(3, new ItemStack(Items.BREAD, bread));
+		((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(at))).setItem(3, new ItemStack(Items.BREAD, bread));
 	}
 
 	private static int bread(GameTestHelper h, BlockPos at) {
-		return ((ChestBlockEntity) h.getBlockEntity(at)).countItem(Items.BREAD);
+		return ((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(at))).countItem(Items.BREAD);
 	}
 
 	private static ItemStack upkeep(GameTestHelper h, BlockPos at) {
@@ -368,7 +368,7 @@ public class HiredGameTests {
 	/** As traders of old templates sell them. */
 	@GameTest(template = EMPTY, batch = BATCH)
 	public static void oldMercenariesComeWithTheirWeapons(GameTestHelper h) {
-		ItemStack contract = ItemStack.of(EncounterGameTests.snbt("{id:\"ancientwarfarenpc:npc_spawner\",Count:1b,tag:{npcType:\"combat\",npcSubtype:\"soldier\",npcStoredData:{name:\"Mercenary Reiksgard Landsknecht\",equipment:[{slotNum:0,id:\"ancientwarfarenpc:iron_halberd\",Count:1b},"
+		ItemStack contract = ItemStack.parseOptional(h.getLevel().registryAccess(), EncounterGameTests.old("{id:\"ancientwarfarenpc:npc_spawner\",Count:1b,tag:{npcType:\"combat\",npcSubtype:\"soldier\",npcStoredData:{name:\"Mercenary Reiksgard Landsknecht\",equipment:[{slotNum:0,id:\"ancientwarfarenpc:iron_halberd\",Count:1b},"
 				+ "{slotNum:5,id:\"minecraft:iron_helmet\",Count:1b}],skinSettings:{npcTypeName:\"reiksgard.soldier.elite\",skinTypeSelected:\"npc_type\",random:1b},levelingStats:{xp:3,level:2,entryList:[{type:\"combat.soldier\",level:4,xp:0}]},"
 				+ "health:22.0f,food:6000,ownerName:\"somebody\",ownerIdMost:1L,ownerIdLeast:2L}}}"));
 		check(contract.getHoverName().getString().equals("Mercenary Reiksgard Landsknecht"), "the contract says " + contract.getHoverName().getString());
@@ -376,7 +376,7 @@ public class HiredGameTests {
 		HiredNpc npc = NpcContractItem.hire(h.getLevel(), contract, h.absolutePos(MID), owner);
 		check(npc != null && npc.subtype().equals("soldier") && npc.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && npc.levels().level("combat.soldier") == 4 && npc.getMaxHealth() == 32.0F && npc.food() == 6000
 				&& npc.skin().getString("npcTypeName").equals("reiksgard.soldier.elite") && npc.owner().equals(owner), "came as " + npc.saveWithoutId(new CompoundTag()));
-		check(!net.shadowmage.ancientwarfare.npc.trade.Offer.read(EncounterGameTests.snbt("{maxAvailable:1,currentAvailable:1,inputItems:[],outputItems:[{id:\"ancientwarfarenpc:npc_spawner\",Count:1b,slot:0,tag:{npcType:\"faction.leader.elite\"}}]}")).usable(),
+		check(!net.shadowmage.ancientwarfare.npc.trade.Offer.read(EncounterGameTests.snbt("{maxAvailable:1,currentAvailable:1,inputItems:[],outputItems:[{id:\"ancientwarfarenpc:npc_spawner\",count:1,slot:0,components:{\"minecraft:custom_data\":{npcType:\"faction.leader.elite\"}}}]}"), h.getLevel().registryAccess()).usable(),
 				"sells somebody who cannot come");
 		h.succeed();
 	}
@@ -389,7 +389,7 @@ public class HiredGameTests {
 		TownHallBlockEntity town = null;
 		if (hall) {
 			h.setBlock(new BlockPos(2, 1, 2), AncientWarfareNpc.TOWN_HALL.get());
-			town = (TownHallBlockEntity) h.getBlockEntity(new BlockPos(2, 1, 2));
+			town = (TownHallBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(2, 1, 2)));
 			town.setOwner(npc.owner());
 			town.call();
 			check(npc.townHall() == town, "did not hear of the town hall");
@@ -434,7 +434,7 @@ public class HiredGameTests {
 	public static void priestsBringBackOnce(GameTestHelper h) {
 		Owner owner = absent();
 		h.setBlock(MID, AncientWarfareNpc.TOWN_HALL.get());
-		TownHallBlockEntity hall = (TownHallBlockEntity) h.getBlockEntity(MID);
+		TownHallBlockEntity hall = (TownHallBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID));
 		hall.setOwner(owner);
 		HiredNpc soldier = hire(h, HiredKind.COMBAT, owner, new BlockPos(6, 1, 4));
 		soldier.setCustomName(Component.literal("Karl"));
@@ -559,14 +559,14 @@ public class HiredGameTests {
 		soldiers.forEach((tool, trade) -> check(HiredKind.COMBAT.trade(new ItemStack(tool)).equals(trade), tool + " makes a " + HiredKind.COMBAT.trade(new ItemStack(tool))));
 		workers.forEach((tool, trade) -> check(HiredKind.WORKER.trade(new ItemStack(tool)).equals(trade), tool + " makes a " + HiredKind.WORKER.trade(new ItemStack(tool))));
 		for (String kind : List.of("combat", "worker", "priest")) {
-			var recipe = h.getLevel().getRecipeManager().byKey(new ResourceLocation("ancientwarfare", "npc/spawner_" + kind)).orElse(null);
+			var recipe = h.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("ancientwarfare", "npc/spawner_" + kind)).map(net.minecraft.world.item.crafting.RecipeHolder::value).orElse(null);
 			check(recipe instanceof ResearchRecipe r && NpcContractItem.kind(r.getResultItem(h.getLevel().registryAccess())) == HiredKind.byName(kind), "no recipe for a " + kind);
 		}
 		h.succeed();
 	}
 
 	private static Item item(String mod, String name) {
-		return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(mod, name));
+		return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(mod, name));
 	}
 
 	@GameTest(template = EMPTY, batch = BATCH)

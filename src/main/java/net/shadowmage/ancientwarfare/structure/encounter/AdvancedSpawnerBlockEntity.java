@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -161,9 +162,10 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 		}
 	}
 
+	/** When the chunk takes it in. onLoad comes a tick later here, and until then a new building would seem undefended. */
 	@Override
-	public void onLoad() {
-		super.onLoad();
+	public void clearRemoved() {
+		super.clearRemoved();
 		if (level instanceof ServerLevel server) {
 			SpawnerScheduler.add(server, this);
 		}
@@ -435,7 +437,7 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 	}
 
 	/** State that puts this spawner back exactly as it is before its only creature came. */
-	CompoundTag asGuardPost() {
+	CompoundTag asGuardPost(HolderLookup.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		saveSettings(tag);
 		return tag;
@@ -451,8 +453,8 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		saveSettings(tag);
 		if (left != null) {
 			tag.putIntArray("left", left);
@@ -470,8 +472,8 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		legacy = tag.getCompound("spawnerSettings").copy();
 		encounterId = tag.contains("encounter") ? ResourceLocation.tryParse(tag.getString("encounter")) : null;
 		cached = null;
@@ -490,7 +492,7 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		saveSettings(tag);
 		return tag;

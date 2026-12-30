@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -45,7 +46,7 @@ import java.util.Set;
 public final class BuildingResolver {
 	/** Marks block data that came out of a 1.12.2 template of a mod whose format may have changed. Only plain items are taken from it. */
 	public static final String LEGACY = "aw_legacy";
-	private static final ResourceLocation LOOT_CHEST = new ResourceLocation("ancientwarfarestructure", "advanced_loot_chest");
+	private static final ResourceLocation LOOT_CHEST = ResourceLocation.fromNamespaceAndPath("ancientwarfarestructure", "advanced_loot_chest");
 	private static final Set<String> KEEP_ON_REPLACED_ENTITY = Set.of("Rotation", "CustomName", "CustomNameVisible", "PersistenceRequired");
 
 	/** @param alternatives by position in the building: what else may stand there if the first choice cannot */
@@ -119,7 +120,7 @@ public final class BuildingResolver {
 			if (id.equals(LOOT_CHEST) && plainLoot(block.getCompound("nbt"))) {
 				CompoundTag chest = new CompoundTag();
 				chest.putString("LootTable", block.getCompound("nbt").getCompound("lootSettings").getString("lootTableName"));
-				BlockState vanilla = state(new ResourceLocation("chest"), properties, Map.of());
+				BlockState vanilla = state(ResourceLocation.parse("chest"), properties, Map.of());
 				out.block(pos, NbtUtils.writeBlockState(vanilla), contents(chest, vanilla, true));
 				report.note("plain loot chests handed over to Lootr");
 				continue;
@@ -198,8 +199,8 @@ public final class BuildingResolver {
 
 	private boolean matches(String biome) {
 		return biome.startsWith("#")
-				? context.biome().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, new ResourceLocation(biome.substring(1))))
-				: context.biome().is(new ResourceLocation(biome));
+				? context.biome().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, ResourceLocation.parse(biome.substring(1))))
+				: context.biome().is(ResourceLocation.parse(biome));
 	}
 
 	private void place(TemplateBuilder out, Map<BlockPos, List<BlockState>> alternatives, BlockPos pos, ResourceLocation from, Map<String, String> properties,
@@ -372,10 +373,10 @@ public final class BuildingResolver {
 		String name = nbt.getString("CustomName");
 		if (!name.isEmpty()) {
 			try {
-				net.minecraft.network.chat.Component.Serializer.fromJson(name);
+				net.minecraft.network.chat.Component.Serializer.fromJson(name, RegistryAccess.EMPTY);
 			}
 			catch (RuntimeException e) {
-				nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name)));
+				nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name), RegistryAccess.EMPTY));
 			}
 		}
 	}
@@ -430,8 +431,13 @@ public final class BuildingResolver {
 			} else if (value instanceof ListTag list && list.getElementType() == Tag.TAG_COMPOUND) {
 				boolean fixedSlots = key.equals("ArmorItems") || key.equals("HandItems");
 				for (int i = list.size() - 1; i >= 0; i--) {
-					if (item(list.getCompound(i))) {
-						walk(list.getCompound(i));
+					CompoundTag entry = list.getCompound(i);
+					boolean holds = entry.contains("item", Tag.TAG_COMPOUND); // a place in a container that is itself an item
+					if (item(entry)) {
+						walk(entry);
+						if (holds && !entry.contains("item")) {
+							list.remove(i);
+						}
 					} else if (fixedSlots) {
 						list.set(i, new CompoundTag());
 					} else {
@@ -444,7 +450,7 @@ public final class BuildingResolver {
 
 	/** @return false if this is an item that has to go */
 	private boolean item(CompoundTag tag) {
-		if (!tag.contains("id", Tag.TAG_STRING) || !tag.contains("Count", Tag.TAG_ANY_NUMERIC)) {
+		if (!tag.contains("id", Tag.TAG_STRING) || !tag.contains("count", Tag.TAG_ANY_NUMERIC) && !tag.contains("components", Tag.TAG_COMPOUND)) {
 			return true;
 		}
 		ResourceLocation id = ResourceLocation.tryParse(tag.getString("id"));
@@ -464,7 +470,7 @@ public final class BuildingResolver {
 		}
 		record("item", id, r);
 		tag.putString("id", r.id().toString());
-		tag.remove("tag"); // enchantments and settings of another item do not carry over
+		tag.remove("components"); // enchantments and settings of another item do not carry over
 		return true;
 	}
 

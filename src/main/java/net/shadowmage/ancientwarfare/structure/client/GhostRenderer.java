@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import org.joml.Matrix4f;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -31,8 +34,8 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import net.shadowmage.ancientwarfare.structure.item.StructureScannerItem;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork.Preview;
 
@@ -79,8 +82,12 @@ final class GhostRenderer {
 			}
 		}
 		Ghost ghost = new Ghost(box, cells);
-		BufferBuilder builder = new BufferBuilder(1 << 20);
-		builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
+		try (ByteBufferBuilder memory = new ByteBufferBuilder(1 << 20)) {
+			bake(box, ghost, new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK));
+		}
+	}
+
+	private static void bake(BoundingBox box, Ghost ghost, BufferBuilder builder) {
 		VertexConsumer faded = new Faded(builder);
 		BlockRenderDispatcher blocks = Minecraft.getInstance().getBlockRenderer();
 		RandomSource random = RandomSource.create();
@@ -99,7 +106,7 @@ final class GhostRenderer {
 			}
 			pose.popPose();
 		}
-		BufferBuilder.RenderedBuffer rendered = builder.endOrDiscardIfEmpty();
+		MeshData rendered = builder.build();
 		if (rendered != null) {
 			mesh = new VertexBuffer(VertexBuffer.Usage.STATIC);
 			mesh.bind();
@@ -118,8 +125,7 @@ final class GhostRenderer {
 		if (preview != null) {
 			BoundingBox box = preview.box();
 			if (mesh != null) {
-				pose.pushPose();
-				pose.translate(box.minX() - camera.x, box.minY() - camera.y, box.minZ() - camera.z);
+				Matrix4f at = new Matrix4f(event.getModelViewMatrix()).translate((float) (box.minX() - camera.x), (float) (box.minY() - camera.y), (float) (box.minZ() - camera.z));
 				RenderType type = RenderType.translucent();
 				type.setupRenderState();
 				ShaderInstance shader = net.minecraft.client.renderer.GameRenderer.getRendertypeTranslucentShader();
@@ -127,10 +133,9 @@ final class GhostRenderer {
 					shader.CHUNK_OFFSET.set(0.0F, 0.0F, 0.0F);
 				}
 				mesh.bind();
-				mesh.drawWithShader(pose.last().pose(), event.getProjectionMatrix(), shader);
+				mesh.drawWithShader(at, event.getProjectionMatrix(), shader);
 				VertexBuffer.unbind();
 				type.clearRenderState();
-				pose.popPose();
 			}
 			outline(pose, camera, AABB.of(box), 0.4F, 0.8F, 1.0F);
 			outline(pose, camera, new AABB(preview.entrance()), 0.3F, 1.0F, 0.3F);
@@ -172,54 +177,39 @@ final class GhostRenderer {
 	/** Passes everything through with less alpha. */
 	private record Faded(VertexConsumer to) implements VertexConsumer {
 		@Override
-		public VertexConsumer vertex(double x, double y, double z) {
-			to.vertex(x, y, z);
+		public VertexConsumer addVertex(float x, float y, float z) {
+			to.addVertex(x, y, z);
 			return this;
 		}
 
 		@Override
-		public VertexConsumer color(int r, int g, int b, int a) {
-			to.color(r, g, b, (int) (a * ALPHA));
+		public VertexConsumer setColor(int r, int g, int b, int a) {
+			to.setColor(r, g, b, (int) (a * ALPHA));
 			return this;
 		}
 
 		@Override
-		public VertexConsumer uv(float u, float v) {
-			to.uv(u, v);
+		public VertexConsumer setUv(float u, float v) {
+			to.setUv(u, v);
 			return this;
 		}
 
 		@Override
-		public VertexConsumer overlayCoords(int u, int v) {
-			to.overlayCoords(u, v);
+		public VertexConsumer setUv1(int u, int v) {
+			to.setUv1(u, v);
 			return this;
 		}
 
 		@Override
-		public VertexConsumer uv2(int u, int v) {
-			to.uv2(u, v);
+		public VertexConsumer setUv2(int u, int v) {
+			to.setUv2(u, v);
 			return this;
 		}
 
 		@Override
-		public VertexConsumer normal(float x, float y, float z) {
-			to.normal(x, y, z);
+		public VertexConsumer setNormal(float x, float y, float z) {
+			to.setNormal(x, y, z);
 			return this;
-		}
-
-		@Override
-		public void endVertex() {
-			to.endVertex();
-		}
-
-		@Override
-		public void defaultColor(int r, int g, int b, int a) {
-			to.defaultColor(r, g, b, a);
-		}
-
-		@Override
-		public void unsetDefaultColor() {
-			to.unsetDefaultColor();
 		}
 	}
 

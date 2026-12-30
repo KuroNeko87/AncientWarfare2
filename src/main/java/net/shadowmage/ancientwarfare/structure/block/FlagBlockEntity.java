@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,16 +54,16 @@ public class FlagBlockEntity extends SyncedBlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		faction = tag.getString("name");
 		owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
 		ownerName = tag.getString("ownerName");
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.putString("name", faction);
 		if (owner != null) {
 			tag.putUUID("owner", owner);
@@ -69,8 +71,14 @@ public class FlagBlockEntity extends SyncedBlockEntity {
 		}
 	}
 
+	/** Where its picture can be seen. */
+	public AABB renderBox() {
+		return new AABB(worldPosition).expandTowards(0.0D, 2.0D, 0.0D);
+	}
+
 	@Override
-	public AABB getRenderBoundingBox() {
-		return new AABB(worldPosition, worldPosition.offset(1, 3, 1));
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		offerTo(components, "name");
 	}
 }

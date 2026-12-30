@@ -1,0 +1,57 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "name": "coins",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "value": "ancientwarfare:entities/cavalry"
+    }
+   ]
+  },
+  {
+   "name": "bones",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:bone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:enchanted_count_increase",
+       "count": 0,
+       "limit": 4,
+       "enchantment": "minecraft:looting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "saddle",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:saddle"
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 16
+    }
+   ]
+  }
+ ]
+}

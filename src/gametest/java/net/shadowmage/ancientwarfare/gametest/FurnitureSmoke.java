@@ -67,7 +67,7 @@ final class FurnitureSmoke {
 					for (String name : List.of("table", "chair", "bench", "stool", "scissor_seat", "tribal_stool", "tribal_chair", "wooden_throne", "golden_throne", "golden_idol", "fire_pit", "brazier_flame",
 							"brazier_ember", "altar_lectern", "altar_sun", "altar_candle", "altar_long_cloth", "altar_short_cloth", "drafting_station", "gravestone", "loot_basket", "urn", "advanced_loot_chest",
 							"coin_stack_gold", "orc_totem_2_lit", "goblin_totem_1", "wooden_post", "iron_cage", "gibbet", "stake", "stretching_rack", "totem_part", "decorative_flag", "protection_flag", "advanced_spawner")) {
-						BlockState state = BuiltInRegistries.BLOCK.get(new ResourceLocation("ancientwarfarestructure", name)).defaultBlockState();
+						BlockState state = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("ancientwarfarestructure", name)).defaultBlockState();
 						state = state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? state.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH) : state;
 						state = state.hasProperty(BlockStateProperties.LIT) ? state.setValue(BlockStateProperties.LIT, true) : state;
 						BlockPos pos = at(i % 12 * 2, 12 - i / 12 * 5);
@@ -76,7 +76,7 @@ final class FurnitureSmoke {
 						tag.putString("name", i % 2 == 0 ? "empire" : "norska");
 						tag.putInt("color", 0xAA2222);
 						if (level.getBlockEntity(pos) != null && (state.getBlock() instanceof FlagBlock || name.startsWith("altar"))) {
-							level.getBlockEntity(pos).load(tag);
+							level.getBlockEntity(pos).loadWithComponents(tag, level.registryAccess());
 							level.sendBlockUpdated(pos, state, state, 3);
 						}
 						i++;

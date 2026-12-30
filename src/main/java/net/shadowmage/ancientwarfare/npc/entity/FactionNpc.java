@@ -1,5 +1,11 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +31,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -46,13 +51,12 @@ import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.network.NetworkHooks;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
@@ -113,9 +117,9 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		entityData.define(FACTION, "");
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		super.defineSynchedData(data);
+		data.define(FACTION, "");
 	}
 
 	/** Called from here, because vanilla asks before the role is known. */
@@ -199,14 +203,14 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 
 	@Nullable
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData group, @Nullable CompoundTag tag) {
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData group) {
 		if (faction().isEmpty()) {
 			List<String> known = List.copyOf(Factions.all().keySet());
 			if (!known.isEmpty()) { // from a spawn egg or command without a faction
 				join(known.contains("empire") ? "empire" : known.get(0));
 			}
 		}
-		return super.finalizeSpawn(level, difficulty, reason, group, tag);
+		return super.finalizeSpawn(level, difficulty, reason, group);
 	}
 
 	@Override
@@ -301,7 +305,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		if (source.getEntity() instanceof FactionNpc npc && npc.faction().equals(faction())) {
 			return false; // stray arrows and potions of comrades
 		}
-		boolean hurt = super.hurt(source, amount);
+		boolean hurt = super.hurt(source, amount + smite(source));
 		UUID player = culprit(source);
 		if (hurt && player != null && !level().isClientSide) {
 			alarm(player, level().getGameTime() + AWNpcConfig.REVENGE_SECONDS.get());
@@ -341,7 +345,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			return false;
 		}
 		customer = player;
-		NetworkHooks.openScreen(player, new SimpleMenuProvider((id, inventory, p) -> new TradeMenu(id, inventory, this), getDisplayName()), buf -> {
+		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new TradeMenu(id, inventory, this), getDisplayName()), buf -> {
 			buf.writeVarInt(getId());
 			buf.writeBoolean(TradeMenu.mayEdit(player));
 		});
@@ -363,7 +367,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		if (tradeList != null) {
 			TradeLists.TradeList list = TradeLists.all().get(tradeList);
 			if (list != null) {
-				setOffers(list.create());
+				setOffers(list.create(registryAccess()));
 			} else if (tickCount % 1200 == 1) {
 				AncientWarfareCore.LOG.warn("A trader at {} waits for the trade list {}, which no datapack has", blockPosition().toShortString(), tradeList);
 			}
@@ -414,7 +418,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		double y = target.getEyeY() - 1.1D - getY();
 		double z = target.getZ() + target.getDeltaMovement().z - getZ();
 		double flat = Math.sqrt(x * x + z * z);
-		Potion potion = Potions.HARMING;
+		Holder<Potion> potion = Potions.HARMING;
 		if (flat >= 8.0D && !target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
 			potion = Potions.SLOWNESS;
 		} else if (target.getHealth() >= 8.0F && !target.hasEffect(MobEffects.POISON)) {
@@ -426,7 +430,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			potion = Potions.HEALING;
 		}
 		ThrownPotion thrown = new ThrownPotion(level(), this);
-		thrown.setItem(PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), potion));
+		thrown.setItem(PotionContents.createItemStack(Items.SPLASH_POTION, potion));
 		thrown.setXRot(thrown.getXRot() + 20.0F);
 		thrown.shoot(x, y + flat * 0.2D, z, 0.75F, 8.0F);
 		playSound(SoundEvents.WITCH_THROW, 1.0F, 0.8F + random.nextFloat() * 0.4F);
@@ -436,7 +440,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 	/** Bad potions thrown by a comrade splash over friends without effect. */
 	@Override
 	public boolean addEffect(MobEffectInstance effect, @Nullable Entity from) {
-		return !(from instanceof FactionNpc npc && npc.faction().equals(faction()) && !effect.getEffect().isBeneficial()) && super.addEffect(effect, from);
+		return !(from instanceof FactionNpc npc && npc.faction().equals(faction()) && !effect.getEffect().value().isBeneficial()) && super.addEffect(effect, from);
 	}
 
 	// ---- life
@@ -447,9 +451,9 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			if (traits().burnsInSun() && isSunBurnTick()) {
 				ItemStack helmet = getItemBySlot(EquipmentSlot.HEAD);
 				if (helmet.isEmpty()) {
-					setSecondsOnFire(8);
+					igniteForSeconds(8);
 				} else if (helmet.isDamageableItem()) {
-					helmet.hurtAndBreak(random.nextInt(2) + 1, this, m -> m.broadcastBreakEvent(EquipmentSlot.HEAD));
+					helmet.hurtAndBreak(random.nextInt(2) + 1, this, EquipmentSlot.HEAD);
 				}
 			}
 			if (role.mounted() && !mountGiven) {
@@ -476,7 +480,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		}
 		steed.moveTo(getX(), getY(), getZ(), getYRot(), 0.0F);
 		if (steed instanceof Mob mob) {
-			mob.finalizeSpawn((ServerLevel) level(), level().getCurrentDifficultyAt(blockPosition()), MobSpawnType.JOCKEY, null, null);
+			mob.finalizeSpawn((ServerLevel) level(), level().getCurrentDifficultyAt(blockPosition()), MobSpawnType.JOCKEY, null);
 			mob.setPersistenceRequired();
 			mob.setBaby(false);
 		}
@@ -517,8 +521,8 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 	}
 
 	@Override
-	public void onAddedToWorld() {
-		super.onAddedToWorld();
+	public void onAddedToLevel() {
+		super.onAddedToLevel();
 		if (level().isClientSide) {
 			return;
 		}
@@ -554,15 +558,37 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		return super.fireImmune() || faction().equals("demon") && AWNpcConfig.FIREPROOF_DEMONS.get();
 	}
 
-	@Override
-	public MobType getMobType() {
-		return !level().isClientSide && traits().undead() ? MobType.UNDEAD : MobType.UNDEFINED;
+	/** By faction, which the lists of undead creatures in datapacks cannot know. */
+	private boolean undead() {
+		return !level().isClientSide && traits().undead();
 	}
 
 	@Override
-	protected ResourceLocation getDefaultLootTable() {
+	public boolean isInvertedHealAndHarm() {
+		return undead() || super.isInvertedHealAndHarm();
+	}
+
+	@Override
+	public boolean canBeAffected(MobEffectInstance effect) {
+		return !(undead() && (effect.is(MobEffects.REGENERATION) || effect.is(MobEffects.POISON))) && super.canBeAffected(effect);
+	}
+
+	@Override
+	protected int decreaseAirSupply(int air) {
+		return undead() ? air : super.decreaseAirSupply(air);
+	}
+
+	/** Smite looks at the kind of creature too, so its share is added here. */
+	private float smite(DamageSource source) {
+		ItemStack weapon = source.getWeaponItem();
+		return !undead() || !source.isDirect() || weapon == null || getType().is(EntityTypeTags.SENSITIVE_TO_SMITE) ? 0.0F
+				: 2.5F * weapon.getEnchantmentLevel(registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SMITE));
+	}
+
+	@Override
+	protected ResourceKey<LootTable> getDefaultLootTable() {
 		ResourceLocation table = traits().lootTable();
-		return table == null || table.getPath().equals("empty") ? BuiltInLootTables.EMPTY : table;
+		return table == null || table.getPath().equals("empty") ? BuiltInLootTables.EMPTY : ResourceKey.create(Registries.LOOT_TABLE, table);
 	}
 
 	@Override
@@ -580,7 +606,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 			if (tradeList != null) {
 				tag.putString("trades", tradeList.toString());
 			} else {
-				tag.put("tradeList", offers.save());
+				tag.put("tradeList", offers.save(registryAccess()));
 			}
 		}
 		tag.putString("factionName", faction());
@@ -631,14 +657,14 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		}
 		CompoundTag skin = tag.getCompound("skinSettings");
 		setSkin(skin);
-		home = tag.contains("home") ? NbtUtils.readBlockPos(tag.getCompound("home")) : null;
+		home = tag.contains("home") ? NbtUtils.readBlockPos(tag, "home").orElse(null) : null;
 		for (String key : KEPT) {
 			if (tag.contains(key)) {
 				kept.put(key, tag.get(key).copy());
 			}
 		}
 		if (role == NpcRole.TRADER) {
-			offers = Offers.read(tag.getCompound("tradeList"));
+			offers = Offers.read(tag.getCompound("tradeList"), registryAccess());
 			nothingToSell = tag.contains("tradeList");
 			tradeList = tag.contains("trades") ? ResourceLocation.tryParse(tag.getString("trades")) : null;
 		}

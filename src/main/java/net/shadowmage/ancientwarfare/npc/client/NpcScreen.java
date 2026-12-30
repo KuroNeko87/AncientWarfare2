@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -39,7 +40,7 @@ public class NpcScreen extends StationScreen<NpcMenu> {
 	}
 
 	private void ask(NpcMenu.Request what, String text) {
-		AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.NpcRequest(menu.containerId, what, text));
+		PacketDistributor.sendToServer(new AWNpcNetwork.NpcRequest(menu.containerId, what, text));
 	}
 
 	/** @param otherwise shown while the state is on */
@@ -105,7 +106,6 @@ public class NpcScreen extends StationScreen<NpcMenu> {
 	@Override
 	protected void containerTick() {
 		if (name != null) {
-			name.tick();
 			if (!name.isFocused()) {
 				sendName();
 			}
@@ -139,7 +139,7 @@ public class NpcScreen extends StationScreen<NpcMenu> {
 		inset(graphics, leftPos + 30, topPos + 17, 44, 72, 0xFF1A1A1A);
 		if (menu.npc != null) {
 			int size = (int) (32.0F * 1.8F / Math.max(1.0F, menu.npc.height()));
-			InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 52, topPos + 85, size, leftPos + 52 - mouseX, topPos + 35 - mouseY, menu.npc);
+			InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 31, topPos + 18, leftPos + 73, topPos + 88, size, 0.0625F, mouseX, mouseY, menu.npc);
 		}
 		if (menu.npc instanceof HiredNpc && menu.needsFood()) {
 			int full = Math.max(1, menu.appetite());

@@ -133,8 +133,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         }
       ],
       "stock": 2,
@@ -143,12 +142,10 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_hoe"
         },
         {
-          "item": "minecraft:stone_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_hoe"
         }
       ],
       "goods": [

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.command;
 
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -186,7 +187,7 @@ public final class StructureCommand {
 		ServerPlayer player = c.getSource().getPlayerOrException();
 		BuildingDefinition building = building(c);
 		ItemStack stack = new ItemStack(net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries.STRUCTURE_BUILDER.get());
-		stack.getOrCreateTag().putString("building", building.id().toString());
+		stack.set(AWStructureComponents.BUILDING, building.id());
 		net.shadowmage.ancientwarfare.structure.item.StructureBuilderItem.save(stack, player.level(),
 				BuildingPlacer.Spot.facing(building, BlockPosArgument.getLoadedBlockPos(c, "pos"), player.getDirection(), Mirror.NONE));
 		AWStructureNetwork.preview(player, stack);

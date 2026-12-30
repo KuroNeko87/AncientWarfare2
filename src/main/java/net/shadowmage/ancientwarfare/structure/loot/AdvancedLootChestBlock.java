@@ -38,7 +38,7 @@ public class AdvancedLootChestBlock extends ChestBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (level.getBlockEntity(pos) instanceof AdvancedLootChestBlockEntity chest && !chest.inspect(player) && player instanceof ServerPlayer server
 				&& !isChestBlockedAt(level, pos)) {
 			chest.open(server);

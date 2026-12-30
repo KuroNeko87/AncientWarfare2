@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.construction;
 
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.HolderLookup;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -24,15 +28,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.BlockSnapshot;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
@@ -120,7 +124,7 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 		ItemStack stack = new ItemStack(AWStructureRegistries.CONSTRUCTION_PLAN.get());
 		String id = plan == null ? planTag.getString("building") : plan.building.id().toString();
 		if (!id.isEmpty()) {
-			stack.getOrCreateTag().putString("building", id);
+			stack.set(AWStructureComponents.BUILDING, ResourceLocation.parse(id));
 		}
 		return stack;
 	}
@@ -184,8 +188,8 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 				}
 				BuildPlan.set(level, new BuildPlan.Cell(cell.pos(), cell.state(), harmless(cell.state(), cell.nbt())));
 				// Asked with the block in place, as for a player, because that is what protection mods expect.
-				if (ForgeEventFactory.onBlockPlace(worker, before, Direction.UP)) {
-					before.restore(true, false);
+				if (EventHooks.onBlockPlace(worker, before, Direction.UP)) {
+					before.restore();
 					stop(Status.PROTECTED, Component.literal(cell.pos().toShortString()), WAIT * 5);
 					return;
 				}
@@ -221,13 +225,13 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 			return true;
 		}
 		BlockEntity be = level.getBlockEntity(pos);
-		boolean storage = be instanceof Container || be != null && be.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent();
+		boolean storage = be instanceof Container || level.getCapability(Capabilities.ItemHandler.BLOCK, pos, there, be, null) != null;
 		if (storage || there.getDestroySpeed(level, pos) < 0 || !there.canBeReplaced() && !AWStructureConfig.SITE_CLEARS.get()) {
 			stop(Status.BLOCKED, Component.empty().append(there.getBlock().getName()).append(" " + pos.toShortString()), WAIT);
 			return false;
 		}
 		BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, there, worker);
-		if (MinecraftForge.EVENT_BUS.post(event)) {
+		if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
 			stop(Status.PROTECTED, Component.literal(pos.toShortString()), WAIT * 5);
 			return false;
 		}
@@ -253,9 +257,9 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 		List<IItemHandler> out = new ArrayList<>();
 		for (Direction side : Direction.values()) {
 			BlockPos at = worldPosition.relative(side);
-			BlockEntity be = level.isLoaded(at) ? level.getBlockEntity(at) : null;
-			if (be != null) {
-				be.getCapability(ForgeCapabilities.ITEM_HANDLER, side.getOpposite()).ifPresent(out::add);
+			IItemHandler store = level.isLoaded(at) ? level.getCapability(Capabilities.ItemHandler.BLOCK, at, side.getOpposite()) : null;
+			if (store != null) {
+				out.add(store);
 			}
 		}
 		return out;
@@ -283,7 +287,8 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 
 	/** A shulker box with things in it, or a named keepsake, is not building material. */
 	private static boolean usable(ItemStack stack) {
-		return !stack.hasTag() || !stack.getTag().contains("BlockEntityTag") || stack.getItem() instanceof net.minecraft.world.item.BannerItem;
+		return stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty() && !stack.has(DataComponents.CONTAINER_LOOT)
+				&& !stack.has(DataComponents.BLOCK_ENTITY_DATA) && !stack.has(DataComponents.BEES);
 	}
 
 	/** Keeps what a block looks like, never what is in it: materials must not turn into treasure. */
@@ -358,7 +363,7 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 	}
 
 	private static Component name(String block) {
-		return BuiltInRegistries.BLOCK.get(new ResourceLocation(block)).getName();
+		return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(block)).getName();
 	}
 
 	/** Moves the building away from the site until the site and the chests around it are outside. */
@@ -373,21 +378,24 @@ public class ConstructionSiteBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.put("plan", plan == null ? planTag : plan.save());
-		tag.put("owner", NbtUtils.writeGameProfile(new CompoundTag(), owner));
+		CompoundTag who = new CompoundTag();
+		who.putUUID("id", owner.getId());
+		who.putString("name", owner.getName());
+		tag.put("owner", who);
 		tag.putBoolean("paused", paused);
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		planTag = tag.getCompound("plan");
 		plan = null;
-		if (tag.contains("owner", Tag.TAG_COMPOUND)) {
-			GameProfile read = NbtUtils.readGameProfile(tag.getCompound("owner"));
-			owner = read == null ? owner : read;
+		CompoundTag who = tag.getCompound("owner");
+		if (who.hasUUID("id")) {
+			owner = new GameProfile(who.getUUID("id"), who.getString("name"));
 		}
 		paused = tag.getBoolean("paused");
 	}

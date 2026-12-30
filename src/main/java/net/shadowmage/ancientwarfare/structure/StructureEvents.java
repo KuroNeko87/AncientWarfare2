@@ -1,17 +1,19 @@
 package net.shadowmage.ancientwarfare.structure;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.LootTableReference;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.LootTableLoadEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
@@ -24,7 +26,7 @@ import net.shadowmage.ancientwarfare.structure.loot.LootPlans;
 
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
+@EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
 public final class StructureEvents {
 	private static final Map<String, String> ADDED_LOOT = Map.of("chests/abandoned_mineshaft", "abandoned_mineshaft", "chests/desert_pyramid", "desert_pyramid", "chests/igloo_chest", "igloo_chest",
 			"chests/jungle_temple", "jungle_temple", "chests/simple_dungeon", "simple_dungeon", "chests/stronghold_corridor", "stronghold_corridor",
@@ -41,13 +43,13 @@ public final class StructureEvents {
 
 	/**
 	 * Some dungeon chests of the game also hold Ancient Warfare items, as before. What is added stands in
-	 * data/ancientwarfare/loot_tables/chests/inject, where a datapack can empty or change it.
+	 * data/ancientwarfare/loot_table/chests/inject, where a datapack can empty or change it.
 	 */
 	@SubscribeEvent
 	public static void addToVanillaLoot(LootTableLoadEvent event) {
 		if (event.getName().getNamespace().equals("minecraft") && ADDED_LOOT.containsKey(event.getName().getPath())) {
-			event.getTable().addPool(LootPool.lootPool().name("ancientwarfare").add(LootTableReference.lootTableReference(
-					new ResourceLocation("ancientwarfare", "chests/inject/" + ADDED_LOOT.get(event.getName().getPath())))).build());
+			event.getTable().addPool(LootPool.lootPool().name("ancientwarfare").add(NestedLootTable.lootTableReference(
+					ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("ancientwarfare", "chests/inject/" + ADDED_LOOT.get(event.getName().getPath()))))).build());
 		}
 	}
 
@@ -79,8 +81,8 @@ public final class StructureEvents {
 	}
 
 	@SubscribeEvent
-	public static void levelTick(TickEvent.LevelTickEvent event) {
-		if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level) {
+	public static void levelTick(LevelTickEvent.Post event) {
+		if (event.getLevel() instanceof ServerLevel level) {
 			SpawnerScheduler.tick(level);
 			BuildJobs.of(level).tick(level);
 			if (level.getGameTime() % 10 == 0) {

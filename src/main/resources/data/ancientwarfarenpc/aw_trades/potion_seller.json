@@ -6,13 +6,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:night_vision\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:night_vision"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -23,13 +29,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 15,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:invisibility\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:invisibility"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -40,13 +52,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:leaping\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:leaping"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -57,13 +75,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:fire_resistance\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:fire_resistance"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -74,13 +98,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:swiftness\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:swiftness"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -91,13 +121,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:water_breathing\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:water_breathing"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -108,13 +144,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 6,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:healing\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:healing"
+            }
+          }
         }
       ],
       "stock": 10,
@@ -125,13 +167,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:regeneration\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:regeneration"
+            }
+          }
         }
       ],
       "stock": 10,

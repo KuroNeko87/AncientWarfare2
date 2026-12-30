@@ -19,13 +19,13 @@
     },
     {
       "ingredient": {
-        "tag": "forge:ingots/iron"
+        "tag": "c:ingots/iron"
       },
       "count": 5
     },
     {
       "ingredient": {
-        "tag": "forge:netherrack"
+        "tag": "c:netherracks"
       },
       "count": 12
     }

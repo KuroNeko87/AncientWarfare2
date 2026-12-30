@@ -34,7 +34,7 @@ class StatueScreen extends SettingsScreen {
 	}
 
 	@Override
-	public void renderBackground(GuiGraphics graphics) {
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
 		graphics.fill(0, 0, formWidth() + 18, height, 0xA0000000);
 	}
 

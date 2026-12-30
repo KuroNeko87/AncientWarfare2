@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -145,12 +146,12 @@ public class ResearchStationScreen extends StationScreen<ResearchStationMenu> {
 		if (row < 0 || row + scroll >= goals.size()) {
 			return false;
 		}
-		AWNetwork.CHANNEL.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, goals.get(row + scroll), add));
+		PacketDistributor.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, goals.get(row + scroll), add));
 		return true;
 	}
 
 	@Override
-	public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+	public boolean mouseScrolled(double mouseX, double mouseY, double sideways, double delta) {
 		if (row(LEARN_X, mouseX, mouseY) >= 0) {
 			learnScroll -= (int) Math.signum(delta);
 			return true;
@@ -159,6 +160,6 @@ public class ResearchStationScreen extends StationScreen<ResearchStationMenu> {
 			queueScroll -= (int) Math.signum(delta);
 			return true;
 		}
-		return super.mouseScrolled(mouseX, mouseY, delta);
+		return super.mouseScrolled(mouseX, mouseY, sideways, delta);
 	}
 }

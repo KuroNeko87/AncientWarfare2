@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.block;
 
+import net.minecraft.world.level.block.BaseEntityBlock;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +20,8 @@ import javax.annotation.Nullable;
 public class ResearchStationBlock extends StationBlock {
 	public static final BooleanProperty HAS_BOOK = BlockStateProperties.HAS_BOOK;
 
+	private static final MapCodec<ResearchStationBlock> CODEC = simpleCodec(ResearchStationBlock::new);
+
 	public ResearchStationBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(defaultBlockState().setValue(HAS_BOOK, false));
@@ -28,6 +32,9 @@ public class ResearchStationBlock extends StationBlock {
 		super.createBlockStateDefinition(builder);
 		builder.add(HAS_BOOK);
 	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.faction;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -24,7 +25,7 @@ import java.util.Set;
  * @param startStanding what a new player starts with; below 0 means war
  */
 public record Faction(String name, int color, int startStanding, boolean standingCanChange, int killChange, int tradeChange, Set<String> enemies, TagKey<EntityType<?>> targets, Map<NpcRole, NpcTraits> people) {
-	private static final Set<String> KEYS = Set.of("conditions", "comment", "color", "standing", "enemies", "targets", "all", "types");
+	private static final Set<String> KEYS = Set.of(DataFiles.CONDITIONS, "comment", "color", "standing", "enemies", "targets", "all", "types");
 
 	static Faction of(String name, JsonObject defaults, JsonObject json) {
 		ReplacementRule.unknownKeys(json, KEYS, "faction");
@@ -56,6 +57,6 @@ public record Faction(String name, int color, int startStanding, boolean standin
 		}
 		String color = GsonHelper.getAsString(json, "color", "#ffffff").replace("#", "");
 		return new Faction(name, Integer.parseInt(color, 16), GsonHelper.getAsInt(standing, "start", 0), GsonHelper.getAsBoolean(standing, "can_change", true), GsonHelper.getAsInt(standing, "kill", 0),
-				GsonHelper.getAsInt(standing, "trade", 0), Set.copyOf(enemies), TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(targets.substring(1))), people);
+				GsonHelper.getAsInt(standing, "trade", 0), Set.copyOf(enemies), TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(targets.substring(1))), people);
 	}
 }

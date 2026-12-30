@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,8 +32,8 @@ public class ColoredBlockEntity extends SyncedBlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		color = tag.contains("color") ? tag.getInt("color") : 0xFFFFFF;
 		flame = tag.contains("flameColor") ? tag.getInt("flameColor") : -1;
 		smoke = tag.getBoolean("flameSmoke");
@@ -41,8 +43,8 @@ public class ColoredBlockEntity extends SyncedBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.putInt("color", color);
 		if (flame >= 0) {
 			tag.putInt("flameColor", flame);
@@ -50,5 +52,11 @@ public class ColoredBlockEntity extends SyncedBlockEntity {
 		if (smoke) {
 			tag.putBoolean("flameSmoke", true);
 		}
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		offerTo(components, "color", "flameColor", "flameSmoke");
 	}
 }

@@ -69,10 +69,10 @@ final class TradeSmoke {
 				trader = AncientWarfareNpc.PEOPLE.get(NpcRole.TRADER).get().create(p.serverLevel());
 				trader.moveTo(p.getX(), p.getY(), p.getZ() + 2.0D);
 				trader.join("empire");
-				trader.setOffers(TradeLists.all().get(new ResourceLocation("ancientwarfarenpc:nautical_ned")).create());
-				trader.offers().list().addAll(0, Offers.read(EncounterGameTests.snbt("{tradeList:[{maxAvailable:3,currentAvailable:3,refillFrequency:168000,inputItems:[{id:\"minecraft:wheat\",Count:3b,slot:0}],outputItems:[{id:\"minecraft:bread\",Count:1b,slot:0}]},"
-						+ "{maxAvailable:9,currentAvailable:0,refillFrequency:-1,inputItems:[{id:\"minecraft:wheat\",Count:3b,slot:0}],outputItems:[{id:\"minecraft:cake\",Count:1b,slot:0}]},{maxAvailable:9,currentAvailable:9,refillFrequency:0,inputItems:["
-						+ "{id:\"minecraft:diamond\",Count:3b,slot:0},{id:\"minecraft:emerald\",Count:3b,slot:1},{id:\"minecraft:stick\",Count:64b,slot:4},{id:\"minecraft:gold_ingot\",Count:3b,slot:8}],outputItems:[{id:\"minecraft:elytra\",Count:1b,slot:0}]}]}")).list());
+				trader.setOffers(TradeLists.all().get(ResourceLocation.parse("ancientwarfarenpc:nautical_ned")).create(p.registryAccess()));
+				trader.offers().list().addAll(0, Offers.read(EncounterGameTests.snbt("{tradeList:[{maxAvailable:3,currentAvailable:3,refillFrequency:168000,inputItems:[{id:\"minecraft:wheat\",count:3,slot:0}],outputItems:[{id:\"minecraft:bread\",count:1,slot:0}]},"
+						+ "{maxAvailable:9,currentAvailable:0,refillFrequency:-1,inputItems:[{id:\"minecraft:wheat\",count:3,slot:0}],outputItems:[{id:\"minecraft:cake\",count:1,slot:0}]},{maxAvailable:9,currentAvailable:9,refillFrequency:0,inputItems:["
+						+ "{id:\"minecraft:diamond\",count:3,slot:0},{id:\"minecraft:emerald\",count:3,slot:1},{id:\"minecraft:stick\",count:64,slot:4},{id:\"minecraft:gold_ingot\",count:3,slot:8}],outputItems:[{id:\"minecraft:elytra\",count:1,slot:0}]}]}"), p.registryAccess()).list());
 				p.serverLevel().addFreshEntity(trader);
 			});
 			case 30 -> openTrade(mc);
@@ -92,7 +92,7 @@ final class TradeSmoke {
 			case 75 -> {
 				ClientSmoke.check(mc.player.getInventory().countItem(Items.BREAD) == 3 && mc.player.getInventory().countItem(Items.WHEAT) == 11, "fast clicks stop at the stock");
 				ClientSmoke.shot(mc, "41_sold_out");
-				mc.screen.mouseScrolled(mc.screen.width / 2.0D, mc.screen.height / 2.0D, -4.0D);
+				mc.screen.mouseScrolled(mc.screen.width / 2.0D, mc.screen.height / 2.0D, 0, -4.0D);
 			}
 			case 85 -> {
 				ClientSmoke.shot(mc, "42_scrolled");
@@ -116,7 +116,7 @@ final class TradeSmoke {
 				int top = (mc.screen.height - 230) / 2;
 				mc.screen.mouseClicked(left + 15, top + 28, 0);
 				mc.screen.mouseClicked(left + 90, top + 28, 0);
-				mc.screen.mouseScrolled(left + 90, top + 28, 1.0D);
+				mc.screen.mouseScrolled(left + 90, top + 28, 0, 1.0D);
 				mc.player.containerMenu.setCarried(ItemStack.EMPTY);
 			}
 			case 125 -> {
@@ -125,7 +125,7 @@ final class TradeSmoke {
 			}
 			case 135 -> {
 				var offer = trader.offers().list().get(1);
-				ClientSmoke.check(offer.price().get(0).is(Items.APPLE) && offer.price().get(0).getCount() == 5 && offer.goods().get(0).getCount() == 6 && offer.most() == 12, "a new offer reaches the server: " + offer.save());
+				ClientSmoke.check(offer.price().get(0).is(Items.APPLE) && offer.price().get(0).getCount() == 5 && offer.goods().get(0).getCount() == 6 && offer.most() == 12, "a new offer reaches the server: " + offer.save(mc.level.registryAccess()));
 				press(mc, "edit");
 			}
 			case 140 -> {

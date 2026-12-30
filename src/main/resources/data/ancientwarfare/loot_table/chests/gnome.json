@@ -1,0 +1,296 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "weapons",
+   "rolls": {
+    "min": 0,
+    "max": 1
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:iron_shield"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:bow"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:iron_sword"
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "ancientwarfarenpc:iron_spear"
+    }
+   ]
+  },
+  {
+   "name": "ressources",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "bonus_rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:sugar",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:glowstone_dust",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:spider_eye",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:fermented_spider_eye",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:glistering_melon_slice",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "quality": 2,
+     "name": "minecraft:rabbit_foot"
+    }
+   ]
+  },
+  {
+   "name": "potions",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "bonus_rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:water"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:thick"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:awkward"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 2,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:mundane"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:experience_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 3,
+     "name": "minecraft:glass_bottle"
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "quality": 2,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"Gnome Juice\"}",
+        "minecraft:lore": [
+         "{\"text\": \"Suspicious\"}"
+        ],
+        "minecraft:potion_contents": {
+         "custom_color": 65459,
+         "custom_effects": [
+          {
+           "id": "minecraft:luck",
+           "duration": 4800,
+           "amplifier": 1
+          },
+          {
+           "id": "minecraft:unluck",
+           "duration": 600,
+           "amplifier": 0
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "food",
+   "rolls": {
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:red_mushroom",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:brown_mushroom",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 5,
+     "name": "minecraft:bread",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

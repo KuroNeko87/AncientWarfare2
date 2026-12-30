@@ -1,6 +1,6 @@
 package net.shadowmage.ancientwarfare.core.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.shadowmage.ancientwarfare.core.access.Integration;
 
 import java.util.EnumMap;
@@ -8,17 +8,17 @@ import java.util.Map;
 
 /** Per-world rules. Forge sends these to connected clients. Legacy keys are listed in docs/config-map.csv. */
 public final class AWCoreConfig {
-	public static final ForgeConfigSpec SPEC;
-	public static final ForgeConfigSpec.BooleanValue USE_RESEARCH_SYSTEM;
-	public static final ForgeConfigSpec.BooleanValue USE_RESEARCH_RESOURCES;
-	public static final ForgeConfigSpec.DoubleValue ENERGY_PER_WORK_UNIT;
-	public static final ForgeConfigSpec.DoubleValue ENERGY_PER_RESEARCH_UNIT;
-	public static final ForgeConfigSpec.DoubleValue RESEARCH_PER_TICK;
+	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.BooleanValue USE_RESEARCH_SYSTEM;
+	public static final ModConfigSpec.BooleanValue USE_RESEARCH_RESOURCES;
+	public static final ModConfigSpec.DoubleValue ENERGY_PER_WORK_UNIT;
+	public static final ModConfigSpec.DoubleValue ENERGY_PER_RESEARCH_UNIT;
+	public static final ModConfigSpec.DoubleValue RESEARCH_PER_TICK;
 
-	public static final Map<Integration, ForgeConfigSpec.EnumValue<Integration.Mode>> INTEGRATIONS = new EnumMap<>(Integration.class);
+	public static final Map<Integration, ModConfigSpec.EnumValue<Integration.Mode>> INTEGRATIONS = new EnumMap<>(Integration.class);
 
 	static {
-		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("research");
 		USE_RESEARCH_SYSTEM = b.comment("If false, gated recipes need no research and also work in a normal crafting table.",
 				"Takes effect immediately. Default: true").define("use_research_system", true);

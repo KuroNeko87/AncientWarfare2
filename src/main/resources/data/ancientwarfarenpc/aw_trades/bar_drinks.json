@@ -6,7 +6,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -22,13 +24,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.75f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.75f}}}"
+          }
         }
       ],
       "stock": 30,
@@ -39,7 +45,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -55,13 +63,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.75f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.75f}}}"
+          }
         }
       ],
       "stock": 30,
@@ -72,13 +84,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"mead\",Tag:{Quality:0.75f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"mead\",Tag:{Quality:0.75f}}}"
+          }
         }
       ],
       "stock": 30,
@@ -89,13 +105,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.75f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.75f}}}"
+          }
         }
       ],
       "stock": 30,

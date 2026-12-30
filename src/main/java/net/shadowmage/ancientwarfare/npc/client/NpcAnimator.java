@@ -3,7 +3,7 @@ package net.shadowmage.ancientwarfare.npc.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.npc.combat.WeaponSwing;
 import net.shadowmage.ancientwarfare.npc.entity.Npc;

@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.marker;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -19,7 +22,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
@@ -33,7 +36,7 @@ import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 public class BuildingMarkerBlockEntity extends BlockEntity {
 	public static final int MAX_COUNT = 16;
-	private static final ResourceLocation TRADER = new ResourceLocation("ancientwarfarenpc", "faction.trader");
+	private static final ResourceLocation TRADER = ResourceLocation.fromNamespaceAndPath("ancientwarfarenpc", "faction.trader");
 	private String id = "";
 	private String faction = "";
 	private int count = 1;
@@ -112,13 +115,13 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 		}
 		if (kind == MarkerKind.LOOT) {
 			if (level.getBlockEntity(worldPosition.below()) instanceof RandomizableContainerBlockEntity container) {
-				container.setLootTable(r.status() == Status.KEPT ? wanted : r.id(), level.getSeed() ^ worldPosition.asLong());
+				container.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, r.status() == Status.KEPT ? wanted : r.id()), level.getSeed() ^ worldPosition.asLong());
 			} else {
 				AncientWarfareCore.LOG.warn("Loot marker at {} has no chest or barrel below it", worldPosition.toShortString());
 			}
 			return;
 		}
-		EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(r.id());
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(r.id());
 		for (int i = 0; type != null && i < count; i++) {
 			if (wanted.getNamespace().equals(TRADER.getNamespace()) && !faction.isEmpty()) { // one of our people, who have to know whose they are
 				CompoundTag data = new CompoundTag();
@@ -163,8 +166,8 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.putString("target", id);
 		tag.putString("faction", faction);
 		tag.putInt("count", count);
@@ -174,8 +177,8 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		id = tag.getString("target");
 		faction = tag.getString("faction");
 		count = Mth.clamp(tag.getInt("count"), 1, MAX_COUNT);
@@ -183,8 +186,8 @@ public class BuildingMarkerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
-		return saveWithoutMetadata();
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveWithoutMetadata(registries);
 	}
 
 	@Override

@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -27,12 +31,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 import net.shadowmage.ancientwarfare.core.replace.Replacements;
@@ -53,7 +57,7 @@ import java.util.UUID;
 import java.util.function.BiPredicate;
 
 /** Creates encounter creatures and follows them: despawning, death, boss bars. */
-@Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
+@EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
 public final class EncounterMobs {
 	/** On every creature from a spawner: {rank, faction, post?}. */
 	public static final String TAG = "aw_encounter";
@@ -116,7 +120,7 @@ public final class EncounterMobs {
 			member.join(entry.faction());
 		}
 		if (entity instanceof Mob mob) {
-			ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), single ? MobSpawnType.STRUCTURE : MobSpawnType.SPAWNER, null, null);
+			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), single ? MobSpawnType.STRUCTURE : MobSpawnType.SPAWNER, null);
 		}
 		if (same) {
 			apply(entity, entry.nbt());
@@ -163,7 +167,7 @@ public final class EncounterMobs {
 		if (entry.rank() == Rank.BOSS && entity instanceof Mob mob) {
 			mob.setPersistenceRequired();
 		} else if (single && !(entity instanceof Member)) { // faction NPCs never despawn
-			mark.put("post", spawner.asGuardPost());
+			mark.put("post", spawner.asGuardPost(level.registryAccess()));
 			mark.putBoolean("transparent", spawner.getBlockState().getValue(AdvancedSpawnerBlock.TRANSPARENT));
 		}
 		entity.getPersistentData().put(TAG, mark);
@@ -214,7 +218,7 @@ public final class EncounterMobs {
 			member.join(nbt.getString("factionName"));
 		}
 		if (entity instanceof Mob mob) {
-			ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null, null);
+			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null);
 		}
 		if (r.id().equals(id)) {
 			apply(entity, nbt);
@@ -269,8 +273,8 @@ public final class EncounterMobs {
 				continue;
 			}
 			ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(r.id()));
-			if (e.getValue().tag() != null && r.id().equals(e.getValue().item())) {
-				stack.setTag(e.getValue().tag().copy());
+			if (e.getValue().components() != null && r.id().equals(e.getValue().item())) {
+				ItemData.apply(stack, e.getValue().components(), living.registryAccess());
 			}
 			living.setItemSlot(e.getKey(), stack);
 			if (living instanceof Mob mob) {
@@ -281,7 +285,7 @@ public final class EncounterMobs {
 
 	private static void strengthen(LivingEntity living, Encounter encounter, Entry entry, int players) {
 		entry.attributes().forEach((id, value) -> {
-			Attribute attribute = BuiltInRegistries.ATTRIBUTE.get(id);
+			Holder<Attribute> attribute = BuiltInRegistries.ATTRIBUTE.getHolder(id).orElse(null);
 			AttributeInstance instance = attribute == null ? null : living.getAttribute(attribute);
 			if (instance != null) {
 				instance.setBaseValue(value);
@@ -293,12 +297,12 @@ public final class EncounterMobs {
 		double damage = (1.0D + more * encounter.scaling().damagePerPlayer()) * AWStructureConfig.damageFactor(difficulty);
 		scale(living, Attributes.MAX_HEALTH, health);
 		scale(living, Attributes.ATTACK_DAMAGE, damage);
-		if (health != 1.0D || entry.attributes().containsKey(new ResourceLocation("generic.max_health"))) {
+		if (health != 1.0D || entry.attributes().containsKey(ResourceLocation.parse("generic.max_health"))) {
 			living.setHealth(living.getMaxHealth());
 		}
 	}
 
-	private static void scale(LivingEntity living, Attribute attribute, double factor) {
+	private static void scale(LivingEntity living, Holder<Attribute> attribute, double factor) {
 		AttributeInstance instance = factor == 1.0D ? null : living.getAttribute(attribute);
 		if (instance != null) {
 			instance.setBaseValue(instance.getBaseValue() * factor);
@@ -315,7 +319,7 @@ public final class EncounterMobs {
 		}
 		if (reward.lootTable() != null) {
 			LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter()).create(LootContextParamSets.CHEST);
-			level.getServer().getLootData().getLootTable(reward.lootTable()).getRandomItems(params)
+			level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, reward.lootTable())).getRandomItems(params)
 					.forEach(s -> Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, s));
 		}
 	}
@@ -356,13 +360,13 @@ public final class EncounterMobs {
 				|| !(living instanceof Mob mob) || mob.getNoActionTime() < 600 || mob.requiresCustomPersistence() || mob.isPersistenceRequired()) {
 			return;
 		}
-		BlockPos pos = NbtUtils.readBlockPos(mark.getCompound("spawner"));
+		BlockPos pos = NbtUtils.readBlockPos(mark, "spawner").orElse(living.blockPosition());
 		level.getServer().execute(() -> {
 			if (level.isLoaded(pos) && level.getBlockState(pos).canBeReplaced()) {
 				BlockState state = AWStructureRegistries.ADVANCED_SPAWNER.get().defaultBlockState().setValue(AdvancedSpawnerBlock.TRANSPARENT, mark.getBoolean("transparent"));
 				level.setBlock(pos, state, Block.UPDATE_ALL);
 				if (level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner) {
-					spawner.load(mark.getCompound("post"));
+					spawner.loadCustomOnly(mark.getCompound("post"), level.registryAccess());
 					spawner.setChanged();
 					SpawnerScheduler.add(level, spawner);
 				}

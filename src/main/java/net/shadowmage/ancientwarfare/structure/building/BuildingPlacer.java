@@ -254,7 +254,7 @@ public final class BuildingPlacer {
 	/** Guards that came out of the building's spawners go with the building. */
 	static void removeGuards(ServerLevel level, BoundingBox box) {
 		level.getEntities((Entity) null, AABB.of(box).inflate(32), e -> e.getPersistentData().contains(EncounterMobs.TAG)
-				&& box.isInside(net.minecraft.nbt.NbtUtils.readBlockPos(EncounterMobs.mark(e).getCompound("spawner")))).forEach(EncounterMobs::remove);
+				&& net.minecraft.nbt.NbtUtils.readBlockPos(EncounterMobs.mark(e), "spawner").filter(box::isInside).isPresent()).forEach(EncounterMobs::remove);
 	}
 
 	/** Puts everything back except where someone has built or stored something since. */

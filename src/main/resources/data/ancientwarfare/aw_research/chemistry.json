@@ -6,14 +6,14 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:dusts/redstone"
+        "tag": "c:dusts/redstone"
       },
       "count": 32
     },
     {
       "ingredient": [
         {
-          "tag": "forge:dyes/blue"
+          "tag": "c:dyes/blue"
         },
         {
           "item": "minecraft:lapis_lazuli"
@@ -23,13 +23,13 @@
     },
     {
       "ingredient": {
-        "tag": "forge:ingots/gold"
+        "tag": "c:ingots/gold"
       },
       "count": 2
     },
     {
       "ingredient": {
-        "tag": "forge:netherrack"
+        "tag": "c:netherracks"
       },
       "count": 8
     }

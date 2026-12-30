@@ -1,13 +1,14 @@
 package net.shadowmage.ancientwarfare.core.crafting;
 
-import com.google.gson.JsonObject;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 
 /** A shaped or shapeless recipe plus the research it needs. Has its own type, so vanilla crafting never sees it. */
-public class ResearchRecipe implements Recipe<CraftingContainer> {
+public class ResearchRecipe implements Recipe<CraftingInput> {
 	private final CraftingRecipe inner;
 	private final ResourceLocation research;
 	private final RecipeSerializer<?> serializer;
@@ -45,19 +46,19 @@ public class ResearchRecipe implements Recipe<CraftingContainer> {
 	}
 
 	@Override
-	public boolean matches(CraftingContainer container, Level level) {return inner.matches(container, level);}
+	public boolean matches(CraftingInput input, Level level) {return inner.matches(input, level);}
 
 	@Override
-	public ItemStack assemble(CraftingContainer container, RegistryAccess access) {return inner.assemble(container, access);}
+	public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {return inner.assemble(input, registries);}
 
 	@Override
 	public boolean canCraftInDimensions(int width, int height) {return inner.canCraftInDimensions(width, height);}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess access) {return inner.getResultItem(access);}
+	public ItemStack getResultItem(HolderLookup.Provider registries) {return inner.getResultItem(registries);}
 
 	@Override
-	public NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {return inner.getRemainingItems(container);}
+	public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {return inner.getRemainingItems(input);}
 
 	@Override
 	public NonNullList<Ingredient> getIngredients() {return inner.getIngredients();}
@@ -67,42 +68,27 @@ public class ResearchRecipe implements Recipe<CraftingContainer> {
 	public boolean isSpecial() {return true;}
 
 	@Override
-	public ResourceLocation getId() {return inner.getId();}
-
-	@Override
 	public RecipeSerializer<?> getSerializer() {return serializer;}
 
 	@Override
 	public RecipeType<?> getType() {return AWCoreRegistries.RESEARCH_CRAFTING.get();}
 
-	/** Reuses the vanilla JSON format and adds one "research" field. */
-	public static class Serializer implements RecipeSerializer<ResearchRecipe> {
-		private final RecipeSerializer<? extends CraftingRecipe> base;
+	/** Reuses the vanilla format and adds one "research" field. */
+	public static class Serializer<T extends CraftingRecipe> implements RecipeSerializer<ResearchRecipe> {
+		private final MapCodec<ResearchRecipe> codec;
+		private final StreamCodec<RegistryFriendlyByteBuf, ResearchRecipe> streamCodec;
 
-		public Serializer(RecipeSerializer<? extends CraftingRecipe> base) {
-			this.base = base;
+		@SuppressWarnings("unchecked") // a recipe of this serializer always wraps one of its base
+		public Serializer(RecipeSerializer<T> base) {
+			codec = RecordCodecBuilder.mapCodec(i -> i.group(base.codec().forGetter(r -> (T) r.inner), ResourceLocation.CODEC.fieldOf("research").forGetter(ResearchRecipe::research))
+					.apply(i, (inner, research) -> new ResearchRecipe(inner, research, this)));
+			streamCodec = StreamCodec.composite(ResourceLocation.STREAM_CODEC, ResearchRecipe::research, base.streamCodec(), r -> (T) r.inner, (research, inner) -> new ResearchRecipe(inner, research, this));
 		}
 
 		@Override
-		public ResearchRecipe fromJson(ResourceLocation id, JsonObject json) {
-			return new ResearchRecipe(base.fromJson(id, json), new ResourceLocation(GsonHelper.getAsString(json, "research")), this);
-		}
+		public MapCodec<ResearchRecipe> codec() {return codec;}
 
 		@Override
-		public ResearchRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-			ResourceLocation research = buf.readResourceLocation();
-			return new ResearchRecipe(base.fromNetwork(id, buf), research, this);
-		}
-
-		@Override
-		public void toNetwork(FriendlyByteBuf buf, ResearchRecipe recipe) {
-			buf.writeResourceLocation(recipe.research);
-			writeInner(base, buf, recipe.inner);
-		}
-
-		@SuppressWarnings("unchecked")
-		private static <T extends CraftingRecipe> void writeInner(RecipeSerializer<T> base, FriendlyByteBuf buf, CraftingRecipe inner) {
-			base.toNetwork(buf, (T) inner);
-		}
+		public StreamCodec<RegistryFriendlyByteBuf, ResearchRecipe> streamCodec() {return streamCodec;}
 	}
 }

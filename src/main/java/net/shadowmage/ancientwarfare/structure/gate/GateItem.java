@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.gate;
 
+import net.minecraft.core.GlobalPos;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -16,8 +18,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraftforge.common.util.BlockSnapshot;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.EventHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -42,12 +44,10 @@ public class GateItem extends Item {
 			return forget(player, stack);
 		}
 		BlockPos at = level.getBlockState(context.getClickedPos()).canBeReplaced() ? context.getClickedPos() : context.getClickedPos().relative(context.getClickedFace());
-		CompoundTag tag = stack.getOrCreateTag();
-		String dimension = level.dimension().location().toString();
-		BlockPos first = tag.contains("corner") && tag.getString("dimension").equals(dimension) ? NbtUtils.readBlockPos(tag.getCompound("corner")) : null;
+		GlobalPos corner = stack.get(AWStructureComponents.CORNER);
+		BlockPos first = corner != null && corner.dimension() == level.dimension() ? corner.pos() : null;
 		if (first == null) {
-			tag.put("corner", NbtUtils.writeBlockPos(at));
-			tag.putString("dimension", dimension);
+			stack.set(AWStructureComponents.CORNER, GlobalPos.of(level.dimension(), at.immutable()));
 			say(player, "first");
 			return InteractionResult.CONSUME;
 		}
@@ -59,7 +59,7 @@ public class GateItem extends Item {
 		// Asked for every block, as if the player had placed them, so that claims hold.
 		BoundingBox box = BoundingBox.fromCorners(first, at);
 		for (BlockPos p : BlockPos.betweenClosed(first, at)) {
-			if (!player.mayUseItemAt(p, context.getClickedFace(), stack) || !level.mayInteract(player, p) || ForgeEventFactory.onBlockPlace(player, BlockSnapshot.create(level.dimension(), level, p.immutable()), context.getClickedFace())) {
+			if (!player.mayUseItemAt(p, context.getClickedFace(), stack) || !level.mayInteract(player, p) || EventHooks.onBlockPlace(player, BlockSnapshot.create(level.dimension(), level, p.immutable()), context.getClickedFace())) {
 				say(player, "protected");
 				return InteractionResult.FAIL;
 			}
@@ -71,8 +71,7 @@ public class GateItem extends Item {
 		GateEntity gate = GateEntity.create(level, type, first, at, player.getDirection());
 		gate.setOwner(player);
 		level.addFreshEntity(gate);
-		stack.removeTagKey("corner");
-		stack.removeTagKey("dimension");
+		stack.remove(AWStructureComponents.CORNER);
 		if (!player.isCreative()) {
 			stack.shrink(1);
 		}
@@ -89,8 +88,7 @@ public class GateItem extends Item {
 	}
 
 	private static InteractionResult forget(ServerPlayer player, ItemStack stack) {
-		stack.removeTagKey("corner");
-		stack.removeTagKey("dimension");
+		stack.remove(AWStructureComponents.CORNER);
 		say(player, "cleared");
 		return InteractionResult.CONSUME;
 	}
@@ -100,7 +98,7 @@ public class GateItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.gate").withStyle(ChatFormatting.GRAY));
 	}
 }

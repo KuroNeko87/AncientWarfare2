@@ -32,7 +32,7 @@ record Snapshot(BlockState state, @Nullable CompoundTag nbt) {
 	static Snapshot take(ServerLevel level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-		CompoundTag nbt = be == null ? null : be.saveWithFullMetadata();
+		CompoundTag nbt = be == null ? null : be.saveWithFullMetadata(level.registryAccess());
 		if (nbt != null) {
 			TICKING.forEach(nbt::remove);
 		}
@@ -65,7 +65,7 @@ record Snapshot(BlockState state, @Nullable CompoundTag nbt) {
 		}
 		BlockEntity be = nbt == null ? null : level.getBlockEntity(pos);
 		if (be != null) {
-			be.load(nbt);
+			be.loadWithComponents(nbt, level.registryAccess());
 			be.setChanged();
 		}
 	}

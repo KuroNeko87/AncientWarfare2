@@ -6,7 +6,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
@@ -22,7 +24,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
@@ -39,12 +43,16 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -61,7 +69,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
@@ -78,18 +88,21 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:sheep_spawn_egg",
-          "nbt": "{EntityTag:{id:\"minecraft:sheep\"}}"
+          "item": "minecraft:sheep_spawn_egg"
         }
       ],
       "stock": 6,
@@ -100,7 +113,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
@@ -116,12 +131,16 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 12,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
@@ -138,18 +157,21 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 12,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 6,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:donkey_spawn_egg",
-          "nbt": "{EntityTag:{id:\"minecraft:donkey\"}}"
+          "item": "minecraft:donkey_spawn_egg"
         }
       ],
       "stock": 2,
@@ -160,18 +182,21 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 14,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:mule_spawn_egg",
-          "nbt": "{EntityTag:{id:\"minecraft:mule\"}}"
+          "item": "minecraft:mule_spawn_egg"
         }
       ],
       "stock": 2,
@@ -182,13 +207,14 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 32,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:horse_spawn_egg",
-          "nbt": "{EntityTag:{id:\"minecraft:horse\"}}"
+          "item": "minecraft:horse_spawn_egg"
         }
       ],
       "stock": 1,
@@ -199,13 +225,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,
@@ -215,14 +245,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "stock": 100,
@@ -233,13 +267,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "stock": 100,
@@ -249,14 +287,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,

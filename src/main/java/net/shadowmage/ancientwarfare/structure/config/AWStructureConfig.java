@@ -1,7 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.config;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
 
@@ -11,49 +11,49 @@ import java.util.List;
 import java.util.Map;
 
 public final class AWStructureConfig {
-	public static final ForgeConfigSpec SPEC;
-	public static final ForgeConfigSpec.IntValue MAX_VOLUME;
-	public static final ForgeConfigSpec.IntValue PERMISSION_LEVEL;
-	public static final ForgeConfigSpec.IntValue BLOCKS_PER_TICK;
-	public static final ForgeConfigSpec.IntValue INSTANT_VOLUME;
-	public static final ForgeConfigSpec.IntValue LARGE_UNDO;
-	public static final ForgeConfigSpec.IntValue GATE_SIZE;
-	public static final ForgeConfigSpec.BooleanValue GATE_GUARDS;
-	public static final Map<GateType, ForgeConfigSpec.IntValue> GATE_HEALTH = new EnumMap<>(GateType.class);
-	public static final ForgeConfigSpec.IntValue SITE_INTERVAL;
-	public static final ForgeConfigSpec.BooleanValue SITE_FREE;
-	public static final ForgeConfigSpec.BooleanValue SITE_CLEARS;
-	public static final ForgeConfigSpec.IntValue SPAWNER_INTERVAL;
-	public static final ForgeConfigSpec.IntValue SPAWNER_CHECKS;
-	public static final ForgeConfigSpec.IntValue SPAWNER_SPAWNS;
-	public static final ForgeConfigSpec.IntValue LEGACY_REARM;
-	public static final ForgeConfigSpec.DoubleValue COUNT_PER_PLAYER;
-	public static final ForgeConfigSpec.DoubleValue HEALTH_PER_PLAYER;
-	private static final Map<String, ForgeConfigSpec.DoubleValue> HEALTH = new HashMap<>();
-	private static final Map<String, ForgeConfigSpec.DoubleValue> DAMAGE = new HashMap<>();
-	public static final ForgeConfigSpec.IntValue CONQUEST_THRESHOLD;
-	public static final ForgeConfigSpec.IntValue NORMAL_RESISTANCE;
-	public static final ForgeConfigSpec.IntValue ELITE_RESISTANCE;
-	public static final ForgeConfigSpec.IntValue BOSS_RESISTANCE;
-	public static final ForgeConfigSpec.IntValue SPAWNER_RESISTANCE;
-	public static final ForgeConfigSpec.IntValue HIGHLIGHT;
-	public static final ForgeConfigSpec.BooleanValue CHEST_PROTECTION;
-	public static final ForgeConfigSpec.BooleanValue ALLOW_STEALING;
-	public static final ForgeConfigSpec.BooleanValue BLOCK_PROTECTION;
-	public static final ForgeConfigSpec.DoubleValue BLOCK_PROTECTION_FACTOR;
-	public static final ForgeConfigSpec.EnumValue<PerPlayer> LOOT_PER_PLAYER;
-	public static final ForgeConfigSpec.BooleanValue LOOTR_HANDOVER;
-	public static final ForgeConfigSpec.BooleanValue LOOT_TRAPS;
+	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.IntValue MAX_VOLUME;
+	public static final ModConfigSpec.IntValue PERMISSION_LEVEL;
+	public static final ModConfigSpec.IntValue BLOCKS_PER_TICK;
+	public static final ModConfigSpec.IntValue INSTANT_VOLUME;
+	public static final ModConfigSpec.IntValue LARGE_UNDO;
+	public static final ModConfigSpec.IntValue GATE_SIZE;
+	public static final ModConfigSpec.BooleanValue GATE_GUARDS;
+	public static final Map<GateType, ModConfigSpec.IntValue> GATE_HEALTH = new EnumMap<>(GateType.class);
+	public static final ModConfigSpec.IntValue SITE_INTERVAL;
+	public static final ModConfigSpec.BooleanValue SITE_FREE;
+	public static final ModConfigSpec.BooleanValue SITE_CLEARS;
+	public static final ModConfigSpec.IntValue SPAWNER_INTERVAL;
+	public static final ModConfigSpec.IntValue SPAWNER_CHECKS;
+	public static final ModConfigSpec.IntValue SPAWNER_SPAWNS;
+	public static final ModConfigSpec.IntValue LEGACY_REARM;
+	public static final ModConfigSpec.DoubleValue COUNT_PER_PLAYER;
+	public static final ModConfigSpec.DoubleValue HEALTH_PER_PLAYER;
+	private static final Map<String, ModConfigSpec.DoubleValue> HEALTH = new HashMap<>();
+	private static final Map<String, ModConfigSpec.DoubleValue> DAMAGE = new HashMap<>();
+	public static final ModConfigSpec.IntValue CONQUEST_THRESHOLD;
+	public static final ModConfigSpec.IntValue NORMAL_RESISTANCE;
+	public static final ModConfigSpec.IntValue ELITE_RESISTANCE;
+	public static final ModConfigSpec.IntValue BOSS_RESISTANCE;
+	public static final ModConfigSpec.IntValue SPAWNER_RESISTANCE;
+	public static final ModConfigSpec.IntValue HIGHLIGHT;
+	public static final ModConfigSpec.BooleanValue CHEST_PROTECTION;
+	public static final ModConfigSpec.BooleanValue ALLOW_STEALING;
+	public static final ModConfigSpec.BooleanValue BLOCK_PROTECTION;
+	public static final ModConfigSpec.DoubleValue BLOCK_PROTECTION_FACTOR;
+	public static final ModConfigSpec.EnumValue<PerPlayer> LOOT_PER_PLAYER;
+	public static final ModConfigSpec.BooleanValue LOOTR_HANDOVER;
+	public static final ModConfigSpec.BooleanValue LOOT_TRAPS;
 
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SCANNER_SKIPPED;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_ENTITIES;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_LOOT;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> SCANNER_SKIPPED;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_ENTITIES;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_LOOT;
 
 	/** Whether each player finds their own loot in Ancient Warfare containers. */
 	public enum PerPlayer { AUTO, ALWAYS, NEVER }
 
 	static {
-		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("authoring");
 		MAX_VOLUME = b.comment("Largest building, in blocks including air, that can be recorded, previewed or placed at once.")
 				.defineInRange("max_volume", 4_000_000, 1, 64_000_000);
@@ -117,11 +117,11 @@ public final class AWStructureConfig {
 
 	private AWStructureConfig() {}
 
-	private static ForgeConfigSpec.ConfigValue<List<? extends String>> ids(ForgeConfigSpec.Builder b, String name) {
+	private static ModConfigSpec.ConfigValue<List<? extends String>> ids(ModConfigSpec.Builder b, String name) {
 		return b.defineListAllowEmpty(List.of(name), List::of, o -> o instanceof String);
 	}
 
-	public static boolean lists(ForgeConfigSpec.ConfigValue<List<? extends String>> setting, ResourceLocation id) {
+	public static boolean lists(ModConfigSpec.ConfigValue<List<? extends String>> setting, ResourceLocation id) {
 		for (String text : setting.get()) {
 			if (text.equals(id.toString()) || text.contains("*") && ReplacementRule.glob(text).matcher(id.toString()).matches()) {
 				return true;

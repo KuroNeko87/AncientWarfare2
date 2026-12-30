@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
+import net.minecraft.core.HolderLookup;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -16,8 +19,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule;
@@ -39,10 +41,10 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 	/** @param faction the only one that uses this list, or empty; @param offers in the form traders are saved in, with the items as written in the file */
 	public record TradeList(String title, String faction, CompoundTag offers) {
 		/** The offers with the items there are in this game. */
-		public Offers create() {
+		public Offers create(HolderLookup.Provider registries) {
 			CompoundTag tag = offers.copy();
 			Offers.resolve(tag, TradeLists::item, o -> {});
-			return Offers.read(tag);
+			return Offers.read(tag, registries);
 		}
 	}
 
@@ -80,7 +82,7 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 		Map<ResourceLocation, TradeList> loaded = new TreeMap<>();
 		files.forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "trade list"), "conditions", conditions)) {
+				if (DataFiles.active(json, "trade list", conditions)) {
 					loaded.put(id, fromJson(id, json.getAsJsonObject()));
 				}
 			}
@@ -92,7 +94,7 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 	}
 
 	private static TradeList fromJson(ResourceLocation id, JsonObject json) {
-		ReplacementRule.unknownKeys(json, Set.of("conditions", "comment", "title", "faction", "offers"), "trade list");
+		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "title", "faction", "offers"), "trade list");
 		ListTag list = new ListTag();
 		for (JsonElement e : GsonHelper.getAsJsonArray(json, "offers")) {
 			JsonObject o = GsonHelper.convertToJsonObject(e, "offer");
@@ -126,20 +128,15 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 			CompoundTag item = new CompoundTag();
 			item.putInt("slot", out.size());
 			JsonObject o = e.isJsonPrimitive() ? new JsonObject() : GsonHelper.convertToJsonObject(e, "item");
-			ReplacementRule.unknownKeys(o, Set.of("item", "count", "nbt"), "item");
-			item.putString("id", new ResourceLocation(e.isJsonPrimitive() ? e.getAsString() : GsonHelper.getAsString(o, "item")).toString());
+			ReplacementRule.unknownKeys(o, Set.of("item", "count", "components"), "item");
+			item.putString("id", ResourceLocation.parse(e.isJsonPrimitive() ? e.getAsString() : GsonHelper.getAsString(o, "item")).toString());
 			int count = GsonHelper.getAsInt(o, "count", 1);
 			if (count < 1 || count > 64) {
 				throw new JsonParseException("count must be from 1 to 64");
 			}
-			item.putByte("Count", (byte) count);
-			if (o.has("nbt")) {
-				try {
-					item.put("tag", TagParser.parseTag(GsonHelper.getAsString(o, "nbt")));
-				}
-				catch (CommandSyntaxException x) {
-					throw new JsonParseException("nbt: " + x.getMessage());
-				}
+			item.putInt("count", count);
+			if (o.has("components")) {
+				item.put("components", ItemData.components(o.get("components")));
 			}
 			out.add(item);
 		}
@@ -147,14 +144,14 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 	}
 
 	private static boolean item(CompoundTag tag) {
-		ResourceLocation id = new ResourceLocation(tag.getString("id"));
+		ResourceLocation id = ResourceLocation.parse(tag.getString("id"));
 		Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ReplacementContext.NONE);
 		if (r.empty()) {
 			return false;
 		}
 		if (!r.id().equals(id)) {
 			tag.putString("id", r.id().toString());
-			tag.remove("tag"); // settings of another item do not carry over
+			tag.remove("components"); // settings of another item do not carry over
 		}
 		return true;
 	}
@@ -186,11 +183,11 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 			CompoundTag item = (CompoundTag) t;
 			JsonObject o = new JsonObject();
 			o.addProperty("item", item.getString("id"));
-			if (item.getByte("Count") != 1) {
-				o.addProperty("count", item.getByte("Count"));
+			if (item.contains("count") && item.getInt("count") != 1) {
+				o.addProperty("count", item.getInt("count"));
 			}
-			if (!item.getCompound("tag").isEmpty()) {
-				o.addProperty("nbt", item.getCompound("tag").toString());
+			if (!item.getCompound("components").isEmpty()) {
+				o.add("components", ItemData.json(item.getCompound("components")));
 			}
 			out.add(o);
 		}
@@ -198,13 +195,13 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 	}
 
 	/** Writes a list into aw_exports as a datapack. It can be used at once; to have it after the next start the pack must be installed. */
-	static ResourceLocation export(String name, String faction, Offers offers) throws IOException {
-		ResourceLocation id = new ResourceLocation("trade_lists", (faction.isEmpty() ? "" : faction + "/") + name);
+	static ResourceLocation export(String name, String faction, Offers offers, HolderLookup.Provider registries) throws IOException {
+		ResourceLocation id = ResourceLocation.fromNamespaceAndPath("trade_lists", (faction.isEmpty() ? "" : faction + "/") + name);
 		Path pack = BuildingExporter.root().resolve(id.getNamespace());
 		PackWriter.meta(pack, "Trade lists");
-		PackWriter.text(pack.resolve("data").resolve(id.getNamespace()).resolve("aw_trades").resolve(id.getPath() + ".json"), json(name, faction, offers.save()));
+		PackWriter.text(pack.resolve("data").resolve(id.getNamespace()).resolve("aw_trades").resolve(id.getPath() + ".json"), json(name, faction, offers.save(registries)));
 		Map<ResourceLocation, TradeList> now = new TreeMap<>(all);
-		now.put(id, new TradeList(name, faction, offers.save()));
+		now.put(id, new TradeList(name, faction, offers.save(registries)));
 		all = now;
 		return id;
 	}

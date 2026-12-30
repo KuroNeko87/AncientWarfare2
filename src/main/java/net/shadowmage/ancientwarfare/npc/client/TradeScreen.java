@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.minecraft.core.HolderLookup;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -71,7 +73,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 		} else if (menu.editable) {
 			button("edit", 210, 3, 42, () -> {
 				if (menu.shown() != null) {
-					draft = Offers.read(menu.shown().save());
+					draft = Offers.read(menu.shown().save(registries()), registries());
 					page = 0;
 					changed = false;
 					rebuildWidgets();
@@ -203,7 +205,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 			if (all.get(i).usable()) {
 				if (overButton(y, mouseX, mouseY) && canTrade(all.get(i))) {
 					click();
-					AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.Trade(menu.containerId, i, hasShiftDown()));
+					PacketDistributor.sendToServer(new AWNpcNetwork.Trade(menu.containerId, i, hasShiftDown()));
 					return true;
 				}
 				y += height(all.get(i));
@@ -252,7 +254,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 		});
 		button("new", 138, 58, 26, () -> {
 			if (draft.list().size() < Offers.MOST) {
-				Offer fresh = Offer.read(new net.minecraft.nbt.CompoundTag());
+				Offer fresh = Offer.read(new net.minecraft.nbt.CompoundTag(), registries());
 				fresh.setMost(1);
 				fresh.setRestockTicks(6000);
 				draft.list().add(Math.min(draft.list().size(), page + 1), fresh);
@@ -296,14 +298,14 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 
 	private void flush() {
 		if (draft != null && changed) {
-			AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.SetOffers(menu.containerId, draft.save()));
+			PacketDistributor.sendToServer(new AWNpcNetwork.SetOffers(menu.containerId, draft.save(registries())));
 			changed = false;
 		}
 	}
 
 	private void save(boolean factionOnly) {
 		flush();
-		AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.SaveList(menu.containerId, list.getValue().trim().toLowerCase(Locale.ROOT).replace(' ', '_'), factionOnly));
+		PacketDistributor.sendToServer(new AWNpcNetwork.SaveList(menu.containerId, list.getValue().trim().toLowerCase(Locale.ROOT).replace(' ', '_'), factionOnly));
 	}
 
 	private List<String> found() {
@@ -413,7 +415,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 			int name = nameAt(mouseX, mouseY);
 			if (name >= 0) {
 				click();
-				AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.LoadList(menu.containerId, new ResourceLocation(found().get(name))));
+				PacketDistributor.sendToServer(new AWNpcNetwork.LoadList(menu.containerId, ResourceLocation.parse(found().get(name))));
 				draft = null; // the offers come back from the server; back to the list to see them
 				changed = false;
 				rebuildWidgets();
@@ -439,7 +441,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 	}
 
 	@Override
-	public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+	public boolean mouseScrolled(double mouseX, double mouseY, double sideways, double delta) {
 		if (draft == null) {
 			scroll = Mth.clamp(scroll - (int) (delta * 18), 0, furthest());
 			return true;
@@ -451,7 +453,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 			changed = true;
 			return true;
 		}
-		return super.mouseScrolled(mouseX, mouseY, delta);
+		return super.mouseScrolled(mouseX, mouseY, sideways, delta);
 	}
 
 	@Override
@@ -462,14 +464,8 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 		return super.keyPressed(key, scan, modifiers);
 	}
 
-	@Override
-	protected void containerTick() {
-		super.containerTick();
-		for (EditBox box : new ArrayList<>(java.util.Arrays.asList(stock, restock, list))) {
-			if (box != null) {
-				box.tick();
-			}
-		}
+	private HolderLookup.Provider registries() {
+		return minecraft.level.registryAccess();
 	}
 
 	@Override

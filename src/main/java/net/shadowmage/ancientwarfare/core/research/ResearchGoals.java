@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.research;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import net.minecraft.resources.ResourceLocation;
@@ -7,8 +8,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 
 import java.util.ArrayList;
@@ -48,7 +48,7 @@ public class ResearchGoals extends SimpleJsonResourceReloadListener {
 		Map<ResourceLocation, JsonElement> active = new TreeMap<>();
 		files.forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "research goal"), "conditions", conditions)) {
+				if (DataFiles.active(json, "research goal", conditions)) {
 					active.put(id, json);
 				}
 			}

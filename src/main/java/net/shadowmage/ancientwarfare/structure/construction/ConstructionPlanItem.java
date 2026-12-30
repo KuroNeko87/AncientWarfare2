@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.construction;
 
+import net.minecraft.core.GlobalPos;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,11 +65,9 @@ public class ConstructionPlanItem extends BlockItem {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.outside_world").withStyle(ChatFormatting.RED), true);
 				return InteractionResult.FAIL;
 			}
-			CompoundTag wanted = NbtUtils.writeBlockPos(at);
-			wanted.putString("look", look.getName());
-			wanted.putString("dimension", level.dimension().location().toString());
-			if (!wanted.equals(stack.getTagElement("at"))) {
-				stack.getOrCreateTag().put("at", wanted);
+			AWStructureComponents.Shown wanted = new AWStructureComponents.Shown(GlobalPos.of(level.dimension(), at.immutable()), look);
+			if (!wanted.equals(stack.get(AWStructureComponents.SHOWN))) {
+				stack.set(AWStructureComponents.SHOWN, wanted);
 				Survey survey = Survey.of(level, building, spot.entrance());
 				AWStructureNetwork.showPreview(player, building, spot);
 				List<Component> lines = new ArrayList<>(ConstructionSiteBlockEntity.describe(survey));
@@ -87,7 +87,7 @@ public class ConstructionPlanItem extends BlockItem {
 			InteractionResult result = super.place(context);
 			if (result.consumesAction() && level.getBlockEntity(at) instanceof ConstructionSiteBlockEntity site) {
 				site.begin(player, plan);
-				stack.removeTagKey("at");
+				stack.remove(AWStructureComponents.SHOWN);
 				AWStructureNetwork.clearPreview(player);
 			}
 			return result;
@@ -100,7 +100,7 @@ public class ConstructionPlanItem extends BlockItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		ResourceLocation id = StructureBuilderItem.selected(stack);
 		tooltip.add((id == null ? Component.translatable("tooltip.ancientwarfarestructure.plan.none") : Component.literal(id.toString())).withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.plan.use").withStyle(ChatFormatting.DARK_GRAY));

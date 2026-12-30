@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.item.BlockItem;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -30,6 +34,7 @@ import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 
 /** Invisible in most buildings. It has no drops, and gives its experience when broken. */
 public class AdvancedSpawnerBlock extends BaseEntityBlock {
+	private static final MapCodec<AdvancedSpawnerBlock> CODEC = simpleCodec(AdvancedSpawnerBlock::new);
 	public static final BooleanProperty TRANSPARENT = BooleanProperty.create("transparent");
 
 	public AdvancedSpawnerBlock(Properties properties) {
@@ -44,9 +49,12 @@ public class AdvancedSpawnerBlock extends BaseEntityBlock {
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		CompoundTag tag = context.getItemInHand().getTagElement("BlockEntityTag");
-		return defaultBlockState().setValue(TRANSPARENT, tag != null && tag.getCompound("spawnerSettings").getBoolean("transparent"));
+		CompoundTag tag = ItemData.blockEntity(context.getItemInHand());
+		return defaultBlockState().setValue(TRANSPARENT, tag.getCompound("spawnerSettings").getBoolean("transparent"));
 	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -61,7 +69,7 @@ public class AdvancedSpawnerBlock extends BaseEntityBlock {
 	/** Creatures about to be placed inside must not count the spawner as an obstacle; everyone in the world does. */
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return context instanceof EntityCollisionContext e && e.getEntity() != null && !e.getEntity().isAddedToWorld() ? Shapes.empty() : Shapes.block();
+		return context instanceof EntityCollisionContext e && e.getEntity() != null && !e.getEntity().isAddedToLevel() ? Shapes.empty() : Shapes.block();
 	}
 
 	@Override
@@ -82,16 +90,16 @@ public class AdvancedSpawnerBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
 		if (level instanceof ServerLevel server && !player.isCreative() && level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner
 				&& spawner.encounter() != null && spawner.encounter().reward().experience() > 0) {
 			ExperienceOrb.award(server, pos.getCenter(), spawner.encounter().reward().experience());
 		}
-		super.playerWillDestroy(level, pos, state, player);
+		return super.playerWillDestroy(level, pos, state, player);
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!player.canUseGameMasterBlocks() || AWStructureNetwork.holdsTool(player)) {
 			return InteractionResult.PASS;
 		}
@@ -102,10 +110,10 @@ public class AdvancedSpawnerBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		ItemStack stack = new ItemStack(this);
 		if (level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner) {
-			stack.addTagElement("BlockEntityTag", spawner.asGuardPost());
+			BlockItem.setBlockEntityData(stack, spawner.getType(), spawner.asGuardPost(level.registryAccess()));
 		}
 		return stack;
 	}

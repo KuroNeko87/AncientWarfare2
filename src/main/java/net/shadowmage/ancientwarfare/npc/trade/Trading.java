@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -28,16 +30,11 @@ public final class Trading {
 
 	/** The same item with the same settings. Wear does not matter, as in 1.12.2. */
 	public static boolean same(ItemStack a, ItemStack b) {
-		return a.is(b.getItem()) && Objects.equals(settings(a), settings(b));
+		return a.is(b.getItem()) && settings(a).equals(settings(b));
 	}
 
-	private static CompoundTag settings(ItemStack stack) {
-		CompoundTag tag = stack.getTag();
-		if (tag != null && stack.isDamageableItem() && tag.contains(ItemStack.TAG_DAMAGE)) {
-			tag = tag.copy();
-			tag.remove(ItemStack.TAG_DAMAGE);
-		}
-		return tag == null || tag.isEmpty() ? null : tag;
+	private static DataComponentPatch settings(ItemStack stack) {
+		return stack.isDamageableItem() ? stack.getComponentsPatch().forget(type -> type == DataComponents.DAMAGE) : stack.getComponentsPatch();
 	}
 
 	/** Backpack, hotbar and off hand. Not what the player wears: nobody means to sell the armor off his back. */

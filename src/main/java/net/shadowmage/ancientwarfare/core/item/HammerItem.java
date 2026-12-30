@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.shadowmage.ancientwarfare.core.init.AWComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +30,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class HammerItem extends WorkToolItem {
-	private static final String WORK_MODE = "workMode";
 	private static final TagKey<Block> CANNOT_ROTATE = TagKey.create(Registries.BLOCK, AncientWarfareCore.id("hammer_cannot_rotate"));
 
 	public HammerItem(Tier tier, Properties properties) {
@@ -37,7 +37,7 @@ public class HammerItem extends WorkToolItem {
 	}
 
 	public static boolean isWorkMode(ItemStack stack) {
-		return stack.hasTag() && stack.getTag().getBoolean(WORK_MODE);
+		return stack.getOrDefault(AWComponents.WORK_MODE, false);
 	}
 
 	@Override
@@ -47,7 +47,7 @@ public class HammerItem extends WorkToolItem {
 			return InteractionResultHolder.pass(stack);
 		}
 		if (!level.isClientSide) {
-			stack.getOrCreateTag().putBoolean(WORK_MODE, !isWorkMode(stack));
+			stack.set(AWComponents.WORK_MODE, !isWorkMode(stack));
 			player.displayClientMessage(modeText(stack), true);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -100,7 +100,7 @@ public class HammerItem extends WorkToolItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(modeText(stack).copy().withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("gui.ancientwarfare.hammer.toggle").withStyle(ChatFormatting.DARK_GRAY));
 	}

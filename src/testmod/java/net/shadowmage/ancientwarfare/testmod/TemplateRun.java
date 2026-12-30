@@ -71,7 +71,7 @@ final class TemplateRun {
 			}
 			BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(p) : null;
 			if (be != null) {
-				sum = sum * 31 + be.saveWithoutMetadata().hashCode();
+				sum = sum * 31 + be.saveWithoutMetadata(be.getLevel().registryAccess()).hashCode();
 			}
 		}
 		return new long[] {sum, count};
@@ -153,7 +153,7 @@ final class TemplateRun {
 			return;
 		}
 		// No pause until the next tick: thousands of ticks are spent waiting for things to fall and dry.
-		net.minecraftforge.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.server.MinecraftServer.class, level.getServer(), net.minecraft.Util.getMillis() - 50L, "f_129726_");
+		net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.server.MinecraftServer.class, level.getServer(), net.minecraft.Util.getMillis() - 50L, "f_129726_");
 		if (next >= all.size()) {
 			System.out.println("AWTEMPLATES DONE");
 			all = null;

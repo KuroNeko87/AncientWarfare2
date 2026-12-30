@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.research;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -22,10 +23,10 @@ public class ResearchData extends SavedData {
 	private final Map<UUID, ResearchEntry> entries = new HashMap<>();
 
 	public static ResearchData get(MinecraftServer server) {
-		return server.overworld().getDataStorage().computeIfAbsent(ResearchData::load, ResearchData::new, FILE);
+		return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(ResearchData::new, ResearchData::load), FILE);
 	}
 
-	public static ResearchData load(CompoundTag tag) {
+	public static ResearchData load(CompoundTag tag, HolderLookup.Provider registries) {
 		if (tag.getInt("version") > VERSION) {
 			throw new IllegalStateException("Research data was saved by a newer version of Ancient Warfare 2");
 		}
@@ -40,7 +41,7 @@ public class ResearchData extends SavedData {
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag tag) {
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
 		tag.putInt("version", VERSION);
 		ListTag list = new ListTag();
 		entries.forEach((id, entry) -> {

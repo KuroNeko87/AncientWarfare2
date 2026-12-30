@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -139,7 +144,7 @@ public final class LootSettings {
 			CompoundTag e = (CompoundTag) t;
 			ResourceLocation id = ResourceLocation.tryParse(e.getString("RegistryName"));
 			Replacements.Resolution r = id == null ? null : Replacements.resolve(ReplacementType.EFFECT, id, ReplacementContext.NONE);
-			MobEffect effect = r == null || r.empty() ? null : BuiltInRegistries.MOB_EFFECT.get(r.id());
+			Holder<MobEffect> effect = r == null || r.empty() ? null : BuiltInRegistries.MOB_EFFECT.getHolder(r.id()).orElse(null);
 			if (effect != null) {
 				effects.add(new MobEffectInstance(effect, e.getInt("Duration"), Math.max(0, e.getByte("Amplifier")), e.getBoolean("Ambient"), !e.contains("ShowParticles") || e.getBoolean("ShowParticles")));
 			}
@@ -148,7 +153,9 @@ public final class LootSettings {
 			return false;
 		}
 		ThrownPotion thrown = new ThrownPotion(level, from.getX() + 0.5D, from.getY() + 0.5D, from.getZ() + 0.5D);
-		thrown.setItem(PotionUtils.setCustomEffects(new ItemStack(Items.SPLASH_POTION), effects));
+		ItemStack bottle = new ItemStack(Items.SPLASH_POTION);
+		bottle.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.empty(), effects));
+		thrown.setItem(bottle);
 		Vec3 aim = player == null ? new Vec3(0.0D, 1.0D, 0.0D) : player.getEyePosition().subtract(thrown.position());
 		thrown.shoot(aim.x, aim.y, aim.z, 0.5F, 1.0F);
 		level.addFreshEntity(thrown);
@@ -235,7 +242,7 @@ public final class LootSettings {
 			once(id, "loot table");
 			return;
 		}
-		LootTable table = level.getServer().getLootData().getLootTable(r.id());
+		LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, r.id()));
 		LootParams.Builder params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter());
 		if (player != null) {
 			params.withLuck(player.getLuck()).withParameter(LootContextParams.THIS_ENTITY, player);
@@ -264,7 +271,7 @@ public final class LootSettings {
 		for (ItemStack stack : items) {
 			for (int i = 0; i < into.getContainerSize() && !stack.isEmpty() && free.isEmpty(); i++) {
 				ItemStack there = into.getItem(i);
-				if (ItemStack.isSameItemSameTags(there, stack)) {
+				if (ItemStack.isSameItemSameComponents(there, stack)) {
 					int moved = Math.min(stack.getCount(), there.getMaxStackSize() - there.getCount());
 					there.grow(moved);
 					stack.shrink(moved);

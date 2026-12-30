@@ -1,6 +1,6 @@
 package net.shadowmage.ancientwarfare.core.access;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
 

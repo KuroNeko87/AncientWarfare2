@@ -13,10 +13,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.combat.MeleeAction;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
@@ -41,7 +41,7 @@ public class CombatGameTests {
 	}
 
 	private static ItemStack item(String id) {
-		return new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(id)));
+		return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
 	}
 
 	private static FactionNpc soldier(GameTestHelper h, BlockPos at, String weapon, String other) {
@@ -69,13 +69,16 @@ public class CombatGameTests {
 	public static void everyWeaponTellsBetterCombatHowItIsSwung(GameTestHelper h) throws Exception {
 		int found = 0;
 		for (var weapon : AncientWarfareNpc.items().filter(LongWeaponItem.class::isInstance).toList()) {
-			ResourceLocation id = ForgeRegistries.ITEMS.getKey(weapon);
-			var file = h.getLevel().getServer().getResourceManager().getResource(new ResourceLocation(id.getNamespace(), "weapon_attributes/" + id.getPath() + ".json"));
+			ResourceLocation id = BuiltInRegistries.ITEM.getKey(weapon);
+			var file = h.getLevel().getServer().getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "weapon_attributes/" + id.getPath() + ".json"));
 			check(file.isPresent(), "no entry for " + id);
 			try (var in = new InputStreamReader(file.get().open())) {
 				JsonObject json = JsonParser.parseReader(in).getAsJsonObject();
-				double range = json.getAsJsonObject("attributes").get("attack_range").getAsDouble();
-				check(range >= 2.5D + ((LongWeaponItem) weapon).extraReach() - 1.0E-6D, id + " is shorter with Better Combat: " + range);
+				JsonObject said = json.getAsJsonObject("attributes");
+				check(!said.has("attack_range") && said.get("range_bonus").getAsDouble() == 0.0D, id + " has another reach with Better Combat");
+				double[] reach = {3.0D};
+				new ItemStack(weapon).forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (a, m) -> reach[0] += a.is(Attributes.ENTITY_INTERACTION_RANGE) ? m.amount() : 0.0D);
+				check(Math.abs(reach[0] - ((LongWeaponItem) weapon).reach()) < 1.0E-6D, id + " reaches " + reach[0]);
 			}
 			if (BETTER_COMBAT) {
 				boolean twoHanded = Registry.twoHanded(new ItemStack(weapon));

@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -53,7 +56,7 @@ public class FlagBlock extends DecorBlock implements EntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!protects) {
 			return InteractionResult.PASS;
 		}
@@ -67,12 +70,12 @@ public class FlagBlock extends DecorBlock implements EntityBlock {
 		ItemStack stack = new ItemStack(block);
 		CompoundTag tag = new CompoundTag();
 		tag.putString("name", faction);
-		stack.addTagElement("BlockEntityTag", tag);
+		BlockItem.setBlockEntityData(stack, AWStructureRegistries.FLAG_BE.get(), tag);
 		return stack;
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		return of(this, level.getBlockEntity(pos) instanceof FlagBlockEntity flag ? flag.faction() : "");
 	}
 }

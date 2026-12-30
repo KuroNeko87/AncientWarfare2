@@ -86,14 +86,14 @@ public record Materials(Map<Item, Integer> items, Map<String, Integer> unknown) 
 			return List.of();
 		}
 		if (block instanceof LiquidBlock liquid) { // water is everywhere; other fluids are worth something
-			return !state.getFluidState().isSource() || liquid.getFluid().isSame(Fluids.WATER) ? List.of()
-					: liquid.getFluid().getBucket() == Items.AIR ? null : List.of(new ItemStack(liquid.getFluid().getBucket()));
+			return !state.getFluidState().isSource() || liquid.fluid.isSame(Fluids.WATER) ? List.of()
+					: liquid.fluid.getBucket() == Items.AIR ? null : List.of(new ItemStack(liquid.fluid.getBucket()));
 		}
 		if (state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM) || state.is(Blocks.DIRT_PATH) || block instanceof FarmBlock) {
 			return List.of(new ItemStack(Items.DIRT));
 		}
 		if (block instanceof FlowerPotBlock pot) {
-			Item plant = pot.getContent().asItem();
+			Item plant = pot.getPotted().asItem();
 			return plant == Items.AIR ? List.of(new ItemStack(Items.FLOWER_POT)) : List.of(new ItemStack(Items.FLOWER_POT), new ItemStack(plant));
 		}
 		if (block instanceof DecorBlock decor && !decor.layout().isMain(state)

@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -24,12 +28,29 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
-		return saveWithoutMetadata();
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveWithoutMetadata(registries);
 	}
 
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {
 		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	/** What the item of this block keeps when it is taken up, for "copy_components" in its loot table. */
+	protected final void offerTo(DataComponentMap.Builder item, String... keys) {
+		if (level != null) {
+			CompoundTag all = saveCustomOnly(level.registryAccess());
+			CompoundTag tag = new CompoundTag();
+			for (String key : keys) {
+				if (all.contains(key)) {
+					tag.put(key, all.get(key));
+				}
+			}
+			if (!tag.isEmpty()) {
+				BlockEntity.addEntityType(tag, getType());
+				item.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
+			}
+		}
 	}
 }

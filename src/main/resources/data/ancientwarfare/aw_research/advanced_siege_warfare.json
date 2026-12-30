@@ -7,7 +7,7 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:ingots/steel"
+        "tag": "c:ingots/steel"
       },
       "count": 8
     },
@@ -25,7 +25,7 @@
     },
     {
       "ingredient": {
-        "tag": "forge:string"
+        "tag": "c:strings"
       },
       "count": 12
     }

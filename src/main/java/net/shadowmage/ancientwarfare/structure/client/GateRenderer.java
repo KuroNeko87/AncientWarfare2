@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.util.FastColor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -71,7 +72,7 @@ class GateRenderer extends EntityRenderer<GateEntity> {
 		void draw(String part, float degrees) {
 			ModelPart p = root.getChild(part);
 			p.yRot = degrees * ((float) Math.PI / 180.0F);
-			p.render(pose, out, light, OverlayTexture.NO_OVERLAY, 1.0F, tint, tint, 1.0F);
+			p.render(pose, out, light, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.colorFromFloat(1.0F, 1.0F, tint, tint));
 		}
 	}
 

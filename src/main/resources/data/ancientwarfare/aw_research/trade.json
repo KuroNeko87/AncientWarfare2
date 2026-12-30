@@ -7,19 +7,19 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:ingots/gold"
+        "tag": "c:ingots/gold"
       },
       "count": 8
     },
     {
       "ingredient": {
-        "tag": "forge:gems/diamond"
+        "tag": "c:gems/diamond"
       },
       "count": 3
     },
     {
       "ingredient": {
-        "tag": "forge:gems/emerald"
+        "tag": "c:gems/emerald"
       },
       "count": 1
     },

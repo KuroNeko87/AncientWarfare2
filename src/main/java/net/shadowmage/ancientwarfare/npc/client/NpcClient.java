@@ -1,20 +1,20 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.item.NpcContractItem;
 
-@Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class NpcClient {
 	private NpcClient() {}
 
@@ -30,18 +30,22 @@ public final class NpcClient {
 	}
 
 	@SubscribeEvent
-	public static void overlays(RegisterGuiOverlaysEvent event) {
-		event.registerAboveAll("baton", NpcScreens.BATON);
+	public static void overlays(RegisterGuiLayersEvent event) {
+		event.registerAboveAll(AncientWarfareNpc.id("baton"), NpcScreens.BATON);
+	}
+
+	@SubscribeEvent
+	public static void screens(RegisterMenuScreensEvent event) {
+		event.register(AncientWarfareNpc.TRADE_MENU.get(), TradeScreen::new);
+		event.register(AncientWarfareNpc.NPC_MENU.get(), NpcScreen::new);
+		event.register(AncientWarfareNpc.TOWN_HALL_MENU.get(), TownHallScreen::new);
 	}
 
 	@SubscribeEvent
 	public static void setup(FMLClientSetupEvent event) {
 		event.enqueueWork(NpcAnimator::setup);
-		event.enqueueWork(() -> MenuScreens.register(AncientWarfareNpc.TRADE_MENU.get(), TradeScreen::new));
-		event.enqueueWork(() -> MenuScreens.register(AncientWarfareNpc.NPC_MENU.get(), NpcScreen::new));
-		event.enqueueWork(() -> MenuScreens.register(AncientWarfareNpc.TOWN_HALL_MENU.get(), TownHallScreen::new));
-		event.enqueueWork(() -> ItemProperties.register(AncientWarfareNpc.CONTRACT.get(), new ResourceLocation(AncientWarfareNpc.MOD_ID, "kind"), (stack, level, entity, seed) -> NpcContractItem.picture(stack)));
-		event.enqueueWork(() -> AncientWarfareNpc.items().filter(ShieldItem.class::isInstance).forEach(shield -> ItemProperties.register(shield, new ResourceLocation("blocking"),
+		event.enqueueWork(() -> ItemProperties.register(AncientWarfareNpc.CONTRACT.get(), AncientWarfareNpc.id("kind"), (stack, level, entity, seed) -> NpcContractItem.picture(stack)));
+		event.enqueueWork(() -> AncientWarfareNpc.items().filter(ShieldItem.class::isInstance).forEach(shield -> ItemProperties.register(shield, ResourceLocation.parse("blocking"),
 				(stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F)));
 	}
 }

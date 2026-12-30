@@ -180,7 +180,7 @@ public final class Access {
 		boolean all = action == Action.FIGHT_PLAYERS ? level.getServer().isPvpAllowed() : true;
 		if (action != Action.FIGHT_PLAYERS) {
 			// Spawn protection. It needs a player, so whoever is not there counts as one without special rights.
-			boolean spawn = level.getServer().isUnderSpawnProtection(level, pos, net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level));
+			boolean spawn = level.getServer().isUnderSpawnProtection(level, pos, net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level));
 			Player online = level.getServer().getPlayerList().getPlayer(owner.id());
 			if (spawn && (online == null || level.getServer().isUnderSpawnProtection(level, pos, online))) {
 				all = false;

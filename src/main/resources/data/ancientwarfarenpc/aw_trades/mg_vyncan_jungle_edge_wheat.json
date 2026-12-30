@@ -57,8 +57,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_hoe"
         }
       ],
       "stock": 16,

@@ -1,0 +1,102 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 5
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "forge:bucketfilled/oliveoil",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"oliveoil\",Amount:1000}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "rustic:olives",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 5,
+        "max": 20
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "ancientwarfarenpc:metal": "copper"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "ancientwarfarenpc:metal": "silver"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

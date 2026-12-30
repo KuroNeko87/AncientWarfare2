@@ -1,5 +1,11 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.util.datafix.fixes.References;
+import com.mojang.serialization.Dynamic;
+import net.shadowmage.ancientwarfare.structure.legacy.OldItems;
+import net.minecraft.nbt.NbtAccounter;
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import net.minecraft.SharedConstants;
@@ -20,8 +26,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 
@@ -39,7 +44,7 @@ import java.util.TreeSet;
 
 /** All building definitions, and raw access to structure NBT. Raw, because vanilla turns unknown blocks into air while loading. */
 public class Buildings extends SimpleJsonResourceReloadListener {
-	private static final FileToIdConverter FILES = new FileToIdConverter("structures", ".nbt");
+	private static final FileToIdConverter FILES = new FileToIdConverter("structure", ".nbt");
 	private static volatile Map<ResourceLocation, BuildingDefinition> definitions = Map.of();
 
 	private final ICondition.IContext conditions;
@@ -74,7 +79,7 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		Map<ResourceLocation, BuildingDefinition> loaded = new TreeMap<>();
 		files.forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "building"), "conditions", conditions)) {
+				if (DataFiles.active(json, "building", conditions)) {
 					loaded.put(id, BuildingDefinition.fromJson(id, json.getAsJsonObject()));
 				}
 			}
@@ -184,14 +189,14 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		CompoundTag tag;
 		if (resource.isPresent()) {
 			try (InputStream in = resource.get().open()) {
-				tag = NbtIo.readCompressed(in);
+				tag = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
 			}
 		} else {
 			Path file = generated(server, id);
 			if (!Files.isRegularFile(file)) {
 				throw new IOException("structure file " + id + " does not exist");
 			}
-			tag = NbtIo.readCompressed(file.toFile());
+			tag = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
 		}
 		return upgrade(server, tag);
 	}
@@ -202,6 +207,7 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		if (version < current) {
 			tag = DataFixTypes.STRUCTURE.updateToCurrentVersion(server.getFixerUpper(), tag, version);
 			tag.putInt("DataVersion", current);
+			OldItems.settle(tag, item -> (CompoundTag) server.getFixerUpper().update(References.ITEM_STACK, new Dynamic<Tag>(NbtOps.INSTANCE, item), version, current).getValue());
 		}
 		if (tag.contains("palettes", Tag.TAG_LIST)) { // shipwrecks and similar carry several looks; the first one is used
 			ListTag palettes = tag.getList("palettes", Tag.TAG_LIST);

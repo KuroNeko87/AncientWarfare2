@@ -6,7 +6,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 16,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -22,7 +24,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -38,7 +42,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [

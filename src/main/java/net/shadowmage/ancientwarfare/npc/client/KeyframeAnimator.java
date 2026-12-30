@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.kosmx.playerAnim.api.TransformType;
@@ -12,7 +13,7 @@ import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import dev.kosmx.playerAnim.core.util.Vec3f;
 import dev.kosmx.playerAnim.impl.animation.AnimationApplier;
 import net.bettercombat.api.WeaponAttributes;
-import net.bettercombat.client.animation.AnimationRegistry;
+import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import net.bettercombat.logic.WeaponRegistry;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.item.ProjectileWeaponItem;
@@ -51,7 +52,8 @@ final class KeyframeAnimator extends NpcAnimator {
 
 	@Nullable
 	private static KeyframeAnimation find(@Nullable String id) {
-		return id == null ? null : (KeyframeAnimation) AnimationRegistry.animations.get(id);
+		ResourceLocation key = id == null ? null : ResourceLocation.tryParse(id);
+		return key != null && PlayerAnimationRegistry.getAnimation(key) instanceof KeyframeAnimation a ? a : null;
 	}
 
 	@Override

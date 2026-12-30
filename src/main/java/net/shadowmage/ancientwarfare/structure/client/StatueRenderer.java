@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.world.phys.AABB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -20,7 +21,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
 
@@ -36,7 +37,7 @@ import java.util.Set;
  */
 public class StatueRenderer implements BlockEntityRenderer<StatueBlockEntity> {
 	/** How much larger or smaller than its model a creature is drawn. */
-	private static final Method SCALE = ObfuscationReflectionHelper.findMethod(LivingEntityRenderer.class, "m_7546_", LivingEntity.class, PoseStack.class, float.class);
+	private static final Method SCALE = ObfuscationReflectionHelper.findMethod(LivingEntityRenderer.class, "scale", LivingEntity.class, PoseStack.class, float.class);
 	private static final Set<Class<?>> BROKEN = new HashSet<>();
 
 	public StatueRenderer(BlockEntityRendererProvider.Context context) {}
@@ -140,11 +141,16 @@ public class StatueRenderer implements BlockEntityRenderer<StatueBlockEntity> {
 		SCALE.invoke(renderer, figure, pose, 0.0F);
 		pose.translate(0.0F, -1.501F, 0.0F);
 		RenderType type = model.renderType(renderer.getTextureLocation(figure));
-		model.renderToBuffer(pose, buffers.getBuffer(type), light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+		model.renderToBuffer(pose, buffers.getBuffer(type), light, OverlayTexture.NO_OVERLAY);
 	}
 
 	@SuppressWarnings("unchecked")
 	private static LivingEntityRenderer<LivingEntity, EntityModel<LivingEntity>> renderer(LivingEntity figure) {
 		return (LivingEntityRenderer<LivingEntity, EntityModel<LivingEntity>>) (Object) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(figure);
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(StatueBlockEntity block) {
+		return block.renderBox();
 	}
 }

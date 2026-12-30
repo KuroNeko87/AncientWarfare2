@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.compat.jei;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.network.PacketDistributor;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -25,7 +27,7 @@ import java.util.List;
 import java.util.Optional;
 
 /** Explains problems up front, then sends only the recipe ID. The server repeats every check. */
-public class ResearchTransferHandler implements IRecipeTransferHandler<EngineeringStationMenu, ResearchRecipe> {
+public class ResearchTransferHandler implements IRecipeTransferHandler<EngineeringStationMenu, RecipeHolder<ResearchRecipe>> {
 	private final IRecipeTransferHandlerHelper helper;
 
 	ResearchTransferHandler(IRecipeTransferHandlerHelper helper) {
@@ -39,11 +41,12 @@ public class ResearchTransferHandler implements IRecipeTransferHandler<Engineeri
 	public Optional<MenuType<EngineeringStationMenu>> getMenuType() {return Optional.of(AWCoreRegistries.ENGINEERING_STATION_MENU.get());}
 
 	@Override
-	public RecipeType<ResearchRecipe> getRecipeType() {return AWJeiPlugin.RESEARCH;}
+	public RecipeType<RecipeHolder<ResearchRecipe>> getRecipeType() {return AWJeiPlugin.RESEARCH;}
 
 	@Nullable
 	@Override
-	public IRecipeTransferError transferRecipe(EngineeringStationMenu menu, ResearchRecipe recipe, IRecipeSlotsView slots, Player player, boolean maxTransfer, boolean doTransfer) {
+	public IRecipeTransferError transferRecipe(EngineeringStationMenu menu, RecipeHolder<ResearchRecipe> holder, IRecipeSlotsView slots, Player player, boolean maxTransfer, boolean doTransfer) {
+		ResearchRecipe recipe = holder.value();
 		if (AWCoreConfig.researchEnabled() && menu.researcher() == null) {
 			return helper.createUserErrorWithTooltip(Component.translatable("jei.tooltip.error.recipe.transfer.no.research_book"));
 		}
@@ -73,7 +76,7 @@ public class ResearchTransferHandler implements IRecipeTransferHandler<Engineeri
 			return helper.createUserErrorForMissingSlots(Component.translatable("gui.ancientwarfare.jei.missing_items"), missing);
 		}
 		if (doTransfer) {
-			AWNetwork.CHANNEL.sendToServer(new AWNetwork.TransferRecipe(menu.containerId, recipe.getId()));
+			PacketDistributor.sendToServer(new AWNetwork.TransferRecipe(menu.containerId, holder.id()));
 		}
 		return null;
 	}

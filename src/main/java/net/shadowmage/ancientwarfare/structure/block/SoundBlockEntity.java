@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -84,16 +85,16 @@ public class SoundBlockEntity extends SyncedBlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		read(tag.getCompound("tuneData"));
 		silenced = tag.getBoolean("stoppedForAll");
 		disguise = tag.contains("disguise") ? NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("disguise")) : null;
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.put("tuneData", tunes);
 		tag.putBoolean("stoppedForAll", silenced);
 		if (disguise != null) {

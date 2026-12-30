@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import net.shadowmage.ancientwarfare.core.item.ItemData;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -63,7 +64,7 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 		}
 	}
 
-	public record Gear(ResourceLocation item, @Nullable CompoundTag tag, float dropChance) {}
+	public record Gear(ResourceLocation item, @Nullable CompoundTag components, float dropChance) {}
 
 	public record Spell(ResourceLocation id, int level, int cooldown) {}
 
@@ -164,8 +165,8 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 				gear.put(slot, new Gear(id(e.getValue().getAsString()), null, 0.085F));
 			} else {
 				JsonObject g = e.getValue().getAsJsonObject();
-				known(g, Set.of("item", "nbt", "drop_chance"), "equipment");
-				gear.put(slot, new Gear(id(GsonHelper.getAsString(g, "item")), g.has("nbt") ? snbt(g.get("nbt")) : null, GsonHelper.getAsFloat(g, "drop_chance", 0.085F)));
+				known(g, Set.of("item", "components", "drop_chance"), "equipment");
+				gear.put(slot, new Gear(id(GsonHelper.getAsString(g, "item")), g.has("components") ? ItemData.components(g.get("components")) : null, GsonHelper.getAsFloat(g, "drop_chance", 0.085F)));
 			}
 		});
 		List<Spell> spells = new ArrayList<>();

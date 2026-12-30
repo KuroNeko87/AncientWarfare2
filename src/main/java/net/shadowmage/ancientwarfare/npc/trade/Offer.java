@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.minecraft.core.HolderLookup;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -30,21 +32,21 @@ public final class Offer {
 	@Nullable
 	private CompoundTag unusable;
 
-	public static Offer read(CompoundTag tag) {
+	public static Offer read(CompoundTag tag, HolderLookup.Provider registries) {
 		Offer offer = new Offer();
 		offer.most = Mth.clamp(tag.getInt("maxAvailable"), 0, MOST);
 		offer.stock = Mth.clamp(tag.getInt("currentAvailable"), 0, MOST);
 		offer.restockTicks = Math.max(-1, tag.getInt("refillFrequency"));
 		offer.restockAt = tag.getLong("refillTime");
-		if (!read(tag.getList("inputItems", Tag.TAG_COMPOUND), offer.price) || !read(tag.getList("outputItems", Tag.TAG_COMPOUND), offer.goods)) {
+		if (!read(tag.getList("inputItems", Tag.TAG_COMPOUND), offer.price, registries) || !read(tag.getList("outputItems", Tag.TAG_COMPOUND), offer.goods, registries)) {
 			offer.unusable = tag.copy();
 		}
 		return offer;
 	}
 
-	private static boolean read(ListTag list, List<ItemStack> side) {
+	private static boolean read(ListTag list, List<ItemStack> side, HolderLookup.Provider registries) {
 		for (Tag t : list) {
-			ItemStack stack = ItemStack.of((CompoundTag) t);
+			ItemStack stack = ItemData.read((CompoundTag) t, registries);
 			int slot = ((CompoundTag) t).getInt("slot");
 			if (slot < 0 || slot >= SLOTS || !side.get(slot).isEmpty()) {
 				slot = side.indexOf(ItemStack.EMPTY);
@@ -57,7 +59,7 @@ public final class Offer {
 		return true;
 	}
 
-	public CompoundTag save() {
+	public CompoundTag save(HolderLookup.Provider registries) {
 		if (unusable != null) {
 			return unusable.copy();
 		}
@@ -66,16 +68,16 @@ public final class Offer {
 		tag.putInt("currentAvailable", stock);
 		tag.putInt("refillFrequency", restockTicks);
 		tag.putLong("refillTime", restockAt);
-		tag.put("inputItems", save(price));
-		tag.put("outputItems", save(goods));
+		tag.put("inputItems", save(price, registries));
+		tag.put("outputItems", save(goods, registries));
 		return tag;
 	}
 
-	private static ListTag save(List<ItemStack> side) {
+	private static ListTag save(List<ItemStack> side, HolderLookup.Provider registries) {
 		ListTag list = new ListTag();
 		for (int i = 0; i < side.size(); i++) {
 			if (!side.get(i).isEmpty()) {
-				CompoundTag t = side.get(i).save(new CompoundTag());
+				CompoundTag t = ItemData.write(side.get(i), registries);
 				t.putInt("slot", i);
 				list.add(t);
 			}

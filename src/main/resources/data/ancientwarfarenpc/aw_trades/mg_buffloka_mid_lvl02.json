@@ -4,8 +4,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_hoe"
         }
       ],
       "goods": [
@@ -19,8 +18,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_axe"
         }
       ],
       "goods": [
@@ -34,8 +32,7 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_hoe"
         }
       ],
       "goods": [
@@ -49,8 +46,7 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         }
       ],
       "goods": [
@@ -96,14 +92,12 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_shovel"
         }
       ],
       "goods": [
         {
-          "item": "minecraft:bow",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:bow"
         }
       ],
       "stock": 4,
@@ -112,8 +106,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_axe"
         }
       ],
       "goods": [
@@ -130,7 +123,9 @@
         {
           "item": "rustic:fluid_bottle",
           "count": 4,
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"oliveoil\"}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"oliveoil\"}}"
+          }
         }
       ],
       "goods": [
@@ -147,7 +142,9 @@
         {
           "item": "rustic:fluid_bottle",
           "count": 6,
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"honey\"}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"honey\"}}"
+          }
         }
       ],
       "goods": [

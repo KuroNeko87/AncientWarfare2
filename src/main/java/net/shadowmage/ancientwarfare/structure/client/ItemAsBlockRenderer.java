@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.core.component.DataComponentPatch;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -20,7 +22,7 @@ import java.util.Map;
 /** Draws an item with the renderer of its block. */
 public final class ItemAsBlockRenderer extends BlockEntityWithoutLevelRenderer {
 	private static ItemAsBlockRenderer instance;
-	private record Look(net.minecraft.world.item.Item item, CompoundTag tag) {}
+	private record Look(net.minecraft.world.item.Item item, DataComponentPatch settings) {}
 	private final Map<Look, BlockEntity> shown = new HashMap<>();
 
 	private ItemAsBlockRenderer() {
@@ -39,12 +41,11 @@ public final class ItemAsBlockRenderer extends BlockEntityWithoutLevelRenderer {
 		if (shown.size() > 256) {
 			shown.clear();
 		}
-		BlockEntity be = shown.computeIfAbsent(new Look(stack.getItem(), stack.hasTag() ? stack.getTag().copy() : new CompoundTag()), l -> {
+		BlockEntity be = shown.computeIfAbsent(new Look(stack.getItem(), stack.getComponentsPatch()), l -> {
 			BlockState state = DecorBlock.fromItem(((BlockItem) stack.getItem()).getBlock().defaultBlockState(), stack);
 			BlockEntity made = ((EntityBlock) state.getBlock()).newBlockEntity(BlockPos.ZERO, state);
-			CompoundTag tag = stack.getTagElement("BlockEntityTag");
-			if (tag != null) {
-				made.load(tag);
+			if (Minecraft.getInstance().level != null) {
+				made.loadCustomOnly(ItemData.blockEntity(stack), Minecraft.getInstance().level.registryAccess());
 			}
 			return made;
 		});

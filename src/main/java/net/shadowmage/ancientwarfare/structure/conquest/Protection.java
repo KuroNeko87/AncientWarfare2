@@ -18,12 +18,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
@@ -40,7 +40,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /** What a building does for its owners before it is taken: guards watch the chests, and walls are slow to dig through. */
-@Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
+@EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
 public final class Protection {
 	/** Clients need to know the buildings this near, or blocks would seem to break and come back. */
 	private static final int NEAR = 96;
@@ -52,12 +52,12 @@ public final class Protection {
 				buf.writeVarInt(v);
 			}
 			buf.writeBoolean(guarded);
-			buf.writeCollection(containers, FriendlyByteBuf::writeBlockPos);
+			buf.writeCollection(containers, BlockPos.STREAM_CODEC);
 		}
 
 		public static Zone read(FriendlyByteBuf buf) {
 			BoundingBox box = new BoundingBox(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
-			return new Zone(box, buf.readBoolean(), buf.readCollection(HashSet::new, FriendlyByteBuf::readBlockPos));
+			return new Zone(box, buf.readBoolean(), buf.readCollection(HashSet::new, BlockPos.STREAM_CODEC));
 		}
 	}
 
@@ -170,7 +170,7 @@ public final class Protection {
 	}
 
 	/** Whatever is put here later belongs to whoever puts it. */
-	@SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+	@SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
 	public static void broken(BlockEvent.BreakEvent event) {
 		if (event.getLevel() instanceof ServerLevel level) {
 			StructureRecords.of(level).forget(event.getPos());
@@ -178,8 +178,8 @@ public final class Protection {
 	}
 
 	@SubscribeEvent
-	public static void tell(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.tickCount % 20 != 5) {
+	public static void tell(PlayerTickEvent.Post event) {
+		if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 5) {
 			return;
 		}
 		ServerLevel level = player.serverLevel();

@@ -5,18 +5,24 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:baked_potato",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Moe\\'s Chips\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Moe's Chips\"}"
+          }
         }
       ],
       "stock": 20,
@@ -27,7 +33,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
@@ -43,18 +51,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 6,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.38f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.38f}}}"
+          }
         }
       ],
       "stock": 12,
@@ -65,17 +79,23 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.42f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.42f}}}"
+          }
         }
       ],
       "stock": 10,
@@ -86,18 +106,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.44f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.44f}}}"
+          }
         }
       ],
       "stock": 10,
@@ -108,18 +134,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.5f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.5f}}}"
+          }
         }
       ],
       "stock": 8,
@@ -130,18 +162,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.5f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"ale\",Tag:{Quality:0.5f}}}"
+          }
         }
       ],
       "stock": 8,
@@ -152,18 +190,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 13,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.56f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.56f}}}"
+          }
         }
       ],
       "stock": 2,
@@ -174,13 +218,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 14,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.57f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wine\",Tag:{Quality:0.57f}}}"
+          }
         }
       ],
       "stock": 2,
@@ -191,13 +239,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 15,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"mead\",Tag:{Quality:0.58f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"mead\",Tag:{Quality:0.58f}}}"
+          }
         }
       ],
       "stock": 2,
@@ -208,13 +260,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,
@@ -224,14 +280,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "stock": 100,
@@ -242,13 +302,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "stock": 100,
@@ -258,14 +322,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,

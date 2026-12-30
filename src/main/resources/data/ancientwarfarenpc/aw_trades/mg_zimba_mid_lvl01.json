@@ -19,8 +19,7 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_shovel"
         }
       ],
       "goods": [
@@ -34,14 +33,12 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_shovel"
         }
       ],
       "goods": [
         {
-          "item": "minecraft:bow",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:bow"
         }
       ],
       "stock": 3,
@@ -50,8 +47,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_axe"
         }
       ],
       "goods": [
@@ -82,8 +78,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_axe"
         }
       ],
       "goods": [
@@ -98,8 +93,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_shovel"
         }
       ],
       "goods": [
@@ -116,12 +110,10 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         },
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         }
       ],
       "goods": [
@@ -136,8 +128,7 @@
     {
       "price": [
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         }
       ],
       "goods": [
@@ -151,8 +142,7 @@
     {
       "price": [
         {
-          "item": "minecraft:iron_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_shovel"
         }
       ],
       "goods": [

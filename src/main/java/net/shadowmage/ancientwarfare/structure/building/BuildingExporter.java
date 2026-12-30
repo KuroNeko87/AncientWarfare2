@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.StructureMode;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlock;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlockEntity;
@@ -204,7 +204,7 @@ public final class BuildingExporter {
 				if (be.onlyOpCanSetNbt() && !(state.getBlock() instanceof JigsawBlock) && !(state.getBlock() instanceof StructureBlock)) {
 					warn("command_block", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
 				} else {
-					nbt = clean(be.saveWithId(), BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+					nbt = clean(be.saveWithId(level.registryAccess()), BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
 				}
 			}
 			out.block(relative, NbtUtils.writeBlockState(state), nbt);
@@ -250,7 +250,7 @@ public final class BuildingExporter {
 				mod(id, "entity");
 			}
 		}
-		CompoundTag nbt = marker.saveWithId();
+		CompoundTag nbt = marker.saveWithId(level.registryAccess());
 		nbt.putBoolean("armed", true);
 		out.block(at, NbtUtils.writeBlockState(state.setValue(BuildingMarkerBlock.KIND, marker.kind())), nbt);
 	}

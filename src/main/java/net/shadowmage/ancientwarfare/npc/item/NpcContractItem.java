@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.RegistryAccess;
+import net.shadowmage.ancientwarfare.core.item.ItemData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -29,65 +34,49 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Somebody to hire. The kind is in the tag "npcType", as in 1.12.2 (npc_spawner); an NPC that was packed up is in "npcStoredData" with everything
+ * Somebody to hire. The kind is in the component "npc_kind"; an NPC that was packed up is in "npc_portrait" with everything
  * it carries. Whoever uses the contract becomes the owner.
  */
 public class NpcContractItem extends Item {
-	private static final String KIND = "npcType";
-	private static final String PORTRAIT = "npcStoredData";
-
 	public NpcContractItem(Properties properties) {
 		super(properties);
 	}
 
 	public static ItemStack of(HiredKind kind) {
 		ItemStack stack = new ItemStack(AncientWarfareNpc.CONTRACT.get());
-		stack.getOrCreateTag().putString(KIND, kind.key());
+		stack.set(NpcComponents.KIND, kind);
 		return stack;
 	}
 
 	@Nullable
 	public static HiredKind kind(ItemStack stack) {
-		return stack.hasTag() ? HiredKind.byName(stack.getTag().getString(KIND)) : null;
+		return stack.get(NpcComponents.KIND);
 	}
 
 	public static void setPortrait(ItemStack stack, CompoundTag portrait) {
-		stack.getOrCreateTag().put(PORTRAIT, portrait);
+		stack.set(NpcComponents.PORTRAIT, CustomData.of(portrait));
+		stack.set(DataComponents.MAX_STACK_SIZE, 1);
 	}
 
 	@Nullable
 	public static CompoundTag portrait(ItemStack stack) {
-		return stack.hasTag() && stack.getTag().contains(PORTRAIT) ? upgraded(stack.getTag().getCompound(PORTRAIT)) : null;
+		CustomData portrait = stack.get(NpcComponents.PORTRAIT);
+		return portrait == null ? null : equipped(portrait.copyTag());
 	}
 
-	/** Mercenaries that traders of 1.12.2 sell carry their equipment in a list with numbered slots: hands, then feet to head. */
-	private static CompoundTag upgraded(CompoundTag portrait) {
-		if (!portrait.contains("equipment", Tag.TAG_LIST)) {
-			return portrait;
-		}
-		CompoundTag out = portrait.copy();
-		out.remove("equipment");
-		ListTag hands = new ListTag();
-		ListTag armor = new ListTag();
-		for (int i = 0; i < 6; i++) {
-			(i < 2 ? hands : armor).add(new CompoundTag());
-		}
-		for (Tag t : portrait.getList("equipment", Tag.TAG_COMPOUND)) {
-			CompoundTag item = (CompoundTag) t;
-			int slot = item.getInt("slotNum");
-			ResourceLocation id = ResourceLocation.tryParse(item.getString("id"));
-			if (slot >= 0 && slot < 6 && id != null) {
-				Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ReplacementContext.NONE);
-				if (!r.empty()) {
-					CompoundTag now = item.copy();
-					now.putString("id", r.id().toString());
-					(slot < 2 ? hands : armor).set(slot < 2 ? slot : slot - 2, now);
+	/** With stand-ins for equipment that is not in this game; what has none is left out. */
+	private static CompoundTag equipped(CompoundTag portrait) {
+		for (String key : List.of("HandItems", "ArmorItems")) {
+			for (Tag t : portrait.getList(key, Tag.TAG_COMPOUND)) {
+				CompoundTag item = (CompoundTag) t;
+				ResourceLocation id = ResourceLocation.tryParse(item.getString("id"));
+				if (id != null && !item.getString("id").isEmpty()) {
+					Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ReplacementContext.NONE);
+					item.putString("id", r.empty() ? "minecraft:air" : r.id().toString());
 				}
 			}
 		}
-		out.put("HandItems", hands);
-		out.put("ArmorItems", armor);
-		return out;
+		return portrait;
 	}
 
 	/** Puts the person into the world. @return null if there is no room or the contract names nobody */
@@ -136,6 +125,12 @@ public class NpcContractItem extends Item {
 		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
 	}
 
+	/** Which item it holds; that is all the trade depends on. */
+	private static ItemStack hand(CompoundTag portrait) {
+		ResourceLocation id = ResourceLocation.tryParse(portrait.getList("HandItems", Tag.TAG_COMPOUND).getCompound(0).getString("id"));
+		return id == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(id));
+	}
+
 	@Override
 	public Component getName(ItemStack stack) {
 		HiredKind kind = kind(stack);
@@ -147,7 +142,7 @@ public class NpcContractItem extends Item {
 			if (portrait.contains("name")) {
 				return name(portrait.getString("name"));
 			}
-			String trade = kind.trade(ItemStack.of(portrait.getList("HandItems", 10).getCompound(0)));
+			String trade = kind.trade(hand(portrait));
 			return Component.translatable("entity.ancientwarfarenpc." + kind.key() + (trade.isEmpty() ? "" : "." + trade));
 		}
 		return Component.translatable("item.ancientwarfarenpc.npc_spawner.of", Component.translatable("entity.ancientwarfarenpc." + kind.key()));
@@ -156,7 +151,7 @@ public class NpcContractItem extends Item {
 	/** As text with formatting, or as plain words from 1.12.2. */
 	public static Component name(String text) {
 		try {
-			Component name = Component.Serializer.fromJson(text);
+			Component name = Component.Serializer.fromJson(text, RegistryAccess.EMPTY);
 			return name == null ? Component.empty() : name;
 		}
 		catch (com.google.gson.JsonParseException e) {
@@ -170,19 +165,14 @@ public class NpcContractItem extends Item {
 		return kind == null ? 0.0F : (kind.ordinal() + 1) / 10.0F;
 	}
 
-	@Override
-	public int getMaxStackSize(ItemStack stack) {
-		return portrait(stack) == null ? super.getMaxStackSize(stack) : 1;
-	}
-
 	/** Neither into shulker boxes nor bundles: a packed soldier can carry a lot already. */
 	@Override
-	public boolean canFitInsideContainerItems() {
+	public boolean canFitInsideContainerItems(ItemStack stack) {
 		return false;
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("tooltip.ancientwarfarenpc.contract").withStyle(ChatFormatting.GRAY));
 		CompoundTag portrait = portrait(stack);
 		if (portrait != null) {

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -58,7 +60,7 @@ class ExamplesSmoke {
 		tag.putString("factionName", faction);
 		EntityType.create(tag, level).ifPresent(e -> {
 			e.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 0, 0);
-			((Mob) e).finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.COMMAND, null, null);
+			((Mob) e).finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.COMMAND, null);
 			((Mob) e).setNoAi(true);
 			e.setYHeadRot(0);
 			level.addFreshEntity(e);
@@ -110,10 +112,10 @@ class ExamplesSmoke {
 				});
 			}
 			case 305 -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at(520, 1)), Direction.SOUTH, at(520, 1), false));
-			case 320 -> AWStructureNetwork.CHANNEL.sendToServer(new AWStructureNetwork.DraftAction(at(520, 1), AWStructureNetwork.Draft.SELECT, "aw_faction_farm:farm"));
+			case 320 -> PacketDistributor.sendToServer(new AWStructureNetwork.DraftAction(at(520, 1), AWStructureNetwork.Draft.SELECT, "aw_faction_farm:farm"));
 			case 335 -> {
 				ClientSmoke.shot(mc, "23_drafting");
-				AWStructureNetwork.CHANNEL.sendToServer(new AWStructureNetwork.DraftAction(at(520, 1), AWStructureNetwork.Draft.DRAW, "aw_faction_farm:farm"));
+				PacketDistributor.sendToServer(new AWStructureNetwork.DraftAction(at(520, 1), AWStructureNetwork.Draft.DRAW, "aw_faction_farm:farm"));
 			}
 			case 345 -> {
 				ClientSmoke.shot(mc, "23b_drawn");
@@ -131,7 +133,7 @@ class ExamplesSmoke {
 					}
 					level.setBlock(site, AWStructureRegistries.CONSTRUCTION_SITE.get().defaultBlockState(), Block.UPDATE_ALL);
 					try {
-						var farm = Buildings.all().get(new net.minecraft.resources.ResourceLocation("aw_faction_farm", "farm"));
+						var farm = Buildings.all().get(ResourceLocation.fromNamespaceAndPath("aw_faction_farm", "farm"));
 						Spot spot = ConstructionSiteBlockEntity.spot(level, farm, site, Direction.NORTH, Mirror.NONE);
 						ClientSmoke.check(spot.rotation() == Rotation.NONE, "the entrance faces the site");
 						((ConstructionSiteBlockEntity) level.getBlockEntity(site)).begin(p, new BuildPlan(level, farm, spot));

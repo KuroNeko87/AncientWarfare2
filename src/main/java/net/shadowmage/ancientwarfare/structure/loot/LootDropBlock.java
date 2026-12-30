@@ -86,7 +86,7 @@ public class LootDropBlock extends DecorBlock implements EntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		BlockPos main = layout().main(level, pos, state);
 		if (main == null) {
 			return InteractionResult.PASS;

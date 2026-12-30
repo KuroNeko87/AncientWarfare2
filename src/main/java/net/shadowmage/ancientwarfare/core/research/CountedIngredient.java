@@ -1,12 +1,13 @@
 package net.shadowmage.ancientwarfare.core.research;
 
+import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.List;
 
@@ -16,15 +17,15 @@ public record CountedIngredient(Ingredient ingredient, int count) {
 		if (count < 1 || count > 576) {
 			throw new JsonSyntaxException("count must be between 1 and 576, found " + count);
 		}
-		return new CountedIngredient(Ingredient.fromJson(GsonHelper.getNonNull(json, "ingredient")), count);
+		return new CountedIngredient(Ingredient.CODEC_NONEMPTY.parse(JsonOps.INSTANCE, GsonHelper.getNonNull(json, "ingredient")).getOrThrow(JsonSyntaxException::new), count);
 	}
 
-	public static CountedIngredient read(FriendlyByteBuf buf) {
-		return new CountedIngredient(Ingredient.fromNetwork(buf), buf.readVarInt());
+	public static CountedIngredient read(RegistryFriendlyByteBuf buf) {
+		return new CountedIngredient(Ingredient.CONTENTS_STREAM_CODEC.decode(buf), buf.readVarInt());
 	}
 
-	public void write(FriendlyByteBuf buf) {
-		ingredient.toNetwork(buf);
+	public void write(RegistryFriendlyByteBuf buf) {
+		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ingredient);
 		buf.writeVarInt(count);
 	}
 

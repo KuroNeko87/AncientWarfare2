@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,10 +46,10 @@ public class ColoredBlock extends DecorBlock implements EntityBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		ItemStack stack = new ItemStack(this);
 		if (level.getBlockEntity(pos) instanceof ColoredBlockEntity be) {
-			stack.addTagElement("BlockEntityTag", be.saveWithoutMetadata());
+			BlockItem.setBlockEntityData(stack, be.getType(), be.saveCustomOnly(level.registryAccess()));
 		}
 		return stack;
 	}

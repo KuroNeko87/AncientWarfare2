@@ -12,13 +12,13 @@
     },
     {
       "ingredient": {
-        "tag": "forge:ingots/iron"
+        "tag": "c:ingots/iron"
       },
       "count": 10
     },
     {
       "ingredient": {
-        "tag": "forge:string"
+        "tag": "c:strings"
       },
       "count": 12
     },

@@ -78,8 +78,8 @@ public class NpcRenderer extends HumanoidMobRenderer<Npc, PlayerModel<Npc>> {
 	}
 
 	@Override
-	protected void setupRotations(Npc npc, PoseStack pose, float age, float yaw, float partial) {
-		super.setupRotations(npc, pose, age, yaw, partial);
+	protected void setupRotations(Npc npc, PoseStack pose, float age, float yaw, float partial, float scale) {
+		super.setupRotations(npc, pose, age, yaw, partial, scale);
 		NpcAnimator.with(a -> a.body(pose));
 	}
 
@@ -107,9 +107,9 @@ public class NpcRenderer extends HumanoidMobRenderer<Npc, PlayerModel<Npc>> {
 	}
 
 	@Override
-	protected void renderNameTag(Npc npc, Component name, PoseStack pose, MultiBufferSource buffers, int light) {
+	protected void renderNameTag(Npc npc, Component name, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
 		Component label = Overhead.label(npc);
-		super.renderNameTag(npc, label == null ? name : label, pose, buffers, light);
+		super.renderNameTag(npc, label == null ? name : label, pose, buffers, light, partial);
 	}
 
 	@Override

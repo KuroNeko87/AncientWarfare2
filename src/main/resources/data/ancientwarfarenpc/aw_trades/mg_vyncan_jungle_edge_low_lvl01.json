@@ -10,8 +10,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_axe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_axe"
         }
       ],
       "stock": 5,
@@ -41,8 +40,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_shovel"
         }
       ],
       "stock": 4,
@@ -88,8 +86,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:fishing_rod",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:fishing_rod"
         }
       ],
       "stock": 3,
@@ -120,8 +117,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_hoe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_hoe"
         }
       ],
       "stock": 4,

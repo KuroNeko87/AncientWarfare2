@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -47,7 +48,7 @@ class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 			draw.active = true;
 			send(Draft.SELECT);
 		}));
-		choices.setLeftPos(x);
+		choices.setX(x);
 		draw = addRenderableWidget(Button.builder(text("drafting.draw"), b -> send(Draft.DRAW)).bounds(x + w + 6, 22, w, 20).build());
 		draw.active = selected != null;
 		setInitialFocus(search);
@@ -58,7 +59,7 @@ class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 	}
 
 	private void send(Draft action) {
-		AWStructureNetwork.CHANNEL.sendToServer(new DraftAction(pos, action, selected == null ? "" : selected));
+		PacketDistributor.sendToServer(new DraftAction(pos, action, selected == null ? "" : selected));
 	}
 
 	@Override
@@ -66,11 +67,6 @@ class DraftScreen extends ToolScreen implements BuildingChoices.Holder {
 		if (choices != null) {
 			choices.fill(search.getValue().trim().toLowerCase(Locale.ROOT));
 		}
-	}
-
-	@Override
-	public void tick() {
-		search.tick();
 	}
 
 	@Override

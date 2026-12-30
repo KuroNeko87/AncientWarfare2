@@ -9,8 +9,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.config.AWCompatConfig;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule.Option;
@@ -87,7 +86,7 @@ public class Replacements extends SimpleJsonResourceReloadListener {
 		Map<ReplacementType, List<ReplacementRule>> loaded = new EnumMap<>(ReplacementType.class);
 		new TreeMap<>(files).forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "replacement file"), "conditions", conditions)) {
+				if (DataFiles.active(json, "replacement file", conditions)) {
 					ReplacementRule.parseFile(id, json).forEach(r -> loaded.computeIfAbsent(r.type(), t -> new ArrayList<>()).add(r));
 				}
 			}

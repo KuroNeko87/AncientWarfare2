@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.command;
 
+import net.minecraft.core.Holder;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -24,9 +25,9 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLPaths;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.access.Owner;
@@ -226,17 +227,17 @@ public final class CompatCommand {
 
 	/** Base values without equipment, to judge whether a stand-in is as strong as the original. */
 	private static String facts(ResourceLocation id) {
-		EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(id);
 		String size = type.getWidth() + "x" + type.getHeight();
 		if (!DefaultAttributes.hasSupplier(type)) {
 			return "no attributes, " + size;
 		}
 		@SuppressWarnings("unchecked") AttributeSupplier values = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type);
 		return "health " + value(values, Attributes.MAX_HEALTH) + ", attack " + value(values, Attributes.ATTACK_DAMAGE) + ", armor " + value(values, Attributes.ARMOR)
-				+ ", " + size + ", " + type.getCategory().getName() + (type.is(net.minecraftforge.common.Tags.EntityTypes.BOSSES) ? ", tagged boss" : "");
+				+ ", " + size + ", " + type.getCategory().getName() + (type.is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES) ? ", tagged boss" : "");
 	}
 
-	private static String value(AttributeSupplier values, Attribute attribute) {
+	private static String value(AttributeSupplier values, Holder<Attribute> attribute) {
 		return values.hasAttribute(attribute) ? String.valueOf(values.getBaseValue(attribute)) : "-";
 	}
 

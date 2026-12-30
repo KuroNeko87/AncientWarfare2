@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -7,7 +8,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.shadowmage.ancientwarfare.core.item.HammerItem;
 import net.shadowmage.ancientwarfare.core.item.QuillItem;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
@@ -18,13 +19,13 @@ import java.util.List;
 import java.util.Locale;
 
 /** People a player can hire. What they hold decides what they do. */
-public enum HiredKind {
+public enum HiredKind implements StringRepresentable {
 	COMBAT(30, List.of("soldier", "archer", "medic", "engineer", "commander")),
 	WORKER(20, List.of("farmer", "lumberjack", "miner", "craftsman", "researcher")),
 	PRIEST(20, List.of());
 
 	/** Whoever holds one of these heals instead of only fighting. */
-	public static final TagKey<Item> MEDIC_TOOLS = TagKey.create(Registries.ITEM, new ResourceLocation(AncientWarfareNpc.MOD_ID, "medic_tools"));
+	public static final TagKey<Item> MEDIC_TOOLS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "medic_tools"));
 
 	public final double health;
 	public final List<String> trades;
@@ -36,6 +37,11 @@ public enum HiredKind {
 
 	public String key() {
 		return name().toLowerCase(Locale.ROOT);
+	}
+
+	@Override
+	public String getSerializedName() {
+		return key();
 	}
 
 	@Nullable
@@ -56,8 +62,8 @@ public enum HiredKind {
 		Item item = tool.getItem();
 		return switch (this) {
 			case COMBAT -> tool.is(MEDIC_TOOLS) ? "medic" : item instanceof HammerItem ? "engineer" : item instanceof ProjectileWeaponItem ? "archer" : item instanceof CommandBatonItem ? "commander" : "soldier";
-			case WORKER -> item instanceof HoeItem || tool.canPerformAction(ToolActions.HOE_TILL) ? "farmer" : item instanceof HammerItem ? "craftsman" : item instanceof QuillItem ? "researcher"
-					: tool.canPerformAction(ToolActions.AXE_DIG) ? "lumberjack" : tool.canPerformAction(ToolActions.PICKAXE_DIG) ? "miner" : "";
+			case WORKER -> item instanceof HoeItem || tool.canPerformAction(ItemAbilities.HOE_TILL) ? "farmer" : item instanceof HammerItem ? "craftsman" : item instanceof QuillItem ? "researcher"
+					: tool.canPerformAction(ItemAbilities.AXE_DIG) ? "lumberjack" : tool.canPerformAction(ItemAbilities.PICKAXE_DIG) ? "miner" : "";
 			case PRIEST -> "";
 		};
 	}

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.gate;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -32,6 +34,7 @@ import javax.annotation.Nullable;
 
 /** The solid part of a gate, drawn by the {@link GateEntity}. It hands clicks and blows on and vanishes with its gate. */
 public class GateProxyBlock extends BaseEntityBlock {
+	private static final MapCodec<GateProxyBlock> CODEC = simpleCodec(GateProxyBlock::new);
 	/** The direction the gate is wide in; Y for a lowered drawbridge. */
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
@@ -86,13 +89,13 @@ public class GateProxyBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
+	public boolean isPathfindable(BlockState state, PathComputationType type) {
 		return state.getValue(OPEN);
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (hand == InteractionHand.MAIN_HAND && !level.isClientSide && level.getBlockEntity(pos) instanceof GateProxyBlockEntity proxy && proxy.gate() != null) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!level.isClientSide && level.getBlockEntity(pos) instanceof GateProxyBlockEntity proxy && proxy.gate() != null) {
 			proxy.gate().used(player);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
@@ -106,9 +109,12 @@ public class GateProxyBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		return level.getBlockEntity(pos) instanceof GateProxyBlockEntity proxy && proxy.gate() != null ? proxy.gate().getPickResult() : ItemStack.EMPTY;
 	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

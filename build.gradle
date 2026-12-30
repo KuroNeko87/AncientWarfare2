@@ -1,12 +1,13 @@
 plugins {
+    id 'java-library'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 version = "${minecraft_version}-${mod_version}"
 group = mod_group_id
 base { archivesName = mod_id }
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // GameTests are compiled and run separately so they never ship in the mod jar.
 sourceSets {
@@ -21,29 +22,40 @@ sourceSets {
     testmod { compileClasspath += sourceSets.gametest.output + sourceSets.gametest.compileClasspath }
 }
 
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
-    copyIdeResources = true
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo sourceSets.gametest
+    addModdingDependenciesTo sourceSets.testmod
+    mods {
+        ancientwarfare { sourceSet sourceSets.main }
+        // The mod together with its tests, for test runs.
+        withTests {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
     runs {
         configureEach {
-            workingDirectory project.file("run/${name}")
-            property 'forge.logging.console.level', 'info'
-            // Lets the mixins of other mods find their targets under development names.
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
-            mods { ancientwarfare { source sourceSets.main } }
+            gameDirectory = project.file("run/${name}")
+            logLevel = org.slf4j.event.Level.INFO
+            loadedMods = [mods.ancientwarfare]
         }
         client {
+            client()
             // -Psmoke runs the unattended client check in src/gametest.
             if (project.hasProperty('smoke')) {
-                property 'aw.smoke', project.property('smoke') == '' ? 'true' : project.property('smoke')
-                mods { ancientwarfare { source sourceSets.gametest } }
+                systemProperty 'aw.smoke', project.property('smoke') == '' ? 'true' : project.property('smoke').toString()
+                loadedMods = [mods.withTests]
             }
         }
-        server { args '--nogui' }
+        server {
+            server()
+            programArgument '--nogui'
+        }
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            mods { ancientwarfare { source sourceSets.gametest } }
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            loadedMods = [mods.withTests]
         }
     }
 }
@@ -62,32 +74,31 @@ repositories {
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // Optional integration: compile against the API only, never bundled or required.
-    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // -PwithJei puts the real JEI in development runs; without it, runs prove JEI is optional.
     if (project.hasProperty('withJei')) {
-        runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+        runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     }
     // Parties and claims of Open Parties and Claims. FTB Teams and FTB Chunks are called by name instead, see decision 63.
-    // It cannot start in Forge's game test server; tools/verify tests with it in a finished server.
-    compileOnly fg.deobf("maven.modrinth:open-parties-and-claims:${open_pac_version}")
+    // It cannot start in the game test server; tools/verify tests with it in a finished server.
+    compileOnly "maven.modrinth:open-parties-and-claims:${open_pac_version}"
     // The same as for JEI for Better Combat, whose animations NPCs use. -PwithBetterCombat puts it in development runs.
-    compileOnly fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
-    compileOnly fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
-    compileOnly fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}") // named by Better Combat's config class
+    compileOnly "maven.modrinth:better-combat:${better_combat_version}"
+    compileOnly "maven.modrinth:playeranimator:${player_animator_version}"
+    compileOnly "maven.modrinth:cloth-config:${cloth_config_version}" // named by Better Combat's config class
     if (project.hasProperty('withBetterCombat')) {
-        runtimeOnly fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
-        runtimeOnly fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
-        runtimeOnly fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}")
+        runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
+        runtimeOnly "maven.modrinth:playeranimator:${player_animator_version}"
+        runtimeOnly "maven.modrinth:cloth-config:${cloth_config_version}"
     }
 }
 
 tasks.named('processResources', ProcessResources).configure {
     var props = [mod_version: mod_version]
     inputs.properties props
-    filesMatching('META-INF/mods.toml') { expand props }
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
     from(zipTree('media/npc_media.zip')) // skins and voices, see tools/convert_npc_data.py
     from(zipTree('media/structure_sounds.zip')) // sounds of places, see tools/convert_structure_assets.py
 }
@@ -97,7 +108,6 @@ tasks.named('jar', Jar).configure {
     manifest {
         attributes(['Implementation-Title': 'Ancient Warfare 2', 'Implementation-Version': project.version])
     }
-    finalizedBy 'reobfJar'
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {
@@ -105,7 +115,10 @@ tasks.withType(AbstractArchiveTask).configureEach {
     reproducibleFileOrder = true
 }
 
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xmaxerrs' << '2000'
+}
 
 // Tests change server settings for a moment. Without a fresh world, a value saved at the wrong time would carry into the next run.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
@@ -123,5 +136,3 @@ tasks.register('gametestJar', Jar) {
     archiveClassifier = 'gametest'
     destinationDirectory = layout.buildDirectory.dir('testlibs')
 }
-reobf { gametestJar { libraries.from(sourceSets.main.compileClasspath, sourceSets.main.output) } }
-tasks.named('gametestJar') { finalizedBy 'reobfGametestJar' }

@@ -41,8 +41,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:fishing_rod",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:fishing_rod"
         }
       ],
       "stock": 3,

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -41,7 +43,7 @@ public class StatueBlockEntity extends FigureBlockEntity {
 	/** The old names were words, such as "Zombie Villager". */
 	@Nullable
 	public static ResourceLocation creature(String name) {
-		return name.isEmpty() ? new ResourceLocation("zombie") : ResourceLocation.tryParse(name.toLowerCase(Locale.ROOT).replace(' ', '_'));
+		return name.isEmpty() ? ResourceLocation.parse("zombie") : ResourceLocation.tryParse(name.toLowerCase(Locale.ROOT).replace(' ', '_'));
 	}
 
 	@Nullable
@@ -63,20 +65,26 @@ public class StatueBlockEntity extends FigureBlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		pose = tag.getCompound(POSE);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		tag.put(POSE, pose);
 	}
 
-	@Override
-	public AABB getRenderBoundingBox() {
+	/** Where its picture can be seen. */
+	public AABB renderBox() {
 		CompoundTag whole = whole();
 		return new AABB(worldPosition).move(whole.getFloat("offsetX"), whole.getFloat("offsetY"), whole.getFloat("offsetZ")).inflate(1.0D + 2.5D * scale(whole));
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		offerTo(components, POSE);
 	}
 }

@@ -2,7 +2,7 @@ package net.shadowmage.ancientwarfare.structure.block;
 
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.shadowmage.ancientwarfare.structure.client.ItemAsBlockRenderer;
 
 import java.util.function.Consumer;

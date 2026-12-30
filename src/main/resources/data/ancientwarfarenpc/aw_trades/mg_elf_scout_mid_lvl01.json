@@ -5,13 +5,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"oliveoil\"}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"oliveoil\"}}"
+          }
         }
       ],
       "stock": 12,
@@ -22,19 +26,25 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:spectral_arrow",
           "count": 16,
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Elven Arrow\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Elven Arrow\"}"
+          }
         }
       ],
       "stock": 5,
@@ -45,18 +55,31 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:bow",
-          "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:power\",lvl:1s},{id:\"minecraft:unbreaking\",lvl:1s}],RepairCost:3,display:{Name:'{\"text\":\"Elven Bow\"}'}}"
+          "components": {
+            "minecraft:repair_cost": 3,
+            "minecraft:enchantments": {
+              "levels": {
+                "minecraft:power": 1,
+                "minecraft:unbreaking": 1
+              }
+            },
+            "minecraft:custom_name": "{\"text\": \"Elven Bow\"}"
+          }
         }
       ],
       "stock": 3,
@@ -67,17 +90,31 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:leather_boots",
-          "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:protection\",lvl:1s},{id:\"minecraft:feather_falling\",lvl:1s}],RepairCost:3,display:{Name:'{\"text\":\"Elven Boots\"}',color:6192150}}"
+          "components": {
+            "minecraft:repair_cost": 3,
+            "minecraft:enchantments": {
+              "levels": {
+                "minecraft:protection": 1,
+                "minecraft:feather_falling": 1
+              }
+            },
+            "minecraft:custom_name": "{\"text\": \"Elven Boots\"}",
+            "minecraft:dyed_color": 6192150
+          }
         }
       ],
       "stock": 2,
@@ -88,18 +125,31 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 6,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:leather_helmet",
-          "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:protection\",lvl:1s}],RepairCost:1,display:{Name:'{\"text\":\"Elven Cap\"}',color:4673362}}"
+          "components": {
+            "minecraft:repair_cost": 1,
+            "minecraft:enchantments": {
+              "levels": {
+                "minecraft:protection": 1
+              }
+            },
+            "minecraft:custom_name": "{\"text\": \"Elven Cap\"}",
+            "minecraft:dyed_color": 4673362
+          }
         }
       ],
       "stock": 2,
@@ -110,18 +160,24 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.5f}}}"
+          "components": {
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"wildberrywine\",Tag:{Quality:0.5f}}}"
+          }
         }
       ],
       "stock": 2,
@@ -132,18 +188,31 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 8,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:leather_leggings",
-          "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:protection\",lvl:1s}],RepairCost:1,display:{Name:'{\"text\":\"Elven Pants\"}',color:4673362}}"
+          "components": {
+            "minecraft:repair_cost": 1,
+            "minecraft:enchantments": {
+              "levels": {
+                "minecraft:protection": 1
+              }
+            },
+            "minecraft:custom_name": "{\"text\": \"Elven Pants\"}",
+            "minecraft:dyed_color": 4673362
+          }
         }
       ],
       "stock": 2,
@@ -154,17 +223,30 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 10,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:leather_chestplate",
-          "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:protection\",lvl:1s}],RepairCost:1,display:{Name:'{\"text\":\"Elven Tunic\"}',color:6192150}}"
+          "components": {
+            "minecraft:repair_cost": 1,
+            "minecraft:enchantments": {
+              "levels": {
+                "minecraft:protection": 1
+              }
+            },
+            "minecraft:custom_name": "{\"text\": \"Elven Tunic\"}",
+            "minecraft:dyed_color": 6192150
+          }
         }
       ],
       "stock": 2,
@@ -175,12 +257,16 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 10,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
@@ -196,7 +282,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 18,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
@@ -212,13 +300,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,
@@ -228,14 +320,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "stock": 100,
@@ -246,13 +342,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "stock": 100,
@@ -262,14 +362,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,

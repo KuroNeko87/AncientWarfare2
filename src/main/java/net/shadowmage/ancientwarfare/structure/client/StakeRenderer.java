@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.world.phys.AABB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -39,5 +40,10 @@ public class StakeRenderer implements BlockEntityRenderer<StakeBlockEntity> {
 		pose.pushPose();
 		entities.render(figure, 0.5D + facing.getStepX() * 0.3D, 0.6D, 0.5D + facing.getStepZ() * 0.3D, yaw, 1.0F, pose, buffers, light);
 		pose.popPose();
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(StakeBlockEntity block) {
+		return block.renderBox();
 	}
 }

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -56,16 +57,16 @@ public class AdvancedLootChestBlockEntity extends ChestBlockEntity implements Lo
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		loot.read(tag);
-		personal.read(tag);
+		personal.read(tag, registries);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		loot.write(tag);
-		personal.write(tag);
+		personal.write(tag, registries);
 	}
 }

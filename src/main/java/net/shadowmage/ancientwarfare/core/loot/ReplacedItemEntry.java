@@ -1,8 +1,8 @@
 package net.shadowmage.ancientwarfare.core.loot;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
+import java.util.List;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -25,9 +25,11 @@ import java.util.function.Consumer;
  * in for it the entry does not take part, so the other entries of its pool come more often instead of the pool coming up empty.
  */
 public class ReplacedItemEntry extends LootPoolSingletonContainer {
+	public static final MapCodec<ReplacedItemEntry> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(ResourceLocation.CODEC.fieldOf("name").forGetter(e -> e.name)).and(singletonFields(i)).apply(i, ReplacedItemEntry::new));
+
 	private final ResourceLocation name;
 
-	private ReplacedItemEntry(ResourceLocation name, int weight, int quality, LootItemCondition[] conditions, LootItemFunction[] functions) {
+	private ReplacedItemEntry(ResourceLocation name, int weight, int quality, List<LootItemCondition> conditions, List<LootItemFunction> functions) {
 		super(weight, quality, conditions, functions);
 		this.name = name;
 	}
@@ -51,19 +53,6 @@ public class ReplacedItemEntry extends LootPoolSingletonContainer {
 		Replacements.Resolution r = resolve();
 		if (!r.empty()) {
 			out.accept(new ItemStack(BuiltInRegistries.ITEM.get(r.id())));
-		}
-	}
-
-	public static class Serializer extends LootPoolSingletonContainer.Serializer<ReplacedItemEntry> {
-		@Override
-		public void serializeCustom(JsonObject json, ReplacedItemEntry entry, JsonSerializationContext context) {
-			super.serializeCustom(json, entry, context);
-			json.addProperty("name", entry.name.toString());
-		}
-
-		@Override
-		protected ReplacedItemEntry deserialize(JsonObject json, JsonDeserializationContext context, int weight, int quality, LootItemCondition[] conditions, LootItemFunction[] functions) {
-			return new ReplacedItemEntry(new ResourceLocation(GsonHelper.getAsString(json, "name")), weight, quality, conditions, functions);
 		}
 	}
 }

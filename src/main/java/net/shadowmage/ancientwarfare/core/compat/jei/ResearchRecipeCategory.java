@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.compat.jei;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -20,7 +21,7 @@ import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 import net.shadowmage.ancientwarfare.core.research.ClientResearch;
 import net.shadowmage.ancientwarfare.core.research.ResearchGoal;
 
-public class ResearchRecipeCategory implements IRecipeCategory<ResearchRecipe> {
+public class ResearchRecipeCategory implements IRecipeCategory<RecipeHolder<ResearchRecipe>> {
 	private final IDrawable background, icon, slot, arrow;
 
 	ResearchRecipeCategory(IGuiHelper gui) {
@@ -31,7 +32,7 @@ public class ResearchRecipeCategory implements IRecipeCategory<ResearchRecipe> {
 	}
 
 	@Override
-	public RecipeType<ResearchRecipe> getRecipeType() {return AWJeiPlugin.RESEARCH;}
+	public RecipeType<RecipeHolder<ResearchRecipe>> getRecipeType() {return AWJeiPlugin.RESEARCH;}
 
 	@Override
 	public Component getTitle() {return Component.translatable("gui.ancientwarfare.jei.research_crafting");}
@@ -43,10 +44,11 @@ public class ResearchRecipeCategory implements IRecipeCategory<ResearchRecipe> {
 	public IDrawable getIcon() {return icon;}
 
 	@Override
-	public ResourceLocation getRegistryName(ResearchRecipe recipe) {return recipe.getId();}
+	public ResourceLocation getRegistryName(RecipeHolder<ResearchRecipe> holder) {return holder.id();}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, ResearchRecipe recipe, IFocusGroup focuses) {
+	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ResearchRecipe> holder, IFocusGroup focuses) {
+		ResearchRecipe recipe = holder.value();
 		NonNullList<Ingredient> grid = recipe.grid();
 		for (int i = 0; i < 9; i++) {
 			builder.addSlot(RecipeIngredientRole.INPUT, 1 + i % 3 * 18, 1 + i / 3 * 18).setBackground(slot, -1, -1).addIngredients(grid.get(i));
@@ -59,7 +61,8 @@ public class ResearchRecipeCategory implements IRecipeCategory<ResearchRecipe> {
 	}
 
 	@Override
-	public void draw(ResearchRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
+	public void draw(RecipeHolder<ResearchRecipe> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
+		ResearchRecipe recipe = holder.value();
 		arrow.draw(graphics, 62, 19);
 		boolean known = ClientResearch.isUnlocked(Minecraft.getInstance().player.getUUID(), recipe.research());
 		graphics.drawString(Minecraft.getInstance().font, Component.translatable("gui.ancientwarfare.research.requires", ResearchGoal.name(recipe.research())),

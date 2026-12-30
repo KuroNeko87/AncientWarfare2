@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.netty.buffer.Unpooled;
 import net.minecraft.client.gui.GuiGraphics;
@@ -96,7 +97,7 @@ abstract class SettingsScreen extends ToolScreen {
 			problem = text("settings.too_large");
 			return;
 		}
-		AWStructureNetwork.CHANNEL.sendToServer(changed);
+		PacketDistributor.sendToServer(changed);
 		onClose();
 	}
 
@@ -155,7 +156,7 @@ abstract class SettingsScreen extends ToolScreen {
 		EditBox box = new EditBox(font, left() + x + 1, 0, width - 2, 16, CommonComponents.EMPTY);
 		box.setMaxLength(limit);
 		box.setValue(value);
-		box.moveCursorToStart();
+		box.moveCursorToStart(false);
 		box.setResponder(set);
 		return place(box);
 	}
@@ -170,7 +171,7 @@ abstract class SettingsScreen extends ToolScreen {
 	void decimal(int x, int width, float value, float step, Consumer<Float> set) {
 		EditBox box = new EditBox(font, left() + x + 1, 0, width - 2, 16, CommonComponents.EMPTY) {
 			@Override
-			public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+			public boolean mouseScrolled(double mouseX, double mouseY, double sideways, double amount) {
 				if (!isMouseOver(mouseX, mouseY)) {
 					return false;
 				}
@@ -180,7 +181,7 @@ abstract class SettingsScreen extends ToolScreen {
 		};
 		box.setMaxLength(8);
 		box.setValue(plain(value));
-		box.moveCursorToStart();
+		box.moveCursorToStart(false);
 		box.setFilter(s -> s.matches("-?\\d{0,3}(\\.\\d{0,4})?"));
 		box.setResponder(s -> set.accept(number(s)));
 		place(box);
@@ -249,17 +250,8 @@ abstract class SettingsScreen extends ToolScreen {
 	}
 
 	@Override
-	public void tick() {
-		placed.forEach(p -> {
-			if (p.widget instanceof EditBox box) {
-				box.tick();
-			}
-		});
-	}
-
-	@Override
-	public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
-		if (placed.stream().anyMatch(p -> p.widget.visible && p.widget.mouseScrolled(mouseX, mouseY, amount))) {
+	public boolean mouseScrolled(double mouseX, double mouseY, double sideways, double amount) {
+		if (placed.stream().anyMatch(p -> p.widget.visible && p.widget.mouseScrolled(mouseX, mouseY, sideways, amount))) {
 			return true;
 		}
 		scroll -= (int) Math.signum(amount) * 20;

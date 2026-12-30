@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -98,21 +99,21 @@ public final class PersonalLoot {
 		into.setChanged();
 	}
 
-	void read(CompoundTag tag) {
+	void read(CompoundTag tag, HolderLookup.Provider registries) {
 		items.clear();
 		for (Tag t : tag.getList("personal", Tag.TAG_COMPOUND)) {
 			NonNullList<ItemStack> list = empty();
-			ContainerHelper.loadAllItems((CompoundTag) t, list);
+			ContainerHelper.loadAllItems((CompoundTag) t, list, registries);
 			items.put(((CompoundTag) t).getUUID("player"), list);
 		}
 	}
 
-	void write(CompoundTag tag) {
+	void write(CompoundTag tag, HolderLookup.Provider registries) {
 		ListTag list = new ListTag();
 		items.forEach((player, stacks) -> {
 			CompoundTag t = new CompoundTag();
 			t.putUUID("player", player);
-			ContainerHelper.saveAllItems(t, stacks);
+			ContainerHelper.saveAllItems(t, stacks, registries);
 			list.add(t);
 		});
 		if (!list.isEmpty()) {

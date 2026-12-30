@@ -1,19 +1,19 @@
 package net.shadowmage.ancientwarfare.npc.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** ancientwarfare-npc-client.toml: what is written over the heads of NPCs. */
 public final class AWNpcClientConfig {
-	public static final ForgeConfigSpec SPEC;
-	public static final ForgeConfigSpec.BooleanValue TASKS;
-	public static final ForgeConfigSpec.BooleanValue FRIENDLY_NAMES;
-	public static final ForgeConfigSpec.BooleanValue HOSTILE_NAMES;
-	public static final ForgeConfigSpec.BooleanValue FRIENDLY_HEALTH;
-	public static final ForgeConfigSpec.BooleanValue HOSTILE_HEALTH;
-	public static final ForgeConfigSpec.BooleanValue TEAM_COLORS;
+	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.BooleanValue TASKS;
+	public static final ModConfigSpec.BooleanValue FRIENDLY_NAMES;
+	public static final ModConfigSpec.BooleanValue HOSTILE_NAMES;
+	public static final ModConfigSpec.BooleanValue FRIENDLY_HEALTH;
+	public static final ModConfigSpec.BooleanValue HOSTILE_HEALTH;
+	public static final ModConfigSpec.BooleanValue TEAM_COLORS;
 
 	static {
-		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("overhead");
 		TASKS = b.comment("Icons for what your own people are doing.").define("tasks", true);
 		FRIENDLY_NAMES = b.comment("Names of all NPCs that are not hostile to you. Off: only of the one you look at, if it has a name of its own.").define("friendly_names", false);

@@ -1,7 +1,7 @@
 package net.shadowmage.ancientwarfare.core.config;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementRule.Option;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
 
@@ -20,17 +20,17 @@ public final class AWCompatConfig {
 		PERMISSIVE
 	}
 
-	public static final ForgeConfigSpec SPEC;
-	public static final ForgeConfigSpec.EnumValue<Mode> MODE;
-	public static final ForgeConfigSpec.BooleanValue FUNCTIONAL_WAYSTONES;
-	public static final ForgeConfigSpec.BooleanValue FUNCTIONAL_ENCHANTING;
-	public static final ForgeConfigSpec.BooleanValue VALUABLE_BLOCKS;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_MODS;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> OVERRIDES;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> WEIGHTS;
+	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.EnumValue<Mode> MODE;
+	public static final ModConfigSpec.BooleanValue FUNCTIONAL_WAYSTONES;
+	public static final ModConfigSpec.BooleanValue FUNCTIONAL_ENCHANTING;
+	public static final ModConfigSpec.BooleanValue VALUABLE_BLOCKS;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_MODS;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> OVERRIDES;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> WEIGHTS;
 
 	static {
-		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("replacements");
 		MODE = b.comment("What to do with content from mods that are not installed.",
 				"STRICT: refuse a building unless everything has a real replacement.",

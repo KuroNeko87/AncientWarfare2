@@ -6,11 +6,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
 import net.shadowmage.ancientwarfare.structure.marker.BuildingMarkerBlockEntity;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
@@ -19,7 +19,7 @@ import net.shadowmage.ancientwarfare.structure.network.BlockSettings;
 import java.util.List;
 
 /** Everything the common code may call on the client. */
-@Mod.EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID, value = Dist.CLIENT)
 public final class StructureClient {
 	private static List<Component> messages = List.of();
 	private static List<String> buildings = List.of();

@@ -6,13 +6,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:tropical_fish",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Shark Bait\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Shark Bait\"}"
+          }
         }
       ],
       "stock": 24,
@@ -22,13 +26,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:oak_boat",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Porpoise Pup\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Porpoise Pup\"}"
+          }
         }
       ],
       "stock": 12,
@@ -38,13 +46,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:spruce_boat",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Cap\\'n Jack\\'s Dinghy\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Cap'n Jack's Dinghy\"}"
+          }
         }
       ],
       "stock": 12,
@@ -54,13 +66,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:birch_boat",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Canoe Canoe\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Canoe Canoe\"}"
+          }
         }
       ],
       "stock": 12,
@@ -70,13 +86,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:jungle_boat",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Skid\\'s Row\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Skid's Row\"}"
+          }
         }
       ],
       "stock": 12,
@@ -86,13 +106,17 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:acacia_boat",
-          "nbt": "{RepairCost:0,display:{Name:'{\"text\":\"Acacia Dinnit Notice\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Acacia Dinnit Notice\"}"
+          }
         }
       ],
       "stock": 12,
@@ -102,18 +126,24 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:fishing_rod",
-          "nbt": "{Damage:0,RepairCost:0,display:{Name:'{\"text\":\"Rod\\'s Reel\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Rod's Reel\"}"
+          }
         }
       ],
       "stock": 8,
@@ -123,18 +153,25 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "rustic:fluid_bottle",
-          "nbt": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.06f}},RepairCost:0,display:{Name:'{\"text\":\"Bottle o\\' Chum\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Bottle o' Chum\"}",
+            "minecraft:custom_data": "{Fluid:{Amount:1000,FluidName:\"cider\",Tag:{Quality:0.06f}}}"
+          }
         }
       ],
       "stock": 20,
@@ -145,7 +182,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 2,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
@@ -161,21 +200,35 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 15,
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         },
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:black_banner",
-          "nbt": "{BlockEntityTag:{Patterns:[{Color:0,Pattern:\"sku\"}],id:\"minecraft:banner\"},RepairCost:0,display:{Name:'{\"text\":\"Ole Jolly Roger\"}'}}"
+          "components": {
+            "minecraft:custom_name": "{\"text\": \"Ole Jolly Roger\"}",
+            "minecraft:banner_patterns": [
+              {
+                "pattern": "minecraft:skull",
+                "color": "white"
+              }
+            ]
+          }
         }
       ],
       "stock": 8,
@@ -186,13 +239,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,
@@ -202,14 +259,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "stock": 100,
@@ -220,13 +281,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "stock": 100,
@@ -236,14 +301,18 @@
       "price": [
         {
           "item": "ancientwarfarenpc:coin",
-          "nbt": "{metal:\"gold\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "gold"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarenpc:coin",
           "count": 7,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "stock": 100,

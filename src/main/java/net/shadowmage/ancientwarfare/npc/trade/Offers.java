@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -15,19 +16,19 @@ public final class Offers {
 	private static final String KEY = "tradeList";
 	private final List<Offer> list = new ArrayList<>();
 
-	public static Offers read(CompoundTag tag) {
+	public static Offers read(CompoundTag tag, HolderLookup.Provider registries) {
 		Offers out = new Offers();
 		for (Tag t : tag.getList(KEY, Tag.TAG_COMPOUND)) {
 			if (out.list.size() < MOST) {
-				out.list.add(Offer.read((CompoundTag) t));
+				out.list.add(Offer.read((CompoundTag) t, registries));
 			}
 		}
 		return out;
 	}
 
-	public CompoundTag save() {
+	public CompoundTag save(HolderLookup.Provider registries) {
 		ListTag l = new ListTag();
-		list.forEach(o -> l.add(o.save()));
+		list.forEach(o -> l.add(o.save(registries)));
 		CompoundTag tag = new CompoundTag();
 		tag.put(KEY, l);
 		return tag;

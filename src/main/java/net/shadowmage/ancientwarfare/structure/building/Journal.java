@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -193,14 +194,14 @@ final class Journal {
 		Path file = file(level, before, cube);
 		Files.createDirectories(file.getParent());
 		Path temp = file.resolveSibling(file.getFileName() + ".tmp");
-		NbtIo.writeCompressed(tag, temp.toFile());
+		NbtIo.writeCompressed(tag, temp);
 		Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
 	}
 
 	private Cube read(ServerLevel level, boolean before, int cube) throws IOException {
 		CompoundTag tag;
 		try {
-			tag = NbtIo.readCompressed(file(level, before, cube).toFile());
+			tag = NbtIo.readCompressed(file(level, before, cube), NbtAccounter.unlimitedHeap());
 		}
 		catch (RuntimeException e) {
 			throw new IOException(e);

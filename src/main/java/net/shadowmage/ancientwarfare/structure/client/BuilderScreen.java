@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.resources.ResourceLocation;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
@@ -45,10 +48,10 @@ class BuilderScreen extends ToolScreen implements BuildingChoices.Holder {
 		search = field("builder.search", x, 22, w, search == null ? "" : search.getValue(), 100);
 		search.setResponder(s -> refresh());
 		choices = addRenderableWidget(new BuildingChoices(minecraft, w, height, 50, bottom(), StructureClient::buildings, () -> String.valueOf(StructureBuilderItem.selected(stack)), id -> {
-			stack.getOrCreateTag().putString("building", id); // the server confirms with its own copy
+			stack.set(AWStructureComponents.BUILDING, ResourceLocation.parse(id)); // the server confirms with its own copy
 			send(Button.SELECT, id);
 		}));
-		choices.setLeftPos(x);
+		choices.setX(x);
 		int right = x + w + 6;
 		int third = (w - 4) / 3;
 		int y = 22;
@@ -70,7 +73,7 @@ class BuilderScreen extends ToolScreen implements BuildingChoices.Holder {
 	}
 
 	private void send(Button button, String id) {
-		AWStructureNetwork.CHANNEL.sendToServer(new BuilderAction(hand, button, id));
+		PacketDistributor.sendToServer(new BuilderAction(hand, button, id));
 	}
 
 	@Override
@@ -78,11 +81,6 @@ class BuilderScreen extends ToolScreen implements BuildingChoices.Holder {
 		if (choices != null) {
 			choices.fill(search.getValue().trim().toLowerCase(Locale.ROOT));
 		}
-	}
-
-	@Override
-	public void tick() {
-		search.tick();
 	}
 
 	@Override

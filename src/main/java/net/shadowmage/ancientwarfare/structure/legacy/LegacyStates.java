@@ -21,9 +21,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Vanilla's own 1.12.2 to 1.20.1 upgrade, applied to single states, items and entities. */
+/** Vanilla's own upgrade from 1.12.2, applied to single states, items and entities. */
 final class LegacyStates {
 	private static final int V1_12_2 = 1343;
+	private static final int V1_20_1 = 3465;
 	/** Just after "the flattening", when block names and states got their modern form. */
 	private static final int FLATTENED = 1451;
 	private static final String NEEDS_CHUNK = "%%FILTER_ME%%";
@@ -48,7 +49,7 @@ final class LegacyStates {
 	 * Vanilla's upgrade does nothing for a block entity on its own, and with some mods installed not for a creature either (it only logs an
 	 * error). Both work inside a structure file, which is also the path vanilla itself uses for old structures.
 	 */
-	private CompoundTag insideFile(CompoundTag blockEntity, @Nullable CompoundTag entity) {
+	private CompoundTag insideFile(CompoundTag blockEntity, @Nullable CompoundTag entity, int from) {
 		CompoundTag block = new CompoundTag();
 		block.putInt("state", 0);
 		block.put("pos", ints(0, 0, 0));
@@ -68,7 +69,7 @@ final class LegacyStates {
 		file.put("palette", palette);
 		file.put("blocks", blocks);
 		file.put("entities", entities);
-		CompoundTag fixed = (CompoundTag) fixer.update(References.STRUCTURE, new Dynamic<Tag>(NbtOps.INSTANCE, file), V1_12_2, current).getValue();
+		CompoundTag fixed = (CompoundTag) fixer.update(References.STRUCTURE, new Dynamic<Tag>(NbtOps.INSTANCE, file), from, current).getValue();
 		return (entity == null ? fixed.getList("blocks", Tag.TAG_COMPOUND) : fixed.getList("entities", Tag.TAG_COMPOUND)).getCompound(0).getCompound("nbt").copy();
 	}
 
@@ -82,7 +83,7 @@ final class LegacyStates {
 	Optional<CompoundTag> blockEntity(CompoundTag old) {
 		return blockEntities.computeIfAbsent(old.copy(), tag -> {
 			try {
-				return Optional.of(insideFile(tag.copy(), null));
+				return Optional.of(insideFile(tag.copy(), null, V1_12_2));
 			}
 			catch (RuntimeException e) {
 				return Optional.empty();
@@ -90,26 +91,27 @@ final class LegacyStates {
 		}).map(CompoundTag::copy);
 	}
 
+	/** For a block entity put together by hand in the form of 1.20.1. */
+	CompoundTag since1201(CompoundTag blockEntity) {
+		return insideFile(blockEntity, null, V1_20_1);
+	}
+
 	CompoundTag entity(CompoundTag old) {
-		return insideFile(chest(), old);
+		return insideFile(chest(), old, V1_12_2);
 	}
 
 	CompoundTag item(CompoundTag old) {
-		return items.computeIfAbsent(old.copy(), tag -> {
+		CompoundTag known = items.get(old);
+		if (known == null) {
 			CompoundTag chest = chest();
 			ListTag list = new ListTag();
-			list.add(tag.copy());
+			list.add(old.copy());
 			chest.put("Items", list);
-			CompoundTag item = insideFile(chest, null).getList("Items", Tag.TAG_COMPOUND).getCompound(0);
-			CompoundTag settings = item.getCompound("tag");
-			if (item.getString("id").startsWith("ancientwarfarestructure:") && settings.contains("variant")) { // the wood of our furniture
-				CompoundTag state = new CompoundTag();
-				state.put("variant", settings.get("variant"));
-				settings.put("BlockStateTag", state);
-				settings.remove("variant");
-			}
-			return item;
-		}).copy();
+			known = insideFile(chest, null, V1_12_2).getList("Items", Tag.TAG_COMPOUND).getCompound(0);
+			OldItems.settle(known, this::item);
+			items.put(old.copy(), known);
+		}
+		return known.copy();
 	}
 
 	private static ListTag ints(int... values) {

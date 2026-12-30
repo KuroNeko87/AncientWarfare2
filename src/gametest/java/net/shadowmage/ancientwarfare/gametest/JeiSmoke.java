@@ -17,7 +17,7 @@ public class JeiSmoke implements IModPlugin {
 	private static IJeiRuntime runtime;
 
 	@Override
-	public ResourceLocation getPluginUid() {return new ResourceLocation("ancientwarfare", "smoke");}
+	public ResourceLocation getPluginUid() {return ResourceLocation.fromNamespaceAndPath("ancientwarfare", "smoke");}
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jei) {runtime = jei;}
@@ -29,7 +29,7 @@ public class JeiSmoke implements IModPlugin {
 	/** Same path as pressing JEI's "+" button. True if JEI reported no problem. */
 	static boolean transfer(Minecraft mc) {
 		IRecipeCategory<ResearchRecipe> category = runtime.getRecipeManager().getRecipeCategory(type());
-		ResearchRecipe recipe = (ResearchRecipe) mc.level.getRecipeManager().byKey(new ResourceLocation("ancientwarfare", "core/iron_hammer")).orElseThrow();
+		ResearchRecipe recipe = (ResearchRecipe) mc.level.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("ancientwarfare", "core/iron_hammer")).orElseThrow().value();
 		var layout = runtime.getRecipeManager().createRecipeLayoutDrawable(category, recipe, runtime.getJeiHelpers().getFocusFactory().getEmptyFocusGroup()).orElseThrow();
 		EngineeringStationMenu menu = (EngineeringStationMenu) mc.player.containerMenu;
 		var handler = runtime.getRecipeTransferManager().getRecipeTransferHandler(menu, category).orElseThrow();

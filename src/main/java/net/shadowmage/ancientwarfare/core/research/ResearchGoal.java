@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.research;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
@@ -20,7 +21,7 @@ public record ResearchGoal(ResourceLocation id, int time, List<ResourceLocation>
 		}
 		List<ResourceLocation> dependencies = new ArrayList<>();
 		for (JsonElement e : GsonHelper.getAsJsonArray(json, "dependencies", new com.google.gson.JsonArray())) {
-			dependencies.add(new ResourceLocation(GsonHelper.convertToString(e, "dependency")));
+			dependencies.add(ResourceLocation.parse(GsonHelper.convertToString(e, "dependency")));
 		}
 		List<CountedIngredient> resources = new ArrayList<>();
 		for (JsonElement e : GsonHelper.getAsJsonArray(json, "resources", new com.google.gson.JsonArray())) {
@@ -29,15 +30,15 @@ public record ResearchGoal(ResourceLocation id, int time, List<ResourceLocation>
 		return new ResearchGoal(id, time, List.copyOf(dependencies), List.copyOf(resources));
 	}
 
-	public static ResearchGoal read(FriendlyByteBuf buf) {
-		return new ResearchGoal(buf.readResourceLocation(), buf.readVarInt(), buf.readList(FriendlyByteBuf::readResourceLocation), buf.readList(CountedIngredient::read));
+	public static ResearchGoal read(RegistryFriendlyByteBuf buf) {
+		return new ResearchGoal(buf.readResourceLocation(), buf.readVarInt(), buf.readList(FriendlyByteBuf::readResourceLocation), buf.readList(b -> CountedIngredient.read(buf)));
 	}
 
-	public void write(FriendlyByteBuf buf) {
+	public void write(RegistryFriendlyByteBuf buf) {
 		buf.writeResourceLocation(id);
 		buf.writeVarInt(time);
 		buf.writeCollection(dependencies, FriendlyByteBuf::writeResourceLocation);
-		buf.writeCollection(resources, (b, r) -> r.write(b));
+		buf.writeCollection(resources, (b, r) -> r.write(buf));
 	}
 
 	public static MutableComponent name(ResourceLocation id) {

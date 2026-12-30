@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+
+[[mods]]
+modId="awtests"
+version="1"
+displayName="Ancient Warfare 2 tests"
+description='''Runs the GameTests of Ancient Warfare 2 inside a normal server with other mods. For test servers only: /awtest'''
+
+[[dependencies.awtests]]
+modId="ancientwarfarenpc"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

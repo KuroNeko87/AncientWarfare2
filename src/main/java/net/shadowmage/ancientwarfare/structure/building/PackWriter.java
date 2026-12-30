@@ -88,7 +88,7 @@ public final class PackWriter {
 	}
 
 	private Path structure(String piece) {
-		Path structures = pack.resolve("data").resolve(id.getNamespace()).resolve("structures");
+		Path structures = pack.resolve("data").resolve(id.getNamespace()).resolve("structure");
 		return piece.isEmpty() ? structures.resolve(id.getPath() + ".nbt") : structures.resolve(id.getPath()).resolve(piece + ".nbt");
 	}
 
@@ -100,7 +100,7 @@ public final class PackWriter {
 		Path file = structure(name);
 		Files.createDirectories(file.getParent());
 		Path temp = file.resolveSibling(file.getFileName() + ".tmp");
-		NbtIo.writeCompressed(nbt, temp.toFile());
+		NbtIo.writeCompressed(nbt, temp);
 		Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
 		files++;
 	}

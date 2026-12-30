@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -18,8 +19,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.faction.Standings;
@@ -63,7 +64,7 @@ public class GateGameTests {
 		GateEntity gate = gate(h, GateType.VERTICAL_WOODEN, low, new BlockPos(4, 4, 4), Direction.SOUTH);
 		h.runAfterDelay(5, () -> {
 			check(solid(h, middle) && solid(h, low.above(2)), "a closed gate lets everything through");
-			h.useBlock(middle, h.makeMockPlayer()); // creative
+			h.useBlock(middle, h.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE)); // creative
 		});
 		h.runAfterDelay(10, () -> check(gate.isOpen() && !solid(h, middle), "still solid while opening"));
 		h.runAfterDelay(140, () -> {
@@ -116,7 +117,7 @@ public class GateGameTests {
 	public static void gatesTurnWithTheirBuilding(GameTestHelper h) {
 		BlockPos first = new BlockPos(1, 0, 3);
 		BlockPos second = new BlockPos(4, 2, 3);
-		BuildingDefinition building = BuildingDefinition.bare(new net.minecraft.resources.ResourceLocation("awtest", "gatehouse"));
+		BuildingDefinition building = BuildingDefinition.bare(ResourceLocation.fromNamespaceAndPath("awtest", "gatehouse"));
 		TemplateBuilder b = new TemplateBuilder(new Vec3i(6, 3, 5));
 		b.block(BlockPos.ZERO, net.minecraft.nbt.NbtUtils.writeBlockState(Blocks.STONE.defaultBlockState()), null);
 		CompoundTag data = new CompoundTag();
@@ -157,7 +158,7 @@ public class GateGameTests {
 		gate.saveWithoutId(tag);
 		tag.putString("faction", "empire");
 		gate.load(tag);
-		Player player = new net.minecraftforge.common.util.FakePlayer(h.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "gatetest"));
+		Player player = new net.neoforged.neoforge.common.util.FakePlayer(h.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "gatetest"));
 		Standings standings = Standings.of(h.getLevel().getServer());
 		standings.set(player.getUUID(), "empire", -10);
 		check(!gate.mayUse(player), "opens for an enemy");

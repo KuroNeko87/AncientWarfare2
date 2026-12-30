@@ -7,25 +7,25 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:ingots/steel"
+        "tag": "c:ingots/steel"
       },
       "count": 12
     },
     {
       "ingredient": {
-        "tag": "forge:gears/steel"
+        "tag": "c:gears/steel"
       },
       "count": 6
     },
     {
       "ingredient": {
-        "tag": "forge:bearings/steel"
+        "tag": "c:bearings/steel"
       },
       "count": 3
     },
     {
       "ingredient": {
-        "tag": "forge:shafts/steel"
+        "tag": "c:shafts/steel"
       },
       "count": 3
     }

@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-/** One item for all metals, told apart by the "metal" tag. Eight coins can be laid down as a stack. */
+/** One item for all metals, told apart by the component "metal". Eight coins can be laid down as a stack. */
 public class CoinItem extends Item {
 	public enum Metal implements StringRepresentable {
 		ANCIENT(0x445948), GOLD(0xFFD700), SILVER(0xC0C0C0), COPPER(0xB87333);
@@ -43,18 +43,12 @@ public class CoinItem extends Item {
 	}
 
 	public static Metal metal(ItemStack stack) {
-		String name = stack.hasTag() ? stack.getTag().getString("metal") : "";
-		for (Metal metal : Metal.values()) {
-			if (metal.getSerializedName().equals(name)) {
-				return metal;
-			}
-		}
-		return Metal.COPPER;
+		return stack.getOrDefault(NpcComponents.METAL, Metal.COPPER);
 	}
 
 	public static ItemStack of(Metal metal, int count) {
 		ItemStack stack = new ItemStack(AncientWarfareNpc.COIN.get(), count);
-		stack.getOrCreateTag().putString("metal", metal.getSerializedName());
+		stack.set(NpcComponents.METAL, metal);
 		return stack;
 	}
 
@@ -68,7 +62,7 @@ public class CoinItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
 		if (metal(stack) == Metal.ANCIENT) {
 			lines.add(Component.translatable("item.ancientwarfarenpc.coin.ancient.tooltip").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
 		}

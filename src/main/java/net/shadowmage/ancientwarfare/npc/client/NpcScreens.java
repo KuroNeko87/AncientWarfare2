@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -12,12 +13,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraft.client.gui.LayeredDraw;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
 import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
@@ -31,7 +32,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /** What the baton and the written orders show and hear in the world. */
-@Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID, value = Dist.CLIENT)
 public final class NpcScreens {
 	private NpcScreens() {}
 
@@ -40,20 +41,20 @@ public final class NpcScreens {
 	}
 
 	/** Mode and size of the group while a baton is held. */
-	static final IGuiOverlay BATON = (gui, graphics, partial, width, height) -> {
+	static final LayeredDraw.Layer BATON = (graphics, delta) -> {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player != null && player.getMainHandItem().getItem() instanceof CommandBatonItem && !Minecraft.getInstance().options.hideGui) {
 			ItemStack stack = player.getMainHandItem();
 			var text = CommandBatonItem.mode(stack).text().copy().append(" (" + CommandBatonItem.group(stack).size() + ")");
-			graphics.drawString(Minecraft.getInstance().font, text, width / 2 + 10, height / 2 + 6, 0xFFFFFF);
+			graphics.drawString(Minecraft.getInstance().font, text, graphics.guiWidth() / 2 + 10, graphics.guiHeight() / 2 + 6, 0xFFFFFF);
 		}
 	};
 
 	@SubscribeEvent
 	public static void scroll(InputEvent.MouseScrollingEvent event) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (player != null && player.isShiftKeyDown() && player.getMainHandItem().getItem() instanceof CommandBatonItem && event.getScrollDelta() != 0.0D) {
-			AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TurnBaton(event.getScrollDelta() < 0.0D));
+		if (player != null && player.isShiftKeyDown() && player.getMainHandItem().getItem() instanceof CommandBatonItem && event.getScrollDeltaY() != 0.0D) {
+			PacketDistributor.sendToServer(new AWNpcNetwork.TurnBaton(event.getScrollDeltaY() < 0.0D));
 			event.setCanceled(true);
 		}
 	}
@@ -80,7 +81,7 @@ public final class NpcScreens {
 			Set<UUID> group = new HashSet<>(CommandBatonItem.group(held));
 			for (Entity e : group.isEmpty() ? List.<Entity>of() : Minecraft.getInstance().level.entitiesForRendering()) {
 				if (e instanceof HiredNpc && group.contains(e.getUUID())) {
-					Vec3 moved = e.getPosition(event.getPartialTick()).subtract(e.position());
+					Vec3 moved = e.getPosition(event.getPartialTick().getGameTimeDeltaPartialTick(false)).subtract(e.position());
 					LevelRenderer.renderLineBox(pose, lines, e.getBoundingBox().move(moved).inflate(0.08D), 0.3F, 1.0F, 0.3F, 0.9F);
 				}
 			}
@@ -103,7 +104,7 @@ public final class NpcScreens {
 		Vec3 b = Vec3.atBottomCenterOf(to).add(0.0D, 1.1D, 0.0D);
 		Vec3 n = b.subtract(a).normalize();
 		for (Vec3 p : new Vec3[] {a, b}) {
-			lines.vertex(pose.last().pose(), (float) p.x, (float) p.y, (float) p.z).color(1.0F, 0.8F, 0.2F, 0.6F).normal(pose.last().normal(), (float) n.x, (float) n.y, (float) n.z).endVertex();
+			lines.addVertex(pose.last(), (float) p.x, (float) p.y, (float) p.z).setColor(1.0F, 0.8F, 0.2F, 0.6F).setNormal(pose.last(), (float) n.x, (float) n.y, (float) n.z);
 		}
 	}
 }

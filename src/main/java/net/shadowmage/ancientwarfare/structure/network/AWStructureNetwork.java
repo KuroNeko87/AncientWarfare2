@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.network;
 
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import io.netty.buffer.Unpooled;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -11,6 +14,9 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -28,12 +34,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraftforge.items.ItemHandlerHelper;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.core.replace.Replacements.Status;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
@@ -73,38 +78,44 @@ public final class AWStructureNetwork {
 	private static final int MAX_PREVIEW_BYTES = 900_000;
 	/** What a plan is drawn on. */
 	public static final TagKey<Item> PLAN_PAPER = ItemTags.create(AncientWarfareStructure.id("plan_paper"));
+	private static final StreamCodec<RegistryFriendlyByteBuf, List<Component>> LINES = ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list());
 	private static final Set<String> TEXTS = Set.of("id", "title", "author", "category", "faction");
 	private static final Set<String> FLAGS = Set.of("entities", "contents", "construction", "vanilla", "overwrite");
-	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(AncientWarfareStructure.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
 	private AWStructureNetwork() {}
 
-	public static void register() {
-		CHANNEL.registerMessage(0, ScannerAction.class, ScannerAction::write, ScannerAction::read, ScannerAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-		CHANNEL.registerMessage(1, BuilderAction.class, BuilderAction::write, BuilderAction::read, BuilderAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-		CHANNEL.registerMessage(2, MarkerEdit.class, MarkerEdit::write, MarkerEdit::read, MarkerEdit::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-		CHANNEL.registerMessage(3, Messages.class, Messages::write, Messages::read, Messages::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-		CHANNEL.registerMessage(4, BuildingList.class, BuildingList::write, BuildingList::read, BuildingList::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-		CHANNEL.registerMessage(5, Preview.class, Preview::write, Preview::read, Preview::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-		CHANNEL.registerMessage(6, DraftAction.class, DraftAction::write, DraftAction::read, DraftAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-		CHANNEL.registerMessage(7, SiteAction.class, SiteAction::write, SiteAction::read, SiteAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-		CHANNEL.registerMessage(8, SiteState.class, SiteState::write, SiteState::read, SiteState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-		CHANNEL.registerMessage(9, Zones.class, Zones::write, Zones::read, Zones::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-		CHANNEL.registerMessage(10, BlockSettings.class, BlockSettings::write, BlockSettings::read, BlockSettings::handle); // both ways
+	public static void register(RegisterPayloadHandlersEvent event) {
+		PayloadRegistrar registrar = event.registrar(VERSION);
+		registrar.playToServer(ScannerAction.TYPE, ScannerAction.CODEC, ScannerAction::handle);
+		registrar.playToServer(BuilderAction.TYPE, BuilderAction.CODEC, BuilderAction::handle);
+		registrar.playToServer(MarkerEdit.TYPE, MarkerEdit.CODEC, MarkerEdit::handle);
+		registrar.playToClient(Messages.TYPE, Messages.CODEC, Messages::handle);
+		registrar.playToClient(BuildingList.TYPE, BuildingList.CODEC, BuildingList::handle);
+		registrar.playToClient(Preview.TYPE, Preview.CODEC, Preview::handle);
+		registrar.playToServer(DraftAction.TYPE, DraftAction.CODEC, DraftAction::handle);
+		registrar.playToServer(SiteAction.TYPE, SiteAction.CODEC, SiteAction::handle);
+		registrar.playToClient(SiteState.TYPE, SiteState.CODEC, SiteState::handle);
+		registrar.playToClient(Zones.TYPE, Zones.CODEC, Zones::handle);
+		registrar.playBidirectional(BlockSettings.TYPE, BlockSettings.CODEC, BlockSettings::handle);
 	}
 
 	public static void zones(ServerPlayer player, List<Protection.Zone> zones) {
 		send(player, new Zones(zones));
 	}
 
-	public record Zones(List<Protection.Zone> zones) {
-		void write(FriendlyByteBuf buf) {buf.writeCollection(zones, (b, z) -> z.write(b));}
+	public record Zones(List<Protection.Zone> zones) implements CustomPacketPayload {
+		public static final Type<Zones> TYPE = new Type<>(AncientWarfareStructure.id("zones"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Zones> CODEC = StreamCodec.ofMember(Zones::write, Zones::read);
 
-		static Zones read(FriendlyByteBuf buf) {return new Zones(buf.readList(Protection.Zone::read));}
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			context.get().enqueueWork(() -> Protection.show(zones));
-			context.get().setPacketHandled(true);
+		void write(RegistryFriendlyByteBuf buf) {buf.writeCollection(zones, (b, z) -> z.write(b));}
+
+		static Zones read(RegistryFriendlyByteBuf buf) {return new Zones(buf.readList(Protection.Zone::read));}
+
+		void handle(IPayloadContext context) {
+			Protection.show(zones);
 		}
 	}
 
@@ -117,8 +128,8 @@ public final class AWStructureNetwork {
 		return false;
 	}
 
-	static void send(ServerPlayer player, Object message) {
-		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+	static void send(ServerPlayer player, CustomPacketPayload message) {
+		PacketDistributor.sendToPlayer(player, message);
 	}
 
 	/** The building tools work on these blocks; anything else opens their settings. */
@@ -221,13 +232,13 @@ public final class AWStructureNetwork {
 		// Something will be missing: nobody should find that out afterwards.
 		List<Component> missing = p.report.missing();
 		String asked = p.building.id() + " " + p.spot + " " + level.dimension().location();
-		if (!missing.isEmpty() && !stack.getOrCreateTag().getString("asked").equals(asked)) {
-			stack.getOrCreateTag().putString("asked", asked);
+		if (!missing.isEmpty() && !asked.equals(stack.get(AWStructureComponents.ASKED))) {
+			stack.set(AWStructureComponents.ASKED, asked);
 			missing.add(0, Component.translatable("message.ancientwarfarestructure.confirm_missing").withStyle(ChatFormatting.GOLD));
 			messages(player, missing);
 			return false;
 		}
-		stack.removeTagKey("asked");
+		stack.remove(AWStructureComponents.ASKED);
 		if (p.resolved != null) {
 			BuildingPlacer.place(level, p.resolved, p.spot, player.getUUID());
 		} else {
@@ -261,44 +272,47 @@ public final class AWStructureNetwork {
 		return out;
 	}
 
-	public record ScannerAction(InteractionHand hand, CompoundTag settings, int action) {
+	public record ScannerAction(InteractionHand hand, CompoundTag settings, int action) implements CustomPacketPayload {
+		public static final Type<ScannerAction> TYPE = new Type<>(AncientWarfareStructure.id("scanner_action"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, ScannerAction> CODEC = StreamCodec.ofMember(ScannerAction::write, ScannerAction::read);
+
 		public static final int SAVE = 0;
 		public static final int VALIDATE = 1;
 		public static final int EXPORT = 2;
 
-		void write(FriendlyByteBuf buf) {
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeEnum(hand);
 			buf.writeNbt(settings);
 			buf.writeByte(action);
 		}
 
-		static ScannerAction read(FriendlyByteBuf buf) {
+		static ScannerAction read(RegistryFriendlyByteBuf buf) {
 			return new ScannerAction(buf.readEnum(InteractionHand.class), buf.readNbt(), buf.readByte());
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			ServerPlayer player = context.get().getSender();
-			context.get().enqueueWork(() -> {
-				if (player == null || settings == null || !(player.getItemInHand(hand).getItem() instanceof StructureScannerItem) || !allowed(player)) {
-					return;
-				}
-				ItemStack stack = player.getItemInHand(hand);
-				CompoundTag clean = new CompoundTag();
-				TEXTS.forEach(k -> clean.putString(k, settings.getString(k).substring(0, Math.min(160, settings.getString(k).length()))));
-				FLAGS.forEach(k -> clean.putBoolean(k, settings.getBoolean(k)));
-				StructureScannerItem.saveSettings(stack, clean);
-				if (action == SAVE) {
-					return;
-				}
-				BuildingExporter.Request request = StructureScannerItem.request(stack);
-				if (request == null || !StructureScannerItem.inDimension(stack, player.level())) {
-					messages(player, List.of(Component.translatable("message.ancientwarfarestructure.export.bad_name", clean.getString("id")).withStyle(ChatFormatting.RED)));
-					return;
-				}
-				boolean export = action == EXPORT;
-				messages(player, describe(export ? BuildingExporter.export(player.serverLevel(), request) : BuildingExporter.validate(player.serverLevel(), request), export));
-			});
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			ServerPlayer player = (ServerPlayer) context.player();
+			if (settings == null || !(player.getItemInHand(hand).getItem() instanceof StructureScannerItem) || !allowed(player)) {
+				return;
+			}
+			ItemStack stack = player.getItemInHand(hand);
+			CompoundTag clean = new CompoundTag();
+			TEXTS.forEach(k -> clean.putString(k, settings.getString(k).substring(0, Math.min(160, settings.getString(k).length()))));
+			FLAGS.forEach(k -> clean.putBoolean(k, settings.getBoolean(k)));
+			StructureScannerItem.saveSettings(stack, clean);
+			if (action == SAVE) {
+				return;
+			}
+			BuildingExporter.Request request = StructureScannerItem.request(stack);
+			if (request == null || !StructureScannerItem.inDimension(stack, player.level())) {
+				messages(player, List.of(Component.translatable("message.ancientwarfarestructure.export.bad_name", clean.getString("id")).withStyle(ChatFormatting.RED)));
+				return;
+			}
+			boolean export = action == EXPORT;
+			messages(player, describe(export ? BuildingExporter.export(player.serverLevel(), request) : BuildingExporter.validate(player.serverLevel(), request), export));
 		}
 	}
 
@@ -306,25 +320,28 @@ public final class AWStructureNetwork {
 		LIST, SELECT, ROTATE, MIRROR, NORTH, SOUTH, EAST, WEST, UP, DOWN, PLACE, UNDO, CLEAR
 	}
 
-	public record BuilderAction(InteractionHand hand, Button button, String id) {
-		void write(FriendlyByteBuf buf) {
+	public record BuilderAction(InteractionHand hand, Button button, String id) implements CustomPacketPayload {
+		public static final Type<BuilderAction> TYPE = new Type<>(AncientWarfareStructure.id("builder_action"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, BuilderAction> CODEC = StreamCodec.ofMember(BuilderAction::write, BuilderAction::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeEnum(hand);
 			buf.writeEnum(button);
 			buf.writeUtf(id, 256);
 		}
 
-		static BuilderAction read(FriendlyByteBuf buf) {
+		static BuilderAction read(RegistryFriendlyByteBuf buf) {
 			return new BuilderAction(buf.readEnum(InteractionHand.class), buf.readEnum(Button.class), buf.readUtf(256));
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			ServerPlayer player = context.get().getSender();
-			context.get().enqueueWork(() -> {
-				if (player != null && player.getItemInHand(hand).getItem() instanceof StructureBuilderItem && allowed(player)) {
-					run(player, player.getItemInHand(hand));
-				}
-			});
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			ServerPlayer player = (ServerPlayer) context.player();
+			if (player.getItemInHand(hand).getItem() instanceof StructureBuilderItem && allowed(player)) {
+				run(player, player.getItemInHand(hand));
+			}
 		}
 
 		private void run(ServerPlayer player, ItemStack stack) {
@@ -334,7 +351,7 @@ public final class AWStructureNetwork {
 				case SELECT -> {
 					ResourceLocation wanted = ResourceLocation.tryParse(id);
 					if (wanted != null && building(player, wanted) != null) {
-						stack.getOrCreateTag().putString("building", wanted.toString());
+						stack.set(AWStructureComponents.BUILDING, wanted);
 						if (spot != null) {
 							preview(player, stack);
 						}
@@ -343,7 +360,7 @@ public final class AWStructureNetwork {
 				case PLACE -> place(player, stack);
 				case UNDO -> undo(player);
 				case CLEAR -> {
-					stack.removeTagKey("at");
+					StructureBuilderItem.forget(stack);
 					send(player, Preview.CLEAR);
 				}
 				default -> {
@@ -367,25 +384,28 @@ public final class AWStructureNetwork {
 	}
 
 	/** Drafting station: open to everybody, but only for buildings that may be constructed. */
-	public record DraftAction(BlockPos pos, Draft action, String id) {
-		void write(FriendlyByteBuf buf) {
+	public record DraftAction(BlockPos pos, Draft action, String id) implements CustomPacketPayload {
+		public static final Type<DraftAction> TYPE = new Type<>(AncientWarfareStructure.id("draft_action"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, DraftAction> CODEC = StreamCodec.ofMember(DraftAction::write, DraftAction::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeBlockPos(pos);
 			buf.writeEnum(action);
 			buf.writeUtf(id, 256);
 		}
 
-		static DraftAction read(FriendlyByteBuf buf) {
+		static DraftAction read(RegistryFriendlyByteBuf buf) {
 			return new DraftAction(buf.readBlockPos(), buf.readEnum(Draft.class), buf.readUtf(256));
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			ServerPlayer player = context.get().getSender();
-			context.get().enqueueWork(() -> {
-				if (player != null && near(player, pos) && player.level().getBlockState(pos).getBlock() instanceof DraftingStationBlock) {
-					run(player);
-				}
-			});
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			ServerPlayer player = (ServerPlayer) context.player();
+			if (near(player, pos) && player.level().getBlockState(pos).getBlock() instanceof DraftingStationBlock) {
+				run(player);
+			}
 		}
 
 		private void run(ServerPlayer player) {
@@ -419,7 +439,7 @@ public final class AWStructureNetwork {
 				player.getInventory().removeItem(slot, 1);
 			}
 			ItemStack plan = new ItemStack(AWStructureRegistries.CONSTRUCTION_PLAN.get());
-			plan.getOrCreateTag().putString("building", building.id().toString());
+			plan.set(AWStructureComponents.BUILDING, building.id());
 			ItemHandlerHelper.giveItemToPlayer(player, plan);
 			messages(player, List.of(Component.translatable("message.ancientwarfarestructure.drawn", building.title()).withStyle(ChatFormatting.GREEN)));
 		}
@@ -433,52 +453,66 @@ public final class AWStructureNetwork {
 		send(player, new SiteState(first, site.getBlockPos(), site.title(), site.percent(), site.paused(), site.mayManage(player), site.describe()));
 	}
 
-	public record SiteAction(BlockPos pos, boolean toggle) {
-		void write(FriendlyByteBuf buf) {
+	public record SiteAction(BlockPos pos, boolean toggle) implements CustomPacketPayload {
+		public static final Type<SiteAction> TYPE = new Type<>(AncientWarfareStructure.id("site_action"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, SiteAction> CODEC = StreamCodec.ofMember(SiteAction::write, SiteAction::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeBlockPos(pos);
 			buf.writeBoolean(toggle);
 		}
 
-		static SiteAction read(FriendlyByteBuf buf) {return new SiteAction(buf.readBlockPos(), buf.readBoolean());}
+		static SiteAction read(RegistryFriendlyByteBuf buf) {return new SiteAction(buf.readBlockPos(), buf.readBoolean());}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			ServerPlayer player = context.get().getSender();
-			context.get().enqueueWork(() -> {
-				if (player != null && near(player, pos) && player.level().getBlockEntity(pos) instanceof ConstructionSiteBlockEntity site) {
-					if (toggle && site.mayManage(player)) {
-						site.setPaused(!site.paused());
-					}
-					openSite(player, site, false);
+		void handle(IPayloadContext context) {
+			ServerPlayer player = (ServerPlayer) context.player();
+			if (near(player, pos) && player.level().getBlockEntity(pos) instanceof ConstructionSiteBlockEntity site) {
+				if (toggle && site.mayManage(player)) {
+					site.setPaused(!site.paused());
 				}
-			});
-			context.get().setPacketHandled(true);
+				openSite(player, site, false);
+			}
 		}
 	}
 
 	/** @param first opens the screen; later ones only bring it up to date */
-	public record SiteState(boolean first, BlockPos pos, Component title, int percent, boolean paused, boolean manage, List<Component> lines) {
-		void write(FriendlyByteBuf buf) {
+	public record SiteState(boolean first, BlockPos pos, Component title, int percent, boolean paused, boolean manage, List<Component> lines) implements CustomPacketPayload {
+		public static final Type<SiteState> TYPE = new Type<>(AncientWarfareStructure.id("site_state"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, SiteState> CODEC = StreamCodec.ofMember(SiteState::write, SiteState::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeBoolean(first);
 			buf.writeBlockPos(pos);
-			buf.writeComponent(title);
+			ComponentSerialization.STREAM_CODEC.encode(buf, title);
 			buf.writeByte(percent);
 			buf.writeBoolean(paused);
 			buf.writeBoolean(manage);
-			buf.writeCollection(lines, FriendlyByteBuf::writeComponent);
+			LINES.encode(buf, lines);
 		}
 
-		static SiteState read(FriendlyByteBuf buf) {
-			return new SiteState(buf.readBoolean(), buf.readBlockPos(), buf.readComponent(), buf.readByte(), buf.readBoolean(), buf.readBoolean(), buf.readList(FriendlyByteBuf::readComponent));
+		static SiteState read(RegistryFriendlyByteBuf buf) {
+			return new SiteState(buf.readBoolean(), buf.readBlockPos(), ComponentSerialization.STREAM_CODEC.decode(buf), buf.readByte(), buf.readBoolean(), buf.readBoolean(), LINES.decode(buf));
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			context.get().enqueueWork(() -> StructureClient.openSite(this));
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			StructureClient.openSite(this);
 		}
 	}
 
-	public record MarkerEdit(BlockPos pos, MarkerKind kind, String id, String faction, int count) {
-		void write(FriendlyByteBuf buf) {
+	public record MarkerEdit(BlockPos pos, MarkerKind kind, String id, String faction, int count) implements CustomPacketPayload {
+		public static final Type<MarkerEdit> TYPE = new Type<>(AncientWarfareStructure.id("marker_edit"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarkerEdit> CODEC = StreamCodec.ofMember(MarkerEdit::write, MarkerEdit::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeBlockPos(pos);
 			buf.writeEnum(kind);
 			buf.writeUtf(id, 256);
@@ -486,46 +520,56 @@ public final class AWStructureNetwork {
 			buf.writeVarInt(count);
 		}
 
-		static MarkerEdit read(FriendlyByteBuf buf) {
+		static MarkerEdit read(RegistryFriendlyByteBuf buf) {
 			return new MarkerEdit(buf.readBlockPos(), buf.readEnum(MarkerKind.class), buf.readUtf(256), buf.readUtf(64), buf.readVarInt());
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			ServerPlayer player = context.get().getSender();
-			context.get().enqueueWork(() -> {
-				if (player != null && player.canUseGameMasterBlocks() && player.distanceToSqr(pos.getCenter()) < 64.0D && player.level().isLoaded(pos)
-						&& player.level().getBlockEntity(pos) instanceof BuildingMarkerBlockEntity marker) {
-					marker.set(kind, id.trim(), faction.trim(), count);
-				}
-			});
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			ServerPlayer player = (ServerPlayer) context.player();
+			if (player.canUseGameMasterBlocks() && player.distanceToSqr(pos.getCenter()) < 64.0D && player.level().isLoaded(pos)
+					&& player.level().getBlockEntity(pos) instanceof BuildingMarkerBlockEntity marker) {
+				marker.set(kind, id.trim(), faction.trim(), count);
+			}
 		}
 	}
 
-	public record Messages(List<Component> lines) {
-		void write(FriendlyByteBuf buf) {buf.writeCollection(lines, FriendlyByteBuf::writeComponent);}
+	public record Messages(List<Component> lines) implements CustomPacketPayload {
+		public static final Type<Messages> TYPE = new Type<>(AncientWarfareStructure.id("messages"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Messages> CODEC = StreamCodec.ofMember(Messages::write, Messages::read);
 
-		static Messages read(FriendlyByteBuf buf) {return new Messages(buf.readList(FriendlyByteBuf::readComponent));}
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			context.get().enqueueWork(() -> StructureClient.messages(lines));
-			context.get().setPacketHandled(true);
+		void write(RegistryFriendlyByteBuf buf) {LINES.encode(buf, lines);}
+
+		static Messages read(RegistryFriendlyByteBuf buf) {return new Messages(LINES.decode(buf));}
+
+		void handle(IPayloadContext context) {
+			StructureClient.messages(lines);
 		}
 	}
 
-	public record BuildingList(List<ResourceLocation> ids) {
-		void write(FriendlyByteBuf buf) {buf.writeCollection(ids.subList(0, Math.min(ids.size(), 12_000)), FriendlyByteBuf::writeResourceLocation);}
+	public record BuildingList(List<ResourceLocation> ids) implements CustomPacketPayload {
+		public static final Type<BuildingList> TYPE = new Type<>(AncientWarfareStructure.id("building_list"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, BuildingList> CODEC = StreamCodec.ofMember(BuildingList::write, BuildingList::read);
 
-		static BuildingList read(FriendlyByteBuf buf) {return new BuildingList(buf.readList(FriendlyByteBuf::readResourceLocation));}
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			context.get().enqueueWork(() -> StructureClient.setBuildings(ids));
-			context.get().setPacketHandled(true);
+		void write(RegistryFriendlyByteBuf buf) {buf.writeCollection(ids.subList(0, Math.min(ids.size(), 12_000)), FriendlyByteBuf::writeResourceLocation);}
+
+		static BuildingList read(RegistryFriendlyByteBuf buf) {return new BuildingList(buf.readList(FriendlyByteBuf::readResourceLocation));}
+
+		void handle(IPayloadContext context) {
+			StructureClient.setBuildings(ids);
 		}
 	}
 
 	/** The outline, and unless the building is huge, every block of it as runs of one state in x, z, y order. */
-	public record Preview(@Nullable BoundingBox box, BlockPos entrance, byte[] runs) {
+	public record Preview(@Nullable BoundingBox box, BlockPos entrance, byte[] runs) implements CustomPacketPayload {
+		public static final Type<Preview> TYPE = new Type<>(AncientWarfareStructure.id("preview"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Preview> CODEC = StreamCodec.ofMember(Preview::write, Preview::read);
+
 		static final Preview CLEAR = new Preview(null, BlockPos.ZERO, new byte[0]);
 
 		static Preview of(ServerPlayer player, BuildingResolver.Resolved resolved, Spot spot) {
@@ -564,7 +608,10 @@ public final class AWStructureNetwork {
 			return new Preview(box, spot.entrance(), runs);
 		}
 
-		void write(FriendlyByteBuf buf) {
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeBoolean(box != null);
 			if (box != null) {
 				buf.writeBlockPos(new BlockPos(box.minX(), box.minY(), box.minZ()));
@@ -574,13 +621,12 @@ public final class AWStructureNetwork {
 			}
 		}
 
-		static Preview read(FriendlyByteBuf buf) {
+		static Preview read(RegistryFriendlyByteBuf buf) {
 			return buf.readBoolean() ? new Preview(BoundingBox.fromCorners(buf.readBlockPos(), buf.readBlockPos()), buf.readBlockPos(), buf.readByteArray()) : CLEAR;
 		}
 
-		void handle(Supplier<NetworkEvent.Context> context) {
-			context.get().enqueueWork(() -> StructureClient.setPreview(this));
-			context.get().setPacketHandled(true);
+		void handle(IPayloadContext context) {
+			StructureClient.setPreview(this);
 		}
 	}
 }

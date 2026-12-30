@@ -6,25 +6,25 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:ingots/steel"
+        "tag": "c:ingots/steel"
       },
       "count": 10
     },
     {
       "ingredient": {
-        "tag": "forge:ingots/iron"
+        "tag": "c:ingots/iron"
       },
       "count": 8
     },
     {
       "ingredient": {
-        "tag": "forge:gears/iron"
+        "tag": "c:gears/iron"
       },
       "count": 3
     },
     {
       "ingredient": {
-        "tag": "forge:bearings/iron"
+        "tag": "c:bearings/iron"
       },
       "count": 2
     }

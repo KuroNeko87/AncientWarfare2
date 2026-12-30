@@ -1,0 +1,25 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:leadership",
+ "pattern": [
+  "GF",
+  "GB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:book"
+  },
+  "F": {
+   "item": "ancientwarfarenpc:food_bundle"
+  },
+  "G": {
+   "tag": "c:ingots/gold"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarenpc:npc_spawner",
+  "components": {
+   "ancientwarfarenpc:npc_kind": "priest"
+  }
+ }
+}

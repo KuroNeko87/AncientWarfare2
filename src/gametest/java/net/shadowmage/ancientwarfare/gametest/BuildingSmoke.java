@@ -87,7 +87,7 @@ final class BuildingSmoke {
 				home = mc.player.blockPosition().offset(12, 0, 0);
 				ClientSmoke.server(mc, p -> {
 					p.setGameMode(GameType.CREATIVE);
-					p.getAttribute(net.minecraftforge.common.ForgeMod.BLOCK_REACH.get()).setBaseValue(60.0D); // clicks everything from one place
+					p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(60.0D); // clicks everything from one place
 					ServerLevel level = p.serverLevel();
 					for (BlockPos pos : BlockPos.betweenClosed(ground(0, 1, 0), ground(6, 4, 6))) {
 						boolean wall = pos.getX() == home.getX() || pos.getX() == home.getX() + 6 || pos.getZ() == home.getZ() || pos.getZ() == home.getZ() + 6;
@@ -130,7 +130,7 @@ final class BuildingSmoke {
 			}
 			case 90 -> {
 				Path pack = BuildingExporter.root().resolve("awsmoke");
-				boolean done = Files.exists(pack.resolve("data/awsmoke/structures/cottage.nbt")) && Files.exists(pack.resolve("data/awsmoke/aw_buildings/cottage.json"));
+				boolean done = Files.exists(pack.resolve("data/awsmoke/structure/cottage.nbt")) && Files.exists(pack.resolve("data/awsmoke/aw_buildings/cottage.json"));
 				ClientSmoke.check(done || messages().contains("exists"), "exported from the screen: " + messages());
 				ClientSmoke.shot(mc, "6_export");
 				mc.setScreen(null);

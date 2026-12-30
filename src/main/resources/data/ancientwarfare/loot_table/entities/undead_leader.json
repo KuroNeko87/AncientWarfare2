@@ -1,0 +1,47 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "name": "coins",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "value": "ancientwarfare:entities/leader"
+    }
+   ]
+  },
+  {
+   "name": "items",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:bone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 0,
+        "max": 2
+       }
+      },
+      {
+       "function": "minecraft:enchanted_count_increase",
+       "count": 0,
+       "limit": 4,
+       "enchantment": "minecraft:looting"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:loot_table",
+     "weight": 1,
+     "value": "minecraft:entities/zombie"
+    }
+   ]
+  }
+ ]
+}

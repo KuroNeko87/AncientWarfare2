@@ -8,7 +8,7 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:gunpowder"
+        "tag": "c:gunpowders"
       },
       "count": 16
     },
@@ -20,7 +20,7 @@
     },
     {
       "ingredient": {
-        "tag": "forge:ingots/iron"
+        "tag": "c:ingots/iron"
       },
       "count": 16
     },

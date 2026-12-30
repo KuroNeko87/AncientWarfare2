@@ -6,7 +6,9 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"copper\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
         }
       ],
       "goods": [
@@ -22,13 +24,19 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 4,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "minecraft:potion",
-          "nbt": "{Potion:\"minecraft:water_breathing\"}"
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:water_breathing"
+            }
+          }
         }
       ],
       "stock": 6,
@@ -39,13 +47,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 9,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarevehicle:spawner",
-          "nbt": "{spawnData:{level:0}}"
+          "components": {
+            "minecraft:custom_data": "{spawnData:{level:0}}"
+          }
         }
       ],
       "stock": 5,
@@ -56,13 +68,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 12,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarevehicle:spawner",
-          "nbt": "{spawnData:{level:1}}"
+          "components": {
+            "minecraft:custom_data": "{spawnData:{level:1}}"
+          }
         }
       ],
       "stock": 3,
@@ -73,13 +89,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 15,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarevehicle:spawner",
-          "nbt": "{spawnData:{level:2}}"
+          "components": {
+            "minecraft:custom_data": "{spawnData:{level:2}}"
+          }
         }
       ],
       "stock": 2,
@@ -90,13 +110,17 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 20,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
           "item": "ancientwarfarevehicle:spawner",
-          "nbt": "{spawnData:{level:3}}"
+          "components": {
+            "minecraft:custom_data": "{spawnData:{level:3}}"
+          }
         }
       ],
       "stock": 1,

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.town;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 
@@ -24,9 +24,13 @@ import javax.annotation.Nullable;
 
 /** Where the people of a settlement belong. */
 public class TownHallBlock extends BaseEntityBlock {
+	private static final MapCodec<TownHallBlock> CODEC = simpleCodec(TownHallBlock::new);
 	public TownHallBlock(Properties properties) {
 		super(properties);
 	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -52,10 +56,10 @@ public class TownHallBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (player instanceof ServerPlayer visitor && level.getBlockEntity(pos) instanceof TownHallBlockEntity hall) {
 			if (hall.mayUse(player)) {
-				NetworkHooks.openScreen(visitor, hall, buf -> buf.writeBlockPos(pos));
+				visitor.openMenu(hall, buf -> buf.writeBlockPos(pos));
 			} else {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.not_yours", getName(), hall.owner() == null ? "" : hall.owner().name()), true);
 			}

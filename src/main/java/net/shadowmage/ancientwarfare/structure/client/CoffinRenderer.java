@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.world.phys.AABB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -135,5 +136,10 @@ public class CoffinRenderer implements BlockEntityRenderer<LootDropBlockEntity> 
 	@Override
 	public boolean shouldRenderOffScreen(LootDropBlockEntity be) {
 		return true;
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(LootDropBlockEntity block) {
+		return block.renderBox();
 	}
 }

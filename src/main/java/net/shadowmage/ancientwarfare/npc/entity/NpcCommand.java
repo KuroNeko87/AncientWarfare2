@@ -35,7 +35,7 @@ public record NpcCommand(Type type, @Nullable BlockPos pos, @Nullable UUID entit
 	static NpcCommand read(CompoundTag tag) {
 		for (Type type : Type.values()) {
 			if (type.name().equalsIgnoreCase(tag.getString("type"))) {
-				BlockPos pos = tag.contains("pos") ? NbtUtils.readBlockPos(tag.getCompound("pos")) : null;
+				BlockPos pos = NbtUtils.readBlockPos(tag, "pos").orElse(null);
 				UUID entity = tag.hasUUID("entity") ? tag.getUUID("entity") : null;
 				return (type == Type.GUARD ? entity : pos) == null ? null : new NpcCommand(type, pos, entity);
 			}

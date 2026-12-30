@@ -1,10 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.entity;
 
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 import javax.annotation.Nullable;
@@ -45,8 +43,8 @@ public class SeatEntity extends Entity {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		entityData.define(FACING, -1);
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		data.define(FACING, -1);
 	}
 
 	@Override
@@ -56,9 +54,10 @@ public class SeatEntity extends Entity {
 		}
 	}
 
+	/** A player's own point for sitting is 0.6 above the feet, which puts the feet 0.35 below the seat. */
 	@Override
-	public double getPassengersRidingOffset() {
-		return 0.0D;
+	protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+		return new Vec3(0.0D, 0.25D, 0.0D);
 	}
 
 	@Override
@@ -84,9 +83,4 @@ public class SeatEntity extends Entity {
 
 	@Override
 	protected void addAdditionalSaveData(CompoundTag tag) {}
-
-	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket() {
-		return NetworkHooks.getEntitySpawningPacket(this);
-	}
 }

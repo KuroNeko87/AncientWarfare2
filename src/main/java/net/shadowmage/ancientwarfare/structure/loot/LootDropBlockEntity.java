@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Clearable;
@@ -42,15 +43,15 @@ public class LootDropBlockEntity extends SyncedBlockEntity implements LootContai
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		loot.read(tag);
 		openedAt = tag.contains("openedAt") ? tag.getLong("openedAt") : -1;
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		loot.write(tag);
 		if (openedAt >= 0) {
 			tag.putLong("openedAt", openedAt);
@@ -59,7 +60,7 @@ public class LootDropBlockEntity extends SyncedBlockEntity implements LootContai
 
 	/** Clients need to know nothing about what is inside. */
 	@Override
-	public CompoundTag getUpdateTag() {
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		if (openedAt >= 0) {
 			tag.putLong("openedAt", openedAt);
@@ -67,8 +68,8 @@ public class LootDropBlockEntity extends SyncedBlockEntity implements LootContai
 		return tag;
 	}
 
-	@Override
-	public AABB getRenderBoundingBox() {
+	/** Where its picture can be seen. */
+	public AABB renderBox() {
 		return new AABB(worldPosition).inflate(3.0D);
 	}
 }

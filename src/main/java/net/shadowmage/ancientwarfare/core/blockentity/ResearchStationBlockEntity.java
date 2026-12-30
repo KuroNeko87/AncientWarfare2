@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.blockentity;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -10,11 +12,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import net.shadowmage.ancientwarfare.core.block.ResearchStationBlock;
 import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
@@ -34,7 +33,6 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 	public static final double MAX_ENERGY = 1600.0D;
 	private static final int START_CHECK_INTERVAL = 40;
 	public final ItemStackHandler resources = inventory(9);
-	private LazyOptional<IItemHandler> resourcesCapability = LazyOptional.of(() -> resources);
 	private double energy;
 	private int startCheckDelay;
 	private boolean useAdjacentInventory;
@@ -96,9 +94,8 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 		if (!useAdjacentInventory || !level.isLoaded(target)) {
 			return false;
 		}
-		BlockEntity neighbour = level.getBlockEntity(target);
-		return neighbour != null && neighbour.getCapability(ForgeCapabilities.ITEM_HANDLER, inventorySide)
-				.map(h -> CountedIngredient.consumeAll(h, goal.resources())).orElse(false);
+		IItemHandler neighbour = level.getCapability(Capabilities.ItemHandler.BLOCK, target, inventorySide);
+		return neighbour != null && CountedIngredient.consumeAll(neighbour, goal.resources());
 	}
 
 	public void addEnergy(double amount) {
@@ -162,27 +159,10 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 	}
 
 	@Override
-	public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-		return !remove && capability == ForgeCapabilities.ITEM_HANDLER ? resourcesCapability.cast() : super.getCapability(capability, side);
-	}
-
-	@Override
-	public void invalidateCaps() {
-		super.invalidateCaps();
-		resourcesCapability.invalidate();
-	}
-
-	@Override
-	public void reviveCaps() {
-		super.reviveCaps();
-		resourcesCapability = LazyOptional.of(() -> resources);
-	}
-
-	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
-		tag.put("book", book.serializeNBT());
-		tag.put("resources", resources.serializeNBT());
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.put("book", book.serializeNBT(registries));
+		tag.put("resources", resources.serializeNBT(registries));
 		tag.putDouble("energy", energy);
 		tag.putBoolean("useAdjacentInventory", useAdjacentInventory);
 		tag.putByte("inventoryDirection", (byte) inventoryDirection.get3DDataValue());
@@ -190,10 +170,10 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
-		book.deserializeNBT(tag.getCompound("book"));
-		resources.deserializeNBT(tag.getCompound("resources"));
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		book.deserializeNBT(registries, tag.getCompound("book"));
+		resources.deserializeNBT(registries, tag.getCompound("resources"));
 		energy = Math.max(0.0D, Math.min(MAX_ENERGY, tag.getDouble("energy")));
 		useAdjacentInventory = tag.getBoolean("useAdjacentInventory");
 		inventoryDirection = Direction.from3DDataValue(tag.getByte("inventoryDirection"));

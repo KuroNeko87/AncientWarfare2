@@ -26,9 +26,9 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.config.AWCompatConfig;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementType;
@@ -74,7 +74,7 @@ public class BuildingGameTests {
 	}
 
 	private static ResourceLocation rl(String id) {
-		return new ResourceLocation(id);
+		return ResourceLocation.parse(id);
 	}
 
 	private static CompoundTag state(String name, String... properties) {
@@ -209,18 +209,18 @@ public class BuildingGameTests {
 	public static void replacementsArePlacedAndReported(GameTestHelper h) {
 		TemplateBuilder b = new TemplateBuilder(new Vec3i(3, 1, 2));
 		b.block(new BlockPos(0, 0, 0), state("awtest:slab", "half", "top"), null);
-		b.block(new BlockPos(1, 0, 0), state("awtest:chest"), snbt("{id:\"awtest:chest\",aw_legacy:1b,secret:1,Items:[{Slot:3b,id:\"awtest:sword_x\",Count:1b,tag:{Damage:5}},{Slot:4b,id:\"minecraft:bread\",Count:7b},{Slot:5b,id:\"awtest:nothing\",Count:1b}]}"));
+		b.block(new BlockPos(1, 0, 0), state("awtest:chest"), snbt("{id:\"awtest:chest\",aw_legacy:1b,secret:1,Items:[{Slot:3b,id:\"awtest:sword_x\",count:1,components:{\"minecraft:damage\":5}},{Slot:4b,id:\"minecraft:bread\",count:7},{Slot:5b,id:\"awtest:nothing\",count:1}]}"));
 		b.block(new BlockPos(2, 0, 0), state("awtest:empty"), null);
-		b.block(new BlockPos(0, 0, 1), state("minecraft:chest", "facing", "north"), snbt("{id:\"minecraft:chest\",Items:[{Slot:0b,id:\"awtest:sword_x\",Count:1b}]}"));
+		b.block(new BlockPos(0, 0, 1), state("minecraft:chest", "facing", "north"), snbt("{id:\"minecraft:chest\",Items:[{Slot:0b,id:\"awtest:sword_x\",count:1}]}"));
 		b.entity(1.5, 1, 1.5, snbt("{id:\"awtest:beast\",Health:900f,CustomName:'{\"text\":\"Bob\"}'}"));
 		b.entity(1.5, 1, 1.5, snbt("{id:\"awtest:unknown_beast\"}"));
 		BuildingResolver.Resolved r = place(h, CORNER, b.build(), null);
 		check(h.getBlockState(ORIGIN).getValue(BlockStateProperties.SLAB_TYPE) == SlabType.TOP, "property map ignored");
-		BarrelBlockEntity barrel = (BarrelBlockEntity) h.getBlockEntity(ORIGIN.east());
+		BarrelBlockEntity barrel = (BarrelBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.east()));
 		check(barrel.getItem(3).is(Items.IRON_SWORD) && !barrel.getItem(3).isDamaged(), "item not replaced cleanly: " + barrel.getItem(3));
 		check(barrel.getItem(4).is(Items.BREAD) && barrel.getItem(4).getCount() == 7, "installed item lost");
 		check(barrel.getItem(5).isEmpty(), "uncovered item appeared");
-		check(((ChestBlockEntity) h.getBlockEntity(ORIGIN.south())).getItem(0).is(Items.IRON_SWORD), "item in a kept chest not replaced");
+		check(((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.south()))).getItem(0).is(Items.IRON_SWORD), "item in a kept chest not replaced");
 		h.assertBlockPresent(Blocks.AIR, ORIGIN.east(2));
 		h.assertEntityPresent(EntityType.BAT, ORIGIN.offset(1, 1, 1));
 		var pig = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ambient.Bat.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN)).inflate(3)).get(0);
@@ -290,25 +290,25 @@ public class BuildingGameTests {
 	public static void undoKeepsWhatPlayersChanged(GameTestHelper h) {
 		UUID who = UUID.randomUUID();
 		h.setBlock(ORIGIN, Blocks.CHEST);
-		((ChestBlockEntity) h.getBlockEntity(ORIGIN)).setItem(0, new ItemStack(Items.DIAMOND, 3));
+		((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN))).setItem(0, new ItemStack(Items.DIAMOND, 3));
 		h.setBlock(ORIGIN.east(), Blocks.GRASS_BLOCK);
 		TemplateBuilder b = new TemplateBuilder(new Vec3i(3, 1, 1));
 		b.block(new BlockPos(0, 0, 0), state("minecraft:stone"), null);
-		b.block(new BlockPos(1, 0, 0), state("minecraft:barrel"), snbt("{id:\"minecraft:barrel\",Items:[{Slot:0b,id:\"minecraft:bread\",Count:1b}]}"));
+		b.block(new BlockPos(1, 0, 0), state("minecraft:barrel"), snbt("{id:\"minecraft:barrel\",Items:[{Slot:0b,id:\"minecraft:bread\",count:1}]}"));
 		b.block(new BlockPos(2, 0, 0), state("minecraft:barrel"), snbt("{id:\"minecraft:barrel\"}"));
 		b.entity(1.5, 1, 0.5, snbt("{id:\"minecraft:bat\"}"));
 		place(h, CORNER, b.build(), who);
 		h.assertEntityPresent(EntityType.BAT, ORIGIN.offset(1, 1, 0));
-		((BarrelBlockEntity) h.getBlockEntity(ORIGIN.east(2))).setItem(0, new ItemStack(Items.EMERALD));
+		((BarrelBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.east(2)))).setItem(0, new ItemStack(Items.EMERALD));
 		int[] n = BuildingPlacer.undo(h.getLevel(), who);
 		check(n != null && n[0] == 2 && n[1] == 1, "undo counts: " + java.util.Arrays.toString(n));
-		check(h.getBlockEntity(ORIGIN) instanceof ChestBlockEntity c && c.getItem(0).getCount() == 3, "old chest contents lost");
+		check(h.getLevel().getBlockEntity(h.absolutePos(ORIGIN)) instanceof ChestBlockEntity c && c.getItem(0).getCount() == 3, "old chest contents lost");
 		h.assertBlockPresent(Blocks.GRASS_BLOCK, ORIGIN.east());
-		check(((BarrelBlockEntity) h.getBlockEntity(ORIGIN.east(2))).getItem(0).is(Items.EMERALD), "undo removed a player's items");
+		check(((BarrelBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.east(2)))).getItem(0).is(Items.EMERALD), "undo removed a player's items");
 		h.assertEntityNotPresent(EntityType.BAT);
 		place(h, CORNER, b.build(), who);
 		h.setBlock(ORIGIN, Blocks.AIR); // mined out: comes back as it was before the building
-		check(BuildingPlacer.undo(h.getLevel(), who) != null && h.getBlockEntity(ORIGIN) instanceof ChestBlockEntity, "a removed block was not put back");
+		check(BuildingPlacer.undo(h.getLevel(), who) != null && h.getLevel().getBlockEntity(h.absolutePos(ORIGIN)) instanceof ChestBlockEntity, "a removed block was not put back");
 		check(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(ORIGIN)).inflate(3)).isEmpty(), "undo spilled items");
 		check(BuildingPlacer.undo(h.getLevel(), who) == null, "undid twice");
 		h.succeed();
@@ -351,20 +351,20 @@ public class BuildingGameTests {
 		Path pack = BuildingExporter.root().resolve("awtest_export");
 		delete(pack);
 		h.setBlock(ORIGIN, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST));
-		ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(ORIGIN);
+		ChestBlockEntity chest = (ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN));
 		chest.setItem(0, new ItemStack(Items.BREAD, 5));
 		chest.getPersistentData().putString("OwnerName", "Somebody");
 		h.setBlock(ORIGIN.east(), Blocks.COMMAND_BLOCK);
 		h.setBlock(ORIGIN.east(2), AWStructureRegistries.BUILDING_MARKER.get());
-		((BuildingMarkerBlockEntity) h.getBlockEntity(ORIGIN.east(2))).set(MarkerKind.ENTITY, "awtest:beast", "coven", 1);
+		((BuildingMarkerBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.east(2)))).set(MarkerKind.ENTITY, "awtest:beast", "coven", 1);
 		h.setBlock(ORIGIN.south(), Blocks.BRICKS);
 
 		var result = BuildingExporter.export(h.getLevel(), request(h, "awtest_export:deep/house", true, false, false));
 		check(result.errors().isEmpty() && result.pack() != null, "export failed: " + result.errors());
 		check(result.warnings().size() == 2, "expected notes about the owned chest and the command block: " + result.warnings());
 		String mcmeta = Files.readString(pack.resolve("pack.mcmeta"));
-		check(JsonParser.parseString(mcmeta).getAsJsonObject().getAsJsonObject("pack").get("pack_format").getAsInt() == 15, "pack format");
-		CompoundTag raw = NbtIo.readCompressed(pack.resolve("data/awtest_export/structures/deep/house.nbt").toFile());
+		check(JsonParser.parseString(mcmeta).getAsJsonObject().getAsJsonObject("pack").get("pack_format").getAsInt() == 48, "pack format");
+		CompoundTag raw = NbtIo.readCompressed(pack.resolve("data/awtest_export/structure/deep/house.nbt"), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
 		String text = raw.toString();
 		check(!text.contains("Somebody") && !text.contains("command_block") && !text.contains("bread") && !text.contains("UUID"), "private or command data exported");
 		BuildingDefinition def = BuildingDefinition.fromJson(rl("awtest_export:deep/house"),
@@ -414,16 +414,16 @@ public class BuildingGameTests {
 	public static void lootMarkerFillsTheChestBelow(GameTestHelper h) {
 		h.setBlock(ORIGIN, Blocks.CHEST);
 		h.setBlock(ORIGIN.above(), AWStructureRegistries.BUILDING_MARKER.get());
-		BuildingMarkerBlockEntity marker = (BuildingMarkerBlockEntity) h.getBlockEntity(ORIGIN.above());
+		BuildingMarkerBlockEntity marker = (BuildingMarkerBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.above()));
 		marker.set(MarkerKind.LOOT, "minecraft:chests/simple_dungeon", "", 1);
 		h.runAfterDelay(3, () -> {
-			check(h.getBlockEntity(ORIGIN.above()) instanceof BuildingMarkerBlockEntity, "a marker that is still being edited went off");
-			CompoundTag armed = marker.saveWithoutMetadata();
+			check(h.getLevel().getBlockEntity(h.absolutePos(ORIGIN.above())) instanceof BuildingMarkerBlockEntity, "a marker that is still being edited went off");
+			CompoundTag armed = marker.saveWithoutMetadata(h.getLevel().registryAccess());
 			armed.putBoolean("armed", true);
-			marker.load(armed);
+			marker.loadWithComponents(armed, h.getLevel().registryAccess());
 			h.runAfterDelay(3, () -> {
 				h.assertBlockPresent(Blocks.AIR, ORIGIN.above());
-				check(h.getBlockEntity(ORIGIN).saveWithoutMetadata().getString("LootTable").equals("minecraft:chests/simple_dungeon"), "no loot table");
+				check(h.getLevel().getBlockEntity(h.absolutePos(ORIGIN)).saveWithoutMetadata(h.getLevel().registryAccess()).getString("LootTable").equals("minecraft:chests/simple_dungeon"), "no loot table");
 				h.succeed();
 			});
 		});

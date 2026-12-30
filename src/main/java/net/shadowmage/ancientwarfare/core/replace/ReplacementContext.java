@@ -25,6 +25,6 @@ public record ReplacementContext(long seed, BlockPos origin, @Nullable ResourceL
 		if (biome == null) {
 			return false;
 		}
-		return wanted.startsWith("#") ? biome.is(TagKey.create(Registries.BIOME, new ResourceLocation(wanted.substring(1)))) : biome.is(new ResourceLocation(wanted));
+		return wanted.startsWith("#") ? biome.is(TagKey.create(Registries.BIOME, ResourceLocation.parse(wanted.substring(1)))) : biome.is(ResourceLocation.parse(wanted));
 	}
 }

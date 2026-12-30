@@ -15,8 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
 import net.shadowmage.ancientwarfare.npc.client.NpcScreens;
 import net.shadowmage.ancientwarfare.npc.entity.Food;
 
@@ -74,7 +73,7 @@ public class OrderItem extends Item {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.order_cleared"), true);
 			}
 		} else if (level.isClientSide) {
-			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> NpcScreens.order(hand));
+			NpcScreens.order(hand);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 	}
@@ -114,7 +113,7 @@ public class OrderItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		int points = kind == Kind.PATROL ? Orders.Patrol.read(stack).points().size() : 0;
 		Orders.Upkeep upkeep = kind == Kind.UPKEEP ? Orders.Upkeep.read(stack) : null;
 		if (points > 0) {

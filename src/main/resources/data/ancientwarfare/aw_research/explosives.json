@@ -19,13 +19,13 @@
     },
     {
       "ingredient": {
-        "tag": "forge:sand"
+        "tag": "c:sands"
       },
       "count": 10
     },
     {
       "ingredient": {
-        "tag": "forge:netherrack"
+        "tag": "c:netherracks"
       },
       "count": 10
     }

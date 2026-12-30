@@ -1,12 +1,13 @@
 package net.shadowmage.ancientwarfare.core.blockentity;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
 
@@ -31,18 +32,18 @@ public class EngineeringStationBlockEntity extends StationBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
-		tag.put("book", book.serializeNBT());
-		tag.put("matrix", matrix.serializeNBT());
-		tag.put("storage", storage.serializeNBT());
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.put("book", book.serializeNBT(registries));
+		tag.put("matrix", matrix.serializeNBT(registries));
+		tag.put("storage", storage.serializeNBT(registries));
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
-		book.deserializeNBT(tag.getCompound("book"));
-		matrix.deserializeNBT(tag.getCompound("matrix"));
-		storage.deserializeNBT(tag.getCompound("storage"));
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		book.deserializeNBT(registries, tag.getCompound("book"));
+		matrix.deserializeNBT(registries, tag.getCompound("matrix"));
+		storage.deserializeNBT(registries, tag.getCompound("storage"));
 	}
 }

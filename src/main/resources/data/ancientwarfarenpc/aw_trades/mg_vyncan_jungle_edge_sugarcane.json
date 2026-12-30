@@ -118,8 +118,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_shovel",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_shovel"
         }
       ],
       "stock": 8,

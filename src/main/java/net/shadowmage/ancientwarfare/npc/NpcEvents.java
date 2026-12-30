@@ -15,15 +15,15 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.Npc;
@@ -34,7 +34,7 @@ import net.shadowmage.ancientwarfare.npc.menu.NpcMenu;
 import net.shadowmage.ancientwarfare.npc.network.Views;
 import net.shadowmage.ancientwarfare.npc.trade.TradeLists;
 
-@Mod.EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID)
+@EventBusSubscriber(modid = AncientWarfareNpc.MOD_ID)
 public final class NpcEvents {
 	private NpcEvents() {}
 
@@ -69,8 +69,8 @@ public final class NpcEvents {
 	}
 
 	@SubscribeEvent
-	public static void tick(TickEvent.PlayerTickEvent event) {
-		if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player && player.tickCount % 20 == 11) {
+	public static void tick(PlayerTickEvent.Post event) {
+		if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 11) {
 			Views.tell(player);
 		}
 	}

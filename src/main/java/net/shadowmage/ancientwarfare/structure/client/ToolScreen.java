@@ -54,8 +54,8 @@ abstract class ToolScreen extends Screen {
 	}
 
 	@Override
-	public boolean mouseScrolled(double x, double y, double amount) {
-		if (super.mouseScrolled(x, y, amount)) {
+	public boolean mouseScrolled(double x, double y, double sideways, double amount) {
+		if (super.mouseScrolled(x, y, sideways, amount)) {
 			return true;
 		}
 		scroll -= (int) Math.signum(amount) * 2;
@@ -64,10 +64,15 @@ abstract class ToolScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
-		renderBackground(graphics);
+		super.render(graphics, mouseX, mouseY, partial);
 		graphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF);
 		labels.forEach(l -> graphics.drawString(font, l.text, l.x, l.y, 0xC0C0C0));
-		super.render(graphics, mouseX, mouseY, partial);
+	}
+
+	/** Without the blur, because these screens are about something in the world. */
+	@Override
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+		renderTransparentBackground(graphics);
 	}
 
 	@Override

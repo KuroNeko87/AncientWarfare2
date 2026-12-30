@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.faction;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -8,8 +9,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 
 import java.util.ArrayList;
@@ -51,7 +51,7 @@ public class Factions extends SimpleJsonResourceReloadListener {
 	}
 
 	public static Map<String, Faction> parse(Map<ResourceLocation, JsonElement> files, ICondition.IContext conditions, List<String> errors) {
-		JsonElement shared = files.get(new ResourceLocation("ancientwarfarenpc", "_defaults"));
+		JsonElement shared = files.get(ResourceLocation.fromNamespaceAndPath("ancientwarfarenpc", "_defaults"));
 		JsonObject defaults = shared == null ? new JsonObject() : shared.getAsJsonObject();
 		Map<String, Faction> out = new TreeMap<>();
 		files.forEach((id, json) -> {
@@ -59,7 +59,7 @@ public class Factions extends SimpleJsonResourceReloadListener {
 				return;
 			}
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "faction"), "conditions", conditions)
+				if (DataFiles.active(json, "faction", conditions)
 						&& out.put(id.getPath(), Faction.of(id.getPath(), defaults, json.getAsJsonObject())) != null) {
 					errors.add(id + ": another pack already has a faction of this name");
 				}

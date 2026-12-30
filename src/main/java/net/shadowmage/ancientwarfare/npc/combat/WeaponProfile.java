@@ -9,6 +9,10 @@ import java.util.List;
  * animation that comes before the blow lands.
  */
 public record WeaponProfile(double range, boolean twoHanded, @Nullable String category, List<Swing> swings, int minInterval) {
+	WeaponProfile reaching(double reach) {
+		return reach == range ? this : new WeaponProfile(reach, twoHanded, category, swings, minInterval);
+	}
+
 	public enum Shape {FORWARD_BOX, VERTICAL_PLANE, HORIZONTAL_PLANE}
 
 	public record Swing(Shape shape, double angle, double damage, double windup, double strike, String animation, List<String> conditions, @Nullable Sound sound) {}

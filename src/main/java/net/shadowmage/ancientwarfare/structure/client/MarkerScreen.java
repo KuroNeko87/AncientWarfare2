@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.CommonComponents;
@@ -41,14 +42,11 @@ class MarkerScreen extends ToolScreen {
 
 	private void save() {
 		int n = count.getValue().isEmpty() ? 1 : Integer.parseInt(count.getValue());
-		AWStructureNetwork.CHANNEL.sendToServer(new AWStructureNetwork.MarkerEdit(marker.getBlockPos(), kind, id.getValue().trim(), faction.getValue().trim(), n));
+		PacketDistributor.sendToServer(new AWStructureNetwork.MarkerEdit(marker.getBlockPos(), kind, id.getValue().trim(), faction.getValue().trim(), n));
 		onClose();
 	}
 
 	@Override
 	public void tick() {
-		id.tick();
-		faction.tick();
-		count.tick();
 	}
 }

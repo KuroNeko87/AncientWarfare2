@@ -55,7 +55,7 @@ public class LootBasketBlock extends DecorBlock implements EntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (level.getBlockEntity(pos) instanceof LootBasketBlockEntity basket && !basket.inspect(player) && player instanceof ServerPlayer server) {
 			basket.open(server);
 		}

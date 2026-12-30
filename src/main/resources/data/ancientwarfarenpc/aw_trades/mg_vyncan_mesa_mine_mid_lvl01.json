@@ -10,8 +10,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_pickaxe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_pickaxe"
         }
       ],
       "stock": 3,
@@ -41,8 +40,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:stone_pickaxe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:stone_pickaxe"
         }
       ],
       "stock": 15,
@@ -102,8 +100,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:iron_pickaxe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_pickaxe"
         }
       ],
       "stock": 10,
@@ -118,8 +115,7 @@
       ],
       "goods": [
         {
-          "item": "minecraft:iron_pickaxe",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:iron_pickaxe"
         }
       ],
       "stock": 10,

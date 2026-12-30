@@ -62,7 +62,7 @@ final class SettingsSmoke {
 		ClientSmoke.server(mc, p -> {
 			p.lookAt(EntityAnchorArgument.Anchor.EYES, pos.getCenter());
 			p.setShiftKeyDown(sneak);
-			p.level().getBlockState(pos).use(p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+			EncounterGameTests.click(p.level().getBlockState(pos), p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
 			p.setShiftKeyDown(false);
 		});
 	}
@@ -110,7 +110,7 @@ final class SettingsSmoke {
 			case 38 -> ClientSmoke.shot(mc, "50_spawner");
 			case 40 -> {
 				for (int i = 0; i < 30; i++) {
-					mc.screen.mouseScrolled(mc.screen.width / 2.0D, 60, -1);
+					mc.screen.mouseScrolled(mc.screen.width / 2.0D, 60, 0, -1);
 				}
 			}
 			case 43 -> {
@@ -216,7 +216,7 @@ final class SettingsSmoke {
 						BlockPos at = home.offset(x, 0, 7);
 						level.setBlockAndUpdate(at, foot);
 						((StakeBlock) foot.getBlock()).layout().parts(foot).forEach((o, s) -> level.setBlock(at.offset(o), s, 3));
-						((StakeBlockEntity) level.getBlockEntity(at)).configure(new ResourceLocation(who), x == 0);
+						((StakeBlockEntity) level.getBlockEntity(at)).configure(ResourceLocation.parse(who), x == 0);
 						x += 4;
 					}
 					p.teleportTo(level, home.getX() + 0.5D, home.getY() + 1.5D, home.getZ() - 2.0D, 0, 12);
@@ -229,7 +229,7 @@ final class SettingsSmoke {
 				BlockPos sitting = home.offset(-2, 0, 3);
 				ClientSmoke.server(mc, p -> {
 					p.teleportTo(p.serverLevel(), home.getX() - 0.5D, home.getY(), home.getZ() + 0.5D, 0, 20);
-					p.level().getBlockState(sitting).use(p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(sitting), Direction.NORTH, sitting, false));
+					EncounterGameTests.click(p.level().getBlockState(sitting), p.level(), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(sitting), Direction.NORTH, sitting, false));
 				});
 			}
 			case 225 -> {

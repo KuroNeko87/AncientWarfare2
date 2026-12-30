@@ -78,7 +78,7 @@ public final class BuildPlan {
 		if (building == null) {
 			return null;
 		}
-		BuildPlan plan = new BuildPlan(level, building, new BuildingPlacer.Spot(NbtUtils.readBlockPos(tag.getCompound("entrance")), Rotation.values()[tag.getInt("rotation") & 3], Mirror.values()[tag.getInt("mirror") % 3]));
+		BuildPlan plan = new BuildPlan(level, building, new BuildingPlacer.Spot(NbtUtils.readBlockPos(tag, "entrance").orElseThrow(() -> new IOException("no entrance")), Rotation.values()[tag.getInt("rotation") & 3], Mirror.values()[tag.getInt("mirror") % 3]));
 		plan.piece = tag.getInt("piece");
 		plan.index = tag.getInt("index");
 		return plan;
@@ -186,7 +186,7 @@ public final class BuildPlan {
 					nbt.putLong("LootTableSeed", level.random.nextLong());
 				}
 				try {
-					be.load(nbt);
+					be.loadWithComponents(nbt, level.registryAccess());
 				}
 				catch (RuntimeException e) { // one block with data that its own mod cannot read is no reason to stop
 					net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.error("Data of {} at {} cannot be read", cell.state, cell.pos.toShortString(), e);

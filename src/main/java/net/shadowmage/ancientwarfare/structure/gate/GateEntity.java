@@ -9,8 +9,6 @@ import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -30,7 +28,6 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -41,7 +38,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
@@ -455,7 +451,7 @@ public class GateEntity extends Entity {
 		if (type.wood) {
 			return held.getItem() instanceof AxeItem ? 0.5F : 0.25F;
 		}
-		return held.getItem() instanceof PickaxeItem pick ? pick.getTier().getLevel() >= Tiers.DIAMOND.getLevel() ? 0.5F : 0.33F : 0.25F;
+		return held.getItem() instanceof PickaxeItem ? held.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()) ? 0.5F : 0.33F : 0.25F;
 	}
 
 	@Override
@@ -487,7 +483,7 @@ public class GateEntity extends Entity {
 	public void move(MoverType mover, Vec3 by) {}
 
 	@Override
-	public boolean canChangeDimensions() {
+	public boolean canChangeDimensions(Level from, Level to) {
 		return false;
 	}
 
@@ -532,10 +528,10 @@ public class GateEntity extends Entity {
 	// ---- data
 
 	@Override
-	protected void defineSynchedData() {
-		entityData.define(SHAPE, new CompoundTag());
-		entityData.define(MOVING, (byte) 0);
-		entityData.define(EDGE, 0.0F);
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		data.define(SHAPE, new CompoundTag());
+		data.define(MOVING, (byte) 0);
+		data.define(EDGE, 0.0F);
 	}
 
 	private CompoundTag shape() {
@@ -616,11 +612,6 @@ public class GateEntity extends Entity {
 		tag.putBoolean("powered", powered);
 		tag.putInt("keepOpen", keepOpen);
 		tag.putByte("moving", entityData.get(MOVING));
-	}
-
-	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket() {
-		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
 	/** Why a gate cannot stand there, as a translation key, or null. */

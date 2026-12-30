@@ -1,0 +1,415 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": {
+    "min": 3,
+    "max": 5
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.75f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.5f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.75f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.5f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 3,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.75f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 4,
+     "name": "rustic:fluid_bottle",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_data": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.5f}}}"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"Green Wine\"}",
+        "minecraft:potion_contents": {
+         "custom_color": 13041592,
+         "custom_effects": [
+          {
+           "id": "minecraft:speed",
+           "duration": 2400,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:resistance",
+           "duration": 1200,
+           "amplifier": 0,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:saturation",
+           "duration": 200,
+           "amplifier": 0,
+           "show_particles": false
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"Rosé Wine\"}",
+        "minecraft:potion_contents": {
+         "custom_color": 16751861,
+         "custom_effects": [
+          {
+           "id": "minecraft:speed",
+           "duration": 2400,
+           "amplifier": 0,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:resistance",
+           "duration": 600,
+           "amplifier": 0,
+           "show_particles": false
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"Red Wine\"}",
+        "minecraft:potion_contents": {
+         "custom_color": 5373952,
+         "custom_effects": [
+          {
+           "id": "minecraft:speed",
+           "duration": 2400,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:resistance",
+           "duration": 1200,
+           "amplifier": 0,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:saturation",
+           "duration": 200,
+           "amplifier": 0,
+           "show_particles": false
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 4,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"White Wine\"}",
+        "minecraft:potion_contents": {
+         "custom_color": 14277081,
+         "custom_effects": [
+          {
+           "id": "minecraft:speed",
+           "duration": 2400,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:resistance",
+           "duration": 1200,
+           "amplifier": 0,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:saturation",
+           "duration": 200,
+           "amplifier": 0,
+           "show_particles": false
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"text\": \"Vintage Wine\"}",
+        "minecraft:lore": [
+         "{\"text\": \"The best of the best!\"}"
+        ],
+        "minecraft:potion_contents": {
+         "custom_color": 6358277,
+         "custom_effects": [
+          {
+           "id": "minecraft:speed",
+           "duration": 2400,
+           "amplifier": 2,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:haste",
+           "duration": 600,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:nausea",
+           "duration": 10,
+           "amplifier": 0,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:resistance",
+           "duration": 1200,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:saturation",
+           "duration": 600,
+           "amplifier": 1,
+           "show_particles": false
+          },
+          {
+           "id": "minecraft:unluck",
+           "duration": 1200,
+           "amplifier": 1,
+           "show_particles": false
+          }
+         ]
+        },
+        "minecraft:hide_additional_tooltip": {}
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coins",
+   "rolls": {
+    "min": 0,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 5,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "ancientwarfarenpc:metal": "copper"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "ancientwarfare:item",
+     "weight": 2,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "ancientwarfarenpc:metal": "silver"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

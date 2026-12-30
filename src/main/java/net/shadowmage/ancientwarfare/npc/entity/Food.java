@@ -8,9 +8,9 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.town.TownHallBlockEntity;
 
@@ -35,17 +35,18 @@ public final class Food {
 		if (food == null) {
 			return 0;
 		}
-		long value = (food.getNutrition() + (long) food.getNutrition() * (int) (food.getSaturationModifier() * 2.0F)) * AWNpcConfig.FOOD_FACTOR.get();
+		// Minecraft saves the product now; 1.12.2 counted whole steps of the factor.
+		int steps = food.nutrition() <= 0 ? 0 : (int) (food.saturation() / food.nutrition() + 1.0E-4F);
+		long value = (food.nutrition() + (long) food.nutrition() * steps) * AWNpcConfig.FOOD_FACTOR.get();
 		return (int) Math.max(0L, Math.min(Integer.MAX_VALUE / 4, value));
 	}
 
 	@Nullable
 	static IItemHandler larder(ServerLevel level, BlockPos pos, @Nullable Direction side) {
-		BlockEntity be = level.isLoaded(pos) ? level.getBlockEntity(pos) : null;
-		if (be == null || !AWNpcConfig.UPKEEP_ANYWHERE.get() && !(be instanceof TownHallBlockEntity)) {
+		if (!level.isLoaded(pos) || !AWNpcConfig.UPKEEP_ANYWHERE.get() && !(level.getBlockEntity(pos) instanceof TownHallBlockEntity)) {
 			return null;
 		}
-		return be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
+		return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
 	}
 
 	public static boolean isLarder(ServerLevel level, BlockPos pos) {

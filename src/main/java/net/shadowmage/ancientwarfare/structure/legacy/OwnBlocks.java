@@ -32,7 +32,7 @@ final class OwnBlocks {
 	private OwnBlocks() {}
 
 	static boolean handles(String name) {
-		return name.equals(NAMESPACE + "structure_scanner_block") || name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(name));
+		return name.equals(NAMESPACE + "structure_scanner_block") || name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(name));
 	}
 
 	static boolean recordedByMainBlock(AwsTemplate.Rule rule) {
@@ -70,7 +70,7 @@ final class OwnBlocks {
 					item.putByte("Count", (byte) 1);
 					item.putShort("Damage", (short) data.getInt("meta"));
 					String now = states.item(item).getString("id"); // full blocks have the same id as their items
-					nbt.put("disguise", LegacyStates.state(BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(now)) ? now : "minecraft:stone", Map.of()));
+					nbt.put("disguise", LegacyStates.state(BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(now)) ? now : "minecraft:stone", Map.of()));
 				}
 			}
 			case "advanced_spawner" -> {
@@ -144,13 +144,12 @@ final class OwnBlocks {
 
 	/** Dye numbers ran backwards before 1.13. */
 	private static int dye(int number) {
-		float[] c = DyeColor.byId(15 - (number & 15)).getTextureDiffuseColors();
-		return Math.round(c[0] * 255) << 16 | Math.round(c[1] * 255) << 8 | Math.round(c[2] * 255);
+		return DyeColor.byId(15 - (number & 15)).getTextureDiffuseColor() & 0xFFFFFF;
 	}
 
 	/** Only properties and values the block has, so that nothing unknown ends up in a file. */
 	private static CompoundTag state(String name, Map<String, String> properties) {
-		Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(name));
+		Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(name));
 		Map<String, String> kept = new TreeMap<>();
 		properties.forEach((k, v) -> {
 			var property = block.getStateDefinition().getProperty(k);

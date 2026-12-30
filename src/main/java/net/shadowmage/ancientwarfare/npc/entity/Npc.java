@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -28,7 +30,7 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.combat.MeleeAction;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
@@ -58,12 +60,12 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		entityData.define(HEIGHT, (float) BASE_HEIGHT);
-		entityData.define(THINNESS, 1.0F);
-		entityData.define(SKIN, new CompoundTag());
-		entityData.define(TASKS, 0);
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		super.defineSynchedData(data);
+		data.define(HEIGHT, (float) BASE_HEIGHT);
+		data.define(THINNESS, 1.0F);
+		data.define(SKIN, new CompoundTag());
+		data.define(TASKS, 0);
 	}
 
 	// ---- body and look
@@ -99,7 +101,7 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 		return skin().getBoolean("isAlexModel");
 	}
 
-	protected void base(Attribute attribute, double value) {
+	protected void base(Holder<Attribute> attribute, double value) {
 		AttributeInstance instance = getAttribute(attribute);
 		if (instance != null) {
 			instance.setBaseValue(value);
@@ -107,17 +109,9 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	}
 
 	@Override
-	public EntityDimensions getDimensions(Pose pose) {
-		if (pose == Pose.SLEEPING) {
-			return SLEEPING_DIMENSIONS;
-		}
+	protected EntityDimensions getDefaultDimensions(Pose pose) {
 		float height = height();
-		return EntityDimensions.scalable((float) (height / BASE_HEIGHT * 0.6D * thinness()), height);
-	}
-
-	@Override
-	protected float getStandingEyeHeight(Pose pose, EntityDimensions size) {
-		return size.height * 0.9F;
+		return EntityDimensions.scalable((float) (height / BASE_HEIGHT * 0.6D * thinness()), height).withEyeHeight(height * 0.9F);
 	}
 
 	@Override
@@ -210,11 +204,6 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 			action = npc.melee();
 		}
 
-		@Override
-		protected double getAttackReachSqr(LivingEntity target) {
-			return action.reach(target) * action.reach(target);
-		}
-
 		/** Standing still in reach of the enemy is not the end of the fight. */
 		@Override
 		public boolean canContinueToUse() {
@@ -223,7 +212,7 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 		}
 
 		@Override
-		protected void checkAndPerformAttack(LivingEntity target, double distance) {}
+		protected void checkAndPerformAttack(LivingEntity target) {}
 
 		@Override
 		public void tick() {
@@ -247,6 +236,12 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 		}
 	}
 
+	@Override
+	public boolean isWithinMeleeAttackRange(LivingEntity target) {
+		double reach = melee.reach(target);
+		return distanceToSqr(target) <= reach * reach;
+	}
+
 	/** How this NPC hits. For tests. */
 	public MeleeAction melee() {
 		return melee;
@@ -255,7 +250,7 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	/** Shoots what the bow in its hand shoots. */
 	protected void shoot(LivingEntity target, float power, float spread) {
 		ItemStack ammunition = getProjectile(getMainHandItem());
-		AbstractArrow arrow = ProjectileUtil.getMobArrow(this, ammunition.isEmpty() ? new ItemStack(Items.ARROW) : ammunition, power);
+		AbstractArrow arrow = ProjectileUtil.getMobArrow(this, ammunition.isEmpty() ? new ItemStack(Items.ARROW) : ammunition, power, getMainHandItem());
 		double x = target.getX() - getX();
 		double y = target.getY(0.33D) - arrow.getY();
 		double z = target.getZ() - getZ();
@@ -275,7 +270,10 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 			return false;
 		}
 		if (target instanceof LivingEntity victim && !getMainHandItem().isEmpty()) {
-			getMainHandItem().getItem().hurtEnemy(getMainHandItem(), victim, this); // wear and what the weapon does besides, which vanilla mobs skip
+			ItemStack weapon = getMainHandItem(); // wear and what the weapon does besides, which vanilla mobs skip
+			if (weapon.getItem().hurtEnemy(weapon, victim, this)) {
+				weapon.getItem().postHurtEnemy(weapon, victim, this);
+			}
 		}
 		addExperience(AWNpcConfig.XP_PER_ATTACK.get());
 		return true;
@@ -290,7 +288,7 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 
 	/** Whether there is a shield it could raise now. */
 	public boolean hasShield() {
-		return shieldless == 0 && getOffhandItem().canPerformAction(ToolActions.SHIELD_BLOCK);
+		return shieldless == 0 && getOffhandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK);
 	}
 
 	public boolean shielding() {
@@ -311,10 +309,10 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	@Override
 	protected void hurtCurrentlyUsedShield(float amount) {
 		if (amount >= 3.0F && shielding()) {
-			getOffhandItem().hurtAndBreak(1 + (int) amount, this, m -> {
-				m.broadcastBreakEvent(InteractionHand.OFF_HAND);
+			getOffhandItem().hurtAndBreak(1 + (int) amount, this, EquipmentSlot.OFFHAND);
+			if (getOffhandItem().isEmpty()) {
 				stopUsingItem();
-			});
+			}
 		}
 	}
 

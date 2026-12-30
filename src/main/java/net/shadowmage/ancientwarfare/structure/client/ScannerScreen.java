@@ -1,8 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ class ScannerScreen extends ToolScreen {
 	private final InteractionHand hand;
 	private final ItemStack stack;
 	private final Map<String, EditBox> fields = new LinkedHashMap<>();
-	private final Map<String, Checkbox> flags = new LinkedHashMap<>();
+	private final Map<String, TickBox> flags = new LinkedHashMap<>();
 	private CompoundTag settings;
 	private Button validate;
 	private Button export;
@@ -61,16 +61,7 @@ class ScannerScreen extends ToolScreen {
 			y += 27;
 		}
 		for (String key : FLAGS) {
-			Checkbox box = new Checkbox(x, y, w, 14, text("scanner." + key), settings.getBoolean(key)) {
-				@Override
-				public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
-					graphics.renderOutline(getX(), getY() + 1, 11, 11, isHoveredOrFocused() ? 0xFFFFFFFF : 0xFFA0A0A0);
-					if (selected()) {
-						graphics.fill(getX() + 2, getY() + 3, getX() + 9, getY() + 10, 0xFF60D060);
-					}
-					graphics.drawString(font, getMessage(), getX() + 16, getY() + 3, 0xE0E0E0);
-				}
-			};
+			TickBox box = new TickBox(x, y, w, text("scanner." + key), settings.getBoolean(key));
 			box.setTooltip(Tooltip.create(text("scanner." + key + ".tip")));
 			flags.put(key, addRenderableWidget(box));
 			y += 14;
@@ -90,7 +81,7 @@ class ScannerScreen extends ToolScreen {
 	}
 
 	private void send(int action) {
-		AWStructureNetwork.CHANNEL.sendToServer(new ScannerAction(hand, collect(), action));
+		PacketDistributor.sendToServer(new ScannerAction(hand, collect(), action));
 	}
 
 	private boolean validId() {
@@ -100,7 +91,6 @@ class ScannerScreen extends ToolScreen {
 
 	@Override
 	public void tick() {
-		fields.values().forEach(EditBox::tick);
 		validate.active = export.active = validId();
 		fields.get("id").setTextColor(validId() ? 0xE0E0E0 : 0xFF7070);
 	}

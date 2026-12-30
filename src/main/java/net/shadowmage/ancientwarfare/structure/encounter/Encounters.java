@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.encounter;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import net.minecraft.resources.ResourceLocation;
@@ -7,8 +8,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 
 import javax.annotation.Nullable;
@@ -64,7 +64,7 @@ public class Encounters extends SimpleJsonResourceReloadListener {
 		Map<ResourceLocation, Encounter> loaded = new TreeMap<>();
 		files.forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "encounter"), "conditions", conditions)) {
+				if (DataFiles.active(json, "encounter", conditions)) {
 					loaded.put(id, Encounter.fromJson(json.getAsJsonObject()));
 				}
 			}

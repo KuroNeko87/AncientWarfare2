@@ -1,0 +1,60 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+issueTrackerURL="https://github.com/KuroNeko87/AncientWarfare2/issues"
+
+[[mods]]
+modId="ancientwarfare"
+version="${mod_version}"
+displayName="Ancient Warfare 2"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 and 1.21.1 ports by KuroNeko87"
+description='''Research, settlements, soldiers and siege warfare. Port of the friendlier-NPC fork of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfare]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.200,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ancientwarfare]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ancientwarfare]]
+modId="jei"
+type="optional"
+versionRange="[19.21,20)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mods]]
+modId="ancientwarfarestructure"
+version="${mod_version}"
+displayName="Ancient Warfare 2: Structures"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 and 1.21.1 ports by KuroNeko87"
+description='''Record, preview, place and share buildings. Part of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfarestructure]]
+modId="ancientwarfare"
+type="required"
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"
+
+[[mods]]
+modId="ancientwarfarenpc"
+version="${mod_version}"
+displayName="Ancient Warfare 2: NPCs"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.20.1 and 1.21.1 ports by KuroNeko87"
+description='''The people of 44 factions, their weapons and their money. Part of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfarenpc]]
+modId="ancientwarfarestructure"
+type="required"
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"

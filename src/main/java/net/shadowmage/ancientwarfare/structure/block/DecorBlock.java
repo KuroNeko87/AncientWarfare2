@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.world.ItemInteractionResult;
+import net.shadowmage.ancientwarfare.core.block.Clicks;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -188,12 +193,9 @@ public class DecorBlock extends Block {
 
 	/** The look chosen by the item; {@code state} without one. */
 	public static BlockState fromItem(BlockState state, ItemStack stack) {
-		net.minecraft.nbt.CompoundTag tag = stack.getTagElement("BlockStateTag");
-		if (tag != null) {
-			for (String key : tag.getAllKeys()) {
-				Property<?> property = state.getBlock().getStateDefinition().getProperty(key);
-				state = property == null ? state : with(state, property, tag.getString(key));
-			}
+		for (Map.Entry<String, String> look : stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).properties().entrySet()) {
+			Property<?> property = state.getBlock().getStateDefinition().getProperty(look.getKey());
+			state = property == null ? state : with(state, property, look.getValue());
 		}
 		return state;
 	}
@@ -327,7 +329,12 @@ public class DecorBlock extends Block {
 	// ---- use
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		return Clicks.withItem(use(state, level, pos, player, hand, hit));
+	}
+
+	/** A click with either hand. */
+	protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (spec.fire) {
 			return light(state, level, pos, player, hand);
 		}
@@ -353,7 +360,7 @@ public class DecorBlock extends Block {
 		}
 		if (!lit && (stack.is(ItemTags.CREEPER_IGNITERS) || stack.is(Items.TORCH))) {
 			if (stack.isDamageableItem()) {
-				stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+				stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 			}
 			level.playSound(player, pos, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.0F);
 		} else if (lit && stack.is(Items.WATER_BUCKET)) {
@@ -385,7 +392,7 @@ public class DecorBlock extends Block {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		ItemStack stack = new ItemStack(this);
 		BlockPos main = spec.layout.main(level, pos, state);
 		BlockState shown = main == null ? state : level.getBlockState(main);

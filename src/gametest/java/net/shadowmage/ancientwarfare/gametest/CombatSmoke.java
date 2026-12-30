@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.combat.WeaponSwing;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
@@ -29,7 +29,7 @@ class CombatSmoke {
 	private static BlockPos home;
 
 	private static ItemStack item(String id) {
-		return id.isEmpty() ? ItemStack.EMPTY : new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(id)));
+		return id.isEmpty() ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
 	}
 
 	private static void people(ServerLevel level) {
@@ -107,7 +107,7 @@ class CombatSmoke {
 	private static FactionNpc twin;
 
 	private static boolean twins(Minecraft mc, int t) {
-		if (!net.minecraftforge.fml.ModList.get().isLoaded("bettercombat") || t / 70 >= TWINS.length) {
+		if (!net.neoforged.fml.ModList.get().isLoaded("bettercombat") || t / 70 >= TWINS.length) {
 			return true;
 		}
 		String[] what = TWINS[t / 70];

@@ -26,12 +26,12 @@ import java.util.Map;
  * the same name; their entries replace those of the same kind.
  */
 public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<ResourceLocation>>> {
-	private static final ResourceLocation LIST = new ResourceLocation(AncientWarfareNpc.MOD_ID, "npc_skins.json");
+	private static final ResourceLocation LIST = ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "npc_skins.json");
 	private static final ResourceLocation DEFAULT = texture("npc_default");
 	private static Map<String, List<ResourceLocation>> skins = Map.of();
 
 	private static ResourceLocation texture(String name) {
-		return new ResourceLocation(AncientWarfareNpc.MOD_ID, "textures/entity/npc/" + name + ".png");
+		return ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "textures/entity/npc/" + name + ".png");
 	}
 
 	@Override
@@ -42,7 +42,7 @@ public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<Re
 				JsonObject json = GsonHelper.parse(reader);
 				for (Map.Entry<String, JsonElement> e : json.entrySet()) {
 					List<ResourceLocation> list = new ArrayList<>();
-					e.getValue().getAsJsonArray().forEach(n -> list.add(n.getAsString().contains(":") ? new ResourceLocation(n.getAsString()) : texture(n.getAsString())));
+					e.getValue().getAsJsonArray().forEach(n -> list.add(n.getAsString().contains(":") ? ResourceLocation.parse(n.getAsString()) : texture(n.getAsString())));
 					out.put(e.getKey(), list);
 				}
 			}

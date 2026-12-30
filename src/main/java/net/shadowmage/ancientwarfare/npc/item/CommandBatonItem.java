@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.ListTag;
@@ -42,14 +43,17 @@ import java.util.UUID;
 public class CommandBatonItem extends SwordItem {
 	public static final double RANGE = 120.0D;
 	public static final int MAX_GROUP = 64;
-	private static final String MODE = "mode";
-	private static final String GROUP = "group";
 
-	public enum Mode {
+	public enum Mode implements StringRepresentable {
 		CLEAR, ATTACK, MOVE, SET_HOME, CLEAR_HOME, SET_UPKEEP, CLEAR_UPKEEP;
 
 		public Component text() {
 			return Component.translatable("baton.ancientwarfarenpc." + name().toLowerCase(java.util.Locale.ROOT));
+		}
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase(java.util.Locale.ROOT);
 		}
 
 		/** Whether it matters where the player points. */
@@ -59,12 +63,11 @@ public class CommandBatonItem extends SwordItem {
 	}
 
 	public CommandBatonItem(Tier tier, Properties properties) {
-		super(tier, 3, -2.3F, properties);
+		super(tier, properties.attributes(createAttributes(tier, 3, -2.3F)));
 	}
 
 	public static Mode mode(ItemStack stack) {
-		int i = stack.hasTag() ? stack.getTag().getInt(MODE) : Mode.MOVE.ordinal();
-		return i >= 0 && i < Mode.values().length ? Mode.values()[i] : Mode.MOVE;
+		return stack.getOrDefault(NpcComponents.BATON_MODE, Mode.MOVE);
 	}
 
 	public static void turn(ServerPlayer player, ItemStack stack, int by) {
@@ -74,23 +77,15 @@ public class CommandBatonItem extends SwordItem {
 	}
 
 	public static void setMode(ItemStack stack, Mode mode) {
-		stack.getOrCreateTag().putInt(MODE, mode.ordinal());
+		stack.set(NpcComponents.BATON_MODE, mode);
 	}
 
 	public static List<UUID> group(ItemStack stack) {
-		List<UUID> ids = new ArrayList<>();
-		if (stack.hasTag()) {
-			for (Tag t : stack.getTag().getList(GROUP, Tag.TAG_INT_ARRAY)) {
-				ids.add(NbtUtils.loadUUID(t));
-			}
-		}
-		return ids;
+		return stack.getOrDefault(NpcComponents.BATON_GROUP, List.of());
 	}
 
 	private static void setGroup(ItemStack stack, List<UUID> ids) {
-		ListTag list = new ListTag();
-		ids.forEach(id -> list.add(NbtUtils.createUUID(id)));
-		stack.getOrCreateTag().put(GROUP, list);
+		stack.set(NpcComponents.BATON_GROUP, List.copyOf(ids));
 	}
 
 	/** Those of the group who are here, alive and still listen to this player. */
@@ -176,7 +171,7 @@ public class CommandBatonItem extends SwordItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("tooltip.ancientwarfarenpc.baton.mode", mode(stack).text(), group(stack).size()).withStyle(ChatFormatting.GRAY));
 		for (int i = 1; i <= 3; i++) {
 			tooltip.add(Component.translatable("tooltip.ancientwarfarenpc.baton." + i).withStyle(ChatFormatting.DARK_GRAY));

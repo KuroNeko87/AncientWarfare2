@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.network;
 
+import net.minecraft.core.registries.Registries;
+import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -7,14 +9,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.storage.loot.LootDataType;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
 import net.shadowmage.ancientwarfare.structure.block.DecorProperties;
 import net.shadowmage.ancientwarfare.structure.block.SoundBlockEntity;
@@ -41,7 +45,10 @@ import java.util.function.Supplier;
  * @param first  what the server knows and the screen can offer: encounters, or loot tables
  * @param second factions, or loot plans
  */
-public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<String> first, List<String> second) {
+public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<String> first, List<String> second) implements CustomPacketPayload {
+	public static final Type<BlockSettings> TYPE = new Type<>(AncientWarfareStructure.id("block_settings"));
+	public static final StreamCodec<RegistryFriendlyByteBuf, BlockSettings> CODEC = StreamCodec.ofMember(BlockSettings::write, BlockSettings::read);
+
 	public enum Kind { SPAWNER, LOOT, SOUND, GATE, STAKE, STATUE }
 
 	/** Clients may not send more than 32767 bytes at once. */
@@ -74,7 +81,7 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 	public static void open(ServerPlayer player, BlockPos pos, LootContainer container) {
 		CompoundTag tag = container.loot().tag().copy();
 		List.of("looted", "trapSprung", "messageShown").forEach(tag::remove);
-		send(player, new BlockSettings(Kind.LOOT, pos, tag, ids(player.server.getLootData().getKeys(LootDataType.TABLE).stream().filter(id -> !id.getPath().startsWith("blocks/") && !AWStructureConfig.lists(AWStructureConfig.EXCLUDED_LOOT, id)).toList()),
+		send(player, new BlockSettings(Kind.LOOT, pos, tag, ids(player.server.reloadableRegistries().getKeys(Registries.LOOT_TABLE).stream().filter(id -> !id.getPath().startsWith("blocks/") && !AWStructureConfig.lists(AWStructureConfig.EXCLUDED_LOOT, id)).toList()),
 				ids(LootPlans.all().keySet())));
 	}
 
@@ -124,7 +131,10 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 
 	// ---- packet
 
-	void write(FriendlyByteBuf buf) {
+	@Override
+	public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+	void write(RegistryFriendlyByteBuf buf) {
 		buf.writeEnum(kind);
 		buf.writeBlockPos(pos);
 		buf.writeNbt(tag);
@@ -132,20 +142,17 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 		buf.writeCollection(second, FriendlyByteBuf::writeUtf);
 	}
 
-	static BlockSettings read(FriendlyByteBuf buf) {
+	static BlockSettings read(RegistryFriendlyByteBuf buf) {
 		return new BlockSettings(buf.readEnum(Kind.class), buf.readBlockPos(), buf.readNbt(), buf.readList(FriendlyByteBuf::readUtf), buf.readList(FriendlyByteBuf::readUtf));
 	}
 
-	void handle(Supplier<NetworkEvent.Context> context) {
-		ServerPlayer player = context.get().getSender();
-		context.get().enqueueWork(() -> {
-			if (player == null) {
-				StructureClient.openSettings(this);
-			} else if (tag != null) {
-				apply(player);
-			}
-		});
-		context.get().setPacketHandled(true);
+	void handle(IPayloadContext context) {
+		ServerPlayer player = (ServerPlayer) context.player();
+		if (player == null) {
+			StructureClient.openSettings(this);
+		} else if (tag != null) {
+			apply(player);
+		}
 	}
 
 	// ---- and back
@@ -176,7 +183,7 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 			return true;
 		}
 		if (kind == Kind.STAKE && be instanceof StakeBlockEntity stake) {
-			stake.configure(valid(tag.getString("creature")) ? new ResourceLocation(tag.getString("creature")) : null, tag.getBoolean("onFire"));
+			stake.configure(valid(tag.getString("creature")) ? ResourceLocation.parse(tag.getString("creature")) : null, tag.getBoolean("onFire"));
 			level.setBlockAndUpdate(pos, be.getBlockState().setValue(DecorProperties.ON_FIRE, tag.getBoolean("burns")));
 			return true;
 		}
@@ -341,14 +348,14 @@ public record BlockSettings(Kind kind, BlockPos pos, CompoundTag tag, List<Strin
 			if (here != null) {
 				gate.setOwner(here);
 			} else if (owner.length() <= 16 && player.server.getProfileCache() != null) { // may ask Mojang, so not on this thread
-				player.server.getProfileCache().getAsync(owner, found -> player.server.execute(() -> {
+				player.server.getProfileCache().getAsync(owner).thenAcceptAsync(found -> {
 					GameProfile profile = found.orElse(null);
 					if (profile == null) {
 						say(player, "settings.no_player", owner);
 					} else if (!gate.isRemoved()) {
 						gate.setOwner(profile.getId(), profile.getName());
 					}
-				}));
+				}, player.server);
 			} else {
 				say(player, "settings.no_player", owner);
 			}

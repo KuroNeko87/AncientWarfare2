@@ -1,6 +1,10 @@
 package net.shadowmage.ancientwarfare.npc.network;
 
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -17,12 +21,18 @@ public final class Views {
 
 	public enum View { NEUTRAL, MINE, HOSTILE }
 
-	public record Message(Map<Integer, View> views) {
-		void write(FriendlyByteBuf buf) {
+	public record Message(Map<Integer, View> views) implements CustomPacketPayload {
+		public static final Type<Message> TYPE = new Type<>(AncientWarfareNpc.id("views"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Message> CODEC = StreamCodec.ofMember(Message::write, Message::read);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeMap(views, FriendlyByteBuf::writeVarInt, FriendlyByteBuf::writeEnum);
 		}
 
-		static Message read(FriendlyByteBuf buf) {
+		static Message read(RegistryFriendlyByteBuf buf) {
 			return new Message(buf.readMap(FriendlyByteBuf::readVarInt, b -> b.readEnum(View.class)));
 		}
 	}

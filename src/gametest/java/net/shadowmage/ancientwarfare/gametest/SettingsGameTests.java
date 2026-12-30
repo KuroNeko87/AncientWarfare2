@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
@@ -95,7 +95,7 @@ public class SettingsGameTests {
 		BlockPos near = h.absolutePos(MID.offset(2, 0, 2));
 		operator.teleportTo(near.getX(), near.getY(), near.getZ());
 		check(!settings(h, Kind.SPAWNER, "{encounter:\"\",settings:{}}").apply(operator), "a chest took the settings of a spawner");
-		check(wanted.apply(operator) && ((LootContainer) h.getBlockEntity(MID)).loot().rolls() == 3, "the operator could not change it");
+		check(wanted.apply(operator) && ((LootContainer) h.getLevel().getBlockEntity(h.absolutePos(MID))).loot().rolls() == 3, "the operator could not change it");
 		leave(operator);
 		h.succeed();
 	}
@@ -103,7 +103,7 @@ public class SettingsGameTests {
 	@GameTest(template = WIDE)
 	public static void spawnerSettingsAreCheckedAndKept(GameTestHelper h) {
 		h.setBlock(MID, AWStructureRegistries.ADVANCED_SPAWNER.get());
-		AdvancedSpawnerBlockEntity spawner = (AdvancedSpawnerBlockEntity) h.getBlockEntity(MID);
+		AdvancedSpawnerBlockEntity spawner = (AdvancedSpawnerBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID));
 		ServerPlayer player = operator(h);
 		check(settings(h, Kind.SPAWNER, "{encounter:\"\",settings:{playerRange:99999,spawnRange:-4,minDelay:50,maxDelay:70,transparent:1b,somethingOld:7,spawnGroups:[{groupWeight:0,settingsList:["
 				+ "{entityId:\"minecraft:zombie\",minToSpawn:2,maxToSpawn:1,remainingSpawnCount:-9,customTag:{CanPickUpLoot:1b}},{entityId:\"Not an id\"}]}]}}").apply(player), "refused");
@@ -127,12 +127,12 @@ public class SettingsGameTests {
 		ServerPlayer player = operator(h);
 		h.setBlock(MID, AWStructureRegistries.URN.get());
 		check(settings(h, Kind.LOOT, "{hasLoot:1b,lootTableName:\"\",lootRolls:900,looted:{all:5L},hasMessage:1b,playerMessage:\"Boo\",spawnEntity:1b,splashPotion:1b,effects:[{RegistryName:\"minecraft:poison\",Duration:0}]}").apply(player), "refused");
-		CompoundTag loot = ((LootContainer) h.getBlockEntity(MID)).loot().tag();
+		CompoundTag loot = ((LootContainer) h.getLevel().getBlockEntity(h.absolutePos(MID))).loot().tag();
 		check(!loot.getBoolean("hasLoot") && loot.getInt("lootRolls") == 64 && !loot.contains("looted") && loot.getBoolean("hasMessage") && !loot.getBoolean("spawnEntity") && loot.getBoolean("splashPotion")
 				&& loot.getList("effects", Tag.TAG_COMPOUND).getCompound(0).getInt("Duration") == 1, "stored as " + loot);
-		check(settings(h, Kind.LOOT, "{lootRolls:1}").apply(player) && ((LootContainer) h.getBlockEntity(MID)).loot().tag().isEmpty(), "an urn with nothing set still has settings");
+		check(settings(h, Kind.LOOT, "{lootRolls:1}").apply(player) && ((LootContainer) h.getLevel().getBlockEntity(h.absolutePos(MID))).loot().tag().isEmpty(), "an urn with nothing set still has settings");
 		h.setBlock(MID, AWStructureRegistries.SOUND_BLOCK.get());
-		SoundBlockEntity sound = (SoundBlockEntity) h.getBlockEntity(MID);
+		SoundBlockEntity sound = (SoundBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID));
 		sound.setDisguise(Blocks.STONE.defaultBlockState());
 		check(settings(h, Kind.SOUND, "{disguised:0b,tunes:{playerEntry:0b,minDelay:30,maxDelay:5,soundRange:1,timeOfDay:8,entries:[{name:\"minecraft:block.bell.use\",volume:300},{name:\"\",volume:1}]}}").apply(player), "refused");
 		check(sound.entries().size() == 1 && sound.entries().get(0).volume() == 1.0F && sound.tunes().getInt("maxDelay") == 30 && sound.tunes().getInt("timeOfDay") == 2 && sound.disguise() == null, "stored as " + sound.tunes());
@@ -168,7 +168,7 @@ public class SettingsGameTests {
 		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=2,1,1\noffset=0,0,0\n:endheader\nlayer: 0\n1,2\n:endlayer\n"
 				+ String.format(rule, 1, "statue\"},facing:\"west\"", "facing:3b,id:\"ancientwarfarestructure:statue_tile\",entityStatueInfo:" + SITTING)
 				+ String.format(rule, 2, "stake\",properties:{visible:\"true\",on_fire:\"true\",part:\"bottom\",facing:\"west\"}}", "ForgeData:{},entityOnFire:1b,entityName:\"" + (upgrades ? "minecraft:zombie_pigman" : "minecraft:zombified_piglin") + "\",id:\"ancientwarfarestructure:stake_tile\",renderType:\"entity\",burns:0b");
-		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), new ResourceLocation("awtest:figures"), h.getLevel().getServer().getFixerUpper());
+		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), ResourceLocation.parse("awtest:figures"), h.getLevel().getServer().getFixerUpper());
 		var building = EncounterGameTests.building("norska");
 		var resolved = BuildingResolver.resolve(building, result.nbt(), ReplacementContext.NONE);
 		var spot = new BuildingPlacer.Spot(h.absolutePos(new BlockPos(3, 2, 3)), Rotation.CLOCKWISE_90, Mirror.NONE);
@@ -182,7 +182,7 @@ public class SettingsGameTests {
 		}
 		check(statue != null && statue.creature().toString().equals("minecraft:zombie_villager") && statue.pose().equals(snbt(SITTING)), "statue " + (statue == null ? null : statue.pose()));
 		check(statue.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.NORTH, "west turned right is north, not " + statue.getBlockState());
-		check(stake != null && String.valueOf(stake.creature()).equals("minecraft:zombified_piglin") && stake.onFire() && !stake.getBlockState().getValue(DecorProperties.ON_FIRE), "stake " + (stake == null ? null : stake.saveWithoutMetadata() + " " + stake.getBlockState()));
+		check(stake != null && String.valueOf(stake.creature()).equals("minecraft:zombified_piglin") && stake.onFire() && !stake.getBlockState().getValue(DecorProperties.ON_FIRE), "stake " + (stake == null ? null : stake.saveWithoutMetadata(h.getLevel().registryAccess()) + " " + stake.getBlockState()));
 		h.succeed();
 	}
 
@@ -190,22 +190,22 @@ public class SettingsGameTests {
 	public static void figureSettingsAreChecked(GameTestHelper h) {
 		ServerPlayer player = operator(h);
 		h.setBlock(MID, AWStructureRegistries.STATUE.get());
-		StatueBlockEntity statue = (StatueBlockEntity) h.getBlockEntity(MID);
+		StatueBlockEntity statue = (StatueBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID));
 		check(settings(h, Kind.STATUE, SITTING).apply(player) && statue.pose().getCompound("overallTransform").getFloat("offsetY") == -0.3125F && statue.parts().size() == 3
 				&& statue.parts().getCompound(1).equals(snbt(SITTING).getList("partTransforms", Tag.TAG_COMPOUND).getCompound(1)), "a good pose was changed: " + statue.pose());
 		settings(h, Kind.STATUE, "{statueEntityName:\"minecraft:witch\",junk:1,overallTransform:{offsetX:900f,rotationY:725f,scale:-4f},partTransforms:[{name:\"Head\",transform:{offsetX:0f}}]}").apply(player);
 		check(statue.pose().equals(snbt("{renderType:\"model\",statueEntityName:\"minecraft:witch\",partTransforms:[],overallTransform:{offsetX:16f,rotationY:5f,scale:0.05f}}")), "stored as " + statue.pose());
 		h.setBlock(MID, AWStructureRegistries.STAKE.get());
 		check(settings(h, Kind.STAKE, "{creature:\"minecraft:witch\",onFire:1b,burns:1b}").apply(player), "refused");
-		check(((StakeBlockEntity) h.getBlockEntity(MID)).onFire() && h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "the stake does not burn");
+		check(((StakeBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID))).onFire() && h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "the stake does not burn");
 		settings(h, Kind.STAKE, "{creature:\"\",burns:0b}").apply(player);
-		check(((StakeBlockEntity) h.getBlockEntity(MID)).creature() == null && !h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "still somebody there");
+		check(((StakeBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(MID))).creature() == null && !h.getBlockState(MID).getValue(DecorProperties.ON_FIRE), "still somebody there");
 		leave(player);
 		h.succeed();
 	}
 
 	/** Guards and traders without a faction of their own belong to whoever has the building. */
-	@GameTest(template = WIDE, timeoutTicks = 200)
+	@GameTest(batch = "markers", template = WIDE, timeoutTicks = 200)
 	public static void markersBecomeGuardsAndTraders(GameTestHelper h) {
 		TemplateBuilder b = new TemplateBuilder(new Vec3i(7, 3, 7));
 		b.block(BlockPos.ZERO, NbtUtils.writeBlockState(Blocks.STONE.defaultBlockState()), null);
@@ -230,6 +230,7 @@ public class SettingsGameTests {
 		h.succeedWhen(() -> {
 			List<FactionNpc> guards = people(h).stream().filter(n -> n.role() == NpcRole.SOLDIER).toList();
 			check(guards.size() == 2 && guards.stream().allMatch(n -> n.faction().equals("norska")), "guards: " + guards);
+			check(visitor[0] != null, "nobody came");
 			visitor[0].server.getPlayerList().remove(visitor[0]);
 			people(h).forEach(FactionNpc::discard);
 		});
@@ -241,11 +242,11 @@ public class SettingsGameTests {
 		Settings.set(AWStructureConfig.EXCLUDED_ENTITIES, List.of("minecraft:cave_*"));
 		Settings.set(AWStructureConfig.SCANNER_SKIPPED, List.of("minecraft:sponge"));
 		try {
-			check(EncounterMobs.trap(h.getLevel(), new ResourceLocation("cave_spider"), new CompoundTag(), h.absolutePos(MID)) == null, "an excluded creature came");
-			check(!AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, new ResourceLocation("spider")), "too much is excluded");
+			check(EncounterMobs.trap(h.getLevel(), ResourceLocation.parse("cave_spider"), new CompoundTag(), h.absolutePos(MID)) == null, "an excluded creature came");
+			check(!AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, ResourceLocation.parse("spider")), "too much is excluded");
 			h.setBlock(MID, Blocks.SPONGE);
 			h.setBlock(MID.east(), Blocks.STONE);
-			var result = BuildingExporter.validate(h.getLevel(), new BuildingExporter.Request(h.absolutePos(MID), h.absolutePos(MID.east()), h.absolutePos(MID), Direction.SOUTH, new ResourceLocation("awtest_skip:a"), "", "", "", "", false, false, false, false, false));
+			var result = BuildingExporter.validate(h.getLevel(), new BuildingExporter.Request(h.absolutePos(MID), h.absolutePos(MID.east()), h.absolutePos(MID), Direction.SOUTH, ResourceLocation.parse("awtest_skip:a"), "", "", "", "", false, false, false, false, false));
 			check(result.errors().isEmpty() && result.warnings().stream().anyMatch(w -> w.toString().contains("export.skipped")), "nobody says that the sponge is left out: " + result);
 		}
 		finally {
@@ -258,9 +259,10 @@ public class SettingsGameTests {
 	/** The example hamlet, as /place jigsaw builds it, high above the other tests. */
 	@GameTest(template = WIDE, timeoutTicks = 200)
 	public static void jigsawPiecesWithMarkers(GameTestHelper h) {
-		var pool = h.getLevel().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolderOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, new ResourceLocation("aw_hamlet:square")));
+		var pool = h.getLevel().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolderOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, ResourceLocation.parse("aw_hamlet:square")));
 		BlockPos at = h.absolutePos(MID).above(90);
-		check(JigsawPlacement.generateJigsaw(h.getLevel(), pool, new ResourceLocation("aw_hamlet:road"), 3, at, false), "not built");
+		EncounterGameTests.wake(h, at, 28);
+		check(JigsawPlacement.generateJigsaw(h.getLevel(), pool, ResourceLocation.parse("aw_hamlet:road"), 3, at, false), "not built");
 		BoundingBox area = new BoundingBox(at).inflatedBy(28);
 		h.runAfterDelay(20, () -> {
 			int doors = 0;
@@ -271,7 +273,7 @@ public class SettingsGameTests {
 				check(!state.is(Blocks.JIGSAW) && !state.is(AWStructureRegistries.BUILDING_MARKER.get()), state + " is still at " + p);
 				doors += state.is(Blocks.OAK_DOOR) ? 1 : 0;
 				var be = h.getLevel().getBlockEntity(p);
-				loot += be != null && be.saveWithoutMetadata().getString("LootTable").startsWith("minecraft:chests/village/") ? 1 : 0;
+				loot += be != null && be.saveWithoutMetadata(h.getLevel().registryAccess()).getString("LootTable").startsWith("minecraft:chests/village/") ? 1 : 0;
 				posts += be instanceof AdvancedSpawnerBlockEntity spawner && spawner.encounter().entries().get(0).faction().equals("norska") ? 1 : 0;
 			}
 			List<FactionNpc> traders = h.getLevel().getEntitiesOfClass(FactionNpc.class, AABB.of(area));
@@ -293,7 +295,7 @@ public class SettingsGameTests {
 	}
 
 	private static List<FactionNpc> people(GameTestHelper h) {
-		return h.getLevel().getEntitiesOfClass(FactionNpc.class, new AABB(h.absolutePos(new BlockPos(-3, 0, -3)), h.absolutePos(new BlockPos(12, 8, 12))));
+		return h.getLevel().getEntitiesOfClass(FactionNpc.class, EncounterGameTests.area(h.absolutePos(new BlockPos(-3, 0, -3)), h.absolutePos(new BlockPos(12, 8, 12))));
 	}
 
 	private static void marker(TemplateBuilder b, BlockPos at, MarkerKind kind, String id, String faction, int count) {

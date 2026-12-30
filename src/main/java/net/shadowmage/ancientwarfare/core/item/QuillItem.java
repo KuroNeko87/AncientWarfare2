@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -29,13 +30,13 @@ public class QuillItem extends WorkToolItem {
 		}
 		if (!context.getLevel().isClientSide && site.hasWork()) {
 			site.addEnergyFromPlayer(player);
-			stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(context.getHand()));
+			stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
 		}
 		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("guistrings.core.quill.work_mode").withStyle(ChatFormatting.GRAY));
 	}
 }

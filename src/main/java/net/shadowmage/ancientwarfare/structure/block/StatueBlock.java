@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -35,16 +38,18 @@ public class StatueBlock extends DecorBlock implements EntityBlock {
 
 	/** With its pose. */
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		ItemStack stack = new ItemStack(this);
 		if (level.getBlockEntity(pos) instanceof StatueBlockEntity statue) {
-			stack.getOrCreateTagElement("BlockEntityTag").put(StatueBlockEntity.POSE, statue.pose().copy());
+			CompoundTag tag = new CompoundTag();
+			tag.put(StatueBlockEntity.POSE, statue.pose().copy());
+			BlockItem.setBlockEntityData(stack, statue.getType(), tag);
 		}
 		return stack;
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (hand != InteractionHand.MAIN_HAND || !player.canUseGameMasterBlocks() || AWStructureNetwork.holdsTool(player)) {
 			return InteractionResult.PASS;
 		}

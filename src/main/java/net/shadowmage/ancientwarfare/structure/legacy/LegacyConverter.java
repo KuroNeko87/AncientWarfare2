@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.legacy;
 
+import net.minecraft.core.RegistryAccess;
 import net.shadowmage.ancientwarfare.structure.gate.GateType;
 import net.shadowmage.ancientwarfare.structure.gate.GateEntity;
 import net.minecraft.world.phys.Vec3;
@@ -350,7 +351,7 @@ public final class LegacyConverter {
 	static void names(CompoundTag nbt) {
 		String name = nbt.getString("CustomName");
 		if (!name.isEmpty() && !name.startsWith("{") && !name.startsWith("\"")) {
-			nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name)));
+			nbt.putString("CustomName", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(name), RegistryAccess.EMPTY));
 		} else if (nbt.contains("CustomName") && name.isEmpty()) {
 			nbt.remove("CustomName");
 		}
@@ -467,7 +468,7 @@ public final class LegacyConverter {
 		}
 		boolean wall = rule.getCompound("blockState").getString("blockName").contains("wall");
 		return new Converted(wall ? LegacyStates.state("minecraft:" + color + "_wall_banner", Map.of("facing", properties.getString("facing")))
-				: LegacyStates.state("minecraft:" + color + "_banner", Map.of("rotation", properties.getString("rotation"))), nbt);
+				: LegacyStates.state("minecraft:" + color + "_banner", Map.of("rotation", properties.getString("rotation"))), states.since1201(nbt));
 	}
 
 	private CompoundTag pot(CompoundTag rule, CompoundTag recorded) {
@@ -491,7 +492,7 @@ public final class LegacyConverter {
 		CompoundTag front = new CompoundTag();
 		ListTag messages = new ListTag();
 		for (int i = 0; i < 4; i++) {
-			messages.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(rule.getString("signContents" + i).replaceAll("(\u00a7r)+$", "")))));
+			messages.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(rule.getString("signContents" + i).replaceAll("(\u00a7r)+$", "")), RegistryAccess.EMPTY)));
 		}
 		front.put("messages", messages);
 		front.putString("color", "black");
@@ -507,19 +508,21 @@ public final class LegacyConverter {
 	 */
 	static void attributes(CompoundTag nbt) {
 		ListTag kept = new ListTag();
-		for (Tag t : nbt.getList("Attributes", Tag.TAG_COMPOUND)) {
-			String name = ((CompoundTag) t).getString("Name").replace("minecraft:", "").replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
+		boolean upgraded = nbt.contains("attributes");
+		for (Tag t : nbt.getList(upgraded ? "attributes" : "Attributes", Tag.TAG_COMPOUND)) {
+			String name = ((CompoundTag) t).getString(upgraded ? "id" : "Name").replace("minecraft:", "").replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
 			ResourceLocation id = ResourceLocation.tryParse(name);
 			if (id != null && BuiltInRegistries.ATTRIBUTE.containsKey(id)) {
 				CompoundTag a = new CompoundTag();
-				a.putString("Name", "minecraft:" + name);
-				a.putDouble("Base", ((CompoundTag) t).getDouble("Base"));
+				a.putString("id", "minecraft:" + name);
+				a.putDouble("base", ((CompoundTag) t).getDouble(upgraded ? "base" : "Base"));
 				kept.add(a);
 			}
 		}
 		nbt.remove("Attributes");
+		nbt.remove("attributes");
 		if (!kept.isEmpty()) {
-			nbt.put("Attributes", kept);
+			nbt.put("attributes", kept);
 		}
 	}
 
@@ -528,10 +531,8 @@ public final class LegacyConverter {
 		return new BlockPos((int) (packed >> 38), (int) (packed << 26 >> 52), (int) (packed << 38 >> 38));
 	}
 
-	private static CompoundTag upper(CompoundTag pos) {
-		CompoundTag out = new CompoundTag();
-		List.of("x", "y", "z").forEach(k -> out.putInt(k.toUpperCase(java.util.Locale.ROOT), pos.getInt(k)));
-		return out;
+	private static BlockPos corner(CompoundTag pos) {
+		return new BlockPos(pos.getInt("x"), pos.getInt("y"), pos.getInt("z"));
 	}
 
 	private void entity(AwsTemplate.Rule rule) {
@@ -542,8 +543,8 @@ public final class LegacyConverter {
 		double y = at.getY();
 		double z = at.getZ() + 0.5D;
 		if (rule.plugin().equals("awGate")) {
-			BlockPos first = NbtUtils.readBlockPos(upper(tag.getCompound("pos1"))).offset(at);
-			BlockPos second = NbtUtils.readBlockPos(upper(tag.getCompound("pos2"))).offset(at);
+			BlockPos first = corner(tag.getCompound("pos1")).offset(at);
+			BlockPos second = corner(tag.getCompound("pos2")).offset(at);
 			BoundingBox box = BoundingBox.fromCorners(first, second);
 			x = (box.minX() + box.maxX() + 1) / 2.0D;
 			y = box.minY();

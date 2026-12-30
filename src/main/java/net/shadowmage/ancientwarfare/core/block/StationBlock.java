@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 import net.shadowmage.ancientwarfare.core.blockentity.StationBlockEntity;
 
 /** Facing, menu opening and item drops shared by the Research and Engineering Benches. */
@@ -59,9 +58,9 @@ public abstract class StationBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof MenuProvider provider) {
-			NetworkHooks.openScreen(serverPlayer, provider, pos);
+			serverPlayer.openMenu(provider, pos);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
@@ -75,7 +74,7 @@ public abstract class StationBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
+	public boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 }

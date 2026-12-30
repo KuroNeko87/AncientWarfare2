@@ -6,13 +6,14 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:chainmail_helmet",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:chainmail_helmet"
         }
       ],
       "stock": 1,
@@ -23,13 +24,14 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 5,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:chainmail_chestplate",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:chainmail_chestplate"
         }
       ],
       "stock": 1,
@@ -40,13 +42,14 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:chainmail_leggings",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:chainmail_leggings"
         }
       ],
       "stock": 1,
@@ -57,13 +60,14 @@
         {
           "item": "ancientwarfarenpc:coin",
           "count": 3,
-          "nbt": "{metal:\"silver\"}"
+          "components": {
+            "ancientwarfarenpc:metal": "silver"
+          }
         }
       ],
       "goods": [
         {
-          "item": "minecraft:chainmail_boots",
-          "nbt": "{Damage:0}"
+          "item": "minecraft:chainmail_boots"
         }
       ],
       "stock": 1,

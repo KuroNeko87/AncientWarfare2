@@ -28,7 +28,7 @@ import java.util.Locale;
 final class Overhead {
 	private static final double FAR = 48.0D * 48.0D;
 	private static final float SIZE = 16.0F;
-	private static final RenderType[] ICONS = Arrays.stream(NpcTask.values()).map(t -> RenderType.text(new ResourceLocation(AncientWarfareNpc.MOD_ID, t.icon()))).toArray(RenderType[]::new);
+	private static final RenderType[] ICONS = Arrays.stream(NpcTask.values()).map(t -> RenderType.text(AncientWarfareNpc.id(t.icon()))).toArray(RenderType[]::new);
 
 	private Overhead() {}
 
@@ -62,9 +62,9 @@ final class Overhead {
 		}
 		List<NpcTask> shown = Arrays.stream(NpcTask.values()).filter(t -> (tasks & t.bit()) != 0).toList();
 		pose.pushPose();
-		pose.translate(0.0F, npc.getNameTagOffsetY() + (label(npc) != null || npc.hasCustomName() && camera.crosshairPickEntity == npc ? 0.3F : -0.1F), 0.0F);
+		pose.translate(0.0F, npc.getBbHeight() + 0.5F + (label(npc) != null || npc.hasCustomName() && camera.crosshairPickEntity == npc ? 0.3F : -0.1F), 0.0F);
 		pose.mulPose(camera.cameraOrientation());
-		pose.scale(-0.025F, -0.025F, 0.025F);
+		pose.scale(0.025F, -0.025F, 0.025F);
 		Matrix4f at = pose.last().pose();
 		float x = -shown.size() * SIZE / 2.0F;
 		for (NpcTask task : shown) {
@@ -79,6 +79,6 @@ final class Overhead {
 	}
 
 	private static void corner(VertexConsumer buffer, Matrix4f at, float x, float y, float u, float v) {
-		buffer.vertex(at, x, y, 0.0F).color(255, 255, 255, 255).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
+		buffer.addVertex(at, x, y, 0.0F).setColor(255, 255, 255, 255).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
 	}
 }

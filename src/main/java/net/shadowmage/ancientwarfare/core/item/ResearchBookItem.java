@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.shadowmage.ancientwarfare.core.init.AWComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -16,21 +17,18 @@ import java.util.List;
 import java.util.UUID;
 
 public class ResearchBookItem extends Item {
-	private static final String ID = "researcher", NAME = "researcherName";
-
 	public ResearchBookItem(Properties properties) {
 		super(properties);
 	}
 
 	@Nullable
 	public static UUID researcher(ItemStack stack) {
-		CompoundTag tag = stack.getTag();
-		return stack.getItem() instanceof ResearchBookItem && tag != null && tag.hasUUID(ID) ? tag.getUUID(ID) : null;
+		AWComponents.Researcher researcher = stack.getItem() instanceof ResearchBookItem ? stack.get(AWComponents.RESEARCHER) : null;
+		return researcher == null ? null : researcher.id();
 	}
 
 	public static void bind(ItemStack stack, Player player) {
-		stack.getOrCreateTag().putUUID(ID, player.getUUID());
-		stack.getOrCreateTag().putString(NAME, player.getGameProfile().getName());
+		stack.set(AWComponents.RESEARCHER, new AWComponents.Researcher(player.getUUID(), player.getGameProfile().getName()));
 	}
 
 	@Override
@@ -47,9 +45,9 @@ public class ResearchBookItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		boolean bound = researcher(stack) != null;
-		Component who = bound ? Component.literal(stack.getTag().getString(NAME)) : Component.translatable("guistrings.research.no_researcher");
+		Component who = bound ? Component.literal(stack.get(AWComponents.RESEARCHER).name()) : Component.translatable("guistrings.research.no_researcher");
 		tooltip.add(Component.translatable("guistrings.research.researcher_name").append(": ").append(who).withStyle(ChatFormatting.GRAY));
 		if (!bound) {
 			tooltip.add(Component.translatable("guistrings.research.right_click_to_bind").withStyle(ChatFormatting.GRAY));

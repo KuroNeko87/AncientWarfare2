@@ -8,13 +8,13 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:ingots/iron"
+        "tag": "c:ingots/iron"
       },
       "count": 8
     },
     {
       "ingredient": {
-        "tag": "forge:string"
+        "tag": "c:strings"
       },
       "count": 8
     },

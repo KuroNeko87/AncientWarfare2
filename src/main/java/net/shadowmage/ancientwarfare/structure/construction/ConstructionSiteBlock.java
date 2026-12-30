@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.construction;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +25,7 @@ import javax.annotation.Nullable;
 
 /** Builds one building from the materials in the containers beside it. */
 public class ConstructionSiteBlock extends BaseEntityBlock {
+	private static final MapCodec<ConstructionSiteBlock> CODEC = simpleCodec(ConstructionSiteBlock::new);
 	public ConstructionSiteBlock(Properties properties) {
 		super(properties);
 	}
@@ -31,6 +34,9 @@ public class ConstructionSiteBlock extends BaseEntityBlock {
 	public RenderShape getRenderShape(BlockState state) {
 		return RenderShape.MODEL;
 	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -44,7 +50,7 @@ public class ConstructionSiteBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof ConstructionSiteBlockEntity site) {
 			AWStructureNetwork.openSite(server, site, true);
 		}
@@ -52,7 +58,7 @@ public class ConstructionSiteBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 		return level.getBlockEntity(pos) instanceof ConstructionSiteBlockEntity site ? site.plan() : super.getCloneItemStack(state, target, level, pos, player);
 	}
 

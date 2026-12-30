@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.item;
 
+import java.util.Optional;
+import net.minecraft.core.GlobalPos;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents.Placing;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,8 +23,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
 import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
 import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer.Spot;
 import net.shadowmage.ancientwarfare.structure.client.StructureClient;
@@ -37,26 +40,28 @@ public class StructureBuilderItem extends Item {
 
 	@Nullable
 	public static ResourceLocation selected(ItemStack stack) {
-		String id = stack.hasTag() ? stack.getTag().getString("building") : "";
-		return id.isEmpty() ? null : ResourceLocation.tryParse(id);
+		return stack.get(AWStructureComponents.BUILDING);
 	}
 
 	/** Null until a block has been clicked. */
 	@Nullable
 	public static Spot spot(ItemStack stack, Level level) {
-		CompoundTag at = stack.getTagElement("at");
-		if (at == null || !stack.getTag().getString("dimension").equals(level.dimension().location().toString())) {
-			return null;
-		}
-		return new Spot(NbtUtils.readBlockPos(at), Rotation.values()[stack.getTag().getInt("rotation") & 3], stack.getTag().getBoolean("mirror") ? Mirror.FRONT_BACK : Mirror.NONE);
+		Placing placing = stack.getOrDefault(AWStructureComponents.PLACING, Placing.NOWHERE);
+		return placing.at().filter(at -> at.dimension() == level.dimension()).map(at -> new Spot(at.pos(), placing.rotation(), mirror(placing))).orElse(null);
 	}
 
 	public static void save(ItemStack stack, Level level, Spot spot) {
-		CompoundTag tag = stack.getOrCreateTag();
-		tag.put("at", NbtUtils.writeBlockPos(spot.entrance()));
-		tag.putString("dimension", level.dimension().location().toString());
-		tag.putInt("rotation", spot.rotation().ordinal());
-		tag.putBoolean("mirror", spot.mirror() != Mirror.NONE);
+		stack.set(AWStructureComponents.PLACING, new Placing(Optional.of(GlobalPos.of(level.dimension(), spot.entrance().immutable())), spot.rotation(), spot.mirror() != Mirror.NONE));
+	}
+
+	/** Forgets the place, not how the building was turned. */
+	public static void forget(ItemStack stack) {
+		Placing placing = stack.getOrDefault(AWStructureComponents.PLACING, Placing.NOWHERE);
+		stack.set(AWStructureComponents.PLACING, new Placing(Optional.empty(), placing.rotation(), placing.mirror()));
+	}
+
+	private static Mirror mirror(Placing placing) {
+		return placing.mirror() ? Mirror.FRONT_BACK : Mirror.NONE;
 	}
 
 	@Override
@@ -70,7 +75,7 @@ public class StructureBuilderItem extends Item {
 			if (building != null) {
 				BlockPos at = context.getClickedPos().relative(context.getClickedFace());
 				Direction look = context.getHorizontalDirection();
-				save(stack, context.getLevel(), Spot.facing(building, at, look, stack.getTag().getBoolean("mirror") ? Mirror.FRONT_BACK : Mirror.NONE));
+				save(stack, context.getLevel(), Spot.facing(building, at, look, mirror(stack.getOrDefault(AWStructureComponents.PLACING, Placing.NOWHERE))));
 				AWStructureNetwork.preview(player, stack);
 			}
 		}
@@ -85,13 +90,13 @@ public class StructureBuilderItem extends Item {
 				AWStructureNetwork.place(server, stack);
 			}
 		} else if (level.isClientSide) {
-			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> StructureClient.openBuilder(hand, stack));
+			StructureClient.openBuilder(hand, stack);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		ResourceLocation id = selected(stack);
 		tooltip.add((id == null ? Component.translatable("tooltip.ancientwarfarestructure.builder.none") : Component.literal(id.toString())).withStyle(ChatFormatting.GRAY));
 		if (id != null) {

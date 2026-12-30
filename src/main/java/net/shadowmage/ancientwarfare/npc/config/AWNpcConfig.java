@@ -1,46 +1,46 @@
 package net.shadowmage.ancientwarfare.npc.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
 /** ancientwarfare-npc-server.toml */
 public final class AWNpcConfig {
-	public static final ForgeConfigSpec SPEC;
-	public static final ForgeConfigSpec.BooleanValue VANILLA_DROP_CHANCE;
-	public static final ForgeConfigSpec.DoubleValue STANDING_FACTOR;
-	public static final ForgeConfigSpec.BooleanValue FIGHT_MONSTERS;
-	public static final ForgeConfigSpec.BooleanValue FIGHT_FACTIONS;
-	public static final ForgeConfigSpec.IntValue MIN_INTERVAL;
-	public static final ForgeConfigSpec.IntValue MIN_WINDUP;
-	public static final ForgeConfigSpec.IntValue BLOCKED_PAUSE;
-	public static final ForgeConfigSpec.DoubleValue MELEE_REACH;
-	public static final ForgeConfigSpec.IntValue HOME_RANGE;
-	public static final ForgeConfigSpec.IntValue REVENGE_SECONDS;
-	public static final ForgeConfigSpec.IntValue ALARM_RANGE;
-	public static final ForgeConfigSpec.BooleanValue FIREPROOF_DEMONS;
-	public static final ForgeConfigSpec.BooleanValue HUNTED;
-	public static final ForgeConfigSpec.BooleanValue USE_SHIELDS;
-	public static final ForgeConfigSpec.IntValue COMBAT_MAX_LEVEL;
-	public static final ForgeConfigSpec.IntValue WORKER_MAX_LEVEL;
-	public static final ForgeConfigSpec.IntValue XP_PER_ATTACK;
-	public static final ForgeConfigSpec.IntValue XP_PER_KILL;
-	public static final ForgeConfigSpec.IntValue XP_PER_TRADE;
-	public static final ForgeConfigSpec.DoubleValue LEVEL_DAMAGE;
-	public static final ForgeConfigSpec.BooleanValue ATTACK_STRANGERS;
-	public static final ForgeConfigSpec.BooleanValue SOLDIERS_EAT;
-	public static final ForgeConfigSpec.BooleanValue UPKEEP_ANYWHERE;
-	public static final ForgeConfigSpec.IntValue FOOD_FACTOR;
-	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FOOD_VALUES;
-	public static final ForgeConfigSpec.IntValue ACTION_RANGE;
-	public static final ForgeConfigSpec.BooleanValue KEEP_EQUIPMENT;
-	public static final ForgeConfigSpec.BooleanValue KEEP_ORDERS;
-	public static final ForgeConfigSpec.BooleanValue PACK_CREATIVE_ONLY;
-	public static final ForgeConfigSpec.IntValue TOWN_RANGE;
-	public static final ForgeConfigSpec.IntValue TOWN_INTERVAL;
+	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.BooleanValue VANILLA_DROP_CHANCE;
+	public static final ModConfigSpec.DoubleValue STANDING_FACTOR;
+	public static final ModConfigSpec.BooleanValue FIGHT_MONSTERS;
+	public static final ModConfigSpec.BooleanValue FIGHT_FACTIONS;
+	public static final ModConfigSpec.IntValue MIN_INTERVAL;
+	public static final ModConfigSpec.IntValue MIN_WINDUP;
+	public static final ModConfigSpec.IntValue BLOCKED_PAUSE;
+	public static final ModConfigSpec.DoubleValue MELEE_REACH;
+	public static final ModConfigSpec.IntValue HOME_RANGE;
+	public static final ModConfigSpec.IntValue REVENGE_SECONDS;
+	public static final ModConfigSpec.IntValue ALARM_RANGE;
+	public static final ModConfigSpec.BooleanValue FIREPROOF_DEMONS;
+	public static final ModConfigSpec.BooleanValue HUNTED;
+	public static final ModConfigSpec.BooleanValue USE_SHIELDS;
+	public static final ModConfigSpec.IntValue COMBAT_MAX_LEVEL;
+	public static final ModConfigSpec.IntValue WORKER_MAX_LEVEL;
+	public static final ModConfigSpec.IntValue XP_PER_ATTACK;
+	public static final ModConfigSpec.IntValue XP_PER_KILL;
+	public static final ModConfigSpec.IntValue XP_PER_TRADE;
+	public static final ModConfigSpec.DoubleValue LEVEL_DAMAGE;
+	public static final ModConfigSpec.BooleanValue ATTACK_STRANGERS;
+	public static final ModConfigSpec.BooleanValue SOLDIERS_EAT;
+	public static final ModConfigSpec.BooleanValue UPKEEP_ANYWHERE;
+	public static final ModConfigSpec.IntValue FOOD_FACTOR;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> FOOD_VALUES;
+	public static final ModConfigSpec.IntValue ACTION_RANGE;
+	public static final ModConfigSpec.BooleanValue KEEP_EQUIPMENT;
+	public static final ModConfigSpec.BooleanValue KEEP_ORDERS;
+	public static final ModConfigSpec.BooleanValue PACK_CREATIVE_ONLY;
+	public static final ModConfigSpec.IntValue TOWN_RANGE;
+	public static final ModConfigSpec.IntValue TOWN_INTERVAL;
 
 	static {
-		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("npcs");
 		VANILLA_DROP_CHANCE = b.comment("NPCs drop what they carry as rarely as zombies do. Off: always.").define("vanilla_equipment_drop_chance", true);
 		HOME_RANGE = b.comment("How far NPCs go from the place where they came into the world.").defineInRange("home_range", 30, 4, 256);

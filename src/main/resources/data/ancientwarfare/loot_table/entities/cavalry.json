@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "name": "cavalry",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "ancientwarfare:item",
+     "weight": 1,
+     "name": "ancientwarfarenpc:coin",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "ancientwarfarenpc:metal": "silver"
+       }
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

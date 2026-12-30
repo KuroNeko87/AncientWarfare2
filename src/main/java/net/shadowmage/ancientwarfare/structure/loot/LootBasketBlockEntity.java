@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -86,23 +87,23 @@ public class LootBasketBlockEntity extends RandomizableContainerBlockEntity impl
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		items = NonNullList.withSize(PersonalLoot.SLOTS, ItemStack.EMPTY);
 		if (!tryLoadLootTable(tag)) {
-			ContainerHelper.loadAllItems(tag, items);
+			ContainerHelper.loadAllItems(tag, items, registries);
 		}
 		loot.read(tag);
-		personal.read(tag);
+		personal.read(tag, registries);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		if (!trySaveLootTable(tag)) {
-			ContainerHelper.saveAllItems(tag, items);
+			ContainerHelper.saveAllItems(tag, items, registries);
 		}
 		loot.write(tag);
-		personal.write(tag);
+		personal.write(tag, registries);
 	}
 }

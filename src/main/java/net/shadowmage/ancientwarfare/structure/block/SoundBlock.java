@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
+import net.shadowmage.ancientwarfare.core.block.Clicks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -14,8 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
 import net.shadowmage.ancientwarfare.structure.client.SoundBlockPlayer;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
@@ -25,6 +28,7 @@ import javax.annotation.Nullable;
 
 /** Plays the sounds of a place and can look like any full block. */
 public class SoundBlock extends BaseEntityBlock {
+	private static final MapCodec<SoundBlock> CODEC = simpleCodec(SoundBlock::new);
 	public SoundBlock(Properties properties) {
 		super(properties);
 	}
@@ -35,6 +39,9 @@ public class SoundBlock extends BaseEntityBlock {
 	}
 
 	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {return CODEC;}
+
+	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new SoundBlockEntity(pos, state);
 	}
@@ -42,12 +49,16 @@ public class SoundBlock extends BaseEntityBlock {
 	@Nullable
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return level.isClientSide ? createTickerHelper(type, AWStructureRegistries.SOUND_BLOCK_BE.get(), (l, p, s, be) -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> SoundBlockPlayer.tick(be))) : null;
+		return level.isClientSide ? createTickerHelper(type, AWStructureRegistries.SOUND_BLOCK_BE.get(), (l, p, s, be) -> SoundBlockPlayer.tick(be)) : null;
+	}
+
+	@Override
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		return Clicks.withItem(use(state, level, pos, player, hand, hit));
 	}
 
 	/** In creative, a full block in hand becomes its disguise. Otherwise the settings open. */
-	@Override
-	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (player.canUseGameMasterBlocks() && player.getItemInHand(hand).getItem() instanceof BlockItem item && item.getBlock() != this && item.getBlock().defaultBlockState().isCollisionShapeFullBlock(level, pos)
 				&& level.getBlockEntity(pos) instanceof SoundBlockEntity be) {
 			be.setDisguise(item.getBlock().defaultBlockState());

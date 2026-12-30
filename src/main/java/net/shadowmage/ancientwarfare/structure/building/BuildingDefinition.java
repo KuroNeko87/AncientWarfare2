@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -26,7 +27,7 @@ public record BuildingDefinition(ResourceLocation id, ResourceLocation template,
 		String faction, int tier, @Nullable Entrance entrance, List<String> requiredMods, boolean constructionEnabled, Foundation foundation,
 		List<Palette> palettes, @Nullable ResourceLocation lootTable, JsonObject worldgen) {
 
-	private static final Set<String> KEYS = Set.of("conditions", "comment", "template", "tiles", "title", "author", "category", "faction", "tier",
+	private static final Set<String> KEYS = Set.of(DataFiles.CONDITIONS, "comment", "template", "tiles", "title", "author", "category", "faction", "tier",
 			"entrance", "required_mods", "construction", "foundation", "biome_palettes", "loot_table", "worldgen");
 
 	/** A building larger than one file: pieces are named template/x_y_z and start at multiples of {@code tile}. */
@@ -80,7 +81,7 @@ public record BuildingDefinition(ResourceLocation id, ResourceLocation template,
 			JsonObject p = GsonHelper.convertToJsonObject(e, "biome palette");
 			ReplacementRule.unknownKeys(p, Set.of("biomes", "blocks"), "biome palette");
 			Map<ResourceLocation, ResourceLocation> blocks = new LinkedHashMap<>();
-			GsonHelper.getAsJsonObject(p, "blocks").entrySet().forEach(b -> blocks.put(new ResourceLocation(b.getKey()), new ResourceLocation(b.getValue().getAsString())));
+			GsonHelper.getAsJsonObject(p, "blocks").entrySet().forEach(b -> blocks.put(ResourceLocation.parse(b.getKey()), ResourceLocation.parse(b.getValue().getAsString())));
 			palettes.add(new Palette(strings(p, "biomes"), blocks));
 		}
 		JsonObject construction = GsonHelper.getAsJsonObject(json, "construction", new JsonObject());

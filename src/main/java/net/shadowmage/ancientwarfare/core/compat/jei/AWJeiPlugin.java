@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.compat.jei;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -19,7 +20,7 @@ import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
 /** Only JEI ever loads this package, so the mod runs without it. */
 @JeiPlugin
 public class AWJeiPlugin implements IModPlugin {
-	static final RecipeType<ResearchRecipe> RESEARCH = RecipeType.create(AncientWarfareCore.MOD_ID, "research_crafting", ResearchRecipe.class);
+	static final RecipeType<RecipeHolder<ResearchRecipe>> RESEARCH = RecipeType.createRecipeHolderType(AncientWarfareCore.id("research_crafting"));
 
 	@Override
 	public ResourceLocation getPluginUid() {

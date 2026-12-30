@@ -4,19 +4,19 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:rods/wooden"
+        "tag": "c:rods/wooden"
       },
       "count": 24
     },
     {
       "ingredient": {
-        "tag": "forge:string"
+        "tag": "c:strings"
       },
       "count": 3
     },
     {
       "ingredient": {
-        "tag": "forge:crops/wheat"
+        "tag": "c:crops/wheat"
       },
       "count": 4
     },

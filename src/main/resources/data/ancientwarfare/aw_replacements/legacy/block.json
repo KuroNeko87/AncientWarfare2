@@ -1011,7 +1011,7 @@
           }
         }
       ],
-      "fallback": "minecraft:grass"
+      "fallback": "minecraft:short_grass"
     },
     {
       "original": "harvestcraft:well",
@@ -1445,7 +1445,7 @@
           }
         }
       ],
-      "fallback": "minecraft:grass"
+      "fallback": "minecraft:short_grass"
     },
     {
       "original": "biomesoplenty:mud",

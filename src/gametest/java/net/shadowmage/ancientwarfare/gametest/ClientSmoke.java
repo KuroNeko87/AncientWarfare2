@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -19,12 +20,11 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.core.blockentity.StationBlockEntity;
 import net.shadowmage.ancientwarfare.core.client.EngineeringStationScreen;
 import net.shadowmage.ancientwarfare.core.client.ResearchStationScreen;
@@ -38,11 +38,11 @@ import net.shadowmage.ancientwarfare.core.research.ResearchData;
 import org.slf4j.Logger;
 
 /** Unattended client check, only active with -Psmoke: opens both benches, uses JEI, saves screenshots, quits. */
-@Mod.EventBusSubscriber(modid = "ancientwarfare", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "ancientwarfare", value = Dist.CLIENT)
 public class ClientSmoke {
 	private static final Logger LOG = LogUtils.getLogger();
 	private static final boolean ENABLED = !System.getProperty("aw.smoke", "").isEmpty();
-	private static final ResourceLocation INVENTION = new ResourceLocation("ancientwarfare", "invention"), ENGINEERING = new ResourceLocation("ancientwarfare", "engineering");
+	private static final ResourceLocation INVENTION = ResourceLocation.fromNamespaceAndPath("ancientwarfare", "invention"), ENGINEERING = ResourceLocation.fromNamespaceAndPath("ancientwarfare", "engineering");
 	private static boolean started;
 	private static int tick;
 	private static boolean built;
@@ -59,7 +59,7 @@ public class ClientSmoke {
 	private static int hiredAt;
 
 	@SubscribeEvent
-	public static void clientTick(TickEvent.ClientTickEvent event) {
+	public static void clientTick(ClientTickEvent.Post event) {
 		if (!ENABLED) {
 			return;
 		}
@@ -68,15 +68,12 @@ public class ClientSmoke {
 		if (mc.mouseHandler.isMouseGrabbed()) {
 			mc.mouseHandler.releaseMouse();
 		}
-		if (event.phase != TickEvent.Phase.END) {
-			return;
-		}
 		if (!started && mc.screen instanceof TitleScreen) {
 			started = true;
 			mc.options.pauseOnLostFocus = false;
 			mc.createWorldOpenFlows().createFreshLevel("aw_smoke_" + System.currentTimeMillis(),
 					new LevelSettings("aw_smoke", GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
-					new WorldOptions(1, false, false), r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+					new WorldOptions(1, false, false), r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
 			return;
 		}
 		if (mc.player == null || mc.level == null) {
@@ -132,7 +129,7 @@ public class ClientSmoke {
 	}
 
 	private static void open(ServerPlayer player, BlockPos pos) {
-		NetworkHooks.openScreen(player, (MenuProvider) player.level().getBlockEntity(pos), pos);
+		player.openMenu((MenuProvider) player.level().getBlockEntity(pos), pos);
 	}
 
 	private static BlockPos at(ServerPlayer player, int dx) {return player.blockPosition().offset(dx, 0, 2);}
@@ -200,8 +197,8 @@ public class ClientSmoke {
 						mc.gameMode.handleInventoryMouseClick(menu.containerId, slot, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player);
 					}
 				}
-				AWNetwork.CHANNEL.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, INVENTION, true));
-				AWNetwork.CHANNEL.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, ENGINEERING, true));
+				PacketDistributor.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, INVENTION, true));
+				PacketDistributor.sendToServer(new AWNetwork.ChangeQueue(menu.containerId, ENGINEERING, true));
 				mc.gameMode.handleInventoryButtonClick(menu.containerId, ResearchStationMenu.BUTTON_ADJACENT);
 			}
 			case 240 -> {

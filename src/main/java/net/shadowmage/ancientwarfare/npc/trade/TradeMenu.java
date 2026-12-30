@@ -88,7 +88,7 @@ public class TradeMenu extends AbstractContainerMenu {
 		super.broadcastChanges();
 		if (trader != null && player instanceof ServerPlayer customer && (trader.offers().restock(trader.level().getGameTime()) || !sent)) {
 			sent = true;
-			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, trader.offers().save(), editable && lists.isEmpty() ? lists = TradeLists.names(trader.faction()) : List.of()));
+			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, trader.offers().save(customer.registryAccess()), editable && lists.isEmpty() ? lists = TradeLists.names(trader.faction()) : List.of()));
 		}
 	}
 
@@ -110,7 +110,7 @@ public class TradeMenu extends AbstractContainerMenu {
 
 	public void setOffers(ServerPlayer from, CompoundTag tag) {
 		if (mayChange(from)) {
-			Offers offers = Offers.read(tag);
+			Offers offers = Offers.read(tag, player.registryAccess());
 			offers.list().removeIf(Offer::blank);
 			trader.setOffers(offers);
 			sent = false;
@@ -120,7 +120,7 @@ public class TradeMenu extends AbstractContainerMenu {
 	public void loadList(ServerPlayer from, ResourceLocation id) {
 		TradeLists.TradeList list = TradeLists.all().get(id);
 		if (list != null && mayChange(from) && TradeLists.names(trader.faction()).contains(id.toString())) {
-			trader.setOffers(list.create());
+			trader.setOffers(list.create(player.registryAccess()));
 			sent = false;
 			long closed = trader.offers().list().stream().filter(o -> !o.usable()).count();
 			if (closed > 0) {
@@ -135,7 +135,7 @@ public class TradeMenu extends AbstractContainerMenu {
 			return;
 		}
 		try {
-			ResourceLocation id = TradeLists.export(name, factionOnly ? trader.faction() : "", trader.offers());
+			ResourceLocation id = TradeLists.export(name, factionOnly ? trader.faction() : "", trader.offers(), player.registryAccess());
 			lists = List.of();
 			sent = false;
 			from.sendSystemMessage(Component.translatable("message.ancientwarfarenpc.list_saved", id.toString()));
@@ -149,7 +149,7 @@ public class TradeMenu extends AbstractContainerMenu {
 	// ---- on the client
 
 	public void show(CompoundTag offers, List<String> names) {
-		shown = Offers.read(offers);
+		shown = Offers.read(offers, player.registryAccess());
 		if (!names.isEmpty()) {
 			lists = names;
 		}

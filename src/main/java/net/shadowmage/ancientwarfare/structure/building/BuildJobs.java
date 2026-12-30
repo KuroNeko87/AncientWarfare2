@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -76,10 +77,10 @@ public class BuildJobs extends SavedData {
 	private BuildPlan plan;
 
 	public static BuildJobs of(ServerLevel level) {
-		return level.getDataStorage().computeIfAbsent(BuildJobs::read, BuildJobs::new, "ancientwarfare_build_jobs");
+		return level.getDataStorage().computeIfAbsent(new Factory<>(BuildJobs::new, BuildJobs::read), "ancientwarfare_build_jobs");
 	}
 
-	private static BuildJobs read(CompoundTag tag) {
+	private static BuildJobs read(CompoundTag tag, HolderLookup.Provider registries) {
 		BuildJobs jobs = new BuildJobs();
 		for (Tag t : tag.getList("jobs", Tag.TAG_COMPOUND)) {
 			CompoundTag j = (CompoundTag) t;
@@ -106,7 +107,7 @@ public class BuildJobs extends SavedData {
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag tag) {
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
 		ListTag list = new ListTag();
 		for (Job job : waiting) {
 			CompoundTag t = new CompoundTag();

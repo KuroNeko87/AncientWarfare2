@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
@@ -54,7 +54,7 @@ public class PropertyGameTests {
 
 	private static UUID build(GameTestHelper h, boolean flag) {
 		TemplateBuilder b = new TemplateBuilder(new Vec3i(6, 4, 6));
-		b.block(BlockPos.ZERO, state(Blocks.CHEST), snbt("{id:\"minecraft:chest\",Items:[{Slot:0b,id:\"minecraft:diamond\",Count:3b}]}"));
+		b.block(BlockPos.ZERO, state(Blocks.CHEST), snbt("{id:\"minecraft:chest\",Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}"));
 		b.block(new BlockPos(4, 0, 0), state(Blocks.STONE), null);
 		b.block(new BlockPos(4, 1, 0), state(Blocks.SPAWNER), null);
 		if (flag) {
@@ -86,7 +86,7 @@ public class PropertyGameTests {
 		return h.getBlockState(at).getDestroyProgress(player, h.getLevel(), h.absolutePos(at));
 	}
 
-	private static <T> void with(ForgeConfigSpec.ConfigValue<T> setting, T value, Runnable test) {
+	private static <T> void with(ModConfigSpec.ConfigValue<T> setting, T value, Runnable test) {
 		T before = setting.get();
 		Settings.set(setting, value);
 		try {
@@ -179,7 +179,7 @@ public class PropertyGameTests {
 		check(opens(h, player, own) && !opens(h, player, CHEST), "F16: own barrel is watched");
 		StructureRecords records = StructureRecords.of(h.getLevel());
 		StructureRecords.Entry entry = records.at(h.absolutePos(CHEST));
-		CompoundTag saved = records.save(new CompoundTag());
+		CompoundTag saved = records.save(new CompoundTag(), h.getLevel().registryAccess());
 		check(saved.toString().contains(String.valueOf(h.absolutePos(CHEST).asLong())) && !saved.toString().contains(String.valueOf(h.absolutePos(own).asLong())), "F15: not saved");
 		player.setGameMode(GameType.CREATIVE); // breaks at once
 		player.gameMode.destroyBlock(h.absolutePos(CHEST));

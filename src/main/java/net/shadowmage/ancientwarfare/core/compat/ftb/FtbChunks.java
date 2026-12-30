@@ -21,8 +21,8 @@ import java.util.UUID;
 public final class FtbChunks implements Access.Claims {
 	private static final String API = "dev.ftb.mods.ftbchunks.api.";
 	private static final String CONFIG = "dev.ftb.mods.ftbchunks.FTBChunksWorldConfig";
-	private static final TagKey<Block> MAY_CHANGE = TagKey.create(Registries.BLOCK, new ResourceLocation("ftbchunks", "edit_whitelist"));
-	private static final TagKey<Block> MAY_USE = TagKey.create(Registries.BLOCK, new ResourceLocation("ftbchunks", "interact_whitelist"));
+	private static final TagKey<Block> MAY_CHANGE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("ftbchunks", "edit_whitelist"));
+	private static final TagKey<Block> MAY_USE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("ftbchunks", "interact_whitelist"));
 
 	private static Object setting(String name) throws ReflectiveOperationException {
 		return Reflect.call(Reflect.field(CONFIG, name), "dev.ftb.mods.ftblibrary.snbt.config.BaseValue", "get");

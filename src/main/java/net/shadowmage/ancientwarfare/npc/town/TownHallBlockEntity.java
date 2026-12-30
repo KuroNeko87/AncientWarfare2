@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.town;
 
+import net.shadowmage.ancientwarfare.core.item.ItemData;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -18,11 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.access.Relation;
@@ -44,12 +43,12 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 
 	/** Somebody who died. The portrait has what was kept of their belongings. */
 	public record Fallen(HiredKind kind, String subtype, Component name, Component cause, BlockPos pos, CompoundTag portrait) {
-		private CompoundTag save(boolean all) {
+		private CompoundTag save(boolean all, HolderLookup.Provider registries) {
 			CompoundTag tag = new CompoundTag();
 			tag.putString("kind", kind.key());
 			tag.putString("subtype", subtype);
-			tag.putString("name", Component.Serializer.toJson(name));
-			tag.putString("cause", Component.Serializer.toJson(cause));
+			tag.putString("name", Component.Serializer.toJson(name, registries));
+			tag.putString("cause", Component.Serializer.toJson(cause, registries));
 			tag.putLong("pos", pos.asLong());
 			if (all) {
 				tag.put("portrait", portrait);
@@ -58,22 +57,22 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 		}
 
 		@Nullable
-		static Fallen read(CompoundTag tag) {
+		static Fallen read(CompoundTag tag, HolderLookup.Provider registries) {
 			HiredKind kind = HiredKind.byName(tag.getString("kind"));
-			Component name = Component.Serializer.fromJson(tag.getString("name"));
-			Component cause = Component.Serializer.fromJson(tag.getString("cause"));
+			Component name = Component.Serializer.fromJson(tag.getString("name"), registries);
+			Component cause = Component.Serializer.fromJson(tag.getString("cause"), registries);
 			return kind == null || name == null || cause == null ? null : new Fallen(kind, tag.getString("subtype"), name, cause, BlockPos.of(tag.getLong("pos")), tag.getCompound("portrait"));
 		}
 
-		private List<ItemStack> belongings() {
+		private List<ItemStack> belongings(HolderLookup.Provider registries) {
 			List<ItemStack> out = new ArrayList<>();
 			for (String key : List.of("HandItems", "ArmorItems")) {
 				for (Tag t : portrait.getList(key, Tag.TAG_COMPOUND)) {
-					out.add(ItemStack.of((CompoundTag) t));
+					out.add(ItemData.read((CompoundTag) t, registries));
 				}
 			}
-			out.add(ItemStack.of(portrait.getCompound("ordersStack")));
-			out.add(ItemStack.of(portrait.getCompound("upkeepStack")));
+			out.add(ItemData.read(portrait.getCompound("ordersStack"), registries));
+			out.add(ItemData.read(portrait.getCompound("upkeepStack"), registries));
 			return out;
 		}
 	}
@@ -84,7 +83,6 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 			setChanged();
 		}
 	};
-	private final LazyOptional<IItemHandler> handler = LazyOptional.of(() -> stores);
 	private final List<Fallen> fallen = new ArrayList<>();
 	/** Goes up with every change of the list, so that open windows notice. */
 	private int revision;
@@ -151,7 +149,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 	}
 
 	public void setName(String name) {
-		String clean = net.minecraft.SharedConstants.filterText(name).strip();
+		String clean = net.minecraft.util.StringUtil.filterText(name).strip();
 		this.name = clean.substring(0, Math.min(LONGEST_NAME, clean.length()));
 		setChanged();
 	}
@@ -174,7 +172,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 	/** Called when what is not kept has been taken from the dead. */
 	public void mourn(HiredNpc npc, String subtype, Component name, Component cause) {
 		while (fallen.size() >= MOST_DEAD) {
-			fallen.remove(0).belongings().forEach(this::spill);
+			fallen.remove(0).belongings(level.registryAccess()).forEach(this::spill);
 		}
 		CompoundTag portrait = npc.portrait();
 		portrait.remove("Health");
@@ -207,7 +205,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 
 	/** Gives up on everybody in the list. What was kept for them comes out. */
 	public void forget() {
-		fallen.forEach(f -> f.belongings().forEach(this::spill));
+		fallen.forEach(f -> f.belongings(level.registryAccess()).forEach(this::spill));
 		fallen.clear();
 		changed();
 	}
@@ -230,7 +228,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 	/** For the window: without what they carried. */
 	public ListTag list() {
 		ListTag list = new ListTag();
-		fallen.forEach(f -> list.add(f.save(false)));
+		fallen.forEach(f -> list.add(f.save(false, level.registryAccess())));
 		return list;
 	}
 
@@ -247,40 +245,29 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 	}
 
 	@Override
-	public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-		return capability == ForgeCapabilities.ITEM_HANDLER ? handler.cast() : super.getCapability(capability, side);
-	}
-
-	@Override
-	public void invalidateCaps() {
-		super.invalidateCaps();
-		handler.invalidate();
-	}
-
-	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		Owner.write(tag, owner);
-		tag.put("inventory", stores.serializeNBT());
+		tag.put("inventory", stores.serializeNBT(registries));
 		tag.putString("name", name);
 		tag.putInt("range", range);
 		ListTag list = new ListTag();
-		fallen.forEach(f -> list.add(f.save(true)));
+		fallen.forEach(f -> list.add(f.save(true, registries)));
 		tag.put("deathNotices", list);
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		owner = Owner.read(tag);
 		if (tag.getCompound("inventory").getInt("Size") == stores.getSlots()) {
-			stores.deserializeNBT(tag.getCompound("inventory"));
+			stores.deserializeNBT(registries, tag.getCompound("inventory"));
 		}
 		name = tag.getString("name");
 		range = tag.getInt("range");
 		fallen.clear();
 		for (Tag t : tag.getList("deathNotices", Tag.TAG_COMPOUND)) {
-			Fallen f = Fallen.read((CompoundTag) t);
+			Fallen f = Fallen.read((CompoundTag) t, registries);
 			if (f != null) {
 				fallen.add(f);
 			}

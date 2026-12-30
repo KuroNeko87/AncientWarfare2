@@ -25,12 +25,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.shadowmage.ancientwarfare.core.block.ResearchStationBlock;
 import net.shadowmage.ancientwarfare.core.block.StationBlock;
 import net.shadowmage.ancientwarfare.core.blockentity.EngineeringStationBlockEntity;
@@ -61,7 +60,7 @@ public class ResearchGameTests {
 	private static final BlockPos POS = new BlockPos(2, 1, 2);
 	private static final ResourceLocation INVENTION = id("invention"), ENGINEERING = id("engineering"), IRON_HAMMER = id("core/iron_hammer");
 
-	private static ResourceLocation id(String path) {return new ResourceLocation("ancientwarfare", path);}
+	private static ResourceLocation id(String path) {return ResourceLocation.fromNamespaceAndPath("ancientwarfare", path);}
 
 	private static void check(GameTestHelper helper, boolean condition, String message) {
 		if (!condition) {
@@ -84,7 +83,7 @@ public class ResearchGameTests {
 
 	private static EngineeringStationMenu openBench(GameTestHelper helper, FakePlayer player, boolean withBook) {
 		helper.setBlock(POS, AWCoreRegistries.ENGINEERING_STATION.get());
-		EngineeringStationBlockEntity bench = (EngineeringStationBlockEntity) helper.getBlockEntity(POS);
+		EngineeringStationBlockEntity bench = (EngineeringStationBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS));
 		if (withBook) {
 			bench.book.setStackInSlot(0, bookOf(player));
 		}
@@ -103,7 +102,7 @@ public class ResearchGameTests {
 	}
 
 	private static ResearchRecipe hammerRecipe(GameTestHelper helper) {
-		return (ResearchRecipe) helper.getLevel().getRecipeManager().byKey(IRON_HAMMER).orElseThrow();
+		return (ResearchRecipe) helper.getLevel().getRecipeManager().byKey(IRON_HAMMER).orElseThrow().value();
 	}
 
 	private static ItemStack result(EngineeringStationMenu menu) {
@@ -113,7 +112,7 @@ public class ResearchGameTests {
 
 	private static Item hammer() {return AWCoreRegistries.HAMMERS.get("iron").get();}
 
-	private static synchronized <T> void with(ForgeConfigSpec.ConfigValue<T> value, T temporary, Runnable body) {
+	private static synchronized <T> void with(ModConfigSpec.ConfigValue<T> value, T temporary, Runnable body) {
 		T before = value.get();
 		Settings.set(value, temporary);
 		try {
@@ -129,9 +128,10 @@ public class ResearchGameTests {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
 		check(helper, recipes.size() == 31, "expected 31 gated recipes, got " + recipes.size());
-		for (ResearchRecipe recipe : recipes) {
-			check(helper, ResearchGoals.all().containsKey(recipe.research()), recipe.getId() + " needs unknown research " + recipe.research());
-			check(helper, recipe.getIngredients().stream().allMatch(i -> i.isEmpty() || i.getItems().length > 0), recipe.getId() + " has an ingredient nothing matches");
+		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
+			ResearchRecipe recipe = holder.value();
+			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());
+			check(helper, recipe.getIngredients().stream().allMatch(i -> i.isEmpty() || i.getItems().length > 0), holder.id() + " has an ingredient nothing matches");
 		}
 		helper.succeed();
 	}
@@ -157,12 +157,12 @@ public class ResearchGameTests {
 	public static void vanillaTableNeverSeesGatedRecipes(GameTestHelper helper) {
 		ItemStackHandler grid = new ItemStackHandler(9);
 		fillHammerGrid(helper, grid);
-		CraftingContainer container = new HandlerCraftingContainer(grid);
+		net.minecraft.world.item.crafting.CraftingInput container = new HandlerCraftingContainer(grid).asCraftInput();
 		check(helper, helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, helper.getLevel()).isEmpty(), "vanilla table can craft a gated recipe");
 		with(AWCoreConfig.USE_RESEARCH_SYSTEM, false, () -> {
 			var recipe = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, helper.getLevel());
 			check(helper, recipe.isPresent(), "research off should open the recipe to the vanilla table");
-			check(helper, recipe.get().assemble(container, helper.getLevel().registryAccess()).is(hammer()), "wrong result with research off");
+			check(helper, recipe.get().value().assemble(container, helper.getLevel().registryAccess()).is(hammer()), "wrong result with research off");
 		});
 		helper.succeed();
 	}
@@ -253,7 +253,7 @@ public class ResearchGameTests {
 		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.LOCKED, "locked recipe was transferred");
 		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
 		check(helper, menu.transferRecipe(player, id("nope")) == TransferResult.INVALID, "unknown recipe accepted");
-		check(helper, menu.transferRecipe(player, new ResourceLocation("minecraft:cake")) == TransferResult.INVALID, "other recipe types accepted");
+		check(helper, menu.transferRecipe(player, ResourceLocation.parse("minecraft:cake")) == TransferResult.INVALID, "other recipe types accepted");
 		player.containerMenu = player.inventoryMenu;
 		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.INVALID, "closed menu accepted a transfer");
 		player.containerMenu = menu;
@@ -291,7 +291,7 @@ public class ResearchGameTests {
 
 	private static ResearchStationBlockEntity researchBench(GameTestHelper helper, FakePlayer player) {
 		helper.setBlock(POS, AWCoreRegistries.RESEARCH_STATION.get());
-		ResearchStationBlockEntity bench = (ResearchStationBlockEntity) helper.getBlockEntity(POS);
+		ResearchStationBlockEntity bench = (ResearchStationBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS));
 		bench.book.setStackInSlot(0, bookOf(player));
 		return bench;
 	}
@@ -331,7 +331,7 @@ public class ResearchGameTests {
 		ResearchData data = ResearchData.get(player.server);
 		ResearchStationBlockEntity bench = researchBench(helper, player);
 		helper.setBlock(POS.relative(Direction.NORTH), Blocks.CHEST);
-		ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(POS.relative(Direction.NORTH));
+		ChestBlockEntity chest = (ChestBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS.relative(Direction.NORTH)));
 		ItemStackHandler cost = new ItemStackHandler(4);
 		addInventionCost(cost);
 		for (int i = 0; i < 4; i++) {
@@ -370,18 +370,18 @@ public class ResearchGameTests {
 		FakePlayer player = player(helper);
 		ResearchData data = new ResearchData();
 		data.updateName(player.getUUID(), "Tester");
-		ResourceLocation removed = new ResourceLocation("some_pack:gone");
+		ResourceLocation removed = ResourceLocation.parse("some_pack:gone");
 		data.entry(player.getUUID()).completed().add(removed);
 		data.entry(player.getUUID()).completed().add(INVENTION);
 		data.entry(player.getUUID()).queue().add(ENGINEERING);
 		check(helper, data.isDirty(), "changes were not marked for saving");
-		ResearchEntry loaded = ResearchData.load(data.save(new CompoundTag())).entry(player.getUUID());
+		ResearchEntry loaded = ResearchData.load(data.save(new CompoundTag(), helper.getLevel().registryAccess()), helper.getLevel().registryAccess()).entry(player.getUUID());
 		check(helper, loaded.name().equals("Tester") && loaded.completed().contains(removed) && loaded.completed().contains(INVENTION)
 				&& loaded.queue().equals(List.of(ENGINEERING)), "research changed when saved and loaded");
-		CompoundTag newer = data.save(new CompoundTag());
+		CompoundTag newer = data.save(new CompoundTag(), helper.getLevel().registryAccess());
 		newer.putInt("version", 99);
 		try {
-			ResearchData.load(newer);
+			ResearchData.load(newer, helper.getLevel().registryAccess());
 			helper.fail("loaded data from a newer version");
 		}
 		catch (IllegalStateException expected) {
@@ -397,12 +397,12 @@ public class ResearchGameTests {
 		bench.addEnergy(123.5);
 		bench.toggleAdjacentInventory();
 		bench.cycleInventoryDirection();
-		CompoundTag tag = bench.saveWithoutMetadata();
+		CompoundTag tag = bench.saveWithoutMetadata(helper.getLevel().registryAccess());
 		ResearchStationBlockEntity copy = new ResearchStationBlockEntity(bench.getBlockPos(), bench.getBlockState());
-		copy.load(tag);
-		check(helper, copy.saveWithoutMetadata().equals(tag), "research bench changed when saved and loaded");
+		copy.loadWithComponents(tag, helper.getLevel().registryAccess());
+		check(helper, copy.saveWithoutMetadata(helper.getLevel().registryAccess()).equals(tag), "research bench changed when saved and loaded");
 		check(helper, player.getUUID().equals(copy.researcher()), "book owner was lost");
-		check(helper, bench.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).isPresent(), "hoppers cannot reach the bench");
+		check(helper, helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, bench.getBlockPos(), Direction.UP) != null, "hoppers cannot reach the bench");
 		helper.setBlock(POS, Blocks.AIR);
 		helper.assertItemEntityCountIs(Items.STICK, POS, 3, 12);
 		helper.succeed();
@@ -427,10 +427,11 @@ public class ResearchGameTests {
 
 	@GameTest(template = ARENA)
 	public static void networkCopiesMatch(GameTestHelper helper) {
-		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		net.minecraft.network.RegistryFriendlyByteBuf buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.getLevel().registryAccess());
 		ResearchRecipe recipe = hammerRecipe(helper);
-		((ResearchRecipe.Serializer) recipe.getSerializer()).toNetwork(buf, recipe);
-		ResearchRecipe copy = ((ResearchRecipe.Serializer) recipe.getSerializer()).fromNetwork(recipe.getId(), buf);
+		ResearchRecipe.Serializer<?> serializer = (ResearchRecipe.Serializer<?>) recipe.getSerializer();
+		serializer.streamCodec().encode(buf, recipe);
+		ResearchRecipe copy = serializer.streamCodec().decode(buf);
 		check(helper, copy.research().equals(recipe.research()) && copy.isShaped() && copy.getResultItem(helper.getLevel().registryAccess()).is(hammer()) && buf.readableBytes() == 0, "recipe packet mismatch");
 		for (ResearchGoal goal : ResearchGoals.all().values()) {
 			goal.write(buf);
@@ -461,7 +462,7 @@ public class ResearchGameTests {
 		Direction before = helper.getBlockState(POS).getValue(StationBlock.FACING);
 		hammer.onItemUseFirst(useOn(helper, player, hammer));
 		check(helper, helper.getBlockState(POS).getValue(StationBlock.FACING) == before.getClockWise(), "hammer did not rotate the bench");
-		check(helper, ((ResearchStationBlockEntity) helper.getBlockEntity(POS)).researcher() != null, "rotating lost the book");
+		check(helper, ((ResearchStationBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(POS))).researcher() != null, "rotating lost the book");
 		helper.setBlock(POS, Blocks.OAK_DOOR);
 		hammer.onItemUseFirst(useOn(helper, player, hammer));
 		check(helper, helper.getBlockState(POS).equals(Blocks.OAK_DOOR.defaultBlockState()), "hammer turned half a door");

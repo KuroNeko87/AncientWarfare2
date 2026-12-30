@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -36,23 +37,23 @@ public class StakeBlockEntity extends FigureBlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		creature = tag.getString("entityName").isEmpty() ? null : ResourceLocation.tryParse(tag.getString("entityName"));
 		onFire = tag.getBoolean("entityOnFire");
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		if (creature != null) {
 			tag.putString("entityName", creature.toString());
 			tag.putBoolean("entityOnFire", onFire);
 		}
 	}
 
-	@Override
-	public AABB getRenderBoundingBox() {
-		return new AABB(worldPosition, worldPosition.offset(1, 3, 1)).inflate(1.0D);
+	/** Where its picture can be seen. */
+	public AABB renderBox() {
+		return new AABB(worldPosition).expandTowards(0.0D, 2.0D, 0.0D).inflate(1.0D);
 	}
 }

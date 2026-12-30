@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.menu;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -14,11 +16,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.items.ItemHandlerHelper;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.SlotItemHandler;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import net.shadowmage.ancientwarfare.core.blockentity.EngineeringStationBlockEntity;
 import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
 import net.shadowmage.ancientwarfare.core.crafting.HandlerCraftingContainer;
@@ -61,21 +63,22 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 	}
 
 	@Nullable
-	private Recipe<CraftingContainer> findRecipe() {
+	private Recipe<CraftingInput> findRecipe() {
 		if (!(player instanceof ServerPlayer serverPlayer) || matrix.isEmpty()) {
 			return null;
 		}
-		for (ResearchRecipe recipe : serverPlayer.server.getRecipeManager().getRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get(), matrix, player.level())) {
+		for (RecipeHolder<ResearchRecipe> holder : serverPlayer.server.getRecipeManager().getRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get(), matrix.asCraftInput(), player.level())) {
+			ResearchRecipe recipe = holder.value();
 			if (ResearchData.isUnlocked(serverPlayer.server, researcher(), recipe.research())) {
 				return recipe;
 			}
 		}
-		return serverPlayer.server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, matrix, player.level()).orElse(null);
+		return serverPlayer.server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, matrix.asCraftInput(), player.level()).map(RecipeHolder::value).orElse(null);
 	}
 
 	private ItemStack currentResult() {
-		Recipe<CraftingContainer> recipe = findRecipe();
-		ItemStack stack = recipe == null ? ItemStack.EMPTY : recipe.assemble(matrix, player.level().registryAccess());
+		Recipe<CraftingInput> recipe = findRecipe();
+		ItemStack stack = recipe == null ? ItemStack.EMPTY : recipe.assemble(matrix.asCraftInput(), player.level().registryAccess());
 		return stack.isItemEnabled(player.level().enabledFeatures()) ? stack : ItemStack.EMPTY;
 	}
 
@@ -100,13 +103,18 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 
 	/** Server only. Uses up one set of ingredients for the recipe that is on the grid right now. */
 	private void consumeIngredients() {
-		Recipe<CraftingContainer> recipe = findRecipe();
+		Recipe<CraftingInput> recipe = findRecipe();
 		if (recipe == null) {
 			return;
 		}
-		ForgeHooks.setCraftingPlayer(player);
-		NonNullList<ItemStack> remaining = recipe.getRemainingItems(matrix);
-		ForgeHooks.setCraftingPlayer(null);
+		CommonHooks.setCraftingPlayer(player);
+		CraftingInput.Positioned input = matrix.asPositionedCraftInput();
+		NonNullList<ItemStack> remaining = NonNullList.withSize(9, ItemStack.EMPTY);
+		NonNullList<ItemStack> leftovers = recipe.getRemainingItems(input.input()); // only as large as the used part of the grid
+		for (int i = 0; i < leftovers.size(); i++) {
+			remaining.set((input.top() + i / input.input().width()) * 3 + input.left() + i % input.input().width(), leftovers.get(i));
+		}
+		CommonHooks.setCraftingPlayer(null);
 		for (int i = 0; i < 9; i++) {
 			ItemStack inGrid = station.matrix.getStackInSlot(i);
 			if (!inGrid.isEmpty() && !takeFromStorage(inGrid)) {
@@ -125,7 +133,7 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 
 	private boolean takeFromStorage(ItemStack wanted) {
 		for (int i = 0; i < station.storage.getSlots(); i++) {
-			if (ItemStack.isSameItemSameTags(wanted, station.storage.getStackInSlot(i))) {
+			if (ItemStack.isSameItemSameComponents(wanted, station.storage.getStackInSlot(i))) {
 				return !station.storage.extractItem(i, 1, false).isEmpty();
 			}
 		}
@@ -169,7 +177,7 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 			if (there.isEmpty()) {
 				return true;
 			}
-			if (ItemStack.isSameItemSameTags(there, stack)) {
+			if (ItemStack.isSameItemSameComponents(there, stack)) {
 				left -= Math.max(0, there.getMaxStackSize() - there.getCount());
 			}
 		}
@@ -187,7 +195,7 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 	 */
 	public TransferResult transferRecipe(ServerPlayer player, ResourceLocation recipeId) {
 		if (player.containerMenu != this || !stillValid(player)
-				|| !(player.server.getRecipeManager().byKey(recipeId).orElse(null) instanceof ResearchRecipe recipe)) {
+				|| !(player.server.getRecipeManager().byKey(recipeId).map(RecipeHolder::value).orElse(null) instanceof ResearchRecipe recipe)) {
 			return TransferResult.INVALID;
 		}
 		if (!ResearchData.isUnlocked(player.server, researcher(), recipe.research())) {
@@ -271,7 +279,7 @@ public class EngineeringStationMenu extends StationMenu<EngineeringStationBlockE
 		public void onTake(Player player, ItemStack stack) {
 			if (!player.level().isClientSide) {
 				stack.onCraftedBy(player.level(), player, stack.getCount());
-				ForgeEventFactory.firePlayerCraftingEvent(player, stack, matrix);
+				EventHooks.firePlayerCraftingEvent(player, stack, matrix);
 				consumeIngredients();
 				refreshResult();
 			}

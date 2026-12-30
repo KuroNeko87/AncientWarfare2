@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.conquest;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -97,7 +98,7 @@ public class StructureRecords extends SavedData {
 						}
 						if (be instanceof FlagBlockEntity && be.getBlockState().getBlock() instanceof FlagBlock f && f.protects()) {
 							flag = pos;
-						} else if (be instanceof LootContainer || be instanceof Container && (fresh || be.saveWithoutMetadata().contains("LootTable"))) {
+						} else if (be instanceof LootContainer || be instanceof Container && (fresh || be.saveWithoutMetadata(level.registryAccess()).contains("LootTable"))) {
 							containers.add(pos);
 						}
 					}
@@ -110,10 +111,10 @@ public class StructureRecords extends SavedData {
 	private final List<Entry> entries = new ArrayList<>();
 
 	public static StructureRecords of(ServerLevel level) {
-		return level.getDataStorage().computeIfAbsent(StructureRecords::read, StructureRecords::new, FILE);
+		return level.getDataStorage().computeIfAbsent(new Factory<>(StructureRecords::new, StructureRecords::read), FILE);
 	}
 
-	private static StructureRecords read(CompoundTag tag) {
+	private static StructureRecords read(CompoundTag tag, HolderLookup.Provider registries) {
 		StructureRecords records = new StructureRecords();
 		for (Tag t : tag.getList("structures", Tag.TAG_COMPOUND)) {
 			CompoundTag e = (CompoundTag) t;
@@ -139,7 +140,7 @@ public class StructureRecords extends SavedData {
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag tag) {
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
 		ListTag list = new ListTag();
 		for (Entry entry : entries) {
 			CompoundTag e = new CompoundTag();

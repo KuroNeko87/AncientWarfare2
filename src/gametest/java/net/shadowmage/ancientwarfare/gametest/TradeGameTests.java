@@ -15,9 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
@@ -51,13 +51,13 @@ public class TradeGameTests {
 	}
 
 	private static String item(String id, int count, int slot) {
-		return "{id:\"" + id + "\",Count:" + count + "b,slot:" + slot + "}";
+		return "{id:\"" + id + "\",count:" + count + ",slot:" + slot + "}";
 	}
 
 	private static FactionNpc trader(GameTestHelper h, String... offers) {
 		FactionNpc npc = h.spawn(AncientWarfareNpc.PEOPLE.get(NpcRole.TRADER).get(), MID);
 		npc.join("empire");
-		npc.setOffers(Offers.read(snbt("{tradeList:[" + String.join(",", offers) + "]}")));
+		npc.setOffers(Offers.read(snbt("{tradeList:[" + String.join(",", offers) + "]}"), h.getLevel().registryAccess()));
 		return npc;
 	}
 
@@ -127,14 +127,14 @@ public class TradeGameTests {
 
 	@GameTest(template = EMPTY)
 	public static void thePriceMustBeExactlyThat(GameTestHelper h) {
-		FactionNpc npc = trader(h, offer("{id:\"minecraft:iron_sword\",Count:1b,slot:0}", item("minecraft:diamond", 1, 0), 9, 6000),
-				offer("{id:\"ancientwarfarenpc:coin\",Count:2b,tag:{metal:\"gold\"},slot:0}", item("minecraft:diamond", 1, 0), 9, 6000));
+		FactionNpc npc = trader(h, offer("{id:\"minecraft:iron_sword\",count:1,slot:0}", item("minecraft:diamond", 1, 0), 9, 6000),
+				offer("{id:\"ancientwarfarenpc:coin\",count:2,components:{\"ancientwarfarenpc:metal\":\"gold\"},slot:0}", item("minecraft:diamond", 1, 0), 9, 6000));
 		ServerPlayer player = player(h, new BlockPos(3, 1, 4));
 		TradeMenu menu = open(player, npc);
 		ItemStack named = new ItemStack(Items.IRON_SWORD);
-		named.setHoverName(net.minecraft.network.chat.Component.literal("Grandfather's"));
+		named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Grandfather's"));
 		ItemStack sharp = new ItemStack(Items.IRON_SWORD);
-		sharp.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 1);
+		sharp.enchant(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS), 1);
 		player.getInventory().add(named);
 		player.getInventory().add(sharp);
 		player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_SWORD));
@@ -156,7 +156,7 @@ public class TradeGameTests {
 	}
 
 	private static int dropped(GameTestHelper h, Item item) {
-		return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MID)).inflate(6), e -> e.getItem().is(item)).stream().mapToInt(e -> e.getItem().getCount()).sum();
+		return h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(MID)).inflate(6), e -> e.getItem().is(item)).stream().mapToInt(e -> e.getItem().getCount()).sum();
 	}
 
 	@GameTest(template = EMPTY)
@@ -174,7 +174,7 @@ public class TradeGameTests {
 			check(has(player, Items.ENDER_PEARL) + dropped(h, Items.ENDER_PEARL) == 50 && has(player, Items.IRON_AXE) + dropped(h, Items.IRON_AXE) == 2,
 					"F5 in " + mode + ": " + has(player, Items.ENDER_PEARL) + " pearls held, " + dropped(h, Items.ENDER_PEARL) + " on the ground, axes " + dropped(h, Items.IRON_AXE));
 			player.closeContainer();
-			h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(MID)).inflate(6)).forEach(Entity::discard);
+			h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(MID)).inflate(6)).forEach(Entity::discard);
 		}
 		h.succeed();
 	}
@@ -198,16 +198,16 @@ public class TradeGameTests {
 
 	@GameTest(template = EMPTY)
 	public static void stockComesBackWithTime(GameTestHelper h) {
-		Offer offer = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:100}"));
+		Offer offer = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:100}"), h.getLevel().registryAccess());
 		check(!offer.restock(1000) && !offer.restock(1099) && offer.restock(1100) && offer.stock() == 1, "one after the time");
 		check(offer.restock(1250) && offer.stock() == 2, "the next one counts from the last, not from the visit");
 		check(offer.restock(900_000) && offer.stock() == 3 && !offer.restock(990_000), "F10: more than the most");
-		Offer old = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:100,refillTime:36598192L}"));
+		Offer old = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:100,refillTime:36598192L}"), h.getLevel().registryAccess());
 		old.restock(50);
 		check(old.restock(150) && old.stock() == 1, "a clock from another world stops the trade for good");
-		Offer never = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:-1}"));
+		Offer never = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:-1}"), h.getLevel().registryAccess());
 		check(!never.restock(Long.MAX_VALUE / 2), "came back though it never should");
-		Offer endless = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:0}"));
+		Offer endless = Offer.read(snbt("{maxAvailable:3,currentAvailable:0,refillFrequency:0}"), h.getLevel().registryAccess());
 		check(endless.restock(0) && endless.stock() == 3, "endless offer ran out");
 		h.succeed();
 	}
@@ -236,10 +236,10 @@ public class TradeGameTests {
 		player.closeContainer();
 		FactionNpc back = reload(h, npc);
 		check(stock(back) == 3 && back.offers().list().size() == 2, "F10: stock after a restart: " + stock(back));
-		check(back.offers().list().get(1).save().toString().contains("nomod:wildberries") && !back.offers().list().get(1).usable(), "F9: the closed offer is lost");
+		check(back.offers().list().get(1).save(h.getLevel().registryAccess()).toString().contains("nomod:wildberries") && !back.offers().list().get(1).usable(), "F9: the closed offer is lost");
 		back.offers().list().remove(0);
 		FactionNpc onlyClosed = reload(h, back);
-		onlyClosed.setOffers(Offers.read(onlyClosed.offers().save()));
+		onlyClosed.setOffers(Offers.read(onlyClosed.offers().save(h.getLevel().registryAccess()), h.getLevel().registryAccess()));
 		FactionNpc none = reload(h, onlyClosedCopy(h));
 		h.runAfterDelay(20, () -> {
 			check(onlyClosed.isAlive() && !onlyClosed.isRemoved(), "a trader whose items are missing went away");
@@ -259,33 +259,33 @@ public class TradeGameTests {
 		CompoundTag gift = snbt("{tradeList:[" + offer("", item("minecraft:netherite_block", 64, 0), 64, 0) + ",{}]}");
 		TradeMenu menu = open(player, npc);
 		menu.setOffers(player, gift);
-		menu.loadList(player, new ResourceLocation("awtest:list"));
+		menu.loadList(player, ResourceLocation.parse("awtest:list"));
 		menu.saveList(player, "x", false);
 		check(npc.offers().list().get(0).price().get(0).is(Items.WHEAT) && npc.offers().list().size() == 1, "F11: a survival player changed the offers");
 		player.closeContainer();
 		player.setGameMode(GameType.CREATIVE);
 		menu = open(player, npc);
 		menu.setOffers(player, gift);
-		check(npc.offers().list().size() == 1 && npc.offers().list().get(0).goods().get(0).is(Items.NETHERITE_BLOCK), "creative editing failed: " + npc.offers().save());
+		check(npc.offers().list().size() == 1 && npc.offers().list().get(0).goods().get(0).is(Items.NETHERITE_BLOCK), "creative editing failed: " + npc.offers().save(h.getLevel().registryAccess()));
 		h.succeed();
 	}
 
 	@GameTest(template = EMPTY, timeoutTicks = 60)
 	public static void listsFromDatapacks(GameTestHelper h) {
 		List<String> errors = new ArrayList<>();
-		var ok = TradeLists.parse(Map.of(new ResourceLocation("t:a"), JsonParser.parseString("{\"offers\":[{\"price\":[\"minecraft:wheat\",{\"item\":\"ancientwarfarenpc:coin\",\"count\":3,\"nbt\":\"{metal:\\\"gold\\\"}\"}],\"goods\":[\"minecraft:cake\"],\"stock\":4,\"restock_ticks\":100},"
+		var ok = TradeLists.parse(Map.of(ResourceLocation.parse("t:a"), JsonParser.parseString("{\"offers\":[{\"price\":[\"minecraft:wheat\",{\"item\":\"ancientwarfarenpc:coin\",\"count\":3,\"components\":{\"ancientwarfarenpc:metal\":\"gold\"}}],\"goods\":[\"minecraft:cake\"],\"stock\":4,\"restock_ticks\":100},"
 				+ "{\"price\":[\"nomod:thing\"],\"goods\":[\"minecraft:cake\"]}]}")), ICondition.IContext.EMPTY, errors);
-		Offers offers = ok.get(new ResourceLocation("t:a")).create();
-		check(errors.isEmpty() && offers.list().size() == 2 && offers.list().get(0).stock() == 4 && CoinItem.is(offers.list().get(0).price().get(1), CoinItem.Metal.GOLD) && !offers.list().get(1).usable(), "list " + errors + offers.save());
+		Offers offers = ok.get(ResourceLocation.parse("t:a")).create(h.getLevel().registryAccess());
+		check(errors.isEmpty() && offers.list().size() == 2 && offers.list().get(0).stock() == 4 && CoinItem.is(offers.list().get(0).price().get(1), CoinItem.Metal.GOLD) && !offers.list().get(1).usable(), "list " + errors + offers.save(h.getLevel().registryAccess()));
 		for (String bad : List.of("{\"offers\":[{\"price\":[],\"goods\":[\"minecraft:cake\"],\"stock\":-1}]}", "{\"offers\":[{\"prize\":[],\"price\":[],\"goods\":[]}]}", "{\"offers\":[{\"price\":[{\"item\":\"minecraft:cake\",\"count\":65}],\"goods\":[]}]}", "{}")) {
 			errors.clear();
-			check(TradeLists.parse(Map.of(new ResourceLocation("t:b"), JsonParser.parseString(bad)), ICondition.IContext.EMPTY, errors).isEmpty() && errors.size() == 1, "accepted " + bad);
+			check(TradeLists.parse(Map.of(ResourceLocation.parse("t:b"), JsonParser.parseString(bad)), ICondition.IContext.EMPTY, errors).isEmpty() && errors.size() == 1, "accepted " + bad);
 		}
 		check(TradeLists.all().size() >= 132, "only " + TradeLists.all().size() + " lists of 1.12.2");
 		int closed = 0;
 		int all = 0;
 		for (var list : TradeLists.all().entrySet()) {
-			for (Offer offer : list.getValue().create().list()) {
+			for (Offer offer : list.getValue().create(h.getLevel().registryAccess()).list()) {
 				all++;
 				closed += offer.usable() ? 0 : 1;
 			}
@@ -317,9 +317,9 @@ public class TradeGameTests {
 		entities.add(entity);
 		file.put("entities", entities);
 		var resolved = BuildingResolver.resolve(EncounterGameTests.building("empire"), file, ReplacementContext.NONE);
-		Offers offers = Offers.read(resolved.nbt().getList("entities", 10).getCompound(0).getCompound("nbt").getCompound("tradeList"));
-		check(offers.list().size() == 2 && !offers.list().get(0).usable(), "F9: the price lost its missing half: " + offers.save());
-		check(offers.list().get(1).stock() == 5 && offers.list().get(1).goods().get(0).is(Items.ENCHANTED_GOLDEN_APPLE), "shelves are not full: " + offers.save());
+		Offers offers = Offers.read(resolved.nbt().getList("entities", 10).getCompound(0).getCompound("nbt").getCompound("tradeList"), h.getLevel().registryAccess());
+		check(offers.list().size() == 2 && !offers.list().get(0).usable(), "F9: the price lost its missing half: " + offers.save(h.getLevel().registryAccess()));
+		check(offers.list().get(1).stock() == 5 && offers.list().get(1).goods().get(0).is(Items.ENCHANTED_GOLDEN_APPLE), "shelves are not full: " + offers.save(h.getLevel().registryAccess()));
 		check(resolved.report().notes().keySet().stream().anyMatch(n -> n.contains("offer")), "nobody is told about the closed offer");
 		h.succeed();
 	}

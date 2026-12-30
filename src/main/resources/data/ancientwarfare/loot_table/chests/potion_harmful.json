@@ -1,0 +1,271 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "name": "main",
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:harming"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:strong_harming"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:harming"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:strong_harming"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:weakness"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_weakness"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:weakness"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_weakness"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:slowness"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_slowness"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:slowness"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_slowness"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:poison"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_poison"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:strong_poison"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "weight": 1,
+     "name": "minecraft:splash_potion",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:poison"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:long_poison"
+        }
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "conditions": [
+        {
+         "condition": "minecraft:random_chance",
+         "chance": 0.3
+        }
+       ],
+       "components": {
+        "minecraft:potion_contents": {
+         "potion": "minecraft:strong_poison"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

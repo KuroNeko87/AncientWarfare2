@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -36,7 +37,7 @@ public class TownHallScreen extends StationScreen<TownHallMenu> {
 	}
 
 	private void ask(TownHallMenu.Request what, String text) {
-		AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TownHallRequest(menu.containerId, what, text));
+		PacketDistributor.sendToServer(new AWNpcNetwork.TownHallRequest(menu.containerId, what, text));
 	}
 
 	@Override
@@ -56,7 +57,6 @@ public class TownHallScreen extends StationScreen<TownHallMenu> {
 
 	@Override
 	protected void containerTick() {
-		name.tick();
 		forget.active = !menu.dead().isEmpty();
 		if (sentName == null && !menu.name().isEmpty() && !name.isFocused() && name.getValue().isEmpty()) {
 			name.setValue(menu.name()); // told a moment after the window opened
@@ -93,7 +93,7 @@ public class TownHallScreen extends StationScreen<TownHallMenu> {
 	}
 
 	@Override
-	public boolean mouseScrolled(double x, double y, double amount) {
+	public boolean mouseScrolled(double x, double y, double sideways, double amount) {
 		scroll = Math.max(0, Math.min(menu.dead().size() - ROWS, scroll - (int) Math.signum(amount)));
 		return true;
 	}
@@ -113,7 +113,7 @@ public class TownHallScreen extends StationScreen<TownHallMenu> {
 		graphics.drawString(font, text("range", menu.range()), 114, 9, TEXT, false);
 		graphics.drawString(font, text("dead", menu.dead().size()), 9, 85, TEXT, false);
 		for (int i = 0; i < ROWS && i + scroll < menu.dead().size(); i++) {
-			Component name = Component.Serializer.fromJson(row(i + scroll).getString("name"));
+			Component name = Component.Serializer.fromJson(row(i + scroll).getString("name"), minecraft.level.registryAccess());
 			graphics.drawString(font, font.plainSubstrByWidth(name == null ? "?" : name.getString(), 190), 11, LIST + 3 + i * 12, 0xFFFFFF);
 		}
 	}
@@ -125,7 +125,7 @@ public class TownHallScreen extends StationScreen<TownHallMenu> {
 		if (mouseX >= leftPos + 8 && mouseX < leftPos + 206 && mouseY >= topPos + LIST + 2 && i < ROWS && i + scroll < menu.dead().size()) {
 			CompoundTag tag = row(i + scroll);
 			List<Component> lines = new ArrayList<>();
-			Component cause = Component.Serializer.fromJson(tag.getString("cause"));
+			Component cause = Component.Serializer.fromJson(tag.getString("cause"), minecraft.level.registryAccess());
 			if (cause != null) {
 				lines.add(cause);
 			}

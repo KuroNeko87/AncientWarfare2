@@ -19,7 +19,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraftforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
 import net.shadowmage.ancientwarfare.structure.construction.ConstructionSiteBlockEntity;
@@ -28,16 +28,18 @@ import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestBatchFactory;
 import net.minecraft.gametest.framework.GameTestRegistry;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.gametest.framework.GameTestTicker;
 import net.minecraft.gametest.framework.MultipleTestTracker;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraft.gametest.framework.StructureGridSpawner;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLLoader;
 
 import net.shadowmage.ancientwarfare.gametest.AccessGameTests;
 import net.shadowmage.ancientwarfare.gametest.BuildingGameTests;
@@ -65,7 +67,7 @@ public class TestServerMod {
 		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
-		MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))
+		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))
 				.then(Commands.literal("only").then(Commands.argument("names", StringArgumentType.word()).executes(c -> run(c.getSource().getLevel(), StringArgumentType.getString(c, "names")))))
 				.then(Commands.literal("player").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> join(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))
 				.then(Commands.literal("measure").then(Commands.argument("ticks", IntegerArgumentType.integer(20)).then(Commands.argument("name", StringArgumentType.word()).executes(c -> {
@@ -80,37 +82,34 @@ public class TestServerMod {
 						StringArgumentType.getString(c, "namespace"), IntegerArgumentType.getInteger(c, "first"))))))
 				.then(Commands.literal("creatures").then(Commands.argument("namespace", StringArgumentType.word()).executes(c -> creatures(StringArgumentType.getString(c, "namespace")))))
 				.then(Commands.literal("site").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> site(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))));
-		MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityLeaveLevelEvent event) -> {
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) -> {
 			if (event.getEntity() instanceof net.minecraft.world.entity.Mob mob && !(mob instanceof net.minecraft.world.entity.ambient.Bat) && !event.getLevel().isClientSide() && mob.getPersistentData().contains("aw_encounter")) {
 				System.out.println("AWLEFT " + mob + " " + mob.getRemovalReason() + " health " + mob.getHealth() + " tick " + mob.tickCount + " by " + java.util.Arrays.stream(Thread.currentThread().getStackTrace()).skip(3).limit(9)
 						.map(f -> f.getClassName().replaceAll(".*\\.", "") + "." + f.getMethodName()).toList());
 			}
 		});
-		MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
-			if (event.phase == TickEvent.Phase.END) {
-				TemplateRun.tick();
-				if (Boolean.getBoolean("awtest.auto") && event.getServer().getTickCount() == 40) { // -Dawtest.auto=true: runs all tests and stops the server
-					for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest" + (System.getProperty("awtest.only") == null ? "" : " only " + System.getProperty("awtest.only"))}) {
-						event.getServer().getCommands().performPrefixedCommand(event.getServer().createCommandSourceStack(), command);
-					}
-				}
-			}
-			if (event.phase == TickEvent.Phase.START) {
-				started = System.nanoTime();
-			} else if (times != null) {
+		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Pre event) -> started = System.nanoTime());
+		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
+			if (times != null) {
 				times[measured++] = System.nanoTime() - started;
 				if (measured == times.length) {
 					report(event.getServer());
 				}
 			}
-			if (event.phase == TickEvent.Phase.END && !SharedConstants.IS_RUNNING_IN_IDE) {
+			TemplateRun.tick();
+			if (Boolean.getBoolean("awtest.auto") && event.getServer().getTickCount() == 40) { // -Dawtest.auto=true: runs all tests and stops the server
+				for (String command : new String[] {"gamerule doMobSpawning false", "forceload add -16 -16 150 150", "awtest" + (System.getProperty("awtest.only") == null ? "" : " only " + System.getProperty("awtest.only"))}) {
+					event.getServer().getCommands().performPrefixedCommand(event.getServer().createCommandSourceStack(), command);
+				}
+			}
+			if (!SharedConstants.IS_RUNNING_IN_IDE) {
 				GameTestTicker.SINGLETON.tick();
-				if (tracker != null && tracker.isDone()) {
-					System.out.println("AWTEST DONE: " + tracker.getTotalCount() + " tests, " + tracker.getFailedRequiredCount() + " failed");
-					tracker = null;
-					if (Boolean.getBoolean("awtest.auto")) {
-						event.getServer().halt(false);
-					}
+			}
+			if (tracker != null && tracker.isDone()) {
+				System.out.println("AWTEST DONE: " + tracker.getTotalCount() + " tests, " + tracker.getFailedRequiredCount() + " failed");
+				tracker = null;
+				if (Boolean.getBoolean("awtest.auto")) {
+					event.getServer().halt(false);
 				}
 			}
 		});
@@ -118,8 +117,10 @@ public class TestServerMod {
 
 	/** @param part of the names of the tests to run, in lower case */
 	private int run(ServerLevel level, String part) {
-		var tests = new ArrayList<>(GameTestRegistry.getAllTestFunctions().stream().filter(t -> t.getTestName().contains(part) || t.getBatchName().toLowerCase(java.util.Locale.ROOT).contains(part)).toList());
-		tracker = new MultipleTestTracker(GameTestRunner.runTests(tests, new BlockPos(0, -59, 0), Rotation.NONE, level, GameTestTicker.SINGLETON, 8));
+		var tests = new ArrayList<>(GameTestRegistry.getAllTestFunctions().stream().filter(t -> t.testName().contains(part) || t.batchName().toLowerCase(java.util.Locale.ROOT).contains(part)).toList());
+		var runner = GameTestRunner.Builder.fromBatches(GameTestBatchFactory.fromTestFunction(tests, level), level).newStructureSpawner(new StructureGridSpawner(new BlockPos(0, -59, 0), 8, false)).build();
+		tracker = new MultipleTestTracker(runner.getTestInfos());
+		runner.start();
 		return tracker.getTotalCount();
 	}
 
@@ -143,10 +144,13 @@ public class TestServerMod {
 
 	/** Somebody standing there who cannot be hurt. */
 	private static int join(ServerLevel level, BlockPos pos) {
-		ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "crowd" + level.getServer().getPlayerCount()));
+		GameProfile profile = new GameProfile(UUID.randomUUID(), "crowd" + level.getServer().getPlayerCount());
+		CommonListenerCookie cookie = CommonListenerCookie.createInitial(profile, false);
+		ServerPlayer player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
 		Connection connection = new Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
-		level.getServer().getPlayerList().placeNewPlayer(connection, player);
+		net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
 		player.setGameMode(GameType.SURVIVAL);
 		player.setInvulnerable(true);
 		player.setNoGravity(true);
@@ -157,7 +161,7 @@ public class TestServerMod {
 	/** A construction site of a stranger; says after five seconds what became of it. */
 	private static int site(ServerLevel level, BlockPos pos) {
 		try {
-			var building = Buildings.all().get(new ResourceLocation("aw_watchtower", "watchtower"));
+			var building = Buildings.all().get(ResourceLocation.fromNamespaceAndPath("aw_watchtower", "watchtower"));
 			level.setBlock(pos.east(), Blocks.CHEST.defaultBlockState(), 3);
 			ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(pos.east());
 			for (int i = 0; i < 27; i++) {
@@ -183,8 +187,8 @@ public class TestServerMod {
 	/** Base health, attack and armor of everything a mod adds. */
 	private static int creatures(String namespace) {
 		int count = 0;
-		for (var type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES) {
-			var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(type);
+		for (var type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+			var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
 			if (id.getNamespace().equals(namespace) && net.minecraft.world.entity.ai.attributes.DefaultAttributes.hasSupplier(type)) {
 				@SuppressWarnings("unchecked") var values = net.minecraft.world.entity.ai.attributes.DefaultAttributes.getSupplier((net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity>) type);
 				var attack = net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;

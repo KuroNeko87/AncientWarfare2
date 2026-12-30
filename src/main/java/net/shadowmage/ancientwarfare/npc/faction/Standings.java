@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.faction;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -14,10 +15,10 @@ public class Standings extends SavedData {
 	private final Map<UUID, Map<String, Integer>> players = new HashMap<>();
 
 	public static Standings of(MinecraftServer server) {
-		return server.overworld().getDataStorage().computeIfAbsent(Standings::read, Standings::new, "ancientwarfare_standings");
+		return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(Standings::new, Standings::read), "ancientwarfare_standings");
 	}
 
-	private static Standings read(CompoundTag tag) {
+	private static Standings read(CompoundTag tag, HolderLookup.Provider registries) {
 		Standings out = new Standings();
 		CompoundTag list = tag.getCompound("players");
 		for (String key : list.getAllKeys()) {
@@ -30,7 +31,7 @@ public class Standings extends SavedData {
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag tag) {
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
 		CompoundTag list = new CompoundTag();
 		players.forEach((id, values) -> {
 			CompoundTag p = new CompoundTag();

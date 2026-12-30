@@ -5,8 +5,7 @@
       "price": [
         {
           "item": "minecraft:iron_sword",
-          "count": 2,
-          "nbt": "{Damage:0}"
+          "count": 2
         }
       ],
       "goods": [

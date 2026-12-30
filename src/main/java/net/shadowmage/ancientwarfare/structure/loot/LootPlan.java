@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -28,7 +29,7 @@ public record LootPlan(List<List<Table>> pools, int refill, @Nullable Boolean pe
 	public record Table(@Nullable ResourceLocation table, int weight, Range rolls, Set<String> difficulties, Set<String> factions, int minDistance) {}
 
 	static LootPlan fromJson(JsonObject json) {
-		ReplacementRule.unknownKeys(json, Set.of("conditions", "comment", "pools", "refill", "per_player", "trap", "message"), "loot plan");
+		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "pools", "refill", "per_player", "trap", "message"), "loot plan");
 		List<List<Table>> pools = new ArrayList<>();
 		for (JsonElement p : GsonHelper.getAsJsonArray(json, "pools")) {
 			List<Table> tables = new ArrayList<>();

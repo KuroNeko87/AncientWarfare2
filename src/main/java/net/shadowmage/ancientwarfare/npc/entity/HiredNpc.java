@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.core.item.ItemData;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
@@ -37,7 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.util.ITeleporter;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.access.Relation;
@@ -60,7 +65,7 @@ import java.util.UUID;
  * is asked every time. {@link HiredKind} says what it can be, the thing in its hand what it is.
  */
 public class HiredNpc extends Npc {
-	private static final TagKey<EntityType<?>> ENEMIES = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(AncientWarfareNpc.MOD_ID, "targets/hostile"));
+	private static final TagKey<EntityType<?>> ENEMIES = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "targets/hostile"));
 	private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(HiredNpc.class, EntityDataSerializers.STRING);
 	/** Slots behind the six of the body. */
 	public static final int ORDERS = 0;
@@ -98,9 +103,9 @@ public class HiredNpc extends Npc {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		entityData.define(OWNER_NAME, "");
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		super.defineSynchedData(data);
+		data.define(OWNER_NAME, "");
 	}
 
 	private void goals() {
@@ -188,7 +193,7 @@ public class HiredNpc extends Npc {
 	@Override
 	public void onEquipItem(EquipmentSlot slot, ItemStack old, ItemStack now) {
 		super.onEquipItem(slot, old, now);
-		if (slot == EquipmentSlot.MAINHAND && !level().isClientSide && isAddedToWorld()) {
+		if (slot == EquipmentSlot.MAINHAND && !level().isClientSide && isAddedToLevel()) {
 			applyLevels();
 		}
 	}
@@ -293,7 +298,7 @@ public class HiredNpc extends Npc {
 
 	@Override
 	public boolean addEffect(MobEffectInstance effect, @Nullable Entity from) {
-		return !(from instanceof LivingEntity thrower && !effect.getEffect().isBeneficial() && isFriend(thrower)) && super.addEffect(effect, from);
+		return !(from instanceof LivingEntity thrower && !effect.getEffect().value().isBeneficial() && isFriend(thrower)) && super.addEffect(effect, from);
 	}
 
 	// ---- orders
@@ -512,7 +517,7 @@ public class HiredNpc extends Npc {
 	}
 
 	@Override
-	public boolean canBeLeashed(Player player) {
+	public boolean canBeLeashed() {
 		return false;
 	}
 
@@ -530,7 +535,7 @@ public class HiredNpc extends Npc {
 		List.of("home", "townHall", "larder", "command", "following", "SleepingX", "SleepingY", "SleepingZ", "Leash", "HurtTime", "DeathTime", "HurtByTimestamp", "FallFlying", "ActiveEffects", "PersistenceRequired",
 				"owner", "ownerName", "Brain").forEach(tag::remove);
 		if (hasCustomName()) {
-			tag.putString("name", Component.Serializer.toJson(getCustomName()));
+			tag.putString("name", Component.Serializer.toJson(getCustomName(), registryAccess()));
 		}
 		tag.putFloat("Health", Math.max(1.0F, getHealth()));
 		return tag;
@@ -563,14 +568,14 @@ public class HiredNpc extends Npc {
 	}
 
 	private void drop(ItemStack stack) {
-		if (!stack.isEmpty() && !net.minecraft.world.item.enchantment.EnchantmentHelper.hasVanishingCurse(stack)) {
+		if (!stack.isEmpty() && !EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
 			spawnAtLocation(stack);
 		}
 	}
 
 	/** Every thing it has is either kept with the town hall for a priest or dropped, never both. */
 	@Override
-	protected void dropAllDeathLoot(DamageSource source) {
+	protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
 		TownHallBlockEntity hall = townHall();
 		boolean keepGear = hall != null && AWNpcConfig.KEEP_EQUIPMENT.get();
 		boolean keepPapers = hall != null && AWNpcConfig.KEEP_ORDERS.get();
@@ -599,11 +604,11 @@ public class HiredNpc extends Npc {
 			papers[UPKEEP] = ItemStack.EMPTY;
 		}
 		drops.forEach(this::drop);
-		super.dropAllDeathLoot(source);
+		super.dropAllDeathLoot(level, source);
 	}
 
 	@Override
-	protected ResourceLocation getDefaultLootTable() {
+	protected ResourceKey<LootTable> getDefaultLootTable() {
 		return BuiltInLootTables.EMPTY;
 	}
 
@@ -620,9 +625,10 @@ public class HiredNpc extends Npc {
 	/** Places in the old world mean nothing in the new one. */
 	@Nullable
 	@Override
-	public Entity changeDimension(ServerLevel to, ITeleporter teleporter) {
-		Entity there = super.changeDimension(to, teleporter);
-		if (there instanceof HiredNpc npc && npc != this) {
+	public Entity changeDimension(DimensionTransition transition) {
+		boolean stays = transition.newLevel() == level();
+		Entity there = super.changeDimension(transition);
+		if (there instanceof HiredNpc npc && !stays) {
 			npc.command = null;
 			npc.setHome(npc.blockPosition());
 		}
@@ -630,8 +636,8 @@ public class HiredNpc extends Npc {
 	}
 
 	@Override
-	public void onAddedToWorld() {
-		super.onAddedToWorld();
+	public void onAddedToLevel() {
+		super.onAddedToLevel();
 		if (!level().isClientSide) {
 			applyLevels();
 			if (home != null) {
@@ -679,7 +685,8 @@ public class HiredNpc extends Npc {
 	// ---- saving
 
 	private static CompoundTag write(GlobalPos pos) {
-		CompoundTag tag = NbtUtils.writeBlockPos(pos.pos());
+		CompoundTag tag = new CompoundTag();
+		tag.put("pos", NbtUtils.writeBlockPos(pos.pos()));
 		tag.putString("dim", pos.dimension().location().toString());
 		return tag;
 	}
@@ -688,7 +695,7 @@ public class HiredNpc extends Npc {
 	private static GlobalPos readPos(CompoundTag tag, String key) {
 		CompoundTag t = tag.getCompound(key);
 		ResourceLocation dimension = ResourceLocation.tryParse(t.getString("dim"));
-		return !tag.contains(key) || dimension == null ? null : GlobalPos.of(net.minecraft.resources.ResourceKey.create(Registries.DIMENSION, dimension), NbtUtils.readBlockPos(t));
+		return !tag.contains(key) || dimension == null ? null : NbtUtils.readBlockPos(t, "pos").map(p -> GlobalPos.of(ResourceKey.create(Registries.DIMENSION, dimension), p)).orElse(null);
 	}
 
 	@Override
@@ -697,10 +704,10 @@ public class HiredNpc extends Npc {
 		Owner.write(tag, owner);
 		tag.putInt("food", food);
 		if (!papers[ORDERS].isEmpty()) {
-			tag.put("ordersStack", papers[ORDERS].save(new CompoundTag()));
+			tag.put("ordersStack", ItemData.write(papers[ORDERS], registryAccess()));
 		}
 		if (!papers[UPKEEP].isEmpty()) {
-			tag.put("upkeepStack", papers[UPKEEP].save(new CompoundTag()));
+			tag.put("upkeepStack", ItemData.write(papers[UPKEEP], registryAccess()));
 		}
 		if (home != null) {
 			tag.put("home", NbtUtils.writeBlockPos(home));
@@ -731,9 +738,9 @@ public class HiredNpc extends Npc {
 		super.readAdditionalSaveData(tag);
 		setOwner(Owner.read(tag));
 		setFood(tag.getInt("food"));
-		papers[ORDERS] = ItemStack.of(tag.getCompound("ordersStack"));
-		papers[UPKEEP] = ItemStack.of(tag.getCompound("upkeepStack"));
-		setHome(tag.contains("home", net.minecraft.nbt.Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(tag.getCompound("home")) : null);
+		papers[ORDERS] = ItemData.read(tag.getCompound("ordersStack"), registryAccess());
+		papers[UPKEEP] = ItemData.read(tag.getCompound("upkeepStack"), registryAccess());
+		setHome(NbtUtils.readBlockPos(tag, "home").orElse(null));
 		townHall = readPos(tag, "townHall");
 		larder = readPos(tag, "larder");
 		command = NpcCommand.read(tag.getCompound("command"));

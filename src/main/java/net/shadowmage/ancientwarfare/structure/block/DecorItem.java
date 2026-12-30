@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.block;
 
+import java.util.Map;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -32,9 +35,7 @@ public class DecorItem extends BlockItem {
 		ItemStack stack = new ItemStack(block);
 		Property<?> kind = kind(block);
 		if (kind != null) {
-			CompoundTag tag = new CompoundTag();
-			tag.putString(kind.getName(), look);
-			stack.addTagElement("BlockStateTag", tag);
+			stack.set(DataComponents.BLOCK_STATE, new BlockItemStateProperties(Map.of(kind.getName(), look)));
 		}
 		return stack;
 	}
@@ -46,8 +47,11 @@ public class DecorItem extends BlockItem {
 	/** Position of the item's look in the list of looks; the item model uses it. */
 	public static int index(ItemStack stack) {
 		Property<?> kind = stack.getItem() instanceof BlockItem item ? kind(item.getBlock()) : null;
-		CompoundTag tag = stack.getTagElement("BlockStateTag");
-		return kind == null || tag == null ? 0 : Math.max(0, values(kind).indexOf(tag.getString(kind.getName())));
+		return kind == null ? 0 : Math.max(0, values(kind).indexOf(look(stack, kind)));
+	}
+
+	private static String look(ItemStack stack, Property<?> kind) {
+		return stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).properties().getOrDefault(kind.getName(), "");
 	}
 
 	/** For the creative tab. */
@@ -68,11 +72,10 @@ public class DecorItem extends BlockItem {
 	@Override
 	public Component getName(ItemStack stack) {
 		Property<?> kind = kind(getBlock());
-		CompoundTag tag = stack.getTagElement("BlockStateTag");
-		if (kind == null || tag == null || !tag.contains(kind.getName())) {
+		String look = kind == null ? "" : look(stack, kind);
+		if (look.isEmpty()) {
 			return super.getName(stack);
 		}
-		String look = tag.getString(kind.getName());
 		Component name = Character.isDigit(look.charAt(0)) ? Component.literal(look) : Component.translatable("variant.ancientwarfarestructure." + look);
 		return Component.translatable("item.ancientwarfarestructure.variant", super.getName(stack), name);
 	}

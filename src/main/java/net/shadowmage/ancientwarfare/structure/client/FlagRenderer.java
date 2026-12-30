@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.minecraft.world.phys.AABB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -18,7 +19,7 @@ import net.shadowmage.ancientwarfare.structure.block.FlagBlockEntity;
 
 /** A vanilla banner with the picture of a faction. */
 public class FlagRenderer implements BlockEntityRenderer<FlagBlockEntity> {
-	private static final ResourceLocation PLAIN = new ResourceLocation("textures/entity/banner_base.png");
+	private static final ResourceLocation PLAIN = ResourceLocation.parse("textures/entity/banner_base.png");
 	private final ModelPart root;
 
 	public FlagRenderer(BlockEntityRendererProvider.Context context) {
@@ -40,5 +41,10 @@ public class FlagRenderer implements BlockEntityRenderer<FlagBlockEntity> {
 		cloth.y = -32.0F;
 		root.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, overlay);
 		pose.popPose();
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(FlagBlockEntity block) {
+		return block.renderBox();
 	}
 }

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -45,7 +46,7 @@ class OrderScreen extends Screen {
 	}
 
 	private void ask(OrderItem.Change change, int index) {
-		AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.ChangeOrder(hand, change, index));
+		PacketDistributor.sendToServer(new AWNpcNetwork.ChangeOrder(hand, change, index));
 	}
 
 	private Button button(Component label, int x, int y, int width, OrderItem.Change change, int index) {
@@ -86,7 +87,7 @@ class OrderScreen extends Screen {
 	}
 
 	@Override
-	public boolean mouseScrolled(double x, double y, double amount) {
+	public boolean mouseScrolled(double x, double y, double sideways, double amount) {
 		scroll -= (int) Math.signum(amount);
 		rebuildWidgets();
 		return true;
@@ -94,7 +95,7 @@ class OrderScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
-		renderBackground(graphics);
+		super.render(graphics, mouseX, mouseY, partial);
 		int x = (width - WIDTH) / 2;
 		graphics.drawCenteredString(font, getTitle(), width / 2, 14, 0xFFFFFF);
 		Orders.Upkeep upkeep = Orders.Upkeep.read(paper());
@@ -113,7 +114,11 @@ class OrderScreen extends Screen {
 		} else {
 			graphics.drawCenteredString(font, text("no_larder"), width / 2, 50, 0xC0C0C0);
 		}
-		super.render(graphics, mouseX, mouseY, partial);
+	}
+
+	@Override
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+		renderTransparentBackground(graphics);
 	}
 
 	@Override

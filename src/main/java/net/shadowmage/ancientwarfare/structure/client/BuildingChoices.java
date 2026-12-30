@@ -23,13 +23,11 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 	private final Consumer<String> chosen;
 
 	BuildingChoices(Minecraft mc, int width, int height, int top, int bottom, Supplier<List<String>> ids, Supplier<String> current, Consumer<String> chosen) {
-		super(mc, width, height, top, bottom, 12);
+		super(mc, width, bottom - top, top, 12);
 		font = mc.font;
 		this.ids = ids;
 		this.current = current;
 		this.chosen = chosen;
-		setRenderBackground(false);
-		setRenderTopAndBottom(false);
 	}
 
 	void fill(String filter) {
@@ -51,9 +49,12 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 	}
 
 	@Override
-	protected void renderBackground(GuiGraphics graphics) {
-		graphics.fill(x0, y0, x1, y1, 0xA0000000);
+	protected void renderListBackground(GuiGraphics graphics) {
+		graphics.fill(getX(), getY(), getRight(), getBottom(), 0xA0000000);
 	}
+
+	@Override
+	protected void renderListSeparators(GuiGraphics graphics) {}
 
 	@Override
 	public int getRowWidth() {
@@ -62,7 +63,7 @@ class BuildingChoices extends ObjectSelectionList<BuildingChoices.Choice> {
 
 	@Override
 	protected int getScrollbarPosition() {
-		return x1 - 6;
+		return getRight() - 6;
 	}
 
 	class Choice extends ObjectSelectionList.Entry<Choice> {

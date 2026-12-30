@@ -6,19 +6,19 @@
   "resources": [
     {
       "ingredient": {
-        "tag": "forge:crops/wheat"
+        "tag": "c:crops/wheat"
       },
       "count": 12
     },
     {
       "ingredient": {
-        "tag": "forge:leather"
+        "tag": "c:leathers"
       },
       "count": 4
     },
     {
       "ingredient": {
-        "tag": "forge:string"
+        "tag": "c:strings"
       },
       "count": 12
     },

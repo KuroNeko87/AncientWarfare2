@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.loot;
 
+import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import net.minecraft.resources.ResourceLocation;
@@ -7,8 +8,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 
 import javax.annotation.Nullable;
@@ -57,7 +57,7 @@ public class LootPlans extends SimpleJsonResourceReloadListener {
 		Map<ResourceLocation, LootPlan> loaded = new TreeMap<>();
 		files.forEach((id, json) -> {
 			try {
-				if (CraftingHelper.processConditions(GsonHelper.convertToJsonObject(json, "loot plan"), "conditions", conditions)) {
+				if (DataFiles.active(json, "loot plan", conditions)) {
 					loaded.put(id, LootPlan.fromJson(json.getAsJsonObject()));
 				}
 			}

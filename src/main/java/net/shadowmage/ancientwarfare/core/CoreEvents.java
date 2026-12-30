@@ -1,13 +1,13 @@
 package net.shadowmage.ancientwarfare.core;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.OnDatapackSyncEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.shadowmage.ancientwarfare.core.access.Integration;
 import net.shadowmage.ancientwarfare.core.command.CompatCommand;
 import net.shadowmage.ancientwarfare.core.command.ResearchCommand;
@@ -16,7 +16,7 @@ import net.shadowmage.ancientwarfare.core.replace.Replacements;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
 import net.shadowmage.ancientwarfare.core.research.ResearchGoals;
 
-@Mod.EventBusSubscriber(modid = AncientWarfareCore.MOD_ID)
+@EventBusSubscriber(modid = AncientWarfareCore.MOD_ID)
 public final class CoreEvents {
 	private CoreEvents() {}
 

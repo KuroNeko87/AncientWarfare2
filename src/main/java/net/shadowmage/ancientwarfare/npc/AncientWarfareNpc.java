@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.shadowmage.ancientwarfare.npc.item.NpcComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -23,17 +26,16 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcClientConfig;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
@@ -66,12 +68,12 @@ import java.util.stream.Stream;
 @Mod(AncientWarfareNpc.MOD_ID)
 public class AncientWarfareNpc {
 	public static final String MOD_ID = "ancientwarfarenpc";
-	private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
-	private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MOD_ID);
-	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-	private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MOD_ID);
-	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MOD_ID);
-	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
+	private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, MOD_ID);
+	private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MOD_ID);
+	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, MOD_ID);
+	private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, MOD_ID);
+	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, MOD_ID);
+	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, MOD_ID);
 	private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 	/** Each has the sounds &lt;name&gt;_attack, _hurt and _death, as far as they exist. */
 	private static final List<String> VOICES = List.of("barbarian", "brigand", "coven_dryad", "coven_familiar", "coven_puppet", "coven_satyr", "coven_scarecrow", "coven_witch", "ent", "gargoyle", "giant", "gnome",
@@ -81,28 +83,28 @@ public class AncientWarfareNpc {
 	/** What 1.12.2 has no recording of. Barbarians die with the human voice there; the other two hit without a voice. */
 	private static final java.util.Set<String> NOT_RECORDED = java.util.Set.of("barbarian_death", "coven_dryad_attack", "coven_satyr_attack");
 
-	public static final Map<NpcRole, RegistryObject<EntityType<FactionNpc>>> PEOPLE = new EnumMap<>(NpcRole.class);
-	public static final Map<HiredKind, RegistryObject<EntityType<HiredNpc>>> HIRED = new EnumMap<>(HiredKind.class);
-	public static final RegistryObject<Item> CONTRACT = ITEMS.register("npc_spawner", () -> new NpcContractItem(new Item.Properties().stacksTo(16)));
-	public static final RegistryObject<Item> COMBAT_ORDER = ITEMS.register("combat_order", () -> new OrderItem(OrderItem.Kind.PATROL, new Item.Properties()));
-	public static final RegistryObject<Item> UPKEEP_ORDER = ITEMS.register("upkeep_order", () -> new OrderItem(OrderItem.Kind.UPKEEP, new Item.Properties()));
-	public static final RegistryObject<Block> TOWN_HALL = BLOCKS.register("town_hall", () -> new TownHallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
+	public static final Map<NpcRole, DeferredHolder<EntityType<?>, EntityType<FactionNpc>>> PEOPLE = new EnumMap<>(NpcRole.class);
+	public static final Map<HiredKind, DeferredHolder<EntityType<?>, EntityType<HiredNpc>>> HIRED = new EnumMap<>(HiredKind.class);
+	public static final DeferredHolder<Item, Item> CONTRACT = ITEMS.register("npc_spawner", () -> new NpcContractItem(new Item.Properties().stacksTo(16)));
+	public static final DeferredHolder<Item, Item> COMBAT_ORDER = ITEMS.register("combat_order", () -> new OrderItem(OrderItem.Kind.PATROL, new Item.Properties()));
+	public static final DeferredHolder<Item, Item> UPKEEP_ORDER = ITEMS.register("upkeep_order", () -> new OrderItem(OrderItem.Kind.UPKEEP, new Item.Properties()));
+	public static final DeferredHolder<Block, Block> TOWN_HALL = BLOCKS.register("town_hall", () -> new TownHallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
 	@SuppressWarnings("DataFlowIssue") // no data fixer for this type
-	public static final RegistryObject<BlockEntityType<TownHallBlockEntity>> TOWN_HALL_ENTITY = BLOCK_ENTITIES.register("town_hall", () -> BlockEntityType.Builder.of(TownHallBlockEntity::new, TOWN_HALL.get()).build(null));
-	public static final RegistryObject<Item> FOOD_BUNDLE = ITEMS.register("food_bundle", () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(15).saturationMod(1.0F).meat().build())));
-	public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties()));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TownHallBlockEntity>> TOWN_HALL_ENTITY = BLOCK_ENTITIES.register("town_hall", () -> BlockEntityType.Builder.of(TownHallBlockEntity::new, TOWN_HALL.get()).build(null));
+	public static final DeferredHolder<Item, Item> FOOD_BUNDLE = ITEMS.register("food_bundle", () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(15).saturationModifier(1.0F).build())));
+	public static final DeferredHolder<Item, Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties()));
 
-	public static final RegistryObject<MenuType<TradeMenu>> TRADE_MENU = MENUS.register("trade", () -> IForgeMenuType.create(TradeMenu::new));
-	public static final RegistryObject<MenuType<NpcMenu>> NPC_MENU = MENUS.register("npc", () -> IForgeMenuType.create(NpcMenu::new));
-	public static final RegistryObject<MenuType<TownHallMenu>> TOWN_HALL_MENU = MENUS.register("town_hall", () -> IForgeMenuType.create(TownHallMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<TradeMenu>> TRADE_MENU = MENUS.register("trade", () -> IMenuTypeExtension.create(TradeMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<NpcMenu>> NPC_MENU = MENUS.register("npc", () -> IMenuTypeExtension.create(NpcMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<TownHallMenu>> TOWN_HALL_MENU = MENUS.register("town_hall", () -> IMenuTypeExtension.create(TownHallMenu::new));
 
 	static {
 		for (NpcRole role : NpcRole.values()) {
 			String id = "faction." + role.key();
-			RegistryObject<EntityType<FactionNpc>> type = ENTITIES.register(id, () -> EntityType.Builder.<FactionNpc>of((t, level) -> new FactionNpc(t, level, role), MobCategory.MISC)
+			DeferredHolder<EntityType<?>, EntityType<FactionNpc>> type = ENTITIES.register(id, () -> EntityType.Builder.<FactionNpc>of((t, level) -> new FactionNpc(t, level, role), MobCategory.MISC)
 					.sized(0.6F, 1.8F).clientTrackingRange(8).build(id));
 			PEOPLE.put(role, type);
-			ITEMS.register(id.replace('.', '_') + "_spawn_egg", () -> new ForgeSpawnEggItem(type, 0x8F7A5A, 0x3A4E7A + role.ordinal() * 0x101008, new Item.Properties()));
+			ITEMS.register(id.replace('.', '_') + "_spawn_egg", () -> new DeferredSpawnEggItem(type, 0x8F7A5A, 0x3A4E7A + role.ordinal() * 0x101008, new Item.Properties()));
 		}
 		for (HiredKind kind : HiredKind.values()) {
 			HIRED.put(kind, ENTITIES.register("aw_npc_" + kind.key(), () -> EntityType.Builder.<HiredNpc>of((t, level) -> new HiredNpc(t, level, kind), MobCategory.MISC).sized(0.6F, 1.8F).clientTrackingRange(8).build("aw_npc_" + kind.key())));
@@ -141,11 +143,11 @@ public class AncientWarfareNpc {
 			for (String what : List.of("attack", "hurt", "death")) {
 				String name = voice + "_" + what;
 				if (!NOT_RECORDED.contains(name)) {
-					SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD_ID, name)));
+					SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name)));
 				}
 			}
 		}
-		TABS.register("npcs", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientwarfarenpc")).icon(() -> new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(MOD_ID, "iron_halberd"))))
+		TABS.register("npcs", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientwarfarenpc")).icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(id("iron_halberd"))))
 				.displayItems((parameters, output) -> items().sorted(java.util.Comparator.comparing(i -> !(i instanceof SwordItem))).forEach(i -> {
 					if (i == COIN.get()) {
 						Arrays.stream(CoinItem.Metal.values()).forEach(m -> output.accept(CoinItem.of(m, 1)));
@@ -160,33 +162,38 @@ public class AncientWarfareNpc {
 	/** The sound a voice makes when it does something ("attack", "hurt", "death"), or `otherwise`. */
 	public static SoundEvent voice(String voice, String what, SoundEvent otherwise) {
 		String name = voice.equals("barbarian") && what.equals("death") ? "human_death" : voice + "_" + what;
-		SoundEvent sound = voice.isEmpty() ? null : ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(MOD_ID, name));
+		SoundEvent sound = voice.isEmpty() ? null : BuiltInRegistries.SOUND_EVENT.get(id(name));
 		return sound == null ? otherwise : sound;
 	}
 
-	public AncientWarfareNpc() {
-		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+	public AncientWarfareNpc(IEventBus bus, ModContainer container) {
+		NpcComponents.register(bus);
 		BLOCKS.register(bus);
 		BLOCK_ENTITIES.register(bus);
 		ITEMS.register(bus);
 		ENTITIES.register(bus);
 		SOUNDS.register(bus);
 		MENUS.register(bus);
-		AWNpcNetwork.register();
+		bus.addListener(AWNpcNetwork::register);
 		TABS.register(bus);
+		bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TOWN_HALL_ENTITY.get(), (hall, side) -> hall.stores));
 		bus.addListener((EntityAttributeCreationEvent event) -> {
 			PEOPLE.values().forEach(type -> event.put(type.get(), Npc.attributes().build()));
 			HIRED.forEach((kind, type) -> event.put(type.get(), Npc.attributes().add(Attributes.MAX_HEALTH, kind.health).add(Attributes.MOVEMENT_SPEED, 0.325D).add(Attributes.FOLLOW_RANGE, 48.0D).build()));
 		});
-		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, AWNpcConfig.SPEC, "ancientwarfare-npc-server.toml");
-		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, AWNpcClientConfig.SPEC, "ancientwarfare-npc-client.toml");
+		container.registerConfig(ModConfig.Type.SERVER, AWNpcConfig.SPEC, "ancientwarfare-npc-server.toml");
+		container.registerConfig(ModConfig.Type.CLIENT, AWNpcClientConfig.SPEC, "ancientwarfare-npc-client.toml");
 		// Whoever strikes one of them also meets those who have not come out yet.
 		EncounterMobs.setHostility((player, faction) -> Standings.of(player.server).hostile(player.getUUID(), faction) || !player.level().getEntitiesOfClass(FactionNpc.class,
 				player.getBoundingBox().inflate(AWNpcConfig.ALARM_RANGE.get()), npc -> npc.isAlive() && npc.faction().equals(faction) && npc.hunts(player)).isEmpty());
 	}
 
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	}
+
 	public static Stream<Item> items() {
-		return ITEMS.getEntries().stream().map(RegistryObject::get);
+		return ITEMS.getEntries().stream().map(DeferredHolder::get);
 	}
 
 	private static void weapon(String name, Tier tier, double damage, double speed, double reach) {

@@ -1,6 +1,6 @@
 {
   "parent": "bettercombat:hammer",
   "attributes": {
-    "attack_range": 3.7
+    "range_bonus": 0
   }
 }

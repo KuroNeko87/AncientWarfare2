@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
@@ -30,7 +31,7 @@ class SiteScreen extends ToolScreen {
 	@Override
 	protected void init() {
 		super.init();
-		pause = addRenderableWidget(Button.builder(text(state.paused() ? "site.resume" : "site.pause"), b -> AWStructureNetwork.CHANNEL.sendToServer(new SiteAction(state.pos(), true)))
+		pause = addRenderableWidget(Button.builder(text(state.paused() ? "site.resume" : "site.pause"), b -> PacketDistributor.sendToServer(new SiteAction(state.pos(), true)))
 				.bounds((width - WIDTH) / 2, 42, WIDTH, 20).build());
 		pause.active = state.manage();
 	}
@@ -38,7 +39,7 @@ class SiteScreen extends ToolScreen {
 	@Override
 	public void tick() {
 		if (++age % 20 == 0) {
-			AWStructureNetwork.CHANNEL.sendToServer(new SiteAction(state.pos(), false));
+			PacketDistributor.sendToServer(new SiteAction(state.pos(), false));
 		}
 	}
 

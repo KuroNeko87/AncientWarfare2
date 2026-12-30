@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcClientConfig;
@@ -60,7 +61,7 @@ final class HiredSmoke {
 	}
 
 	private static Item item(String id) {
-		return ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+		return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
 	}
 
 	private static void hold(ServerPlayer p, ItemStack stack) {
@@ -166,8 +167,8 @@ final class HiredSmoke {
 					CommandBatonItem.point(p, baton, new EntityHitResult(one(i)));
 				}
 			});
-			case 94 -> AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TurnBaton(true));
-			case 98 -> AWNpcNetwork.CHANNEL.sendToServer(new AWNpcNetwork.TurnBaton(true));
+			case 94 -> PacketDistributor.sendToServer(new AWNpcNetwork.TurnBaton(true));
+			case 98 -> PacketDistributor.sendToServer(new AWNpcNetwork.TurnBaton(true));
 			case 104 -> {
 				ItemStack baton = mc.player.getMainHandItem();
 				ClientSmoke.check(CommandBatonItem.mode(baton) == CommandBatonItem.Mode.MOVE && CommandBatonItem.group(baton).size() == 3, "the wheel turned the baton: " + CommandBatonItem.mode(baton) + ", " + CommandBatonItem.group(baton).size());
@@ -231,7 +232,7 @@ final class HiredSmoke {
 			});
 			case 250 -> {
 				ClientSmoke.shot(mc, "69_town_hall_block");
-				ClientSmoke.server(mc, p -> p.level().getBlockState(at(0, 1)).use(p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 1))));
+				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(0, 1)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 1))));
 			}
 			case 260 -> {
 				opened(mc, "TownHallScreen");

@@ -33,7 +33,7 @@ public class ChoiceScreen extends ToolScreen {
 		int x = (width - WIDTH) / 2;
 		search = field("builder.search", x, 22, WIDTH, search == null ? "" : search.getValue(), 200);
 		BuildingChoices choices = addRenderableWidget(new BuildingChoices(minecraft, WIDTH, height, 50, height - 32, () -> ids, () -> current, this::take));
-		choices.setLeftPos(x);
+		choices.setX(x);
 		search.setResponder(s -> choices.fill(s.trim().toLowerCase(Locale.ROOT)));
 		choices.fill(search.getValue().trim().toLowerCase(Locale.ROOT));
 		addRenderableWidget(Button.builder(text("settings.typed"), b -> take(search.getValue().trim())).bounds(x, height - 26, WIDTH / 2 - 2, 20).build());
@@ -44,11 +44,6 @@ public class ChoiceScreen extends ToolScreen {
 	private void take(String id) {
 		chosen.accept(id);
 		onClose();
-	}
-
-	@Override
-	public void tick() {
-		search.tick();
 	}
 
 	@Override

@@ -13,8 +13,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.ItemHandlerHelper;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.HiredKind;
@@ -229,7 +228,7 @@ public class NpcMenu extends AbstractContainerMenu {
 
 	public static void open(ServerPlayer player, Npc npc) {
 		if (npc.isAlive() && npc.mayDress(player)) {
-			NetworkHooks.openScreen(player, new SimpleMenuProvider((id, inventory, p) -> new NpcMenu(id, inventory, npc), npc.getDisplayName()), buf -> buf.writeVarInt(npc.getId()));
+			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new NpcMenu(id, inventory, npc), npc.getDisplayName()), buf -> buf.writeVarInt(npc.getId()));
 		}
 	}
 
@@ -265,7 +264,7 @@ public class NpcMenu extends AbstractContainerMenu {
 		}
 		switch (what) {
 			case NAME -> {
-				String name = net.minecraft.SharedConstants.filterText(text).strip();
+				String name = net.minecraft.util.StringUtil.filterText(text).strip();
 				npc.setCustomName(name.isEmpty() ? null : Component.literal(name.substring(0, Math.min(LONGEST_NAME, name.length()))));
 			}
 			case SKIN -> {

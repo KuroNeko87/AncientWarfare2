@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure.item;
 
+import java.util.Optional;
+import net.minecraft.world.item.component.CustomData;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents.Marked;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -16,8 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
 import net.shadowmage.ancientwarfare.structure.building.BuildingExporter;
 import net.shadowmage.ancientwarfare.structure.client.StructureClient;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork;
@@ -30,9 +33,6 @@ public class StructureScannerItem extends Item {
 	public static final String FROM = "from";
 	public static final String TO = "to";
 	public static final String ENTRANCE = "entrance";
-	private static final String FACING = "facing";
-	private static final String DIMENSION = "dimension";
-	private static final String SETTINGS = "settings";
 
 	public StructureScannerItem(Properties properties) {
 		super(properties);
@@ -40,12 +40,13 @@ public class StructureScannerItem extends Item {
 
 	@Nullable
 	public static BlockPos get(ItemStack stack, String key) {
-		return stack.getTagElement(key) == null ? null : NbtUtils.readBlockPos(stack.getTagElement(key));
+		Marked marked = stack.get(AWStructureComponents.MARKED);
+		return marked == null ? null : (key.equals(FROM) ? marked.from() : key.equals(TO) ? marked.to() : marked.entrance()).orElse(null);
 	}
 
 	public static Direction facing(ItemStack stack) {
-		Direction facing = stack.hasTag() ? Direction.byName(stack.getTag().getString(FACING)) : null;
-		return facing == null || facing.getAxis().isVertical() ? Direction.SOUTH : facing;
+		Marked marked = stack.get(AWStructureComponents.MARKED);
+		return marked == null || marked.facing().getAxis().isVertical() ? Direction.SOUTH : marked.facing();
 	}
 
 	/** 0 to 3 of: corner, corner, entrance. */
@@ -54,15 +55,16 @@ public class StructureScannerItem extends Item {
 	}
 
 	public static CompoundTag settings(ItemStack stack) {
-		return stack.hasTag() ? stack.getTag().getCompound(SETTINGS) : new CompoundTag();
+		return stack.getOrDefault(AWStructureComponents.EXPORT_SETTINGS, CustomData.EMPTY).copyTag();
 	}
 
 	public static void saveSettings(ItemStack stack, CompoundTag settings) {
-		stack.getOrCreateTag().put(SETTINGS, settings);
+		stack.set(AWStructureComponents.EXPORT_SETTINGS, CustomData.of(settings));
 	}
 
 	public static boolean inDimension(ItemStack stack, Level level) {
-		return stack.hasTag() && stack.getTag().getString(DIMENSION).equals(level.dimension().location().toString());
+		Marked marked = stack.get(AWStructureComponents.MARKED);
+		return marked != null && marked.dimension() == level.dimension();
 	}
 
 	/** Null until all three points are set and the name is a valid id. */
@@ -79,16 +81,13 @@ public class StructureScannerItem extends Item {
 	}
 
 	public static void setPoint(ItemStack stack, Level level, String key, BlockPos pos, Direction facing) {
-		CompoundTag tag = stack.getOrCreateTag();
-		tag.put(key, NbtUtils.writeBlockPos(pos));
-		tag.putString(DIMENSION, level.dimension().location().toString());
-		if (key.equals(ENTRANCE)) {
-			tag.putString(FACING, facing.getName());
-		}
+		Optional<BlockPos> at = Optional.of(pos.immutable());
+		stack.set(AWStructureComponents.MARKED, new Marked(level.dimension(), key.equals(FROM) ? at : Optional.ofNullable(get(stack, FROM)), key.equals(TO) ? at : Optional.ofNullable(get(stack, TO)),
+				key.equals(ENTRANCE) ? at : Optional.ofNullable(get(stack, ENTRANCE)), key.equals(ENTRANCE) ? facing : facing(stack)));
 	}
 
 	public static void clear(ItemStack stack) {
-		List.of(FROM, TO, ENTRANCE, FACING, DIMENSION).forEach(stack::removeTagKey);
+		stack.remove(AWStructureComponents.MARKED);
 	}
 
 	@Override
@@ -120,13 +119,13 @@ public class StructureScannerItem extends Item {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.scanner.cleared"), true);
 			}
 		} else if (step(stack) == 3 && level.isClientSide) {
-			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> StructureClient.openScanner(hand, stack));
+			StructureClient.openScanner(hand, stack);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.scanner.step_" + step(stack)).withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("tooltip.ancientwarfarestructure.scanner.clear").withStyle(ChatFormatting.DARK_GRAY));
 	}

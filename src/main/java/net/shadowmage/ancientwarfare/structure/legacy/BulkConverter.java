@@ -107,7 +107,7 @@ public final class BulkConverter {
 			for (int i = 2; !names.add(name); i++) {
 				name = folder + LegacyConverter.cleanName(stem) + "_" + i;
 			}
-			ResourceLocation id = new ResourceLocation(namespace, name);
+			ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, name);
 			try {
 				AwsTemplate template = AwsTemplate.parse(Files.readAllBytes(file));
 				LegacyConverter converter = new LegacyConverter(template, id, states);
