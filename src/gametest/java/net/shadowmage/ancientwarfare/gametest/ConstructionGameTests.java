@@ -185,12 +185,12 @@ public class ConstructionGameTests {
 		String before = look(h);
 		java.util.UUID who = java.util.UUID.randomUUID();
 		int speed = net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.get();
-		net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.set(16);
+		Settings.set(net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK, 16);
 		BuildJobs.of(h.getLevel()).add(h.getLevel(), new BuildPlan(h.getLevel(), hut(h, "hut_stop"), spot), who);
 		h.startSequence().thenWaitUntil(() -> check(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.OAK_PLANKS), "not begun")).thenExecute(() -> {
 			check(BuildJobs.of(h.getLevel()).describe().get(0).getString().contains(": building"), "finished too soon for this test: " + BuildJobs.of(h.getLevel()).describe());
 			BuildingPlacer.takeBack(h.getLevel(), who);
-			net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK.set(speed);
+			Settings.set(net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.BLOCKS_PER_TICK, speed);
 		}).thenWaitUntil(() -> check(idle(h), "still at it")).thenExecute(() -> check(look(h).equals(before), "U1: not as it was:\n" + look(h) + "instead of\n" + before)).thenSucceed();
 	}
 

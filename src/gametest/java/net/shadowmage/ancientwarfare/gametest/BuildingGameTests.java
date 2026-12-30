@@ -173,10 +173,10 @@ public class BuildingGameTests {
 	@GameTest(template = EMPTY, batch = "compatConfig")
 	public static void serverConfigBeatsDatapacks(GameTestHelper h) {
 		try {
-			AWCompatConfig.OVERRIDES.set(List.of("block awtest:gone=minecraft:diamond_block"));
+			Settings.set(AWCompatConfig.OVERRIDES, List.of("block awtest:gone=minecraft:diamond_block"));
 			check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), ReplacementContext.NONE).id().equals(rl("minecraft:diamond_block")), "override ignored");
-			AWCompatConfig.OVERRIDES.set(List.of());
-			AWCompatConfig.WEIGHTS.set(List.of("minecraft:poppy=0", "awtest:flower>minecraft:cornflower=0", "other:rule>minecraft:allium=0"));
+			Settings.set(AWCompatConfig.OVERRIDES, List.of());
+			Settings.set(AWCompatConfig.WEIGHTS, List.of("minecraft:poppy=0", "awtest:flower>minecraft:cornflower=0", "other:rule>minecraft:allium=0"));
 			Set<ResourceLocation> seen = new HashSet<>();
 			for (int i = 0; i < 40; i++) {
 				seen.add(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:flower"), Map.of(), new ReplacementContext(i, BlockPos.ZERO, null, "", "", 0, null, null, ""), BlockPos.ZERO).id());
@@ -189,18 +189,18 @@ public class BuildingGameTests {
 			fallback.block(BlockPos.ZERO, state("awtest:gone"), null);
 			var unknown = BuildingResolver.resolve(CORNER, missing.build(), ReplacementContext.NONE);
 			var fell = BuildingResolver.resolve(CORNER, fallback.build(), ReplacementContext.NONE);
-			AWCompatConfig.MODE.set(AWCompatConfig.Mode.STRICT);
+			Settings.set(AWCompatConfig.MODE, AWCompatConfig.Mode.STRICT);
 			check(fell.refusal() != null && unknown.refusal() != null, "STRICT accepted a fallback");
-			AWCompatConfig.MODE.set(AWCompatConfig.Mode.PERMISSIVE);
+			Settings.set(AWCompatConfig.MODE, AWCompatConfig.Mode.PERMISSIVE);
 			check(unknown.refusal() == null, "PERMISSIVE refused");
-			AWCompatConfig.MODE.set(AWCompatConfig.Mode.FALLBACK);
+			Settings.set(AWCompatConfig.MODE, AWCompatConfig.Mode.FALLBACK);
 			check(fell.refusal() == null && unknown.refusal() != null, "FALLBACK mode wrong");
 			check(BuildingResolver.resolve(CORNER, raw, ReplacementContext.NONE).refusal() == null, "empty building refused");
 		}
 		finally {
-			AWCompatConfig.OVERRIDES.set(List.of());
-			AWCompatConfig.WEIGHTS.set(AWCompatConfig.WEIGHTS.getDefault());
-			AWCompatConfig.MODE.set(AWCompatConfig.Mode.FALLBACK);
+			Settings.set(AWCompatConfig.OVERRIDES, List.of());
+			Settings.set(AWCompatConfig.WEIGHTS, AWCompatConfig.WEIGHTS.getDefault());
+			Settings.set(AWCompatConfig.MODE, AWCompatConfig.Mode.FALLBACK);
 		}
 		h.succeed();
 	}

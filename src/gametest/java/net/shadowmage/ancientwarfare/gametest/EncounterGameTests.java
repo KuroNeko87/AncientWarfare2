@@ -336,12 +336,12 @@ public class EncounterGameTests {
 	@GameTest(template = EMPTY)
 	public static void sharedChestFillsOnce(GameTestHelper h) {
 		AWStructureConfig.PerPlayer before = AWStructureConfig.LOOT_PER_PLAYER.get();
-		AWStructureConfig.LOOT_PER_PLAYER.set(AWStructureConfig.PerPlayer.NEVER);
+		Settings.set(AWStructureConfig.LOOT_PER_PLAYER, AWStructureConfig.PerPlayer.NEVER);
 		try {
 			sharedChest(h);
 		}
 		finally {
-			AWStructureConfig.LOOT_PER_PLAYER.set(before);
+			Settings.set(AWStructureConfig.LOOT_PER_PLAYER, before);
 		}
 		h.succeed();
 	}
@@ -736,9 +736,10 @@ public class EncounterGameTests {
 		encounter(h, new BlockPos(3, 1, 3), "aw_watchtower:garrison");
 		encounter(h, new BlockPos(9, 1, 3), "aw_watchtower:captain");
 		encounter(h, new BlockPos(3, 1, 9), "aw_watchtower:lookouts");
+		java.util.Set<String> came = new java.util.TreeSet<>(); // whoever sees an enemy may walk off again
 		h.succeedWhen(() -> {
-			var there = mobs(h, FactionNpc.class).stream().map(n -> n.role().key().replace(".elite", "")).distinct().toList();
-			check(there.containsAll(List.of("soldier", "leader", "archer")), "only these came: " + there);
+			mobs(h, FactionNpc.class).forEach(n -> came.add(n.role().key().replace(".elite", "")));
+			check(came.containsAll(List.of("soldier", "leader", "archer")), "only these came: " + came + why(h, player, new BlockPos(9, 1, 3)));
 			mobs(h, FactionNpc.class).forEach(net.minecraft.world.entity.Entity::discard);
 			leave(player);
 		});

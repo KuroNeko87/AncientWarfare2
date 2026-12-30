@@ -88,12 +88,12 @@ public class PropertyGameTests {
 
 	private static <T> void with(ForgeConfigSpec.ConfigValue<T> setting, T value, Runnable test) {
 		T before = setting.get();
-		setting.set(value);
+		Settings.set(setting, value);
 		try {
 			test.run();
 		}
 		finally {
-			setting.set(before);
+			Settings.set(setting, before);
 		}
 	}
 

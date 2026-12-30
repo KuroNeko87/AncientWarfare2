@@ -115,12 +115,12 @@ public class ResearchGameTests {
 
 	private static synchronized <T> void with(ForgeConfigSpec.ConfigValue<T> value, T temporary, Runnable body) {
 		T before = value.get();
-		value.set(temporary);
+		Settings.set(value, temporary);
 		try {
 			body.run();
 		}
 		finally {
-			value.set(before);
+			Settings.set(value, before);
 		}
 	}
 

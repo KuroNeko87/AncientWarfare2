@@ -168,17 +168,20 @@ public class SettingsGameTests {
 				+ String.format(rule, 1, "statue\"},facing:\"west\"", "facing:3b,id:\"ancientwarfarestructure:statue_tile\",entityStatueInfo:" + SITTING)
 				+ String.format(rule, 2, "stake\",properties:{visible:\"true\",on_fire:\"true\",part:\"bottom\",facing:\"west\"}}", "ForgeData:{},entityOnFire:1b,entityName:\"minecraft:zombie_pigman\",id:\"ancientwarfarestructure:stake_tile\",renderType:\"entity\",burns:0b");
 		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), new ResourceLocation("awtest:figures"), h.getLevel().getServer().getFixerUpper());
-		BuildingPlacer.place(h.getLevel(), BuildingResolver.resolve(EncounterGameTests.building("norska"), result.nbt(), ReplacementContext.NONE),
-				new BuildingPlacer.Spot(h.absolutePos(new BlockPos(2, 2, 2)), Rotation.CLOCKWISE_90, Mirror.NONE), null);
+		var building = EncounterGameTests.building("norska");
+		var resolved = BuildingResolver.resolve(building, result.nbt(), ReplacementContext.NONE);
+		var spot = new BuildingPlacer.Spot(h.absolutePos(new BlockPos(3, 2, 3)), Rotation.CLOCKWISE_90, Mirror.NONE);
+		BuildingPlacer.place(h.getLevel(), resolved, spot, null);
+		BoundingBox box = BuildingPlacer.box(building, resolved.size(), spot);
 		StatueBlockEntity statue = null;
 		StakeBlockEntity stake = null;
-		for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(new BlockPos(-4, 1, -4)), h.absolutePos(new BlockPos(9, 5, 9)))) {
+		for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) { // the neighbours of this test have stakes too
 			statue = h.getLevel().getBlockEntity(p) instanceof StatueBlockEntity s ? s : statue;
 			stake = h.getLevel().getBlockEntity(p) instanceof StakeBlockEntity s ? s : stake;
 		}
 		check(statue != null && statue.creature().toString().equals("minecraft:zombie_villager") && statue.pose().equals(snbt(SITTING)), "statue " + (statue == null ? null : statue.pose()));
 		check(statue.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.NORTH, "west turned right is north, not " + statue.getBlockState());
-		check(stake != null && stake.creature().toString().equals("minecraft:zombified_piglin") && stake.onFire() && !stake.getBlockState().getValue(DecorProperties.ON_FIRE), "stake " + (stake == null ? null : stake.saveWithoutMetadata() + " " + stake.getBlockState()));
+		check(stake != null && String.valueOf(stake.creature()).equals("minecraft:zombified_piglin") && stake.onFire() && !stake.getBlockState().getValue(DecorProperties.ON_FIRE), "stake " + (stake == null ? null : stake.saveWithoutMetadata() + " " + stake.getBlockState()));
 		h.succeed();
 	}
 
@@ -234,8 +237,8 @@ public class SettingsGameTests {
 	/** A server owner's lists: not spawned, and recorded as air. */
 	@GameTest(template = WIDE)
 	public static void excludedThingsStayOut(GameTestHelper h) {
-		AWStructureConfig.EXCLUDED_ENTITIES.set(List.of("minecraft:cave_*"));
-		AWStructureConfig.SCANNER_SKIPPED.set(List.of("minecraft:sponge"));
+		Settings.set(AWStructureConfig.EXCLUDED_ENTITIES, List.of("minecraft:cave_*"));
+		Settings.set(AWStructureConfig.SCANNER_SKIPPED, List.of("minecraft:sponge"));
 		try {
 			check(EncounterMobs.trap(h.getLevel(), new ResourceLocation("cave_spider"), new CompoundTag(), h.absolutePos(MID)) == null, "an excluded creature came");
 			check(!AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, new ResourceLocation("spider")), "too much is excluded");
@@ -245,8 +248,8 @@ public class SettingsGameTests {
 			check(result.errors().isEmpty() && result.warnings().stream().anyMatch(w -> w.toString().contains("export.skipped")), "nobody says that the sponge is left out: " + result);
 		}
 		finally {
-			AWStructureConfig.EXCLUDED_ENTITIES.set(List.of());
-			AWStructureConfig.SCANNER_SKIPPED.set(List.of());
+			Settings.set(AWStructureConfig.EXCLUDED_ENTITIES, List.of());
+			Settings.set(AWStructureConfig.SCANNER_SKIPPED, List.of());
 		}
 		h.succeed();
 	}
