@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.testmod;
 
+import net.shadowmage.ancientwarfare.automation.mine.QuarryBlockEntity;
+import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
+import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -21,11 +24,13 @@ import java.util.UUID;
 
 /**
  * -Dawtest.only=restart, twice on the same world. The first time it leaves four people behind: one in the world, one in a contract, one waiting for a priest,
- * and the priest, with a baton that knows them. The second time it looks for them. Each run ends with the line that the other tests end with.
+ * and the priest, with a baton that knows them. The second time it looks for them. A quarry far away keeps its chunk loaded
+ * and digs on after the restart, though nobody is there. Each run ends with the line that the other tests end with.
  */
 final class RestartRun {
 	private static final BlockPos PLACE = new BlockPos(3208, -60, 3208);
 	private static final Owner OWNER = new Owner(UUID.nameUUIDFromBytes("restart".getBytes()), "restart");
+	private static final BlockPos QUARRY = new BlockPos(6408, -55, 6408);
 	private static ServerLevel level;
 	private static int wait;
 
@@ -37,6 +42,7 @@ final class RestartRun {
 		// Nothing of the place is loaded yet, so the copy is judged by what was saved alone.
 		if (People.of(in.getServer()).body(OWNER.id()) == null && !in.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("restart.txt").toFile().exists()) {
 			in.setChunkForced(200, 200, true);
+			in.setChunkForced(400, 400, true); // until the quarry does it
 		}
 	}
 
@@ -81,9 +87,19 @@ final class RestartRun {
 	}
 
 	private static boolean prepare(java.nio.file.Path file) throws java.io.IOException {
-		if (wait < 60) {
+		if (wait == 40) {
+			level.setBlockAndUpdate(QUARRY, AncientWarfareAutomation.QUARRY.get().defaultBlockState());
+			QuarryBlockEntity quarry = (QuarryBlockEntity) level.getBlockEntity(QUARRY);
+			quarry.begin(OWNER, net.minecraft.core.Direction.SOUTH);
+			quarry.improve(SiteUpgrade.QUARRY_CHUNK_LOADER);
+		}
+		if (wait < 120) {
 			return false;
 		}
+		QuarryBlockEntity quarry = (QuarryBlockEntity) level.getBlockEntity(QUARRY);
+		check(quarry.keptChunks().size() == 1, "the quarry keeps " + quarry.keptChunks());
+		quarry.addEnergyFromWorker(3.0D); // it stops before it can use this
+		level.setChunkForced(400, 400, false);
 		level.setBlockAndUpdate(PLACE, AncientWarfareNpc.TOWN_HALL.get().defaultBlockState());
 		TownHallBlockEntity hall = (TownHallBlockEntity) level.getBlockEntity(PLACE);
 		hall.setOwner(OWNER);
@@ -131,6 +147,10 @@ final class RestartRun {
 		if (wait < 80) {
 			return false;
 		}
+		check(level.isLoaded(QUARRY) && !level.getForcedChunks().contains(net.minecraft.world.level.ChunkPos.asLong(400, 400)), "nothing kept the chunk of the quarry loaded");
+		QuarryBlockEntity quarry = (QuarryBlockEntity) level.getBlockEntity(QUARRY);
+		int dug = java.util.stream.IntStream.range(0, quarry.main.getSlots()).map(i -> quarry.main.getStackInSlot(i).getCount()).sum();
+		check(dug == 3 && quarry.energy() == 0.0D, "the quarry dug " + dug + " blocks after the restart, energy " + quarry.energy());
 		int skill = Integer.parseInt(notes.get(7));
 		HiredNpc same = People.find(server, stays);
 		check(same != null && same.getUUID().toString().equals(notes.get(1)) && same.levels().level() == skill, "the one who stayed is another");

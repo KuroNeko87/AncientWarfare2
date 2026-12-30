@@ -127,7 +127,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 44, "expected 44 gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 51, "expected 51 gated recipes, got " + recipes.size());
 		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
 			ResearchRecipe recipe = holder.value();
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());

@@ -11,7 +11,7 @@ A strong redstone signal stops a site.
 ## The window
 
 - **Storage:** 27 places for the harvest, 3 for what is planted, 3 for tools and bone meal. If there is no room for a harvest, it stays on the field.
-- **Area:** move it around the site, make it larger or smaller, and click single fields to leave them alone. It has to touch the site. Hold a hammer, an upgrade or a work order to see it in the world.
+- **Area:** move it around the site, make it larger or smaller, and click single fields to leave them alone. Hold shift to move or resize by eight. It has to touch the site. Hold a hammer, an upgrade or a work order to see it in the world.
 - **Sides:** which side of the block leads to which part of the storage, for hoppers and pipes. At first: the bottom to the harvest, the front to the plants, the top to the tools.
 
 What lies on the ground in the area is picked up.
@@ -29,6 +29,7 @@ Each action costs a share of 50 units, which is what one worker without experien
 | Fruit farm: pick, plant, fertilize | 50 |
 | Animal farm: shear, milk, breed, cull | 50 |
 | Fish farm: a catch | 50 |
+| Quarry: a block | 50 |
 
 Tool upgrades and enchanted tools lower this. Their savings are added:
 
@@ -53,11 +54,15 @@ Click the site with one. A better one takes the place of a lesser one, which com
 |---|---|---|---|
 | Medium Bounds | Area up to 9 wide | Engineering | Fences and string |
 | Large Bounds | Up to 16 | Mathematics | Fences and string |
+| Medium Quarry | Quarry up to 32 wide | Mining | Planks and fences |
+| Large Quarry | Up to 64 | Machinery | The same with iron |
 | Basic Tool Quality | Saves 5 % | Engineering | Iron pickaxe, shovel and axe |
 | Intermediate Tool Quality | 15 % | Construction | Diamond pickaxe, shovel and axe |
 | Advanced Tool Quality | 25 % | Refining | The same with steel and obsidian |
 | Lightly Enchanted Tools | 5 %, and Fortune I | Mathematics | Book with Fortune I, iron |
 | Highly Enchanted Tools | 10 %, and Fortune II | Mass production | Two books with Fortune II, iron |
+| Basic Chunkloader Upgrade | Keeps the site and its area [loaded](Chunk-Loaders.md). Not for quarries | Mathematics | Simple chunk loader, iron |
+| Quarry Chunkloader Upgrade | Keeps the quarry loaded, and the chunk it digs in | Machinery | Deluxe chunk loader, iron |
 
 ## Land of others
 

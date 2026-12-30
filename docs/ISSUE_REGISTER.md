@@ -56,3 +56,5 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | 1.21 builds invisible walls around each test. Who starts in one cannot walk, about every twentieth time | The arena of our tests is 16 blocks wide now, and tests wait until the ground around them is loaded |
 | Open Parties and Claims cannot start in Forge's game test server (it has no player cache) | Tested in a finished server instead, `V3-claims` of the verify script |
 | 3 GB are not enough for the server with 151 jars | It runs out of memory while loading; 5 GB are fine |
+| A client script that closes a window and opens the next at once: the server may hear of the closing last and closes the new one | `ClientSmoke.close` waits until the server knows. A person cannot be that fast |
+| `oldGuardWaitsForAPlayerAndComesOnce` failed once in 19 runs on 2026-12-30: the guard had come and was not found near its post, and the test's player stood elsewhere | Not explained. Look here first if it happens again |

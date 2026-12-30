@@ -53,6 +53,11 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 98 | Culling spares animals with a name or a rider, and leaves two that can have young as long as the number allows | In 1.12.2 a named cow went to slaughter like any other. With males and females, the last bull would be gone soon | As in 1.12.2 | Port |
 | 99 | One cow gives milk as often as many; drops of culled animals grow by up to the level of the enchantment | Both are slips in the 1.12.2 code: its sum gave a single cow a chance of zero, and Fortune I added a number from zero to zero. Decision 92 applies; neither matters for balance, so there is no setting | Copying them | Port |
 | 100 | The fish farm draws treasure itself, in the share of 1.12.2, and leaves the rest to the game's fishing table | Since 1.16 that table gives treasure only to a hook in open water, and there is no hook. So fish of other mods and datapacks count | No treasure; a table of our own | Port |
+| 101 | The quarry digs to one block above the bottom of whatever world it stands in | 1.12.2 dug to height 1, one above the bottom of its time. Today that would leave the lower half, with the diamonds, untouched | Height 1 as a number | Port |
+| 102 | The quarry waits at a chunk that is not loaded instead of loading it; other sites leave such places out as before | Loading land is what the upgrade is for. In 1.12.2 the quarry loaded each chunk with every look, upgrade or not | As in 1.12.2 | Port |
+| 103 | What a block gives is worked out once and other mods are asked once (`BlockDropsEvent`), however long the storage is full. A block that another mod protects is passed | Asked every second, mods that count or reward would do so every second, and the yield could be rolled again until it is good. A protected block stopped the quarry of 1.12.2 for good | As in 1.12.2 | Port |
+| 104 | The two chunk loader blocks come with M3b instead of M4 | Two upgrades are made from them; without them nobody could have those in survival | Other recipes for the time being | Port |
+| 105 | One setting switches all chunk loaders off | Forge had a file with limits for that, NeoForge has none | None | Port |
 
 ## Missing content
 

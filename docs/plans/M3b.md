@@ -41,7 +41,7 @@ Each is finished and tested before the next.
 | M3b-1 (built 2026-12-30) | What all sites share: energy, owner, area, storage and sides, upgrades, windows, drawn borders. Crop farm. Workers at work, work order, night shift |
 | M3b-2 (built 2026-12-30) | Tree farm and fruit farm |
 | M3b-3 (built 2026-12-30) | Animal farm and fish farm |
-| M3b-4 | Quarry, its events, upgrades that keep chunks loaded |
+| M3b-4 (built 2026-12-30) | Quarry, its events, upgrades that keep chunks loaded; the two chunk loader blocks, which those upgrades are made from (planned for M4) |
 | M3b-5 | Dynamic Trees through its own interface: fell a tree as a whole, plant its seeds, pick its fruit; until then its trees are left alone (tag `not_felled`). Decided by the owner on 2026-12-30: felling costs energy by the amount of wood, not by the cut. A tree that costs more than a site stores (150) is paid for over several deliveries and falls once it is paid in full; what is paid is saved. Seasons, freshness, crops of other mods; working hours by dimension |
 
 **Not here:** driving a site by torque (the entrance for it is made, the machines come in M4), automatic crafting (M4), Research by workers with a quill uses the same way of handing over work and comes with M3b-1.

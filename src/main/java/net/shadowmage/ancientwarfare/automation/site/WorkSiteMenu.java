@@ -25,6 +25,7 @@ public class WorkSiteMenu extends AbstractContainerMenu {
 	private final Player player;
 	private final int stores;
 	private final DataSlot energy;
+	private final DataSlot status;
 
 	public WorkSiteMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
 		this(id, inventory, inventory.player.level().getBlockEntity(buf.readBlockPos()) instanceof WorkSiteBlockEntity site ? site : null);
@@ -61,6 +62,19 @@ public class WorkSiteMenu extends AbstractContainerMenu {
 			@Override
 			public void set(int value) {}
 		});
+		status = addDataSlot(site == null || player.level().isClientSide ? DataSlot.standalone() : new DataSlot() {
+			@Override
+			public int get() {
+				return site.status();
+			}
+
+			@Override
+			public void set(int value) {}
+		});
+	}
+
+	public int status() {
+		return status.get();
 	}
 
 	/** On the client, slots are there only on the page that shows them. */

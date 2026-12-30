@@ -1,5 +1,7 @@
 {
  "values": [
+  "ancientwarfareautomation:chunk_loader_deluxe",
+  "ancientwarfareautomation:chunk_loader_simple",
   "ancientwarfarenpc:town_hall",
   "ancientwarfarestructure:advanced_spawner",
   "ancientwarfarestructure:altar_candle",

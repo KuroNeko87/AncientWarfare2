@@ -1,5 +1,13 @@
 package net.shadowmage.ancientwarfare.automation;
 
+import net.shadowmage.ancientwarfare.automation.chunk.KeptChunks;
+import net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderMenu;
+import net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderBlockEntity;
+import net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderBlock;
+import net.shadowmage.ancientwarfare.automation.mine.QuarryBlockEntity;
+import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
+import net.minecraft.world.flag.FeatureFlags;
+import java.util.stream.Stream;
 import net.shadowmage.ancientwarfare.automation.farm.FishFarmBlockEntity;
 import net.shadowmage.ancientwarfare.automation.farm.AnimalFarmBlockEntity;
 import net.neoforged.bus.api.EventPriority;
@@ -89,16 +97,29 @@ public class AncientWarfareAutomation {
 	@SuppressWarnings("DataFlowIssue")
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishFarmBlockEntity>> FISH_FARM_ENTITY = BLOCK_ENTITIES.register("fish_farm", () -> BlockEntityType.Builder.of(FishFarmBlockEntity::new, FISH_FARM.get()).build(null));
 
+	public static final DeferredHolder<Block, Block> QUARRY = BLOCKS.register("quarry", () -> new WorkSiteBlock(AncientWarfareAutomation::quarry, wooden()));
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY_ENTITY = BLOCK_ENTITIES.register("quarry", () -> BlockEntityType.Builder.of(QuarryBlockEntity::new, QUARRY.get()).build(null));
+	private static final List<DeferredHolder<Block, Block>> SITES = List.of(CROP_FARM, TREE_FARM, FRUIT_FARM, ANIMAL_FARM, FISH_FARM, QUARRY);
+
+	public static final DeferredHolder<Block, Block> SIMPLE_LOADER = BLOCKS.register("chunk_loader_simple", () -> new ChunkLoaderBlock(stone()));
+	public static final DeferredHolder<Block, Block> DELUXE_LOADER = BLOCKS.register("chunk_loader_deluxe", () -> new ChunkLoaderBlock(stone()));
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChunkLoaderBlockEntity>> CHUNK_LOADER_ENTITY = BLOCK_ENTITIES.register("chunk_loader", () -> BlockEntityType.Builder.of(ChunkLoaderBlockEntity::new, SIMPLE_LOADER.get(), DELUXE_LOADER.get()).build(null));
+	public static final DeferredHolder<MenuType<?>, MenuType<ChunkLoaderMenu>> LOADER_MENU = MENUS.register("chunk_loader", () -> new MenuType<>(ChunkLoaderMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
 	public static final DeferredHolder<Item, Item> UPGRADE = ITEMS.register("worksite_upgrade", () -> new SiteUpgradeItem(new Item.Properties()));
 	public static final DeferredHolder<MenuType<?>, MenuType<WorkSiteMenu>> SITE_MENU = MENUS.register("work_site", () -> IMenuTypeExtension.create(WorkSiteMenu::new));
 
 	static {
-		for (DeferredHolder<Block, Block> site : List.of(CROP_FARM, TREE_FARM, FRUIT_FARM, ANIMAL_FARM, FISH_FARM)) {
+		for (DeferredHolder<Block, Block> site : Stream.concat(SITES.stream(), Stream.of(SIMPLE_LOADER, DELUXE_LOADER)).toList()) {
 			ITEMS.register(site.getId().getPath(), () -> new BlockItem(site.get(), new Item.Properties()));
 		}
 		TABS.register("automation", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientwarfareautomation")).icon(() -> new ItemStack(CROP_FARM.get())).displayItems((parameters, output) -> {
-			List.of(CROP_FARM, TREE_FARM, FRUIT_FARM, ANIMAL_FARM, FISH_FARM).forEach(site -> output.accept(site.get()));
-			for (SiteUpgrade u : new SiteUpgrade[] {SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3}) {
+			SITES.forEach(site -> output.accept(site.get()));
+			output.accept(SIMPLE_LOADER.get());
+			output.accept(DELUXE_LOADER.get());
+			for (SiteUpgrade u : SiteUpgrade.values()) {
 				output.accept(SiteUpgradeItem.of(u));
 			}
 		}).build());
@@ -120,8 +141,16 @@ public class AncientWarfareAutomation {
 		return FISH_FARM_ENTITY.get();
 	}
 
+	private static BlockEntityType<QuarryBlockEntity> quarry() {
+		return QUARRY_ENTITY.get();
+	}
+
 	private static BlockEntityType<CropFarmBlockEntity> cropFarm() {
 		return CROP_FARM_ENTITY.get();
+	}
+
+	private static BlockBehaviour.Properties stone() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
 	}
 
 	private static BlockBehaviour.Properties wooden() {
@@ -136,7 +165,8 @@ public class AncientWarfareAutomation {
 		MENUS.register(bus);
 		TABS.register(bus);
 		bus.addListener(AWAutomationNetwork::register);
-		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY).forEach(type -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side))));
+		bus.addListener((RegisterTicketControllersEvent event) -> event.register(KeptChunks.CONTROLLER));
+		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY, QUARRY_ENTITY).forEach(type -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side))));
 		NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(new Farming(event.getConditionContext())));
 		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnimalFarmBlockEntity::drops);
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Farming.clear());

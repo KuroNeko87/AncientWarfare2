@@ -30,9 +30,12 @@ for p, group in (("gear", "gears"), ("bearings", "bearings"), ("shaft", "shafts"
         write(res / f"data/forge/tags/items/{group}/{material}.json", {"values": [f"ancientwarfare:{m}_{p}"]})
 
 ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "GEARWOOD": "forge:gears/wood",
-       "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray"}
+       "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray", "ENDERPEARL": "forge:ender_pearls"}
+LOADERS = [f"{NS}:chunk_loader_simple", f"{NS}:chunk_loader_deluxe"]
 def part(o):
     n = o["item"]
+    if n in LOADERS: return {"item": n}
+    if n == "minecraft:stonebrick" and o["data"] == 0: return {"item": "minecraft:stone_bricks"}
     if n == "#PAPER": return {"item": "minecraft:paper"}
     if n.startswith("#"): return {"tag": ORE[n[1:]]}
     if o.get("type") == "ancientwarfare:item_nbt_relaxed":
@@ -48,7 +51,7 @@ for n in PARTS: recipe(f"automation/{n}", f"automation/{n}", {"item": f"ancientw
 recipe("npc/work_order", "npc/work_order", {"item": "ancientwarfarenpc:work_order"})
 
 # ---- work sites
-SITES = ["crop_farm", "tree_farm", "fruit_farm", "animal_farm", "fish_farm"]
+SITES = ["crop_farm", "tree_farm", "fruit_farm", "animal_farm", "fish_farm", "quarry"]
 TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
 for site in SITES:
     t = {k: f"{NS}:block/{v.split('/')[-1]}" for k, v in read(old / f"blockstates/automation/{site}.json")["defaults"]["textures"].items()}
@@ -67,15 +70,27 @@ for site in SITES:
 p = res / "data/minecraft/tags/blocks/mineable/axe.json"
 write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:{s}" for s in SITES})})
 
+# ---- chunk loaders
+for site in [l.split(":")[1] for l in LOADERS]:
+    t = {k: f"{NS}:block/{v.split('/')[-1]}" for k, v in read(old / f"blockstates/automation/{site}.json")["defaults"]["textures"].items()}
+    for f in t.values(): copy(old / f"textures/blocks/automation/{f.split('/')[-1]}.png", assets / f"textures/block/{f.split('/')[-1]}.png")
+    write(assets / f"models/block/{site}.json", {"parent": "minecraft:block/cube_bottom_top", "textures": t})
+    write(assets / f"models/item/{site}.json", {"parent": f"{NS}:block/{site}"})
+    write(assets / f"blockstates/{site}.json", {"variants": {"": {"model": f"{NS}:block/{site}"}}})
+    write(data / f"loot_tables/blocks/{site}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{site}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    text[f"block.{NS}.{site}"] = lang[f"tile.{site}.name"]
+    recipe(f"automation/{site}", f"automation/{site}", {"item": f"{NS}:{site}"})
+p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"
+write(p, {"values": sorted(set(read(p)["values"]) | set(LOADERS))})
+
 # ---- upgrades. The order is that of the damage values
 UPGRADES = "size_medium size_large quarry_medium quarry_large enchanted_tools_1 enchanted_tools_2 tool_quality_1 tool_quality_2 tool_quality_3 basic_chunk_loader quarry_chunk_loader".split()
 PICTURES = "bounds_medium bounds_large quarry_medium quarry_large enchanted_tools_1 enchanted_tools_2 quality_tools_1 quality_tools_2 quality_tools_3 chunkloader_basic chunkloader_quarry".split()
-LATER = {"quarry_medium", "quarry_large", "basic_chunk_loader", "quarry_chunk_loader"}  # come with the quarry and the chunk loaders
 for i, (n, picture) in enumerate(zip(UPGRADES, PICTURES)):
     copy(old / f"textures/items/automation/upgrade_{picture}.png", assets / f"textures/item/upgrade_{n}.png")
     write(assets / f"models/item/worksite_upgrade_{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/upgrade_{n}"}})
     text[f"item.{NS}.worksite_upgrade.{n}"] = lang[f"item.worksite_upgrade.{i}.name"]
-    if n not in LATER: recipe(f"automation/worksite/upgrade/{n}", f"automation/upgrade_{n}", {"item": f"{NS}:worksite_upgrade", "nbt": {"upgrade": n}})
+    recipe(f"automation/worksite/upgrade/{n}", f"automation/upgrade_{n}", {"item": f"{NS}:worksite_upgrade", "nbt": {"upgrade": n}})
 write(assets / "models/item/worksite_upgrade.json", {"parent": f"{NS}:item/worksite_upgrade_size_medium", "overrides": [{"predicate": {f"{NS}:upgrade": i / 100}, "model": f"{NS}:item/worksite_upgrade_{n}"} for i, n in enumerate(UPGRADES)]})
 
 # ---- what crop farms know beyond ordinary crops

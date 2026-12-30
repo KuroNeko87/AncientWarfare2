@@ -36,7 +36,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-023 | M3a | done | Move orders come first (Tweaked) |
 | W-024 | M3a | done | `docs/faction-integrations.md` |
 | W-030 | M3b | open | Work sites: crops and trees are done; animals, fish, mushrooms and the like |
-| W-031 | M3b | open | Mine and quarry; the quarry fires harvest events (Tweaked) |
+| W-031 | M3b | done | Quarry; it fires harvest events (Tweaked) |
 | W-032 | M3a | done | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
 | W-033 | M3b | open | Seasons, food freshness, crops of Farmer's Delight and others |
 | W-034 | M3b | open | Working hours by dimension, for the Twilight Forest |
@@ -44,7 +44,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-041 | M4 | open | Warehouse, stock viewer, mailboxes, couriers |
 | W-042 | M4 | open | Automatic crafting |
 | W-043 | M4 | open | Forge Energy bridge and Create |
-| W-044 | M4 | open | Chunk loaders |
+| W-044 | M3b | done | Chunk loaders |
 | W-045 | M4 | open | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |
 | W-050 | M5 | open | Dialogue (Tweaked) |
 | W-051 | M5 | open | Stealth: sneaking, invisibility and cover (Tweaked) |
@@ -73,7 +73,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-110 | M6b | open | The integration step for the 1.21.1 pack: 580 replacement rules against the mods it has, compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
 | W-111 | R0 | open | License review of the integration with Better Combat, before a release. Settled: nothing of it is copied, embedded or passed on, checked by `tools/check_artifact.py`. Open: whether our GPL allows distributing code that names its classes, and which of the two licenses in its jar holds. It does not stop development, and the integration stays. [Facts and questions](better-combat.md) |
 | W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
-| W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Begun with M3b: workers, work sites, five farms, all settings. More pages come with each milestone; the rest is written for R2 |
+| W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Begun with M3b: workers, work sites, all six sites, chunk loaders, all settings. More pages come with each milestone; the rest is written for R2 |
 | W-114 | R2 | open | Somebody who has only the jar, the guides and the examples changes a setting, makes, overrides and disables entries, connects a mod and finds a mistake |
 | W-115 | R0 | open | Parity gate: every feature and setting of 1.12.2 with its evidence, in `docs/audits/PARITY_GATE.md`, accepted by the owner |
 | W-116 | R0 | open | 1.20.1: blank enchanted books in old loot (BUG-N0-01), with the next fix of that version, if there is one |

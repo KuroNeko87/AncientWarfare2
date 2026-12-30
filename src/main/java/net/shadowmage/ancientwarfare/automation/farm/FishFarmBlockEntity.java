@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -83,6 +84,16 @@ public class FishFarmBlockEntity extends WorkSiteBlockEntity {
 
 	public int water() {
 		return water;
+	}
+
+	@Override
+	protected int status() {
+		return water;
+	}
+
+	@Override
+	public Component describe(int status) {
+		return Component.translatable("gui.ancientwarfareautomation.water", status, MOST_WATER);
 	}
 
 	/** Each column from its surface down to the first thing that is not water. */

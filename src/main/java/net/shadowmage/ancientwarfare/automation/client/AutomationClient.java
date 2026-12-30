@@ -33,6 +33,7 @@ public final class AutomationClient {
 	@SubscribeEvent
 	public static void screens(RegisterMenuScreensEvent event) {
 		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
+		event.register(AncientWarfareAutomation.LOADER_MENU.get(), ChunkLoaderScreen::new);
 	}
 
 	@SubscribeEvent

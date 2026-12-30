@@ -79,12 +79,41 @@ public class ClientSmoke {
 		if (mc.player == null || mc.level == null) {
 			return;
 		}
+		if (awaited != null) {
+			if (System.currentTimeMillis() < deadline && !awaited.getAsBoolean()) {
+				return;
+			}
+			awaited = null;
+		}
 		try {
 			step(mc, ++tick);
 		}
 		catch (Throwable t) {
 			LOG.error("AW SMOKE FAIL at tick {}", tick, t);
 			mc.stop();
+		}
+	}
+
+	private static java.util.function.BooleanSupplier awaited;
+	private static long deadline;
+
+	/** The next step comes when this is so, or after ten seconds. A slow computer runs many ticks at once, so counting them says nothing about what the server has done. */
+	static void await(java.util.function.BooleanSupplier what) {
+		awaited = what;
+		deadline = System.currentTimeMillis() + 10_000L;
+	}
+
+	/** Closes the window and waits until the server knows. It does not ask which window was closed, so one that is opened before would be closed there and not here. */
+	static void close(Minecraft mc) {
+		mc.screen.onClose();
+		ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+		for (int i = 0; i < 500 && player.containerMenu != player.inventoryMenu; i++) {
+			try {
+				Thread.sleep(10L);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				return;
+			}
 		}
 	}
 

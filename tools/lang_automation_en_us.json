@@ -44,5 +44,13 @@
  "gui.ancientwarfareautomation.setting.chickens": "Chickens to keep",
  "gui.ancientwarfareautomation.setting.pigs": "Pigs to keep",
  "gui.ancientwarfareautomation.setting.fish": "Catch fish",
- "gui.ancientwarfareautomation.setting.ink": "Collect ink"
+ "gui.ancientwarfareautomation.setting.ink": "Collect ink",
+ "gui.ancientwarfareautomation.water": "Water: %1$s of %2$s",
+ "gui.ancientwarfareautomation.quarry.height": "Digs at height %s",
+ "gui.ancientwarfareautomation.quarry.finished": "Finished",
+ "gui.ancientwarfareautomation.quarry.unloaded": "Waits: nobody is near the place",
+ "gui.ancientwarfareautomation.quarry.full": "Waits: the storage is full",
+ "gui.ancientwarfareautomation.chunk.own": "This chunk: always loaded",
+ "gui.ancientwarfareautomation.chunk.kept": "Kept loaded. Click to let go",
+ "gui.ancientwarfareautomation.chunk.free": "Not kept. Click to keep it loaded"
 }

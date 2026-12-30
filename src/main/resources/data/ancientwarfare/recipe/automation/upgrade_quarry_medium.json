@@ -1,0 +1,23 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:mining",
+ "pattern": [
+  "PPP",
+  "F F",
+  "F F"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "F": {
+   "tag": "c:fences/wooden"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:worksite_upgrade",
+  "components": {
+   "ancientwarfareautomation:site_upgrade": "quarry_medium"
+  }
+ }
+}

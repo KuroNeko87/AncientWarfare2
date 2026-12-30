@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -49,6 +50,10 @@ final class HiredSmoke {
 
 	private static BlockPos at(int x, int z) {
 		return home.offset(x, 0, z);
+	}
+
+	private static net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity site(Minecraft mc) {
+		return ((net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu) mc.player.containerMenu).site;
 	}
 
 	private static void press(Minecraft mc, String text) {
@@ -156,7 +161,7 @@ final class HiredSmoke {
 				opened(mc, "NpcScreen");
 				ClientSmoke.check(one(0).skin().getString("npcTypeName").equals("empire.soldier") && one(0).getMainHandItem().is(item("ancientwarfarenpc:iron_halberd")), "the look was chosen: " + one(0).skin());
 				ClientSmoke.shot(mc, "63_dressed");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 			}
 			// the baton
 			case 90 -> ClientSmoke.server(mc, p -> {
@@ -203,7 +208,7 @@ final class HiredSmoke {
 			}
 			case 150 -> {
 				ClientSmoke.check(CommandBatonItem.group(mc.player.getMainHandItem()).isEmpty(), "all were removed");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 				// Back from the contract, for the town hall later on.
 				ClientSmoke.server(mc, p -> {
 					HiredNpc back = NpcContractItem.hire(p.serverLevel(), NpcContractItem.of(HiredKind.COMBAT), at(-3, 4), Owner.of(p));
@@ -232,7 +237,7 @@ final class HiredSmoke {
 				ClientSmoke.check(Orders.Patrol.read(mc.player.getMainHandItem()).points().size() == 4 && Orders.Patrol.read(mc.player.getMainHandItem()).points().get(0).equals(at(6, 3).below()), "the order was changed: "
 						+ Orders.Patrol.read(mc.player.getMainHandItem()).points());
 				ClientSmoke.shot(mc, "67_order");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> {
 					one(0).setStandGround(false);
 					one(0).setPaper(HiredNpc.ORDERS, p.getMainHandItem().copy());
@@ -269,7 +274,7 @@ final class HiredSmoke {
 				ClientSmoke.shot(mc, "70_town_hall");
 				var menu = (net.shadowmage.ancientwarfare.npc.town.TownHallMenu) mc.player.containerMenu;
 				ClientSmoke.check(menu.range() == 92 && menu.dead().size() == 2 && menu.name().equals("Westford"), "town hall: range " + menu.range() + ", " + menu.dead().size() + " dead, " + menu.name());
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 			}
 			// names over heads, shields, people of factions
 			case 275 -> {
@@ -369,7 +374,7 @@ final class HiredSmoke {
 			case 552 -> {
 				ClientSmoke.shot(mc, "76_site_sides");
 				ClientSmoke.check(mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("Harvest")).count() == 2, "a side was opened");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> {
 					ItemStack paper = new ItemStack(AncientWarfareNpc.WORK_ORDER.get());
 					Orders.addPlace(paper, p.level(), at(0, 3));
@@ -386,7 +391,7 @@ final class HiredSmoke {
 			}
 			case 574 -> {
 				ClientSmoke.check(Orders.Work.read(mc.player.getMainHandItem()).night(), "the shift was changed");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> {
 					int i = 0;
 					for (String id : "ancientwarfareautomation:crop_farm ancientwarfare:wooden_gear ancientwarfare:iron_bearings ancientwarfare:steel_shaft ancientwarfarenpc:work_order".split(" ")) {
@@ -424,7 +429,7 @@ final class HiredSmoke {
 			case 605 -> {
 				opened(mc, "WorkSiteScreen");
 				ClientSmoke.shot(mc, "80_tree_farm");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> {
 					ServerLevel level = p.serverLevel();
 					int x = -3;
@@ -445,11 +450,14 @@ final class HiredSmoke {
 				ClientSmoke.shot(mc, "82_animal_farm");
 				press(mc, "Settings");
 			}
-			case 625 -> press(mc, "+");
+			case 625 -> {
+				press(mc, "+");
+				ClientSmoke.await(() -> site(mc).settings().get(0).value() == 7);
+			}
 			case 632 -> {
 				ClientSmoke.shot(mc, "83_animal_farm_settings");
-				ClientSmoke.check(((net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu) mc.player.containerMenu).site.settings().get(0).value() == 7, "one cow more");
-				mc.screen.onClose();
+				ClientSmoke.check(site(mc).settings().get(0).value() == 7, "one cow more");
+				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(0, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 6))));
 			}
 			case 640 -> {
@@ -458,11 +466,57 @@ final class HiredSmoke {
 				ClientSmoke.check(mc.player.containerMenu.slots.size() == 27 + 36, "a fish farm has no places for plants and tools");
 				press(mc, "Settings");
 			}
-			case 643 -> press(mc, "Yes");
+			case 643 -> {
+				press(mc, "Yes");
+				ClientSmoke.await(() -> site(mc).settings().get(0).value() == 0);
+			}
 			case 665 -> {
 				ClientSmoke.shot(mc, "85_fish_farm_settings");
 				ClientSmoke.check(mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("No")).count() == 1, "no fish any more");
-				mc.screen.onClose();
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					hold(p, new ItemStack(item("ancientwarfareautomation:quarry")));
+					level.setBlockAndUpdate(at(-3, 6), Blocks.AIR.defaultBlockState());
+					use(p, at(-3, 6).below());
+					level.setBlockAndUpdate(at(0, 6), AncientWarfareAutomation.DELUXE_LOADER.get().defaultBlockState());
+					level.setBlockAndUpdate(at(3, 6), AncientWarfareAutomation.SIMPLE_LOADER.get().defaultBlockState());
+					var site = (net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity) level.getBlockEntity(at(-3, 6));
+					site.improve(net.shadowmage.ancientwarfare.automation.item.SiteUpgrade.QUARRY_LARGE);
+					for (int i = 0; i < 40; i++) {
+						site.resize(net.minecraft.core.Direction.Axis.Z, true);
+					}
+				});
+			}
+			case 680 -> {
+				ClientSmoke.shot(mc, "86_quarry_and_chunk_loaders");
+				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(-3, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(-3, 6))));
+			}
+			case 695 -> {
+				opened(mc, "WorkSiteScreen");
+				ClientSmoke.shot(mc, "87_quarry");
+				press(mc, "Area");
+			}
+			case 700 -> {
+				ClientSmoke.shot(mc, "88_quarry_area");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(0, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 6))));
+			}
+			case 715 -> {
+				opened(mc, "ChunkLoaderScreen");
+				double left = (mc.getWindow().getGuiScaledWidth() - 140) / 2.0D + 25;
+				double top = (mc.getWindow().getGuiScaledHeight() - 122) / 2.0D + 22;
+				for (int i : new int[] {0, 1, 7, 12}) {
+					mc.screen.mouseClicked(left + i % 5 * 18 + 9, top + i / 5 * 18 + 9, 0);
+				}
+				ClientSmoke.await(() -> ((net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderMenu) mc.player.containerMenu).isKept(7));
+			}
+			case 735 -> {
+				ClientSmoke.shot(mc, "89_chunk_loader");
+				var menu = (net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderMenu) mc.player.containerMenu;
+				ClientSmoke.check(java.util.stream.IntStream.range(0, 25).filter(menu::isKept).boxed().toList().equals(List.of(0, 1, 7, 12)), "three chunks chosen, and its own");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> p.serverLevel().setBlockAndUpdate(at(0, 6), Blocks.AIR.defaultBlockState()));
 				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
 				return true;
 			}

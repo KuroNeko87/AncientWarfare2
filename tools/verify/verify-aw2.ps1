@@ -12,7 +12,7 @@
     V3-server  the finished jar alone on a real NeoForge server: starts, no errors, stops
     V3-tests   the finished jar on that server with all game tests
     V3-claims  parties and claims of Open Parties and Claims, which is downloaded for it
-    V3-restart hired people asleep, packed up and fallen, before and after the server was stopped and started again
+    V3-restart a quarry that keeps its chunk loaded, and hired people asleep, packed up and fallen, before and after the server was stopped and started again
     V4-client  scripted client with JEI: benches, building tools, examples, trade, settings, digging, gates, fighting
     V4-people  scripted client: hired people, their window, the baton, orders, town hall
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
@@ -252,7 +252,7 @@ try {
         $lines = Read-Log "V3-restart-$part.log"
         if (@($lines | Where-Object { $_ -match $(if ($part -eq 1) { 'AWRESTART prepared' } else { 'AWRESTART found everybody' }) }).Count) { $good = $part } else { break }
       }
-      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen are the same after a restart' }
+      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen are the same after a restart, and a quarry digs on' }
       else { Add-Result 'V3-restart' 'FAIL' "part $($good + 1) (V3-restart-$($good + 1).log, exit code $code): $((@($lines | Where-Object { $_ -match 'restart failed!' }) -replace '^.*restart failed! ', '') -join ' | ')" }
     }
   }

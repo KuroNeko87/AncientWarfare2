@@ -143,8 +143,9 @@ A value that is out of range is put back to its default by NeoForge, with a line
 
 | Setting | Default | |
 |---|---|---|
-| `fire_block_break_events` | `true` | Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects; the same when it milks or shears an animal. Claims of FTB Chunks and Open Parties and Claims are asked in any case. |
+| `fire_block_break_events` | `true` | Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects; the same when it milks or shears an animal, and they may change what a quarry digs up. Claims of FTB Chunks and Open Parties and Claims are asked in any case. |
 | `animal_farm_pickups` | `["minecraft:leather", "minecraft:beef", "minecraft:cooked_beef", "minecraft:chic ...` | What animal farms pick up from the ground of their area, items or #tags. What comes from an animal that the farm itself milks, shears or culls goes into its storage in any case. |
+| `chunk_loading` | `true` | Let chunk loaders, and the chunk loader upgrades of work sites, keep chunks loaded while nobody is near. Switched off, all of them let go within a second; switched on again, they go on. |
 | **`[energy]`** | | What work costs. A work site pays base * (1 - efficiency) * multiplier for each thing it does; the base follows from energy_per_work_unit in ancientwarfare-core-server.toml. Changes count at once. |
 | `energy.consumption_multiplier` | `1.0` | Multiplies what all work sites pay. 2: everything takes twice the work. Not more than 3, because a site stores no more energy than that needs. Range: 0.01 ~ 3.0. |
 | `energy.max_efficiency` | `0.35` | The largest saving of all upgrades together, as a part of the cost. 0.35: the best tools and the best enchantment. Raise this too if you raise the values below. Range: 0.0 ~ 0.95. |

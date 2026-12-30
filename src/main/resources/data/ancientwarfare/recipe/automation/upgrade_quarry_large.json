@@ -1,0 +1,26 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:machinery",
+ "pattern": [
+  "PPP",
+  "FIF",
+  "FIF"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "F": {
+   "tag": "c:fences/wooden"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:worksite_upgrade",
+  "components": {
+   "ancientwarfareautomation:site_upgrade": "quarry_large"
+  }
+ }
+}

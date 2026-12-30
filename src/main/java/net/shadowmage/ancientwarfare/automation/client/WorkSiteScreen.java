@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.client;
 
+import java.util.Set;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -20,9 +21,11 @@ import java.util.List;
 public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 	private enum Page { STORAGE, AREA, SIDES, SETTINGS }
 
-	private static final int GRID = 8;
+	private static final int GRID = 128;
 	private static final int GRID_X = 24;
 	private static final int GRID_Y = 72;
+	/** With shift, eight at once. */
+	private static final Set<WorkSiteMenu.Request> REPEATED = Set.of(WorkSiteMenu.Request.MOVE, WorkSiteMenu.Request.LARGER, WorkSiteMenu.Request.SMALLER);
 	private Page page = Page.STORAGE;
 	private List<Store> sides = List.of();
 	private List<WorkSiteBlockEntity.Setting> settings = List.of();
@@ -32,6 +35,12 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 		imageWidth = 176;
 		imageHeight = 216;
 		inventoryLabelY = 122;
+	}
+
+	/** Size of a field on the screen: 8, or less so that the largest quarry fits. */
+	private int cell() {
+		BlockPos size = menu.site.max().subtract(menu.site.min());
+		return Math.clamp(GRID / (Math.max(size.getX(), size.getZ()) + 1), 2, 8);
 	}
 
 	private static Component text(String key, Object... args) {
@@ -48,7 +57,11 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 	}
 
 	private void button(Component label, int x, int y, int w, WorkSiteMenu.Request what, int number) {
-		addRenderableWidget(Button.builder(label, b -> ask(what, number)).bounds(leftPos + x, topPos + y, w, 14).build());
+		addRenderableWidget(Button.builder(label, b -> {
+			for (int i = hasShiftDown() && REPEATED.contains(what) ? 8 : 1; i > 0; i--) {
+				ask(what, number);
+			}
+		}).bounds(leftPos + x, topPos + y, w, 14).build());
 	}
 
 	@Override
@@ -121,8 +134,8 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 		if (page != Page.AREA || menu.site == null || menu.site.min() == null || !menu.site.hasFields()) {
 			return -1;
 		}
-		int x = (int) Math.floor((mouseX - leftPos - GRID_X) / GRID);
-		int z = (int) Math.floor((mouseY - topPos - GRID_Y) / GRID);
+		int x = (int) Math.floor((mouseX - leftPos - GRID_X) / cell());
+		int z = (int) Math.floor((mouseY - topPos - GRID_Y) / cell());
 		BlockPos size = menu.site.max().subtract(menu.site.min());
 		return x >= 0 && z >= 0 && x <= size.getX() && z <= size.getZ() ? z * WorkSiteBlockEntity.ROW + x : -1;
 	}
@@ -151,17 +164,19 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 			return;
 		}
 		int hovered = field(mouseX, mouseY);
+		int cell = cell();
+		int gap = cell > 3 ? 1 : 0;
 		for (int z = 0; z <= site.max().getZ() - site.min().getZ(); z++) {
 			for (int f = 0; f <= site.max().getX() - site.min().getX(); f++) {
-				int field = z * WorkSiteBlockEntity.ROW + f;
-				int fx = x + GRID_X + f * GRID;
-				int fy = y + GRID_Y + z * GRID;
-				graphics.fill(fx, fy, fx + GRID - 1, fy + GRID - 1, site.isOn(field) ? hovered == field ? 0xFF7FBF5F : 0xFF5F9F3F : hovered == field ? 0xFFA0A0A0 : 0xFF808080);
+				int field = site.hasFields() ? z * WorkSiteBlockEntity.ROW + f : 0;
+				int fx = x + GRID_X + f * cell;
+				int fy = y + GRID_Y + z * cell;
+				graphics.fill(fx, fy, fx + cell - gap, fy + cell - gap, site.isOn(field) ? hovered == field ? 0xFF7FBF5F : 0xFF5F9F3F : hovered == field ? 0xFFA0A0A0 : 0xFF808080);
 			}
 		}
-		int sx = x + GRID_X + (site.getBlockPos().getX() - site.min().getX()) * GRID;
-		int sy = y + GRID_Y + (site.getBlockPos().getZ() - site.min().getZ()) * GRID;
-		graphics.fill(sx, sy, sx + GRID - 1, sy + GRID - 1, 0xFF8B5A2B);
+		int sx = x + GRID_X + (site.getBlockPos().getX() - site.min().getX()) * cell;
+		int sy = y + GRID_Y + (site.getBlockPos().getZ() - site.min().getZ()) * cell;
+		graphics.fill(sx, sy, sx + cell - gap, sy + cell - gap, 0xFF8B5A2B);
 	}
 
 	@Override
@@ -171,6 +186,10 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 				graphics.drawString(font, text("storage"), 8, 22, TEXT, false);
 				Component energy = text("energy", menu.energy());
 				graphics.drawString(font, energy, imageWidth - 8 - font.width(energy), 22, TEXT, false);
+				Component status = menu.site == null ? null : menu.site.describe(menu.status());
+				if (status != null) {
+					graphics.drawString(font, status, 8, 90, TEXT, false);
+				}
 				if (menu.site == null || menu.site.uses(Store.PLANTS)) {
 					graphics.drawString(font, text("plants." + kind()), 8, 90, TEXT, false);
 				}

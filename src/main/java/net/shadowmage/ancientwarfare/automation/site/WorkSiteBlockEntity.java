@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.site;
 
+import java.util.HashSet;
+import net.shadowmage.ancientwarfare.automation.chunk.KeptChunks;
+import net.minecraft.world.level.ChunkPos;
 import java.util.Iterator;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -110,6 +113,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	private BlockPos min;
 	@Nullable
 	private BlockPos max;
+	private final KeptChunks kept = new KeptChunks();
 	private int wait = PAUSE;
 	private int activeCheck;
 
@@ -191,6 +195,29 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		return true;
 	}
 
+	/** A number that the window shows in words, sent as long as it is open. */
+	protected int status() {
+		return 0;
+	}
+
+	/** @return null if there is nothing to say */
+	@Nullable
+	public Component describe(int status) {
+		return null;
+	}
+
+	/** Chunks that stay loaded, by an upgrade. */
+	protected Set<ChunkPos> chunksToKeep() {
+		Set<ChunkPos> all = new HashSet<>();
+		if (upgrades.contains(SiteUpgrade.BASIC_CHUNK_LOADER)) {
+			all.add(new ChunkPos(worldPosition));
+			if (min != null) {
+				ChunkPos.rangeClosed(new ChunkPos(min), new ChunkPos(max)).forEach(all::add);
+			}
+		}
+		return all;
+	}
+
 	public List<Setting> settings() {
 		return List.of();
 	}
@@ -211,13 +238,19 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	protected abstract boolean isTool(ItemStack stack);
 
 	protected Set<SiteUpgrade> possibleUpgrades() {
-		return EnumSet.of(SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3);
+		return EnumSet.of(SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3, SiteUpgrade.BASIC_CHUNK_LOADER);
 	}
 
 	// ---- the work
 
 	void tick() {
-		if (!(level instanceof ServerLevel server) || stopped()) {
+		if (!(level instanceof ServerLevel server)) {
+			return;
+		}
+		if (level.getGameTime() % 20 == 0) {
+			kept.keep(server, worldPosition, chunksToKeep());
+		}
+		if (stopped()) {
 			return;
 		}
 		if (wait > 0) {
@@ -427,6 +460,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		setChanged();
 	}
 
+	public Set<ChunkPos> keptChunks() {
+		return kept.held();
+	}
+
 	// ---- whose it is
 
 	@Nullable
@@ -546,6 +583,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			}
 		}
 		upgrades.add(upgrade);
+		areaChanged();
 		tell();
 		return true;
 	}
@@ -603,6 +641,9 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 
 	/** Everything comes out once. */
 	void spill() {
+		if (level instanceof ServerLevel server) {
+			kept.letGo(server, worldPosition);
+		}
 		for (ItemStackHandler part : List.of(main, plants, tools)) {
 			for (int i = 0; i < part.getSlots(); i++) {
 				ItemStack stack = part.getStackInSlot(i);
@@ -651,6 +692,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.saveAdditional(tag, registries);
 		writeShown(tag);
+		kept.save(tag);
 		tag.putDouble("storedEnergy", energy);
 		tag.put("mainInventory", main.serializeNBT(registries));
 		tag.put("plantableInventory", plants.serializeNBT(registries));
@@ -668,7 +710,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			}
 		}
 		int[] a = tag.getIntArray("area");
-		boolean there = a.length == 6 && Arrays.stream(a).allMatch(i -> Math.abs(i) <= 128);
+		boolean there = a.length == 6 && Arrays.stream(a).allMatch(i -> Math.abs(i) <= 4096);
 		min = there ? worldPosition.offset(a[0], a[1], a[2]) : null;
 		max = there ? worldPosition.offset(a[3], a[4], a[5]) : null;
 		off.clear();
@@ -680,6 +722,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			}
 		}
 		readOwn(tag);
+		kept.load(tag);
 		energy = Math.max(0.0D, tag.getDouble("storedEnergy"));
 		main.deserializeNBT(registries, tag.getCompound("mainInventory"));
 		plants.deserializeNBT(registries, tag.getCompound("plantableInventory"));

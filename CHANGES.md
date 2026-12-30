@@ -41,7 +41,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Loot table yes. Range is fixed at 20 blocks here |
 | Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | Yes, up to 64 times per click |
 | Every vehicle upgrade and armor value is a setting; turret jerk fixed; ram damage setting | `b85da0ade`, `d7c4c487f`, `1bfdf8c3b` | No (vehicles) |
-| Quarry fires harvest events | `9149c0f58` | No (automation) |
+| Quarry fires harvest events | `9149c0f58` | Yes, as `BlockDropsEvent`, once for each block |
 | Many chest tables reworked or added | `58d2358bf`, `652d69bd1`, `a394262e7`, `38290a359`, `ca5ea8caf` | Yes, converted |
 | Building pack renamed from `MohawkyPack1.12.2V72` to `MohawkyPackTweaked1.12.2V75`. Demon buildings added, some empty ruins removed, coal in the Volcano Island replaced, water and Cursed Mobs creatures fixed | `467134fe3`, `4e42aafdb`, `d394ebc37`, `05a034b33` | Yes, all 1,471 convert |
 | Lava buildings; bad template files are reported instead of crashing | `5d46ee53a`, `362903c4b` | Bad files are reported. Lava placement waits for world generation |
@@ -134,11 +134,14 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
-**Work sites** (so far: crop farm, tree farm, fruit farm, animal farm, fish farm)
+**Work sites** (so far: crop farm, tree farm, fruit farm, animal farm, fish farm, quarry)
 - **Upgrades for tools now save what was meant.** A slip in 1.12.2 took 0.05 to 0.35 units off a cost of 50 instead of 5 to 35 percent. With the best two, energy now goes about 54 % further. `legacy_efficiency` brings the old way back, and each value is a setting. [How it is worked out](docs/wiki/Work-Sites.md#what-work-costs)
 - Cocoa beans are used up when the fruit farm plants them. In 1.12.2 they were not, and grew out of nothing.
 - Animal farm: animals with a name or a rider are not culled. One cow alone gives milk, which it never did in 1.12.2. Fortune I has an effect on what culled animals leave. Milk is taken only while there is room for it. What the animals eat is what the game says today, so chickens take every kind of seed. Which animals count is set by entity tags; mooshrooms are cows as before.
 - Animals of other mods count too, with their own males, females, rests and wool; tested with Livestock Overhaul.
+- Quarry: digs to one block above the bottom of the world, which lies 64 blocks deeper today. It waits at chunks that are not loaded instead of loading them, passes blocks that other mods protect instead of stopping there, and says in its window where it is or what it waits for. It crosses caves faster. What its tools can dig follows today's tags for stone, iron and diamond tools.
+- Chunk loaders and the upgrades made from them work as in 1.12.2. New: `chunk_loading` switches them all off. Clicking a chunk in the window of the deluxe one works for everybody who may use blocks there, as before.
+- With shift, areas move and grow by eight. The fish farm shows how much water it has.
 - Fish farm: treasure comes as often as in 1.12.2, though today's fishing table needs a hook for it. It has no sides for plants and tools, because it has none. Ink and fish are switched in its window.
 - The tree farm does not take stripped logs and planks for a tree that no file names; 1.12.2 took all wood that touched. Leaves that withered in the meantime cost no time. It plants on the ground only, not hanging.
 - New: cherry, mangrove, crimson and warped trees, sweet berries and glow berries.
@@ -193,7 +196,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, work sites, warehouses, mailboxes, torque, chunk loaders, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, warehouses, mailboxes, torque, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -205,6 +208,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after `2855799d5`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
 | 2026-12-30 | `c7509481f`, after alpha 9 | M3b-3: animal farm and fish farm, with animals of Livestock Overhaul and fish of Aquaculture. Work sites can have a page of settings |
 | 2026-12-30 | `dfa94e5ac`, after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |
 | 2026-12-30 | `b0d265200`, after alpha 9 | X-04: upgrades of work sites save the 5 to 35 % that were meant, with settings and the old way as an option. M3b-2: tree farm and fruit farm. First pages of the [wiki](docs/wiki/Home.md), with all settings |
