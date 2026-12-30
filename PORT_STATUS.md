@@ -4,12 +4,12 @@ Minecraft 1.20.1, Forge 47.4.28, Java 17, official mappings. Branch `port/1.20.1
 
 | | |
 |---|---|
-| Last verified | **M2e**, alpha 7, `7d43f710e`: building tools, by tests on Linux and Windows and tried by the owner. [Review](docs/audits/M2e_AUDIT.md). |
-| Active | **M3a**: people one can hire, and who may do what. Plan to be written first |
+| Last verified | **M3a**, alpha 8, `cbe23c21a`: hired people, town hall, teams and claims, by tests on Linux. [Review](docs/audits/M3a_AUDIT.md). M2e also on Windows and by the owner |
+| Active | **M3b**: work sites, and people who work at them. Plan to be written first |
 | Open defects | 4, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | Workers, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
-| Tests | 115 of 115 alone, with Better Combat, and beside 151 jars of the reference pack; 54 client checks. All at once: `tools/verify/verify-aw2.ps1`. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
-| Next step | M3a: read how 1.12.2 hires, commands and houses people, then the plan |
+| Does not exist yet | Work sites, automation, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Tests | 140 of 140 alone and with Better Combat, 139 of 139 beside 151 jars of the reference pack; 68 client checks. All at once: `tools/verify/verify-aw2.ps1`. [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) |
+| Next step | M3b: read how the work sites of 1.12.2 choose, harvest and replant, then the plan |
 
 ## Commands
 
@@ -18,7 +18,7 @@ gradlew build                          jar in build/libs
 gradlew runGameTestServer              automated tests; add -PwithBetterCombat to run them with that mod
 gradlew runClient -PwithJei            play with JEI
 gradlew runClient -PwithJei -Psmoke    unattended client check, screenshots in run/client/screenshots
-gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest. Never publish it
+gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest or /awtest only <part of a name>. Never publish it
 gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons only, with Better Combat
 python tools/weapon_attributes.py .    Better Combat entries of the weapons
 python tools/convert_core_data.py <1.12.2 checkout> .          research and core data

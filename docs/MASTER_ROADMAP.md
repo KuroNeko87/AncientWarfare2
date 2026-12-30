@@ -50,7 +50,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 24 done, 39 open. **Defects:** 30 fixed, 4 open. **Automated game tests:** 139.
+**Work items:** 24 done, 39 open. **Defects:** 30 fixed, 4 open. **Automated game tests:** 140.
 
 <!-- stats:end -->
 
@@ -67,16 +67,16 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2c | meet 44 factions that fight, also with Better Combat | verified, retrospective | `b5218c1f5` |
 | M2d | trade with faction traders; take a building, or steal unseen, to get at its treasure | verified by tests, trade played by the owner in alpha 5 | `73f980034`. [Audit](audits/M2d_AUDIT.md) |
 | M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
+| M3a | hire people and decide who may do what | verified by tests on Linux | `cbe23c21a`. [Audit](audits/M3a_AUDIT.md) |
 
-## Active: M3a, people
+## Active: M3b, work
 
-**A player can** hire people and decide who may do what. The plan is written first, from how 1.12.2 does it.
+**A player can** live from the work of others. The plan is written first, from how 1.12.2 does it.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M3a | hire people and decide who may do what | M2c, FTB mods for tests | FTB Teams and Chunks present and absent; owner offline; ally removed; action across a border refused; two players; providers can be switched and explain themselves |
 | M3b | live from the work of others | M3a | Harvest and replant; seasons respected; freshness and salted items survive the way from field to chest |
 | M4 | store, craft and drive machines | M3a | Sided storage; Forge Energy and Create; simultaneous transfers; unload and restart; nothing doubled, no energy from nothing |
 | M5 | talk, sneak, make enemies of enemies | M2d, M3a | Dialogue, standing, stealth, theft with witnesses, bards, spells; friendly fire; the fork's defaults |
@@ -93,14 +93,13 @@ These were built before this roadmap existed. Their records were written afterwa
 
 - No blocker today.
 - The full pack and two real clients cannot run in the development environment (memory, screens). R1 needs the owner's PC for part of it.
-- FTB Teams and FTB Chunks run on the test server already; Open Parties and Claims has not been tried.
 
 ## Technical debt
 
 | Debt | Why it is there | Owner |
 |---|---|---|
 | Construction sites in survival cannot be undone | Their materials come from the player; taking down by hand gives them back | R0 |
-| Integrations are switched in four different ways (spells, Lootr, FTB by events, Better Combat) | Each came with its feature | M3a, W-021 |
 | Better Combat and playerAnimator are used through internal classes | No API for mobs exists; failures switch the animations off | R0 |
+| FTB Teams and FTB Chunks are called by name | Their Maven is not used for the build. A new version could rename something; the test says so, and until then nothing is touched | R1 |
 | Tests on the server with pack mods are started by hand | Needs the pack's jars, which are not in the repository | R1 |
 | All templates were placed by script in a flat world without other mods | Real terrain and stand-ins from the pack are not covered | M6a, R1 |

@@ -16,14 +16,15 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 
 | ID | What | Environment | Command | Last result | Build |
 |---|---|---|---|---|---|
-| T-01 | All game tests | Dev server, no other mods | `gradlew runGameTestServer` | 115 of 115 passed | `7d43f710e`, alpha 7 |
-| T-02 | The same with Better Combat 1.9.0, playerAnimator 1.0.2-rc1, Cloth Config 11.1.136 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | 115 of 115 passed | `7d43f710e`, alpha 7 |
-| T-03 | The same tests beside 151 jars of the reference pack | Jar, dedicated server 47.4.28, 5 GB, flat world | `/awtest` from the test mod | 115 of 115 passed | `7d43f710e`, alpha 7 |
-| T-04 | Client check: benches, tools, building tools, furniture, people, examples, construction, gates, trade, digging, settings, weapons | Dev client, JEI, software rendering | `gradlew runClient -PwithJei -Psmoke` | 54 checks passed, 54 pictures | `7d43f710e` |
+| T-01 | All game tests | Dev server, no other mods | `gradlew runGameTestServer` | 140 of 140 passed | `bfb05dea2`, alpha 8 |
+| T-02 | The same with Better Combat 1.9.0, playerAnimator 1.0.2-rc1, Cloth Config 11.1.136 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | 140 of 140 passed | `bfb05dea2`, alpha 8 |
+| T-03 | The same tests beside 151 jars of the reference pack | Jar, dedicated server 47.4.28, 5 GB, flat world | `/awtest` from the test mod | 139 of 139 passed, with the pack's FTB Teams and FTB Chunks | `cbe23c21a`, alpha 8 |
+| T-04 | Client check: benches, tools, building tools, furniture, people, examples, construction, gates, trade, digging, settings, hired people and town hall, weapons | Dev client, JEI, software rendering | `gradlew runClient -PwithJei -Psmoke` | 68 checks passed, 67 pictures | `bfb05dea2` |
 | T-05 | Weapons, stances and a duel with sword and shield | Dev client, Better Combat | `gradlew runClient -Psmoke=combat -PwithBetterCombat` | Block and strike in turn: 13 of 13 blows stopped (alpha 2: 5 of 29). Repeated with alpha 5: 13 of 13 | `60ab2ca` |
 | T-06 | Every old template converts | Jar, clean dedicated server | `/aw structure convert <folder> true` | 1,471 of 1,471 | `98bd0ee9e` |
 | T-07 | Every change is recorded; every open point has a milestone | Any | `python tools/check_change_record.py`, `python tools/roadmap_stats.py --check` | Passed | see handoff |
-| T-08 | T-01, T-02, the jar alone on a clean Forge server, all tests with the jar on that server, T-04 and T-05, in one go | Windows on the owner's computer; tried on Linux with PowerShell 7.4 | `powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula` | Windows: all 8 passed, alpha 7 (`89dfaf618`). Linux: all 8 passed, alpha 7 (`7d43f710e`) | see left |
+| T-08 | T-01, T-02, T-09 with the second mod, the jar alone on a clean Forge server, all tests with the jar on that server, T-04 and T-05, in one go | Windows on the owner's computer; tried on Linux with PowerShell 7.4 | `powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula` | Linux: all 9 passed, alpha 8 (`bfb05dea2`). Windows: all 8 passed, alpha 7 (`89dfaf618`); alpha 8 not yet. Linux: all 8 passed, alpha 7 (`7d43f710e`) | see left |
+| T-09 | Teams, allies, claims and an offline owner with the real mods: FTB Teams 2001.3.2, FTB Chunks 2001.3.8, Open Parties and Claims 0.34.1, all on one server | Jar, dedicated server | `/awtest only claims` | 2 of 2 passed; FTB again within T-03, Open Parties and Claims again within T-08 | alpha 8 |
 
 ## By script on a server, now and then
 
