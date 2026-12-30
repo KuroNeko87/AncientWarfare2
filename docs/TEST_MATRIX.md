@@ -6,9 +6,9 @@ What was run, on what, with which result. *Dev* means the build tool's own run, 
 
 | Question | Result | Date, build |
 |---|---|---|
-| Converted: all 1,471 read on a clean Forge 47.4.28 server, 0 failed | 1,471 of 1,471 | 2026-12-29, `98bd0ee9e` |
+| Converted: all 1,471 read on a clean server, 0 failed. NeoForge 21.1.269, and Forge 47.4.28 before | 1,471 of 1,471 | 2026-12-30, alpha 9 |
 | Functionally complete, judged from the list in [structure-inventory.md](structure-inventory.md) | 1,320 of 1,471 | 2026-12-29, `3497d72f4` |
-| Placed in a flat world by script, compared with the file and taken back. Every one: [template-run.csv](template-run.csv) | 1,471 of 1,471 | 2026-12-29, `98bd0ee9e` |
+| Placed in a flat world by script, compared with the file and taken back. Every one: [template-run.csv](template-run.csv) | 1,471 of 1,471 | 2026-12-30, alpha 9 |
 | Looked at by hand | about 20 of 1,471 | 2026-12-29, `15bc64e2e` (rec.) |
 | Played (entered, fought in, looted, taken) by a person | 0 of 1,471 | the example buildings are not old templates |
 
@@ -18,15 +18,15 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 
 | ID | What | Environment | Command | Last result | Build |
 |---|---|---|---|---|---|
-| T-30 | All game tests | Dev server, no other mods | `gradlew runGameTestServer` | @T30 | @B |
-| T-31 | The same with Better Combat 2.4.0, playerAnimator 2.0.4, Cloth Config 15.0.166 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | @T31 | @B |
-| T-32 | Parties and claims of Open Parties and Claims 0.34.1, with an offline owner | Jar, dedicated server | `/awtest only claims` | @T32 | @B |
-| T-33 | All game tests with FTB Teams 2101.1.12, FTB Chunks 2101.1.25, Iron's Spells 3.16.5 and what they need | Jar, dedicated server | `/awtest` | @T33 | @B |
-| T-34 | Client check: the tour of T-04 with JEI; hired people and town hall; weapons and a duel with Better Combat | Dev client, software rendering | `gradlew runClient -PwithJei -Psmoke`, `-Psmoke=people`, `-Psmoke=combat -PwithBetterCombat` | @T34 | @B |
-| T-35 | Every old template converts | Jar, dedicated server | `/aw structure convert <folder> true` | @T35 | @B |
-| T-36 | Every old template placed, compared with its file, taken back. No other mods, flat world | Jar, dedicated server | `/awtest templates awlegacy 0` | @T36 | @B |
-| T-37 | Generated data is the same as in the repository | Any | `python tools/regenerate.py <1.12.2 checkout> .` | @T37 | @B |
-| T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | @T38 | @B |
+| T-30 | All game tests | Dev server, no other mods | `gradlew runGameTestServer` | 141 of 141 passed; six runs in a row with 140 before that | `ed2dcfb`, alpha 9 |
+| T-31 | The same with Better Combat 2.4.0, playerAnimator 2.0.4, Cloth Config 15.0.166 | Dev server | `gradlew runGameTestServer -PwithBetterCombat` | 141 of 141 passed | `ed2dcfb`, alpha 9 |
+| T-32 | Parties and claims of Open Parties and Claims 0.34.1, with an offline owner | Jar, dedicated server | `/awtest only claims` | 2 of 2 passed | `ed2dcfb`, alpha 9 |
+| T-33 | All game tests with FTB Teams 2101.1.12, FTB Chunks 2101.1.25, Iron's Spells 3.16.5 and what they need | Jar, dedicated server | `/awtest` | 141 of 141 passed | `ed2dcfb`, alpha 9 |
+| T-34 | Client check: the tour of T-04 with JEI; hired people and town hall; weapons and a duel with Better Combat | Dev client, software rendering | `gradlew runClient -PwithJei -Psmoke`, `-Psmoke=people`, `-Psmoke=combat -PwithBetterCombat` | 68, 14 and the weapon checks passed. Block and strike in turn: 13 of 13 blows stopped | `ed2dcfb`, alpha 9 |
+| T-35 | Every old template converts | Jar, dedicated server | `/aw structure convert <folder> true` | 1,471 of 1,471, 0 failed | `ed2dcfb`, alpha 9 |
+| T-36 | Every old template placed, compared with its file, taken back. No other mods, flat world | Jar, dedicated server | `/awtest templates awlegacy 0` | 1,471 of 1,471, none failed; all but 10 taken back without a trace. Apart from the 156 islands: 1,289 complete, 26 lack less than 1 % (alpha 7: 1,283 and 32). On 137 islands sand still hung in the air when it was compared, because the server had no player and no forced chunk; 19 repeated with one were as in alpha 7. [template-run.csv](template-run.csv) | `ed2dcfb`, alpha 9 |
+| T-37 | Generated data is the same as in the repository | Any | `python tools/regenerate.py <1.12.2 checkout> .` | 1,147 files, none differs | `ed2dcfb`, alpha 9 |
+| T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | Linux: all 10 passed, 14 minutes. **Windows: not yet** | `ed2dcfb`, alpha 9 |
 
 ## Automated, 1.20.1
 
