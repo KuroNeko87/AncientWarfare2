@@ -134,9 +134,12 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
-**Work sites** (so far: crop farm, tree farm, fruit farm)
+**Work sites** (so far: crop farm, tree farm, fruit farm, animal farm, fish farm)
 - **Upgrades for tools now save what was meant.** A slip in 1.12.2 took 0.05 to 0.35 units off a cost of 50 instead of 5 to 35 percent. With the best two, energy now goes about 54 % further. `legacy_efficiency` brings the old way back, and each value is a setting. [How it is worked out](docs/wiki/Work-Sites.md#what-work-costs)
 - Cocoa beans are used up when the fruit farm plants them. In 1.12.2 they were not, and grew out of nothing.
+- Animal farm: animals with a name or a rider are not culled. One cow alone gives milk, which it never did in 1.12.2. Fortune I has an effect on what culled animals leave. Milk is taken only while there is room for it. What the animals eat is what the game says today, so chickens take every kind of seed. Which animals count is set by entity tags; mooshrooms are cows as before.
+- Animals of other mods count too, with their own males, females, rests and wool; tested with Livestock Overhaul.
+- Fish farm: treasure comes as often as in 1.12.2, though today's fishing table needs a hook for it. It has no sides for plants and tools, because it has none. Ink and fish are switched in its window.
 - The tree farm does not take stripped logs and planks for a tree that no file names; 1.12.2 took all wood that touched. Leaves that withered in the meantime cost no time. It plants on the ground only, not hanging.
 - New: cherry, mangrove, crimson and warped trees, sweet berries and glow berries.
 - Energy, basic costs, stores and the first area are those of 1.12.2. Moving and resizing the area is decided by the server.
@@ -202,6 +205,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after `985c8d053`, after alpha 9 | M3b-3: animal farm and fish farm, with animals of Livestock Overhaul and fish of Aquaculture. Work sites can have a page of settings |
 | 2026-12-30 | `dfa94e5ac`, after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |
 | 2026-12-30 | `b0d265200`, after alpha 9 | X-04: upgrades of work sites save the 5 to 35 % that were meant, with settings and the old way as an option. M3b-2: tree farm and fruit farm. First pages of the [wiki](docs/wiki/Home.md), with all settings |
 | 2026-12-30 | `8fcfbc70c`, after alpha 9 | M3b-1, first part: crop farm with area, storage, sides and upgrades for size, tools and enchanted tools; workers and researchers at work; work orders with night shift; nine machine parts; `aw_farming` datapack files. New mod id in the jar: `ancientwarfareautomation`, as in 1.12.2 |

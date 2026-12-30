@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.automation;
 
+import net.shadowmage.ancientwarfare.automation.farm.FishFarmBlockEntity;
+import net.shadowmage.ancientwarfare.automation.farm.AnimalFarmBlockEntity;
+import net.neoforged.bus.api.EventPriority;
 import java.util.List;
 import net.shadowmage.ancientwarfare.automation.farm.FruitFarmBlockEntity;
 import net.shadowmage.ancientwarfare.automation.farm.TreeFarmBlockEntity;
@@ -62,6 +65,9 @@ public class AncientWarfareAutomation {
 	/** What tree farms may plant besides saplings and mushrooms. */
 	public static final TagKey<Item> SAPLINGS = TagKey.create(Registries.ITEM, id("saplings"));
 
+	/** What animal farms may feed besides what the game's own cows, sheep, chickens and pigs eat. */
+	public static final TagKey<Item> ANIMAL_FOOD = TagKey.create(Registries.ITEM, id("animal_food"));
+
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<SiteUpgrade>> SITE_UPGRADE = COMPONENTS.registerComponentType("site_upgrade",
 			b -> b.persistent(StringRepresentable.fromEnum(SiteUpgrade::values)).networkSynchronized(ByteBufCodecs.idMapper(i -> SiteUpgrade.values()[i], SiteUpgrade::ordinal)));
 
@@ -76,15 +82,22 @@ public class AncientWarfareAutomation {
 	@SuppressWarnings("DataFlowIssue")
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitFarmBlockEntity>> FRUIT_FARM_ENTITY = BLOCK_ENTITIES.register("fruit_farm", () -> BlockEntityType.Builder.of(FruitFarmBlockEntity::new, FRUIT_FARM.get()).build(null));
 
+	public static final DeferredHolder<Block, Block> ANIMAL_FARM = BLOCKS.register("animal_farm", () -> new WorkSiteBlock(AncientWarfareAutomation::animalFarm, wooden()));
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AnimalFarmBlockEntity>> ANIMAL_FARM_ENTITY = BLOCK_ENTITIES.register("animal_farm", () -> BlockEntityType.Builder.of(AnimalFarmBlockEntity::new, ANIMAL_FARM.get()).build(null));
+	public static final DeferredHolder<Block, Block> FISH_FARM = BLOCKS.register("fish_farm", () -> new WorkSiteBlock(AncientWarfareAutomation::fishFarm, wooden()));
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishFarmBlockEntity>> FISH_FARM_ENTITY = BLOCK_ENTITIES.register("fish_farm", () -> BlockEntityType.Builder.of(FishFarmBlockEntity::new, FISH_FARM.get()).build(null));
+
 	public static final DeferredHolder<Item, Item> UPGRADE = ITEMS.register("worksite_upgrade", () -> new SiteUpgradeItem(new Item.Properties()));
 	public static final DeferredHolder<MenuType<?>, MenuType<WorkSiteMenu>> SITE_MENU = MENUS.register("work_site", () -> IMenuTypeExtension.create(WorkSiteMenu::new));
 
 	static {
-		for (DeferredHolder<Block, Block> site : List.of(CROP_FARM, TREE_FARM, FRUIT_FARM)) {
+		for (DeferredHolder<Block, Block> site : List.of(CROP_FARM, TREE_FARM, FRUIT_FARM, ANIMAL_FARM, FISH_FARM)) {
 			ITEMS.register(site.getId().getPath(), () -> new BlockItem(site.get(), new Item.Properties()));
 		}
 		TABS.register("automation", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.ancientwarfareautomation")).icon(() -> new ItemStack(CROP_FARM.get())).displayItems((parameters, output) -> {
-			List.of(CROP_FARM, TREE_FARM, FRUIT_FARM).forEach(site -> output.accept(site.get()));
+			List.of(CROP_FARM, TREE_FARM, FRUIT_FARM, ANIMAL_FARM, FISH_FARM).forEach(site -> output.accept(site.get()));
 			for (SiteUpgrade u : new SiteUpgrade[] {SiteUpgrade.SIZE_MEDIUM, SiteUpgrade.SIZE_LARGE, SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3}) {
 				output.accept(SiteUpgradeItem.of(u));
 			}
@@ -97,6 +110,14 @@ public class AncientWarfareAutomation {
 
 	private static BlockEntityType<FruitFarmBlockEntity> fruitFarm() {
 		return FRUIT_FARM_ENTITY.get();
+	}
+
+	private static BlockEntityType<AnimalFarmBlockEntity> animalFarm() {
+		return ANIMAL_FARM_ENTITY.get();
+	}
+
+	private static BlockEntityType<FishFarmBlockEntity> fishFarm() {
+		return FISH_FARM_ENTITY.get();
 	}
 
 	private static BlockEntityType<CropFarmBlockEntity> cropFarm() {
@@ -115,8 +136,9 @@ public class AncientWarfareAutomation {
 		MENUS.register(bus);
 		TABS.register(bus);
 		bus.addListener(AWAutomationNetwork::register);
-		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY).forEach(type -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side))));
+		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY).forEach(type -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side))));
 		NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(new Farming(event.getConditionContext())));
+		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnimalFarmBlockEntity::drops);
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Farming.clear());
 		container.registerConfig(ModConfig.Type.SERVER, AWAutomationConfig.SERVER, "ancientwarfare-automation-server.toml");
 		container.registerConfig(ModConfig.Type.CLIENT, AWAutomationConfig.CLIENT, "ancientwarfare-automation-client.toml");

@@ -35,5 +35,14 @@
  "gui.ancientwarfareautomation.store.none": "Closed",
  "gui.ancientwarfareautomation.store.main": "Harvest",
  "gui.ancientwarfareautomation.store.plants": "Plants",
- "gui.ancientwarfareautomation.store.tools": "Tools"
+ "gui.ancientwarfareautomation.store.tools": "Tools",
+ "gui.ancientwarfareautomation.page.settings": "Settings",
+ "gui.ancientwarfareautomation.plants.animal_farm": "Food",
+ "gui.ancientwarfareautomation.tools.animal_farm": "Tools",
+ "gui.ancientwarfareautomation.setting.cows": "Cows to keep",
+ "gui.ancientwarfareautomation.setting.sheep": "Sheep to keep",
+ "gui.ancientwarfareautomation.setting.chickens": "Chickens to keep",
+ "gui.ancientwarfareautomation.setting.pigs": "Pigs to keep",
+ "gui.ancientwarfareautomation.setting.fish": "Catch fish",
+ "gui.ancientwarfareautomation.setting.ink": "Collect ink"
 }

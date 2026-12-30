@@ -11,6 +11,8 @@
  "block.ancientwarfareautomation.crop_farm": "Crop Farm",
  "block.ancientwarfareautomation.tree_farm": "Tree Farm",
  "block.ancientwarfareautomation.fruit_farm": "Fruit Farm",
+ "block.ancientwarfareautomation.animal_farm": "Animal Farm",
+ "block.ancientwarfareautomation.fish_farm": "Fish Farm",
  "item.ancientwarfareautomation.worksite_upgrade.size_medium": "Medium Bounds Upgrade",
  "item.ancientwarfareautomation.worksite_upgrade.size_large": "Large Bounds Upgrade",
  "item.ancientwarfareautomation.worksite_upgrade.quarry_medium": "Medium Quarry Upgrade",
@@ -58,5 +60,14 @@
  "gui.ancientwarfareautomation.store.none": "Closed",
  "gui.ancientwarfareautomation.store.main": "Harvest",
  "gui.ancientwarfareautomation.store.plants": "Plants",
- "gui.ancientwarfareautomation.store.tools": "Tools"
+ "gui.ancientwarfareautomation.store.tools": "Tools",
+ "gui.ancientwarfareautomation.page.settings": "Settings",
+ "gui.ancientwarfareautomation.plants.animal_farm": "Food",
+ "gui.ancientwarfareautomation.tools.animal_farm": "Tools",
+ "gui.ancientwarfareautomation.setting.cows": "Cows to keep",
+ "gui.ancientwarfareautomation.setting.sheep": "Sheep to keep",
+ "gui.ancientwarfareautomation.setting.chickens": "Chickens to keep",
+ "gui.ancientwarfareautomation.setting.pigs": "Pigs to keep",
+ "gui.ancientwarfareautomation.setting.fish": "Catch fish",
+ "gui.ancientwarfareautomation.setting.ink": "Collect ink"
 }

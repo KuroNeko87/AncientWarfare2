@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:pig",
+  {
+   "id": "#c:pig",
+   "required": false
+  }
+ ]
+}

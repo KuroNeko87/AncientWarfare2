@@ -27,6 +27,8 @@ Each action costs a share of 50 units, which is what one worker without experien
 | Tree farm: a log | 25 |
 | Tree farm: plant, fertilize | 50 |
 | Fruit farm: pick, plant, fertilize | 50 |
+| Animal farm: shear, milk, breed, cull | 50 |
+| Fish farm: a catch | 50 |
 
 Tool upgrades and enchanted tools lower this. Their savings are added:
 

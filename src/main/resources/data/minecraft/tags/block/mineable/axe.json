@@ -2,7 +2,9 @@
  "values": [
   "ancientwarfare:engineering_station",
   "ancientwarfare:research_station",
+  "ancientwarfareautomation:animal_farm",
   "ancientwarfareautomation:crop_farm",
+  "ancientwarfareautomation:fish_farm",
   "ancientwarfareautomation:fruit_farm",
   "ancientwarfareautomation:tree_farm",
   "ancientwarfarestructure:advanced_loot_chest",

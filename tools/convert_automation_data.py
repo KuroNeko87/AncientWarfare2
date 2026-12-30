@@ -38,7 +38,7 @@ def part(o):
     if o.get("type") == "ancientwarfare:item_nbt_relaxed":
         if n != "minecraft:enchanted_book" or ",id:35s" not in o["nbt"]: raise SystemExit(f"unknown {o}")
         return {"type": "neoforge:components", "items": n, "components": {"minecraft:stored_enchantments": {"levels": {"minecraft:fortune": int(o["nbt"].split("lvl:")[1][0])}}}}
-    if n.startswith("minecraft:") and n.split("_")[-1].split(":")[-1] in ("pickaxe", "axe", "shovel", "hoe", "apple"): return {"item": n}
+    if n.startswith("minecraft:") and n.split("_")[-1].split(":")[-1] in ("pickaxe", "axe", "shovel", "hoe", "apple", "sword", "rod"): return {"item": n}
     raise SystemExit(f"unmapped item {n}")
 def recipe(file, name, result, gated=True):
     r = read(old / f"{'research_recipes' if gated else 'recipes'}/{file}.json")
@@ -48,7 +48,7 @@ for n in PARTS: recipe(f"automation/{n}", f"automation/{n}", {"item": f"ancientw
 recipe("npc/work_order", "npc/work_order", {"item": "ancientwarfarenpc:work_order"})
 
 # ---- work sites
-SITES = ["crop_farm", "tree_farm", "fruit_farm"]
+SITES = ["crop_farm", "tree_farm", "fruit_farm", "animal_farm", "fish_farm"]
 TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
 for site in SITES:
     t = {k: f"{NS}:block/{v.split('/')[-1]}" for k, v in read(old / f"blockstates/automation/{site}.json")["defaults"]["textures"].items()}
@@ -112,6 +112,15 @@ farming(["minecraft:cave_vines", "minecraft:cave_vines_plant"], "fruit/glow_berr
 write(data / "tags/blocks/not_felled.json", {"values": [{"id": f"#dynamictrees:{t}", "required": False} for t in ("branches", "stripped_branches")]})
 write(data / "tags/items/saplings.json", {"values": [s["sapling"]["name"] for s in read(old / "registry/tree_farm/saplings.json")["saplings"]]})
 write(data / "tags/blocks/gourds.json", {"values": []}); write(data / "tags/items/plants.json", {"values": []})
+
+# ---- animals: what counts as which, so that those of other mods are kept like the game's own. `c:` tags are filled by those mods
+OVERHAUL = "dragnlivestock"  # Livestock Overhaul: replaces the game's animals; its mooshrooms are in no common tag
+KINDS = {"cows": ("cow", ["cow", "mooshroom"], ["o_mooshroom", "moobloom"]), "sheep": ("sheep", ["sheep"], []), "chickens": ("chicken", ["chicken"], []), "pigs": ("pig", ["pig"], [])}
+for kind, (common, ours, theirs) in KINDS.items():
+    write(data / f"tags/entity_types/livestock/{kind}.json", {"values": [f"minecraft:{a}" for a in ours] + [{"id": f"#c:{common}", "required": False}] + [{"id": f"{OVERHAUL}:{a}", "required": False} for a in theirs]})
+write(data / "tags/items/animal_food.json", {"values": [{"id": f"#{OVERHAUL}:o_{k}_eats", "required": False} for k in ("cow", "sheep", "chicken", "pig")]})
+EGGS = ["", "ameraucana_", "cream_legbar_", "marans_", "olive_egger_", "sussex_silkie_", "ayam_cemani_", "orpington_", "polish_", "wyandotte_", "brahma_"]
+write(data / "tags/items/animal_goods.json", {"values": [{"id": f"{OVERHAUL}:{e}egg", "required": False} for e in EGGS]})  # not the fertilized ones, which hatch
 
 # ---- the work order
 npc = res / "assets/ancientwarfarenpc"

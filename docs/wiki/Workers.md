@@ -4,7 +4,7 @@ A worker brings energy to a [work site](Work-Sites.md), and the site does the wo
 
 | In the hand | Trade | Works at |
 |---|---|---|
-| Hoe | Farmer | Crop farm, fruit farm |
+| Hoe | Farmer | Crop farm, fruit farm, animal farm, fish farm |
 | Axe | Lumberjack | Tree farm |
 | Quill | Researcher | Research station with a research book in it |
 | Pickaxe | Miner | Quarry (not there yet) |

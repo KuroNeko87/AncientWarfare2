@@ -6,7 +6,7 @@ For players, server owners and authors of datapacks. The wiki grows with the mil
 |---|---|
 | [Workers](Workers.md) | Hiring somebody, tools, food, sleep, work orders |
 | [Work sites](Work-Sites.md) | What all sites have in common: energy, area, storage, sides, upgrades |
-| [Crop farm](Crop-Farm.md) · [Tree farm](Tree-Farm.md) · [Fruit farm](Fruit-Farm.md) | The three sites there are so far |
+| [Crop farm](Crop-Farm.md) · [Tree farm](Tree-Farm.md) · [Fruit farm](Fruit-Farm.md) · [Animal farm](Animal-Farm.md) · [Fish farm](Fish-Farm.md) | The five sites there are so far |
 
 | For server owners | |
 |---|---|
@@ -16,6 +16,7 @@ For players, server owners and authors of datapacks. The wiki grows with the mil
 | For authors of datapacks and mods | |
 |---|---|
 | [Farming files](../datapack-reference.md#datanamespaceaw_farmingnamejson) | Crops, soil, trees and fruit of other mods |
+| [Animals of other mods](Animal-Farm.md#animals-of-other-mods) | Entity and item tags of the animal farm |
 | [Datapack reference](../datapack-reference.md) | All other formats |
 | [Hired people](../hired-people.md) | Who an NPC is, for other mods |
 

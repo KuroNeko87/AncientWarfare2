@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#dragnlivestock:o_cow_eats",
+   "required": false
+  },
+  {
+   "id": "#dragnlivestock:o_sheep_eats",
+   "required": false
+  },
+  {
+   "id": "#dragnlivestock:o_chicken_eats",
+   "required": false
+  },
+  {
+   "id": "#dragnlivestock:o_pig_eats",
+   "required": false
+  }
+ ]
+}

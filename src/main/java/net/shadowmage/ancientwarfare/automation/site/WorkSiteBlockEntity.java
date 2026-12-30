@@ -95,6 +95,9 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			return isTool(stack);
 		}
 	};
+	/** Something the owner can set about a kind of site: a number, or yes and no as 1 and 0. */
+	public record Setting(String key, int value, boolean counted) {}
+
 	private final Map<Store.Side, Store> sides = new EnumMap<>(Store.Side.class);
 	private final Set<SiteUpgrade> upgrades = EnumSet.noneOf(SiteUpgrade.class);
 	private final Queue<BlockPos> toLookAt = new ArrayDeque<>();
@@ -132,8 +135,8 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		super(type, pos, state);
 		Arrays.stream(Store.Side.values()).forEach(s -> sides.put(s, Store.NONE));
 		sides.put(Store.Side.BOTTOM, Store.MAIN);
-		sides.put(Store.Side.FRONT, Store.PLANTS);
-		sides.put(Store.Side.TOP, Store.TOOLS);
+		sides.put(Store.Side.FRONT, uses(Store.PLANTS) ? Store.PLANTS : Store.NONE);
+		sides.put(Store.Side.TOP, uses(Store.TOOLS) ? Store.TOOLS : Store.NONE);
 	}
 
 	// ---- what a kind of site decides
@@ -143,7 +146,62 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	protected abstract Job next();
 
 	/** Looks at one field of the area and notes what there is to do. */
-	protected abstract void look(ServerLevel level, BlockPos field);
+	protected void look(ServerLevel level, BlockPos field) {}
+
+	/** Finds out what there is to do, each tick a little: by default one field after the other. */
+	protected void watch(ServerLevel level) {
+		if (toLookAt.isEmpty()) {
+			for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+				if (isField(p)) {
+					toLookAt.add(p.immutable());
+				}
+			}
+		}
+		BlockPos field = toLookAt.poll();
+		if (field != null && level.isLoaded(field)) {
+			look(level, field);
+		}
+	}
+
+	/** Whether single fields can be left out. */
+	public boolean hasFields() {
+		return true;
+	}
+
+	/** Lowest and highest layer of the area, seen from the site. */
+	protected int lowest() {
+		return 0;
+	}
+
+	protected int highest() {
+		return 0;
+	}
+
+	/** Whether this kind of site has that part of the storage. The answer never changes; it is asked before the site is complete. */
+	public boolean uses(Store store) {
+		return true;
+	}
+
+	/** How often things that lie in the area are picked up, in ticks; 0 for never. */
+	protected int gatherEvery() {
+		return 20;
+	}
+
+	protected boolean gathers(ItemStack stack) {
+		return true;
+	}
+
+	public List<Setting> settings() {
+		return List.of();
+	}
+
+	/** One more or less, or yes and no. */
+	protected void set(int setting, boolean up) {}
+
+	/** What this kind of site saves besides, known to the client too. */
+	protected void writeOwn(CompoundTag tag) {}
+
+	protected void readOwn(CompoundTag tag) {}
 
 	/** The area or its fields have changed: forget what is no longer in it. */
 	protected abstract void areaChanged();
@@ -186,18 +244,8 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		if (min == null || owner == null) {
 			return;
 		}
-		if (toLookAt.isEmpty()) {
-			for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-				if (isField(p)) {
-					toLookAt.add(p.immutable());
-				}
-			}
-		}
-		BlockPos field = toLookAt.poll();
-		if (field != null && level.isLoaded(field)) {
-			look(server, field);
-		}
-		if (level.getGameTime() % 20 == 0) {
+		watch(server);
+		if (gatherEvery() > 0 && level.getGameTime() % gatherEvery() == 0) {
 			gather(server);
 		}
 	}
@@ -209,7 +257,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	/** What lies in the area goes into the storage as far as there is room. */
 	private void gather(ServerLevel level) {
 		for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, AABB.encapsulatingFullBlocks(min, max), ItemEntity::isAlive)) {
-			if (may(item.blockPosition())) {
+			if (gathers(item.getItem()) && may(item.blockPosition())) {
 				ItemStack left = put(item.getItem().copy(), plants, main);
 				if (left.isEmpty()) {
 					item.discard();
@@ -288,6 +336,11 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 
 	protected static boolean isFree(BlockState state) {
 		return state.canBeReplaced() && state.getFluidState().isEmpty();
+	}
+
+	/** A place for things of which it is not known before how many there will be. */
+	protected final boolean hasRoom() {
+		return java.util.stream.IntStream.range(0, main.getSlots()).anyMatch(i -> main.getStackInSlot(i).isEmpty());
 	}
 
 	/** Plants one of them. */
@@ -415,8 +468,8 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	}
 
 	private void setArea(BlockPos a, BlockPos b) {
-		min = BlockPos.min(a, b);
-		max = BlockPos.max(a, b);
+		min = BlockPos.min(a, b).atY(worldPosition.getY() + lowest());
+		max = BlockPos.max(a, b).atY(worldPosition.getY() + highest());
 		toLookAt.clear();
 		areaChanged();
 		tell();
@@ -462,7 +515,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	}
 
 	public void turnField(int field) {
-		if (field >= 0 && field < ROW * ROW) {
+		if (hasFields() && field >= 0 && field < ROW * ROW) {
 			off.flip(field);
 			toLookAt.clear();
 			areaChanged();
@@ -504,7 +557,11 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	}
 
 	public void nextStore(Store.Side side) {
-		sides.put(side, Store.values()[(sides.get(side).ordinal() + 1) % Store.values().length]);
+		Store next = sides.get(side);
+		do {
+			next = Store.values()[(next.ordinal() + 1) % Store.values().length];
+		} while (next != Store.NONE && !uses(next));
+		sides.put(side, next);
 		if (level != null) {
 			level.invalidateCapabilities(worldPosition);
 		}
@@ -528,6 +585,13 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		super.setBlockState(state);
 		if (turned && level != null) {
 			level.invalidateCapabilities(worldPosition);
+		}
+	}
+
+	public final void adjust(int setting, boolean up) {
+		if (setting >= 0 && setting < settings().size()) {
+			set(setting, up);
+			tell();
 		}
 	}
 
@@ -580,6 +644,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		}
 		tag.putLongArray("fieldsOff", off.toLongArray());
 		tag.putIntArray("sides", sides.values().stream().mapToInt(Enum::ordinal).toArray());
+		writeOwn(tag);
 	}
 
 	@Override
@@ -614,6 +679,7 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 				sides.put(side, Store.values()[s[side.ordinal()]]);
 			}
 		}
+		readOwn(tag);
 		energy = Math.max(0.0D, tag.getDouble("storedEnergy"));
 		main.deserializeNBT(registries, tag.getCompound("mainInventory"));
 		plants.deserializeNBT(registries, tag.getCompound("plantableInventory"));

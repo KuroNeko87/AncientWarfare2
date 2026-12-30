@@ -71,7 +71,7 @@ automation,02_server_settings,waterwheel_generator_output_factor,waterwheel_gene
 automation,02_server_settings,hand_cranked_generator_output_factor,hand_cranked_generator_output,,,pending,M4,
 automation,02_server_settings,windmill_per_size_output_factor,windmill_per_size_output,,,pending,M4,
 automation,03_client_settings,render_work_bounds,true);,ancientwarfare-automation-client.toml,render_work_bounds,ported,M3b,only while something that belongs to it is held
-automation,02_server_settings,animal_farm_pickups,animal_farm_pickups,,,pending,M3b,
+automation,02_server_settings,animal_farm_pickups,animal_farm_pickups,ancientwarfare-automation-server.toml,animal_farm_pickups,ported,M3b,items and #tags
 automation,03_client_settings,enable_client_energy_animations,enable_energy_client_updates,,,pending,M4,
 npc,02_server_settings,npc_max_level,maxNpcLevel,,,replaced,M3a,deprecated in 1.12; the two below count
 npc,02_server_settings,npc_worker_max_level,maxNpcWorkerLevel,ancientwarfare-npc-server.toml,experience.worker_max_level,ported,M3a,

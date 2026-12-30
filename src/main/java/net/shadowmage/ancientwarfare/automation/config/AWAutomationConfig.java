@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation.config;
 
+import net.minecraft.resources.ResourceLocation;
+import java.util.List;
 import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
 import net.shadowmage.ancientwarfare.automation.site.WorkEnergy;
 import java.util.EnumMap;
@@ -11,6 +13,7 @@ public final class AWAutomationConfig {
 	public static final ModConfigSpec SERVER;
 	public static final ModConfigSpec CLIENT;
 	public static final ModConfigSpec.BooleanValue BREAK_EVENTS;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> ANIMAL_PICKUPS;
 	public static final ModConfigSpec.BooleanValue SHOW_AREAS;
 	public static final ModConfigSpec.BooleanValue LEGACY_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue MOST_EFFICIENCY;
@@ -19,8 +22,12 @@ public final class AWAutomationConfig {
 
 	static {
 		final ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-		BREAK_EVENTS = b.comment("Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects.",
+		BREAK_EVENTS = b.comment("Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects;",
+				"the same when it milks or shears an animal.",
 				"Claims of FTB Chunks and Open Parties and Claims are asked in any case.").define("fire_block_break_events", true);
+		ANIMAL_PICKUPS = b.comment("What animal farms pick up from the ground of their area, items or #tags. What comes from an animal that the farm itself milks, shears or culls",
+				"goes into its storage in any case.").defineListAllowEmpty("animal_farm_pickups", List.of("minecraft:leather", "minecraft:beef", "minecraft:cooked_beef", "minecraft:chicken", "minecraft:cooked_chicken", "minecraft:feather",
+				"minecraft:egg", "#minecraft:wool", "minecraft:cooked_porkchop", "minecraft:porkchop", "#ancientwarfareautomation:animal_goods"), () -> "minecraft:egg", o -> o instanceof String s && ResourceLocation.tryParse(s.startsWith("#") ? s.substring(1) : s) != null);
 		b.comment("What work costs. A work site pays base * (1 - efficiency) * multiplier for each thing it does; the base follows from energy_per_work_unit in",
 				"ancientwarfare-core-server.toml. Changes count at once.").push("energy");
 		ENERGY_MULTIPLIER = b.comment("Multiplies what all work sites pay. 2: everything takes twice the work. Not more than 3, because a site stores no more energy than that needs.").defineInRange("consumption_multiplier", 1.0D, 0.01D, 3.0D);

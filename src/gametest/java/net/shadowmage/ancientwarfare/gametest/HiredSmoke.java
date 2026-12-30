@@ -425,6 +425,44 @@ final class HiredSmoke {
 				opened(mc, "WorkSiteScreen");
 				ClientSmoke.shot(mc, "80_tree_farm");
 				mc.screen.onClose();
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					int x = -3;
+					for (String id : "ancientwarfareautomation:animal_farm ancientwarfareautomation:fish_farm".split(" ")) {
+						hold(p, new ItemStack(item(id)));
+						p.setYRot(0);
+						p.setYHeadRot(0);
+						level.setBlockAndUpdate(at(x, 6), Blocks.AIR.defaultBlockState());
+						use(p, at(x, 6).below());
+						x += 3;
+					}
+				});
+			}
+			case 612 -> ClientSmoke.shot(mc, "81_animal_and_fish_farm");
+			case 614 -> ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(-3, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(-3, 6))));
+			case 622 -> {
+				opened(mc, "WorkSiteScreen");
+				ClientSmoke.shot(mc, "82_animal_farm");
+				press(mc, "Settings");
+			}
+			case 625 -> press(mc, "+");
+			case 632 -> {
+				ClientSmoke.shot(mc, "83_animal_farm_settings");
+				ClientSmoke.check(((net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu) mc.player.containerMenu).site.settings().get(0).value() == 7, "one cow more");
+				mc.screen.onClose();
+				ClientSmoke.server(mc, p -> EncounterGameTests.click(p.level().getBlockState(at(0, 6)), p.level(), p, InteractionHand.MAIN_HAND, hit(at(0, 6))));
+			}
+			case 640 -> {
+				opened(mc, "WorkSiteScreen");
+				ClientSmoke.shot(mc, "84_fish_farm");
+				ClientSmoke.check(mc.player.containerMenu.slots.size() == 27 + 36, "a fish farm has no places for plants and tools");
+				press(mc, "Settings");
+			}
+			case 643 -> press(mc, "Yes");
+			case 665 -> {
+				ClientSmoke.shot(mc, "85_fish_farm_settings");
+				ClientSmoke.check(mc.screen.children().stream().filter(c -> c instanceof Button b && b.getMessage().getString().equals("No")).count() == 1, "no fish any more");
+				mc.screen.onClose();
 				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
 				return true;
 			}

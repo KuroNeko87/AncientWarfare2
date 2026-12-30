@@ -177,7 +177,7 @@ In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` i
 
 ## `data/<namespace>/aw_farming/<name>.json`
 
-What the farms know beyond the ordinary. For the crop farm: whatever grows in stages like wheat, and pumpkins and melons beside their stems, needs no file. Fruit of other mods' stems goes into the block tag `ancientwarfareautomation:gourds`, plants without stages that may be sown into the item tag `ancientwarfareautomation:plants`.
+What the farms know beyond the ordinary. Animals need no file but tags, see [the animal farm](wiki/Animal-Farm.md#animals-of-other-mods). For the crop farm: whatever grows in stages like wheat, and pumpkins and melons beside their stems, needs no file. Fruit of other mods' stems goes into the block tag `ancientwarfareautomation:gourds`, plants without stages that may be sown into the item tag `ancientwarfareautomation:plants`.
 
 ```json
 { "kind": "keep_bottom", "block": "minecraft:sugar_cane" }

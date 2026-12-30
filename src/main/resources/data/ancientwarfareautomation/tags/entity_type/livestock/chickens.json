@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:chicken",
+  {
+   "id": "#c:chicken",
+   "required": false
+  }
+ ]
+}

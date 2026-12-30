@@ -17,8 +17,8 @@ import javax.annotation.Nullable;
 
 /** Storage of a site. Area, fields and sides are asked for by number and shown when the block says that they changed. */
 public class WorkSiteMenu extends AbstractContainerMenu {
-	/** With a number: a direction, 0 and 1 for x and z, a field, or a side. */
-	public enum Request { MOVE, LARGER, SMALLER, FIELD, SIDE }
+	/** With a number: a direction, 0 and 1 for x and z, a field, a side, or twice a setting and one more for upwards. */
+	public enum Request { MOVE, LARGER, SMALLER, FIELD, SIDE, SETTING }
 
 	@Nullable
 	public final WorkSiteBlockEntity site;
@@ -36,8 +36,12 @@ public class WorkSiteMenu extends AbstractContainerMenu {
 		this.player = inventory.player;
 		if (site != null) {
 			part(site.main, 8, 32);
-			part(site.plants, 8, 100);
-			part(site.tools, 116, 100);
+			if (site.uses(Store.PLANTS)) {
+				part(site.plants, 8, 100);
+			}
+			if (site.uses(Store.TOOLS)) {
+				part(site.tools, 116, 100);
+			}
 		}
 		stores = slots.size();
 		for (int row = 0; row < 3; row++) {
@@ -105,6 +109,7 @@ public class WorkSiteMenu extends AbstractContainerMenu {
 			case MOVE -> site.move(Direction.from3DDataValue(number));
 			case LARGER, SMALLER -> site.resize(number == 0 ? Direction.Axis.X : Direction.Axis.Z, what == Request.LARGER);
 			case FIELD -> site.turnField(number);
+			case SETTING -> site.adjust(number >> 1, (number & 1) == 1);
 			case SIDE -> {
 				if (number >= 0 && number < Store.Side.values().length) {
 					site.nextStore(Store.Side.values()[number]);

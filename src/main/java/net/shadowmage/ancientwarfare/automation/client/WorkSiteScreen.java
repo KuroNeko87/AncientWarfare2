@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.client;
 
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.BlockPos;
@@ -15,15 +16,16 @@ import net.shadowmage.ancientwarfare.core.client.StationScreen;
 
 import java.util.List;
 
-/** Three pages: the storage, the area seen from above, and which side of the block leads where. */
+/** The storage, the area seen from above, which side of the block leads where, and what else the kind of site lets one set. */
 public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
-	private enum Page { STORAGE, AREA, SIDES }
+	private enum Page { STORAGE, AREA, SIDES, SETTINGS }
 
 	private static final int GRID = 8;
 	private static final int GRID_X = 24;
 	private static final int GRID_Y = 72;
 	private Page page = Page.STORAGE;
 	private List<Store> sides = List.of();
+	private List<WorkSiteBlockEntity.Setting> settings = List.of();
 
 	public WorkSiteScreen(WorkSiteMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -53,11 +55,23 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 	protected void init() {
 		super.init();
 		menu.showSlots(page == Page.STORAGE);
+		boolean four = menu.site != null && !menu.site.settings().isEmpty();
+		int left = 7;
 		for (Page p : Page.values()) {
+			if (p == Page.SETTINGS && !four) {
+				continue;
+			}
+			int width = four ? switch (p) {
+				case STORAGE -> 47;
+				case AREA -> 31;
+				case SIDES -> 35;
+				case SETTINGS -> 49;
+			} : 54;
 			addRenderableWidget(Button.builder(text("page." + p.name().toLowerCase(java.util.Locale.ROOT)), b -> {
 				page = p;
 				rebuildWidgets();
-			}).bounds(leftPos + 7 + p.ordinal() * 54, topPos + 5, 53, 14).build()).active = p != page;
+			}).bounds(leftPos + left, topPos + 5, width - 1, 14).build()).active = p != page;
+			left += width;
 		}
 		WorkSiteBlockEntity site = menu.site;
 		if (site == null) {
@@ -77,6 +91,17 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 			for (Store.Side side : Store.Side.values()) {
 				button(Component.translatable(site.store(side).key()), 84, 28 + side.ordinal() * 18, 84, WorkSiteMenu.Request.SIDE, side.ordinal());
 			}
+		} else if (page == Page.SETTINGS) {
+			settings = site.settings();
+			for (int i = 0; i < settings.size(); i++) {
+				WorkSiteBlockEntity.Setting s = settings.get(i);
+				if (s.counted()) {
+					button(Component.literal("-"), 112, 28 + i * 18, 16, WorkSiteMenu.Request.SETTING, i * 2);
+					button(Component.literal("+"), 152, 28 + i * 18, 16, WorkSiteMenu.Request.SETTING, i * 2 + 1);
+				} else {
+					button(s.value() != 0 ? CommonComponents.GUI_YES : CommonComponents.GUI_NO, 128, 28 + i * 18, 40, WorkSiteMenu.Request.SETTING, i * 2 + (s.value() != 0 ? 0 : 1));
+				}
+			}
 		}
 	}
 
@@ -86,14 +111,14 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 
 	@Override
 	protected void containerTick() {
-		if (page == Page.SIDES && menu.site != null && !shownSides(menu.site).equals(sides)) {
+		if (menu.site != null && (page == Page.SIDES && !shownSides(menu.site).equals(sides) || page == Page.SETTINGS && !menu.site.settings().equals(settings))) {
 			rebuildWidgets();
 		}
 	}
 
 	/** The field of the area under the mouse, or -1. */
 	private int field(double mouseX, double mouseY) {
-		if (page != Page.AREA || menu.site == null || menu.site.min() == null) {
+		if (page != Page.AREA || menu.site == null || menu.site.min() == null || !menu.site.hasFields()) {
 			return -1;
 		}
 		int x = (int) Math.floor((mouseX - leftPos - GRID_X) / GRID);
@@ -146,14 +171,28 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 				graphics.drawString(font, text("storage"), 8, 22, TEXT, false);
 				Component energy = text("energy", menu.energy());
 				graphics.drawString(font, energy, imageWidth - 8 - font.width(energy), 22, TEXT, false);
-				graphics.drawString(font, text("plants." + kind()), 8, 90, TEXT, false);
-				graphics.drawString(font, text("tools." + kind()), 116, 90, TEXT, false);
+				if (menu.site == null || menu.site.uses(Store.PLANTS)) {
+					graphics.drawString(font, text("plants." + kind()), 8, 90, TEXT, false);
+				}
+				if (menu.site == null || menu.site.uses(Store.TOOLS)) {
+					graphics.drawString(font, text("tools." + kind()), 116, 90, TEXT, false);
+				}
 				graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
 			}
 			case AREA -> {
 				if (menu.site != null && menu.site.min() != null) {
 					BlockPos size = menu.site.max().subtract(menu.site.min());
 					graphics.drawString(font, text("size", size.getX() + 1, size.getZ() + 1, menu.site.widest()), 8, 59, TEXT, false);
+				}
+			}
+			case SETTINGS -> {
+				for (int i = 0; i < settings.size(); i++) {
+					WorkSiteBlockEntity.Setting s = settings.get(i);
+					graphics.drawString(font, text("setting." + s.key()), 8, 31 + i * 18, TEXT, false);
+					if (s.counted()) {
+						String value = Integer.toString(s.value());
+						graphics.drawString(font, value, 140 - font.width(value) / 2, 31 + i * 18, TEXT, false);
+					}
 				}
 			}
 			case SIDES -> {

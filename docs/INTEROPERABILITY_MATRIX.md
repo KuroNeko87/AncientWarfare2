@@ -10,6 +10,8 @@ What a player can do across mods, and how sure we are. **Coexistence**: both run
 | Casters of factions cast its spells | Iron's Spells 3.16.5 | that mod | `integrations.irons_spells` | They fight without spells | Integration | T-33 | Playing against one |
 | People swing weapons like players, shields stop them | Better Combat 2.4.0, playerAnimator 2.0.4 | Its weapon files; blows are ours. [Details](better-combat.md) | `integrations.better_combat` | Blows of 1.12.2 | Integration | T-31, T-34 | |
 | Gated recipes are shown, and moved into the bench | JEI 19.76.1 | the server | none | Recipes only in game | Integration | T-34 | |
+| The animal farm keeps, milks, shears, breeds and culls its cows, sheep and pigs | Livestock Overhaul 4.0.3 | that mod: food, sexes, rests, wool, drops | none; entity tags `livestock/…` | Animals of the game | Integration | T-43 | Chickens and mooshrooms are in the tags but were not tried; a person in game |
+| The fish farm catches its fish | Aquaculture 2.7.22 | The game's fishing table | none | Fish of the game | Integration | T-43 | |
 | Loot for each player | Lootr | Lootr | `integrations.lootr`, `per_player` | Shared loot | Not tested on 1.21.1 | | W-110 |
 | Horses that are replaced | mods with own horses | that mod | none | Vanilla horses | Not tested on 1.21.1 | | W-110 |
 
