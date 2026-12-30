@@ -29,6 +29,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-38 | The verification script | Windows on the owner's computer; tried on Linux | `tools\verify\verify-aw2.ps1` | Linux: all 10 passed, 14 minutes. Windows, 2026-12-30: all 10 passed, `f60037288` | `ed2dcfb`, alpha 9 |
 | T-39 | Permanent identity of hired people: everything the script runs, with a new step that stops a real server and starts it again (`V3-restart`), and the group window in the scripted client | Linux | `tools\verify\verify-aw2.ps1` | All 11 passed: 154 of 154 game tests in development, with Better Combat and with the finished jar; 72, 18 and 6 client checks. Windows: with the next milestone | `9b3f35e39`, after alpha 9 |
 | T-40 | Crop farm, workers and work orders: game tests in development, with Better Combat, and the finished jar on a real server with FTB Teams 2101.1.12, FTB Chunks 2101.1.25; scripted client with the three pages of the window and the work order | Linux | `gradlew runGameTestServer`, `/awtest`, `-Psmoke=people` | 166 of 166 three times; 25 client checks. Not run: the whole verification script, Windows, a person | `8fcfbc70c`, after alpha 9 |
+| T-41 | X-04, tree farm, fruit farm, researchers, and everything before them | Linux | `tools\verify\verify-aw2.ps1` | All 11 passed: 177 of 177 game tests in development, with Better Combat and with the finished jar; 81, 27 and 6 client checks. Not run: Windows, a person, FTB mods again | `b0d265200`, after alpha 9 |
 
 ## Automated, 1.20.1
 
