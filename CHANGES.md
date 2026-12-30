@@ -210,7 +210,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-30 | after `88922de0a`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |
+| 2026-12-30 | `318e9b5bd`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |
 | 2026-12-30 | `72c5aa3b0`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
 | 2026-12-30 | `c7509481f`, after alpha 9 | M3b-3: animal farm and fish farm, with animals of Livestock Overhaul and fish of Aquaculture. Work sites can have a page of settings |
 | 2026-12-30 | `dfa94e5ac`, after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |

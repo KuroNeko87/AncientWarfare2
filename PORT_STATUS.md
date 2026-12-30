@@ -6,7 +6,7 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 |---|---|
 | Last verified | **N0**, alpha 9: everything of alpha 8 on Minecraft 1.21.1, by tests on Linux and Windows. [Review](docs/audits/N0_AUDIT.md) |
 | Active | **M3b**: work sites, and people who work at them. [Plan](docs/plans/M3b.md). Done before it: [permanent identity of hired people](docs/hired-people.md) |
-| Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
+| Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Warehouses and machines, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Waiting for the owner | A look at alpha 9 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |

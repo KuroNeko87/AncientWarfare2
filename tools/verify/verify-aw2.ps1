@@ -91,7 +91,7 @@ function Get-Cause([string] $log) {
   return ''
 }
 function Get-Failures([string[]] $lines) {
-  return @($lines | Where-Object { $_ -match '(LogTestReporter\S*: |\) )?(\S+) failed! ' -and $_ -match 'LogTestReporter' } | ForEach-Object { ($_ -replace '^.*LogTestReporter\S*\s*', '').Trim() })
+  return @($lines | Where-Object { $_ -match 'LogTestReporter' -and $_ -match ' failed( at |! )' } | ForEach-Object { ($_ -replace '^.*LogTestReporter\S*\s*', '').Trim() })
 }
 function Add-Tests([string] $id, [string] $log, [int] $code, [string] $where) {
   $lines = Read-Log $log

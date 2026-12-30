@@ -137,15 +137,18 @@ public class WorkGameTests {
 	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 300)
 	public static void workCostsEnergy(GameTestHelper h) {
 		CropFarmBlockEntity farm = farm(h, absent(), Blocks.DIRT);
+		java.util.Set<BlockPos> tilledOnce = new java.util.HashSet<>(); // dry ground may turn back into dirt at any time
+		h.onEachTick(() -> BlockPos.betweenClosed(new BlockPos(0, 0, 3), new BlockPos(6, 0, 6)).forEach(p -> {
+			if (h.getBlockState(p).is(Blocks.FARMLAND)) {
+				tilledOnce.add(p.immutable());
+			}
+		}));
 		h.runAtTickTime(60, () -> {
 			check(h.getBlockState(new BlockPos(0, 0, 3)).is(Blocks.DIRT), "worked without energy");
 			farm.addEnergyFromWorker(1.0D);
 		});
 		h.runAtTickTime(110, () -> {
-			int tilled = 0;
-			for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 3), new BlockPos(6, 0, 6))) {
-				tilled += h.getBlockState(p).is(Blocks.FARMLAND) ? 1 : 0;
-			}
+			int tilled = tilledOnce.size();
 			check(tilled == 5 && farm.energy() == 0.0D && farm.hasWork(), tilled + " fields for 50 units, " + farm.energy() + " left");
 			h.setBlock(SITE.above(), Blocks.REDSTONE_WIRE);
 			h.setBlock(SITE.north(), Blocks.STONE);
