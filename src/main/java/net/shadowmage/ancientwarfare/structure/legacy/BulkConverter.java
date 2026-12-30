@@ -77,6 +77,9 @@ public final class BulkConverter {
 		try (Stream<Path> walk = Files.walk(input())) {
 			files = walk.filter(p -> p.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".aws")).sorted().toList();
 		}
+		if (!files.isEmpty() && !LegacyConverter.upgradeWorks(server.getFixerUpper())) {
+			throw new IOException("a mod here keeps Minecraft from upgrading old creatures, so they would come out wrong. Convert in an instance with only Ancient Warfare, then use the finished datapack here");
+		}
 		int lists = Files.exists(input().resolve(LegacyTrades.FILE)) ? LegacyTrades.convert(input().resolve(LegacyTrades.FILE), BuildingExporter.root().resolve(namespace), namespace, server.getFixerUpper(), overwrite) : 0;
 		if (files.isEmpty() && lists == 0) {
 			throw new IOException("put .aws files into " + BuildingExporter.root().getFileName() + "/legacy_input first");

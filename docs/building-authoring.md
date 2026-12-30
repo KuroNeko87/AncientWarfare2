@@ -100,7 +100,7 @@ Anything longer than 48 blocks in any direction is cut into 48-block pieces auto
 | `/aw structure undo` | |
 | `/aw structure jobs [cancel]` | Large buildings going up in this dimension |
 | `/aw structure export` | Export the held scanner's selection |
-| `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4). If `faction_trade_lists.json` of a 1.12.2 instance (`config/ancientwarfare/registry/npc`) lies there too, its trade lists are converted as well |
+| `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4). If `faction_trade_lists.json` of a 1.12.2 instance (`config/ancientwarfare/registry/npc`) lies there too, its trade lists are converted as well. Do it in an instance with only Ancient Warfare: some mods keep Minecraft from upgrading old creatures, and the command then refuses |
 
 ## Not in this version
 

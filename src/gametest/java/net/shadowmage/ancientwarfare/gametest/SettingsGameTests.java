@@ -163,10 +163,11 @@ public class SettingsGameTests {
 	/** Rules as they are in the old templates. The state recorded for a stake says it burns, whether it does or not. */
 	@GameTest(template = WIDE)
 	public static void statuesAndStakesKeepTheirFigures(GameTestHelper h) throws Exception {
+		boolean upgrades = LegacyConverter.upgradeWorks(h.getLevel().getServer().getFixerUpper()); // not beside some mods; the converter then refuses to work
 		String rule = "rule:\nplugin=blockTile\nnumber=%d\ndata:\nJSON:{blockState:{blockName:\"ancientwarfarestructure:%s,teData:{%s}}\n:enddata\n:endrule\n";
 		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=2,1,1\noffset=0,0,0\n:endheader\nlayer: 0\n1,2\n:endlayer\n"
 				+ String.format(rule, 1, "statue\"},facing:\"west\"", "facing:3b,id:\"ancientwarfarestructure:statue_tile\",entityStatueInfo:" + SITTING)
-				+ String.format(rule, 2, "stake\",properties:{visible:\"true\",on_fire:\"true\",part:\"bottom\",facing:\"west\"}}", "ForgeData:{},entityOnFire:1b,entityName:\"minecraft:zombie_pigman\",id:\"ancientwarfarestructure:stake_tile\",renderType:\"entity\",burns:0b");
+				+ String.format(rule, 2, "stake\",properties:{visible:\"true\",on_fire:\"true\",part:\"bottom\",facing:\"west\"}}", "ForgeData:{},entityOnFire:1b,entityName:\"" + (upgrades ? "minecraft:zombie_pigman" : "minecraft:zombified_piglin") + "\",id:\"ancientwarfarestructure:stake_tile\",renderType:\"entity\",burns:0b");
 		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), new ResourceLocation("awtest:figures"), h.getLevel().getServer().getFixerUpper());
 		var building = EncounterGameTests.building("norska");
 		var resolved = BuildingResolver.resolve(building, result.nbt(), ReplacementContext.NONE);

@@ -67,6 +67,13 @@ public final class LegacyConverter {
 	private final Map<BlockPos, Converted> added = new HashMap<>();
 	final BuildingDefinition building;
 
+	/** Some mods keep Minecraft from upgrading old creatures. Their names, equipment and settings would be wrong, and nothing would say so. */
+	public static boolean upgradeWorks(DataFixer fixer) {
+		CompoundTag old = new CompoundTag();
+		old.putString("id", "minecraft:zombie_pigman");
+		return new LegacyStates(fixer).entity(old).getString("id").equals("minecraft:zombified_piglin");
+	}
+
 	public static Result convert(AwsTemplate template, ResourceLocation id, DataFixer fixer) {
 		LegacyConverter converter = new LegacyConverter(template, id, new LegacyStates(fixer));
 		CompoundTag nbt = converter.piece(BlockPos.ZERO, template.size(), "", 0);

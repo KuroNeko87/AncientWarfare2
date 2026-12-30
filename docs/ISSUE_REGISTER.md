@@ -35,6 +35,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M2E-13 | low | fixed | Breaking spears, halberds, lances, cleavers, scythes, shields and invisible spawners sprayed the pattern of a missing texture; a few faces of long weapons had it too | alpha 7 | The same |
 | BUG-M2E-14 | low | fixed | Two converted stakes burned that had been out in 1.12.2, and the stake of the bishops' village | alpha 7 | `statuesAndStakesKeepTheirFigures` |
 | BUG-M2E-15 | low | open | The game test `damagedMemoryChangesNothing` failed once, in a run in which other tests had failed and left players behind. Not seen again in more than ten runs; it now says what differs | R0 | |
+| BUG-M2E-16 | medium | fixed | With some mods installed (seen beside the 151 jars of the pack) Minecraft does not upgrade old creatures. Converting templates there gave creatures with old names and settings, without a word. The converter now refuses and says where to do it | alpha 7 | T-03 |
 
 ## Environment, not this mod
 
