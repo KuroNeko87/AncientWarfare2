@@ -139,6 +139,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Cocoa beans are used up when the fruit farm plants them. In 1.12.2 they were not, and grew out of nothing.
 - Animal farm: animals with a name or a rider are not culled. One cow alone gives milk, which it never did in 1.12.2. Fortune I has an effect on what culled animals leave. Milk is taken only while there is room for it. What the animals eat is what the game says today, so chickens take every kind of seed. Which animals count is set by entity tags; mooshrooms are cows as before.
 - Animals of other mods count too, with their own males, females, rests and wool; tested with Livestock Overhaul.
+- Dynamic Trees: its trees are felled as a whole, paid for by the amount of wood and in parts if need be; its seeds are planted and its fruit picked. Serene Seasons: nothing is sown or fertilized out of season. Tomatoes, rice and the soils of Farmer's Delight and Farm & Charm are farmed. All of this can be switched off or changed by datapack.
+- People in the Nether and the End work without sleep. In 1.12.2 they slept there forever, unless they had a night shift.
 - Quarry: digs to one block above the bottom of the world, which lies 64 blocks deeper today. It waits at chunks that are not loaded instead of loading them, passes blocks that other mods protect instead of stopping there, and says in its window where it is or what it waits for. It crosses caves faster. What its tools can dig follows today's tags for stone, iron and diamond tools.
 - Chunk loaders and the upgrades made from them work as in 1.12.2. New: `chunk_loading` switches them all off. Clicking a chunk in the window of the deluxe one works for everybody who may use blocks there, as before.
 - With shift, areas move and grow by eight. The fish farm shows how much water it has.
@@ -208,6 +210,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after `88922de0a`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |
 | 2026-12-30 | `72c5aa3b0`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
 | 2026-12-30 | `c7509481f`, after alpha 9 | M3b-3: animal farm and fish farm, with animals of Livestock Overhaul and fish of Aquaculture. Work sites can have a page of settings |
 | 2026-12-30 | `dfa94e5ac`, after alpha 9 | Fixed: a tree farm that got seeds of Dynamic Trees stopped the server (BUG-M3B-01). Its trees are left alone, because their wood would be lost. New block tag `ancientwarfareautomation:not_felled` |

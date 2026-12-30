@@ -10,7 +10,7 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Does not exist yet | Warehouses and machines, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Waiting for the owner | A look at alpha 9 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M3b-5: Dynamic Trees, crops of other mods, seasons and freshness |
+| Next step | The checkpoint of M3b: review, handoff, the script on Windows, a look in game |
 
 ## Commands
 

@@ -16,7 +16,9 @@ public enum Integration {
 	OPEN_CLAIMS("openpartiesandclaims", true, "Claims of Open Parties and Claims, like FTB Chunks"),
 	BETTER_COMBAT("bettercombat", false, "NPCs swing weapons with its animations, reach and pace"),
 	IRONS_SPELLS("irons_spellbooks", false, "Creatures and NPCs with spells cast them"),
-	LOOTR("lootr", false, "Loot chests of buildings are handed to Lootr, and per-player loot follows it");
+	LOOTR("lootr", false, "Loot chests of buildings are handed to Lootr, and per-player loot follows it"),
+	DYNAMIC_TREES("dynamictrees", false, "Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit. Off: they leave them alone"),
+	SERENE_SEASONS("sereneseasons", false, "Work sites plant and fertilize only what grows in the season");
 
 	public enum Mode {
 		/** Used if the mod is installed. */

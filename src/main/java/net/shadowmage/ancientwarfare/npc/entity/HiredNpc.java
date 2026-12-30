@@ -427,9 +427,18 @@ public class HiredNpc extends Npc {
 	}
 
 	/** Soldiers keep watch; others go to bed, by day if their work order says so. */
+	/** @param byClock where the sun stands still */
+	public static boolean isNight(boolean byClock, long time, boolean dark) {
+		return byClock ? time % 24000L >= 13000L : dark;
+	}
+
 	boolean isBedtime() {
 		Orders.Work order = kind == HiredKind.WORKER ? Orders.Work.read(papers[ORDERS]) : null;
-		return kind != HiredKind.COMBAT && level().isNight() != (order != null && order.night());
+		boolean stands = level().dimensionType().hasFixedTime();
+		if (kind == HiredKind.COMBAT || stands && !AWNpcConfig.CLOCK_DIMENSIONS.get().contains(level().dimension().location().toString())) {
+			return false;
+		}
+		return isNight(stands, level().getDayTime(), level().isNight()) != (order != null && order.night());
 	}
 
 	/** Neither works at night nor in the rain. */

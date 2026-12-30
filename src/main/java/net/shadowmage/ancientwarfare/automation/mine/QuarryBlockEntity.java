@@ -1,7 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.mine;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -9,7 +8,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
@@ -216,11 +214,7 @@ public class QuarryBlockEntity extends WorkSiteBlockEntity {
 
 	private List<ItemStack> goods(ServerLevel level, BlockPos pos, BlockState state) {
 		Set<SiteUpgrade> u = upgrades();
-		ItemStack tool = new ItemStack(u.contains(SiteUpgrade.TOOL_QUALITY_3) ? Items.NETHERITE_PICKAXE : u.contains(SiteUpgrade.TOOL_QUALITY_2) ? Items.DIAMOND_PICKAXE : u.contains(SiteUpgrade.TOOL_QUALITY_1) ? Items.IRON_PICKAXE : Items.STONE_PICKAXE);
-		int fortune = SiteUpgrade.fortune(u);
-		if (fortune > 0) {
-			tool.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), fortune);
-		}
+		ItemStack tool = tool(level, u.contains(SiteUpgrade.TOOL_QUALITY_3) ? Items.NETHERITE_PICKAXE : u.contains(SiteUpgrade.TOOL_QUALITY_2) ? Items.DIAMOND_PICKAXE : u.contains(SiteUpgrade.TOOL_QUALITY_1) ? Items.IRON_PICKAXE : Items.STONE_PICKAXE);
 		List<ItemStack> all = drops(level, pos, state, tool);
 		if (!AWAutomationConfig.BREAK_EVENTS.get()) {
 			return all;

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -104,11 +105,17 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 				if (may(pos.below())) {
 					till.add(pos.below());
 				}
-			} else if (soil != null || ground.is(Blocks.FARMLAND)) {
+			} else if (soil != null || ground.getBlock() instanceof FarmBlock) {
 				plant.add(pos);
 			}
 		}
 		if (state.isAir()) {
+			return;
+		}
+		if (isWater(level, pos)) {
+			if (find(plants, CropFarmBlockEntity::growsInWater) >= 0 && may(pos)) {
+				plant.add(pos);
+			}
 			return;
 		}
 		Farming.Entry special = Farming.crop(state);
@@ -117,11 +124,23 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 				case KEEP_BOTTOM -> special.matches(level.getBlockState(pos.above()));
 				case TALL -> isRipe(state);
 				case RIPE -> special.isRipe(state);
+				case PICK -> special.isRipe(state);
 				case TAKE -> true;
 				default -> false;
 			};
 			if (ready && may(pos)) {
 				harvest.add(pos);
+			}
+			if (special.kind() == Farming.Kind.PICK) {
+				for (int i = 1; i < special.height(); i++) {
+					Farming.Entry above = Farming.crop(level.getBlockState(pos.above(i)));
+					if (above != null && above.kind() == Farming.Kind.PICK && above.isRipe(level.getBlockState(pos.above(i))) && may(pos.above(i))) {
+						harvest.add(pos.above(i));
+					}
+				}
+			}
+			if (special.kind() == Farming.Kind.GROW && Farming.crop(level.getBlockState(pos.above())) == null && isRipe(level.getBlockState(pos.above())) && may(pos.above())) {
+				harvest.add(pos.above());
 			}
 			if (special.kind() == Farming.Kind.KEEP_BOTTOM || special.kind() == Farming.Kind.TAKE || special.kind() == Farming.Kind.IGNORE) {
 				return;
@@ -141,7 +160,12 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 	}
 
 	private static boolean grows(ServerLevel level, BlockPos pos, BlockState state) {
-		return state.getBlock() instanceof BushBlock && state.getBlock() instanceof BonemealableBlock b && b.isValidBonemealTarget(level, pos, state) && age(state) != null;
+		return (state.getBlock() instanceof BushBlock || Farming.crop(state) != null) && state.getBlock() instanceof BonemealableBlock b && b.isValidBonemealTarget(level, pos, state) && age(state) != null;
+	}
+
+	private static boolean growsInWater(ItemStack stack) {
+		Farming.Entry e = stack.getItem() instanceof BlockItem item ? Farming.crop(item.getBlock().defaultBlockState()) : null;
+		return e != null && e.inWater();
 	}
 
 	// ---- doing
@@ -158,6 +182,9 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		BlockPos pos = first(harvest);
 		BlockState state = level.getBlockState(pos);
 		Farming.Entry special = Farming.crop(state);
+		if (special != null && special.kind() == Farming.Kind.PICK) {
+			return pick(level, pos, state, special);
+		}
 		List<BlockPos> blocks = new ArrayList<>();
 		boolean again = true;
 		// It may have changed since it was looked at.
@@ -226,6 +253,25 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		return true;
 	}
 
+	/** Takes what is ripe and leaves the plant. */
+	private boolean pick(ServerLevel level, BlockPos pos, BlockState state, Farming.Entry crop) {
+		if (!crop.isRipe(state) || !may(pos)) {
+			return false;
+		}
+		List<ItemStack> goods = crop.drop() != null ? new ArrayList<>(List.of(crop.dropped(level.random))) : drops(level, pos, state);
+		if (crop.keepsOne()) {
+			goods.stream().filter(this::isPlant).findFirst().or(() -> goods.stream().findFirst()).ifPresent(s -> s.shrink(1));
+			goods.removeIf(ItemStack::isEmpty);
+		}
+		BlockState after = crop.picked(state);
+		if (goods.isEmpty() || !fits(goods) || after == state || !level.setBlock(pos, after, Block.UPDATE_ALL)) {
+			return false;
+		}
+		level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.9F);
+		store(level, pos, goods);
+		return true;
+	}
+
 	/** Not every plant that comes out of a harvest: a ripe pitcher crop gives a flower. */
 	private static boolean isSeedOf(ItemStack stack, BlockState crop) {
 		return stack.getItem() instanceof SpecialPlantable || stack.getItem() instanceof BlockItem item && item.getBlock() == crop.getBlock();
@@ -235,7 +281,7 @@ public class CropFarmBlockEntity extends WorkSiteBlockEntity {
 		BlockPos pos = first(plant);
 		for (int i = 0; i < plants.getSlots(); i++) {
 			ItemStack stack = plants.getStackInSlot(i).copy();
-			if (!stack.isEmpty() && isPlant(stack) && put(level, pos, stack)) {
+			if (!stack.isEmpty() && isPlant(stack) && put(level, pos, stack, growsInWater(stack))) {
 				plants.setStackInSlot(i, stack);
 				return true;
 			}

@@ -1,0 +1,19 @@
+{
+ "kind": "pick",
+ "block": "farmersdelight:tomatoes",
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "farmersdelight"
+  }
+ ],
+ "height": 3,
+ "ripe": {
+  "age": "3"
+ },
+ "picked": {
+  "age": "0"
+ },
+ "drop": "farmersdelight:tomato",
+ "drop_most": 2
+}

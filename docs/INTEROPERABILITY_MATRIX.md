@@ -12,6 +12,10 @@ What a player can do across mods, and how sure we are. **Coexistence**: both run
 | Gated recipes are shown, and moved into the bench | JEI 19.76.1 | the server | none | Recipes only in game | Integration | T-34 | |
 | The animal farm keeps, milks, shears, breeds and culls its cows, sheep and pigs | Livestock Overhaul 4.0.3 | that mod: food, sexes, rests, wool, drops | none; entity tags `livestock/…` | Animals of the game | Integration | T-43 | Chickens and mooshrooms are in the tags but were not tried; a person in game |
 | The fish farm catches its fish | Aquaculture 2.7.22 | The game's fishing table | none | Fish of the game | Integration | T-43 | |
+| Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit | Dynamic Trees 1.7.2, also with Dynamic Trees Plus 1.3.2 | that mod: growth, wood, seeds, soil | `integrations.dynamic_trees` | Its trees are left alone | Interoperability | T-47 | A person in game; trees of its add-ons |
+| Work sites sow and fertilize what grows now | Serene Seasons 10.1.0.9 | that mod: seasons, greenhouses, what grows when | `integrations.serene_seasons` | Everything grows always | Interoperability | T-47 | A person in game |
+| Crop farms grow all its crops | Farmer's Delight 1.3.4, Farm & Charm 1.1.32 | farming files | a datapack | | Integration | T-47 | Tomatoes on ropes of Farmer's Delight |
+| The quality of a harvest stays on the way into the storage | Quality Food 2.4.7 | that mod | none | | Coexistence | T-47 | Whether a farm's harvest gets quality was not looked at |
 | Loot for each player | Lootr | Lootr | `integrations.lootr`, `per_player` | Shared loot | Not tested on 1.21.1 | | W-110 |
 | Horses that are replaced | mods with own horses | that mod | none | Vanilla horses | Not tested on 1.21.1 | | W-110 |
 

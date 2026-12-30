@@ -58,6 +58,12 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 103 | What a block gives is worked out once and other mods are asked once (`BlockDropsEvent`), however long the storage is full. A block that another mod protects is passed | Asked every second, mods that count or reward would do so every second, and the yield could be rolled again until it is good. A protected block stopped the quarry of 1.12.2 for good | As in 1.12.2 | Port |
 | 104 | The two chunk loader blocks come with M3b instead of M4 | Two upgrades are made from them; without them nobody could have those in survival | Other recipes for the time being | Port |
 | 105 | One setting switches all chunk loaders off | Forge had a file with limits for that, NeoForge has none | None | Port |
+| 106 | A dynamic tree is felled when it has stopped growing; a setting can fell it from a number of logs on | A sapling of that mod is a thin trunk at once and holds nothing worth felling. That it stops growing is the only sign of age it has itself | A fixed size, which fits one kind of tree and not the next | Port |
+| 107 | Bone meal goes to its saplings, not to its trees | One portion makes such a tree grow by one of some hundred steps. A farm would use up the store without anybody noticing | Fertilizing trees too | Port |
+| 108 | Seeds keep a distance of four blocks, by a setting | On every field, no tree would find room | Leaving it to the fields one switches off | Port |
+| 109 | Serene Seasons is asked before anything is sown or fertilized | It stops bone meal only in the hand of a player, so a farm would have grown wheat in winter | Leaving seasons to that mod alone | Port |
+| 110 | Crops of other mods are described by farming files. New for it: `pick`, `grow`, `drop_most`, `in_water` | So others can do the same for the next mod without code | Code for each mod | Port |
+| 111 | Where the sun stands still, people work without sleep, except in a list of dimensions that go by the clock | 1.12.2 did this for the Twilight Forest only. In the Nether its people slept forever, and those on a night shift worked forever; as this port was, night shifts never worked there | As in 1.12.2 | Port |
 
 ## Missing content
 

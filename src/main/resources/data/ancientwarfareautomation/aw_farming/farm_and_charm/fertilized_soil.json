@@ -1,0 +1,11 @@
+{
+ "kind": "soil",
+ "block": "farm_and_charm:fertilized_soil",
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "farm_and_charm"
+  }
+ ],
+ "tilled": "farm_and_charm:fertilized_farmland"
+}

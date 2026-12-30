@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation.site;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
 import java.util.HashSet;
 import net.shadowmage.ancientwarfare.automation.chunk.KeptChunks;
 import net.minecraft.world.level.ChunkPos;
@@ -81,9 +83,14 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	/**
 	 * One thing to do. A site says only how much work it is; what that costs is worked out in one place for all sites, {@link WorkEnergy}.
 	 *
-	 * @param share of the ordinary cost, which is what a worker without experience brings at once; at most 1
+	 * @param share of the ordinary cost, which is what a worker without experience brings at once
+	 * @param large if it may cost more than a site stores: the place it is about. It is paid for in parts, and done when all is paid
 	 */
-	public record Job(double share, Action action) {}
+	public record Job(double share, Action action, @Nullable BlockPos large) {
+		public Job(double share, Action action) {
+			this(share, action, null);
+		}
+	}
 
 	public final ItemStackHandler main = new Part(27) {};
 	public final ItemStackHandler plants = new Part(3) {
@@ -109,6 +116,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	@Nullable
 	private Owner owner;
 	private double energy;
+	@Nullable
+	private BlockPos paidFor;
+	private double paid;
+	private double toPay;
 	@Nullable
 	private BlockPos min;
 	@Nullable
@@ -265,7 +276,9 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			}
 			Job job = owner == null ? null : next();
 			double cost = job == null ? 0.0D : WorkEnergy.cost(upgrades, job.share); // once, so that what is asked for is what is paid
-			if (job != null && cost <= energy) {
+			if (job != null && job.large != null) {
+				payInParts(server, job, cost);
+			} else if (job != null && cost <= energy) {
 				if (job.action.run(server)) {
 					energy = Math.max(0.0D, energy - cost);
 					setChanged();
@@ -281,6 +294,43 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		if (gatherEvery() > 0 && level.getGameTime() % gatherEvery() == 0) {
 			gather(server);
 		}
+	}
+
+	private void payInParts(ServerLevel level, Job job, double cost) {
+		if (!job.large.equals(paidFor)) {
+			giveBack();
+			paidFor = job.large;
+		}
+		double part = Math.min(energy, cost - paid);
+		if (part > 0.0D) {
+			paid += part;
+			energy -= part;
+			setChanged();
+		}
+		toPay = cost;
+		if (paid >= cost - 0.001D) {
+			if (job.action.run(level)) {
+				paid = 0.0D;
+				paidFor = null;
+				toPay = 0.0D;
+				setChanged();
+			} else {
+				wait = PAUSE; // what is paid stays paid
+			}
+		}
+	}
+
+	/** What was paid for something that is not done after all, as far as the site can store it. */
+	private void giveBack() {
+		energy = Math.min(most(), energy + paid);
+		paid = 0.0D;
+		paidFor = null;
+		toPay = 0.0D;
+	}
+
+	/** How much of a large job is paid, in percent, or -1. */
+	protected final int paidPercent() {
+		return paidFor == null || !(toPay > 0.0D) ? -1 : (int) Math.min(99.0D, 100.0D * paid / toPay);
 	}
 
 	private boolean stopped() {
@@ -313,21 +363,31 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 
 	/** What the block gives, with the site's tools. */
 	protected final List<ItemStack> drops(ServerLevel level, BlockPos pos, BlockState state) {
-		ItemStack tool = new ItemStack(Items.DIAMOND_HOE);
+		return drops(level, pos, state, tool(level, Items.DIAMOND_HOE));
+	}
+
+	/** With as much Fortune as the upgrades give. */
+	protected final ItemStack tool(ServerLevel level, Item kind) {
+		ItemStack tool = new ItemStack(kind);
 		int fortune = SiteUpgrade.fortune(upgrades);
 		if (fortune > 0) {
 			tool.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), fortune);
 		}
-		return drops(level, pos, state, tool);
+		return tool;
 	}
 
 	protected static List<ItemStack> drops(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool) {
 		return new ArrayList<>(Block.getDrops(state, level, pos, level.getBlockEntity(pos), null, tool));
 	}
 
+	/** Neither those who protect land nor other mods object to breaking it. */
+	protected final boolean agreed(ServerLevel level, BlockPos pos, BlockState state) {
+		return may(pos) && !(AWAutomationConfig.BREAK_EVENTS.get() && CommonHooks.fireBlockBreak(level, GameType.SURVIVAL, hand(level), pos, state).isCanceled());
+	}
+
 	/** Takes the block away without drops, if nobody objects. */
 	protected final boolean take(ServerLevel level, BlockPos pos, BlockState state) {
-		if (!may(pos) || AWAutomationConfig.BREAK_EVENTS.get() && CommonHooks.fireBlockBreak(level, GameType.SURVIVAL, hand(level), pos, state).isCanceled()) {
+		if (!agreed(level, pos, state)) {
 			return false;
 		}
 		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
@@ -376,9 +436,14 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		return java.util.stream.IntStream.range(0, main.getSlots()).anyMatch(i -> main.getStackInSlot(i).isEmpty());
 	}
 
-	/** Plants one of them. */
+	/** Plants one of them, if it grows at this time of the year. */
 	protected final boolean put(ServerLevel level, BlockPos pos, ItemStack stack) {
-		if (!isFree(level.getBlockState(pos)) || !may(pos)) {
+		return put(level, pos, stack, false);
+	}
+
+	/** @param inWater for what grows with its foot in a water source; everything else needs a place without */
+	protected final boolean put(ServerLevel level, BlockPos pos, ItemStack stack, boolean inWater) {
+		if (!(inWater ? isWater(level, pos) : isFree(level.getBlockState(pos))) || !may(pos)) {
 			return false;
 		}
 		if (stack.getItem() instanceof SpecialPlantable special) {
@@ -393,6 +458,9 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 			return false; // tags also name things that only their own mod can plant
 		}
 		BlockState state = item.getBlock().defaultBlockState();
+		if (!Seasons.mayPlant(level, pos, state)) {
+			return false;
+		}
 		if (!state.canSurvive(level, pos) || !level.isUnobstructed(state, pos, CollisionContext.empty()) || !level.setBlock(pos, state, Block.UPDATE_ALL)) {
 			return false;
 		}
@@ -403,10 +471,14 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		return true;
 	}
 
+	protected static boolean isWater(ServerLevel level, BlockPos pos) {
+		return level.getBlockState(pos).is(Blocks.WATER) && level.getFluidState(pos).isSource() && level.getBlockState(pos.above()).isAir();
+	}
+
 	/** Uses one bone meal there. */
 	protected final boolean boneMeal(ServerLevel level, BlockPos pos) {
 		int slot = find(tools, WorkSiteBlockEntity::isFertilizer);
-		if (slot < 0 || !may(pos)) {
+		if (slot < 0 || !may(pos) || !Seasons.mayFertilize(level, pos, level.getBlockState(pos))) {
 			return false;
 		}
 		ItemStack stack = tools.getStackInSlot(slot).copy();
@@ -694,6 +766,12 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		writeShown(tag);
 		kept.save(tag);
 		tag.putDouble("storedEnergy", energy);
+		if (paidFor != null) {
+			BlockPos p = paidFor.subtract(worldPosition);
+			tag.putIntArray("paidFor", new int[] {p.getX(), p.getY(), p.getZ()});
+			tag.putDouble("paid", paid);
+			tag.putDouble("toPay", toPay);
+		}
 		tag.put("mainInventory", main.serializeNBT(registries));
 		tag.put("plantableInventory", plants.serializeNBT(registries));
 		tag.put("miscInventory", tools.serializeNBT(registries));
@@ -724,6 +802,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		readOwn(tag);
 		kept.load(tag);
 		energy = Math.max(0.0D, tag.getDouble("storedEnergy"));
+		int[] p = tag.getIntArray("paidFor");
+		paidFor = p.length == 3 ? worldPosition.offset(p[0], p[1], p[2]) : null;
+		paid = paidFor == null ? 0.0D : Math.max(0.0D, tag.getDouble("paid"));
+		toPay = paidFor == null ? 0.0D : Math.max(0.0D, tag.getDouble("toPay"));
 		main.deserializeNBT(registries, tag.getCompound("mainInventory"));
 		plants.deserializeNBT(registries, tag.getCompound("plantableInventory"));
 		tools.deserializeNBT(registries, tag.getCompound("miscInventory"));

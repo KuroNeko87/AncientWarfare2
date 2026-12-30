@@ -202,7 +202,11 @@ What the farms know beyond the ordinary. Animals need no file but tags, see [the
 { "kind": "tree", "block": "minecraft:jungle_log", "leaves": "minecraft:jungle_leaves", "leaf_distance": 6, "search": "all_up_or_level" }
 { "kind": "tree_soil", "block": ["minecraft:dirt", "minecraft:grass_block"] }
 { "kind": "fruit", "block": "minecraft:sweet_berry_bush", "ripe": { "age": "3" }, "picked": { "age": "1" } }
+{ "kind": "pick", "block": "farmersdelight:tomatoes", "height": 3, "ripe": { "age": "3" }, "picked": { "age": "0" }, "drop": "farmersdelight:tomato", "drop_most": 2 }
+{ "kind": "grow", "block": "farmersdelight:rice", "in_water": true }
 ```
+
+`pick` is for the crop farm what `fruit` is for the fruit farm. `grow` is for plants that are sown and fertilized but never harvested themselves, because they turn into another block or carry the harvest on top.
 
 | | |
 |---|---|
@@ -210,6 +214,9 @@ What the farms know beyond the ordinary. Animals need no file but tags, see [the
 | `search` | Where the next block of the tree may be: `connected_up_or_level` (default), `connected_down_or_level`, `connected_around`, or over corners as well with `all_up_or_level`, `all_around` |
 | `ripe`, `picked` | Properties of the block when it can be picked, and what they become |
 | `drop` | This item instead of what the block drops |
+| `drop_most` | Between one and so many of `drop` |
+| `in_water` | Sown into a water source with air above |
+| `height` | For `pick`: how many blocks above each other are looked at |
 | `keeps_one` | One item of the harvest goes back into the plant |
 
 **To switch one off,** put a file with the same name into your datapack that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`; to change one, write it anew under the same name. `/reload` is enough.

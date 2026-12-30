@@ -17,8 +17,20 @@ With **shears** in *Tools* you get the leaves themselves instead of saplings, fo
 |---|---|
 | All trees of the game, cherry and mangrove too | |
 | Trees of other mods | Logs and leaves are recognized by their tags |
-| Dynamic Trees | Not yet. Its trees are left alone and its seeds are not taken |
+| Dynamic Trees | See below |
 | Large mushrooms, crimson and warped fungi | With their caps and shroomlights |
 | Chorus | Only branches that have finished growing. The flower is kept |
 
 **Careful with houses:** logs of the same kind that touch the tree belong to it. Planks and stripped logs do not. Leave a gap, or put the house on another claim.
+
+## Dynamic Trees
+
+The farm fells its trees as a whole, with everything that mod gives for them, and plants its seeds.
+
+- **When:** a tree is felled when it has stopped growing. With the settings of that mod this takes hours, and an oak then holds two to five logs. `dynamic_trees.fell_from_logs` in `ancientwarfare-automation-server.toml` fells earlier, from so many logs on.
+- **What it costs:** 25 units for each log, as with ordinary trees, and nothing for the leaves. A tree that costs more than the 150 units a site stores is paid for in parts; the window shows how far it is. What is paid is not lost, not even when the server stops.
+- **Seeds** go into *Saplings*. The farm keeps four blocks between trees, `dynamic_trees.spacing`, because their branches need room. So a larger area gives more trees, not a denser one.
+- **Bone meal** is used on saplings only.
+- A tree whose branches reach into a claim where you have no rights stays as a whole.
+
+Its fruit is picked by the [fruit farm](Fruit-Farm.md). `integrations.dynamic_trees = "OFF"` leaves all its trees alone.

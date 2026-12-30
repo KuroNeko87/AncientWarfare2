@@ -88,6 +88,9 @@ dependencies {
     compileOnly "maven.modrinth:better-combat:${better_combat_version}"
     compileOnly "maven.modrinth:playeranimator:${player_animator_version}"
     compileOnly "maven.modrinth:cloth-config:${cloth_config_version}" // named by Better Combat's config class
+    // Trees and seasons for work sites. Called only while these mods are there.
+    compileOnly "maven.modrinth:dynamictrees:${dynamic_trees_version}"
+    compileOnly "maven.modrinth:serene-seasons:${serene_seasons_version}"
     if (project.hasProperty('withBetterCombat')) {
         runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
         runtimeOnly "maven.modrinth:playeranimator:${player_animator_version}"

@@ -109,11 +109,11 @@ BLOCK = {"type": "string", "pattern": r"^#?([a-z0-9_.-]+:)?[a-z0-9_./-]+$"}
 BLOCKS = {"anyOf": [BLOCK, many(BLOCK, minItems=1)], "description": "An id or a #tag, or a list of them. Ids go before tags"}
 STATE = table({"type": ["string", "boolean", "number"]})
 farming = closed(["kind", "block"], **conditions, comment=comment,
-    kind=one("keep_bottom", "tall", "ripe", "take", "soil", "ignore", "tree", "tree_soil", "fruit", text="Crop farm: keep_bottom, tall, ripe, take, soil, ignore. Tree farm: tree, tree_soil. Fruit farm: fruit"),
-    block=BLOCKS, height=d(whole(1, 16), "For tall"), ripe=d(STATE, "For ripe and fruit: the block properties"), tilled=d(ID, "For soil: what a hoe makes of it. Without it, things are planted on it as it is"),
+    kind=one("keep_bottom", "tall", "ripe", "take", "soil", "ignore", "tree", "tree_soil", "fruit", "pick", "grow", text="Crop farm: keep_bottom, tall, ripe, take, pick, grow, soil, ignore. Tree farm: tree, tree_soil. Fruit farm: fruit"),
+    block=BLOCKS, height=d(whole(1, 16), "For tall; for pick: how many blocks above each other are looked at"), ripe=d(STATE, "For ripe, pick and fruit: the block properties"), tilled=d(ID, "For soil: what a hoe makes of it. Without it, things are planted on it as it is"),
     leaves=BLOCKS, leaf_distance=d(whole(1, 16), "For tree: how far leaves may be from the trunk. Default 5"),
     search=one("connected_up_or_level", "connected_down_or_level", "connected_around", "all_up_or_level", "all_around", text="For tree: where the next block may be. all: also over corners"),
-    picked=d(STATE, "For fruit: the properties after picking"), drop=d(ID, "For fruit: this item instead of what the block drops"), keeps_one=d(BOOL, "For fruit: one item goes back into the plant"))
+    picked=d(STATE, "For pick and fruit: the properties after picking"), drop=d(ID, "For pick and fruit: this item instead of what the block drops"), drop_most=d(whole(1, 64), "Between one and so many of it"), in_water=d(BOOL, "For the crop farm: sown into a water source"), keeps_one=d(BOOL, "For pick and fruit: one item goes back into the plant"))
 
 SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}

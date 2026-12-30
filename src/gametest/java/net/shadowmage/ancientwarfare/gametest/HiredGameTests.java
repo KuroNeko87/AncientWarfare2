@@ -32,6 +32,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.access.Access;
+import net.shadowmage.ancientwarfare.core.access.Integration;
+import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.access.Relation;
 import net.shadowmage.ancientwarfare.core.access.Verdict;
@@ -74,6 +76,9 @@ public class HiredGameTests {
 	@BeforeBatch(batch = BATCH)
 	public static void begin(ServerLevel level) {
 		level.getServer().setPvpAllowed(true); // a test server starts without
+		// These tests count what grows. Trees and seasons of other mods have their own, OtherModsGameTests.
+		Settings.set(AWCoreConfig.INTEGRATIONS.get(Integration.DYNAMIC_TREES), Integration.Mode.OFF);
+		Settings.set(AWCoreConfig.INTEGRATIONS.get(Integration.SERENE_SEASONS), Integration.Mode.OFF);
 		Settings.set(AWNpcConfig.ATTACK_STRANGERS, false); // or the people of neighbouring tests would go for each other
 		Access.register("tests", (Access.Teams) (server, owner, other) -> RELATIONS.getOrDefault(Set.of(owner.id(), other.id()), Relation.NONE));
 		Access.register("tests", (Access.Claims) (l, pos, owner, action) -> {
@@ -87,6 +92,8 @@ public class HiredGameTests {
 
 	@AfterBatch(batch = BATCH)
 	public static void end(ServerLevel level) {
+		Settings.set(AWCoreConfig.INTEGRATIONS.get(Integration.DYNAMIC_TREES), Integration.Mode.AUTO);
+		Settings.set(AWCoreConfig.INTEGRATIONS.get(Integration.SERENE_SEASONS), Integration.Mode.AUTO);
 		Settings.set(AWNpcConfig.ATTACK_STRANGERS, true);
 		Access.register("tests", (Access.Teams) null);
 		Access.register("tests", (Access.Claims) null);

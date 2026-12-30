@@ -90,7 +90,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Permanent identity of hired people, list of the baton's group | New, tested | Not in 1.12.2, where the baton forgot people who were packed up or revived. [hired-people.md](hired-people.md), `PersonGameTests` |
 | Quarry, its upgrades, chunk loaders and their upgrades | Ported, tested | `QuarryGameTests`, client run, restart |
 | Animal farm, fish farm | Ported, tested | `LivestockGameTests`, client run. Animals of Livestock Overhaul too |
-| Tree farm, fruit farm | Ported, tested | `OrchardGameTests`, client run. Fruit and trees of other mods: M3b-5 |
+| Tree farm, fruit farm | Ported, tested | `OrchardGameTests`, client run, `OtherModsGameTests` |
 | Crop farm; workers at work sites; work orders; upgrades for size, tools and enchanted tools; machine parts | Ported, tested | `WorkGameTests`, client run. Driving sites by torque: M4 |
 | Teams and claims | New, tested | [faction-integrations.md](faction-integrations.md). 1.12.2 knew teams of the scoreboard and FTB, but no claims |
 | Skins of players by name | Not started | Any of the mod's own skins can be chosen. The rest: M6b |

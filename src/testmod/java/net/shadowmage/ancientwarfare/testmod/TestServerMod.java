@@ -58,6 +58,7 @@ import net.shadowmage.ancientwarfare.gametest.WorkGameTests;
 import net.shadowmage.ancientwarfare.gametest.WorkEnergyGameTests;
 import net.shadowmage.ancientwarfare.gametest.LivestockGameTests;
 import net.shadowmage.ancientwarfare.gametest.OrchardGameTests;
+import net.shadowmage.ancientwarfare.gametest.OtherModsGameTests;
 
 import java.util.ArrayList;
 
@@ -70,7 +71,7 @@ public class TestServerMod {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PersonGameTests.class, WorkGameTests.class, WorkEnergyGameTests.class, OrchardGameTests.class, LivestockGameTests.class, QuarryGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
+		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PersonGameTests.class, WorkGameTests.class, WorkEnergyGameTests.class, OrchardGameTests.class, OtherModsGameTests.class, LivestockGameTests.class, QuarryGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
 			GameTestRegistry.register(tests);
 		}
 		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))

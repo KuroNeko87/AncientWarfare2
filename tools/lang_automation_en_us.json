@@ -52,5 +52,6 @@
  "gui.ancientwarfareautomation.quarry.full": "Waits: the storage is full",
  "gui.ancientwarfareautomation.chunk.own": "This chunk: always loaded",
  "gui.ancientwarfareautomation.chunk.kept": "Kept loaded. Click to let go",
- "gui.ancientwarfareautomation.chunk.free": "Not kept. Click to keep it loaded"
+ "gui.ancientwarfareautomation.chunk.free": "Not kept. Click to keep it loaded",
+ "gui.ancientwarfareautomation.felling": "Large tree: %s %% done"
 }

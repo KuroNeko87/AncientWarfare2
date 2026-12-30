@@ -1,0 +1,22 @@
+{
+ "kind": "pick",
+ "block": [
+  "farm_and_charm:tomato_crop",
+  "farm_and_charm:tomato_crop_body"
+ ],
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "farm_and_charm"
+  }
+ ],
+ "height": 4,
+ "ripe": {
+  "age": "4"
+ },
+ "picked": {
+  "age": "1"
+ },
+ "drop": "farm_and_charm:tomato",
+ "drop_most": 2
+}

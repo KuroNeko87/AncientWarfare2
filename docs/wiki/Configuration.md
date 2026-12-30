@@ -24,6 +24,8 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `integrations.better_combat` | `"AUTO"` | NPCs swing weapons with its animations, reach and pace. One of: AUTO, ON, OFF. |
 | `integrations.irons_spells` | `"AUTO"` | Creatures and NPCs with spells cast them. One of: AUTO, ON, OFF. |
 | `integrations.lootr` | `"AUTO"` | Loot chests of buildings are handed to Lootr, and per-player loot follows it. One of: AUTO, ON, OFF. |
+| `integrations.dynamic_trees` | `"AUTO"` | Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit. Off: they leave them alone. One of: AUTO, ON, OFF. |
+| `integrations.serene_seasons` | `"AUTO"` | Work sites plant and fertilize only what grows in the season. One of: AUTO, ON, OFF. |
 
 ## Buildings (server)
 
@@ -101,6 +103,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `npcs.melee_reach_modifier` | `0.0` | Added to the reach of NPCs in hand-to-hand combat, in blocks. Range: -10.0 ~ 10.0. |
 | `npcs.creatures_attack_npcs` | `true` | Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players. |
 | `npcs.use_shields` | `true` | NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away. |
+| `npcs.dimensions_by_the_clock` | `["twilightforest:twilight_forest"]` | Dimensions where the sun stands still, but people go to bed by the clock of the overworld, as in 1.12.2 for the Twilight Forest. In all others without day and night, people work without sleep, in day and night shifts alike. |
 | **`[experience]`** | | NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions. |
 | `experience.combat_max_level` | `10` |  Range: 0 ~ 1000. |
 | `experience.worker_max_level` | `10` | Everybody who does not fight. Range: 0 ~ 1000. |
@@ -156,6 +159,9 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `energy.efficiency.tool_quality_1` | `0.05` |  Range: 0.0 ~ 0.95. |
 | `energy.efficiency.tool_quality_2` | `0.15` |  Range: 0.0 ~ 0.95. |
 | `energy.efficiency.tool_quality_3` | `0.25` |  Range: 0.0 ~ 0.95. |
+| **`[dynamic_trees]`** | | Tree farms with Dynamic Trees. |
+| `dynamic_trees.fell_from_logs` | `0` | Fell a tree already when it holds this many logs. 0: when it has stopped growing, which takes hours with the settings of that mod. An oak then holds two to five. Range: 0 ~ 1000. |
+| `dynamic_trees.spacing` | `4` | How many blocks a new seed keeps away from other trees and saplings. Its trees need room for their branches. Range: 1 ~ 16. |
 
 ## Work sites (client)
 

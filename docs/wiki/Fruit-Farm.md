@@ -11,6 +11,7 @@ It looks up to seven blocks high, so the area is the ground below the fruit.
 | Cocoa | Picked when ripe. Put beans into *Cocoa beans*, and it plants them wherever a field of the area is beside a jungle log |
 | Sweet berries | Picked when ripe |
 | Glow berries | Picked from cave vines |
+| Fruit on trees of Dynamic Trees | Taken when ripe; the tree brings forth new ones |
 | Fruit of other mods | With a [farming file](../datapack-reference.md#datanamespaceaw_farmingnamejson) |
 
 Bone meal in *Bone meal* makes all of these grow faster.

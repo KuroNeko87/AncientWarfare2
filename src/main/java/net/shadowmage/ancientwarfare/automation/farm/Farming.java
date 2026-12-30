@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.RandomSource;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -42,6 +44,10 @@ public class Farming extends SimpleJsonResourceReloadListener {
 		RIPE,
 		/** Taken as it stands, and never planted. */
 		TAKE,
+		/** Picked when it is ripe, and grows again. */
+		PICK,
+		/** Sown and fertilized but not harvested: it turns into something else, or carries what is harvested above it. */
+		GROW,
 		/** No crop: ground that something can be planted on, or that can be tilled. */
 		SOIL,
 		/** Left alone by the crop farm. */
@@ -90,8 +96,12 @@ public class Farming extends SimpleJsonResourceReloadListener {
 		}
 	}
 
-	/** @param leaves how far they may be from the trunk is in {@code height}; @param picked what the block looks like afterwards; @param drop instead of what the block drops; @param keepsOne one goes back into the plant */
-	public record Entry(Kind kind, Blocks block, int height, Map<String, String> ripe, @Nullable Block tilled, Blocks leaves, Search search, Map<String, String> picked, @Nullable Item drop, boolean keepsOne) {
+	/** @param leaves how far they may be from the trunk is in {@code height}; @param picked what the block looks like afterwards; @param drop instead of what the block drops; @param dropMost so many of them at most, one at least; @param keepsOne one goes back into the plant; @param inWater sown into water */
+	public record Entry(Kind kind, Blocks block, int height, Map<String, String> ripe, @Nullable Block tilled, Blocks leaves, Search search, Map<String, String> picked, @Nullable Item drop, int dropMost, boolean keepsOne, boolean inWater) {
+		ItemStack dropped(RandomSource random) {
+			return new ItemStack(drop, 1 + random.nextInt(dropMost));
+		}
+
 		boolean matches(BlockState state) {
 			return block.has(state);
 		}
@@ -188,7 +198,7 @@ public class Farming extends SimpleJsonResourceReloadListener {
 	public static void use(List<Entry> entries) {
 		// A block that is named goes before a tag that has it, whatever the files are called.
 		List<Entry> sorted = entries.stream().sorted(java.util.Comparator.comparing(e -> e.block.names.stream().anyMatch(n -> n.startsWith("#")))).toList();
-		crops = only(sorted, EnumSet.of(Kind.KEEP_BOTTOM, Kind.TALL, Kind.RIPE, Kind.TAKE, Kind.IGNORE));
+		crops = only(sorted, EnumSet.of(Kind.KEEP_BOTTOM, Kind.TALL, Kind.RIPE, Kind.TAKE, Kind.IGNORE, Kind.PICK, Kind.GROW));
 		soils = only(sorted, EnumSet.of(Kind.SOIL));
 		trees = only(sorted, EnumSet.of(Kind.TREE));
 		treeSoils = only(sorted, EnumSet.of(Kind.TREE_SOIL));
@@ -215,10 +225,10 @@ public class Farming extends SimpleJsonResourceReloadListener {
 	}
 
 	private static Entry fromJson(JsonObject json) {
-		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "kind", "block", "height", "ripe", "tilled", "leaves", "leaf_distance", "search", "picked", "drop", "keeps_one"), "farming file");
+		ReplacementRule.unknownKeys(json, Set.of(DataFiles.CONDITIONS, "comment", "kind", "block", "height", "ripe", "tilled", "leaves", "leaf_distance", "search", "picked", "drop", "drop_most", "keeps_one", "in_water"), "farming file");
 		Kind kind = choice(json, "kind", Kind.values(), Kind::key, null);
 		boolean tree = kind == Kind.TREE;
-		boolean fruit = kind == Kind.FRUIT;
+		boolean fruit = kind == Kind.FRUIT || kind == Kind.PICK;
 		Blocks block = blocks(json, "block");
 		int height = GsonHelper.getAsInt(json, tree ? "leaf_distance" : "height", tree ? 5 : 1);
 		if (height < 1 || height > 16 || kind == Kind.TALL && !json.has("height")) {
@@ -234,8 +244,12 @@ public class Farming extends SimpleJsonResourceReloadListener {
 			ResourceLocation what = ResourceLocation.parse(GsonHelper.getAsString(json, "drop"));
 			drop = BuiltInRegistries.ITEM.getOptional(what).orElseThrow(() -> new JsonParseException("there is no item " + what));
 		}
+		int most = GsonHelper.getAsInt(json, "drop_most", 1);
+		if (most < 1 || most > 64 || most > 1 && drop == null) {
+			throw new JsonParseException("drop_most must be from 1 to 64, and needs a drop");
+		}
 		return new Entry(kind, block, height, kind == Kind.RIPE || fruit ? properties(json, "ripe", block) : Map.of(), tilled, tree ? blocks(json, "leaves") : new Blocks(List.of()),
-				tree ? choice(json, "search", Search.values(), Search::key, Search.CONNECTED_UP_OR_LEVEL) : Search.CONNECTED_UP_OR_LEVEL, fruit ? properties(json, "picked", block) : Map.of(), drop, GsonHelper.getAsBoolean(json, "keeps_one", false));
+				tree ? choice(json, "search", Search.values(), Search::key, Search.CONNECTED_UP_OR_LEVEL) : Search.CONNECTED_UP_OR_LEVEL, fruit ? properties(json, "picked", block) : Map.of(), drop, most, GsonHelper.getAsBoolean(json, "keeps_one", false), GsonHelper.getAsBoolean(json, "in_water", false));
 	}
 
 	private static <T> T choice(JsonObject json, String key, T[] all, java.util.function.Function<T, String> name, @Nullable T otherwise) {

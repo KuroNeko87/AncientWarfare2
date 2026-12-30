@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation.farm;
 
+import net.shadowmage.ancientwarfare.automation.config.AWAutomationConfig;
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.SpecialPlantable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -32,6 +34,12 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 	/** What is left of the tree at work. Saved, because without its foot nobody would find the rest again. */
 	private final Set<BlockPos> leaves = new LinkedHashSet<>();
 	private final Set<BlockPos> trunk = new LinkedHashSet<>();
+	/** Feet of trees that another mod fells as a whole. */
+	private final Set<BlockPos> whole = new LinkedHashSet<>();
+	/** What was found out about the first of them, and when. */
+	@Nullable
+	private TreeMod.Tree first;
+	private long looked;
 	private final Set<BlockPos> plant = new LinkedHashSet<>();
 	private final Set<BlockPos> fertilize = new LinkedHashSet<>();
 
@@ -48,12 +56,18 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 	protected void areaChanged() {
 		leaves.clear();
 		trunk.clear();
+		whole.clear();
+		first = null;
 		plant.clear();
 		fertilize.clear();
 	}
 
 	@Override
 	protected boolean isPlant(ItemStack stack) {
+		TreeMod mod = TreeMod.get();
+		if (mod != null && mod.isSeed(stack)) {
+			return true;
+		}
 		return stack.getItem() instanceof SpecialPlantable || stack.getItem() instanceof BlockItem item && (stack.is(ItemTags.SAPLINGS) || stack.is(AncientWarfareAutomation.SAPLINGS) || item.getBlock() instanceof SaplingBlock || item.getBlock() instanceof MushroomBlock || item.getBlock() instanceof FungusBlock);
 	}
 
@@ -74,9 +88,15 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 			return;
 		}
 		BlockState state = level.getBlockState(pos);
+		TreeMod mod = TreeMod.get();
 		if (isFree(state)) {
-			if (Farming.isTreeSoil(level.getBlockState(pos.below()))) {
+			if (Farming.isTreeSoil(level.getBlockState(pos.below())) || mod != null && mod.isGround(level.getBlockState(pos.below()))) {
 				plant.add(pos);
+			}
+		} else if (mod != null && mod.isGround(level.getBlockState(pos.below())) && mod.tree(level, pos) != null) {
+			TreeMod.Tree tree = mod.tree(level, pos);
+			if (isLarge(tree) && tree.branches().stream().allMatch(this::may)) {
+				whole.add(pos); // bone meal would only make such trees grow by one small step each time, so it is kept for saplings
 			}
 		} else if (grows(level, pos, state)) {
 			fertilize.add(pos);
@@ -90,8 +110,14 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 		}
 	}
 
+	private static boolean isLarge(TreeMod.Tree tree) {
+		int logs = AWAutomationConfig.TREE_LOGS.get();
+		return tree.grown() || logs > 0 && tree.logs() >= logs;
+	}
+
 	private static boolean grows(ServerLevel level, BlockPos pos, BlockState state) {
-		return (state.getBlock() instanceof SaplingBlock || state.getBlock() instanceof MushroomBlock || state.getBlock() instanceof FungusBlock || state.is(BlockTags.SAPLINGS))
+		TreeMod mod = TreeMod.get();
+		return (mod != null && mod.isSapling(state) || state.getBlock() instanceof SaplingBlock || state.getBlock() instanceof MushroomBlock || state.getBlock() instanceof FungusBlock || state.is(BlockTags.SAPLINGS))
 				&& state.getBlock() instanceof BonemealableBlock b && b.isValidBonemealTarget(level, pos, state);
 	}
 
@@ -105,8 +131,55 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 		if (!leaves.isEmpty()) {
 			return find(tools, TreeFarmBlockEntity::isShears) >= 0 && level.getBlockState(leaves.iterator().next()).getBlock() instanceof IShearable ? new Job(1.0D, l -> cut(l, leaves, true)) : new Job(0.1D, l -> cut(l, leaves, false));
 		}
+		if (trunk.isEmpty() && !whole.isEmpty()) {
+			BlockPos foot = whole.iterator().next();
+			TreeMod mod = TreeMod.get();
+			if (first == null || level.getGameTime() - looked > 100 || level.getGameTime() < looked) {
+				looked = level.getGameTime();
+				first = mod != null && level instanceof ServerLevel server && server.isLoaded(foot) ? mod.tree(server, foot) : null;
+			}
+			if (first == null) {
+				first(whole); // gone, or to be found again
+			} else {
+				return new Job(0.5D * Math.max(1.0D, first.logs()), this::fell, foot);
+			}
+		}
 		return !trunk.isEmpty() ? new Job(0.5D, l -> cut(l, trunk, false)) : !plant.isEmpty() && find(plants, this::isPlant) >= 0 ? new Job(1.0D, this::plant)
 				: !fertilize.isEmpty() && find(tools, WorkSiteBlockEntity::isFertilizer) >= 0 ? new Job(1.0D, this::fertilize) : null;
+	}
+
+	/** A log costs as much as one of an ordinary tree, its leaves nothing. */
+	private boolean fell(ServerLevel level) {
+		BlockPos foot = whole.iterator().next();
+		TreeMod mod = TreeMod.get();
+		TreeMod.Tree tree = mod == null ? null : mod.tree(level, foot);
+		if (tree == null || !tree.branches().stream().allMatch(this::may)) {
+			first(whole);
+			first = null;
+			return false;
+		}
+		ItemStack axe = tool(level, Items.DIAMOND_AXE);
+		if (!fits(mod.wood(level, foot, axe))) {
+			return false; // what is paid stays paid
+		}
+		first(whole);
+		first = null;
+		if (!agreed(level, foot, level.getBlockState(foot))) {
+			return false;
+		}
+		store(level, foot, mod.fell(level, foot, hand(level), axe));
+		return true;
+	}
+
+	/** Such a tree is paid for in parts. */
+	@Override
+	protected int status() {
+		return paidPercent();
+	}
+
+	@Override
+	public Component describe(int status) {
+		return status < 0 ? null : Component.translatable("gui.ancientwarfareautomation.felling", status);
 	}
 
 	/** Leaves wither while others are cut. That is no work. */
@@ -152,7 +225,8 @@ public class TreeFarmBlockEntity extends WorkSiteBlockEntity {
 			BlockPos pos = first(plant);
 			for (int i = 0; i < plants.getSlots(); i++) {
 				ItemStack stack = plants.getStackInSlot(i).copy();
-				if (!stack.isEmpty() && isPlant(stack) && put(level, pos, stack)) {
+				TreeMod mod = TreeMod.get();
+				if (!stack.isEmpty() && isPlant(stack) && (mod != null && mod.isSeed(stack) ? isFree(level.getBlockState(pos)) && may(pos) && mod.plant(level, pos, stack, AWAutomationConfig.TREE_SPACING.get()) : put(level, pos, stack))) {
 					plants.setStackInSlot(i, stack);
 					return true;
 				}

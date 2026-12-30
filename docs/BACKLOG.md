@@ -35,11 +35,11 @@ IDs are never reused. State: open, active, done, dropped.
 | W-022 | M3a | done | FTB Teams, FTB Chunks, Open Parties and Claims, scoreboard teams; unknown means no |
 | W-023 | M3a | done | Move orders come first (Tweaked) |
 | W-024 | M3a | done | `docs/faction-integrations.md` |
-| W-030 | M3b | open | Work sites: crops and trees are done; animals, fish, mushrooms and the like |
+| W-030 | M3b | done | Work sites: crops, trees, fruit, mushrooms, animals, fish |
 | W-031 | M3b | done | Quarry; it fires harvest events (Tweaked) |
 | W-032 | M3a | done | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
-| W-033 | M3b | open | Seasons, food freshness, crops of Farmer's Delight and others |
-| W-034 | M3b | open | Working hours by dimension, for the Twilight Forest |
+| W-033 | M3b | done | Seasons, food freshness, crops of Farmer's Delight and others |
+| W-034 | M3b | done | Working hours by dimension, for the Twilight Forest |
 | W-040 | M4 | open | Torque network, generators, conduits, storage |
 | W-041 | M4 | open | Warehouse, stock viewer, mailboxes, couriers |
 | W-042 | M4 | open | Automatic crafting |

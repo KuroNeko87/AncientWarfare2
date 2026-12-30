@@ -56,7 +56,15 @@ public class FruitFarmBlockEntity extends WorkSiteBlockEntity {
 
 	// ---- looking
 
+	/** Hangs on a tree that brings forth new fruit by itself, so it is taken as a whole. */
+	private static boolean isWhole(BlockState state) {
+		return TreeMod.get() != null && TreeMod.get().isFruit(state);
+	}
+
 	private static boolean isRipe(BlockState state) {
+		if (isWhole(state)) {
+			return TreeMod.get().isRipe(state);
+		}
 		if (state.is(Blocks.COCOA)) {
 			return state.getValue(CocoaBlock.AGE) == CocoaBlock.MAX_AGE;
 		}
@@ -76,7 +84,7 @@ public class FruitFarmBlockEntity extends WorkSiteBlockEntity {
 	}
 
 	private static boolean grows(ServerLevel level, BlockPos pos, BlockState state) {
-		return (state.is(Blocks.COCOA) || Farming.fruit(state) != null) && !isRipe(state) && state.getBlock() instanceof BonemealableBlock b && b.isValidBonemealTarget(level, pos, state);
+		return (state.is(Blocks.COCOA) || isWhole(state) || Farming.fruit(state) != null) && !isRipe(state) && state.getBlock() instanceof BonemealableBlock b && b.isValidBonemealTarget(level, pos, state);
 	}
 
 	@Override
@@ -106,9 +114,17 @@ public class FruitFarmBlockEntity extends WorkSiteBlockEntity {
 		if (!isRipe(state) || !may(pos)) {
 			return false;
 		}
+		if (isWhole(state)) {
+			List<ItemStack> all = drops(level, pos, state);
+			if (!fits(all) || !take(level, pos, state)) {
+				return false;
+			}
+			store(level, pos, all);
+			return true;
+		}
 		Farming.Entry fruit = Farming.fruit(state);
 		boolean cocoa = fruit == null;
-		List<ItemStack> goods = !cocoa && fruit.drop() != null ? new java.util.ArrayList<>(List.of(new ItemStack(fruit.drop()))) : drops(level, pos, state);
+		List<ItemStack> goods = !cocoa && fruit.drop() != null ? new java.util.ArrayList<>(List.of(fruit.dropped(level.random))) : drops(level, pos, state);
 		if (goods.isEmpty() || !fits(goods)) {
 			return false;
 		}

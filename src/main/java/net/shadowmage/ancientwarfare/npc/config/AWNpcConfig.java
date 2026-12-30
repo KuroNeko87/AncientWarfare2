@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.config;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
@@ -41,9 +42,13 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue TOWN_RANGE;
 	public static final ModConfigSpec.IntValue TOWN_INTERVAL;
 
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> CLOCK_DIMENSIONS;
+
 	static {
 		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.push("npcs");
+		CLOCK_DIMENSIONS = b.comment("Dimensions where the sun stands still, but people go to bed by the clock of the overworld, as in 1.12.2 for the Twilight Forest.",
+				"In all others without day and night, people work without sleep, in day and night shifts alike.").defineListAllowEmpty("dimensions_by_the_clock", List.of("twilightforest:twilight_forest"), () -> "minecraft:the_nether", o -> o instanceof String s && ResourceLocation.tryParse(s) != null);
 		VANILLA_DROP_CHANCE = b.comment("NPCs drop what they carry as rarely as zombies do. Off: always.").define("vanilla_equipment_drop_chance", true);
 		HOME_RANGE = b.comment("How far NPCs go from the place where they came into the world.").defineInRange("home_range", 30, 4, 256);
 		FIGHT_MONSTERS = b.comment("NPCs attack the creatures their faction dislikes (its \"targets\" tag), not only players and other factions.").define("fight_creatures", true);

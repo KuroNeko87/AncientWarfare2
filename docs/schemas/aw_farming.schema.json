@@ -32,9 +32,11 @@
     "ignore",
     "tree",
     "tree_soil",
-    "fruit"
+    "fruit",
+    "pick",
+    "grow"
    ],
-   "description": "Crop farm: keep_bottom, tall, ripe, take, soil, ignore. Tree farm: tree, tree_soil. Fruit farm: fruit"
+   "description": "Crop farm: keep_bottom, tall, ripe, take, pick, grow, soil, ignore. Tree farm: tree, tree_soil. Fruit farm: fruit"
   },
   "block": {
    "anyOf": [
@@ -57,7 +59,7 @@
    "type": "integer",
    "minimum": 1,
    "maximum": 16,
-   "description": "For tall"
+   "description": "For tall; for pick: how many blocks above each other are looked at"
   },
   "ripe": {
    "type": "object",
@@ -68,7 +70,7 @@
      "number"
     ]
    },
-   "description": "For ripe and fruit: the block properties"
+   "description": "For ripe, pick and fruit: the block properties"
   },
   "tilled": {
    "type": "string",
@@ -117,16 +119,26 @@
      "number"
     ]
    },
-   "description": "For fruit: the properties after picking"
+   "description": "For pick and fruit: the properties after picking"
   },
   "drop": {
    "type": "string",
    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
-   "description": "For fruit: this item instead of what the block drops"
+   "description": "For pick and fruit: this item instead of what the block drops"
+  },
+  "drop_most": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 64,
+   "description": "Between one and so many of it"
+  },
+  "in_water": {
+   "type": "boolean",
+   "description": "For the crop farm: sown into a water source"
   },
   "keeps_one": {
    "type": "boolean",
-   "description": "For fruit: one item goes back into the plant"
+   "description": "For pick and fruit: one item goes back into the plant"
   }
  }
 }

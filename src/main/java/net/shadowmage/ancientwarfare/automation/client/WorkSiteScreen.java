@@ -188,7 +188,8 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 				graphics.drawString(font, energy, imageWidth - 8 - font.width(energy), 22, TEXT, false);
 				Component status = menu.site == null ? null : menu.site.describe(menu.status());
 				if (status != null) {
-					graphics.drawString(font, status, 8, 90, TEXT, false);
+					boolean below = menu.site.uses(Store.PLANTS); // then the places for plants and tools stand there
+					graphics.drawString(font, status, below ? imageWidth - 8 - font.width(status) : 8, below ? inventoryLabelY : 90, TEXT, false);
 				}
 				if (menu.site == null || menu.site.uses(Store.PLANTS)) {
 					graphics.drawString(font, text("plants." + kind()), 8, 90, TEXT, false);

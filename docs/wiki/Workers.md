@@ -19,6 +19,8 @@ A worker brings energy to a [work site](Work-Sites.md), and the site does the wo
 
 He does not work while he is hungry, at night, after getting wet until the rain is over, or while a town hall sounds the alarm. Give him a home with a bed.
 
+Where there is no day and night, as in the Nether and the End, he works without sleep. In the Twilight Forest he keeps the hours of the overworld. `dimensions_by_the_clock` in `ancientwarfare-npc-server.toml` lists such places.
+
 ## Work orders
 
 Made at the engineering station from gray dye, paper and planks, one below the other. Needs the research *Leadership*.
