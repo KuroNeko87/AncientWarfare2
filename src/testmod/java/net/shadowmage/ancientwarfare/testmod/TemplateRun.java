@@ -82,6 +82,10 @@ final class TemplateRun {
 		all = Buildings.all().values().stream().filter(b -> b.id().getNamespace().equals(namespace)).sorted(java.util.Comparator.comparing(b -> b.id().toString())).toList();
 		next = first;
 		stage = 0;
+		// Since 1.21 only a few chunks around the spawn are active; sand that falls would hang in the air elsewhere.
+		// And without a player or a forced chunk nothing falls at all after 300 ticks.
+		level.setChunkForced(0, 0, true);
+		level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_SPAWN_CHUNK_RADIUS).set(20, level.getServer());
 		System.out.println("AWTEMPLATES " + all.size());
 		return all.size();
 	}
