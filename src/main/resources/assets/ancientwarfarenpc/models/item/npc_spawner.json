@@ -35,6 +35,12 @@
     "ancientwarfarenpc:kind": 0.5
    },
    "model": "ancientwarfarenpc:item/npc_spawner_trader"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.6
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_bard"
   }
  ]
 }

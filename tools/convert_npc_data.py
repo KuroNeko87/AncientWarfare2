@@ -19,7 +19,7 @@ ATTRIBUTES = {"generic.maxHealth": "health", "generic.movementSpeed": "speed", "
               "generic.armorToughness": "armor_toughness", "generic.knockbackResistance": "knockback_resistance"}
 MOUNTS = {"EntityHorse": "horse", "EntitySkeletonHorse": "skeleton_horse", "EntityZombieHorse": "zombie_horse", "EntityChicken": "chicken", "EntitySpider": "spider", "EntityLlama": "llama", "EntityPig": "pig",
           "EntityPolarBear": "polar_bear"}
-RENAMED = {"minecraft:skull": "minecraft:skeleton_skull"}
+RENAMED = {"minecraft:skull": "minecraft:skeleton_skull", f"{NS}:bard_instrument": f"{NS}:bard_instrument_lute"}
 def person(j):
     out = {}
     for k, v in j.items():
@@ -88,6 +88,10 @@ for f in sorted((src / "textures/items/npc").glob("*.png")):
     if not SKIP.search(f.stem) and not re.search("instrument|spawner", f.stem):
         (out / "textures/item").mkdir(parents=True, exist_ok=True); shutil.copyfile(f, out / "textures/item" / f.name)
 shutil.copyfile(src / "textures/items/npc/coin.png", out / "textures/item/coin.png")
+INSTRUMENTS = ("lute", "flute", "harp", "drum")
+for n in INSTRUMENTS:
+    shutil.copyfile(src / f"textures/items/npc/instrument_{n}.png", out / f"textures/item/instrument_{n}.png")
+    write(out / f"models/item/bard_instrument_{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/instrument_{n}"}})
 shutil.copyfile(src / "textures/items/npc/food_bundle.png", out / "textures/item/food_bundle.png")
 write(out / "models/item/food_bundle.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/food_bundle"}})
 write(out / "models/item/coin.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/coin"}})
@@ -101,7 +105,7 @@ for f in (out / "models/item").glob("*.json"):  # nothing may point at a missing
         if t.startswith(NS) and not (out / f"textures/{t.split(':')[1]}.png").exists(): raise SystemExit(f"{f.name}: no texture {t}")
 
 # ---- hired people: contracts, orders, town hall, icons
-SPAWNER = {"combat": "soldier", "worker": "miner", "priest": "priest", "courier": "courier", "trader": "trader"}
+SPAWNER = {"combat": "soldier", "worker": "miner", "priest": "priest", "courier": "courier", "trader": "trader", "bard": "bard"}
 paper = [f"{NS}:item/{n}" for n in ("spawner_base", "spawner_overlay_bottom", "spawner_overlay_top")]
 for n in ["spawner_base", "spawner_overlay_bottom", "spawner_overlay_top"] + [f"spawner_{v}" for v in SPAWNER.values()]:
     shutil.copyfile(src / f"textures/items/npc/{n}.png", out / f"textures/item/{n}.png")
@@ -123,16 +127,18 @@ write(res / f"data/{NS}/tags/items/medic_tools.json", {"values": ["minecraft:app
 p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"; now = json.loads(p.read_text("utf-8"))["values"]
 write(p, {"values": sorted(set(now) | {f"{NS}:town_hall"})})
 ORE = {"INGOTGOLD": "forge:ingots/gold", "INGOTIRON": "forge:ingots/iron", "GEMDIAMOND": "forge:gems/diamond", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "LOGWOOD": "minecraft:logs", "CHEST": "forge:chests/wooden",
-       "PAPER": None, "DYERED": "forge:dyes/red", "DYEBLACK": "forge:dyes/black", "DYEGREEN": "forge:dyes/green", "STONE": "forge:stone", "COBBLESTONE": "forge:cobblestone", "FOODBUNDLE": None}
+       "PAPER": None, "DYERED": "forge:dyes/red", "DYEBLACK": "forge:dyes/black", "DYEGREEN": "forge:dyes/green", "STRING": "forge:string", "LEATHER": "forge:leather", "STONE": "forge:stone", "COBBLESTONE": "forge:cobblestone", "FOODBUNDLE": None}
 PLAIN = {"PAPER": "minecraft:paper", "FOODBUNDLE": f"{NS}:food_bundle"}
 def part(o):
     n = o["item"]
+    if n == f"{NS}:bard_instrument": return {"item": f"{n}_{INSTRUMENTS[o['data']]}"}
     if n.startswith("#"): return {"item": PLAIN[n[1:]]} if n[1:] in PLAIN else {"tag": ORE[n[1:]]}
     if n == "minecraft:wool" and o["data"] == 0: return {"item": "minecraft:white_wool"}
     if n in ("minecraft:stone", "minecraft:wooden_pickaxe", "minecraft:wooden_sword", "minecraft:book", "minecraft:stonebrick"): return {"item": n.replace("stonebrick", "stone_bricks")}
     raise SystemExit(f"unmapped item {n}")
-for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "wooden stone iron gold diamond".split()] + ["combat_order", "upkeep_order", "trade_order", "town_hall"]:
+for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "wooden stone iron gold diamond".split()] + ["combat_order", "upkeep_order", "trade_order", "town_hall"] + [f"bard_instrument_{n}" for n in INSTRUMENTS]:
     r = json.loads((src / f"research_recipes/npc/{name}.json").read_text("utf-8"))
+    if name.startswith("bard_"): r["result"]["item"] = f"{NS}:{name}"
     result = {"item": r["result"]["item"], **({"nbt": {"npcType": name[8:]}} if name.startswith("spawner_") else {})}
     write(res / f"data/ancientwarfare/recipes/npc/{name}.json", {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}", "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})
 

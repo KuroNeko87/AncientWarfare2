@@ -53,7 +53,7 @@ final class LegacyStates {
 		CompoundTag block = new CompoundTag();
 		block.putInt("state", 0);
 		block.put("pos", ints(0, 0, 0));
-		block.put("nbt", blockEntity);
+		block.put("nbt", blockEntity.copy());
 		ListTag blocks = new ListTag();
 		blocks.add(block);
 		ListTag palette = new ListTag();
@@ -61,8 +61,12 @@ final class LegacyStates {
 		ListTag entities = new ListTag();
 		if (entity != null) {
 			CompoundTag e = new CompoundTag();
-			e.put("nbt", entity);
+			e.put("nbt", entity.copy());
 			entities.add(e);
+		}
+		if (from == V1_12_2) {
+			OldItems.separateAll(blocks);
+			OldItems.separateAll(entities);
 		}
 		CompoundTag file = new CompoundTag();
 		file.put("size", ints(1, 1, 1));

@@ -28,9 +28,9 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Defenders in the way glow for 5 minutes | `4e42aafdb` | Yes |
 | Faction chests are protected unless the building is claimed or nobody is looking (stealing) | `4e42aafdb`, `7438acadc` | Yes |
 | Blocks of faction buildings take 100 times as long to mine | `AWCoreStatics` | Yes |
-| Stealth: sneaking, invisibility and cover shorten the range at which NPCs notice | `ca9d44db5` | No |
-| Nemesis factions: killing one faction pleases its enemies | `a1aa11cd6` | No |
-| NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | No |
+| Stealth: sneaking, invisibility and cover shorten the range at which NPCs notice | `ca9d44db5` | Yes |
+| Nemesis factions: killing one faction pleases its enemies | `a1aa11cd6` | Yes, as `rivals` in the faction files |
+| NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | Dialogue yes, as `aw_dialogue` files |
 | Longer lists of creatures that NPCs fight | `4e42aafdb`, `f0da925d9` | Partly: as entity tags with vanilla creatures. Other mods' creatures are not listed yet |
 | `mob_replacement`: stand-ins for spawner creatures of missing mods | `d577bcf60` and later | Replaced by datapack rules for blocks, creatures, items, loot and spells |
 | `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
@@ -227,7 +227,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Bard songs, siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -239,6 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | COMMIT, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |
 | 2026-12-31 | `29b419e82`, after alpha 11 | M5-1: people of factions talk, stealth, rivals |
 | 2026-12-30 | `68c6e739b`, `377bc3cf1`, alpha 11 | M4-4: the shaft coupling for Create. M4 complete |
 | 2026-12-30 | `9239ba6f7`, `b5d165ef0`, after alpha 10 | M4-3: backpacks, mailboxes, couriers with routing orders, traders with trade orders |

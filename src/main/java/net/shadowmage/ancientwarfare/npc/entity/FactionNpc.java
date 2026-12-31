@@ -88,7 +88,7 @@ import java.util.UUID;
 public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	private static final EntityDataAccessor<String> FACTION = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.STRING);
 	/** Of 1.12.2 NPCs, for later: nothing reads these yet, but they must not get lost. */
-	private static final List<String> KEPT = List.of("tuneData", "npcAIOrders", "spells");
+	private static final List<String> KEPT = List.of("npcAIOrders", "spells");
 
 	private final NpcRole role;
 	@Nullable
@@ -98,6 +98,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	private final CompoundTag kept = new CompoundTag();
 	private boolean customEquipment;
 	private Offers offers = new Offers();
+	private Songs songs = Songs.NONE;
 	/** A list from a datapack this trader is still to get. */
 	@Nullable
 	private ResourceLocation tradeList;
@@ -136,6 +137,9 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				goalSelector.addGoal(1, new PanicGoal(this, 1.25D));
 				if (role == NpcRole.TRADER) {
 					goalSelector.addGoal(2, new Serve(this));
+				}
+				if (role == NpcRole.BARD) {
+					goalSelector.addGoal(3, new SingGoal(this, () -> songs));
 				}
 			}
 			case MELEE -> {
@@ -360,6 +364,17 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 		}
 		player.sendSystemMessage(Component.literal("[").append(getDisplayName()).append("] ").withStyle(ChatFormatting.YELLOW).append(line.copy().withStyle(s -> s.getColor() == null ? s.withColor(ChatFormatting.WHITE) : s)));
 		return true;
+	}
+
+	@Nullable
+	@Override
+	public Songs songs() {
+		return role == NpcRole.BARD ? songs : null;
+	}
+
+	@Override
+	public void setSongs(Songs songs) {
+		this.songs = songs;
 	}
 
 	// ---- trading
@@ -654,6 +669,9 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	public void addAdditionalSaveData(CompoundTag tag) {
 		super.addAdditionalSaveData(tag);
 		tag.merge(kept);
+		if (role == NpcRole.BARD) {
+			tag.put("tuneData", songs.save());
+		}
 		if (role == NpcRole.TRADER) {
 			if (tradeList != null) {
 				tag.putString("trades", tradeList.toString());
@@ -715,6 +733,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				kept.put(key, tag.get(key).copy());
 			}
 		}
+		songs = Songs.read(tag.getCompound("tuneData"));
 		if (role == NpcRole.TRADER) {
 			offers = Offers.read(tag.getCompound("tradeList"), registryAccess());
 			nothingToSell = tag.contains("tradeList");

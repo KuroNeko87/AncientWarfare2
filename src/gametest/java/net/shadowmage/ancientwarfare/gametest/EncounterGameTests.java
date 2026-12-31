@@ -643,7 +643,7 @@ public class EncounterGameTests {
 		for (Faction faction : Factions.all().values()) {
 			check(Factions.all().keySet().containsAll(faction.enemies()), faction.name() + " has enemies that do not exist: " + faction.enemies());
 			faction.people().forEach((role, t) -> {
-				t.equipment().values().forEach(i -> check(BuiltInRegistries.ITEM.containsKey(i) || i.getPath().equals("bard_instrument"), faction.name() + " " + role + " carries " + i));
+				t.equipment().values().forEach(i -> check(BuiltInRegistries.ITEM.containsKey(i), faction.name() + " " + role + " carries " + i));
 				check(t.lootTable() == null || t.lootTable().getPath().equals("empty") || h.getLevel().getServer().reloadableRegistries().getKeys(Registries.LOOT_TABLE).contains(t.lootTable()), "no loot table " + t.lootTable());
 				check(BuiltInRegistries.ENTITY_TYPE.containsKey(t.mount()), "no mount " + t.mount());
 			});

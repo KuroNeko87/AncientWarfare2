@@ -91,6 +91,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 136 | Nemesis pairs are `rivals` in the faction files, any number for each. What people say is in `aw_dialogue`, where files add up | Datapacks can add, change and remove them, and factions of a pack can take part | A list in the settings, as in 1.12.2 | Port |
 | 137 | Our stealth and Minecraft's both apply, whichever hides better. Also for thieves | Without armor Minecraft hides the invisible better than 1.12.2 did; taking that away would surprise people | Only ours | Port |
 | 138 | The sentence of a person follows from who he is and is not saved | In 1.12.2 it changed with every load | - | Port |
+| 139 | The four instruments, one item with damage values in 1.12.2, are four items. The old name leads to the lute, and `ancientwarfare:backpack` to the smallest backpack, for buildings and trade lists made before. The converter of old files looks at the damage value | Damage values are gone. Without this, items vanish from chests and offers of traders close | One item with a component: recipes, tags and other mods would not see the difference | Port |
+| 140 | A bard who is asleep is silent. A list has at most 32 songs of up to an hour | A bed next to a tavern would be no use; a request from a client needs limits | No limits, as in 1.12.2 | Port |
+| 141 | A sound that does not exist stays in the list and takes its time in silence | Its mod may come back, and the rest keeps its rhythm | Removing it | Port |
 
 ## Missing content
 

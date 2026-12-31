@@ -108,6 +108,8 @@ public class HiredNpc extends Npc {
 	int workTime;
 	/** Got wet, and stays inside until the rain is over. */
 	private boolean rainedOn;
+	/** Of a bard. */
+	private Songs songs = Songs.NONE;
 	/** Of a trader. */
 	private final Stall stall = new Stall(this);
 
@@ -158,6 +160,9 @@ public class HiredNpc extends Npc {
 		}
 		if (kind == HiredKind.COURIER) {
 			goalSelector.addGoal(12, new HiredGoals.Carry(this));
+		}
+		if (kind == HiredKind.BARD) {
+			goalSelector.addGoal(14, new SingGoal(this, () -> songs));
 		}
 		if (kind == HiredKind.WORKER) {
 			goalSelector.addGoal(12, new HiredGoals.Work(this));
@@ -493,6 +498,17 @@ public class HiredNpc extends Npc {
 	boolean peddles() {
 		Shop shop = kind == HiredKind.TRADER ? Shop.read(papers[ORDERS]) : null;
 		return shop != null && shop.in(level());
+	}
+
+	@Nullable
+	@Override
+	public Songs songs() {
+		return kind == HiredKind.BARD ? songs : null;
+	}
+
+	@Override
+	public void setSongs(Songs songs) {
+		this.songs = songs;
 	}
 
 	public Stall stall() {
@@ -888,6 +904,9 @@ public class HiredNpc extends Npc {
 		if (standGround) {
 			tag.putBoolean("donotpursue", true);
 		}
+		if (kind == HiredKind.BARD) {
+			tag.put("tuneData", songs.save());
+		}
 		tag.putInt("patrolIndex", patrolIndex);
 		tag.putInt("workIndex", workIndex);
 		tag.putInt("workTime", workTime);
@@ -924,6 +943,7 @@ public class HiredNpc extends Npc {
 		command = NpcCommand.read(tag.getCompound("command"));
 		following = tag.hasUUID("following") ? tag.getUUID("following") : null;
 		standGround = tag.getBoolean("donotpursue");
+		songs = Songs.read(tag.getCompound("tuneData"));
 		patrolIndex = tag.getInt("patrolIndex");
 		workIndex = tag.getInt("workIndex");
 		workTime = tag.getInt("workTime");

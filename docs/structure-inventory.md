@@ -15,7 +15,7 @@ Converting a file says nothing about whether the building does its job, so the t
 
 41 templates are held at level 2 only by items in chests or hands, not by a block or creature.
 
-Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.
+Level 4 is judged from the table and only looks at what stands in the building itself. Siege engineers that come out of spawners are not counted, although they lack their engines. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.
 
 It is not a play test: a script has placed every building and taken it back (template-run.csv), but only about 20 were looked at.
 
@@ -26,7 +26,7 @@ It is not a play test: a script has placed every building and taken it back (tem
 | Content | State | Uses | Templates | Alone | Importance (1-5) | For | Still needed |
 |---|---|---|---|---|---|---|---|
 | `vehicle` | missing | 438 | 88 | 81 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
-| `faction npcs` | partial | 51 | 18 | 12 | 5 | Recorded people outside spawners | Bard songs and siege engines |
+| `faction npcs` | partial | 51 | 18 | 12 | 5 | Recorded people outside spawners | Siege engines |
 | `auto_crafting` | ported | 10 | 7 | 6 | 2 | Workshops |  |
 | `hand_cranked_generator` | ported | 6 | 2 | 1 | 1 | Workshops |  |
 | `windmill_blade` | ported | 225 | 1 | 1 | 1 | One windmill |  |

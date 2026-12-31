@@ -58,7 +58,7 @@ public enum ReplacementType {
 	public boolean exists(ResourceLocation id) {
 		if (registry != null) {
 			Registry<?> found = registry.get();
-			return found != null && found.containsKey(id);
+			return found != null && found.containsKey(found.resolve(id)); // a renamed one exists too
 		}
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server == null) {

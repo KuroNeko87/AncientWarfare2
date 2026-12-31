@@ -49,7 +49,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-050 | M5 | done | Dialogue (Tweaked) |
 | W-051 | M5 | done | Stealth: sneaking, invisibility and cover (Tweaked) |
 | W-052 | M5 | done | Nemesis factions (Tweaked) |
-| W-053 | M5 | open | Bard songs |
+| W-053 | M5 | done | Bard songs |
 | W-054 | M5 | open | Compare the rest of the friendlier behaviour of the fork; friendly fire |
 | W-055 | M5 | open | Spell Engine as second spell provider |
 | W-060 | M6a | open | World generation from the recorded settings, spacing applied once, correct height |

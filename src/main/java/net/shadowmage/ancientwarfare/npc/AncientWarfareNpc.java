@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.shadowmage.ancientwarfare.npc.item.InstrumentItem;
+import net.minecraft.sounds.SoundEvents;
 import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -92,6 +94,8 @@ public class AncientWarfareNpc {
 	public static final DeferredHolder<Item, Item> ROUTING_ORDER = ITEMS.register("routing_order", () -> new OrderItem(OrderItem.Kind.ROUTE, new Item.Properties()));
 	public static final DeferredHolder<Item, Item> TRADE_ORDER = ITEMS.register("trade_order", () -> new OrderItem(OrderItem.Kind.TRADE, new Item.Properties()));
 	public static final DeferredHolder<Item, Item> WORK_ORDER = ITEMS.register("work_order", () -> new OrderItem(OrderItem.Kind.WORK, new Item.Properties()));
+	/** One item with damage values in 1.12.2. */
+	public static final Map<String, DeferredHolder<Item, Item>> INSTRUMENTS = new java.util.LinkedHashMap<>();
 	public static final DeferredHolder<Block, Block> TOWN_HALL = BLOCKS.register("town_hall", () -> new TownHallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
 	@SuppressWarnings("DataFlowIssue") // no data fixer for this type
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TownHallBlockEntity>> TOWN_HALL_ENTITY = BLOCK_ENTITIES.register("town_hall", () -> BlockEntityType.Builder.of(TownHallBlockEntity::new, TOWN_HALL.get()).build(null));
@@ -114,6 +118,13 @@ public class AncientWarfareNpc {
 		for (HiredKind kind : HiredKind.values()) {
 			HIRED.put(kind, ENTITIES.register("aw_npc_" + kind.key(), () -> EntityType.Builder.<HiredNpc>of((t, level) -> new HiredNpc(t, level, kind), MobCategory.MISC).sized(0.6F, 1.8F).clientTrackingRange(8).build("aw_npc_" + kind.key())));
 		}
+		Map<String, net.minecraft.core.Holder<SoundEvent>> notes = new java.util.LinkedHashMap<>();
+		notes.put("lute", SoundEvents.NOTE_BLOCK_BASS);
+		notes.put("flute", SoundEvents.NOTE_BLOCK_FLUTE);
+		notes.put("harp", SoundEvents.NOTE_BLOCK_HARP);
+		notes.put("drum", SoundEvents.NOTE_BLOCK_BASEDRUM);
+		notes.forEach((name, note) -> INSTRUMENTS.put(name, ITEMS.register("bard_instrument_" + name, () -> new InstrumentItem(note, new Item.Properties()))));
+		ITEMS.addAlias(id("bard_instrument"), id("bard_instrument_lute")); // in old buildings and trades
 		ITEMS.register("town_hall", () -> new BlockItem(TOWN_HALL.get(), new Item.Properties()));
 		Map<String, Tier> tiers = new java.util.LinkedHashMap<>();
 		tiers.put("wooden", Tiers.WOOD);

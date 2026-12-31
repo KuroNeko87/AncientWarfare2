@@ -518,7 +518,49 @@ final class HiredSmoke {
 				ClientSmoke.check(java.util.stream.IntStream.range(0, 25).filter(menu::isKept).boxed().toList().equals(List.of(0, 1, 7, 12)), "three chunks chosen, and its own");
 				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> p.serverLevel().setBlockAndUpdate(at(0, 6), Blocks.AIR.defaultBlockState()));
-				ClientSmoke.server(mc, p -> p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard));
+				ClientSmoke.server(mc, p -> {
+					p.level().getEntitiesOfClass(Npc.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(LivingEntity::discard);
+					HiredNpc bard = NpcContractItem.hire(p.serverLevel(), NpcContractItem.of(HiredKind.BARD), at(0, 2), Owner.of(p));
+					bard.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item("ancientwarfarenpc:bard_instrument_lute")));
+					bard.follow(null);
+					PEOPLE.clear();
+					PEOPLE.add(bard);
+					bard.interact(p, InteractionHand.MAIN_HAND);
+				});
+			}
+			// the songs of a bard
+			case 755 -> {
+				opened(mc, "NpcScreen");
+				ClientSmoke.shot(mc, "91_bard");
+				press(mc, "Songs");
+			}
+			case 765 -> {
+				opened(mc, "SongScreen");
+				press(mc, "Plays all the time");
+				press(mc, "New song");
+				press(mc, "New song");
+				press(mc, "Choose a sound");
+			}
+			case 770 -> {
+				opened(mc, "ChoiceScreen");
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.EditBox).forEach(c -> ((net.minecraft.client.gui.components.EditBox) c).setValue("minecraft:music_disc.cat"));
+			}
+			case 775 -> {
+				ClientSmoke.shot(mc, "92_sounds");
+				press(mc, "Use what I typed");
+			}
+			case 780 -> {
+				opened(mc, "SongScreen");
+				press(mc, "\u2193"); // the record goes second
+				ClientSmoke.shot(mc, "93_songs");
+				press(mc, "Done");
+			}
+			case 795 -> {
+				opened(mc, "NpcScreen");
+				var songs = one(0).songs();
+				ClientSmoke.check(songs.arrival() && songs.list().size() == 2 && songs.list().get(0).sound().isEmpty() && songs.list().get(1).sound().equals("minecraft:music_disc.cat") && songs.list().get(1).length() == 185.0F, "the songs reach the server: " + songs);
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> one(0).discard());
 				return true;
 			}
 			default -> {}

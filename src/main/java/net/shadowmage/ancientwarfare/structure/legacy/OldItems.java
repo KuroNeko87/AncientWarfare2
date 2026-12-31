@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.legacy;
 
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -19,7 +20,27 @@ public final class OldItems {
 	private static final String CUSTOM = "minecraft:custom_data";
 	private static final Set<String> SELECTIONS = Set.of("ancientwarfarestructure:structure_scanner", "ancientwarfarestructure:structure_builder", "ancientwarfarestructure:construction_plan");
 
+	/** One item with damage values in 1.12.2, several items now. In the order of those values. */
+	private static final Map<String, List<String>> SEPARATE = Map.of(
+			"ancientwarfare:backpack", List.of("backpack_0", "backpack_1", "backpack_2", "backpack_3"),
+			"ancientwarfarenpc:bard_instrument", List.of("bard_instrument_lute", "bard_instrument_flute", "bard_instrument_harp", "bard_instrument_drum"));
+
 	private OldItems() {}
+
+	/** Before Minecraft's upgrade, which forgets the damage values of items it does not know. */
+	static void separateAll(Tag saved) {
+		if (saved instanceof ListTag list) {
+			list.forEach(OldItems::separateAll);
+		} else if (saved instanceof CompoundTag tag) {
+			tag.getAllKeys().forEach(k -> separateAll(tag.get(k)));
+			String id = tag.getString("id");
+			List<String> now = SEPARATE.get(id);
+			if (now != null) {
+				tag.putString("id", id.substring(0, id.indexOf(':') + 1) + now.get(Math.floorMod(tag.getInt("Damage"), now.size())));
+				tag.remove("Damage");
+			}
+		}
+	}
 
 	/** Goes through everything that was saved and changes the items in it. {@code item} upgrades one stack that lay hidden inside such a tag. */
 	public static void settle(Tag saved, UnaryOperator<CompoundTag> item) {

@@ -190,6 +190,31 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	/** Somebody has changed what it carries by hand. */
 	public void dressed() {}
 
+	// ---- songs
+
+	/** The list of a bard; null for all others. */
+	@Nullable
+	public Songs songs() {
+		return null;
+	}
+
+	/** Only for bards. */
+	public void setSongs(Songs songs) {}
+
+	/** Called when a song begins, for mods and tests. */
+	protected void sang(Songs.Song song) {
+		lastSong = song;
+	}
+
+	@Nullable
+	private Songs.Song lastSong;
+
+	/** What a bard played last, since the world was loaded. */
+	@Nullable
+	public Songs.Song lastSong() {
+		return lastSong;
+	}
+
 	// ---- fighting
 
 	public abstract boolean isEnemy(LivingEntity other);

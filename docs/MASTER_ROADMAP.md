@@ -23,7 +23,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 |---|---|---|---|---|
 | Core | 6 | 4 | 2 | 12 |
 | Structures | 12 | 1 | 1 | 14 |
-| NPCs | 13 | 0 | 3 | 16 |
+| NPCs | 15 | 0 | 3 | 18 |
 | Tweaked's own changes | 11 | 1 | 3 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
@@ -48,7 +48,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 38 done, 33 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 228.
+**Work items:** 39 done, 32 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 234.
 
 <!-- stats:end -->
 

@@ -44,6 +44,13 @@ public final class NpcScreens {
 		Minecraft.getInstance().setScreen(new GroupScreen(hand, places));
 	}
 
+	/** Over the window of the bard, if that is still open. */
+	public static void songs(int containerId, net.minecraft.nbt.CompoundTag songs) {
+		if (Minecraft.getInstance().screen instanceof NpcScreen window && window.getMenu().containerId == containerId) {
+			Minecraft.getInstance().setScreen(new SongScreen(window, containerId, net.shadowmage.ancientwarfare.npc.entity.Songs.read(songs)));
+		}
+	}
+
 	public static void order(InteractionHand hand) {
 		Minecraft.getInstance().setScreen(new OrderScreen(hand));
 	}

@@ -26,7 +26,8 @@ public enum HiredKind implements StringRepresentable {
 	PRIEST(20, List.of()),
 	/** Both carry a backpack in the hand. */
 	COURIER(20, List.of()),
-	TRADER(20, List.of());
+	TRADER(20, List.of()),
+	BARD(20, List.of());
 
 	/** Whoever holds one of these heals instead of only fighting. */
 	public static final TagKey<Item> MEDIC_TOOLS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "medic_tools"));
@@ -39,7 +40,7 @@ public enum HiredKind implements StringRepresentable {
 			case WORKER -> OrderItem.Kind.WORK;
 			case COURIER -> OrderItem.Kind.ROUTE;
 			case TRADER -> OrderItem.Kind.TRADE;
-			case PRIEST -> null;
+			case PRIEST, BARD -> null;
 		};
 	}
 
@@ -80,7 +81,7 @@ public enum HiredKind implements StringRepresentable {
 			case COMBAT -> tool.is(MEDIC_TOOLS) ? "medic" : item instanceof HammerItem ? "engineer" : item instanceof ProjectileWeaponItem ? "archer" : item instanceof CommandBatonItem ? "commander" : "soldier";
 			case WORKER -> item instanceof HoeItem || tool.canPerformAction(ItemAbilities.HOE_TILL) ? "farmer" : item instanceof HammerItem ? "craftsman" : item instanceof QuillItem ? "researcher"
 					: tool.canPerformAction(ItemAbilities.AXE_DIG) ? "lumberjack" : tool.canPerformAction(ItemAbilities.PICKAXE_DIG) ? "miner" : "";
-			case PRIEST, COURIER, TRADER -> "";
+			case PRIEST, COURIER, TRADER, BARD -> "";
 		};
 	}
 }

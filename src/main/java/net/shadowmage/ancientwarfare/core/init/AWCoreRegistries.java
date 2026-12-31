@@ -116,6 +116,7 @@ public final class AWCoreRegistries {
 	}
 
 	public static void register(IEventBus bus) {
+		ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath(MOD_ID, "backpack"), ResourceLocation.fromNamespaceAndPath(MOD_ID, "backpack_0"));
 		AWComponents.COMPONENTS.register(bus);
 		BLOCKS.register(bus);
 		ITEMS.register(bus);

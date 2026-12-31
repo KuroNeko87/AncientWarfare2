@@ -15,7 +15,7 @@ import sys
 #   ported: does its job; partial: is there, but something it did is missing (said in the last column); missing: left out
 KNOWN = {
     "advanced_spawner": ("ported", 5, "Garrisons, monsters, bosses", ""), "gate_proxy": ("ported", 4, "The solid part of gates", ""), "aw_gate": ("ported", 4, "Gates and drawbridges", ""),
-    "faction npcs": ("partial", 5, "Recorded people outside spawners", "Bard songs and siege engines"), "faction.trader": ("ported", 3, "Trade", ""),
+    "faction npcs": ("partial", 5, "Recorded people outside spawners", "Siege engines"), "faction.trader": ("ported", 3, "Trade", ""),
     "vehicle": ("missing", 3, "Catapults, ballistae, rams and boats standing in castles and harbours", "Vehicles module: models, ammunition, crews, claims"), "missile": ("missing", 1, "Shots frozen in flight", "Vehicles module"),
     "windmill_blade": ("ported", 1, "One windmill", ""), "windmill_generator": ("ported", 2, "One windmill", ""), "hand_cranked_generator": ("ported", 1, "Workshops", ""),
     "stirling_generator": ("ported", 1, "Workshops", ""), "auto_crafting": ("ported", 2, "Workshops", ""), "statue": ("ported", 2, "Posed figures", ""),
@@ -83,7 +83,7 @@ out = ["# Ancient Warfare content in the old templates", "",
        f"| 3. Nothing of Ancient Warfare's own is left out | {nothing_waiting:,} | Blocks, creatures and items all exist |",
        f"| 4. Everything of Ancient Warfare's own also works | {complete:,} | No feature in the table below is partial or missing |", "",
        f"{len(items_only):,} templates are held at level 2 only by items in chests or hands, not by a block or creature.", "",
-       "Level 4 is judged from the table and only looks at what stands in the building itself. Bards and siege engineers that come out of spawners are not counted, although they lack the same features. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.",
+       "Level 4 is judged from the table and only looks at what stands in the building itself. Siege engineers that come out of spawners are not counted, although they lack their engines. An offer of a trader is closed while one of its items does not exist. If that is an item of Ancient Warfare, the building stays below level 3; if it is one of another mod, only the converter's report says so.",
        "",
        "It is not a play test: a script has placed every building and taken it back (template-run.csv), but only about 20 were looked at.", "",
        "## Ranked by what is still missing", "",

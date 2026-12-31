@@ -76,6 +76,9 @@ public class NpcScreen extends StationScreen<NpcMenu> {
 		look.setTooltip(Tooltip.create(text("look.tooltip")));
 		Button slim = addRenderableWidget(Button.builder(text("slim"), b -> ask(NpcMenu.Request.SLIM, "")).bounds(leftPos + BUTTONS + 74, topPos + 23, 30, 15).build());
 		slim.setTooltip(Tooltip.create(text("slim.tooltip")));
+		if (menu.npc.songs() != null) {
+			button(91, NpcMenu.Request.SONGS, "songs", null, null, () -> true);
+		}
 		if (menu.npc instanceof HiredNpc hired) {
 			button(40, NpcMenu.Request.FOLLOW, "follow", "stay", menu::follows, () -> true);
 			button(57, NpcMenu.Request.HOME, "home", null, null, () -> true);

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.menu;
 
+import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
+import net.shadowmage.ancientwarfare.npc.entity.Songs;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -34,7 +36,7 @@ public class NpcMenu extends AbstractContainerMenu {
 	private static final int LONGEST_NAME = 48;
 
 	/** What the buttons ask for. */
-	public enum Request { NAME, SKIN, SLIM, HOME, NO_HOME, FOLLOW, STAND_GROUND, PACK_UP }
+	public enum Request { NAME, SKIN, SLIM, HOME, NO_HOME, FOLLOW, STAND_GROUND, PACK_UP, SONGS }
 
 	/** Where the slots of the NPC live. Reading and writing goes straight to it. */
 	private record Gear(Npc npc) implements Container {
@@ -284,11 +286,22 @@ public class NpcMenu extends AbstractContainerMenu {
 				skin.putBoolean("isAlexModel", !npc.slim());
 				npc.setSkin(skin);
 			}
+			case SONGS -> {
+				if (npc.songs() != null) {
+					AWNpcNetwork.send(from, new AWNpcNetwork.ShowSongs(containerId, npc.songs().save()));
+				}
+			}
 			default -> {
 				if (npc instanceof HiredNpc hired) {
 					request(from, hired, what);
 				}
 			}
+		}
+	}
+
+	public void setSongs(ServerPlayer from, Songs songs) {
+		if (from == player && stillValid(from) && npc.songs() != null) {
+			npc.setSongs(songs);
 		}
 	}
 

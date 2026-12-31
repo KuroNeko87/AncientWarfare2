@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.network;
 
+import net.shadowmage.ancientwarfare.npc.entity.Songs;
 import net.shadowmage.ancientwarfare.npc.item.NpcComponents;
 import net.shadowmage.ancientwarfare.npc.item.Shop;
 import net.shadowmage.ancientwarfare.npc.item.Route;
@@ -38,7 +39,7 @@ import java.util.function.Consumer;
 
 /** Packets about NPCs. A request counts only for the menu the player has open or the item in the hand; the menu or item checks the rest. */
 public final class AWNpcNetwork {
-	private static final String VERSION = "4";
+	private static final String VERSION = "5";
 
 	private AWNpcNetwork() {}
 
@@ -56,6 +57,8 @@ public final class AWNpcNetwork {
 		registrar.playToClient(ShowGroup.TYPE, ShowGroup.CODEC, ShowGroup::handle);
 		registrar.playToServer(LeaveGroup.TYPE, LeaveGroup.CODEC, LeaveGroup::handle);
 		registrar.playToServer(ChangeOrder.TYPE, ChangeOrder.CODEC, ChangeOrder::handle);
+		registrar.playToClient(ShowSongs.TYPE, ShowSongs.CODEC, ShowSongs::handle);
+		registrar.playToServer(SetSongs.TYPE, SetSongs.CODEC, SetSongs::handle);
 		registrar.playToServer(WriteOrder.TYPE, WriteOrder.CODEC, WriteOrder::handle);
 		registrar.playToClient(Views.Message.TYPE, Views.Message.CODEC, (m, context) -> Views.show(m));
 	}
@@ -101,6 +104,10 @@ public final class AWNpcNetwork {
 	}
 
 	private static final class OnClient {
+		private static void show(ShowSongs message) {
+			NpcScreens.songs(message.containerId, message.songs == null ? new CompoundTag() : message.songs);
+		}
+
 		private static void show(ShowGroup message) {
 			NpcScreens.group(message.hand, message.places);
 		}
@@ -321,6 +328,31 @@ public final class AWNpcNetwork {
 					CommandBatonItem.leave(player.getItemInHand(hand), person);
 				}
 			});
+		}
+	}
+
+	/** Opens the list of a bard. */
+	public record ShowSongs(int containerId, CompoundTag songs) implements CustomPacketPayload {
+		public static final Type<ShowSongs> TYPE = new Type<>(AncientWarfareNpc.id("show_songs"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, ShowSongs> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, ShowSongs::containerId, ByteBufCodecs.COMPOUND_TAG, ShowSongs::songs, ShowSongs::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			OnClient.show(this);
+		}
+	}
+
+	public record SetSongs(int containerId, CompoundTag songs) implements CustomPacketPayload {
+		public static final Type<SetSongs> TYPE = new Type<>(AncientWarfareNpc.id("set_songs"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, SetSongs> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, SetSongs::containerId, ByteBufCodecs.COMPOUND_TAG, SetSongs::songs, SetSongs::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			inMenu(context, containerId, NpcMenu.class, (menu, player) -> menu.setSongs(player, Songs.read(songs)));
 		}
 	}
 
