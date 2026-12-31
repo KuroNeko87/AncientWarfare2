@@ -217,7 +217,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-30 | after `078cd601d`, alpha 10 | M4-1: torque machines, Forge Energy, work sites and research bench driven by them |
+| 2026-12-30 | `b6c4478ac`, after alpha 10 | M4-1: torque machines, Forge Energy, work sites and research bench driven by them |
 | 2026-12-30 | `78d3699d2`, alpha 10 | The places of a written order show their numbers, also from the other hand, with the setting `render_work_points`. M3b complete |
 | 2026-12-30 | `318e9b5bd`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |
 | 2026-12-30 | `72c5aa3b0`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |
