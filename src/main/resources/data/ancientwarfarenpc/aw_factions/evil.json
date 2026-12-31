@@ -33,6 +33,9 @@
   "zamurai",
   "zimba"
  ],
+ "rivals": [
+  "good"
+ ],
  "targets": "#ancientwarfarenpc:targets/friendly",
  "all": {
   "voice": "malice"

@@ -1,0 +1,14 @@
+{
+ "faction": "zamurai",
+ "friendly": [
+  "Live by the sword, die by the sword. There is no other way.",
+  "We do not train outsiders in the way of the blade.",
+  "Yes, I do have a tragic backstory. No, I will not tell you.",
+  "To die in battle is the highest honor.",
+  "What are you lookin' at?",
+  "How did you find our Hidden Leaf Village?"
+ ],
+ "hostile": [
+  "You will fall, like so many others!"
+ ]
+}

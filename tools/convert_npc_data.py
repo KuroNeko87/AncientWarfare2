@@ -45,6 +45,11 @@ FIX = {"lizardmen": "lizardman"}  # misspelt in two lists of 1.12.2, so nobody e
 hostile = {FIX.get(k, k): v for k, v in g["defaults"]["hostile_towards_factions"].items()}
 s = g["defaults"]["standing_settings"]
 write(res / f"data/{NS}/aw_factions/_defaults.json", {"standing": {"start": s["player_default_standing"], "can_change": s["standing_can_change"], **s["standing_changes"]}, "targets": f"#{NS}:targets/hostile", **people(d["defaults"])})
+settings = pathlib.Path(sys.argv[1]) / "src/main/java/net/shadowmage/ancientwarfare/core/config/AWCoreStatics.java"
+RIVALS = {}  # who dies < who is pleased, a setting of 1.12.2
+for a, b in re.findall(r'"(\w+) < (\w+)"', settings.read_text("utf-8").split("defaultNemesisFactionsArray = {")[1].split("}")[0]): RIVALS.setdefault(a, []).append(b)
+for name, lines in json.loads((src / "registry/npc/dialogue.json").read_text("utf-8")).items():
+    if isinstance(lines, dict): write(res / f"data/{NS}/aw_dialogue/{name}.json", {"faction": name, **{k: lines[k] for k in ("friendly", "hostile")}})
 for f in g["factions"]:
     name = f["name"]; s = f.get("standing_settings", {}); standing = {}
     if "player_default_standing" in s: standing["start"] = s["player_default_standing"]
@@ -52,6 +57,7 @@ for f in g["factions"]:
     standing.update(s.get("standing_changes", {}))
     enemies = {**hostile, **{FIX.get(k, k): v for k, v in f.get("hostile_towards_factions", {}).items()}}
     out = {"color": "#" + f["color"], **({"standing": standing} if standing else {}), "enemies": sorted(k for k, v in enemies.items() if v and k != name)}
+    if name in RIVALS: out["rivals"] = RIVALS[name]
     if f.get("targets", {}).get("lists") == ["friendly"]: out["targets"] = f"#{NS}:targets/friendly"
     p = people(d["factions"].get(name, {})); out.update({k: v for k, v in p.items() if v})
     write(res / f"data/{NS}/aw_factions/{name}.json", out)

@@ -375,5 +375,7 @@
   "gui.ancientwarfarenpc.order.way.fill_minimum": "Fill at least",
   "gui.ancientwarfarenpc.order.way.fill_minimum.tooltip": "If the container has fewer, puts in all the courier has, but only if that reaches the number",
   "gui.ancientwarfarenpc.order.way.take_minimum": "Take at least",
-  "gui.ancientwarfarenpc.order.way.take_minimum.tooltip": "If the courier has fewer, takes all there are, but only if that reaches the number"
+  "gui.ancientwarfarenpc.order.way.take_minimum.tooltip": "If the courier has fewer, takes all there are, but only if that reaches the number",
+  "message.ancientwarfarenpc.rival_peace": "%s: they are pleased with what you did to their enemies, and will welcome you",
+  "message.ancientwarfarenpc.rival_change": "%1$s standing: %2$s"
 }

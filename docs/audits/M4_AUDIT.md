@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M4.md) on 2026-12-30. Build 3.0.0-alpha.11.
 
-**Result: verified by automated tests on Linux (T-53). Not yet run on Windows, not yet played by a person.** Torque, warehouses, automatic crafting, mail, couriers and traders of 1.12.2 are there.
+**Result: verified by automated tests on Linux and Windows (T-53). Not yet played by a person.** Torque, warehouses, automatic crafting, mail, couriers and traders of 1.12.2 are there.
 
 ## What a player can do now
 
@@ -52,7 +52,7 @@ BUG-M3B-02, an NPC who hesitates once between his first blows, is still open and
 
 ## Left open
 
-- Windows, and a look in game.
+- A look in game.
 - Rotation from our machines to Create: left out on purpose, decision 133.
 - Backpacks of other mods in the hands of couriers: they should work, and were not tried.
 - Dynamic Trees for Pam's trees was not in the test with other mods, because Pam's trees were not at hand. Salt cannot run on a server.

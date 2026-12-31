@@ -1,0 +1,11 @@
+{
+ "faction": "sealsker",
+ "friendly": [
+  "Have you heard the legend of Wally the Walrus?",
+  "Aren't you cold, dressed like that?",
+  "Plenty of fish to go around."
+ ],
+ "hostile": [
+  "You are no longer welcome here!"
+ ]
+}

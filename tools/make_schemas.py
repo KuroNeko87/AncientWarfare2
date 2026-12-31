@@ -92,9 +92,12 @@ person = closed(
     equipment=named(SLOTS, ID), spells=many(ID), comment=comment)
 faction = closed(
     **conditions, comment=comment, color={"type": "string", "pattern": "^#?[0-9a-fA-F]{6}$"},
-    standing=closed(start=d(whole(), "What a new player starts with. Below 0: war"), can_change=BOOL, kill=whole(), trade=whole()), enemies=words,
+    standing=closed(start=d(whole(), "What a new player starts with. Below 0: war"), can_change=BOOL, kill=whole(), trade=whole()), enemies=words, rivals=d(words, "Factions that are pleased when one of these dies by a player's hand"),
     targets={"type": "string", "pattern": "^#", "description": "Entity tag of what its people hunt"}, all=person,
     types={"type": "object", "additionalProperties": False, "properties": {r: person for r in roles}, "patternProperties": {r"^spellcaster\.": person}})
+
+said = many({"type": ["string", "object", "array"]}, description="Text, or a text component such as {\"translate\": \"...\"}")
+dialogue = closed(["faction"], **conditions, comment=comment, faction=d(TEXT, "Whose people say it. Several files about one faction add up"), friendly=said, hostile=said)
 
 ware = {"anyOf": [ID, closed(["item"], item=ID, count=whole(1, 64), components=d(PARTS, "Data components. In a price they must match exactly"))]}
 trades = closed(
@@ -116,7 +119,7 @@ farming = closed(["kind", "block"], **conditions, comment=comment,
     picked=d(STATE, "For pick and fruit: the properties after picking"), drop=d(ID, "For pick and fruit: this item instead of what the block drops"), drop_most=d(whole(1, 64), "Between one and so many of it"), in_water=d(BOOL, "For the crop farm: sown into a water source"), keeps_one=d(BOOL, "For pick and fruit: one item goes back into the plant"))
 
 SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
-           "aw_factions": ("Faction", faction), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
+           "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():
     text = json.dumps({"$schema": "http://json-schema.org/draft-07/schema#", "$id": f"{RAW}{name}.schema.json", "title": f"Ancient Warfare 2: {title}", **schema}, indent=1) + "\n"

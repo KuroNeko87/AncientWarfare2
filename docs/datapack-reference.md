@@ -225,6 +225,22 @@ What the farms know beyond the ordinary. Animals need no file but tags, see [the
 
 The 44 factions, and any you add. `_defaults.json` holds what all share. The built-in files in `data/ancientwarfarenpc/aw_factions` are the best reference; they carry standings, equipment and traits for each of the 15 roles, voices and looks. What a faction hunts or spares outside its own kind is in the entity tags `ancientwarfarenpc:targets/hostile` and `targets/friendly`.
 
+`rivals` in such a file lists factions that are pleased when one of its people dies by a player's hand.
+
+## `data/<namespace>/aw_dialogue/<name>.json`
+
+What people of a faction say when they are clicked.
+
+```json
+{
+  "faction": "empire",
+  "friendly": ["Hail!", {"translate": "dialogue.mypack.hail"}],
+  "hostile": ["Halt, trespasser!"]
+}
+```
+
+Sentences are text or text components. **To add some,** write a file of your own; all files about one faction count together. **To change or remove the built-in ones,** put a file at `data/ancientwarfarenpc/aw_dialogue/empire.json`, with other content or with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`.
+
 ## `data/<namespace>/aw_research/<name>.json`
 
 A goal that can be researched. The 30 of 1.12.2 are in the namespace `ancientwarfare`.

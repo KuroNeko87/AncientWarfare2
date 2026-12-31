@@ -1,0 +1,11 @@
+{
+ "faction": "icelord",
+ "friendly": [
+  "Winter is coming...",
+  "We're under orders to leave you alive... How many babies did you bribe the Night King with?",
+  "I'd rather be guarding a Mausoleum. Those guys just get to sit around all day!"
+ ],
+ "hostile": [
+  "Give up, mortal!"
+ ]
+}

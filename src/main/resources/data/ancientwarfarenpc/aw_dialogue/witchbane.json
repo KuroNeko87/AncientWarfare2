@@ -1,0 +1,11 @@
+{
+ "faction": "witchbane",
+ "friendly": [
+  "We will cleanse this land of its wicked magic!",
+  "The Empire pays well, but don't even think about becoming a Witchbane if you fear what lurks in the dark.",
+  "Be on your way, traveler. These lands are not safe."
+ ],
+ "hostile": [
+  "Heathen!"
+ ]
+}

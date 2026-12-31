@@ -1,0 +1,14 @@
+{
+ "faction": "orc",
+ "friendly": [
+  "What should I have for supper... elf, or hobbit?",
+  "I smell the blood of my brothers on you... You are worthy.",
+  "Bring on the next battle!",
+  "To die in battle is the highest honor.",
+  "You don't look so tough.",
+  "What are you lookin' at?"
+ ],
+ "hostile": [
+  "RRRUUUUUURGH!!!"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "faction": "dwarf",
+ "friendly": [
+  "Diggy diggy hole...",
+  "That's a fine pickaxe ye got there!",
+  "Rock and stone, brothers!"
+ ],
+ "hostile": [
+  "Ye'll pay fer that!"
+ ]
+}

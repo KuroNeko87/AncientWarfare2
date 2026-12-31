@@ -1,0 +1,11 @@
+{
+ "faction": "ishtari",
+ "friendly": [
+  "Let the dead rest!",
+  "For a thousand years, I have waited...",
+  "You should know not to meddle with the dead."
+ ],
+ "hostile": [
+  "You'll never leave this tomb alive!"
+ ]
+}

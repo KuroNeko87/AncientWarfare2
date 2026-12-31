@@ -1,0 +1,19 @@
+{
+ "faction": "buffloka",
+ "friendly": [
+  "Friends of the Empire are not welcome here.",
+  "Come, have a seat by the fire!",
+  "The totem is not a landmark. It guards our people, with many powerful spirits.",
+  "The bison's meat feeds us; their fur keeps us warm. We would not survive without them for long.",
+  "Why do you cover your feet? Do they not yearn for the touch of the grass?",
+  "I once saw a little man, with furry feet! But no one believes me...",
+  "My grandmother was a Zimba shaman. I wonder if I can summon lions?",
+  "Will you be staying the night?",
+  "When you find the horse who your spirit bonds with, you will know. It is a feeling like no other.",
+  "You look hungry, traveler.",
+  "Each one of us has our place in nature. Even you, traveler."
+ ],
+ "hostile": [
+  "Have you no honor?!"
+ ]
+}

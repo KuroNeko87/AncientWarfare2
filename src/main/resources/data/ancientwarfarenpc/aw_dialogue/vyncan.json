@@ -1,0 +1,12 @@
+{
+ "faction": "vyncan",
+ "friendly": [
+  "May the Sun-god turn our enemies to dust!",
+  "The Zimba worship the sun. Xoltecs worship blood. The founder of our tribe understood that life was born of both.",
+  "We have fought the Kong people for this jungle for longer than we can remember.",
+  "There is a sacrifice coming up soon. You could volunteer!"
+ ],
+ "hostile": [
+  "The Sun-god will turn you to dust!"
+ ]
+}

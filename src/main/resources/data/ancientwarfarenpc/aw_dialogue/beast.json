@@ -1,0 +1,14 @@
+{
+ "faction": "beast",
+ "friendly": [
+  "*Pant pant*",
+  "Whines",
+  "*Looks at you, clearly craving the validation of being called a 'good boy'.*",
+  "*Low growl*",
+  "*Growls at you*",
+  "*Drools*"
+ ],
+ "hostile": [
+  "*You can see the ferocity burning in its eyes.*"
+ ]
+}

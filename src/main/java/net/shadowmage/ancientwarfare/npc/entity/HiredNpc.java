@@ -169,7 +169,7 @@ public class HiredNpc extends Npc {
 		if (fights) {
 			targetSelector.addGoal(1, new HiredGoals.HelpOwner(this));
 			targetSelector.addGoal(2, new HurtByTargetGoal(this));
-			targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, this::isEnemy));
+			targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, e -> isEnemy(e) && notices(e)));
 		}
 	}
 

@@ -1,0 +1,11 @@
+{
+ "faction": "pirate",
+ "friendly": [
+  "Ahoy, matey!",
+  "Drink up, me hearties!",
+  "Ye lookin' to join my crew?"
+ ],
+ "hostile": [
+  "'Ello, poppet!"
+ ]
+}

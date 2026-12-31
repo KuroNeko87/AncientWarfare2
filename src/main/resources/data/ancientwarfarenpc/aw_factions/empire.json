@@ -42,6 +42,9 @@
   "zamurai",
   "zimba"
  ],
+ "rivals": [
+  "buffloka"
+ ],
  "all": {
   "voice": "human"
  },

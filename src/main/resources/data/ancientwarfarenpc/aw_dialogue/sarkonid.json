@@ -1,0 +1,19 @@
+{
+ "faction": "sarkonid",
+ "friendly": [
+  "Greetings, traveler.",
+  "The first step to mastering any profession is to research it.",
+  "The sands of time eventually wear everything into dust. That is why we must preserve our knowledge as best we can.",
+  "Have you heard the tale of the man who fell out of the world?",
+  "The Empire would burn thousands of books, if it meant expanding their reach.",
+  "Can I help you?",
+  "What secrets are buried within the Ishtari tombs, I wonder?",
+  "Our library has the most complete collection of knowledge in the world.",
+  "How fare you, traveler?",
+  "One must never stop asking questions.",
+  "It's been far too long since we had a learned mage visit us."
+ ],
+ "hostile": [
+  "Intruder!"
+ ]
+}

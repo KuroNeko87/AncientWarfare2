@@ -1,0 +1,11 @@
+{
+ "faction": "klown",
+ "friendly": [
+  "Honk honk!",
+  "HOOOONK!",
+  "*Mournful honk*"
+ ],
+ "hostile": [
+  "HONK!"
+ ]
+}

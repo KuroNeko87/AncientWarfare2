@@ -1,0 +1,19 @@
+{
+ "faction": "nogg",
+ "friendly": [
+  "It's not much, but it's honest work.",
+  "Empire folk don't like us much, though we always pay our tithes.",
+  "You are always welcome here!",
+  "We've had a strong harvest this year.",
+  "Come, have a seat by the fire!",
+  "We are always accommodating to travelers like yourself. Feel free to stay a while!",
+  "What could be more majestic than the simple goose!",
+  "Hey, we could use a few extra hands around here!",
+  "They say that the reason the Smingol raid settlements so far from home is that their Khan is searching for something. A one-of-a-kind artifact, perhaps?",
+  "Sorry, I'm busy at the moment!",
+  "I'd love to travel, but these animals won't feed themselves."
+ ],
+ "hostile": [
+  "Leave my family alone!"
+ ]
+}

@@ -134,6 +134,10 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
+**Talk, stealth, rivals** ([how it works](docs/wiki/Factions.md))
+- As in Tweaked. Rivals (its "nemesis factions") are in the faction files, and what people say in files of its own, both for datapacks.
+- Lizardmen speak; everybody keeps his sentence.
+
 **Create** ([how it works](docs/wiki/Torque.md#create))
 - New, only with Create: a shaft coupling that turns its rotation into torque. 1.12.2 had nothing of the kind.
 
@@ -223,7 +227,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Dialogue, bard songs, siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Bard songs, siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -235,6 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | after alpha 11 | M5-1: people of factions talk, stealth, rivals |
 | 2026-12-30 | `68c6e739b`, `377bc3cf1`, alpha 11 | M4-4: the shaft coupling for Create. M4 complete |
 | 2026-12-30 | `9239ba6f7`, `b5d165ef0`, after alpha 10 | M4-3: backpacks, mailboxes, couriers with routing orders, traders with trade orders |
 | 2026-12-30 | `bb1e38a7a`, after alpha 10 | M4-2: warehouse with all its blocks, automatic crafting. The Engineering Bench and the warehouse's table share one grid |

@@ -1,0 +1,11 @@
+{
+ "faction": "demon",
+ "friendly": [
+  "So, what are you doing tonight?",
+  "The boss wouldn't like me talking to a mortal...",
+  "Why would I ever go back to the Nether? The weather is much nicer up here."
+ ],
+ "hostile": [
+  "We will trap your soul in the Nether for eternity!"
+ ]
+}

@@ -22,10 +22,11 @@ import java.util.Set;
 /**
  * A faction, from data/&lt;namespace&gt;/aw_factions/&lt;name&gt;.json. The file "_defaults.json" holds what all of them share.
  *
+ * @param rivals who are pleased when one of these dies by a player's hand
  * @param startStanding what a new player starts with; below 0 means war
  */
-public record Faction(String name, int color, int startStanding, boolean standingCanChange, int killChange, int tradeChange, Set<String> enemies, TagKey<EntityType<?>> targets, Map<NpcRole, NpcTraits> people) {
-	private static final Set<String> KEYS = Set.of(DataFiles.CONDITIONS, "comment", "color", "standing", "enemies", "targets", "all", "types");
+public record Faction(String name, int color, int startStanding, boolean standingCanChange, int killChange, int tradeChange, Set<String> enemies, List<String> rivals, TagKey<EntityType<?>> targets, Map<NpcRole, NpcTraits> people) {
+	private static final Set<String> KEYS = Set.of(DataFiles.CONDITIONS, "comment", "color", "standing", "enemies", "rivals", "targets", "all", "types");
 
 	static Faction of(String name, JsonObject defaults, JsonObject json) {
 		ReplacementRule.unknownKeys(json, KEYS, "faction");
@@ -37,6 +38,8 @@ public record Faction(String name, int color, int startStanding, boolean standin
 		}
 		Set<String> enemies = new HashSet<>();
 		GsonHelper.getAsJsonArray(json, "enemies", new JsonArray()).forEach(e -> enemies.add(e.getAsString()));
+		List<String> rivals = new ArrayList<>();
+		GsonHelper.getAsJsonArray(json, "rivals", new JsonArray()).forEach(e -> rivals.add(e.getAsString()));
 		String targets = GsonHelper.getAsString(json, "targets", GsonHelper.getAsString(defaults, "targets", "#ancientwarfarenpc:targets/hostile"));
 		if (!targets.startsWith("#")) {
 			throw new JsonParseException("targets must be an entity type tag such as #ancientwarfarenpc:targets/hostile");
@@ -57,6 +60,6 @@ public record Faction(String name, int color, int startStanding, boolean standin
 		}
 		String color = GsonHelper.getAsString(json, "color", "#ffffff").replace("#", "");
 		return new Faction(name, Integer.parseInt(color, 16), GsonHelper.getAsInt(standing, "start", 0), GsonHelper.getAsBoolean(standing, "can_change", true), GsonHelper.getAsInt(standing, "kill", 0),
-				GsonHelper.getAsInt(standing, "trade", 0), Set.copyOf(enemies), TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(targets.substring(1))), people);
+				GsonHelper.getAsInt(standing, "trade", 0), Set.copyOf(enemies), List.copyOf(rivals), TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(targets.substring(1))), people);
 	}
 }

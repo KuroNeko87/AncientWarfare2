@@ -1,0 +1,11 @@
+{
+ "faction": "wizardly",
+ "friendly": [
+  "Can't talk, I am busy with important research!",
+  "Don't touch anything, please.",
+  "You're not with the Witchbane, are you?"
+ ],
+ "hostile": [
+  "Fool! Do you have any idea who you're dealing with?!"
+ ]
+}

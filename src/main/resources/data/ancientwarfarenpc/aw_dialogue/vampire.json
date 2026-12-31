@@ -1,0 +1,11 @@
+{
+ "faction": "vampire",
+ "friendly": [
+  "I vant to drink your blood! But, I vill control myself.",
+  "I sense great Life Essence within you.",
+  "You look like you could spare a few drops..."
+ ],
+ "hostile": [
+  "I vant to drink your blood!"
+ ]
+}

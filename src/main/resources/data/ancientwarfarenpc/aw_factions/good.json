@@ -32,6 +32,9 @@
   "witchbane",
   "xoltec"
  ],
+ "rivals": [
+  "evil"
+ ],
  "all": {
   "voice": "human"
  },

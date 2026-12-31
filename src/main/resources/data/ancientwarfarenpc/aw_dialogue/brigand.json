@@ -1,0 +1,14 @@
+{
+ "faction": "brigand",
+ "friendly": [
+  "Hand over yer valuables! Hah, just kidding.",
+  "We own these roads!",
+  "That last guy had some good loot on him.",
+  "Come, have a seat by the fire!",
+  "You don't look so tough.",
+  "What are you lookin' at?"
+ ],
+ "hostile": [
+  "Hand over yer valuables!"
+ ]
+}

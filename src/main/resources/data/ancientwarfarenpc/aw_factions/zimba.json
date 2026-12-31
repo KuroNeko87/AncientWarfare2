@@ -36,6 +36,9 @@
   "xoltec",
   "zamurai"
  ],
+ "rivals": [
+  "kong"
+ ],
  "all": {
   "voice": "human"
  },

@@ -1,0 +1,12 @@
+{
+ "faction": "monster",
+ "friendly": [
+  "*Stares intently at you*",
+  "*Low growl*",
+  "*Growls at you*",
+  "*Drools*"
+ ],
+ "hostile": [
+  "ROOOAAARRR!!!"
+ ]
+}

@@ -43,6 +43,9 @@
   "zamurai",
   "zimba"
  ],
+ "rivals": [
+  "norska"
+ ],
  "targets": "#ancientwarfarenpc:targets/friendly",
  "all": {
   "voice": "zombie"

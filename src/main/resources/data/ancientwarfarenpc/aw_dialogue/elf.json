@@ -1,0 +1,11 @@
+{
+ "faction": "elf",
+ "friendly": [
+  "The Ominous Woods is no place for a mortal like you.",
+  "Please, be kind to the trees.",
+  "Last time I lost a fight, you probably weren't even born yet."
+ ],
+ "hostile": [
+  "You will regret that!"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "faction": "good",
+ "friendly": [
+  "You are safe here with us.",
+  "We could use an adventurer like you.",
+  "Evil could be around every corner...",
+  "Light's blessings upon you!"
+ ],
+ "hostile": [
+  "You'll take nary another step, fiend!"
+ ]
+}

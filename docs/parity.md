@@ -85,7 +85,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Better Combat (new) | Ported, tested | Code of Bannerhost. `CombatGameTests` with and without it, and pictures of an NPC next to a player doing the same swing | With bendy-lib, held items may not follow bent elbows |
 | Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
 | Trading with faction traders, 132 trade lists, changing offers in creative mode | Ported, tested | `TradeGameTests`, client run with the mouse. Two real clients at one trader: not tested | Lists are datapack files |
-| Bard songs, siege engines, dialogue | Not started | |
+| Bard songs, siege engines | Not started | |
 | Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Engineers wait for siege engines (M7) |
 | Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns: M6a |
 | Permanent identity of hired people, list of the baton's group | New, tested | Not in 1.12.2, where the baton forgot people who were packed up or revived. [hired-people.md](hired-people.md), `PersonGameTests` |
@@ -104,10 +104,10 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 
 | Fork feature | Where | State |
 |---|---|---|
-| NPC dialogue, including lizardmen | `NPCDialogue`, `dialogue.json` | Not started; becomes a test fixture in M5 |
+| NPC dialogue, including lizardmen | `NPCDialogue`, `dialogue.json` | Ported, tested (M5-1) |
 | Five factions neutral by default, friendlier behaviour | `factions.json`, `NpcFaction` | Standings ported as data; the rest of the behaviour is not compared yet |
-| Nemesis factions | `AWCoreStatics`, `NpcFaction` | Not started |
-| Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Not started |
+| Nemesis factions | `AWCoreStatics`, `NpcFaction` | Ported, tested (M5-1) |
+| Stealth: sneaking, invisibility and cover shorten detection | `AWCoreStatics`, `NpcFaction` | Ported, tested (M5-1) |
 | Protected faction chests, stealing when unwatched, highlighted witnesses | `ConquerHelper`, `EventHandler` | Ported, tested: `PropertyGameTests` |
 | Slow mining in faction buildings (`block_protection`) | `AWCoreStatics`, `EventHandler` | Ported, tested: `PropertyGameTests`, client run |
 | `mob_replacement` for missing creatures | `AWCoreStatics`, `SpawnerSettings` | Replaced by the datapack rules |

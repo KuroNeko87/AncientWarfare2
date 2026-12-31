@@ -1,0 +1,13 @@
+{
+ "faction": "barbarian",
+ "friendly": [
+  "Got any meat?",
+  "I wanted to multi-class as a wizard, but my DM wouldn't let me...",
+  "Unga bunga, my dude!",
+  "You don't look so tough.",
+  "What are you lookin' at?"
+ ],
+ "hostile": [
+  "I'll CRUSH you!"
+ ]
+}

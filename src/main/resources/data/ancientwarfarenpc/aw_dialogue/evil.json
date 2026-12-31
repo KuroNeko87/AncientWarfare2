@@ -1,0 +1,11 @@
+{
+ "faction": "evil",
+ "friendly": [
+  "Come to the dark side! We have cookies!",
+  "Darkest greetings, mortal.",
+  "Want to help plan the apocalypse?"
+ ],
+ "hostile": [
+  "Die, mortal!"
+ ]
+}

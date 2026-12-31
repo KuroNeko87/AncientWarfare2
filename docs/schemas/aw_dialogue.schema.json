@@ -1,0 +1,51 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_dialogue.schema.json",
+ "title": "Ancient Warfare 2: What people say",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "faction"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "faction": {
+   "type": "string",
+   "description": "Whose people say it. Several files about one faction add up"
+  },
+  "friendly": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "object",
+     "array"
+    ]
+   },
+   "description": "Text, or a text component such as {\"translate\": \"...\"}"
+  },
+  "hostile": {
+   "type": "array",
+   "items": {
+    "type": [
+     "string",
+     "object",
+     "array"
+    ]
+   },
+   "description": "Text, or a text component such as {\"translate\": \"...\"}"
+  }
+ }
+}

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.shadowmage.ancientwarfare.npc.faction.Dialogue;
 import net.shadowmage.ancientwarfare.npc.person.People;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -43,6 +44,7 @@ public final class NpcEvents {
 	public static void addReloadListeners(AddReloadListenerEvent event) {
 		event.addListener(new Factions(event.getConditionContext()));
 		event.addListener(new TradeLists(event.getConditionContext()));
+		event.addListener(new Dialogue(event.getConditionContext()));
 	}
 
 	@SubscribeEvent
@@ -50,6 +52,7 @@ public final class NpcEvents {
 		Factions.clear();
 		People.clear();
 		TradeLists.clear();
+		Dialogue.clear();
 	}
 
 	/** Experience for whoever killed, by hand or from afar. */

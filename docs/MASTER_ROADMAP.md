@@ -24,14 +24,14 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Core | 6 | 4 | 2 | 12 |
 | Structures | 12 | 1 | 1 | 14 |
 | NPCs | 13 | 0 | 3 | 16 |
-| Tweaked's own changes | 8 | 1 | 6 | 15 |
+| Tweaked's own changes | 11 | 1 | 3 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 85 of 163 settled (75 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 78 open. Every open one has its milestone:
+**Settings of 1.12.2:** 94 of 163 settled (84 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 69 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M5 | 10 |
+| M5 | 1 |
 | M6a | 13 |
 | M6b | 3 |
 | M7 | 52 |
@@ -48,7 +48,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 35 done, 36 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 224.
+**Work items:** 38 done, 33 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 228.
 
 <!-- stats:end -->
 
@@ -68,16 +68,16 @@ These were built before this roadmap existed. Their records were written afterwa
 | M3a | hire people and decide who may do what | verified by tests on Linux | `cbe23c21a`. [Audit](audits/M3a_AUDIT.md) |
 | N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux and Windows | [Audit](audits/N0_AUDIT.md) |
 | M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux and Windows | [Audit](audits/M3b_AUDIT.md) |
+| M4 | store, craft and drive machines, send couriers and mail, keep a trader | verified by tests on Linux and Windows | [Audit](audits/M4_AUDIT.md) |
 
-## Active: M4, machines and storage
+## Active: M5, factions and the player
 
-**A player can** store, craft and drive machines. [Plan](plans/M4.md). All four steps are built and tested on Linux, alpha 11. [Review](audits/M4_AUDIT.md). It is complete when it has run on Windows.
+**A player can** talk, sneak, make enemies of enemies. [Plan](plans/M5.md). M5-1, dialogue, stealth and rivals, is built.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M4 | store, craft and drive machines | M3a | Sided storage; Forge Energy and Create; simultaneous transfers; unload and restart; nothing doubled, no energy from nothing |
 | M5 | talk, sneak, make enemies of enemies | M2d, M3a | Dialogue, standing, stealth, theft with witnesses, bards, spells; friendly fire; the fork's defaults |
 | M6a | discover living settlements | M2e, M5 | Fixed seeds and fresh chunks; height and spacing right; territories; town hall |
 | M6b | shape economy and integrations | M4, M6a | Pack recipes and data checked; no money loops; loot, Jade, KubeJS; remaining parity and settings settled |

@@ -1,0 +1,20 @@
+{
+ "faction": "empire",
+ "friendly": [
+  "The Empire only wishes to share its prosperity! Why do so many resist?",
+  "You're not a witch, are you?",
+  "Those Nogg folk are nice enough, but I prefer 'em away from our cities.",
+  "Greetings, traveler.",
+  "No funny business, understand?",
+  "Don't tell anyone, but I think the Emperor isn't even real!",
+  "We've got plenty of food to share... if you can pay for it.",
+  "The Empire's armies fear no man. But that chicken god... It scares us.",
+  "Keep a sharp eye out on the seas. Pirates have been raiding our ships recently.",
+  "I've got my eye on you, stranger.",
+  "Hi there!",
+  "There is a legend of a great warrior, who defeated hundreds of orcs in battle. Instead of hating him, the orcs treated him as an equal. He was the only human to ever walk among them peacefully."
+ ],
+ "hostile": [
+  "If you're not with us, you're against us!"
+ ]
+}

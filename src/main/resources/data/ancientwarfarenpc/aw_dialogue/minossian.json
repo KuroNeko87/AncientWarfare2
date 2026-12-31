@@ -1,0 +1,14 @@
+{
+ "faction": "minossian",
+ "friendly": [
+  "You are on sacred ground. Watch yourself.",
+  "We were here long before you, and we will remain long after you are dust.",
+  "Slaying the weak does not make you strong.",
+  "We don't normally trade with outsiders.",
+  "You don't look so tough.",
+  "What are you lookin' at?"
+ ],
+ "hostile": [
+  "Flee, coward!"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "faction": "norska",
+ "friendly": [
+  "Come on in, out of the cold!",
+  "Who do you think would win in a fight? Me, or a bear? ...I'm betting on me.",
+  "Only the bravest warriors choose to live here, amongst the bitter cold and undead.",
+  "My grandpa once saw a dragon, with his own eyes!",
+  "I DARE a goose to fight me, just so I could show it who's boss!",
+  "Those weaklings from The Empire wouldn't last a night up here.",
+  "Those Nogg folk are far too friendly. I bet none of 'em have ever made it to Valhalla.",
+  "Most of us are not skilled in magic, but those Witchbane are such a worthy foe that we seek them out nonetheless.",
+  "Nothing like some roasted venison with a side of mead, am I right, traveler?",
+  "To die in battle is the highest honor.",
+  "You don't look so tough.",
+  "What are you lookin' at?",
+  "May Odin smile upon you!"
+ ],
+ "hostile": [
+  "Face me, and die in honor!"
+ ]
+}

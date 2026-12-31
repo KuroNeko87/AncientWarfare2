@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import javax.annotation.Nullable;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -192,6 +193,29 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	// ---- fighting
 
 	public abstract boolean isEnemy(LivingEntity other);
+
+	/** Whether somebody is near enough to be noticed, sneaking, invisible or behind something as he may be. */
+	public boolean notices(LivingEntity other) {
+		double range = getAttributeValue(Attributes.FOLLOW_RANGE);
+		if (other.isInvisible()) {
+			range *= AWNpcConfig.INVISIBLE.get();
+		}
+		if (other.isShiftKeyDown()) {
+			range *= AWNpcConfig.SNEAKING.get();
+		}
+		if (!getSensing().hasLineOfSight(other)) {
+			range *= AWNpcConfig.HIDDEN.get();
+		}
+		return distanceToSqr(other) <= range * range;
+	}
+
+	/** Nobody goes for whom he does not notice, also not when hit by him. Whom he is after already he does not forget for that. */
+	@Override
+	public void setTarget(@Nullable LivingEntity target) {
+		if (target == null || target == getTarget() || level().isClientSide || notices(target)) {
+			super.setTarget(target);
+		}
+	}
 
 	/** Walks up to the enemy and stops where the weapon reaches him. {@link MeleeAction} does the hitting. */
 	protected static class Melee extends MeleeAttackGoal {

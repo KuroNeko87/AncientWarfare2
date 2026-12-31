@@ -1,0 +1,11 @@
+{
+ "faction": "coven",
+ "friendly": [
+  "Hello there, my pretty!",
+  "Well well, don't you look delicious!",
+  "Now, where did I put my stirring spoon..."
+ ],
+ "hostile": [
+  "You'll make a fine stew!"
+ ]
+}

@@ -35,6 +35,9 @@
   "zamurai",
   "zimba"
  ],
+ "rivals": [
+  "empire"
+ ],
  "targets": "#ancientwarfarenpc:targets/friendly",
  "all": {
   "voice": "pirate"

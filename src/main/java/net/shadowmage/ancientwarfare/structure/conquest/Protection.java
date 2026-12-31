@@ -120,6 +120,9 @@ public final class Protection {
 		if (mob instanceof FactionNpc npc ? npc.role() == NpcRole.TRADER || npc.role() == NpcRole.BARD : !stationed(mob)) {
 			return false;
 		}
+		if (mob instanceof FactionNpc npc && !npc.notices(player)) {
+			return false;
+		}
 		double range = mob.getAttributeValue(Attributes.FOLLOW_RANGE) * player.getVisibilityPercent(mob);
 		return mob.distanceToSqr(player) <= range * range && mob.hasLineOfSight(player);
 	}

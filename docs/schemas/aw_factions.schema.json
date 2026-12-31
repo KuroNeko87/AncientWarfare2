@@ -50,6 +50,13 @@
     "type": "string"
    }
   },
+  "rivals": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Factions that are pleased when one of these dies by a player's hand"
+  },
   "targets": {
    "type": "string",
    "pattern": "^#",

@@ -5,10 +5,10 @@ core,02_server_settings,fire_block_break_events,fireBlockBreakEvents,ancientwarf
 core,02_server_settings,include_research_in_chests,includeResearchInChests,,,pending,M6b,
 core,06_research,use_research_system,useResearchSystem,ancientwarfare-core-server.toml,research.use_research_system,ported,M1,
 core,06_research,use_research_resources,enableResearchResourceUse,ancientwarfare-core-server.toml,research.use_research_resources,ported,M1,
-core,04_tweaks,npc_dialogue,true,,,pending,M5,
-core,04_tweaks,nemesis_factions,true,,,pending,M5,
-core,04_tweaks,show_small_nemesis_rep_changes,false,,,pending,M5,
-core,04_tweaks,show_large_nemesis_rep_changes,true,,,pending,M5,
+core,04_tweaks,npc_dialogue,true,ancientwarfare-npc-server.toml,standing.dialogue,ported,M5,
+core,04_tweaks,nemesis_factions,true,ancientwarfare-npc-server.toml,standing.rivals,ported,M5,
+core,04_tweaks,show_small_nemesis_rep_changes,false,ancientwarfare-npc-server.toml,standing.tell_rival_changes,ported,M5,
+core,04_tweaks,show_large_nemesis_rep_changes,true,ancientwarfare-npc-server.toml,standing.tell_rival_peace,ported,M5,
 core,04_tweaks,allow_stealing,true,ancientwarfare-structure-server.toml,property.allow_stealing,ported,M2d,
 core,04_tweaks,loot_chest_protection,true,ancientwarfare-structure-server.toml,property.loot_chest_protection,ported,M2d,
 core,04_tweaks,spawners_require_line_of_sight,true,data/<ns>/aw_encounters,activation.line_of_sight,inactive in 1.12.2,M2b,commented out in the baseline; each encounter can ask for it
@@ -16,9 +16,9 @@ core,04_tweaks,demons_immune_to_fire,true,ancientwarfare-npc-server.toml,npcs.de
 core,04_tweaks,combat_NPCs_require_food,true,ancientwarfare-npc-server.toml,hired.combat_npcs_require_food,ported,M3a,
 core,04_tweaks,block_protection,true,ancientwarfare-structure-server.toml,property.block_protection,ported,M2d,
 core,04_tweaks,block_protection_multiplier,100.0f,ancientwarfare-structure-server.toml,property.block_protection_multiplier,ported,M2d,
-core,04_tweaks,invisibility_follow_range_penalty,0.1f,,,pending,M5,
-core,04_tweaks,sneaking_follow_range_penalty,0.5f,,,pending,M5,
-core,04_tweaks,obscured_follow_range_penalty,0.75f,,,pending,M5,
+core,04_tweaks,invisibility_follow_range_penalty,0.1f,ancientwarfare-npc-server.toml,stealth.invisible,ported,M5,
+core,04_tweaks,sneaking_follow_range_penalty,0.5f,ancientwarfare-npc-server.toml,stealth.sneaking,ported,M5,
+core,04_tweaks,obscured_follow_range_penalty,0.75f,ancientwarfare-npc-server.toml,stealth.behind_cover,ported,M5,
 core,04_tweaks,melee_reach_modifier,0.0f,ancientwarfare-npc-server.toml,npcs.melee_reach_modifier,ported,M2c,
 core,04_tweaks,floating_islands,false,,,inactive in 1.12.2,M6a,commented out in the baseline; islands decide by template
 core,04_tweaks,battering_ram_base_damage,5,,,pending,M7,
@@ -44,10 +44,10 @@ core,04_tweaks,vehicle_armor_stone_general_defense,2.5f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_fire_defense,7.0f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_explosive_defense,2.5f,,,pending,M7,
 core,04_tweaks,highlight_duration,6000,ancientwarfare-structure-server.toml,conquest.highlight_duration,ported,M2d,
-core,04_tweaks,nemesis_rep_change,1,,,pending,M5,
+core,04_tweaks,nemesis_rep_change,1,ancientwarfare-npc-server.toml,standing.rival_change,ported,M5,
 core,04_tweaks,mod_distance_from_spawn,defaultModDistanceFromSpawnArray,,,pending,M6a,
 core,04_tweaks,mob_replacement,defaultMobReplacementArray,data/<ns>/aw_replacements,ancientwarfare-compat-server.toml: replacements.overrides,replaced,M2,now replacement rules
-core,04_tweaks,nemesis_factions_list,defaultNemesisFactionsArray,,,pending,M5,
+core,04_tweaks,nemesis_factions_list,defaultNemesisFactionsArray,data/ancientwarfarenpc/aw_factions,rivals,ported,M5,in the faction files
 core,04_tweaks,medic_items,defaultMedicItems,data/ancientwarfarenpc/tags/items/medic_tools.json,,replaced,M3a,now an item tag
 automation,01_shared_settings,rf_energy_conversion_factor,torqueToRf,ancientwarfare-automation-server.toml,torque.forge_energy_per_torque,ported,M4,0 switches it off
 automation,01_shared_settings,energy_network_update_frequency,energyMinNetworkUpdateFrequency,ancientwarfare-automation-server.toml,torque.update_ticks,ported,M4,

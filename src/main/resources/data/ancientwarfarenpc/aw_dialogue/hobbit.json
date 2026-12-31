@@ -1,0 +1,11 @@
+{
+ "faction": "hobbit",
+ "friendly": [
+  "I ne'er shoulda left the shire...",
+  "Is it time for second-breakfast already?",
+  "The Empire? We don't discuss such matters here."
+ ],
+ "hostile": [
+  "You leave us alone, y'hear?"
+ ]
+}

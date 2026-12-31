@@ -1,0 +1,12 @@
+{
+ "faction": "giant",
+ "friendly": [
+  "Eek! A gnome!",
+  "Say, are your bones... gluten free?",
+  "Fee, fi, fo, fum...",
+  "What are you lookin' at?"
+ ],
+ "hostile": [
+  "FEE, FI, FO, FUM!"
+ ]
+}

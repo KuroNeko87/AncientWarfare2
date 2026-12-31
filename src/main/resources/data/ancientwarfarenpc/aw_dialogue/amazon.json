@@ -1,0 +1,12 @@
+{
+ "faction": "amazon",
+ "friendly": [
+  "Snoo-snoo? Never heard of it.",
+  "If you are looking to trade, speak with my sister.",
+  "We don't take kindly to outsiders.",
+  "We don't normally trade with outsiders."
+ ],
+ "hostile": [
+  "Halt, trespasser!"
+ ]
+}

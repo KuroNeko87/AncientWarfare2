@@ -1,0 +1,11 @@
+{
+ "faction": "gnome",
+ "friendly": [
+  "Eek! A giant!",
+  "Huh? Giants are scared of us? Well, we do sneak up on 'em...",
+  "Shmebulock!"
+ ],
+ "hostile": [
+  "Begone, tall one!"
+ ]
+}

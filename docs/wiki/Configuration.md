@@ -127,6 +127,15 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `hired.town_hall_ticks` | `100` | How often it looks, in ticks. Range: 20 ~ 12000. |
 | `hired.work_ticks` | `50` | How long a worker takes to hand over energy to a work site once, in ticks. More: slower. Range: 1 ~ 12000. |
 | `standing.change_factor` | `1.0` | Multiplies every change of standing. 0: opinions never change. Range: 0.0 ~ 100.0. |
+| `standing.dialogue` | `true` | People of factions say something when you click them. What, is in the files aw_dialogue. |
+| `standing.rivals` | `true` | Killing somebody pleases the rivals of his faction, as its file says. |
+| `standing.rival_change` | `1` | By how much. Below 0 they resent it. Range: -1000 ~ 1000. |
+| `standing.tell_rival_changes` | `false` | Tell the player each time. |
+| `standing.tell_rival_peace` | `true` | Tell the player when a hostile faction becomes peaceful by it. |
+| **`[stealth]`** | | How far off people of factions and of players notice somebody, as a part of their usual range. What applies is multiplied. Also counts for who sees a thief. |
+| `stealth.sneaking` | `0.5` | Who sneaks. Minecraft itself never lets it be more than 0.8. Range: 0.0 ~ 1.0. |
+| `stealth.invisible` | `0.1` | Who is invisible. Minecraft itself makes it less still for those without armor. Range: 0.0 ~ 1.0. |
+| `stealth.behind_cover` | `0.75` | Who is behind something, for instance when he shoots at them from there. Range: 0.0 ~ 1.0. |
 
 ## People (client)
 

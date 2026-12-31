@@ -4,13 +4,13 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M3b**, alpha 10: work sites and the people who work at them, by tests on Linux and Windows. [Review](docs/audits/M3b_AUDIT.md) |
-| Active | **M4**: store, craft and drive machines. [Plan](docs/plans/M4.md). Built and tested on Linux, alpha 11: torque, warehouses, mail, couriers, traders, Create. [Review](docs/audits/M4_AUDIT.md). Not yet run on Windows |
+| Last verified | **M4**, alpha 11: storage, crafting, machines, mail, couriers and traders, by tests on Linux and Windows. [Review](docs/audits/M4_AUDIT.md) |
+| Active | **M5**: talk, sneak, make enemies of enemies. [Plan](docs/plans/M5.md). Dialogue, stealth and rivals are built (M5-1) |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | World generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Does not exist yet | World generation, bards, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | The verify script and a look in game with alpha 11; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | The plan of the next milestone in [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Waiting for the owner | A look at alpha 11 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Next step | M5-2: bards |
 
 ## Commands
 

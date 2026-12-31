@@ -1,0 +1,11 @@
+{
+ "faction": "guild",
+ "friendly": [
+  "Ah, I see you are an aspiring adventurer!",
+  "For the right price, our mercenaries will fight your wars for you!",
+  "We put our soldiers through rigorous training, so that they can handle whatever our customers throw at them!"
+ ],
+ "hostile": [
+  "Only a fool makes an enemy of the Guild!"
+ ]
+}

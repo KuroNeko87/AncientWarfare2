@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
+import net.shadowmage.ancientwarfare.npc.faction.Dialogue;
+import net.minecraft.ChatFormatting;
 import net.shadowmage.ancientwarfare.npc.trade.Trading;
 import net.shadowmage.ancientwarfare.npc.trade.Trader;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -157,7 +160,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 					return !(target instanceof FactionNpc other && other.faction().equals(faction())) && super.canAttack(target, how);
 				}
 			});
-			targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, this::isEnemy));
+			targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, e -> isEnemy(e) && notices(e)));
 		}
 	}
 
@@ -322,7 +325,41 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 		if (player != null && level() instanceof ServerLevel server) {
 			alarm(player, level().getGameTime() + AWNpcConfig.REVENGE_SECONDS.get() * 20L);
 			Standings.of(server.getServer()).change(player, faction(), Factions.get(faction()).killChange());
+			pleaseRivals(server, player);
 		}
+	}
+
+	private void pleaseRivals(ServerLevel server, UUID player) {
+		if (!AWNpcConfig.RIVALS.get()) {
+			return;
+		}
+		Standings standings = Standings.of(server.getServer());
+		Player there = server.getServer().getPlayerList().getPlayer(player);
+		for (String rival : Factions.get(faction()).rivals()) {
+			int before = standings.get(player, rival);
+			standings.change(player, rival, AWNpcConfig.RIVAL_CHANGE.get());
+			int by = standings.get(player, rival) - before;
+			if (there != null && by != 0) {
+				Component name = Component.translatable("faction.ancientwarfarenpc." + rival);
+				if (AWNpcConfig.TELL_PEACE.get() && before < 0 && before + by >= 0) {
+					there.sendSystemMessage(Component.translatable("message.ancientwarfarenpc.rival_peace", name).withStyle(ChatFormatting.DARK_AQUA));
+				}
+				if (AWNpcConfig.TELL_EACH.get()) {
+					there.sendSystemMessage(Component.translatable("message.ancientwarfarenpc.rival_change", (by > 0 ? "+" : "") + by, name).withStyle(ChatFormatting.DARK_AQUA));
+				}
+			}
+		}
+	}
+
+	/** To a player who clicks. An enemy with something in the hand means to use that and not to talk. @return whether there was something to say */
+	private boolean speak(Player player) {
+		boolean hostile = level() instanceof ServerLevel && isEnemy(player);
+		Component line = AWNpcConfig.TALK.get() ? Dialogue.line(faction(), hostile, getUUID()) : null;
+		if (line == null) {
+			return false;
+		}
+		player.sendSystemMessage(Component.literal("[").append(getDisplayName()).append("] ").withStyle(ChatFormatting.YELLOW).append(line.copy().withStyle(s -> s.getColor() == null ? s.withColor(ChatFormatting.WHITE) : s)));
+		return true;
 	}
 
 	// ---- trading
@@ -696,6 +733,10 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.trader_busy", getDisplayName()), true);
 			}
 			return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+		}
+		if (hand == InteractionHand.MAIN_HAND && isAlive() && !player.getAbilities().instabuild && !(player.getMainHandItem().getItem() instanceof CommandBatonItem)
+				&& player instanceof ServerPlayer && (player.getMainHandItem().isEmpty() || !isEnemy(player)) && speak(player)) {
+			return net.minecraft.world.InteractionResult.SUCCESS;
 		}
 		return super.mobInteract(player, hand);
 	}

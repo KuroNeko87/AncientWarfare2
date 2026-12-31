@@ -1,0 +1,9 @@
+{
+ "faction": "ent",
+ "friendly": [
+  "*Tree noises*"
+ ],
+ "hostile": [
+  "*Angry tree noises*"
+ ]
+}

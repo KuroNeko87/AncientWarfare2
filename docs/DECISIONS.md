@@ -88,6 +88,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 133 | With Create: one block that turns its rotation into torque, 256 stress for 1 torque a tick. Only this way round, and it stores nothing | Create has no Forge Energy of its own, so its machines and ours had nothing to do with each other. At this rate the small water wheels of both mods are worth the same. The way back could turn our wind and water into Create's stress at a rate its authors did not weigh | Both ways; leaving it to add-ons | Port, W-043 |
 | 134 | The coupling exists only while Create is there. Its class files are compiled against Create's code (MIT); nothing of Create, neither code nor pictures, is in our jar | Create is optional | A block that does nothing without it | Port |
 | 135 | Windows get from the server what decides how many places they have | A client that has not heard of the block or the thing yet was thrown off the server | - | Port |
+| 136 | Nemesis pairs are `rivals` in the faction files, any number for each. What people say is in `aw_dialogue`, where files add up | Datapacks can add, change and remove them, and factions of a pack can take part | A list in the settings, as in 1.12.2 | Port |
+| 137 | Our stealth and Minecraft's both apply, whichever hides better. Also for thieves | Without armor Minecraft hides the invisible better than 1.12.2 did; taking that away would surprise people | Only ours | Port |
+| 138 | The sentence of a person follows from who he is and is not saved | In 1.12.2 it changed with every load | - | Port |
 
 ## Missing content
 

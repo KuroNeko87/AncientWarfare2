@@ -1,0 +1,11 @@
+{
+ "faction": "smingol",
+ "friendly": [
+  "Stay out of my yurt!",
+  "You want to join us in our conquest?",
+  "The world shall bow before our great Khan!"
+ ],
+ "hostile": [
+  "Your loved ones are next!"
+ ]
+}

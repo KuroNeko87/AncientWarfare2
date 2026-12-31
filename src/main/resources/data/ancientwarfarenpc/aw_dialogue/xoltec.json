@@ -1,0 +1,12 @@
+{
+ "faction": "xoltec",
+ "friendly": [
+  "Blood for the Blood Gods!",
+  "You harness the power of Blood well. The demons are pleased with you!",
+  "Your spirit is strong, like the jaguar.",
+  "Demons, gods... you treat as separate, but to us, they are one and the same."
+ ],
+ "hostile": [
+  "Your blood is ours!"
+ ]
+}

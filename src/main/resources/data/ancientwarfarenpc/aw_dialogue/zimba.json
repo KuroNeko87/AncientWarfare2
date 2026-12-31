@@ -1,0 +1,13 @@
+{
+ "faction": "zimba",
+ "friendly": [
+  "We knew nothing of war, until The Empire brought it to us.",
+  "Come, have a seat by the fire!",
+  "You seek an audience with our chief?",
+  "Look at me. I am the captain now!",
+  "May the Sun-god bless you."
+ ],
+ "hostile": [
+  "We never should have trusted you!"
+ ]
+}
