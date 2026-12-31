@@ -73,6 +73,10 @@ repositories {
     }
 }
 
+configurations {
+    createLibraries { transitive = false }
+}
+
 dependencies {
     // Optional integration: compile against the API only, never bundled or required.
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
@@ -91,6 +95,13 @@ dependencies {
     // Trees and seasons for work sites. Called only while these mods are there.
     compileOnly "maven.modrinth:dynamictrees:${dynamic_trees_version}"
     compileOnly "maven.modrinth:serene-seasons:${serene_seasons_version}"
+    // Rotation of Create for torque machines. Its code is under the MIT license. -PwithCreate puts it in development runs.
+    compileOnly "maven.modrinth:create:${create_version}"
+    createLibraries "maven.modrinth:create:${create_version}"
+    compileOnly files({ zipTree(configurations.createLibraries.singleFile).matching { include 'META-INF/jarjar/*.jar' }.files }) // its classes extend some of these
+    if (project.hasProperty('withCreate')) {
+        runtimeOnly "maven.modrinth:create:${create_version}"
+    }
     if (project.hasProperty('withBetterCombat')) {
         runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
         runtimeOnly "maven.modrinth:playeranimator:${player_animator_version}"

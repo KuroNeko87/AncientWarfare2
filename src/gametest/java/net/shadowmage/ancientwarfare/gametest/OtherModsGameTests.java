@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.shadowmage.ancientwarfare.automation.torque.TorqueBlockEntity;
+import net.shadowmage.ancientwarfare.automation.torque.TorqueTier;
+import net.shadowmage.ancientwarfare.automation.torque.Machines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -332,5 +335,73 @@ public class OtherModsGameTests {
 		check(!HiredNpc.isNight(true, 24000L * 7 + 6000L, true) && HiredNpc.isNight(true, 24000L * 7 + 18000L, false) && HiredNpc.isNight(true, 13000L, false), "by the clock");
 		check(HiredNpc.isNight(false, 6000L, true) && !HiredNpc.isNight(false, 18000L, false), "by the light");
 		h.succeed();
+	}
+
+	private static BlockState facing(String id, Direction way) {
+		return block(id).defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, way);
+	}
+
+	/** Sixteen turns a minute are half a unit of torque a tick, no more and no less; turned away or without its motor there is none. */
+	@GameTest(template = EMPTY, batch = "othermods_create", timeoutTicks = 300)
+	public static void createTurnsOurMachines(GameTestHelper h) {
+		if (without(h, "create")) {
+			return;
+		}
+		String coupling = "ancientwarfareautomation:create_coupling";
+		h.setBlock(new BlockPos(1, 1, 1), facing("create:creative_motor", Direction.EAST));
+		h.setBlock(new BlockPos(2, 1, 1), block("create:shaft").defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, Direction.Axis.X));
+		h.setBlock(new BlockPos(3, 1, 1), facing(coupling, Direction.EAST));
+		h.setBlock(new BlockPos(4, 1, 1), Machines.CONTROLLERS.get(TorqueTier.MEDIUM).get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
+		h.setBlock(new BlockPos(3, 1, 4), facing(coupling, Direction.EAST));
+		h.setBlock(new BlockPos(4, 1, 4), Machines.SHAFTS.get(TorqueTier.MEDIUM).get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.EAST));
+		TorqueBlockEntity machine = (TorqueBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(4, 1, 1)));
+		TorqueBlockEntity alone = (TorqueBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(4, 1, 4)));
+		double[] was = new double[2];
+		h.runAtTickTime(40, () -> was[0] = machine.total());
+		h.runAtTickTime(140, () -> {
+			double got = machine.total() - was[0];
+			check(got > 48.0D && got <= 50.0D + 1.0E-6D, "a hundred ticks at sixteen turns gave " + got);
+			check(alone.total() == 0.0D, "torque without anything that turns");
+			h.setBlock(new BlockPos(3, 1, 1), facing(coupling, Direction.WEST)); // turned round where it stands, as with a hammer
+			was[1] = machine.total();
+		});
+		h.runAtTickTime(160, () -> {
+			check(machine.total() <= was[1], "it still gives torque with its front to the shaft of Create");
+			h.setBlock(new BlockPos(3, 1, 1), facing(coupling, Direction.EAST));
+		});
+		h.runAtTickTime(200, () -> {
+			check(machine.total() > was[1] + 10.0D, "turned back, it does not start again");
+			h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+			was[1] = machine.total();
+		});
+		h.runAtTickTime(230, () -> {
+			check(machine.total() <= was[1] + 1.0D, "it turns without its motor");
+			h.succeed();
+		});
+	}
+
+	/** A smart chute empties the side of what arrived and nothing else of a mailbox, and an interface of a warehouse. */
+	@GameTest(template = EMPTY, batch = "othermods_create2", timeoutTicks = 200)
+	public static void createCarriesFromOurContainers(GameTestHelper h) {
+		if (without(h, "create")) {
+			return;
+		}
+		BlockPos box = new BlockPos(2, 3, 2);
+		h.setBlock(new BlockPos(2, 1, 2), Blocks.CHEST);
+		h.setBlock(new BlockPos(2, 2, 2), block("create:smart_chute"));
+		h.setBlock(box, net.shadowmage.ancientwarfare.automation.mail.Mailboxes.MAILBOX.get());
+		h.setBlock(new BlockPos(6, 1, 2), Blocks.CHEST);
+		h.setBlock(new BlockPos(6, 2, 2), block("create:smart_chute"));
+		h.setBlock(new BlockPos(6, 3, 2), net.shadowmage.ancientwarfare.automation.warehouse.Storages.INTERFACE.get());
+		var mail = (net.shadowmage.ancientwarfare.automation.mail.MailboxBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(box));
+		mail.arrived.setStackInSlot(4, new ItemStack(Items.WHEAT, 48));
+		mail.outgoing.setStackInSlot(0, new ItemStack(Items.DIAMOND, 5));
+		((net.shadowmage.ancientwarfare.automation.warehouse.InterfaceBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(6, 3, 2)))).places.setStackInSlot(8, new ItemStack(Items.STONE, 48));
+		h.succeedWhen(() -> {
+			var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(2, 1, 2)));
+			h.assertTrue(chest.countItem(Items.WHEAT) == 48 && chest.countItem(Items.DIAMOND) == 0 && mail.outgoing.getStackInSlot(0).getCount() == 5, "wheat " + chest.countItem(Items.WHEAT));
+			int stone = ((net.minecraft.world.level.block.entity.ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(6, 1, 2)))).countItem(Items.STONE);
+			h.assertTrue(stone == 48, "stone " + stone);
+		});
 	}
 }

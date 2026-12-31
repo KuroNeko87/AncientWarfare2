@@ -45,6 +45,10 @@
   "ancientwarfarestructure:orc_totem_2_lit",
   "ancientwarfarestructure:statue",
   "ancientwarfarestructure:stone_coffin",
-  "ancientwarfarestructure:urn"
+  "ancientwarfarestructure:urn",
+  {
+   "id": "ancientwarfareautomation:create_coupling",
+   "required": false
+  }
  ]
 }

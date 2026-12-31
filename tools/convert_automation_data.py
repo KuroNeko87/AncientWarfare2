@@ -220,6 +220,7 @@ for tier in TIERS:
 g = obj("torque_transport", 0.5)
 heads = {d: pick(g, f"{d}Shaft.") for d in ("down", "up", "north", "south", "west", "east")}
 box = pick(g, "gearBox.")
+box_and_ends = box + heads["north"] + heads["south"]
 if g: raise SystemExit(f"unknown parts {g.keys()}")
 for d, f in heads.items(): shape(f"head_{d}", f)
 shape("box", box)
@@ -326,6 +327,17 @@ write(assets / "blockstates/auto_crafting.json", {"variants": {f"facing={d}": {"
 write(assets / "models/item/auto_crafting.json", {"parent": f"{NS}:block/auto_crafting"}); block("auto_crafting", folder="automation/worksite", mineable="axe")
 
 cube("mailbox", "cube", defaults("mailbox"), True); block("mailbox")
+
+# ---- with Create only: made of parts of the junction. Not in 1.12.2
+shape("coupling_item", box_and_ends)
+model("block/create_coupling", "box", "torque_junction_medium"); model("item/create_coupling", "coupling_item", "torque_junction_medium")
+write(assets / "blockstates/create_coupling.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/create_coupling", **r} for d, r in SIX.items()}})
+WITH_CREATE = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}]}
+write(data / "loot_tables/blocks/create_coupling.json", {**WITH_CREATE, "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:create_coupling"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+write(res / "data/ancientwarfare/recipes/automation/create_coupling.json", {**WITH_CREATE, "type": "ancientwarfare:research_shaped", "research": "ancientwarfare:the_wheel", "pattern": ["C", "A", "S"], "key": {"C": {"item": "create:shaft"}, "A": {"item": "create:andesite_casing"}, "S": {"tag": "forge:shafts/iron"}}, "result": {"item": f"{NS}:create_coupling"}})
+text[f"block.{NS}.create_coupling"] = "Shaft Coupling"
+p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"
+write(p, {"values": read(p)["values"] + [{"id": f"{NS}:create_coupling", "required": False}]})
 
 # ---- orders
 npc = res / "assets/ancientwarfarenpc"

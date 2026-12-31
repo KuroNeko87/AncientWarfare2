@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation;
 
+import net.shadowmage.ancientwarfare.automation.compat.create.CreateCompat;
+import net.neoforged.fml.ModList;
 import net.shadowmage.ancientwarfare.automation.mail.Mailboxes;
 import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
@@ -113,6 +115,8 @@ public class AncientWarfareAutomation {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChunkLoaderBlockEntity>> CHUNK_LOADER_ENTITY = BLOCK_ENTITIES.register("chunk_loader", () -> BlockEntityType.Builder.of(ChunkLoaderBlockEntity::new, SIMPLE_LOADER.get(), DELUXE_LOADER.get()).build(null));
 	public static final DeferredHolder<MenuType<?>, MenuType<ChunkLoaderMenu>> LOADER_MENU = MENUS.register("chunk_loader", () -> new MenuType<>(ChunkLoaderMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+	public static final boolean CREATE = ModList.get().isLoaded("create");
+
 	public static final DeferredHolder<Item, Item> UPGRADE = ITEMS.register("worksite_upgrade", () -> new SiteUpgradeItem(new Item.Properties()));
 	public static final DeferredHolder<MenuType<?>, MenuType<WorkSiteMenu>> SITE_MENU = MENUS.register("work_site", () -> IMenuTypeExtension.create(WorkSiteMenu::new));
 
@@ -127,6 +131,9 @@ public class AncientWarfareAutomation {
 			Storages.show(output::accept);
 			Mailboxes.show(output::accept);
 			Machines.show(output::accept);
+			if (CREATE) {
+				CreateCompat.show(output::accept);
+			}
 			for (SiteUpgrade u : SiteUpgrade.values()) {
 				output.accept(SiteUpgradeItem.of(u));
 			}
@@ -175,6 +182,9 @@ public class AncientWarfareAutomation {
 		Machines.register(bus);
 		Storages.register(bus);
 		Mailboxes.register(bus);
+		if (CREATE) {
+			CreateCompat.register(bus);
+		}
 		bus.addListener(AWAutomationNetwork::register);
 		bus.addListener((RegisterTicketControllersEvent event) -> event.register(KeptChunks.CONTROLLER));
 		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY, QUARRY_ENTITY).forEach(type -> {

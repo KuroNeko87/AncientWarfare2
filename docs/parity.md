@@ -31,7 +31,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
 | Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
-| Backpack | Done | 1.21.1, M4 | |
+| Backpack | Ported, tested | `backpacksKeepWhatIsInThem` | Four items for the four damage values |
 | Research notes in chests, manual, info tool | Not started | | |
 | FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
 
@@ -95,7 +95,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Crop farm; workers at work sites; work orders; upgrades for size, tools and enchanted tools; machine parts | Ported, tested | `WorkGameTests`, client run. Driving sites by torque: M4 |
 | Teams and claims | New, tested | [faction-integrations.md](faction-integrations.md). 1.12.2 knew teams of the scoreboard and FTB, but no claims |
 | Skins of players by name | Not started | Any of the mod's own skins can be chosen. The rest: M6b |
-| Traders and couriers of players; work, trade and routing orders | Done | M3b, M4 |
+| Traders and couriers of players; work, trade and routing orders | Ported, tested | M3b, M4 |
 | Bards and siege engineers of players | Not started | M5, M7 |
 
 ## Behaviour this fork added (since upstream `446b7db2c`)

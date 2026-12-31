@@ -22,6 +22,7 @@ public final class AWAutomationConfig {
 	public static final ModConfigSpec.BooleanValue LEGACY_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue MOST_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue ENERGY_MULTIPLIER;
+	public static final ModConfigSpec.DoubleValue CREATE_STRESS;
 	public static final ModConfigSpec.IntValue MAIL_BLOCK;
 	public static final ModConfigSpec.IntValue MAIL_DIMENSION;
 	public static final ModConfigSpec.DoubleValue TORQUE_RATE;
@@ -61,6 +62,9 @@ public final class AWAutomationConfig {
 		Map.of(SiteUpgrade.TOOL_QUALITY_1, 0.05D, SiteUpgrade.TOOL_QUALITY_2, 0.15D, SiteUpgrade.TOOL_QUALITY_3, 0.25D, SiteUpgrade.ENCHANTED_TOOLS_1, 0.05D, SiteUpgrade.ENCHANTED_TOOLS_2, 0.1D).entrySet().stream()
 				.sorted(Map.Entry.comparingByKey()).forEach(e -> EFFICIENCY.put(e.getKey(), b.defineInRange(e.getKey().getSerializedName(), e.getValue(), 0.0D, WorkEnergy.LIMIT)));
 		b.pop(2);
+		b.comment("Only with the mod Create.").push("create");
+		CREATE_STRESS = b.comment("Stress units for one unit of torque a tick, from Create to machines of this mod. 256: a small water wheel of Create is worth one of ours.").defineInRange("stress_per_torque", 256.0D, 1.0D, 1.0E6D);
+		b.pop();
 		b.comment("How long mail is under way, in ticks.").push("mail");
 		MAIL_BLOCK = b.comment("For each block between the two mailboxes.").defineInRange("travel_time_per_block", 10, 0, 72000);
 		MAIL_DIMENSION = b.comment("From one dimension to another, however far.").defineInRange("travel_time_per_dimension", 100, 0, 1728000);

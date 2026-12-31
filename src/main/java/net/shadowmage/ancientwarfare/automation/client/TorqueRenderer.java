@@ -79,6 +79,9 @@ public abstract class TorqueRenderer<T extends BlockEntity> implements BlockEnti
 		event.registerBlockEntityRenderer(Machines.WINDMILL_ENTITY.get(), Windmill::new);
 		event.registerBlockEntityRenderer(Machines.STIRLING_ENTITY.get(), Stirling::new);
 		event.registerBlockEntityRenderer(Machines.SAIL_ENTITY.get(), Sail::new);
+		if (AncientWarfareAutomation.CREATE) {
+			CreateClient.renderers(event);
+		}
 	}
 
 	protected TorqueRenderer(BlockEntityRendererProvider.Context context) {}
@@ -250,6 +253,25 @@ public abstract class TorqueRenderer<T extends BlockEntity> implements BlockEnti
 		public AABB getRenderBoundingBox(FlywheelBlockEntity be) {
 			BlockPos p = be.getBlockPos();
 			return new AABB(p).inflate(1.0D, 0.0D, 1.0D).expandTowards(0.0D, be.height(), 0.0D);
+		}
+	}
+
+	/** Between a shaft of Create and ours. Both ends are one axle. */
+	static class Coupling<T extends BlockEntity & TorqueTile> extends TorqueRenderer<T> {
+		private final java.util.function.Function<T, Direction> front;
+
+		Coupling(BlockEntityRendererProvider.Context context, java.util.function.Function<T, Direction> front) {
+			super(context);
+			this.front = front;
+		}
+
+		@Override
+		protected void draw(T be, float partial, Pen pen) {
+			Direction d = front.apply(be);
+			pen.face(d);
+			pen.turn(Axis.ZP, be.turned(d, partial), 8, 8, 8);
+			pen.draw("junction_north_medium");
+			pen.draw("junction_south_medium");
 		}
 	}
 
