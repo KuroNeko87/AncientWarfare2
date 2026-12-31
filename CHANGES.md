@@ -240,7 +240,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-31 | `FFCOMMIT`, alpha 12.2 | For other mods: `FactionPeople` says what a faction thinks of a player, `OtherPeople` lets their creatures count as somebody's people, `Access.relation` and `Access.allows` are public. Soldiers of factions stop fighting a player when peace is made |
+| 2026-12-31 | `399bd842c`, alpha 12.2 | For other mods: `FactionPeople` says what a faction thinks of a player, `OtherPeople` lets their creatures count as somebody's people, `Access.relation` and `Access.allows` are public. Soldiers of factions stop fighting a player when peace is made |
 | 2026-12-31 | `18a027796`, after alpha 12.1 | No monsters appear in buildings that forbid them, until they are taken. Buildings made of the blocks of their biome, and with a biome of their own. The scanner has a window for where a building comes by itself. Own buildings stand first in lists. A building can only be claimed when its creatures are loaded. Buildings are looked up by chunk |
 | 2026-12-31 | `fcb3375e0`, alpha 12.1 | Soldiers led by another mod: archers go to their place before they shoot, nobody runs more than 24 blocks from post or leader (`hired.outside_task_range`), `whereabouts` is right while somebody is being packed up. All hired people: who stops short of where he is going walks the last steps, and does not search for a path all the time when there is none |
 | 2026-12-31 | `01d019ad8`, after alpha 12 | A public place for other mods to give orders to hired soldiers, `HiredOrders`, and to ask what became of somebody, `HiredPeople.whereabouts`. Nothing changes without such a mod |
