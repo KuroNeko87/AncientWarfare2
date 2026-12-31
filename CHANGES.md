@@ -239,7 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-31 | COMMIT, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |
+| 2026-12-31 | `b12a7d923`, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |
 | 2026-12-31 | `29b419e82`, after alpha 11 | M5-1: people of factions talk, stealth, rivals |
 | 2026-12-30 | `68c6e739b`, `377bc3cf1`, alpha 11 | M4-4: the shaft coupling for Create. M4 complete |
 | 2026-12-30 | `9239ba6f7`, `b5d165ef0`, after alpha 10 | M4-3: backpacks, mailboxes, couriers with routing orders, traders with trade orders |
