@@ -68,16 +68,16 @@ These were built before this roadmap existed. Their records were written afterwa
 | N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux and Windows | [Audit](audits/N0_AUDIT.md) |
 | M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux and Windows | [Audit](audits/M3b_AUDIT.md) |
 | M4 | store, craft and drive machines, send couriers and mail, keep a trader | verified by tests on Linux and Windows | [Audit](audits/M4_AUDIT.md) |
+| M5 | talk, sneak, make enemies of enemies, hire a bard, meet archers and casters | verified by tests on Linux | [Audit](audits/M5_AUDIT.md) |
 
-## Active: M5, factions and the player
+## Active: M6a, the living world
 
-**A player can** talk, sneak, make enemies of enemies. [Plan](plans/M5.md). M5-1, dialogue, stealth and rivals, is built.
+**A player can** discover living settlements: buildings, territories and towns that come with the world. Its plan is the next thing to be written.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M5 | talk, sneak, make enemies of enemies | M2d, M3a | Dialogue, standing, stealth, theft with witnesses, bards, spells; friendly fire; the fork's defaults |
 | M6a | discover living settlements | M2e, M5 | Fixed seeds and fresh chunks; height and spacing right; territories; town hall |
 | M6b | shape economy and integrations | M4, M6a | Pack recipes and data checked; no money loops; loot, Jade, KubeJS; remaining parity and settings settled |
 | M7 | drive siege engines and boats | M3a | Crew, movement, damage, protected targets, saving; a large battle measured |

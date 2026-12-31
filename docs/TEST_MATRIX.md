@@ -48,6 +48,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-57 | M5-3: an archer at 45 blocks, his pace, a comrade in the line; the range as a setting, standing ground; potions and magic among friends, enemies and strangers; the commands for standings | Linux | `ArcherGameTests` | 238 of 238 game tests in development, also with Better Combat. Not run: a finished jar, a person | `47b4668c9`, after alpha 11 |
 | T-58 | M5-4: spells that fly and that spread, comrades and bystanders spared; every spell there is cast once | Linux, dev server | `gradlew runGameTestServer -PwithSpellEngine` | 240 of 240, also without that mod | `21568e6e8`, alpha 12 |
 | T-59 | The finished jar with Spell Engine 1.10.9 and Wizards 3.1.3; then with these, Create 6.0.10, Iron's Spells and the other mods of T-54 at once, 29 jars | Linux, finished jar, dedicated server | `/awtest` | 240 of 240 both times. 36 of the 37 spells were cast, one was out of range. Some tests need the game's own animals and end at once beside Livestock Overhaul | before `21568e6e8` was committed, same code |
+| T-60 | The checkpoint of M5: everything, with Spell Engine as an own part | Linux | `tools\verify\verify-aw2.ps1` | All 14 parts passed: 240 of 240 game tests in development, with Create, with Spell Engine, with Better Combat and with the finished jar; 114, 41, 19 and 6 client checks | `f5a74b9c2`, alpha 12 |
 
 ## Automated, 1.20.1
 
