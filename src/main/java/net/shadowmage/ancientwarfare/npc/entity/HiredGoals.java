@@ -36,6 +36,7 @@ import java.util.List;
 final class HiredGoals {
 	/** Farther than this the way is found in stages. */
 	private static final double STAGE = 40.0D;
+	private static final int LAST_STEPS = 20;
 
 	private HiredGoals() {}
 
@@ -43,6 +44,13 @@ final class HiredGoals {
 	private abstract static class Walk extends Goal {
 		final HiredNpc npc;
 		private int wait;
+		/** Where the last path should lead, and how far that was. */
+		@Nullable
+		private Vec3 goal;
+		private double before;
+		/** So many paths in a row have brought nothing. */
+		private int failed;
+		private int steps;
 
 		Walk(HiredNpc npc) {
 			this.npc = npc;
@@ -54,17 +62,58 @@ final class HiredGoals {
 			if (npc.position().distanceToSqr(to) <= near * near) {
 				npc.getNavigation().stop();
 				npc.task(NpcTask.MOVE, false);
+				goal = null;
+				failed = 0;
 				return true;
 			}
-			npc.task(NpcTask.MOVE, true);
-			if (--wait <= 0 || npc.getNavigation().isDone()) {
-				wait = adjustedTickDelay(20);
+			double far = npc.position().distanceTo(to);
+			wait--;
+			boolean ask = wait <= 0;
+			if (goal == null || goal.distanceToSqr(to) > 1.0D) {
+				failed = 0;
+				steps = 0;
+				ask |= npc.getNavigation().isDone();
+			} else if (npc.getNavigation().isDone()) {
+				if (steps < LAST_STEPS && straight(to, far)) { // paths lead to blocks, not to points
+					steps++;
+					npc.getMoveControl().setWantedPosition(to.x, to.y, to.z, 1.0D);
+					return false;
+				}
+				if (far < before - 0.5D) {
+					failed = 0;
+					steps = 0;
+					ask = true;
+				} else if (ask || failed == 0) {
+					wait = adjustedTickDelay(Math.min(100, 10 << failed)); // ever more seldom
+					ask &= failed > 0;
+					failed = Math.min(failed + 1, 10);
+				}
+			} else if (far < before - 0.5D) {
+				failed = 0;
+				steps = 0;
+			}
+			npc.task(NpcTask.MOVE, !stuck(to));
+			if (ask) {
+				wait = Math.max(wait, adjustedTickDelay(20));
+				goal = to;
+				before = far;
 				Vec3 stage = npc.position().distanceToSqr(to) <= STAGE * STAGE ? to : DefaultRandomPos.getPosTowards(npc, 32, 10, to, Math.PI / 4.0D);
 				if (stage != null) {
 					npc.getNavigation().moveTo(stage.x, stage.y, stage.z, 1.0D);
 				}
 			}
 			return false;
+		}
+
+		/** He has tried and stands as near as he gets. Goes on trying now and then. */
+		boolean stuck(Vec3 to) {
+			return npc.getNavigation().isDone() && failed >= (npc.position().distanceToSqr(to) <= 9.0D ? 1 : 4);
+		}
+
+		/** Whether the last blocks can be walked without a path: level, nothing in the way, and ground there. */
+		private boolean straight(Vec3 to, double far) {
+			return far <= 2.0D && npc.onGround() && Math.abs(to.y - npc.getY()) <= 0.6D && npc.level().noCollision(npc, npc.getBoundingBox().move(to.subtract(npc.position()).add(0.0D, 0.01D, 0.0D)))
+					&& !npc.level().noCollision(npc, npc.getBoundingBox().move(to.subtract(npc.position()).add(0.0D, -0.6D, 0.0D)));
 		}
 
 		boolean walk(BlockPos to, double near) {
@@ -74,6 +123,9 @@ final class HiredGoals {
 		@Override
 		public void start() {
 			wait = 0;
+			goal = null;
+			failed = 0;
+			steps = 0;
 		}
 
 		@Override
@@ -188,8 +240,9 @@ final class HiredGoals {
 			if (to == null) {
 				npc.getNavigation().stop();
 				npc.task(NpcTask.MOVE, false);
-			} else if (walk(to, npc.outside().near())) {
-				npc.outside().arrived();
+			} else {
+				boolean there = walk(to, npc.outside().near());
+				npc.outside().walked(to, there || stuck(to));
 			}
 		}
 
@@ -406,7 +459,7 @@ final class HiredGoals {
 
 		@Override
 		public boolean canUse() {
-			return npc.is("archer") && super.canUse();
+			return npc.is("archer") && !npc.outside().strays() && super.canUse();
 		}
 
 		@Override

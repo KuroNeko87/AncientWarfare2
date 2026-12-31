@@ -140,6 +140,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `hired.town_hall_max_range` | `100` | The farthest a town hall can be set to look for NPCs, in blocks. Range: 8 ~ 256. |
 | `hired.town_hall_ticks` | `100` | How often it looks, in ticks. Range: 20 ~ 12000. |
 | `hired.work_ticks` | `50` | How long a worker takes to hand over energy to a work site once, in ticks. More: slower. Range: 1 ~ 12000. |
+| `hired.outside_task_range` | `24` | Soldiers whom another mod has told to follow somebody or to stay at a post leave enemies alone who are farther from there than this, in blocks. 0: no limit. Does not count for orders to attack, for the baton, or without such a mod. Range: 0 ~ 128. |
 | `standing.change_factor` | `1.0` | Multiplies every change of standing. 0: opinions never change. Range: 0.0 ~ 100.0. |
 | `standing.dialogue` | `true` | People of factions say something when you click them. What, is in the files aw_dialogue. |
 | `standing.rivals` | `true` | Killing somebody pleases the rivals of his faction, as its file says. |

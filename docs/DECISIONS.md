@@ -113,6 +113,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 158 | A public interface for orders to hired soldiers, before parity. The task lives with the body, unsaved, and ends when nobody asks | The bridge to Bannerhost runs and lacked only this; the owner sent the contract. No mistake in another mod can leave a soldier standing for ever | Wait for parity; saved tasks | Owner |
 | 159 | A player whom he shall follow by a click, not only the baton, takes a task away; a task takes both away | The last word counts, whoever said it | Only the baton, as the request says | Port |
 | 160 | The world writes down why somebody has no body: packed, fallen, dead | Other mods can say more than "not here". Nobody searches contracts for it | Leave it unknown | Port |
+| 161 | Soldiers with a task from outside leave enemies alone beyond 24 blocks from the place; on the way there it counts from the way as well | Asked for by the bridge: one enemy after the other drew them 79 blocks away. Only from the place, they would walk past somebody who strikes them on a long way | No limit; only from the place | Port |
+| 162 | A build given to others between two milestones has a number of its own: 3.0.0-alpha.12.1, .2, … It sorts before alpha 13 | Two different builds were both alpha 12 | Commit in the file name only | Port |
 
 ## Missing content
 

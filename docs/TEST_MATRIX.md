@@ -54,6 +54,8 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-63 | The library in the mod: all 1,471 there and readable; packs, categories, single buildings and packs of others off, and nothing of them opened; what is being built keeps its building; frequencies; the format itself, also damaged | Linux, dev server | `LibraryGameTests` | 257 of 257 game tests in development. All files read in 2.5 s, the slowest in 65 ms | `2f93cb837`, after alpha 12 |
 | T-64 | A pack in `config/ancientwarfare/structure_packs`, two categories off and on again and the pack excluded, each with `/reload`; then a new world, 4,491 new chunks | Linux, finished jar, dedicated server | See [performance-baseline.md](performance-baseline.md) | 1,472 buildings, 832 without two categories, 1,472 again; 301 chunks chosen, 32 buildings, no errors, longest step 80 ms | `2f93cb837`, after alpha 12 |
 | T-65 | Orders to soldiers by other mods, O1 to O11 | Linux, dev server | `OrdersGameTests` | 257 of 257 game tests in development. Not with the bridge itself | `01d019ad8`, after alpha 12 |
+| T-66 | O12 to O14 and O11 again; the same without the changes, where the tests for the place, the range and packing fail | Linux, dev server | `OrdersGameTests` | 261 of 261 game tests in development, three times in a row | `FIXCOMMIT`, alpha 12.1 |
+| T-67 | The checks of the bridge to Bannerhost, version 0.2.0 at `6c7ccdd`, with Bannerhost at `bfe443f` | Linux, finished jar, dedicated server, all three mods | `gradlew interopTest` in the repository of the bridge | 53 of 53 | `FIXCOMMIT`, alpha 12.1 |
 
 ## Automated, 1.20.1
 

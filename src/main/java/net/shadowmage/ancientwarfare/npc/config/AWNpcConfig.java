@@ -48,6 +48,7 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue FOOD_FACTOR;
 	public static final ModConfigSpec.ConfigValue<List<? extends String>> FOOD_VALUES;
 	public static final ModConfigSpec.IntValue ACTION_RANGE;
+	public static final ModConfigSpec.IntValue TASK_RANGE;
 	public static final ModConfigSpec.BooleanValue KEEP_EQUIPMENT;
 	public static final ModConfigSpec.BooleanValue KEEP_ORDERS;
 	public static final ModConfigSpec.BooleanValue PACK_CREATIVE_ONLY;
@@ -102,6 +103,8 @@ public final class AWNpcConfig {
 				o -> o instanceof String s && s.matches("[a-z0-9_.-]+:[a-z0-9_./-]+=\\d{1,8}"));
 		ACTION_RANGE = b.comment("How near, in blocks, an NPC has to be to take food or lie down.").defineInRange("action_range", 3, 2, 16);
 		WORK_TICKS = b.comment("How long a worker takes to hand over energy to a work site once, in ticks. More: slower.").defineInRange("work_ticks", 50, 1, 12000);
+		TASK_RANGE = b.comment("Soldiers whom another mod has told to follow somebody or to stay at a post leave enemies alone who are farther from there than this, in blocks. 0: no limit.",
+				"Does not count for orders to attack, for the baton, or without such a mod.").defineInRange("outside_task_range", 24, 0, 128);
 		KEEP_EQUIPMENT = b.comment("Who dies near a town hall keeps the equipment for the day a priest brings them back. Off: it drops.").define("keep_equipment", false);
 		KEEP_ORDERS = b.comment("The same for written orders.").define("keep_orders", true);
 		PACK_CREATIVE_ONLY = b.comment("Only players in creative mode can put an NPC back into its contract.").define("pack_up_creative_only", false);

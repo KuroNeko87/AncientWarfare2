@@ -82,7 +82,7 @@ public class OrdersGameTests {
 	}
 
 	private static double distance(GameTestHelper h, HiredNpc npc, BlockPos to) {
-		return npc.position().distanceTo(Vec3.atBottomCenterOf(h.absolutePos(to)));
+		return npc.position().subtract(Vec3.atBottomCenterOf(h.absolutePos(to))).horizontalDistance();
 	}
 
 	private static void is(Answer expected, Answer is, String what) {
@@ -342,6 +342,145 @@ public class OrdersGameTests {
 		HiredNpc other = soldier(h, absent(), FAR);
 		kill(other);
 		check(HiredPeople.whereabouts(server, other.person()) == Whereabouts.DEAD && HiredPeople.whereabouts(server, UUID.randomUUID()) == Whereabouts.UNKNOWN, "O11: dead, and nobody");
+		h.succeed();
+	}
+
+	/** O12: an archer who keeps his place goes there first and then shoots, also when the place moves. */
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 300)
+	public static void archersKeepTheirPlace(GameTestHelper h) {
+		HiredNpc npc = soldier(h, absent(), MID);
+		npc.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+		Zombie zombie = enemy(h, new BlockPos(7, 1, 4));
+		npc.setTarget(zombie);
+		BlockPos one = new BlockPos(1, 1, 7);
+		BlockPos two = new BlockPos(1, 1, 1);
+		Task task = post(h, MID, false);
+		HiredOrders.give(npc, task);
+		float[] health = {0.0F};
+		h.onEachTick(() -> {
+			HiredOrders.ask(npc, task.id());
+			HiredOrders.place(npc, task.id(), Vec3.atBottomCenterOf(h.absolutePos(h.getTick() < 140 ? one : two)), true);
+		});
+		for (int part = 0; part < 2; part++) {
+			BlockPos to = part == 0 ? one : two;
+			h.runAtTickTime(60 + part * 140, () -> {
+				check(distance(h, npc, to) < 1.6D, "O12: not at his place, " + distance(h, npc, to));
+				check(npc.getTarget() == zombie, "O12: has forgotten his enemy");
+				health[0] = zombie.getHealth();
+			});
+			h.runAtTickTime(135 + part * 140, () -> {
+				check(zombie.getHealth() < health[0], "O12: does not shoot from his place");
+				check(distance(h, npc, to) < 2.1D, "O12: left his place");
+			});
+		}
+		h.runAtTickTime(280, () -> {
+			zombie.discard();
+			h.succeed();
+		});
+	}
+
+	/** O13: he gets to a point between blocks, and where he cannot get to he stops trying all the time, and an archer shoots from there. */
+	@GameTest(template = EMPTY, batch = BATCH, timeoutTicks = 300)
+	public static void nobodySearchesForEver(GameTestHelper h) {
+		HiredNpc odd = soldier(h, absent(), new BlockPos(1, 1, 1));
+		HiredNpc archer = soldier(h, absent(), new BlockPos(7, 1, 1));
+		archer.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+		BlockPos wall = new BlockPos(6, 1, 6);
+		for (int x = 5; x <= 7; x++) {
+			for (int z = 5; z <= 7; z++) {
+				for (int y = 0; y <= 3; y++) {
+					h.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+				}
+			}
+		}
+		Zombie zombie = enemy(h, new BlockPos(1, 1, 7));
+		Task a = post(h, MID, false);
+		Task b = post(h, MID, false);
+		HiredOrders.give(odd, a);
+		HiredOrders.give(archer, b);
+		Vec3 corner = Vec3.atLowerCornerOf(h.absolutePos(new BlockPos(3, 1, 4)));
+		int[] moving = {0};
+		h.onEachTick(() -> {
+			HiredOrders.ask(odd, a.id());
+			HiredOrders.place(odd, a.id(), corner, true);
+			HiredOrders.ask(archer, b.id());
+			HiredOrders.place(archer, b.id(), Vec3.atBottomCenterOf(h.absolutePos(wall)), true);
+			if (h.getTick() > 150 && (odd.tasks() & NpcTask.MOVE.bit()) != 0) {
+				moving[0]++;
+			}
+			if (h.getTick() == 150) {
+				archer.setTarget(zombie);
+			}
+		});
+		h.runAtTickTime(290, () -> {
+			check(odd.position().subtract(corner).horizontalDistance() <= 1.0D, "O13: stands " + odd.position().subtract(corner).horizontalDistance() + " away");
+			check(moving[0] < 10, "O13: under way in " + moving[0] + " of 140 ticks");
+			check((archer.tasks() & NpcTask.MOVE.bit()) == 0, "O13: still tries to get into the wall");
+			check(zombie.getHealth() < zombie.getMaxHealth(), "O13: does not shoot because he cannot get to his place");
+			zombie.discard();
+			h.succeed();
+		});
+	}
+
+	/** O14: enemies too far from the post or the player are left alone, those beside the way are not, and orders to attack have no limit. */
+	@GameTest(template = EMPTY, batch = "ancientwarfare_task_range")
+	public static void nobodyRunsTooFar(GameTestHelper h) {
+		ServerPlayer owner = player(h, new BlockPos(1, 1, 1));
+		HiredNpc npc = soldier(h, Owner.of(owner), new BlockPos(1, 1, 1));
+		Zombie near = enemy(h, new BlockPos(1, 1, 3));
+		Zombie far = enemy(h, FAR);
+		int usual = AWNpcConfig.TASK_RANGE.get();
+		try {
+			Settings.set(AWNpcConfig.TASK_RANGE, 4);
+			check(npc.canAttack(near) && npc.canAttack(far), "O14: limited without a task");
+			npc.setTarget(far);
+			for (Task task : new Task[] {post(h, new BlockPos(1, 1, 1), false), follow(owner)}) {
+				npc.setTarget(far);
+				HiredOrders.give(npc, task);
+				check(npc.getTarget() == null && npc.canAttack(near) && !npc.canAttack(far), "O14: too far from the post or the player");
+			}
+			Task away = post(h, FAR, false);
+			HiredOrders.give(npc, away);
+			check(npc.canAttack(near) && npc.canAttack(far), "O14: on the way he must defend himself");
+			npc.outside().walked(npc.position(), true);
+			check(!npc.canAttack(near) && npc.canAttack(far), "O14: after he has been there");
+			HiredOrders.give(npc, follow(owner));
+			Task attack = attack(far, true);
+			is(Answer.ON_IT, HiredOrders.give(npc, attack), "O14: an attack from outside");
+			check(npc.getTarget() == far && npc.canAttack(far), "O14: an attack has no limit");
+			HiredOrders.give(npc, follow(owner));
+			npc.obey(Mode.ATTACK, null, far);
+			check(npc.getTarget() == far && npc.canAttack(far), "O14: the baton has no limit");
+			npc.setTarget(null);
+			HiredOrders.give(npc, follow(owner));
+			Settings.set(AWNpcConfig.TASK_RANGE, 0);
+			check(npc.canAttack(far), "O14: 0 is no limit");
+		}
+		finally {
+			Settings.set(AWNpcConfig.TASK_RANGE, usual);
+		}
+		h.succeed();
+	}
+
+	/** O11: who asks while the body is leaving gets the right answer. */
+	@GameTest(template = EMPTY, batch = BATCH)
+	public static void packedFromTheFirstMoment(GameTestHelper h) {
+		HiredNpc npc = soldier(h, absent(), MID);
+		UUID person = npc.person();
+		Whereabouts[] heard = {null};
+		java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent> listener = e -> {
+			if (e.getEntity() == npc) {
+				heard[0] = HiredPeople.whereabouts(h.getLevel().getServer(), person);
+			}
+		};
+		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class, listener);
+		try {
+			npc.packUp();
+		}
+		finally {
+			net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);
+		}
+		check(heard[0] == Whereabouts.PACKED, "O11: while leaving: " + heard[0]);
 		h.succeed();
 	}
 }

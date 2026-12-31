@@ -339,6 +339,11 @@ public class HiredNpc extends Npc {
 	/** Also whom it may be ordered to attack and whom its stray blows can hit. */
 	@Override
 	public boolean canAttack(LivingEntity target) {
+		return mayHarm(target) && outside.within(target);
+	}
+
+	/** The same, however far it is from where he should be. */
+	boolean mayHarm(LivingEntity target) {
 		return super.canAttack(target) && !isFriend(target) && mayFight(target);
 	}
 
@@ -399,7 +404,7 @@ public class HiredNpc extends Npc {
 				if (target == null) {
 					outside.drop();
 					command = pos == null ? null : new NpcCommand(NpcCommand.Type.ATTACK_AREA, pos, null);
-				} else if (kind == HiredKind.COMBAT && canAttack(target)) {
+				} else if (kind == HiredKind.COMBAT && mayHarm(target)) {
 					outside.drop();
 					command = null;
 					setTarget(target);
@@ -728,9 +733,8 @@ public class HiredNpc extends Npc {
 		stopRiding();
 		ItemStack contract = NpcContractItem.of(kind);
 		NpcContractItem.setPortrait(contract, portrait());
-		UUID who = person();
+		People.note((ServerLevel) level(), person(), People.Gone.PACKED); // first: others may ask while the body leaves
 		discard();
-		People.note((ServerLevel) level(), who, People.Gone.PACKED);
 		return contract;
 	}
 

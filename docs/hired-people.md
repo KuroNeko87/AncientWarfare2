@@ -79,7 +79,7 @@ switch (HiredOrders.ask(soldier, id)) {
 | `canAttack(Entity)` | Whether he takes attacks. Not while he holds the tools of a medic |
 | `give(Entity, Task)` | Follow a player, stay at a post, or attack one enemy |
 | `ask(Entity, UUID)` | How it stands |
-| `place(Entity, UUID, Vec3, boolean)` | Where he stands instead of beside the player or on the post. `stay`: he does not run after enemies |
+| `place(Entity, UUID, Vec3, boolean)` | Where he stands instead of beside the player or on the post. `stay`: he does not run after enemies, and goes to his place before he shoots, also when it moves |
 | `end(Entity, UUID)` | He is free |
 
 1. **The last word counts.** A new task, an order to go or attack with the baton, or a player he shall follow takes the place of what was before, whoever gave it. Then `ask` answers `OTHER_TASK`. Setting his home or his food is no such order, nor is one he refuses.
@@ -91,6 +91,9 @@ switch (HiredOrders.ask(soldier, id)) {
 7. `REFUSED`: no soldier, an enemy who is not there or whom he must not harm, a post in another dimension. He keeps what he had. If peace is made later, `ask` says it.
 8. **A written patrol rests** and goes on afterwards. An alarm of the town hall does not call him away.
 9. `atOnce`: he leaves the present fight and does not begin another until he has arrived. Otherwise he fights first. With an attack: this enemy now, and again if another one draws him away; otherwise after the present one.
+
+10. **Not too far.** Following or at a post he leaves enemies alone who are more than 24 blocks from the player, the post or his place, and lets go of one who gets there (`hired.outside_task_range`, 0: no limit). Until he has been there once, he also takes on enemies that near to the way he has come. An attack and the baton have no limit.
+11. **As near as he gets.** If he cannot reach his place he stops nearby, tries again ever more seldom, and an archer shoots from there. Near his place a height that is wrong by a block does not matter.
 
 Following and staying are never `DONE`; an attack is when the enemy is dead or gone. If the player to follow is elsewhere, he waits.
 
@@ -121,5 +124,9 @@ In saved data: `person` in the entity, in the component `ancientwarfarenpc:npc_p
 | O7 | Leaving a fight, and not | `atOnceLeavesTheFight` in `OrdersGameTests` |
 | O8 | The enemy named, drawn away, enemy gone, end | `attacksWhoItIsTold` in `OrdersGameTests` |
 | O9 | A written patrol before and after | `patrolsRest` in `OrdersGameTests` |
+| O12 | An archer with a place to keep, which moves, and an enemy | `archersKeepTheirPlace` in `OrdersGameTests` |
+| O13 | A place between blocks, and one inside a wall | `nobodySearchesForEver` in `OrdersGameTests` |
+| O14 | How far from the post, the player, the way; attack and baton | `nobodyRunsTooFar` in `OrdersGameTests` |
+| O11 | Asked while the body leaves | `packedFromTheFirstMoment` in `OrdersGameTests` |
 | O10, O11 | Packed, sold, fallen, saved; whereabouts | `tasksBelongToTheBody` in `OrdersGameTests` |
 | | Real server stopped and started: asleep, packed up, fallen, copied contract | `V3-restart` of the verify script |
