@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.blockentity;
 
+import net.shadowmage.ancientwarfare.core.api.TorqueTile;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.minecraft.core.HolderLookup;
@@ -30,7 +31,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.UUID;
 
-public class ResearchStationBlockEntity extends StationBlockEntity implements IWorkSite {
+public class ResearchStationBlockEntity extends StationBlockEntity implements IWorkSite, TorqueTile {
 	public static final double MAX_ENERGY = 1600.0D;
 	private static final int START_CHECK_INTERVAL = 40;
 	public final ItemStackHandler resources = inventory(9);
@@ -108,6 +109,28 @@ public class ResearchStationBlockEntity extends StationBlockEntity implements IW
 	}
 
 	public double energy() {return energy;}
+
+	@Override
+	public boolean takesTorque(Direction side) {return true;}
+
+	@Override
+	public boolean givesTorque(Direction side) {return false;}
+
+	@Override
+	public double torqueRoom(Direction side) {return Math.max(0.0D, MAX_ENERGY - energy);}
+
+	@Override
+	public double addTorque(Direction side, double amount) {
+		double taken = amount > 0.0D ? Math.min(torqueRoom(side), amount) : 0.0D;
+		addEnergy(taken);
+		return taken;
+	}
+
+	@Override
+	public double torqueStored(Direction side) {return energy;}
+
+	@Override
+	public double mostTorque(Direction side) {return MAX_ENERGY;}
 
 	public boolean useAdjacentInventory() {return useAdjacentInventory;}
 

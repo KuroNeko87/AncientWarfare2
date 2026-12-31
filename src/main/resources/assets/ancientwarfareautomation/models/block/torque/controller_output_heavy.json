@@ -1,0 +1,11 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "neoforge:obj",
+ "model": "ancientwarfareautomation:models/block/torque/controller_output.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "textures": {
+  "machine": "ancientwarfareautomation:block/torque/flywheel_controller_heavy",
+  "particle": "ancientwarfareautomation:block/torque/flywheel_controller_heavy"
+ }
+}

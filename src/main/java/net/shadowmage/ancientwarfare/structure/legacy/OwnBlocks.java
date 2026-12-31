@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.legacy;
 
+import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -27,12 +28,35 @@ final class OwnBlocks {
 	private static final Set<String> LOOT = Set.of("advanced_loot_chest", "loot_basket", "urn", "gravestone", "wooden_coffin", "stone_coffin");
 	private static final Set<String> COLORED = Set.of("altar_candle", "altar_long_cloth", "altar_short_cloth");
 
+	private static final String MACHINES = "ancientwarfareautomation:";
+
+	/** What was one block with three kinds is three blocks now. @return the id today, or null if that block does not exist yet */
+	@Nullable
+	private static String machine(String name, @Nullable String tier) {
+		for (String id : List.of(name, name + "_" + (tier == null || tier.isEmpty() ? "light" : tier))) {
+			if (BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(id))) {
+				return id;
+			}
+		}
+		return null;
+	}
+
+	/** They pointed somewhere in the block entity and point there in the state now. Their energy and their fuel are not brought along. */
+	private static Result machine(String name, AwsTemplate.Rule rule, CompoundTag state) {
+		CompoundTag tag = rule.tag();
+		String id = machine(name, state.getCompound("Properties").getString("tier"));
+		int way = tag.contains("orientation") ? tag.getInt("orientation") : tag.getCompound("teData").contains("orientation") ? tag.getCompound("teData").getInt("orientation") : -1;
+		var facing = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).getStateDefinition().getProperty("facing");
+		String to = way < 0 ? "north" : Direction.from3DDataValue(way).getName();
+		return new Result(LegacyStates.state(id, facing != null && facing.getValue(to).isPresent() ? Map.of("facing", to) : Map.of()), null);
+	}
+
 	record Result(CompoundTag state, @Nullable CompoundTag nbt) {}
 
 	private OwnBlocks() {}
 
 	static boolean handles(String name) {
-		return name.equals(NAMESPACE + "structure_scanner_block") || name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(name));
+		return name.startsWith(MACHINES) && machine(name, null) != null || name.equals(NAMESPACE + "structure_scanner_block") || name.startsWith(NAMESPACE) && BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(name));
 	}
 
 	static boolean recordedByMainBlock(AwsTemplate.Rule rule) {
@@ -40,6 +64,9 @@ final class OwnBlocks {
 	}
 
 	static Result convert(String name, AwsTemplate.Rule rule, CompoundTag state, LegacyStates states, Consumer<CompoundTag> items, Consumer<String> note) {
+		if (name.startsWith(MACHINES)) {
+			return machine(name, rule, state);
+		}
 		String block = name.substring(NAMESPACE.length());
 		CompoundTag tag = rule.tag();
 		CompoundTag data = tag.getCompound("teData").copy();

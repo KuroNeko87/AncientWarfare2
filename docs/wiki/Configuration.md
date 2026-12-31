@@ -163,6 +163,27 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | **`[dynamic_trees]`** | | Tree farms with Dynamic Trees. |
 | `dynamic_trees.fell_from_logs` | `0` | Fell a tree already when it holds this many logs. 0: when it has stopped growing, which takes hours with the settings of that mod. An oak then holds two to five. Range: 0 ~ 1000. |
 | `dynamic_trees.spacing` | `4` | How many blocks a new seed keeps away from other trees and saplings. Its trees need room for their branches. Range: 1 ~ 16. |
+| **`[torque]`** | | Shafts, junctions, distributors, flywheels and what drives them. |
+| `torque.forge_energy_per_torque` | `10.0` | Forge Energy for one unit of torque, both ways. 0: machines of this mod and Forge Energy have nothing to do with each other. Range: 0.0 ~ 10000.0. |
+| `torque.send_updates` | `true` | Tell clients how fast machines turn. Switched off, they stand still for everybody and work all the same. |
+| `torque.update_ticks` | `5` | Tell them at most every so many ticks. Range: 1 ~ 200. |
+| **`[torque.kept_each_tick]`** | | The part of its energy a machine still has a tick later. 1: nothing is lost. Flywheels lose a tenth of that. |
+| `torque.kept_each_tick.light` | `0.9999` |  Range: 0.0 ~ 1.0. |
+| `torque.kept_each_tick.medium` | `0.99995` |  Range: 0.0 ~ 1.0. |
+| `torque.kept_each_tick.heavy` | `0.99999` |  Range: 0.0 ~ 1.0. |
+| **`[torque.transfer]`** | | What a machine passes on in a tick, and holds on each side. |
+| `torque.transfer.light` | `32.0` |  Range: 0.0 ~ 1000000.0. |
+| `torque.transfer.medium` | `192.0` |  Range: 0.0 ~ 1000000.0. |
+| `torque.transfer.heavy` | `1024.0` |  Range: 0.0 ~ 1000000.0. |
+| **`[torque.flywheel]`** | | What each block of a flywheel stores. |
+| `torque.flywheel.light` | `9600.0` |  Range: 0.0 ~ 1.0E9. |
+| `torque.flywheel.medium` | `14400.0` |  Range: 0.0 ~ 1.0E9. |
+| `torque.flywheel.heavy` | `24000.0` |  Range: 0.0 ~ 1.0E9. |
+| **`[torque.generators]`** | | What generators make in a tick. |
+| `torque.generators.stirling_generator` | `1.0` | While it burns. It passes on 4 at most. Range: 0.0 ~ 1000000.0. |
+| `torque.generators.waterwheel_generator` | `1.0` | While it turns. It passes on 4 at most. Range: 0.0 ~ 1000000.0. |
+| `torque.generators.windmill_generator` | `1.0` | For each block the sails are high. Range: 0.0 ~ 1000000.0. |
+| `torque.generators.hand_cranked_generator` | `1.0` | Multiplies what people bring to a hand cranked generator. Range: 0.0 ~ 1000000.0. |
 
 ## Work sites (client)
 
@@ -171,6 +192,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | Setting | Default | |
 |---|---|---|
 | `render_work_bounds` | `true` | Show the area of work sites while you hold a hammer, an upgrade or a work order. |
+| `torque_animations` | `true` | Let torque machines turn. Switched off, they work all the same; for slow computers. |
 
 ## Stand-ins for missing mods (server)
 

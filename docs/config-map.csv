@@ -49,30 +49,30 @@ core,04_tweaks,mod_distance_from_spawn,defaultModDistanceFromSpawnArray,,,pendin
 core,04_tweaks,mob_replacement,defaultMobReplacementArray,data/<ns>/aw_replacements,ancientwarfare-compat-server.toml: replacements.overrides,replaced,M2,now replacement rules
 core,04_tweaks,nemesis_factions_list,defaultNemesisFactionsArray,,,pending,M5,
 core,04_tweaks,medic_items,defaultMedicItems,data/ancientwarfarenpc/tags/items/medic_tools.json,,replaced,M3a,now an item tag
-automation,01_shared_settings,rf_energy_conversion_factor,torqueToRf,,,pending,M4,
-automation,01_shared_settings,energy_network_update_frequency,energyMinNetworkUpdateFrequency,,,pending,M4,
-automation,02_server_settings,enable_server_energy_network,enable_energy_network_updates,,,pending,M4,
+automation,01_shared_settings,rf_energy_conversion_factor,torqueToRf,ancientwarfare-automation-server.toml,torque.forge_energy_per_torque,ported,M4,0 switches it off
+automation,01_shared_settings,energy_network_update_frequency,energyMinNetworkUpdateFrequency,ancientwarfare-automation-server.toml,torque.update_ticks,ported,M4,
+automation,02_server_settings,enable_server_energy_network,enable_energy_network_updates,ancientwarfare-automation-server.toml,torque.send_updates,ported,M4,
 automation,02_server_settings,mailbox_travel_time_per_block,mailboxTimePerBlock,,,pending,M4,
 automation,02_server_settings,mailbox_travel_time_per_dimension,mailboxTimeForDimension,,,pending,M4,
-automation,02_server_settings,low_quality_tile_energy_drain,low_efficiency_factor,,,pending,M4,
-automation,02_server_settings,med_quality_tile_energy_drain,med_efficiency_factor,,,pending,M4,
-automation,02_server_settings,high_quality_tile_energy_drain,high_efficiency_factor,,,pending,M4,
-automation,02_server_settings,low_quality_tile_energy_transfer,low_transfer_max,,,pending,M4,
-automation,02_server_settings,med_quality_tile_energy_transfer,med_transfer_max,,,pending,M4,
-automation,02_server_settings,high_quality_tile_energy_transfer,high_transfer_max,,,pending,M4,
-automation,02_server_settings,low_quality_conduit_energy_max,low_conduit_energy_max,,,pending,M4,
-automation,02_server_settings,med_quality_conduit_energy_max,med_conduit_energy_max,,,pending,M4,
-automation,02_server_settings,high_quality_conduit_energy_max,high_conduit_energy_max,,,pending,M4,
-automation,02_server_settings,low_quality_storage_energy_max,low_storage_energy_max,,,pending,M4,
-automation,02_server_settings,med_quality_storage_energy_max,med_storage_energy_max,,,pending,M4,
-automation,02_server_settings,high_quality_storage_energy_max,high_storage_energy_max,,,pending,M4,
-automation,02_server_settings,stirling_generator_output_factor,stirling_generator_output,,,pending,M4,
-automation,02_server_settings,waterwheel_generator_output_factor,waterwheel_generator_output,,,pending,M4,
-automation,02_server_settings,hand_cranked_generator_output_factor,hand_cranked_generator_output,,,pending,M4,
-automation,02_server_settings,windmill_per_size_output_factor,windmill_per_size_output,,,pending,M4,
+automation,02_server_settings,low_quality_tile_energy_drain,low_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.light,ported,M4,the part that is kept; from 0 to 1
+automation,02_server_settings,med_quality_tile_energy_drain,med_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.medium,ported,M4,the part that is kept; from 0 to 1
+automation,02_server_settings,high_quality_tile_energy_drain,high_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.heavy,ported,M4,the part that is kept; from 0 to 1
+automation,02_server_settings,low_quality_tile_energy_transfer,low_transfer_max,ancientwarfare-automation-server.toml,torque.transfer.light,ported,M4,
+automation,02_server_settings,med_quality_tile_energy_transfer,med_transfer_max,ancientwarfare-automation-server.toml,torque.transfer.medium,ported,M4,
+automation,02_server_settings,high_quality_tile_energy_transfer,high_transfer_max,ancientwarfare-automation-server.toml,torque.transfer.heavy,ported,M4,
+automation,02_server_settings,low_quality_conduit_energy_max,low_conduit_energy_max,,,inactive in 1.12.2,M4,torque.transfer says both
+automation,02_server_settings,med_quality_conduit_energy_max,med_conduit_energy_max,,,inactive in 1.12.2,M4,torque.transfer says both
+automation,02_server_settings,high_quality_conduit_energy_max,high_conduit_energy_max,,,inactive in 1.12.2,M4,torque.transfer says both
+automation,02_server_settings,low_quality_storage_energy_max,low_storage_energy_max,ancientwarfare-automation-server.toml,torque.flywheel.light,ported,M4,
+automation,02_server_settings,med_quality_storage_energy_max,med_storage_energy_max,ancientwarfare-automation-server.toml,torque.flywheel.medium,ported,M4,
+automation,02_server_settings,high_quality_storage_energy_max,high_storage_energy_max,ancientwarfare-automation-server.toml,torque.flywheel.heavy,ported,M4,
+automation,02_server_settings,stirling_generator_output_factor,stirling_generator_output,ancientwarfare-automation-server.toml,torque.generators.stirling_generator,ported,M4,
+automation,02_server_settings,waterwheel_generator_output_factor,waterwheel_generator_output,ancientwarfare-automation-server.toml,torque.generators.waterwheel_generator,ported,M4,
+automation,02_server_settings,hand_cranked_generator_output_factor,hand_cranked_generator_output,ancientwarfare-automation-server.toml,torque.generators.hand_cranked_generator,ported,M4,only for that generator; 1.12.2 used it for every work site as well
+automation,02_server_settings,windmill_per_size_output_factor,windmill_per_size_output,ancientwarfare-automation-server.toml,torque.generators.windmill_generator,ported,M4,
 automation,03_client_settings,render_work_bounds,true);,ancientwarfare-automation-client.toml,render_work_bounds,ported,M3b,only while something that belongs to it is held
 automation,02_server_settings,animal_farm_pickups,animal_farm_pickups,ancientwarfare-automation-server.toml,animal_farm_pickups,ported,M3b,items and #tags
-automation,03_client_settings,enable_client_energy_animations,enable_energy_client_updates,,,pending,M4,
+automation,03_client_settings,enable_client_energy_animations,enable_energy_client_updates,ancientwarfare-automation-client.toml,torque_animations,ported,M4,did nothing in 1.12.2
 npc,02_server_settings,npc_max_level,maxNpcLevel,,,replaced,M3a,deprecated in 1.12; the two below count
 npc,02_server_settings,npc_worker_max_level,maxNpcWorkerLevel,ancientwarfare-npc-server.toml,experience.worker_max_level,ported,M3a,
 npc,02_server_settings,npc_combat_max_level,maxNpcCombatLevel,ancientwarfare-npc-server.toml,experience.combat_max_level,ported,M3a,

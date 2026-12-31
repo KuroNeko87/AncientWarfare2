@@ -3,7 +3,7 @@
 
 usage: convert_automation_data.py <1.12.2 checkout> <port checkout>
 """
-import json, pathlib, shutil, sys
+import json, math, pathlib, shutil, sys
 
 old = pathlib.Path(sys.argv[1]) / "src/main/resources/assets/ancientwarfare"
 res = pathlib.Path(sys.argv[2]) / "src/main/resources"
@@ -29,13 +29,14 @@ for p, group in (("gear", "gears"), ("bearings", "bearings"), ("shaft", "shafts"
     for m, material in (("wooden", "wood"), ("iron", "iron"), ("steel", "steel")):
         write(res / f"data/forge/tags/items/{group}/{material}.json", {"values": [f"ancientwarfare:{m}_{p}"]})
 
-ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "GEARWOOD": "forge:gears/wood",
-       "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray", "ENDERPEARL": "forge:ender_pearls"}
+ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "PANEGLASS": "forge:glass_panes", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray", "ENDERPEARL": "forge:ender_pearls",
+       **{f"{old}{m}": f"forge:{new}/{m.lower()}" for old, new in (("GEAR", "gears"), ("SHAFT", "shafts")) for m in ("WOOD", "IRON", "STEEL")}}
 LOADERS = [f"{NS}:chunk_loader_simple", f"{NS}:chunk_loader_deluxe"]
 def part(o):
     n = o["item"]
     if n in LOADERS: return {"item": n}
     if n == "minecraft:stonebrick" and o["data"] == 0: return {"item": "minecraft:stone_bricks"}
+    if n == "minecraft:wool" and o["data"] == 0: return {"item": "minecraft:white_wool"}
     if n == "#PAPER": return {"item": "minecraft:paper"}
     if n.startswith("#"): return {"tag": ORE[n[1:]]}
     if o.get("type") == "ancientwarfare:item_nbt_relaxed":
@@ -145,6 +146,143 @@ write(data / "tags/items/animal_food.json", {"values": [{"id": f"#{OVERHAUL}:o_{
 EGGS = ["", "ameraucana_", "cream_legbar_", "marans_", "olive_egger_", "sussex_silkie_", "ayam_cemani_", "orpington_", "polish_", "wyandotte_", "brahma_"]
 write(data / "tags/items/animal_goods.json", {"values": [{"id": f"{OVERHAUL}:{e}egg", "required": False} for e in EGGS]})  # not the fertilized ones, which hatch
 
+# ---- torque machines. Their models were turned and moved by code; here each part that moves by itself is a file of its own
+TIERS = ["light", "medium", "heavy"]
+def normal(p):
+    """From the corners, as the old code did after loading; those in the files are not reliable."""
+    a, b = ([p[i][k] - p[0][k] for k in range(3)] for i in (1, 2))
+    c = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); long = math.sqrt(sum(x * x for x in c))
+    return tuple(x / long for x in c) if long > 1e-9 else None
+def obj(name, up=0.0):
+    """Groups of faces; a face is a list of (position, texture, normal)."""
+    v, t, n, groups = [], [], [], {}
+    for line in (old / f"models/block/automation/{name}.obj").read_text().splitlines():
+        w = line.split()
+        if not w: continue
+        if w[0] == "g": faces = groups.setdefault(w[1], [])
+        elif w[0] == "v": v.append((float(w[1]), float(w[2]) + up, float(w[3])))
+        elif w[0] == "vt": t.append((float(w[1]), float(w[2])))
+        elif w[0] == "vn": n.append(tuple(map(float, w[1:4])))
+        elif w[0] == "f":
+            f = [(v[a - 1], t[b - 1], n[c - 1]) for a, b, c in (map(int, x.split("/")) for x in w[1:])]
+            faces.append([(p, uv, normal([q[0] for q in f]) or was) for p, uv, was in f])
+    return groups
+def pick(groups, *starts):
+    """Takes these groups out, as the old code did: what is asked for first is gone for the next."""
+    names = [g for g in groups if any(g.startswith(s) for s in starts)]
+    return [f for g in names for f in groups.pop(g)]
+def turned(faces, quarters):
+    """Around the middle of the block, seen from the front."""
+    c, s = math.cos(quarters * math.pi / 2), math.sin(quarters * math.pi / 2)
+    spin = lambda x, y: (x * c - y * s, x * s + y * c)
+    return [[((lambda q: (q[0] + 0.5, q[1] + 0.5, p[2]))(spin(p[0] - 0.5, p[1] - 0.5)), t, (*spin(n[0], n[1]), n[2])) for p, t, n in f] for f in faces]
+def moved(faces, up): return [[((p[0], p[1] + up, p[2]), t, n) for p, t, n in f] for f in faces]
+def shape(name, faces, both=True):
+    lines, seen = ["mtllib machine.mtl"], ({}, {}, {})
+    body = ["usemtl machine"]
+    def at(kind, value):
+        value = tuple(f"{round(x, 6) + 0.0:.6f}" for x in value)
+        if value not in seen[kind]: seen[kind][value] = len(seen[kind]) + 1
+        return seen[kind][value]
+    for f in faces:
+        body.append("f " + " ".join(f"{at(0, p)}/{at(1, t)}/{at(2, n)}" for p, t, n in f))
+        if both: body.append("f " + " ".join(f"{at(0, p)}/{at(1, t)}/{at(2, [-x for x in n])}" for p, t, n in reversed(f)))
+    for kind, word in enumerate(("v", "vt", "vn")): lines += [f"{word} {' '.join(value)}" for value in seen[kind]]
+    p = assets / f"models/block/torque/{name}.obj"; p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(lines + body) + "\n", encoding="utf-8", newline="\n")
+(assets / "models/block/torque").mkdir(parents=True, exist_ok=True)
+(assets / "models/block/torque/machine.mtl").write_text("newmtl machine\nmap_Kd #machine\n", encoding="utf-8", newline="\n")
+def model(name, part, texture, **more):
+    t = f"{NS}:block/torque/{texture}"
+    copy(old / f"textures/model/automation/{texture}.png", assets / f"textures/block/torque/{texture}.png")
+    write(assets / f"models/{name}.json", {"parent": "minecraft:block/block", "loader": "forge:obj", "model": f"{NS}:models/block/torque/{part}.obj", "flip_v": True, "automatic_culling": False, "textures": {"machine": t, "particle": t}, **more})
+def nothing(name, texture): write(assets / f"models/block/{name}.json", {"textures": {"particle": f"{NS}:block/torque/{texture}"}})
+SIX = {"down": {"x": 90}, "up": {"x": 270}, "north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
+def machine(name, tier=None, loot=True):
+    full, i = name if tier is None else f"{name}_{tier}", 0 if tier is None else TIERS.index(tier)
+    write(data / f"loot_tables/blocks/{full}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{full}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    text[f"block.{NS}.{full}"] = lang.get(f"tile.{name}.{i}.name") or lang[f"tile.{name}.name"]
+    recipe(f"automation/torque/{full}", f"automation/{full}", {"item": f"{NS}:{full}"})
+    MACHINES.append(full)
+MACHINES = []
+
+g = obj("torque_shaft", 0.5)
+parts = {"input": pick(g, "southShaft."), "output": pick(g, "northShaft."), "shaft": pick(g, "shaft."), "box": pick(g, "gearBox.")}
+if g: raise SystemExit(f"unknown parts {g.keys()}")
+for k, f in parts.items(): shape(f"shaft_{k}", f)
+shape("shaft_item", sum(parts.values(), []))
+for tier in TIERS:
+    machine("torque_shaft", tier); nothing(f"torque_shaft_{tier}", f"torque_shaft_{tier}")
+    for k in parts: model(f"block/torque/shaft_{k}_{tier}", f"shaft_{k}", f"torque_shaft_{tier}")
+    model(f"item/torque_shaft_{tier}", "shaft_item", f"torque_shaft_{tier}")
+    write(assets / f"blockstates/torque_shaft_{tier}.json", {"variants": {"": {"model": f"{NS}:block/torque_shaft_{tier}"}}})
+g = obj("torque_transport", 0.5)
+heads = {d: pick(g, f"{d}Shaft.") for d in ("down", "up", "north", "south", "west", "east")}
+box = pick(g, "gearBox.")
+if g: raise SystemExit(f"unknown parts {g.keys()}")
+for d, f in heads.items(): shape(f"head_{d}", f)
+shape("box", box)
+for name, shown in (("junction", ("north", "east", "west")), ("distributor", ("south", "east", "west"))):
+    shape(f"{name}_item", box + sum((heads[d] for d in shown), []))
+    for tier in TIERS:
+        full = f"torque_{name}_{tier}"; machine(f"torque_{name}", tier)
+        model(f"block/{full}", "box", full); model(f"item/{full}", f"{name}_item", full)
+        for d in heads: model(f"block/torque/{name}_{d}_{tier}", f"head_{d}", full)
+        write(assets / f"blockstates/{full}.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/{full}", **r} for d, r in SIX.items()}})
+
+g = obj("flywheel_controller")
+parts = {"input": pick(g, "inputGear"), "output": pick(g, "outputGear"), "spindle": pick(g, "spindle")}
+rest = pick(g, "")
+for k, f in parts.items(): shape(f"controller_{k}", f)
+shape("controller", rest); shape("controller_item", rest + sum(parts.values(), []))
+for tier in TIERS:
+    full = f"flywheel_controller_{tier}"; machine("flywheel_controller", tier)
+    model(f"block/{full}", "controller", full); model(f"item/{full}", "controller_item", full)
+    for k in parts: model(f"block/torque/controller_{k}_{tier}", f"controller_{k}", full)
+    write(assets / f"blockstates/{full}.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/{full}", **SIX[d]} for d in TURN}})
+for size in ("small", "large"):
+    g = obj(f"flywheel_{size}")
+    parts = {"extension": pick(g, "spindle.flywheelExtension."), "spindle": pick(g, "spindle."), "upper": pick(g, "shroudUpper."), "lower": pick(g, "shroudLower."), "window": pick(g, "windowLower."), "window_upper": pick(g, "windowUpper."), "bars": pick(g, "caseBars.")}
+    if g: raise SystemExit(f"unknown parts {g.keys()}")
+    for k, f in parts.items(): shape(f"flywheel_{size}_{k}", f)
+    if size == "small": shape("flywheel_item", sum((parts[k] for k in ("spindle", "bars", "upper", "lower")), []))
+    for tier in TIERS:
+        for k in parts: model(f"block/torque/flywheel_{size}_{k}_{tier}", f"flywheel_{size}_{k}", f"flywheel_{size}_{tier}")
+for tier in TIERS:
+    full = f"flywheel_storage_{tier}"; machine("flywheel_storage", tier); nothing(full, f"flywheel_small_{tier}")
+    model(f"item/{full}", "flywheel_item", f"flywheel_small_{tier}")
+    write(assets / f"blockstates/{full}.json", {"variants": {"": {"model": f"{NS}:block/{full}"}}})
+
+def generator(name, item=None, **parts):
+    """@param parts what moves, the innermost first"""
+    g = obj(name); taken = {k: pick(g, *v) for k, v in parts.items()}; rest = pick(g, "")
+    machine(name); shape(name, rest); shape(f"{name}_item", rest + sum((f for k, f in taken.items() if item is None or k in item), []))
+    for k, f in taken.items(): shape(f"{name}_{k}", f); model(f"block/torque/{name}_{k}", f"{name}_{k}", name)
+    model(f"block/{name}", name, name); model(f"item/{name}", f"{name}_item", name)
+    write(assets / f"blockstates/{name}.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/{name}", **SIX[d]} for d in TURN}})
+generator("hand_cranked_generator", output=["base.outputGear."], input=["base.inputGear."])
+generator("waterwheel_generator", item=("output",), wheel=["waterwheelBase.waterwheelSpindle."], output=["base.outputGear."])
+generator("windmill_generator", output=["base.outputGear."])
+crank = "part1.crank_mount.piston_crank."
+generator("stirling_generator", flywheel_arm=["part1.flywheel_mount.flywheel2.flywheel_arm"], piston_arm=[crank + "piston_arm."], piston_arm2=[crank + "piston_arm2."],
+          flywheel=["part1.flywheel_mount.flywheel2."], crank=[crank], crank2=["part1.piston_crank2."])
+
+g = obj("windmill_blade")
+sail = {"shaft": moved(pick(g, "windmillShaft."), 0.5), "arm": pick(g, "bladeShaft."), "blade": pick(g, "blade."), "joint": pick(g, "bladeJoint.")}
+if g: raise SystemExit(f"unknown parts {g.keys()}")
+for k, f in sail.items(): shape(f"sail_{k}", f); model(f"block/torque/sail_{k}", f"sail_{k}", "windmill_blade")
+shape("sail_item", sail["shaft"] + sail["arm"] + turned(sail["arm"], 1) + [f for i in range(4) for f in turned(sail["blade"] + sail["joint"], i)])
+shape("windmill_blade_cube", pick(obj("windmill_blade_cube"), ""), False)
+machine("windmill_blade"); model("block/windmill_blade", "windmill_blade_cube", "windmill_blade_cube"); nothing("windmill_blade_formed", "windmill_blade_cube")
+seen = lambda size, turn=(0, 0, 0), up=0: {"rotation": list(turn), "translation": [0, up, 0], "scale": [size] * 3}
+model("item/windmill_blade", "sail_item", "windmill_blade", display={"gui": seen(0.32, (30, 225, 90)), "ground": seen(0.125, up=3), "fixed": seen(0.25), "thirdperson_righthand": seen(0.375, (75, 225, 0), 2.5),
+      "thirdperson_lefthand": seen(0.375, (75, 45, 0), 2.5), "firstperson_righthand": seen(0.2, (0, 135, 0)), "firstperson_lefthand": seen(0.2, (0, 135, 0))})
+write(assets / "blockstates/windmill_blade.json", {"variants": {"formed=false": {"model": f"{NS}:block/windmill_blade"}, "formed=true": {"model": f"{NS}:block/windmill_blade_formed"}}})
+p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"
+write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:{m}" for m in MACHINES if m != "windmill_blade"})})
+p = res / "data/minecraft/tags/blocks/mineable/axe.json"
+write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:windmill_blade"})})
+
 # ---- the work order
 npc = res / "assets/ancientwarfarenpc"
 copy(old / "textures/items/npc/work_order.png", npc / "textures/item/work_order.png")
@@ -152,4 +290,4 @@ write(npc / "models/item/work_order.json", {"parent": "minecraft:item/generated"
 
 more = json.loads((pathlib.Path(__file__).parent / "lang_automation_en_us.json").read_text("utf-8"))
 write(assets / "lang/en_us.json", {**text, **more})
-print(f"{len(PARTS)} parts, {len(SITES)} work sites, {len(UPGRADES)} upgrades, {len(list((data / 'aw_farming').rglob('*.json')))} farming files")
+print(f"{len(PARTS)} parts, {len(SITES)} work sites, {len(MACHINES)} machines, {len(UPGRADES)} upgrades, {len(list((data / 'aw_farming').rglob('*.json')))} farming files")

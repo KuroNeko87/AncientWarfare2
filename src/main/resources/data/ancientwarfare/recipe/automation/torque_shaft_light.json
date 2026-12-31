@@ -1,0 +1,20 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:the_wheel",
+ "pattern": [
+  "S",
+  "S",
+  "G"
+ ],
+ "key": {
+  "S": {
+   "tag": "c:shafts/wood"
+  },
+  "G": {
+   "tag": "c:gears/wood"
+  }
+ },
+ "result": {
+  "id": "ancientwarfareautomation:torque_shaft_light"
+ }
+}

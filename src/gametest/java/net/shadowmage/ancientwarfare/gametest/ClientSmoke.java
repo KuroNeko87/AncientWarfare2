@@ -57,6 +57,8 @@ public class ClientSmoke {
 	private static boolean hired;
 	private static int setAt;
 	private static int hiredAt;
+	private static boolean driven;
+	private static int drivenAt;
 
 	@SubscribeEvent
 	public static void clientTick(ClientTickEvent.Post event) {
@@ -191,6 +193,13 @@ public class ClientSmoke {
 			}
 			return;
 		}
+		if ("machines".equals(System.getProperty("aw.smoke"))) { // -Psmoke=machines: only torque and storage
+			if (t > 100 && MachineSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		if ("people".equals(System.getProperty("aw.smoke"))) { // -Psmoke=people: only hired people
 			if (t > 100 && HiredSmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");
@@ -298,7 +307,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !hired) {
 					hired = HiredSmoke.step(mc, t - setAt);
 					hiredAt = t;
-				} else if (t > 480 && CombatSmoke.step(mc, t - hiredAt)) {
+				} else if (t > 480 && !driven) {
+					driven = MachineSmoke.step(mc, t - hiredAt);
+					drivenAt = t;
+				} else if (t > 480 && CombatSmoke.step(mc, t - drivenAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

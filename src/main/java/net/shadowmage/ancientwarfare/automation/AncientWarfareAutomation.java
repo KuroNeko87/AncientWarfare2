@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.automation;
 
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.automation.torque.TorqueEnergy;
+import net.shadowmage.ancientwarfare.automation.torque.Machines;
 import net.shadowmage.ancientwarfare.automation.chunk.KeptChunks;
 import net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderMenu;
 import net.shadowmage.ancientwarfare.automation.chunk.ChunkLoaderBlockEntity;
@@ -119,6 +122,7 @@ public class AncientWarfareAutomation {
 			SITES.forEach(site -> output.accept(site.get()));
 			output.accept(SIMPLE_LOADER.get());
 			output.accept(DELUXE_LOADER.get());
+			Machines.show(output::accept);
 			for (SiteUpgrade u : SiteUpgrade.values()) {
 				output.accept(SiteUpgradeItem.of(u));
 			}
@@ -164,9 +168,14 @@ public class AncientWarfareAutomation {
 		ITEMS.register(bus);
 		MENUS.register(bus);
 		TABS.register(bus);
+		Machines.register(bus);
 		bus.addListener(AWAutomationNetwork::register);
 		bus.addListener((RegisterTicketControllersEvent event) -> event.register(KeptChunks.CONTROLLER));
-		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY, QUARRY_ENTITY).forEach(type -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side))));
+		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY, QUARRY_ENTITY).forEach(type -> {
+			event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (site, side) -> site.through(side));
+			event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get(), TorqueEnergy::of);
+		}));
+		bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AWCoreRegistries.RESEARCH_STATION_BE.get(), TorqueEnergy::of));
 		NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(new Farming(event.getConditionContext())));
 		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnimalFarmBlockEntity::drops);
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Farming.clear());

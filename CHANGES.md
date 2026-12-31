@@ -134,6 +134,13 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
+**Torque** ([how it works](docs/wiki/Torque.md))
+- All generators, shafts, junctions, distributors and flywheels as in 1.12.2, with their models and the parts that turn. They drive work sites and the research bench.
+- Forge Energy instead of Redstone Flux, 10 for 1 as before, in whole units only: rounding gave a little for nothing.
+- Flywheels keep their energy when they are built on at the bottom. Sails and flywheels also work when a building or a command places them.
+- A stirling generator gives the lava bucket back.
+- The settings for losses go from 0 to 1. Three settings for conduits that did nothing are gone; switching animations off works now.
+
 **Work sites** (so far: crop farm, tree farm, fruit farm, animal farm, fish farm, quarry)
 - **Upgrades for tools now save what was meant.** A slip in 1.12.2 took 0.05 to 0.35 units off a cost of 50 instead of 5 to 35 percent. With the best two, energy now goes about 54 % further. `legacy_efficiency` brings the old way back, and each value is a setting. [How it is worked out](docs/wiki/Work-Sites.md#what-work-costs)
 - Cocoa beans are used up when the fruit farm plants them. In 1.12.2 they were not, and grew out of nothing.
@@ -210,6 +217,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after `078cd601d`, alpha 10 | M4-1: torque machines, Forge Energy, work sites and research bench driven by them |
 | 2026-12-30 | `78d3699d2`, alpha 10 | The places of a written order show their numbers, also from the other hand, with the setting `render_work_points`. M3b complete |
 | 2026-12-30 | `318e9b5bd`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |
 | 2026-12-30 | `72c5aa3b0`, after alpha 9 | M3b-4: quarry with its three upgrades, simple and deluxe chunk loader, chunk loader upgrade for the other sites |

@@ -1,12 +1,13 @@
 # Ancient Warfare 2 for Minecraft 1.21.1
 
-For players, server owners and authors of datapacks. The wiki grows with the milestones; so far it covers work.
+For players, server owners and authors of datapacks. The wiki grows with the milestones; so far it covers work and machines.
 
 | For players | |
 |---|---|
 | [Workers](Workers.md) | Hiring somebody, tools, food, sleep, work orders |
 | [Work sites](Work-Sites.md) | What all sites have in common: energy, area, storage, sides, upgrades |
 | [Crop farm](Crop-Farm.md) · [Tree farm](Tree-Farm.md) · [Fruit farm](Fruit-Farm.md) · [Animal farm](Animal-Farm.md) · [Fish farm](Fish-Farm.md) · [Quarry](Quarry.md) | The six work sites |
+| [Torque](Torque.md) | Generators, shafts and flywheels, and Forge Energy |
 | [Chunk loaders](Chunk-Loaders.md) | Keep places going while nobody is there |
 
 | For server owners | |

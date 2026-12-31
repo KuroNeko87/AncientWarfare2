@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancientwarfareautomation:block/flywheel_controller_heavy"
+  },
+  "facing=east": {
+   "model": "ancientwarfareautomation:block/flywheel_controller_heavy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "ancientwarfareautomation:block/flywheel_controller_heavy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ancientwarfareautomation:block/flywheel_controller_heavy",
+   "y": 270
+  }
+ }
+}

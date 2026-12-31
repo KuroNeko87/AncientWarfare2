@@ -40,12 +40,12 @@ IDs are never reused. State: open, active, done, dropped.
 | W-032 | M3a | done | Food and upkeep of NPCs; combat NPCs without food (Tweaked) |
 | W-033 | M3b | done | Seasons, food freshness, crops of Farmer's Delight and others |
 | W-034 | M3b | done | Working hours by dimension, for the Twilight Forest |
-| W-040 | M4 | open | Torque network, generators, conduits, storage |
+| W-040 | M4 | done | Torque network, generators, conduits, storage |
 | W-041 | M4 | open | Warehouse, stock viewer, mailboxes, couriers |
 | W-042 | M4 | open | Automatic crafting |
-| W-043 | M4 | open | Forge Energy bridge and Create |
+| W-043 | M4 | open | Forge Energy (done) and Create |
 | W-044 | M3b | done | Chunk loaders |
-| W-045 | M4 | open | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |
+| W-045 | M4 | done | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |
 | W-050 | M5 | open | Dialogue (Tweaked) |
 | W-051 | M5 | open | Stealth: sneaking, invisibility and cover (Tweaked) |
 | W-052 | M5 | open | Nemesis factions (Tweaked) |

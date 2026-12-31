@@ -1,0 +1,11 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "neoforge:obj",
+ "model": "ancientwarfareautomation:models/block/torque/flywheel_small_window.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "textures": {
+  "machine": "ancientwarfareautomation:block/torque/flywheel_small_medium",
+  "particle": "ancientwarfareautomation:block/torque/flywheel_small_medium"
+ }
+}

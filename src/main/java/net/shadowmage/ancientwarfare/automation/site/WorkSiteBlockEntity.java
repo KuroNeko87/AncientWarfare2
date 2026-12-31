@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.site;
 
+import net.shadowmage.ancientwarfare.core.api.TorqueTile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import java.util.HashSet;
@@ -69,10 +70,12 @@ import java.util.Set;
  * What all work sites share: energy that workers bring, an area, storage, upgrades. It acts for its owner; every block it changes is asked about,
  * because the area may reach into somebody else's land. It loads no chunks to look at its area.
  */
-public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSite, MenuProvider {
+public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSite, TorqueTile, MenuProvider {
 	/** Fields are counted in rows of this length, whatever size the area has. */
 	public static final int ROW = 16;
 	private static final int PAUSE = 20;
+	/** What a site takes from a machine at once. */
+	private static final double TORQUE_AT_ONCE = 32.0D;
 
 	/** Does one thing. @see #next() */
 	public interface Action {
@@ -530,6 +533,42 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	public void addEnergyFromWorker(double effectiveness) {
 		energy = Math.clamp(energy + AWCoreConfig.ENERGY_PER_WORK_UNIT.get() * effectiveness, 0.0D, most());
 		setChanged();
+	}
+
+	/** Machines may drive a site from any side, also while a redstone signal stops it. */
+	@Override
+	public boolean takesTorque(Direction side) {
+		return true;
+	}
+
+	@Override
+	public boolean givesTorque(Direction side) {
+		return false;
+	}
+
+	@Override
+	public double torqueRoom(Direction side) {
+		return Math.clamp(most() - energy, 0.0D, TORQUE_AT_ONCE);
+	}
+
+	@Override
+	public double addTorque(Direction side, double amount) {
+		double taken = amount > 0.0D ? Math.min(torqueRoom(side), amount) : 0.0D;
+		if (taken > 0.0D) {
+			energy += taken;
+			setChanged();
+		}
+		return taken;
+	}
+
+	@Override
+	public double torqueStored(Direction side) {
+		return energy;
+	}
+
+	@Override
+	public double mostTorque(Direction side) {
+		return most();
 	}
 
 	public Set<ChunkPos> keptChunks() {

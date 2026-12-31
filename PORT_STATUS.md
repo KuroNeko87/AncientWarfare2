@@ -5,12 +5,12 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | | |
 |---|---|
 | Last verified | **M3b**, alpha 10: work sites and the people who work at them, by tests on Linux and Windows. [Review](docs/audits/M3b_AUDIT.md) |
-| Active | **M4**: store, craft and drive machines. The plan is written next |
+| Active | **M4**: store, craft and drive machines. [Plan](docs/plans/M4.md). Torque is built (M4-1), warehouses are next |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | Warehouses and machines, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Does not exist yet | Warehouses, automatic crafting, mail, world generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Waiting for the owner | A look at alpha 10 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | The plan of M4, from how 1.12.2 does it |
+| Next step | M4-2: warehouse and automatic crafting |
 
 ## Commands
 

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.config;
 
+import net.shadowmage.ancientwarfare.automation.torque.TorqueTier;
 import net.minecraft.resources.ResourceLocation;
 import java.util.List;
 import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
@@ -21,6 +22,17 @@ public final class AWAutomationConfig {
 	public static final ModConfigSpec.BooleanValue LEGACY_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue MOST_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue ENERGY_MULTIPLIER;
+	public static final ModConfigSpec.DoubleValue TORQUE_RATE;
+	public static final ModConfigSpec.IntValue TORQUE_SYNC;
+	public static final ModConfigSpec.BooleanValue TORQUE_SEND;
+	public static final ModConfigSpec.BooleanValue TORQUE_ANIMATIONS;
+	public static final Map<TorqueTier, ModConfigSpec.DoubleValue> TORQUE_KEPT = new EnumMap<>(TorqueTier.class);
+	public static final Map<TorqueTier, ModConfigSpec.DoubleValue> TORQUE_FLOW = new EnumMap<>(TorqueTier.class);
+	public static final Map<TorqueTier, ModConfigSpec.DoubleValue> TORQUE_WHEEL = new EnumMap<>(TorqueTier.class);
+	public static final ModConfigSpec.DoubleValue STIRLING;
+	public static final ModConfigSpec.DoubleValue WATER_WHEEL;
+	public static final ModConfigSpec.DoubleValue HAND_CRANK;
+	public static final ModConfigSpec.DoubleValue WINDMILL;
 	public static final Map<SiteUpgrade, ModConfigSpec.DoubleValue> EFFICIENCY = new EnumMap<>(SiteUpgrade.class);
 
 	static {
@@ -47,10 +59,36 @@ public final class AWAutomationConfig {
 		Map.of(SiteUpgrade.TOOL_QUALITY_1, 0.05D, SiteUpgrade.TOOL_QUALITY_2, 0.15D, SiteUpgrade.TOOL_QUALITY_3, 0.25D, SiteUpgrade.ENCHANTED_TOOLS_1, 0.05D, SiteUpgrade.ENCHANTED_TOOLS_2, 0.1D).entrySet().stream()
 				.sorted(Map.Entry.comparingByKey()).forEach(e -> EFFICIENCY.put(e.getKey(), b.defineInRange(e.getKey().getSerializedName(), e.getValue(), 0.0D, WorkEnergy.LIMIT)));
 		b.pop(2);
+		b.comment("Shafts, junctions, distributors, flywheels and what drives them.").push("torque");
+		TORQUE_RATE = b.comment("Forge Energy for one unit of torque, both ways. 0: machines of this mod and Forge Energy have nothing to do with each other.").defineInRange("forge_energy_per_torque", 10.0D, 0.0D, 10000.0D);
+		TORQUE_SEND = b.comment("Tell clients how fast machines turn. Switched off, they stand still for everybody and work all the same.").define("send_updates", true);
+		TORQUE_SYNC = b.comment("Tell them at most every so many ticks.").defineInRange("update_ticks", 5, 1, 200);
+		b.comment("The part of its energy a machine still has a tick later. 1: nothing is lost. Flywheels lose a tenth of that.").push("kept_each_tick");
+		tiers(b, TORQUE_KEPT, 1.0D, 0.9999D, 0.99995D, 0.99999D);
+		b.pop();
+		b.comment("What a machine passes on in a tick, and holds on each side.").push("transfer");
+		tiers(b, TORQUE_FLOW, 1.0E6D, 32.0D, 192.0D, 1024.0D);
+		b.pop();
+		b.comment("What each block of a flywheel stores.").push("flywheel");
+		tiers(b, TORQUE_WHEEL, 1.0E9D, 9600.0D, 14400.0D, 24000.0D);
+		b.pop();
+		b.comment("What generators make in a tick.").push("generators");
+		STIRLING = b.comment("While it burns. It passes on 4 at most.").defineInRange("stirling_generator", 1.0D, 0.0D, 1.0E6D);
+		WATER_WHEEL = b.comment("While it turns. It passes on 4 at most.").defineInRange("waterwheel_generator", 1.0D, 0.0D, 1.0E6D);
+		WINDMILL = b.comment("For each block the sails are high.").defineInRange("windmill_generator", 1.0D, 0.0D, 1.0E6D);
+		HAND_CRANK = b.comment("Multiplies what people bring to a hand cranked generator.").defineInRange("hand_cranked_generator", 1.0D, 0.0D, 1.0E6D);
+		b.pop(2);
 		SERVER = b.build();
 		ModConfigSpec.Builder c = new ModConfigSpec.Builder();
 		SHOW_AREAS = c.comment("Show the area of work sites while you hold a hammer, an upgrade or a work order.").define("render_work_bounds", true);
+		TORQUE_ANIMATIONS = c.comment("Let torque machines turn. Switched off, they work all the same; for slow computers.").define("torque_animations", true);
 		CLIENT = c.build();
+	}
+
+	private static void tiers(ModConfigSpec.Builder b, Map<TorqueTier, ModConfigSpec.DoubleValue> into, double most, double... values) {
+		for (TorqueTier t : TorqueTier.values()) {
+			into.put(t, b.defineInRange(t.key(), values[t.ordinal()], 0.0D, most));
+		}
 	}
 
 	private AWAutomationConfig() {}

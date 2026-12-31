@@ -1,0 +1,11 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "neoforge:obj",
+ "model": "ancientwarfareautomation:models/block/torque/windmill_generator.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "textures": {
+  "machine": "ancientwarfareautomation:block/torque/windmill_generator",
+  "particle": "ancientwarfareautomation:block/torque/windmill_generator"
+ }
+}

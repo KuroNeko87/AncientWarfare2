@@ -182,7 +182,7 @@ public class BuildingGameTests {
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), c).status() == Status.FALLBACK, "fallback not used");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:empty"), c).status() == Status.REMOVED, "removal not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:unknown"), c).status() == Status.UNRESOLVED, "unknown block not reported");
-		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfareautomation:windmill_blade"), c).status() == Status.PENDING, "unported AW block not reported as such");
+		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfareautomation:mailbox"), c).status() == Status.PENDING, "unported AW block not reported as such");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:bat")), "plain rule");
 		ReplacementContext coven = new ReplacementContext(0, BlockPos.ZERO, null, "", "coven", 0, null, null, "");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:axolotl")), "faction rule with higher priority");
@@ -530,6 +530,23 @@ public class BuildingGameTests {
 		check(at.get(new BlockPos(1, 0, 0)).equals("lilac{half=lower}") && at.get(new BlockPos(1, 1, 0)).equals("lilac{half=upper}"), "tall plant " + at);
 		check(at.get(new BlockPos(2, 0, 0)).equals("vine{east=false, north=false, south=false, up=false, west=true}"), "vine " + at);
 		check(at.get(new BlockPos(3, 0, 0)).startsWith("brick_slab{type=top"), "slab " + at);
+		h.succeed();
+	}
+
+	/** They pointed somewhere in the block entity, and the three kinds of a shaft were one block. */
+	@GameTest(template = EMPTY)
+	public static void legacyMachinesPointWhereTheyDid(GameTestHelper h) throws Exception {
+		String rule = "rule:\nplugin=rotatable\nnumber=%d\ndata:\nJSON:{blockState:{blockName:\"ancientwarfareautomation:%s\"%s},orientation:%d,teData:{orientation:%d,id:\"ancientwarfareautomation:x_tile\",torqueEnergy:5.0d}}\n:enddata\n:endrule\n";
+		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=4,1,1\noffset=0,0,0\n:endheader\nlayer: 0\n1,2,3,4\n:endlayer\n" + String.format(rule, 1, "stirling_generator", "", 5, 5)
+				+ String.format(rule, 2, "torque_shaft", ",properties:{tier:\"heavy\"}", 1, 1) + String.format(rule, 3, "windmill_blade", "", 0, 0) + String.format(rule, 4, "torque_junction", ",properties:{tier:\"light\"}", 4, 4);
+		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), rl("awtest:m"), h.getLevel().getServer().getFixerUpper());
+		ListTag palette = result.nbt().getList("palette", Tag.TAG_COMPOUND);
+		Map<BlockPos, String> at = new HashMap<>();
+		result.nbt().getList("blocks", Tag.TAG_COMPOUND).forEach(t -> {
+			CompoundTag s = palette.getCompound(((CompoundTag) t).getInt("state"));
+			at.put(TemplateBuilder.pos((CompoundTag) t), s.getString("Name").replace("ancientwarfareautomation:", "") + new java.util.TreeMap<>(properties(s)));
+		});
+		check(at.values().containsAll(List.of("stirling_generator{facing=east}", "torque_shaft_heavy{facing=up}", "windmill_blade{}", "torque_junction_light{facing=west}")), "machines " + at);
 		h.succeed();
 	}
 

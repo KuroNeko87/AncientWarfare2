@@ -53,5 +53,7 @@
  "gui.ancientwarfareautomation.chunk.own": "This chunk: always loaded",
  "gui.ancientwarfareautomation.chunk.kept": "Kept loaded. Click to let go",
  "gui.ancientwarfareautomation.chunk.free": "Not kept. Click to keep it loaded",
- "gui.ancientwarfareautomation.felling": "Large tree: %s %% done"
+ "gui.ancientwarfareautomation.felling": "Large tree: %s %% done",
+ "guistrings.automation.torque.values": "Stored | In | Out | Loss :: %s | %s | %s | %s",
+ "guistrings.automation.current_energy": "Energy: %s"
 }

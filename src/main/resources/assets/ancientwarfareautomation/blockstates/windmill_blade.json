@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "ancientwarfareautomation:block/windmill_blade"
+  },
+  "formed=true": {
+   "model": "ancientwarfareautomation:block/windmill_blade_formed"
+  }
+ }
+}

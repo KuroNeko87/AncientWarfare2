@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.shadowmage.ancientwarfare.core.block.Turning;
 import net.shadowmage.ancientwarfare.core.init.AWComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -75,7 +76,7 @@ public class HammerItem extends WorkToolItem {
 		if (!canRotate(state)) {
 			return InteractionResult.PASS;
 		}
-		BlockState rotated = state.rotate(level, pos, Rotation.CLOCKWISE_90);
+		BlockState rotated = state.getBlock() instanceof Turning block ? block.turned(state, context.getClickedFace()) : state.rotate(level, pos, Rotation.CLOCKWISE_90);
 		if (rotated == state || !rotated.canSurvive(level, pos)) {
 			return InteractionResult.PASS;
 		}

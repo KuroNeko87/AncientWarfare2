@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.client;
 
+import net.shadowmage.ancientwarfare.automation.torque.Machines;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -34,6 +37,17 @@ public final class AutomationClient {
 	public static void screens(RegisterMenuScreensEvent event) {
 		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
 		event.register(AncientWarfareAutomation.LOADER_MENU.get(), ChunkLoaderScreen::new);
+		event.register(Machines.STIRLING_MENU.get(), StirlingScreen::new);
+	}
+
+	@SubscribeEvent
+	public static void models(ModelEvent.RegisterAdditional event) {
+		TorqueRenderer.models(event);
+	}
+
+	@SubscribeEvent
+	public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+		TorqueRenderer.renderers(event);
 	}
 
 	@SubscribeEvent
