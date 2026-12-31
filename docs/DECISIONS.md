@@ -77,6 +77,14 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 122 | Things of a mod that is gone stay in storage blocks unseen, take up their room, and are back with the mod | They would be lost at the first save, up to 1,728 at once | Vanilla's way, which drops them | Port |
 | 123 | Automatic crafting starts only if products and remains fit. Interfaces take turns | 1.12.2 dropped the whole stack on the ground if only a part of it fitted, and so doubled that part | Dropping only the rest | Port, decision 92 |
 | 124 | The debug command `/awwarehouse` is left out | It looked for errors of the second count that is not there any more | - | Port |
+| 125 | The backpack is built in M4 instead of M6b; four items for the four damage values. Its contents are Minecraft's `container` component | Couriers and traders cannot work without one | Letting them carry without | Port |
+| 126 | A mailbox sends only to a name that a box has, and at most 1,024 stacks are under way to one name. Names come and go with the boxes; there is no list to tend | In 1.12.2 mail to nobody piled up in the file of the world, without limit | Keeping it, or throwing it away | Port, decision 92 |
+| 127 | A mailbox may send without a name of its own. Pipes only take from the side of what arrived | 1.12.2 sent nothing then, without saying so; things piped into the half for arrivals stayed there for ever | - | Port, decision 92 |
+| 128 | Couriers count and move by the same rule for wear and data. A stop with something unknown on it is left out as a whole | 1.12.2 counted by one rule and moved by another, so "up to 10" moved more. With an unknown thing gone from "all but", it would be carried off | Ignoring only the unknown thing | Port, decision 92 |
+| 129 | "At least" moves all there are, as in 1.12.2, though its manual says up to the number | It is what routes built then do | Following the manual | Port |
+| 130 | A trader stands still while somebody trades with him, and goes on with his goods if there is no place to eat | In 1.12.2 he walked away from customers, and stood still for ever without an upkeep point | - | Port, decision 92 |
+| 131 | Goods and payment of a trader are exchanged in one step on a copy of the backpack, and it is the very items that change hands | 1.12.2 gave out copies of what was painted on the order; a worn sword became a new one | - | Port, decision 92 |
+| 132 | New orders in the hand of a trader close the window of his customer | The number of an offer would mean another one | - | Port |
 
 ## Missing content
 

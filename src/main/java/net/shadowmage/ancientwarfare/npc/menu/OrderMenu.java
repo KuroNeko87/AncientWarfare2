@@ -3,7 +3,7 @@ package net.shadowmage.ancientwarfare.npc.menu;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
@@ -23,8 +23,9 @@ public class OrderMenu extends HeldMenu {
 	/** In bytes, roughly. */
 	private static final int LONGEST = 200_000;
 
-	public OrderMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
-		this(id, inventory, buf.readVarInt());
+	public OrderMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
+		super(AncientWarfareNpc.ORDER_MENU.get(), id, inventory, buf.readVarInt(), ItemStack.STREAM_CODEC.decode(buf));
+		playerSlots(inventory, 47, 153);
 	}
 
 	public OrderMenu(int id, Inventory inventory, int held) {
@@ -35,7 +36,10 @@ public class OrderMenu extends HeldMenu {
 	public static void open(Player player, InteractionHand hand) {
 		if (!player.level().isClientSide) {
 			int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().selected : 40;
-			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new OrderMenu(id, inventory, slot), player.getItemInHand(hand).getHoverName()), buf -> buf.writeVarInt(slot));
+			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new OrderMenu(id, inventory, slot), player.getItemInHand(hand).getHoverName()), buf -> {
+				buf.writeVarInt(slot);
+				ItemStack.STREAM_CODEC.encode(buf, player.getItemInHand(hand));
+			});
 		}
 	}
 

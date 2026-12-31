@@ -1,5 +1,24 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.shadowmage.ancientwarfare.npc.trade.TradeMenu;
+import net.shadowmage.ancientwarfare.npc.item.Wanted;
+import net.shadowmage.ancientwarfare.npc.item.Shop;
+import net.shadowmage.ancientwarfare.npc.item.Route;
+import net.shadowmage.ancientwarfare.npc.item.NpcContractItem;
+import net.shadowmage.ancientwarfare.npc.item.NpcComponents;
+import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
+import net.shadowmage.ancientwarfare.npc.entity.HiredKind;
+import net.shadowmage.ancientwarfare.npc.client.TradeScreen;
+import net.shadowmage.ancientwarfare.npc.client.ShopScreen;
+import net.shadowmage.ancientwarfare.npc.client.PaperScreen;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.core.menu.BackpackMenu;
+import net.shadowmage.ancientwarfare.core.item.BackpackItem;
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.automation.mail.MailboxMenu;
+import net.shadowmage.ancientwarfare.automation.mail.MailboxBlockEntity;
+import net.shadowmage.ancientwarfare.automation.mail.Mailboxes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,6 +72,19 @@ final class MachineSmoke {
 
 	private static void open(ServerPlayer p, BlockPos pos) {
 		p.openMenu((net.minecraft.world.MenuProvider) p.serverLevel().getBlockEntity(pos), pos);
+	}
+
+	private static HiredNpc hired(ServerPlayer p, HiredKind kind) {
+		return p.serverLevel().getEntitiesOfClass(HiredNpc.class, new net.minecraft.world.phys.AABB(home).inflate(24.0D), n -> n.kind() == kind).get(0);
+	}
+
+	private static void press(Minecraft mc, String label) {
+		mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals(label)).map(net.minecraft.client.gui.components.Button.class::cast).findFirst()
+				.orElseThrow(() -> new IllegalStateException("no button " + label)).onPress();
+	}
+
+	private static void click(PaperScreen screen, int picture, int button) {
+		screen.mouseClicked(screen.pictures().get(picture)[0], screen.pictures().get(picture)[1], button);
 	}
 
 	/** @return true when finished */
@@ -266,6 +298,140 @@ final class MachineSmoke {
 				shot(mc, "116_auto_crafting");
 				ClientSmoke.close(mc);
 				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					Owner me = Owner.of(p);
+					for (int x = 6; x < 9; x += 2) {
+						level.setBlockAndUpdate(at(x, 0, 1), facing(Mailboxes.MAILBOX.get(), Direction.NORTH));
+						MailboxBlockEntity box = (MailboxBlockEntity) level.getBlockEntity(at(x, 0, 1));
+						box.setOwner(me);
+						box.call(x == 6 ? "Farm" : "Market");
+					}
+					MailboxBlockEntity box = (MailboxBlockEntity) level.getBlockEntity(at(6, 0, 1));
+					box.sendTo("Market");
+					box.arrived.setStackInSlot(3, new ItemStack(Items.EMERALD, 12));
+					open(p, at(6, 0, 1));
+				});
+			}
+			case 340 -> {
+				check(mc.player.containerMenu instanceof MailboxMenu m && m.names().name().equals("Farm") && m.names().target().equals("Market") && m.names().all().contains("Market"), "names in the window of a mailbox");
+				press(mc, "Front");
+			}
+			case 350 -> {
+				check(mc.player.containerMenu instanceof MailboxMenu m && m.side(2) == MailboxBlockEntity.Side.SEND, "a side opened from the window");
+				shot(mc, "117_mailbox");
+				press(mc, "Farm");
+			}
+			case 360 -> {
+				shot(mc, "118_mailbox_names");
+				mc.screen.onClose();
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					ItemStack pack = new ItemStack(AWCoreRegistries.BACKPACKS.get(3).get());
+					var in = BackpackItem.handler(pack);
+					in.insertItem(0, new ItemStack(Items.BREAD, 32), false);
+					in.insertItem(9, new ItemStack(Items.IRON_AXE), false);
+					in.insertItem(35, new ItemStack(Items.EMERALD, 5), false);
+					p.getInventory().setItem(0, pack);
+					p.getInventory().setItem(1, new ItemStack(Items.WHEAT, 64));
+					p.getInventory().selected = 0;
+					p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
+					pack.use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+				});
+			}
+			case 375 -> {
+				check(mc.player.containerMenu instanceof BackpackMenu m && m.rows == 4 && m.getSlot(35).getItem().is(Items.EMERALD), "backpack window");
+				shot(mc, "119_backpack");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					ServerLevel level = p.serverLevel();
+					ItemStack order = new ItemStack(AncientWarfareNpc.ROUTING_ORDER.get());
+					order.set(NpcComponents.ROUTE, new Route(level.dimension().location(), java.util.List.of(new Route.Point(at(6, 0, 1), Direction.UP, Route.Way.WITHDRAW_ALL_EXCEPT, false, true, java.util.List.of()),
+							new Route.Point(at(8, 0, 1), Direction.DOWN, Route.Way.FILL_MINIMUM, true, false, java.util.List.of(new Wanted(new ItemStack(Items.COBBLESTONE), 2500, null), Wanted.of(new ItemStack(Items.APPLE, 12)))),
+							new Route.Point(at(9, 0, 3), Direction.WEST, Route.Way.DEPOSIT_EXACT, false, false, java.util.List.of()), new Route.Point(at(9, 0, 5), Direction.EAST, Route.Way.FILL_COURIER_TO, false, false, java.util.List.of()))));
+					p.getInventory().setItem(0, order);
+					order.use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+				});
+			}
+			case 390 -> {
+				var screen = (PaperScreen) mc.screen;
+				mc.player.containerMenu.setCarried(new ItemStack(Items.WHEAT, 40));
+				click(screen, 0, 1);
+				click(screen, 1, 0);
+				mc.player.containerMenu.setCarried(ItemStack.EMPTY);
+				screen.mouseScrolled(screen.pictures().get(0)[0], screen.pictures().get(0)[1], 0.0D, 1.0D);
+				shot(mc, "120_routing_order");
+				press(mc, "Fill at least");
+				ClientSmoke.close(mc);
+			}
+			case 400 -> ClientSmoke.server(mc, p -> {
+				Route route = Route.read(p.getInventory().getItem(0));
+				check(route.points().size() == 4 && route.points().get(0).things().size() == 2 && route.points().get(0).things().get(0).amount() == 2 && route.points().get(0).things().get(1).amount() == 40
+						&& route.points().get(1).way() == Route.Way.TAKE_MINIMUM, "the routing order says " + route);
+				ServerLevel level = p.serverLevel();
+				ItemStack order = new ItemStack(AncientWarfareNpc.TRADE_ORDER.get());
+				order.set(NpcComponents.SHOP, new Shop(level.dimension().location(), java.util.List.of(new Shop.Stop(at(3, -1, 0), 2400, true), new Shop.Stop(at(8, -1, 0), 1200, false)),
+						new Shop.Store(at(6, 0, 1), Direction.UP, java.util.List.of(new Shop.Move(Wanted.of(new ItemStack(Items.EMERALD, 5)), Shop.Much.EXCESS))),
+						new Shop.Store(null, Direction.UP, java.util.List.of(new Shop.Move(Wanted.of(new ItemStack(Items.BREAD, 64)), Shop.Much.NUMBER))),
+						java.util.List.of(new Shop.Deal(java.util.List.of(Wanted.of(new ItemStack(Items.EMERALD, 3))), java.util.List.of(Wanted.of(new ItemStack(Items.BREAD, 8)))),
+								new Shop.Deal(java.util.List.of(Wanted.of(new ItemStack(Items.WHEAT, 20)), Wanted.of(new ItemStack(Items.COAL, 4))), java.util.List.of(Wanted.of(new ItemStack(Items.IRON_AXE))))), Shop.Mark.STOP));
+				p.getInventory().setItem(0, order);
+				order.use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+			});
+			case 415 -> {
+				shot(mc, "121_trade_order_offers");
+				press(mc, "New offer");
+				((ShopScreen) mc.screen).turn(1);
+			}
+			case 425 -> {
+				shot(mc, "122_trade_order_route");
+				press(mc, "+");
+				((ShopScreen) mc.screen).turn(2);
+			}
+			case 435 -> {
+				press(mc, "Write down");
+				shot(mc, "123_trade_order_stores");
+				ClientSmoke.close(mc);
+			}
+			case 445 -> ClientSmoke.server(mc, p -> {
+				ItemStack order = p.getInventory().getItem(0);
+				Shop shop = Shop.read(order);
+				check(shop.deals().size() == 3 && shop.stops().get(0).ticks() == 3600 && shop.mark() == Shop.Mark.BRING, "the trade order says " + shop);
+				ServerLevel level = p.serverLevel();
+				Owner stranger = new Owner(java.util.UUID.randomUUID(), "Somebody");
+				for (HiredKind kind : new HiredKind[] {HiredKind.TRADER, HiredKind.COURIER}) {
+					HiredNpc npc = NpcContractItem.hire(level, NpcContractItem.of(kind), at(kind == HiredKind.TRADER ? 3 : 5, 0, 0), kind == HiredKind.TRADER ? stranger : Owner.of(p));
+					npc.setFood(100000);
+					ItemStack pack = new ItemStack(AWCoreRegistries.BACKPACKS.get(2).get());
+					BackpackItem.handler(pack).insertItem(0, new ItemStack(Items.BREAD, 20), false);
+					npc.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, pack);
+					if (kind == HiredKind.TRADER) {
+						npc.setPaper(HiredNpc.ORDERS, order.copy());
+						npc.setHome(null);
+					}
+				}
+				p.getInventory().setItem(0, new ItemStack(Items.EMERALD, 10));
+				look(p, 4.5D, 0.0D, -3.5D, 0.0F, 12.0F);
+			});
+			case 470 -> {
+				shot(mc, "124_trader_and_courier");
+				ClientSmoke.server(mc, p -> hired(p, HiredKind.TRADER).interact(p, net.minecraft.world.InteractionHand.MAIN_HAND));
+			}
+			case 485 -> {
+				check(mc.screen instanceof TradeScreen && mc.player.containerMenu instanceof TradeMenu m && m.ofPlayer && m.shown() != null && m.shown().list().size() == 2, "window for a customer: " + mc.screen);
+				shot(mc, "125_buying_from_a_player");
+				int[] at = ((TradeScreen) mc.screen).buttonOf(0);
+				mc.screen.mouseClicked(at[0], at[1], 0);
+			}
+			case 495 -> {
+				check(mc.player.getInventory().countItem(Items.BREAD) == 8 && mc.player.getInventory().countItem(Items.EMERALD) == 7, "bought with the button");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> hired(p, HiredKind.COURIER).interact(p, net.minecraft.world.InteractionHand.MAIN_HAND));
+			}
+			case 510 -> {
+				shot(mc, "126_courier_window");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					p.serverLevel().getEntitiesOfClass(HiredNpc.class, new net.minecraft.world.phys.AABB(home).inflate(24.0D)).forEach(net.minecraft.world.entity.Entity::discard);
 					for (BlockPos q : BlockPos.betweenClosed(at(-10, 0, -2), at(12, 9, 14))) {
 						p.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
 					}

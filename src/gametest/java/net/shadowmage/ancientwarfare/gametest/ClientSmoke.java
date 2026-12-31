@@ -73,6 +73,7 @@ public class ClientSmoke {
 		if (!started && mc.screen instanceof TitleScreen) {
 			started = true;
 			mc.options.pauseOnLostFocus = false;
+			mc.options.menuBackgroundBlurriness().set(0); // the software renderer of test machines can lock up in it
 			mc.createWorldOpenFlows().createFreshLevel("aw_smoke_" + System.currentTimeMillis(),
 					new LevelSettings("aw_smoke", GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
 					new WorldOptions(1, false, false), r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);

@@ -17,10 +17,15 @@ public abstract class HeldMenu extends AbstractContainerMenu {
 	protected final ItemStack thing;
 
 	protected HeldMenu(@Nullable MenuType<?> type, int id, Inventory inventory, int held) {
+		this(type, id, inventory, held, inventory.getItem(held));
+	}
+
+	/** For a client, which may hear of the window before the thing. */
+	protected HeldMenu(@Nullable MenuType<?> type, int id, Inventory inventory, int held, ItemStack thing) {
 		super(type, id);
 		this.player = inventory.player;
 		this.held = held;
-		this.thing = inventory.getItem(held);
+		this.thing = thing;
 	}
 
 	protected final void playerSlots(Inventory inventory, int x, int y) {

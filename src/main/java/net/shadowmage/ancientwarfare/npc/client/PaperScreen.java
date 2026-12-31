@@ -18,7 +18,7 @@ import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
 import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
 
 /** An order with pictures of things on it. A click with a thing draws it, one without rubs it out, the mouse wheel changes the number. */
-abstract class PaperScreen extends StationScreen<OrderMenu> {
+public abstract class PaperScreen extends StationScreen<OrderMenu> {
 	/** A place for one picture. */
 	private record Place(int x, int y, Supplier<Wanted> now, Consumer<Wanted> change) {}
 

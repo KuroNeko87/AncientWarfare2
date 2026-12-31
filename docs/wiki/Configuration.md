@@ -112,6 +112,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `experience.xp_per_trade` | `1` | For a trader, each time somebody buys. Range: 0 ~ 10000. |
 | `experience.damage_per_level` | `0.05` | Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10. Range: 0.0 ~ 10.0. |
 | `experience.xp_per_work` | `1` | For a worker, each time energy is handed over to a work site. Range: 0 ~ 10000. |
+| `experience.xp_per_item_moved` | `1` | For a courier, for each stack moved. Range: 0 ~ 10000. |
 | **`[hired]`** | | Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml. |
 | `hired.attack_strangers` | `true` | Soldiers attack players who are neither on their owner's team nor allies, and the people of such players, on sight. Never where fights between players are not allowed. Off: only when these started it or the owner orders it. |
 | `hired.combat_npcs_require_food` | `true` | Soldiers need food like everybody else. |
@@ -184,6 +185,9 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `torque.generators.waterwheel_generator` | `1.0` | While it turns. It passes on 4 at most. Range: 0.0 ~ 1000000.0. |
 | `torque.generators.windmill_generator` | `1.0` | For each block the sails are high. Range: 0.0 ~ 1000000.0. |
 | `torque.generators.hand_cranked_generator` | `1.0` | Multiplies what people bring to a hand cranked generator. Range: 0.0 ~ 1000000.0. |
+| **`[mail]`** | | How long mail is under way, in ticks. |
+| `mail.travel_time_per_block` | `10` | For each block between the two mailboxes. Range: 0 ~ 72000. |
+| `mail.travel_time_per_dimension` | `100` | From one dimension to another, however far. Range: 0 ~ 1728000. |
 
 ## Work sites (client)
 

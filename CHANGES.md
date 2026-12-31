@@ -134,6 +134,15 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
+**Backpacks, mail, couriers and traders** ([couriers and mail](docs/wiki/Couriers-and-Mail.md), [traders](docs/wiki/Traders.md))
+- Routing orders know all twelve ways of 1.12.2. Things are drawn on the paper with a click, their number is changed with the mouse wheel.
+- Stops are written down with a click on the block, as with the other orders, not with extra keys.
+- A mailbox sends only to a name that exists. A stack that does not fit does not hold up the others.
+- Private mail belongs to the player, not to his name of the day.
+- Couriers respect claimed land, and leave alone what belongs to strangers.
+- Traders sell the very things in their backpack, with their wear. They stand still for a customer.
+- Backpacks spill their contents when they burn. Backpacks of other mods work for couriers, if mods can reach into them.
+
 **Warehouse and automatic crafting** ([how it works](docs/wiki/Warehouse.md))
 - All blocks of 1.12.2. The list, crafting table, interfaces, viewer and linker work as before; JEI lays recipes out from the warehouse.
 - Only the owner and his team can open them, and a warehouse leaves the storage of strangers alone.
@@ -223,6 +232,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after M4-2 | M4-3: backpacks, mailboxes, couriers with routing orders, traders with trade orders |
 | 2026-12-30 | `bb1e38a7a`, after alpha 10 | M4-2: warehouse with all its blocks, automatic crafting. The Engineering Bench and the warehouse's table share one grid |
 | 2026-12-30 | `b6c4478ac`, after alpha 10 | M4-1: torque machines, Forge Energy, work sites and research bench driven by them |
 | 2026-12-30 | `78d3699d2`, alpha 10 | The places of a written order show their numbers, also from the other hand, with the setting `render_work_points`. M3b complete |

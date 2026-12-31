@@ -55,12 +55,12 @@ public class MailboxScreen extends StationScreen<MailboxMenu> {
 		shown = state();
 		names("name", 8, menu.names().name(), MailboxMenu.Request.NAME);
 		names("target", 128, menu.names().target(), MailboxMenu.Request.TARGET);
-		addRenderableWidget(Button.builder(text(menu.secret() ? "private" : "public"), b -> ask(MailboxMenu.Request.SECRET, 0, "")).bounds(leftPos + 8, topPos + 36, 48, 16)
+		addRenderableWidget(Button.builder(text(menu.secret() ? "private" : "public"), b -> ask(MailboxMenu.Request.SECRET, 0, "")).bounds(leftPos + 8, topPos + 36, 42, 16)
 				.tooltip(Tooltip.create(text("secret.tooltip"))).build());
 		for (int i = 0; i < SIDES.length; i++) {
 			int which = i;
 			MailboxBlockEntity.Side use = menu.side(i);
-			addRenderableWidget(Button.builder(text("side." + SIDES[i]).copy().withStyle(COLORS[use.ordinal()]), b -> ask(MailboxMenu.Request.SIDE, which, "")).bounds(leftPos + 60 + i * 30, topPos + 36, 29, 16)
+			addRenderableWidget(Button.builder(text("side." + SIDES[i]).copy().withStyle(COLORS[use.ordinal()]), b -> ask(MailboxMenu.Request.SIDE, which, "")).bounds(leftPos + 52 + i * 31, topPos + 36, 31, 16)
 					.tooltip(Tooltip.create(text("use." + use.ordinal(), text("side." + SIDES[i])))).build());
 		}
 	}

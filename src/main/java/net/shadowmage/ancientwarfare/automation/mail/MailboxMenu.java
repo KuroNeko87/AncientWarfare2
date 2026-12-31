@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.automation.mail;
 
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.network.FriendlyByteBuf;
@@ -39,10 +41,11 @@ public class MailboxMenu extends AbstractContainerMenu {
 		super(Mailboxes.MAILBOX_MENU.get(), id);
 		this.box = box;
 		this.player = inventory.player;
-		for (int half = 0; half < 2 && box != null; half++) {
+		for (int half = 0; half < 2; half++) {
 			boolean arrived = half == 1;
+			IItemHandler places = box == null ? new ItemStackHandler(MailboxBlockEntity.PLACES) : arrived ? box.arrived : box.outgoing; // the client may hear of the window before the block
 			for (int i = 0; i < MailboxBlockEntity.PLACES; i++) {
-				addSlot(new SlotItemHandler(arrived ? box.arrived : box.outgoing, i, 8 + half * 120 + i % 6 * 18, 64 + i / 6 * 18) {
+				addSlot(new SlotItemHandler(places, i, 8 + half * 120 + i % 6 * 18, 64 + i / 6 * 18) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return !arrived && super.mayPlace(stack);
@@ -126,7 +129,7 @@ public class MailboxMenu extends AbstractContainerMenu {
 
 	@Override
 	public boolean stillValid(Player player) {
-		return box != null && !box.isRemoved() && player.canInteractWithBlock(box.getBlockPos(), 4.0D) && (player.level().isClientSide || box.mayUse(player));
+		return player.level().isClientSide || box != null && !box.isRemoved() && player.canInteractWithBlock(box.getBlockPos(), 4.0D) && box.mayUse(player);
 	}
 
 	@Override
@@ -143,7 +146,9 @@ public class MailboxMenu extends AbstractContainerMenu {
 		} else {
 			slot.setChanged();
 		}
-		box.setChanged(); // what was added to a stack there told nobody
+		if (box != null) {
+			box.setChanged(); // what was added to a stack there told nobody
+		}
 		return before;
 	}
 }

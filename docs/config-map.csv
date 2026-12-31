@@ -52,8 +52,8 @@ core,04_tweaks,medic_items,defaultMedicItems,data/ancientwarfarenpc/tags/items/m
 automation,01_shared_settings,rf_energy_conversion_factor,torqueToRf,ancientwarfare-automation-server.toml,torque.forge_energy_per_torque,ported,M4,0 switches it off
 automation,01_shared_settings,energy_network_update_frequency,energyMinNetworkUpdateFrequency,ancientwarfare-automation-server.toml,torque.update_ticks,ported,M4,
 automation,02_server_settings,enable_server_energy_network,enable_energy_network_updates,ancientwarfare-automation-server.toml,torque.send_updates,ported,M4,
-automation,02_server_settings,mailbox_travel_time_per_block,mailboxTimePerBlock,,,pending,M4,
-automation,02_server_settings,mailbox_travel_time_per_dimension,mailboxTimeForDimension,,,pending,M4,
+automation,02_server_settings,mailbox_travel_time_per_block,mailboxTimePerBlock,ancientwarfare-automation-server.toml,mail.travel_time_per_block,ported,M4,
+automation,02_server_settings,mailbox_travel_time_per_dimension,mailboxTimeForDimension,ancientwarfare-automation-server.toml,mail.travel_time_per_dimension,ported,M4,
 automation,02_server_settings,low_quality_tile_energy_drain,low_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.light,ported,M4,the part that is kept; from 0 to 1
 automation,02_server_settings,med_quality_tile_energy_drain,med_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.medium,ported,M4,the part that is kept; from 0 to 1
 automation,02_server_settings,high_quality_tile_energy_drain,high_efficiency_factor,ancientwarfare-automation-server.toml,torque.kept_each_tick.heavy,ported,M4,the part that is kept; from 0 to 1
@@ -81,7 +81,7 @@ npc,02_server_settings,npc_xp_per_kill,npcXpFromKill,ancientwarfare-npc-server.t
 npc,02_server_settings,npc_level_damage_multiplier,npcLevelDamageMultiplier,ancientwarfare-npc-server.toml,experience.damage_per_level,ported,M3a,
 npc,02_server_settings,npc_xp_per_trade,npcXpFromTrade,ancientwarfare-npc-server.toml,experience.xp_per_trade,ported,M3a,
 npc,02_server_settings,npc_xp_per_work,npcXpFromWork,ancientwarfare-npc-server.toml,experience.xp_per_work,ported,M3b,
-npc,02_server_settings,npc_xp_per_item_moved,npcXpFromMoveItem,,,pending,M4,
+npc,02_server_settings,npc_xp_per_item_moved,npcXpFromMoveItem,ancientwarfare-npc-server.toml,experience.xp_per_item_moved,ported,M4,
 npc,02_server_settings,npc_work_ticks,npcWorkTicks,ancientwarfare-npc-server.toml,hired.work_ticks,ported,M3b,
 npc,02_server_settings,allow_upkeep_any_inventory,npcAllowUpkeepAnyInventory,ancientwarfare-npc-server.toml,hired.allow_upkeep_any_inventory,ported,M3a,
 npc,02_server_settings,npc_keep_equipment,npcKeepEquipment,ancientwarfare-npc-server.toml,hired.keep_equipment,ported,M3a,

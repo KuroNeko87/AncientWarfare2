@@ -52,7 +52,7 @@ public class BackpackItem extends Item {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide) {
 			int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().selected : 40;
-			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new BackpackMenu(id, inventory, slot), stack.getHoverName()), buf -> buf.writeVarInt(slot));
+			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new BackpackMenu(id, inventory, slot), stack.getHoverName()), buf -> buf.writeVarInt(slot).writeVarInt(places / 9));
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 	}

@@ -57,12 +57,16 @@ public class BackpackMenu extends HeldMenu {
 	}
 
 	public BackpackMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
-		this(id, inventory, buf.readVarInt());
+		this(id, inventory, buf.readVarInt(), buf.readVarInt());
 	}
 
 	public BackpackMenu(int id, Inventory inventory, int held) {
+		this(id, inventory, held, inventory.getItem(held).getItem() instanceof BackpackItem item ? item.places / 9 : 0);
+	}
+
+	private BackpackMenu(int id, Inventory inventory, int held, int rows) {
 		super(AWCoreRegistries.BACKPACK_MENU.get(), id, inventory, held);
-		this.rows = thing.getItem() instanceof BackpackItem item ? item.places / 9 : 0;
+		this.rows = rows;
 		this.inside = new Inside(rows * 9);
 		if (!player.level().isClientSide) {
 			inside.read();

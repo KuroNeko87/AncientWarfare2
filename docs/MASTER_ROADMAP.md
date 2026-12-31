@@ -27,11 +27,10 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tweaked's own changes | 8 | 1 | 6 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 82 of 163 settled (72 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 81 open. Every open one has its milestone:
+**Settings of 1.12.2:** 85 of 163 settled (75 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 78 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M4 | 3 |
 | M5 | 10 |
 | M6a | 13 |
 | M6b | 3 |
@@ -49,7 +48,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 32 done, 39 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 214.
+**Work items:** 34 done, 37 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 222.
 
 <!-- stats:end -->
 
@@ -72,7 +71,7 @@ These were built before this roadmap existed. Their records were written afterwa
 
 ## Active: M4, machines and storage
 
-**A player can** store, craft and drive machines. [Plan](plans/M4.md). M4-1, torque, and M4-2, warehouses, are built.
+**A player can** store, craft and drive machines. [Plan](plans/M4.md). M4-1, torque, M4-2, warehouses, and M4-3, mail, couriers and traders, are built.
 
 ## Upcoming
 

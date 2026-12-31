@@ -19,7 +19,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
 | W-097 | M6a | open | Marker kinds for beds, workstations and patrols, once settlements use them |
 | W-098 | M6a | open | Replacement rules, biome palettes and building records for pieces that vanilla itself places (jigsaw, /place, world generation). Markers work there already |
-| W-099 | M4 | open | Traders and couriers of players: trade orders, routing orders, the routes between places |
+| W-099 | M4 | done | Traders and couriers of players: trade orders, routing orders, the routes between places |
 | W-100 | M3a | done | Town hall block: registers NPCs, alarm, list of the dead, revival by priests |
 | W-101 | M6b | open | Skins of players by name for NPCs |
 | W-010 | M2e | done | Undo for buildings placed over time, also after a restart |
@@ -41,7 +41,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-033 | M3b | done | Seasons, food freshness, crops of Farmer's Delight and others |
 | W-034 | M3b | done | Working hours by dimension, for the Twilight Forest |
 | W-040 | M4 | done | Torque network, generators, conduits, storage |
-| W-041 | M4 | open | Warehouse with its blocks (built); mailboxes, couriers |
+| W-041 | M4 | done | Warehouse with its blocks, mailboxes, couriers |
 | W-042 | M4 | done | Automatic crafting |
 | W-043 | M4 | open | Forge Energy (done) and Create |
 | W-044 | M3b | done | Chunk loaders |
@@ -58,7 +58,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-063 | M6a | open | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
 | W-071 | M6b | open | The remaining 261 of 281 gated recipes, as far as their items exist by then |
-| W-072 | M6b | open | Research notes in chests, backpack, manual, info tool |
+| W-072 | M6b | open | Research notes in chests, manual, info tool (the backpack came with M4) |
 | W-073 | M6b | open | Jade, KubeJS |
 | W-074 | M6b | open | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | open | Translations other than English |
