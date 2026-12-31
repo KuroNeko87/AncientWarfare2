@@ -143,7 +143,7 @@ What an Advanced Spawner does. Give a spawner in a building the NBT `{encounter:
 | `entries` | Without a budget all entries of the pool come, each `count` times (a number or `[min, max]`). With one, they are bought by `weight` and `cost` until it is spent |
 | `total` | How many of this entry may ever come before the spawner has to rearm |
 | `rank` | `normal`, `elite` or `boss`; counts towards conquest. `boss_bar` shows a bar |
-| `faction`, `name`, `nbt`, `equipment`, `spells`, `attributes` | For each creature. Spells need Iron's Spells 'n Spellbooks and are ignored without it |
+| `faction`, `name`, `nbt`, `equipment`, `spells`, `attributes` | For each creature. Spells are those of Iron's Spells 'n Spellbooks or Spell Engine (such as `wizards:fireball`) and are ignored without these mods |
 | `budget` | `points`, `per_player` for each further player, and a factor by `difficulty` |
 | `activation` | `player_range`, `line_of_sight`, `redstone`, `max_light`, `creative_players`, `ignore_friends` (it stays asleep for everybody the faction does not attack, neutral players included, until they strike one of its members nearby. Set it to false for guards that should be there to be seen. An encounter with a single creature ignores this) |
 | `timing` | `delay` between rounds and `first_delay`, in ticks, a number or a range |

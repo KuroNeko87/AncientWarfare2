@@ -1,0 +1,6 @@
+{
+  "school": "spell_power:frost", "range": 6.0, "learn": {},
+  "active": {"cast": {"duration": 2.0, "type": "CHANNEL", "channel": {"ticks": 10}}},
+  "target": {"type": "AREA", "area": {}},
+  "impacts": [{"action": {"type": "DAMAGE", "damage": {"spell_power_coefficient": 1.0}}}]
+}

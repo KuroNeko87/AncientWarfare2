@@ -180,6 +180,11 @@ lightning_disc=ball_lightning;lightning_hammer=thunderstorm;lightning_ray=electr
 reversal=cleanse;ring_of_fire=heat_surge;slime=acid_orb;smoke_bomb=evasion;snare=root;spider_swarm=firefly_swarm;static_aura=charge;summon_blaze=blaze_storm;summon_ice_giant=summon_polar_bear;summon_ice_wraith=icicle;
 summon_lightning_wraith=ball_lightning;summon_phoenix=flaming_barrage;summon_shadow_wraith=summon_vex;summon_skeleton=raise_dead;summon_skeleton_legion=raise_dead;summon_storm_elemental=ball_lightning;summon_wither_skeleton=raise_dead;
 summon_zombie=raise_dead;thunderbolt=lightning_bolt;thunderstorm=thunderstorm;tornado=gust;ward=fortify;whirlwind=gust;wither=wither_skull;wither_skull=wither_skull;*=magic_missile"""
-rules = [{"original": f"ebwizardry:{a}", "type": "spell", "replacements": [{"id": f"irons_spellbooks:{b}"}], "fallback": "none"} for a, b in (x.strip().split("=") for x in SPELLS.split(";"))]
+# Spells of the Wizards mod for those who have Spell Engine and not Iron's Spells. What has nothing like it there is left out.
+ENGINE = {a: b for b, names in {"fireball": "fireball", "fire_meteor": "greater_fireball", "fire_scorch": "firebolt ignite fireskin", "fire_breath": "flame_ray", "fire_storm": "ring_of_fire", "fire_wall": "fire_sigil", "fire_hydra": "summon_blaze summon_phoenix",
+    "frostbolt": "iceball ice_charge ice_statue", "frost_shard": "frost_ray summon_ice_wraith", "frost_lance": "ice_lance freeze", "frost_nova": "ice_shroud frost_sigil", "frost_blizzard": "blizzard hailstorm", "frost_shield": "ward greater_ward", "frost_elemental": "summon_ice_giant",
+    "arcane_missile": "magic_missile", "arcane_blink": "blink", "arcane_beam": "disintegration lightning_ray", "arcane_blast": "life_drain thunderbolt lightning_hammer", "arcane_explosion": "static_aura",
+    "arcane_bolt": "arc chain_lightning lightning_arrow lightning_bolt lightning_disc lightning_web dart darkness_orb wither_skull *"}.items() for a in names.split()}
+rules = [{"original": f"ebwizardry:{a}", "type": "spell", "replacements": [{"id": f"irons_spellbooks:{b}"}] + ([{"id": f"wizards:{ENGINE[a]}"}] if a in ENGINE else []), "fallback": "none"} for a, b in (x.strip().split("=") for x in SPELLS.split(";"))]
 write(res / "data/ancientwarfare/aw_replacements/legacy/spell.json", {"priority": -100, "rules": rules})
 print(f"{len(g['factions'])} factions, {len(list((out / 'models/item').glob('*.json')))} item models, {len(kept)} voices, {len(skins)} kinds of skin, {len(files)} media files, {len(rules)} spell rules")

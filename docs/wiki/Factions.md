@@ -28,6 +28,8 @@ If a hostile faction becomes peaceful by it, you are told.
 
 **Archers** shoot from up to 60 blocks at whoever they have noticed, every two seconds or so. Walls, a shield or sneaking up help. `archer_range`, `mounted_archer_range` and `archer_spread` under `npcs` make them milder. Nobody hurts his own side: arrows and bad potions do nothing to comrades, nor to people of yours when you throw them.
 
+**Casters** need a mod with spells: Iron's Spells 'n Spellbooks, or Spell Engine with a mod such as Wizards. Without one they throw potions.
+
 **Commands** for operators: `/aw faction standing <player> <faction>` shows, with a number sets, with `add <number>` changes; `/aw faction set_all <player> <number>` sets all; `/aw faction list` names them.
 
 All numbers and switches are under `stealth` and `standing` in `ancientwarfare-npc-server.toml`, see [Configuration](Configuration.md).

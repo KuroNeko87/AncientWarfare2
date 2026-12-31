@@ -52,6 +52,7 @@ public final class CoreEvents {
 	@SubscribeEvent
 	public static void serverStarted(ServerStartedEvent event) {
 		Integration.check();
+		net.shadowmage.ancientwarfare.structure.encounter.SpellCasting.prepare();
 	}
 
 	/** So a broken datapack in the next world cannot fall back to this world's goals. */

@@ -41,7 +41,8 @@ Every provider has to agree. One that cannot answer does not agree. An NPC witho
 | `ftb_teams`, `open_parties` | FTB Teams, Open Parties and Claims | Its teams give no rights |
 | `ftb_chunks`, `open_claims` | FTB Chunks, Open Parties and Claims | **People and machines touch no block at all** while the mod is installed. Otherwise switching off would open every claim |
 | `better_combat` | Better Combat | NPCs fight without its animations and reach |
-| `irons_spells` | Iron's Spells 'n Spellbooks | Nobody casts |
+| `irons_spells` | Iron's Spells 'n Spellbooks | Nobody casts its spells |
+| `spell_engine` | Spell Engine and mods built on it, such as Wizards. Used where Iron's Spells has none | Nobody casts its spells |
 | `lootr` | Lootr | Chests are not handed over, and `per_player = AUTO` means no |
 
 ## Why was that refused?

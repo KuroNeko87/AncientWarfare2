@@ -96,6 +96,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 141 | A sound that does not exist stays in the list and takes its time in silence | Its mod may come back, and the rest keeps its rhythm | Removing it | Port |
 | 142 | Archers are those of 1.12.2 again: 60 blocks, full strength at any distance, a steady 45 ticks (35 for players' archers), little spread. So far they were Minecraft's skeletons: 20 and 24 blocks, weak up close, wide of the mark. `archer_range`, `mounted_archer_range` and `archer_spread` soften it | Fidelity. It makes buildings with archers harder, so there are settings | Keeping the skeletons | Port |
 | 143 | Mounted archers shoot as far as others, with a setting of their own | The description in 1.12.2 says half, its code never did it; players know the code | Half | Port |
+| 144 | Spell Engine supplies the spells that Iron's Spells does not know, or all if that is missing. Casting uses the calls it has for its own summoned creatures; Wizards' spells stand in for those of Electroblob's where something like it exists, the rest is left out | GPL 3 like this mod as a whole, runs on servers. The calls are not its public interface and may change; then the integration reports it and creatures fight without spells | Only Iron's Spells; reflection as for that one, which would only hide the same dependency | Port |
+| 145 | For Spell Engine our people say themselves who is friend, enemy or bystander | It sorts creatures by their kind, as a player sees them: spells around the caster passed over an iron golem that was attacked and would have hit comrades | Its own table | Port |
 
 ## Missing content
 

@@ -239,6 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | COMMIT, alpha 12 | M5-4: spells of Spell Engine and mods built on it, for casters of factions and encounters. Its spells know friend from enemy among our people. M5 complete |
 | 2026-12-31 | `47b4668c9`, after alpha 11 | M5-3: archers shoot as in 1.12.2 (60 blocks, full strength, steady pace), three settings for them, drawn bows are seen, two commands for standings. The rest of the fork's changes to people compared line by line: nothing else was missing |
 | 2026-12-31 | `b12a7d923`, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |
 | 2026-12-31 | `29b419e82`, after alpha 11 | M5-1: people of factions talk, stealth, rivals |

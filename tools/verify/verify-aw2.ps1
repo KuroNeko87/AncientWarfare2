@@ -9,6 +9,7 @@
     V1-build   gradlew build from a fresh clone
     V2-tests   all game tests on a development server
     V2-create  the same with Create
+    V2-spells  the same with Spell Engine
     V2-combat  the same with Better Combat
     V3-server  the finished jar alone on a real NeoForge server: starts, no errors, stops
     V3-tests   the finished jar on that server with all game tests
@@ -180,6 +181,7 @@ try {
   # ---- V2
   Add-Tests 'V2-tests' 'V2-tests.log' (Invoke-Gradle 'runGameTestServer' 'V2-tests.log' 20) 'on a development server'
   Add-Tests 'V2-create' 'V2-create.log' (Invoke-Gradle 'runGameTestServer -PwithCreate' 'V2-create.log' 20) 'with Create'
+  Add-Tests 'V2-spells' 'V2-spells.log' (Invoke-Gradle 'runGameTestServer -PwithSpellEngine' 'V2-spells.log' 20) 'with Spell Engine'
   Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
 
   # ---- V3

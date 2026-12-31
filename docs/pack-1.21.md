@@ -5,7 +5,7 @@ What the owner's pack for Minecraft 1.21.1 had on 2026-12-30: about 440 jars, st
 | Topic | Mods | Touches |
 |---|---|---|
 | Teams, land | FTB Teams 2101.1.12, FTB Chunks 2101.1.25, FTB Library 2101.1.41, FTB Essentials | Teams and claims. **Tested**, see [TEST_MATRIX.md](TEST_MATRIX.md) |
-| Magic | Iron's Spells 'n Spellbooks 3.16.5; Spell Engine with the classes of the RPG Series | Casters of factions. Iron's Spells **tested**, Spell Engine is W-055 |
+| Magic | Iron's Spells 'n Spellbooks 3.16.5; Spell Engine with the classes of the RPG Series | Casters of factions. Iron's Spells **tested**, Spell Engine with Wizards **tested** |
 | Fighting | Better Combat 2.4.0; Epic Knights, Spartan Weaponry and Shields, weaponmod; Overgeared (iron arms have to be forged) | Weapons of NPCs. Better Combat **tested**. How soldiers' arms are made must fit the forging |
 | Creatures | Grimoire of Gaia 4 (alpha), Alex's Mobs, Naturalist, Bones Uprising, Monster Manual, Mob Classes, Dungeon Denizens, Dungeons2 | Stand-ins in old templates. Many old templates name Grimoire of Gaia; whether the names still fit has to be compared |
 | Villages | Villagers Reborn, Guard Villagers | People beside ours; who fights whom |

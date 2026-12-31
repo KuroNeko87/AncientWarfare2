@@ -18,12 +18,14 @@ import javax.annotation.Nullable;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 
 /**
- * Lets any creature cast spells. A provider supplies the spells; Iron's Spells 'n Spellbooks is the only one so far. Without a provider the
- * creature simply fights without spells.
+ * Lets any creature cast spells. Providers supply the spells: Iron's Spells 'n Spellbooks, and Spell Engine for those the first does not know.
+ * Without a provider the creature simply fights without spells.
  */
 public final class SpellCasting {
 	public interface Provider {
@@ -42,62 +44,84 @@ public final class SpellCasting {
 		void finish(Mob caster, ResourceLocation spell, int level, Object state, boolean cancelled);
 	}
 
-	@Nullable
-	private static Provider provider;
-	private static boolean searched;
+	private static final Map<Integration, Provider> PROVIDERS = new EnumMap<>(Integration.class);
 
 	private SpellCasting() {}
 
+	private interface Maker {
+		Provider make() throws ReflectiveOperationException;
+	}
+
 	@Nullable
-	public static Provider provider() {
-		if (!searched) {
-			searched = true;
-			if (Integration.IRONS_SPELLS.installed()) {
-				try {
-					provider = new IronsSpells();
-				}
-				catch (ReflectiveOperationException | LinkageError e) {
-					Integration.IRONS_SPELLS.failed(e);
-				}
+	private static Provider provider(Integration mod, Maker maker) {
+		if (!mod.active()) {
+			return null;
+		}
+		Provider known = PROVIDERS.get(mod);
+		if (known == null) {
+			try {
+				known = maker.make();
+				PROVIDERS.put(mod, known);
+			}
+			catch (ReflectiveOperationException | LinkageError e) {
+				mod.failed(e);
 			}
 		}
-		return Integration.IRONS_SPELLS.active() ? provider : null;
+		return known;
 	}
+
+	/** Who can cast it; the first one that knows it. */
+	@Nullable
+	public static Provider provider(ResourceLocation spell) {
+		Provider irons = provider(Integration.IRONS_SPELLS, IronsSpells::new);
+		if (irons != null && irons.knows(spell)) {
+			return irons;
+		}
+		Provider engine = engine();
+		return engine != null && engine.knows(spell) ? engine : null;
+	}
+
+	@Nullable
+	private static Provider engine() {
+		return provider(Integration.SPELL_ENGINE, () -> new net.shadowmage.ancientwarfare.structure.compat.SpellEngineSpells());
+	}
+
+	/** When a server starts, so that players' spells spare their own people from the beginning. */
+	public static void prepare() {
+		engine();
+	}
+
+	private record Known(Provider by, Encounter.Spell spell) {}
 
 	/** @param spells list of {id, level, cooldown} */
 	public static void equip(Mob mob, ListTag spells) {
-		Provider p = provider();
-		if (p == null) {
-			return;
-		}
-		List<Encounter.Spell> known = new ArrayList<>();
+		List<Known> known = new ArrayList<>();
 		for (Tag t : spells) {
 			CompoundTag s = (CompoundTag) t;
 			ResourceLocation id = ResourceLocation.tryParse(s.getString("id"));
 			Replacements.Resolution r = id == null ? null : Replacements.resolve(ReplacementType.SPELL, id, ReplacementContext.NONE);
-			if (r != null && !r.empty() && p.knows(r.id())) {
-				known.add(new Encounter.Spell(r.id(), Math.max(1, s.getInt("level")), Math.max(20, s.getInt("cooldown"))));
+			Provider p = r == null || r.empty() ? null : provider(r.id());
+			if (p != null) {
+				known.add(new Known(p, new Encounter.Spell(r.id(), Math.max(1, s.getInt("level")), Math.max(20, s.getInt("cooldown")))));
 			}
 		}
 		if (!known.isEmpty()) {
-			mob.goalSelector.addGoal(1, new CastGoal(mob, p, known));
+			mob.goalSelector.addGoal(1, new CastGoal(mob, known));
 		}
 	}
 
 	private static final class CastGoal extends Goal {
 		private static final double RANGE = 20.0D;
 		private final Mob mob;
-		private final Provider provider;
-		private final List<Encounter.Spell> spells;
+		private final List<Known> spells;
 		private final int[] ready;
 		private int current;
 		private int remaining;
 		@Nullable
 		private Object state;
 
-		private CastGoal(Mob mob, Provider provider, List<Encounter.Spell> spells) {
+		private CastGoal(Mob mob, List<Known> spells) {
 			this.mob = mob;
-			this.provider = provider;
 			this.spells = spells;
 			ready = new int[spells.size()];
 			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
@@ -124,7 +148,8 @@ public final class SpellCasting {
 
 		@Override
 		public void start() {
-			Encounter.Spell spell = spells.get(current);
+			Encounter.Spell spell = spells.get(current).spell();
+			Provider provider = spells.get(current).by();
 			ready[current] = mob.tickCount + spell.cooldown();
 			LivingEntity target = mob.getTarget();
 			mob.lookAt(target, 180.0F, 90.0F);
@@ -150,7 +175,8 @@ public final class SpellCasting {
 				return;
 			}
 			mob.getLookControl().setLookAt(target, 180.0F, 90.0F);
-			Encounter.Spell spell = spells.get(current);
+			Encounter.Spell spell = spells.get(current).spell();
+			Provider provider = spells.get(current).by();
 			if (!provider.tick(mob, target, spell.id(), spell.level(), remaining, state) || remaining-- <= 0) {
 				provider.finish(mob, spell.id(), spell.level(), state, false);
 				state = null;
@@ -160,7 +186,7 @@ public final class SpellCasting {
 		@Override
 		public void stop() {
 			if (state != null) {
-				provider.finish(mob, spells.get(current).id(), spells.get(current).level(), state, true);
+				spells.get(current).by().finish(mob, spells.get(current).spell().id(), spells.get(current).spell().level(), state, true);
 				state = null;
 			}
 		}

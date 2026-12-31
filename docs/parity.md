@@ -83,7 +83,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 |---|---|---|
 | 44 factions, 15 roles, equipment, skins, voices, standings | Ported, tested | Datapack files. `archerShootsAndPriestHeals`, `enemiesFightAndFriendsDoNot`, client pictures |
 | Better Combat (new) | Ported, tested | Code of Bannerhost. `CombatGameTests` with and without it, and pictures of an NPC next to a player doing the same swing | With bendy-lib, held items may not follow bent elbows |
-| Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks when installed |
+| Spellcasters | Ported, tested | Iron's Spells 'n Spellbooks or Spell Engine when installed. `spellcasterUsesIronsSpells`, `SpellGameTests` |
 | Trading with faction traders, 132 trade lists, changing offers in creative mode | Ported, tested | `TradeGameTests`, client run with the mouse. Two real clients at one trader: not tested | Lists are datapack files |
 | Bard songs, instruments | Ported, tested | `BardGameTests`, client run |
 | Siege engines | Not started | M7 |
@@ -133,7 +133,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | AgriCraft | Not in the pack | Data-driven crops; no direct replacement tested |
 | Twilight Forest | Work time is day tick 0 to 11,999 of 24,000 | Dimension schedule in M3. The dimension's sky is fixed at 13000, so the rule must use the day counter |
 | Epic Siege Mod | One AI class check for hostility. Not in the pack | Hostility tags and rules |
-| Electroblob's Wizardry | One caster NPC, its spell AI, and ally events | Replaced, not identical: Iron's Spells 'n Spellbooks first, Spell Engine second. Iron's Spells 3.16.5 was added to the pack on 2026-12-29 and has not been run with this port; `irons_artifice` is a different mod |
+| Electroblob's Wizardry | One caster NPC, its spell AI, and ally events | Replaced, not identical: Iron's Spells 'n Spellbooks first, Spell Engine second. Both tested on 1.21.1; `irons_artifice` is a different mod |
 
 ## Data still to convert
 

@@ -7,6 +7,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:electrocute"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -47,6 +50,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:teleport"
+    },
+    {
+     "id": "wizards:arcane_blink"
     }
    ],
    "fallback": "none"
@@ -57,6 +63,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:blizzard"
+    },
+    {
+     "id": "wizards:frost_blizzard"
     }
    ],
    "fallback": "none"
@@ -67,6 +76,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:chain_lightning"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -107,6 +119,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:wither_skull"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -117,6 +132,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:poison_arrow"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -157,6 +175,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:eldritch_blast"
+    },
+    {
+     "id": "wizards:arcane_beam"
     }
    ],
    "fallback": "none"
@@ -177,6 +198,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:wall_of_fire"
+    },
+    {
+     "id": "wizards:fire_wall"
     }
    ],
    "fallback": "none"
@@ -187,6 +211,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:fireball"
+    },
+    {
+     "id": "wizards:fireball"
     }
    ],
    "fallback": "none"
@@ -197,6 +224,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:firebolt"
+    },
+    {
+     "id": "wizards:fire_scorch"
     }
    ],
    "fallback": "none"
@@ -207,6 +237,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:heat_surge"
+    },
+    {
+     "id": "wizards:fire_scorch"
     }
    ],
    "fallback": "none"
@@ -217,6 +250,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:fire_breath"
+    },
+    {
+     "id": "wizards:fire_breath"
     }
    ],
    "fallback": "none"
@@ -237,6 +273,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:cone_of_cold"
+    },
+    {
+     "id": "wizards:frost_lance"
     }
    ],
    "fallback": "none"
@@ -247,6 +286,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:ray_of_frost"
+    },
+    {
+     "id": "wizards:frost_shard"
     }
    ],
    "fallback": "none"
@@ -257,6 +299,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:frostwave"
+    },
+    {
+     "id": "wizards:frost_nova"
     }
    ],
    "fallback": "none"
@@ -267,6 +312,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:magma_bomb"
+    },
+    {
+     "id": "wizards:fire_meteor"
     }
    ],
    "fallback": "none"
@@ -277,6 +325,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:fortify"
+    },
+    {
+     "id": "wizards:frost_shield"
     }
    ],
    "fallback": "none"
@@ -287,6 +338,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:blizzard"
+    },
+    {
+     "id": "wizards:frost_blizzard"
     }
    ],
    "fallback": "none"
@@ -297,6 +351,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:icicle"
+    },
+    {
+     "id": "wizards:frostbolt"
     }
    ],
    "fallback": "none"
@@ -307,6 +364,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:ice_block"
+    },
+    {
+     "id": "wizards:frost_lance"
     }
    ],
    "fallback": "none"
@@ -317,6 +377,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:frostwave"
+    },
+    {
+     "id": "wizards:frost_nova"
     }
    ],
    "fallback": "none"
@@ -327,6 +390,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:ice_block"
+    },
+    {
+     "id": "wizards:frostbolt"
     }
    ],
    "fallback": "none"
@@ -337,6 +403,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:icicle"
+    },
+    {
+     "id": "wizards:frostbolt"
     }
    ],
    "fallback": "none"
@@ -347,6 +416,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:firebolt"
+    },
+    {
+     "id": "wizards:fire_scorch"
     }
    ],
    "fallback": "none"
@@ -387,6 +459,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:ray_of_siphoning"
+    },
+    {
+     "id": "wizards:arcane_blast"
     }
    ],
    "fallback": "none"
@@ -397,6 +472,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:lightning_lance"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -407,6 +485,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:lightning_bolt"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -417,6 +498,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:ball_lightning"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -427,6 +511,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:thunderstorm"
+    },
+    {
+     "id": "wizards:arcane_blast"
     }
    ],
    "fallback": "none"
@@ -437,6 +524,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:electrocute"
+    },
+    {
+     "id": "wizards:arcane_beam"
     }
    ],
    "fallback": "none"
@@ -447,6 +537,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:chain_lightning"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -457,6 +550,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:magic_missile"
+    },
+    {
+     "id": "wizards:arcane_missile"
     }
    ],
    "fallback": "none"
@@ -527,6 +623,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:heat_surge"
+    },
+    {
+     "id": "wizards:fire_storm"
     }
    ],
    "fallback": "none"
@@ -577,6 +676,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:charge"
+    },
+    {
+     "id": "wizards:arcane_explosion"
     }
    ],
    "fallback": "none"
@@ -587,6 +689,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:blaze_storm"
+    },
+    {
+     "id": "wizards:fire_hydra"
     }
    ],
    "fallback": "none"
@@ -597,6 +702,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:summon_polar_bear"
+    },
+    {
+     "id": "wizards:frost_elemental"
     }
    ],
    "fallback": "none"
@@ -607,6 +715,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:icicle"
+    },
+    {
+     "id": "wizards:frost_shard"
     }
    ],
    "fallback": "none"
@@ -627,6 +738,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:flaming_barrage"
+    },
+    {
+     "id": "wizards:fire_hydra"
     }
    ],
    "fallback": "none"
@@ -697,6 +811,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:lightning_bolt"
+    },
+    {
+     "id": "wizards:arcane_blast"
     }
    ],
    "fallback": "none"
@@ -727,6 +844,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:fortify"
+    },
+    {
+     "id": "wizards:frost_shield"
     }
    ],
    "fallback": "none"
@@ -757,6 +877,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:wither_skull"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"
@@ -767,6 +890,9 @@
    "replacements": [
     {
      "id": "irons_spellbooks:magic_missile"
+    },
+    {
+     "id": "wizards:arcane_bolt"
     }
    ],
    "fallback": "none"

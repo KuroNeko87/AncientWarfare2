@@ -95,6 +95,15 @@ dependencies {
     // Trees and seasons for work sites. Called only while these mods are there.
     compileOnly "maven.modrinth:dynamictrees:${dynamic_trees_version}"
     compileOnly "maven.modrinth:serene-seasons:${serene_seasons_version}"
+    // Spells for casters, both under the GPL or LGPL, version 3. Called only while it is there. -PwithSpellEngine puts it in development runs.
+    compileOnly "maven.modrinth:spell-engine:${spell_engine_version}"
+    compileOnly "maven.modrinth:spell-power:${spell_power_version}"
+    if (project.hasProperty('withSpellEngine')) {
+        runtimeOnly "maven.modrinth:spell-engine:${spell_engine_version}"
+        runtimeOnly "maven.modrinth:spell-power:${spell_power_version}"
+        runtimeOnly "maven.modrinth:playeranimator:${player_animator_version}"
+        runtimeOnly "maven.modrinth:cloth-config:${cloth_config_version}"
+    }
     // Rotation of Create for torque machines. Its code is under the MIT license. -PwithCreate puts it in development runs.
     compileOnly "maven.modrinth:create:${create_version}"
     createLibraries "maven.modrinth:create:${create_version}"
