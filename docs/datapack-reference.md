@@ -225,6 +225,45 @@ What the farms know beyond the ordinary. Animals need no file but tags, see [the
 
 The 44 factions, and any you add. `_defaults.json` holds what all share. The built-in files in `data/ancientwarfarenpc/aw_factions` are the best reference; they carry standings, equipment and traits for each of the 15 roles, voices and looks. What a faction hunts or spares outside its own kind is in the entity tags `ancientwarfarenpc:targets/hostile` and `targets/friendly`.
 
+## `data/<namespace>/aw_research/<name>.json`
+
+A goal that can be researched. The 30 of 1.12.2 are in the namespace `ancientwarfare`.
+
+```json
+{
+  "time": 200,
+  "dependencies": ["ancientwarfare:engineering"],
+  "resources": [
+    {"ingredient": {"tag": "minecraft:planks"}, "count": 4},
+    {"ingredient": {"item": "minecraft:hopper"}, "count": 1}
+  ]
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `time` | Steps of work; each costs `energy_per_research_unit` |
+| `dependencies` | Goals that must be known first |
+| `resources` | What is used up when it begins |
+
+Its name is the translation `research.<namespace>.<name>`, from a resource pack.
+
+**To add one,** write such a file. **To change one,** put a whole file with the same namespace and name into your datapack. **To switch one off,** put one there that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`. If other goals depend on it, change their `dependencies` too: a goal whose dependency is missing is an error, and after `/reload` the previous set stays in use.
+
+**What a goal unlocks** is said by the recipes, not by the goal. A recipe of the type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless` names it in `research`:
+
+```json
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:the_wheel",
+  "pattern": ["S", "S", "G"],
+  "key": {"S": {"tag": "c:shafts/wood"}, "G": {"tag": "c:gears/wood"}},
+  "result": {"id": "ancientwarfareautomation:torque_shaft_light"}
+}
+```
+
+Recipes that need a goal you switched off can no longer be made; change them as well. `use_research_system = false` in `ancientwarfare-core-server.toml` switches all research off.
+
 ## `data/<namespace>/aw_trades/<name>.json`
 
 What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfarenpc`.
@@ -251,6 +290,8 @@ What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfar
 | `price`, `goods` | required | Up to 9 items each, up to 64 of one. `components` must match exactly in a price; wear on a tool does not matter. An empty price is a gift |
 | `stock` | 1 | How often until it is sold out |
 | `restock_ticks` | 6000 | Until one more is there. 0: never runs out, -1: never comes back |
+
+**To switch a list off or change it,** put a file with the same namespace and name into your datapack: only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`, or the whole list anew. `/reload` is enough. Traders copy their list when they first appear, so a change reaches new traders, not those already in the world. A new trader whose list is switched off has nothing to sell, and the log says which list he waits for.
 
 Items go through the replacement rules. An offer with an item nothing stands in for is closed until the item exists.
 
