@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.trade.Trading;
+import net.shadowmage.ancientwarfare.npc.trade.Trader;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.tags.EntityTypeTags;
@@ -80,7 +82,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Everyone who belongs to a faction. {@link NpcRole} decides how they fight, {@link NpcTraits} what they are like. */
-public class FactionNpc extends Npc implements EncounterMobs.Member {
+public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	private static final EntityDataAccessor<String> FACTION = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.STRING);
 	/** Of 1.12.2 NPCs, for later: nothing reads these yet, but they must not get lost. */
 	private static final List<String> KEPT = List.of("tuneData", "npcAIOrders", "spells");
@@ -325,8 +327,19 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 
 	// ---- trading
 
+	@Override
 	public Offers offers() {
 		return offers;
+	}
+
+	@Override
+	public boolean restock(long now) {
+		return offers.restock(now);
+	}
+
+	@Override
+	public int trade(ServerPlayer customer, int offer, boolean repeat) {
+		return Trading.trade(customer, this, offer, repeat);
 	}
 
 	public void setOffers(Offers offers) {
@@ -335,6 +348,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 	}
 
 	@Nullable
+	@Override
 	public Player customer() {
 		return customer;
 	}
@@ -357,6 +371,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member {
 		return true;
 	}
 
+	@Override
 	public void endTrade(Player player) {
 		if (customer == player) {
 			customer = null;

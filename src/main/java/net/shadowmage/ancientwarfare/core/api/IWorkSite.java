@@ -5,7 +5,7 @@ import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.minecraft.world.entity.player.Player;
 
 /** A block entity that players (and later NPC workers) can put work into. */
-public interface IWorkSite {
+public interface IWorkSite extends Owned {
 	enum WorkType {MINING, FARMING, FORESTRY, CRAFTING, RESEARCH}
 
 	WorkType getWorkType();
@@ -19,5 +19,6 @@ public interface IWorkSite {
 
 	/** For whom the site works; null: for nobody, and nobody comes to work there. */
 	@Nullable
+	@Override
 	Owner owner();
 }

@@ -325,6 +325,8 @@ shaped("auto_crafting", "auto_crafting", read(old / "models/block/automation/aut
 write(assets / "blockstates/auto_crafting.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/auto_crafting", "y": (y + 180) % 360} for d, y in TURN.items()}})
 write(assets / "models/item/auto_crafting.json", {"parent": f"{NS}:block/auto_crafting"}); block("auto_crafting", folder="automation/worksite", mineable="axe")
 
+cube("mailbox", "cube", defaults("mailbox"), True); block("mailbox")
+
 # ---- orders
 npc = res / "assets/ancientwarfarenpc"
 for n in ("work_order", "routing_order"):

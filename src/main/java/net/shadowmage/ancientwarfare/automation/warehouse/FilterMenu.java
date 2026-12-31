@@ -52,6 +52,7 @@ public class FilterMenu extends FilteredMenu {
 		} else {
 			slot.setChanged();
 		}
+		part.touched(); // what was added to a stack there told nobody
 		return before;
 	}
 }

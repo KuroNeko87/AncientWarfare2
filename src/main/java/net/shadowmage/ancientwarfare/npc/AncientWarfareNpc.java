@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.shadowmage.ancientwarfare.npc.item.NpcComponents;
@@ -88,7 +89,8 @@ public class AncientWarfareNpc {
 	public static final DeferredHolder<Item, Item> CONTRACT = ITEMS.register("npc_spawner", () -> new NpcContractItem(new Item.Properties().stacksTo(16)));
 	public static final DeferredHolder<Item, Item> COMBAT_ORDER = ITEMS.register("combat_order", () -> new OrderItem(OrderItem.Kind.PATROL, new Item.Properties()));
 	public static final DeferredHolder<Item, Item> UPKEEP_ORDER = ITEMS.register("upkeep_order", () -> new OrderItem(OrderItem.Kind.UPKEEP, new Item.Properties()));
-	public static final DeferredHolder<Item, Item> ROUTING_ORDER = ITEMS.register("routing_order", () -> new Item(new Item.Properties()));
+	public static final DeferredHolder<Item, Item> ROUTING_ORDER = ITEMS.register("routing_order", () -> new OrderItem(OrderItem.Kind.ROUTE, new Item.Properties()));
+	public static final DeferredHolder<Item, Item> TRADE_ORDER = ITEMS.register("trade_order", () -> new OrderItem(OrderItem.Kind.TRADE, new Item.Properties()));
 	public static final DeferredHolder<Item, Item> WORK_ORDER = ITEMS.register("work_order", () -> new OrderItem(OrderItem.Kind.WORK, new Item.Properties()));
 	public static final DeferredHolder<Block, Block> TOWN_HALL = BLOCKS.register("town_hall", () -> new TownHallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
 	@SuppressWarnings("DataFlowIssue") // no data fixer for this type
@@ -98,6 +100,7 @@ public class AncientWarfareNpc {
 
 	public static final DeferredHolder<MenuType<?>, MenuType<TradeMenu>> TRADE_MENU = MENUS.register("trade", () -> IMenuTypeExtension.create(TradeMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<NpcMenu>> NPC_MENU = MENUS.register("npc", () -> IMenuTypeExtension.create(NpcMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<OrderMenu>> ORDER_MENU = MENUS.register("order", () -> IMenuTypeExtension.create(OrderMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<TownHallMenu>> TOWN_HALL_MENU = MENUS.register("town_hall", () -> IMenuTypeExtension.create(TownHallMenu::new));
 
 	static {

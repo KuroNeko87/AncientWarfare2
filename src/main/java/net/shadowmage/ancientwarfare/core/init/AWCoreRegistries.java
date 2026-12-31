@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.init;
 
+import net.shadowmage.ancientwarfare.core.menu.BackpackMenu;
+import net.shadowmage.ancientwarfare.core.item.BackpackItem;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.minecraft.resources.ResourceLocation;
@@ -65,6 +67,8 @@ public final class AWCoreRegistries {
 	public static final java.util.List<DeferredHolder<Item, Item>> PARTS = java.util.stream.Stream.of("gear", "bearings", "shaft").flatMap(p -> java.util.stream.Stream.of("wooden", "iron", "steel").map(m -> m + "_" + p))
 			.map(n -> ITEMS.register(n, () -> new Item(new Item.Properties()))).toList();
 	public static final DeferredHolder<Item, Item> STEEL_INGOT = ITEMS.register("steel_ingot", () -> new Item(new Item.Properties()));
+	/** One item with damage values in 1.12.2, nine places more for each. */
+	public static final java.util.List<DeferredHolder<Item, Item>> BACKPACKS = java.util.stream.IntStream.range(0, 4).mapToObj(i -> ITEMS.register("backpack_" + i, () -> (Item) new BackpackItem(9 * (i + 1), new Item.Properties()))).toList();
 	public static final Map<String, DeferredHolder<Item, Item>> HAMMERS = new LinkedHashMap<>();
 	public static final Map<String, DeferredHolder<Item, Item>> QUILLS = new LinkedHashMap<>();
 
@@ -88,6 +92,8 @@ public final class AWCoreRegistries {
 			() -> IMenuTypeExtension.create((id, inventory, buf) -> new EngineeringStationMenu(id, inventory, buf)));
 	public static final DeferredHolder<MenuType<?>, MenuType<ResearchStationMenu>> RESEARCH_STATION_MENU = MENUS.register("research_station",
 			() -> IMenuTypeExtension.create((id, inventory, buf) -> new ResearchStationMenu(id, inventory, buf)));
+
+	public static final DeferredHolder<MenuType<?>, MenuType<BackpackMenu>> BACKPACK_MENU = MENUS.register("backpack", () -> IMenuTypeExtension.create((id, inventory, buf) -> new BackpackMenu(id, inventory, buf)));
 
 	public static final DeferredHolder<RecipeType<?>, RecipeType<ResearchRecipe>> RESEARCH_CRAFTING = RECIPE_TYPES.register("research_crafting",
 			() -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MOD_ID, "research_crafting")));
@@ -119,6 +125,7 @@ public final class AWCoreRegistries {
 		SERIALIZERS.register(bus);
 		LOOT_ENTRIES.register(bus);
 		TABS.register(bus);
+		bus.addListener((RegisterCapabilitiesEvent event) -> BACKPACKS.forEach(b -> event.registerItem(Capabilities.ItemHandler.ITEM, (stack, nothing) -> BackpackItem.handler(stack), b.get())));
 		bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RESEARCH_STATION_BE.get(), (be, side) -> be.resources));
 	}
 }

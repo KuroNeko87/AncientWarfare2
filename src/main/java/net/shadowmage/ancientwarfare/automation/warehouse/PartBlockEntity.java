@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.warehouse;
 
+import net.shadowmage.ancientwarfare.core.api.Owned;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** A block that belongs to a warehouse while it stands in its area. It has an owner and a list of filters. */
-public abstract class PartBlockEntity extends BlockEntity {
+public abstract class PartBlockEntity extends BlockEntity implements Owned {
 	private final List<Filter> filters = new ArrayList<>();
 	@Nullable
 	private Owner owner;
@@ -66,6 +67,7 @@ public abstract class PartBlockEntity extends BlockEntity {
 	}
 
 	@Nullable
+	@Override
 	public Owner owner() {
 		return owner;
 	}

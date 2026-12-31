@@ -28,6 +28,7 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue XP_PER_KILL;
 	public static final ModConfigSpec.IntValue XP_PER_TRADE;
 	public static final ModConfigSpec.IntValue XP_PER_WORK;
+	public static final ModConfigSpec.IntValue XP_PER_MOVE;
 	public static final ModConfigSpec.IntValue WORK_TICKS;
 	public static final ModConfigSpec.DoubleValue LEVEL_DAMAGE;
 	public static final ModConfigSpec.BooleanValue ATTACK_STRANGERS;
@@ -72,6 +73,7 @@ public final class AWNpcConfig {
 		XP_PER_KILL = b.defineInRange("xp_per_kill", 5, 0, 10000);
 		XP_PER_TRADE = b.comment("For a trader, each time somebody buys.").defineInRange("xp_per_trade", 1, 0, 10000);
 		XP_PER_WORK = b.comment("For a worker, each time energy is handed over to a work site.").defineInRange("xp_per_work", 1, 0, 10000);
+		XP_PER_MOVE = b.comment("For a courier, for each stack moved.").defineInRange("xp_per_item_moved", 1, 0, 10000);
 		LEVEL_DAMAGE = b.comment("Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10.").defineInRange("damage_per_level", 0.05D, 0.0D, 10.0D);
 		b.pop();
 		b.comment("Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml.").push("hired");

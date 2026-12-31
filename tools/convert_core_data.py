@@ -23,7 +23,7 @@ ORE = {
     "dyeBlue": [tag("forge:dyes/blue"), item("minecraft:lapis_lazuli")],
     "netherrack": tag("forge:netherrack"), "sand": tag("forge:sand"), "gunpowder": tag("forge:gunpowder"),
     "gemDiamond": tag("forge:gems/diamond"), "gemEmerald": tag("forge:gems/emerald"), "stone": tag("forge:stone"),
-    "cobblestone": tag("forge:cobblestone"), "gearIron": tag("forge:gears/iron"), "gearSteel": tag("forge:gears/steel"),
+    "cobblestone": tag("forge:cobblestone"), "chest": tag("forge:chests/wooden"), "gearIron": tag("forge:gears/iron"), "gearSteel": tag("forge:gears/steel"),
     "bearingIron": tag("forge:bearings/iron"), "bearingSteel": tag("forge:bearings/steel"), "shaftSteel": tag("forge:shafts/steel"),
 }
 ORE_UPPER = {k.upper(): v for k, v in ORE.items()}
@@ -55,12 +55,13 @@ for f in sorted((old / "registry/research").glob("*.json")):
         "resources": [{"ingredient": ingredient(r), "count": r.get("count", 1)} for r in o["resources"]]})
     goals += 1
 
-PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot"}
+PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot"} | {f"backpack_{i}" for i in range(4)}
 deferred, recipes = [], 0
 def convert(f, gated):
     global recipes
     o = json.loads(f.read_text("utf-8"))
     out = o["result"]["item"].split(":")[1]
+    if out == "backpack": out = f"backpack_{o['result']['data']}"; o["result"]["item"] = f"ancientwarfare:{out}"  # four items now
     if gated and out not in PORTED or out == "manual":
         deferred.append(f"{f.parent.name}/{f.stem}"); return
     shaped = "pattern" in o
@@ -77,6 +78,7 @@ for f in sorted((old / "recipes/core").glob("*.json")): convert(f, False)
 LANG = {"tile.engineering_station.0.name": "block.ancientwarfare.engineering_station", "tile.research_station.0.name": "block.ancientwarfare.research_station",
         "itemGroup.tabs.awcore": "itemGroup.ancientwarfare.core", "item.research_book.name": "item.ancientwarfare.research_book"}
 LANG.update({f"item.{n}.name": f"item.ancientwarfare.{n}" for n in PORTED})
+LANG.update({f"item.backpack.{i}.name": f"item.ancientwarfare.backpack_{i}" for i in range(4)})
 FIX = {"Gold Quil": "Gold Quill"}
 for f in sorted((old / "lang").glob("*.lang")):
     out = {}
@@ -93,8 +95,9 @@ def copy(a, b):
     b.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(a, b)
 for n in ("research_station", "engineering_station"): copy(old / f"textures/blocks/core/{n}.png", assets / f"textures/block/core/{n}.png")
 for n in sorted(PORTED | {"research_book"}):
-    copy(old / f"textures/items/core/{n}.png", assets / f"textures/item/core/{n}.png")
-    write(assets / f"models/item/{n}.json", {"parent": "item/handheld" if n.endswith(("hammer", "quill")) else "item/generated", "textures": {"layer0": f"ancientwarfare:item/core/{n}"}})
+    picture = "backpack" if n.startswith("backpack") else n
+    copy(old / f"textures/items/core/{picture}.png", assets / f"textures/item/core/{picture}.png")
+    write(assets / f"models/item/{n}.json", {"parent": "item/handheld" if n.endswith(("hammer", "quill")) else "item/generated", "textures": {"layer0": f"ancientwarfare:item/core/{picture}"}})
 for n in ("research_station", "research_station_has_book", "engineering_station"):
     m = json.loads((old / f"models/block/core/{n}.json").read_text("utf-8"))
     m["textures"] = {k: v.replace("blocks/", "block/") for k, v in m["textures"].items()}

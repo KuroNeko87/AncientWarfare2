@@ -23,6 +23,18 @@
     "ancientwarfarenpc:kind": 0.3
    },
    "model": "ancientwarfarenpc:item/npc_spawner_priest"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.4
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_courier"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.5
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_trader"
   }
  ]
 }

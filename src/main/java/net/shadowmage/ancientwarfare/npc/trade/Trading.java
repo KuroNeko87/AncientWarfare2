@@ -47,7 +47,7 @@ public final class Trading {
 	}
 
 	/** The price with equal items added up, so that three and three of a thing are six. */
-	private static List<ItemStack> total(List<ItemStack> price) {
+	static List<ItemStack> total(List<ItemStack> price) {
 		List<ItemStack> out = new ArrayList<>();
 		for (ItemStack stack : price) {
 			if (!stack.isEmpty()) {
@@ -75,7 +75,7 @@ public final class Trading {
 			if (offer.stock() <= 0 || !canPay(player, offer)) {
 				break;
 			}
-			total(offer.price()).forEach(s -> take(player.getInventory(), s));
+			pay(player, offer);
 			offer.sold(now);
 			offer.goods().stream().filter(s -> !s.isEmpty()).forEach(s -> give(player, s.copy()));
 			Standings.of(player.server).change(player.getUUID(), trader.faction(), Factions.get(trader.faction()).tradeChange());
@@ -89,12 +89,19 @@ public final class Trading {
 		return done;
 	}
 
-	private static void take(Inventory inventory, ItemStack wanted) {
+	/** Takes the price from the player, who has it. @return what exactly that was */
+	static List<ItemStack> pay(Player player, Offer offer) {
+		List<ItemStack> paid = new ArrayList<>();
+		total(offer.price()).forEach(s -> take(player.getInventory(), s, paid));
+		return paid;
+	}
+
+	private static void take(Inventory inventory, ItemStack wanted, List<ItemStack> paid) {
 		int left = wanted.getCount();
 		for (ItemStack stack : purse(inventory)) {
 			if (left > 0 && !stack.isEmpty() && same(stack, wanted)) {
 				int part = Math.min(left, stack.getCount());
-				stack.shrink(part);
+				paid.add(stack.split(part));
 				left -= part;
 			}
 		}
@@ -104,7 +111,7 @@ public final class Trading {
 		inventory.setChanged();
 	}
 
-	private static void give(ServerPlayer player, ItemStack goods) {
+	static void give(ServerPlayer player, ItemStack goods) {
 		Item item = goods.getItem();
 		int count = goods.getCount();
 		while (!goods.isEmpty()) { // the count in an offer may be more than one stack of the item

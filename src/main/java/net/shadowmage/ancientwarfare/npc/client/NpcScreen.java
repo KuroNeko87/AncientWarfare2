@@ -164,7 +164,7 @@ public class NpcScreen extends StationScreen<NpcMenu> {
 		int y = mouseY - topPos;
 		if (slot != null && !slot.hasItem() && menu.getCarried().isEmpty() && !(slot.container instanceof Inventory)) {
 			int i = slot.getContainerSlot();
-			graphics.renderTooltip(font, text("slot." + (i < SLOTS.length ? SLOTS[i] : i == SLOTS.length ? "orders" : "upkeep")), mouseX, mouseY);
+			graphics.renderTooltip(font, text("slot." + (i == 0 && menu.npc instanceof HiredNpc h && (h.kind() == HiredKind.COURIER || h.kind() == HiredKind.TRADER) ? "backpack" : i < SLOTS.length ? SLOTS[i] : i == SLOTS.length ? "orders." + ((HiredNpc) menu.npc).kind().key() : "upkeep")), mouseX, mouseY);
 		} else if (x >= 30 && x < 74 && y >= 92 && y < 99 && menu.needsFood()) {
 			graphics.renderTooltip(font, menu.food() == 0 ? text("hungry") : text("food", menu.food() / 60, menu.appetite() / 60), mouseX, mouseY);
 		} else if (x >= 30 && x < 74 && y >= 101 && y < 120) {

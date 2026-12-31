@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.town;
 
+import net.shadowmage.ancientwarfare.core.api.Owned;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
@@ -36,7 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Tells the people around that it exists, stores food for them, gives the alarm under redstone power and remembers the dead. */
-public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
+public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Owned {
 	/** The oldest are forgotten first. */
 	private static final int MOST_DEAD = 100;
 	private static final int LONGEST_NAME = 48;
@@ -121,6 +122,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider {
 	}
 
 	@Nullable
+	@Override
 	public Owner owner() {
 		return owner;
 	}

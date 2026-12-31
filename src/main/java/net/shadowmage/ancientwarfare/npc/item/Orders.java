@@ -167,6 +167,8 @@ public final class Orders {
 
 	public static void clear(ItemStack stack) {
 		stack.remove(NpcComponents.WORK);
+		stack.remove(NpcComponents.ROUTE);
+		stack.remove(NpcComponents.SHOP);
 		stack.remove(NpcComponents.PATROL);
 		stack.remove(NpcComponents.UPKEEP);
 	}
@@ -176,6 +178,14 @@ public final class Orders {
 		Upkeep upkeep = Upkeep.read(stack);
 		if (upkeep != null) {
 			return upkeep.in(level) ? List.of(upkeep.pos) : List.of();
+		}
+		Route route = Route.read(stack);
+		if (route != null) {
+			return route.in(level) ? route.points().stream().map(Route.Point::pos).toList() : List.of();
+		}
+		Shop shop = Shop.read(stack);
+		if (shop != null) {
+			return shop.in(level) ? shop.stops().stream().map(Shop.Stop::pos).toList() : List.of();
 		}
 		Work work = Work.read(stack);
 		if (work != null) {

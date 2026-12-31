@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.network;
 
+import net.shadowmage.ancientwarfare.automation.mail.MailboxMenu;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -24,12 +25,45 @@ public final class AWAutomationNetwork {
 	public static void register(RegisterPayloadHandlersEvent event) {
 		event.registrar("1").playToServer(SiteRequest.TYPE, SiteRequest.CODEC, SiteRequest::handle)
 				.playToServer(FilterRequest.TYPE, FilterRequest.CODEC, FilterRequest::handle).playToServer(StockClick.TYPE, StockClick.CODEC, StockClick::handle)
+				.playToServer(MailRequest.TYPE, MailRequest.CODEC, MailRequest::handle).playToClient(MailNames.TYPE, MailNames.CODEC, MailNames::handle)
 				.playToClient(Filters.TYPE, Filters.CODEC, Filters::handle).playToClient(StockChange.TYPE, StockChange.CODEC, StockChange::handle);
 	}
 
 	@Nullable
 	private static <M extends AbstractContainerMenu> M open(IPayloadContext context, Class<M> type, int id) {
 		return context.player().isAlive() && !context.player().isSpectator() && type.isInstance(context.player().containerMenu) && context.player().containerMenu.containerId == id ? type.cast(context.player().containerMenu) : null;
+	}
+
+	/** A button in the window of a mailbox. */
+	public record MailRequest(int containerId, MailboxMenu.Request what, int number, String text) implements CustomPacketPayload {
+		public static final Type<MailRequest> TYPE = new Type<>(AncientWarfareAutomation.id("mail_request"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, MailRequest> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, MailRequest::containerId, NeoForgeStreamCodecs.enumCodec(MailboxMenu.Request.class), MailRequest::what,
+				ByteBufCodecs.VAR_INT, MailRequest::number, ByteBufCodecs.stringUtf8(256), MailRequest::text, MailRequest::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			MailboxMenu menu = open(context, MailboxMenu.class, containerId);
+			if (menu != null) {
+				menu.request(what, number, text);
+			}
+		}
+	}
+
+	public record MailNames(int containerId, MailboxMenu.Names names) implements CustomPacketPayload {
+		public static final Type<MailNames> TYPE = new Type<>(AncientWarfareAutomation.id("mail_names"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, MailNames> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, MailNames::containerId, StreamCodec.composite(ByteBufCodecs.STRING_UTF8, MailboxMenu.Names::name,
+				ByteBufCodecs.STRING_UTF8, MailboxMenu.Names::target, ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), MailboxMenu.Names::all, MailboxMenu.Names::new), MailNames::names, MailNames::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			if (context.player().containerMenu instanceof MailboxMenu menu && menu.containerId == containerId) {
+				menu.show(names);
+			}
+		}
 	}
 
 	/** Changes a line in the list of filters. */

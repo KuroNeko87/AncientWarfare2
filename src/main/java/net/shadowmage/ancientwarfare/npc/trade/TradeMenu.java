@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.shadowmage.ancientwarfare.npc.entity.Npc;
+import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,7 +25,11 @@ import java.util.List;
 /** One customer at one trader. In creative mode the offers can be changed here as well. */
 public class TradeMenu extends AbstractContainerMenu {
 	@Nullable
-	private final FactionNpc trader;
+	private final Npc npc;
+	@Nullable
+	private final Trader trader;
+	/** Of a player: what is sold out comes back when somebody brings it. */
+	public final boolean ofPlayer;
 	private final Player player;
 	public final boolean editable;
 	private boolean sent;
@@ -33,16 +39,22 @@ public class TradeMenu extends AbstractContainerMenu {
 	private List<String> lists = List.of();
 
 	public TradeMenu(int id, Inventory inventory, FactionNpc trader) {
-		this(id, inventory, trader, mayEdit(inventory.player));
+		this(id, inventory, trader, trader, mayEdit(inventory.player));
+	}
+
+	TradeMenu(int id, Inventory inventory, HiredNpc npc, Stall stall) {
+		this(id, inventory, npc, stall, false);
 	}
 
 	public TradeMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
-		this(id, inventory, inventory.player.level().getEntity(buf.readVarInt()) instanceof FactionNpc npc ? npc : null, buf.readBoolean());
+		this(id, inventory, inventory.player.level().getEntity(buf.readVarInt()) instanceof Npc npc ? npc : null, null, buf.readBoolean());
 	}
 
-	private TradeMenu(int id, Inventory inventory, @Nullable FactionNpc trader, boolean editable) {
+	private TradeMenu(int id, Inventory inventory, @Nullable Npc npc, @Nullable Trader trader, boolean editable) {
 		super(AncientWarfareNpc.TRADE_MENU.get(), id);
+		this.npc = npc;
 		this.trader = trader;
+		this.ofPlayer = npc instanceof HiredNpc;
 		this.player = inventory.player;
 		this.editable = editable;
 		for (int row = 0; row < 3; row++) {
@@ -55,13 +67,18 @@ public class TradeMenu extends AbstractContainerMenu {
 		}
 	}
 
+	/** Whether that is who one trades with here. */
+	public boolean with(Npc npc) {
+		return this.npc == npc;
+	}
+
 	public static boolean mayEdit(Player player) {
 		return player.getAbilities().instabuild && player.mayBuild();
 	}
 
 	@Override
 	public boolean stillValid(Player player) {
-		return trader != null && trader.isAlive() && trader.customer() == player && player.distanceToSqr(trader) <= 64.0D;
+		return npc != null && npc.isAlive() && player.distanceToSqr(npc) <= 64.0D && (trader == null || trader.customer() == player);
 	}
 
 	@Override
@@ -86,9 +103,9 @@ public class TradeMenu extends AbstractContainerMenu {
 	@Override
 	public void broadcastChanges() {
 		super.broadcastChanges();
-		if (trader != null && player instanceof ServerPlayer customer && (trader.offers().restock(trader.level().getGameTime()) || !sent)) {
+		if (trader != null && player instanceof ServerPlayer customer && (trader.restock(npc.level().getGameTime()) || !sent)) {
 			sent = true;
-			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, trader.offers().save(customer.registryAccess()), editable && lists.isEmpty() ? lists = TradeLists.names(trader.faction()) : List.of()));
+			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, trader.offers().save(customer.registryAccess()), editable && lists.isEmpty() && npc instanceof FactionNpc f ? lists = TradeLists.names(f.faction()) : List.of()));
 		}
 	}
 
@@ -99,17 +116,20 @@ public class TradeMenu extends AbstractContainerMenu {
 	}
 
 	public void trade(ServerPlayer from, int index, boolean repeat) {
-		if (valid(from) && Trading.trade(from, trader, index, repeat) > 0) {
+		if (valid(from) && trader.trade(from, index, repeat) > 0) {
 			sent = false;
 		}
 	}
 
-	private boolean mayChange(ServerPlayer from) {
-		return valid(from) && mayEdit(from);
+	/** Null if he may not change them. */
+	@Nullable
+	private FactionNpc changed(ServerPlayer from) {
+		return valid(from) && mayEdit(from) && npc instanceof FactionNpc f ? f : null;
 	}
 
 	public void setOffers(ServerPlayer from, CompoundTag tag) {
-		if (mayChange(from)) {
+		FactionNpc trader = changed(from);
+		if (trader != null) {
 			Offers offers = Offers.read(tag, player.registryAccess());
 			offers.list().removeIf(Offer::blank);
 			trader.setOffers(offers);
@@ -119,7 +139,8 @@ public class TradeMenu extends AbstractContainerMenu {
 
 	public void loadList(ServerPlayer from, ResourceLocation id) {
 		TradeLists.TradeList list = TradeLists.all().get(id);
-		if (list != null && mayChange(from) && TradeLists.names(trader.faction()).contains(id.toString())) {
+		FactionNpc trader = changed(from);
+		if (list != null && trader != null && TradeLists.names(trader.faction()).contains(id.toString())) {
 			trader.setOffers(list.create(player.registryAccess()));
 			sent = false;
 			long closed = trader.offers().list().stream().filter(o -> !o.usable()).count();
@@ -130,7 +151,8 @@ public class TradeMenu extends AbstractContainerMenu {
 	}
 
 	public void saveList(ServerPlayer from, String name, boolean factionOnly) {
-		if (!mayChange(from) || !from.hasPermissions(2) || !name.matches("[a-z0-9_-]{1,48}")) {
+		FactionNpc trader = changed(from);
+		if (trader == null || !from.hasPermissions(2) || !name.matches("[a-z0-9_-]{1,48}")) {
 			from.sendSystemMessage(Component.translatable("message.ancientwarfarenpc.list_not_saved").withStyle(ChatFormatting.RED));
 			return;
 		}

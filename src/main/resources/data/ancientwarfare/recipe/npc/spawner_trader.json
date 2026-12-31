@@ -1,0 +1,28 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:trade",
+ "pattern": [
+  "GF ",
+  "GTB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:book"
+  },
+  "T": {
+   "item": "minecraft:white_wool"
+  },
+  "F": {
+   "item": "ancientwarfarenpc:food_bundle"
+  },
+  "G": {
+   "tag": "c:ingots/gold"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarenpc:npc_spawner",
+  "components": {
+   "ancientwarfarenpc:npc_kind": "trader"
+  }
+ }
+}

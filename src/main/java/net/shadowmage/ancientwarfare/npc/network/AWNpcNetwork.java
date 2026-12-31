@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.npc.network;
 
+import net.shadowmage.ancientwarfare.npc.item.NpcComponents;
+import net.shadowmage.ancientwarfare.npc.item.Shop;
+import net.shadowmage.ancientwarfare.npc.item.Route;
+import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
+import net.minecraft.network.codec.ByteBufCodecs;
 import java.util.UUID;
 import java.util.Optional;
 import java.util.Map;
@@ -33,7 +38,7 @@ import java.util.function.Consumer;
 
 /** Packets about NPCs. A request counts only for the menu the player has open or the item in the hand; the menu or item checks the rest. */
 public final class AWNpcNetwork {
-	private static final String VERSION = "3";
+	private static final String VERSION = "4";
 
 	private AWNpcNetwork() {}
 
@@ -51,6 +56,7 @@ public final class AWNpcNetwork {
 		registrar.playToClient(ShowGroup.TYPE, ShowGroup.CODEC, ShowGroup::handle);
 		registrar.playToServer(LeaveGroup.TYPE, LeaveGroup.CODEC, LeaveGroup::handle);
 		registrar.playToServer(ChangeOrder.TYPE, ChangeOrder.CODEC, ChangeOrder::handle);
+		registrar.playToServer(WriteOrder.TYPE, WriteOrder.CODEC, WriteOrder::handle);
 		registrar.playToClient(Views.Message.TYPE, Views.Message.CODEC, (m, context) -> Views.show(m));
 	}
 
@@ -314,6 +320,23 @@ public final class AWNpcNetwork {
 				if (player.getItemInHand(hand).getItem() instanceof CommandBatonItem) {
 					CommandBatonItem.leave(player.getItemInHand(hand), person);
 				}
+			});
+		}
+	}
+
+	/** What stands on a routing or trade order now. One of the two. */
+	public record WriteOrder(int containerId, Optional<Route> route, Optional<Shop> shop) implements CustomPacketPayload {
+		public static final Type<WriteOrder> TYPE = new Type<>(AncientWarfareNpc.id("write_order"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, WriteOrder> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, WriteOrder::containerId, ByteBufCodecs.optional(ByteBufCodecs.fromCodecWithRegistries(Route.CODEC)), WriteOrder::route,
+				ByteBufCodecs.optional(ByteBufCodecs.fromCodecWithRegistries(Shop.CODEC)), WriteOrder::shop, WriteOrder::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			inMenu(context, containerId, OrderMenu.class, (menu, player) -> {
+				route.ifPresent(r -> menu.write(NpcComponents.ROUTE.get(), Route.CODEC, r));
+				shop.ifPresent(s -> menu.write(NpcComponents.SHOP.get(), Shop.CODEC, s));
 			});
 		}
 	}

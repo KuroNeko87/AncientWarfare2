@@ -59,6 +59,10 @@
   "guistrings.research.right_click_to_view": "Use Item To View",
   "guistrings.research.unknown_research": "Unknown Research",
   "guistrings.research.use_adjacent_inventory": "Use content of adjacent inventory?",
+  "item.ancientwarfare.backpack_0": "Small Pack",
+  "item.ancientwarfare.backpack_1": "Travel Pack",
+  "item.ancientwarfare.backpack_2": "Medium Pack",
+  "item.ancientwarfare.backpack_3": "Large Pack",
   "item.ancientwarfare.diamond_hammer": "Diamond Hammer",
   "item.ancientwarfare.diamond_quill": "Diamond Quill",
   "item.ancientwarfare.gold_hammer": "Gold Hammer",
@@ -105,5 +109,6 @@
   "research.ancientwarfare.the_wheel": "The Wheel",
   "research.ancientwarfare.theory_of_gravity": "Theory Of Gravity",
   "research.ancientwarfare.trade": "Trade",
-  "research.ancientwarfare.unknown": "Unknown research (%s)"
+  "research.ancientwarfare.unknown": "Unknown research (%s)",
+  "tooltip.ancientwarfare.backpack": "%1$s of %2$s places used. Couriers and traders carry it in the hand"
 }

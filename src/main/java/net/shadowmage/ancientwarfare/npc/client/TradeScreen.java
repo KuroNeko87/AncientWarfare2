@@ -156,7 +156,9 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 				} else {
 					graphics.drawString(font, text("sold_out"), x, y + 3, BAD, false);
 					Component when = offer.restockTicks() < 0 || offer.most() == 0 ? text("never") : text("back_in", time(offer.restockAt() - minecraft.level.getGameTime()));
-					graphics.drawString(font, when, x, y + 13, TEXT, false);
+					if (!menu.ofPlayer) {
+						graphics.drawString(font, when, x, y + 13, TEXT, false);
+					}
 				}
 				if (offer.stock() > 0) {
 					boolean can = canTrade(offer);

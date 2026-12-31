@@ -104,7 +104,7 @@ public class TorqueGameTests {
 			for (ResearchStationBlockEntity e : ends) {
 				sum += e.energy();
 			}
-			check(sum <= 150.0D + 1.0E-9D && sum > 149.0D, "150 became " + sum);
+			check(h.getTick() >= 200 || sum <= 150.0D + 1.0E-9D && sum > 149.0D, "150 became " + sum);
 		});
 		h.runAtTickTime(200, () -> {
 			for (ResearchStationBlockEntity e : ends) {

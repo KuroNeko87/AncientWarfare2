@@ -1,5 +1,11 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.item.Shop;
+import net.shadowmage.ancientwarfare.npc.trade.Stall;
+import net.shadowmage.ancientwarfare.core.api.Owned;
+import net.minecraft.core.Direction;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.minecraft.world.item.TieredItem;
 import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import java.util.Optional;
@@ -96,11 +102,14 @@ public class HiredNpc extends Npc {
 	@Nullable
 	private UUID following;
 	int patrolIndex;
+	/** Also the stop of a courier or trader. */
 	int workIndex;
-	/** For how long it has been at the present place of its work order. */
+	/** For how long it has been at the present place of its work order; for a courier how long he still has to do there. */
 	int workTime;
 	/** Got wet, and stays inside until the rain is over. */
 	private boolean rainedOn;
+	/** Of a trader. */
+	private final Stall stall = new Stall(this);
 
 	public HiredNpc(EntityType<? extends HiredNpc> type, Level level, HiredKind kind) {
 		super(type, level);
@@ -130,6 +139,9 @@ public class HiredNpc extends Npc {
 			goalSelector.addGoal(3, new HiredGoals.Flee(this));
 			goalSelector.addGoal(4, new HiredGoals.Shelter(this));
 		}
+		if (kind == HiredKind.TRADER) {
+			goalSelector.addGoal(5, new HiredGoals.Peddle(this));
+		}
 		goalSelector.addGoal(5, new HiredGoals.FetchFood(this));
 		goalSelector.addGoal(6, new HiredGoals.Hungry(this));
 		if (fights) {
@@ -143,6 +155,9 @@ public class HiredNpc extends Npc {
 		}
 		if (kind == HiredKind.PRIEST) {
 			goalSelector.addGoal(12, new HiredGoals.Revive(this));
+		}
+		if (kind == HiredKind.COURIER) {
+			goalSelector.addGoal(12, new HiredGoals.Carry(this));
 		}
 		if (kind == HiredKind.WORKER) {
 			goalSelector.addGoal(12, new HiredGoals.Work(this));
@@ -352,6 +367,7 @@ public class HiredNpc extends Npc {
 			patrolIndex = 0;
 			workIndex = 0;
 			workTime = 0;
+			stall.close();
 		}
 	}
 
@@ -473,6 +489,31 @@ public class HiredNpc extends Npc {
 				&& Access.relation(server.getServer(), owner, site.owner()).mayCommand() ? site : null;
 	}
 
+	/** On his way with goods, a trader eats only where his order says so. */
+	boolean peddles() {
+		Shop shop = kind == HiredKind.TRADER ? Shop.read(papers[ORDERS]) : null;
+		return shop != null && shop.in(level());
+	}
+
+	public Stall stall() {
+		return stall;
+	}
+
+	/** The container behind that side, if the land and its owner let this one reach into it. Loads nothing. */
+	@Nullable
+	public IItemHandler container(BlockPos pos, @Nullable Direction side) {
+		return level() instanceof ServerLevel server && owner != null && server.isLoaded(pos) && mayReach(server, pos) ? server.getCapability(Capabilities.ItemHandler.BLOCK, pos, side) : null;
+	}
+
+	private boolean mayReach(ServerLevel server, BlockPos pos) {
+		return Access.allows(server, pos, owner, Access.Action.USE) && !(server.getBlockEntity(pos) instanceof Owned theirs && theirs.owner() != null && !(owner != null && Access.relation(server.getServer(), owner, theirs.owner()).mayCommand()));
+	}
+
+	/** For what a container took and then did not. */
+	void spill(ItemStack stack) {
+		spawnAtLocation(stack);
+	}
+
 	// ---- food
 
 	public int food() {
@@ -510,7 +551,7 @@ public class HiredNpc extends Npc {
 
 	/** Eats out of the container there until full. */
 	void eatFrom(BlockPos pos) {
-		if (level() instanceof ServerLevel server && Access.allows(server, pos, owner, Access.Action.USE)) {
+		if (level() instanceof ServerLevel server && mayReach(server, pos)) {
 			Orders.Upkeep order = Orders.Upkeep.read(papers[UPKEEP]);
 			var from = Food.larder(server, pos, order == null ? null : order.side());
 			if (from != null) {
@@ -577,7 +618,9 @@ public class HiredNpc extends Npc {
 			if (owner != null && owner.id().equals(player.getUUID()) && !owner.name().equals(player.getGameProfile().getName())) {
 				setOwner(Owner.of(player)); // the player has a new name
 			}
-			if (!mayCommand(player)) {
+			if (!mayCommand(player) && kind == HiredKind.TRADER) {
+				stall.open(visitor);
+			} else if (!mayCommand(player)) {
 				player.displayClientMessage(refusal(), true);
 			} else if (!player.isSecondaryUseActive() && food < appetite() && needsFood() && Food.value(held) > 0) {
 				setFood(food + Food.value(held));

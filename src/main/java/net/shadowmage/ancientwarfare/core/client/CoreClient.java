@@ -17,6 +17,7 @@ public final class CoreClient {
 		@SubscribeEvent
 		public static void screens(RegisterMenuScreensEvent event) {
 			event.register(AWCoreRegistries.ENGINEERING_STATION_MENU.get(), EngineeringStationScreen::new);
+			event.register(AWCoreRegistries.BACKPACK_MENU.get(), BackpackScreen::new);
 			event.register(AWCoreRegistries.RESEARCH_STATION_MENU.get(), ResearchStationScreen::new);
 		}
 	}

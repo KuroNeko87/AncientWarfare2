@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.trade;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.core.HolderLookup;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.NonNullList;
@@ -46,7 +47,11 @@ public final class Offer {
 
 	private static boolean read(ListTag list, List<ItemStack> side, HolderLookup.Provider registries) {
 		for (Tag t : list) {
-			ItemStack stack = ItemData.read((CompoundTag) t, registries);
+			CompoundTag item = (CompoundTag) t;
+			ItemStack stack = ItemData.read(item, registries);
+			if (item.contains("many") && !stack.isEmpty()) {
+				stack.setCount(Mth.clamp(item.getInt("many"), 1, MOST));
+			}
 			int slot = ((CompoundTag) t).getInt("slot");
 			if (slot < 0 || slot >= SLOTS || !side.get(slot).isEmpty()) {
 				slot = side.indexOf(ItemStack.EMPTY);
@@ -77,7 +82,11 @@ public final class Offer {
 		ListTag list = new ListTag();
 		for (int i = 0; i < side.size(); i++) {
 			if (!side.get(i).isEmpty()) {
-				CompoundTag t = ItemData.write(side.get(i), registries);
+				boolean many = side.get(i).getCount() > Item.ABSOLUTE_MAX_STACK_SIZE; // more than an item can be saved with
+				CompoundTag t = ItemData.write(many ? side.get(i).copyWithCount(1) : side.get(i), registries);
+				if (many) {
+					t.putInt("many", side.get(i).getCount());
+				}
 				t.putInt("slot", i);
 				list.add(t);
 			}

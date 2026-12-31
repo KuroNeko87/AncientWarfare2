@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.item.OrderItem;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -22,10 +23,25 @@ import java.util.Locale;
 public enum HiredKind implements StringRepresentable {
 	COMBAT(30, List.of("soldier", "archer", "medic", "engineer", "commander")),
 	WORKER(20, List.of("farmer", "lumberjack", "miner", "craftsman", "researcher")),
-	PRIEST(20, List.of());
+	PRIEST(20, List.of()),
+	/** Both carry a backpack in the hand. */
+	COURIER(20, List.of()),
+	TRADER(20, List.of());
 
 	/** Whoever holds one of these heals instead of only fighting. */
 	public static final TagKey<Item> MEDIC_TOOLS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "medic_tools"));
+
+	/** What is written on the order it takes; null if it takes none. */
+	@Nullable
+	public OrderItem.Kind order() {
+		return switch (this) {
+			case COMBAT -> OrderItem.Kind.PATROL;
+			case WORKER -> OrderItem.Kind.WORK;
+			case COURIER -> OrderItem.Kind.ROUTE;
+			case TRADER -> OrderItem.Kind.TRADE;
+			case PRIEST -> null;
+		};
+	}
 
 	public final double health;
 	public final List<String> trades;
@@ -64,7 +80,7 @@ public enum HiredKind implements StringRepresentable {
 			case COMBAT -> tool.is(MEDIC_TOOLS) ? "medic" : item instanceof HammerItem ? "engineer" : item instanceof ProjectileWeaponItem ? "archer" : item instanceof CommandBatonItem ? "commander" : "soldier";
 			case WORKER -> item instanceof HoeItem || tool.canPerformAction(ItemAbilities.HOE_TILL) ? "farmer" : item instanceof HammerItem ? "craftsman" : item instanceof QuillItem ? "researcher"
 					: tool.canPerformAction(ItemAbilities.AXE_DIG) ? "lumberjack" : tool.canPerformAction(ItemAbilities.PICKAXE_DIG) ? "miner" : "";
-			case PRIEST -> "";
+			case PRIEST, COURIER, TRADER -> "";
 		};
 	}
 }

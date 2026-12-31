@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.client;
 
+import net.shadowmage.ancientwarfare.automation.mail.Mailboxes;
 import net.shadowmage.ancientwarfare.core.client.CraftingScreen;
 import net.shadowmage.ancientwarfare.automation.warehouse.WarehouseCraftingMenu;
 import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
@@ -41,6 +42,7 @@ public final class AutomationClient {
 		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
 		event.register(AncientWarfareAutomation.LOADER_MENU.get(), ChunkLoaderScreen::new);
 		event.register(Machines.STIRLING_MENU.get(), StirlingScreen::new);
+		event.register(Mailboxes.MAILBOX_MENU.get(), MailboxScreen::new);
 		event.register(Storages.STOCK_MENU.get(), StockScreen::new);
 		event.register(Storages.FILTER_MENU.get(), FilterScreen::new);
 		event.register(Storages.CRAFTING_MENU.get(), CraftingScreen<WarehouseCraftingMenu>::new);

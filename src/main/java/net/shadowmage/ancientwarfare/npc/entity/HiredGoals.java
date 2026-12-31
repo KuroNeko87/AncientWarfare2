@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.item.Shop;
+import net.shadowmage.ancientwarfare.npc.item.Route;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.core.BlockPos;
@@ -277,7 +281,7 @@ final class HiredGoals {
 
 		@Override
 		public boolean canUse() {
-			return npc.hungry() && npc.tickCount >= nextAt && npc.larder() != null;
+			return npc.hungry() && npc.tickCount >= nextAt && npc.larder() != null && !npc.peddles();
 		}
 
 		@Override
@@ -419,6 +423,223 @@ final class HiredGoals {
 		public void stop() {
 			super.stop();
 			npc.task(NpcTask.PATROL, false);
+		}
+	}
+
+	/** Goes round its route and at each stop puts into its backpack or takes out what the order says. The more it was, the longer that takes. */
+	static final class Carry extends Walk {
+		/** Before it goes on from where there was nothing to do. */
+		private static final int GLANCE = 10;
+		private int glance;
+
+		Carry(HiredNpc npc) {
+			super(npc);
+		}
+
+		@Nullable
+		private IItemHandler backpack() {
+			return npc.getMainHandItem().getCapability(Capabilities.ItemHandler.ITEM);
+		}
+
+		@Override
+		public boolean canUse() {
+			Route route = Route.read(npc.paper(HiredNpc.ORDERS));
+			return !npc.hungry() && !npc.shouldBeHome() && !npc.alarmed() && route != null && route.in(npc.level()) && backpack() != null;
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		private void next(Route route) {
+			npc.workIndex = (npc.workIndex + 1) % route.points().size();
+			npc.workTime = 0;
+			glance = 0;
+		}
+
+		@Override
+		public void tick() {
+			npc.task(NpcTask.WORK, true);
+			Route route = Route.read(npc.paper(HiredNpc.ORDERS));
+			IItemHandler backpack = backpack();
+			if (route == null || route.points().isEmpty() || backpack == null) {
+				return;
+			}
+			npc.workIndex = Math.floorMod(npc.workIndex, route.points().size());
+			Route.Point point = route.points().get(npc.workIndex);
+			npc.getLookControl().setLookAt(Vec3.atCenterOf(point.pos()));
+			if (!walk(point.pos(), AWNpcConfig.ACTION_RANGE.get())) {
+				npc.workTime = 0;
+				glance = 0;
+				return;
+			}
+			if (npc.workTime > 0) {
+				if (npc.workTime % 10 == 0) {
+					npc.swing(InteractionHand.MAIN_HAND);
+				}
+				if (--npc.workTime == 0) {
+					next(route);
+				}
+				return;
+			}
+			if (glance > 0) {
+				if (--glance == 0) {
+					next(route);
+				}
+				return;
+			}
+			IItemHandler block = npc.container(point.pos(), point.side());
+			int stacks = block == null ? 0 : Handover.handOver(point, backpack, block, npc::spill);
+			if (stacks > 0) {
+				npc.addExperience(stacks * AWNpcConfig.XP_PER_MOVE.get());
+				npc.workTime = Math.max(1, (AWNpcConfig.WORK_TICKS.get() - 30 - npc.levels().level()) * stacks);
+			} else {
+				glance = GLANCE;
+			}
+		}
+
+		@Override
+		public void stop() {
+			super.stop();
+			npc.task(NpcTask.WORK, false);
+		}
+	}
+
+	/**
+	 * Walks from stop to stop and waits for customers. From stops that say so it goes to eat, leaves what it earned in its store and gets new goods.
+	 * At night and in the rain it stays at the nearer of the two stops it is between.
+	 */
+	static final class Peddle extends Walk {
+		private static final double NEAR = 3.0D;
+		private static final int TRY_AGAIN = 100;
+
+		private enum Errand { NONE, EAT, BRING, FETCH }
+
+		private Errand errand = Errand.NONE;
+		private int tryAt;
+		private int shelter = -1;
+
+		Peddle(HiredNpc npc) {
+			super(npc);
+		}
+
+		@Override
+		public boolean canUse() {
+			return npc.peddles();
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		private void next(Shop shop) {
+			npc.workIndex = (npc.workIndex + 1) % shop.stops().size();
+			npc.workTime = 0;
+			errand = Errand.NONE;
+		}
+
+		private void show(NpcTask now) {
+			for (NpcTask t : new NpcTask[] {NpcTask.HOME, NpcTask.UPKEEP, NpcTask.WORK}) {
+				npc.task(t, t == now);
+			}
+		}
+
+		@Override
+		public void tick() {
+			Shop shop = Shop.read(npc.paper(HiredNpc.ORDERS));
+			if (shop == null || shop.stops().isEmpty()) {
+				return;
+			}
+			int size = shop.stops().size();
+			npc.workIndex = Math.floorMod(npc.workIndex, size);
+			Player customer = npc.stall().customer();
+			if (customer != null) {
+				npc.getNavigation().stop();
+				npc.task(NpcTask.MOVE, false);
+				npc.getLookControl().setLookAt(customer, 30.0F, 30.0F);
+				return;
+			}
+			if (npc.shouldBeHome()) {
+				show(NpcTask.HOME);
+				errand = Errand.NONE;
+				npc.workTime = 0;
+				if (shelter < 0 || shelter >= size) {
+					int last = Math.floorMod(npc.workIndex - 1, size);
+					shelter = shop.stops().get(last).pos().distSqr(npc.blockPosition()) < shop.stops().get(npc.workIndex).pos().distSqr(npc.blockPosition()) ? last : npc.workIndex;
+				}
+				walk(shop.stops().get(shelter).pos().above(), NEAR);
+				return;
+			}
+			shelter = -1;
+			switch (errand) {
+				case NONE -> {
+					show(NpcTask.WORK);
+					Shop.Stop stop = shop.stops().get(npc.workIndex);
+					if (walk(stop.pos().above(), NEAR) && ++npc.workTime > stop.ticks()) {
+						npc.workTime = 0;
+						if (stop.eat()) {
+							errand = Errand.EAT;
+							tryAt = 0;
+						} else {
+							next(shop);
+						}
+					}
+				}
+				case EAT -> {
+					show(NpcTask.UPKEEP);
+					BlockPos larder = npc.larder();
+					if (larder == null || !npc.needsFood()) {
+						errand = Errand.BRING;
+					} else if (walk(larder, AWNpcConfig.ACTION_RANGE.get()) && npc.tickCount >= tryAt) {
+						npc.eatFrom(larder);
+						tryAt = npc.tickCount + TRY_AGAIN;
+						if (!npc.hungry()) {
+							errand = Errand.BRING;
+						}
+					}
+				}
+				case BRING -> {
+					show(NpcTask.WORK);
+					if (store(shop.bring(), true)) {
+						errand = Errand.FETCH;
+					}
+				}
+				case FETCH -> {
+					show(NpcTask.WORK);
+					if (store(shop.fetch(), false)) {
+						next(shop);
+					}
+				}
+			}
+		}
+
+		/** @return true when that is done, or there is nothing to do */
+		private boolean store(Shop.Store store, boolean bring) {
+			if (store.pos() == null || store.moves().isEmpty()) {
+				return true;
+			}
+			if (!walk(store.pos(), AWNpcConfig.ACTION_RANGE.get())) {
+				return false;
+			}
+			IItemHandler backpack = npc.getMainHandItem().getCapability(Capabilities.ItemHandler.ITEM);
+			IItemHandler block = npc.container(store.pos(), store.side());
+			if (backpack != null && block != null) {
+				if (bring) {
+					Handover.bring(store, backpack, block, npc::spill);
+				} else {
+					Handover.fetch(store, backpack, block, npc::spill);
+				}
+				npc.swing(InteractionHand.MAIN_HAND);
+			}
+			return true;
+		}
+
+		@Override
+		public void stop() {
+			super.stop();
+			show(null);
 		}
 	}
 

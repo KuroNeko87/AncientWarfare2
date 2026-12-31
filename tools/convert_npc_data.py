@@ -75,7 +75,7 @@ def convert(name):
         e.pop("name", None); e["faces"] = {k: v for k, v in e["faces"].items() if v["texture"] != "#missing"}  # never painted
     for o in j.get("overrides", []): o["model"] = ref(o["model"])
     write(out / f"models/item/{name}.json", j)
-SKIP = re.compile(r"(routing|trade|work)_order|food_bundle|coin")  # orders of milestones to come
+SKIP = re.compile(r"work_order|food_bundle|coin")  # orders of milestones to come
 for f in sorted((src / "models/item/npc").glob("*.json")):
     if not SKIP.search(f.stem): convert(f.stem)
 for f in sorted((src / "textures/items/npc").glob("*.png")):
@@ -95,7 +95,7 @@ for f in (out / "models/item").glob("*.json"):  # nothing may point at a missing
         if t.startswith(NS) and not (out / f"textures/{t.split(':')[1]}.png").exists(): raise SystemExit(f"{f.name}: no texture {t}")
 
 # ---- hired people: contracts, orders, town hall, icons
-SPAWNER = {"combat": "soldier", "worker": "miner", "priest": "priest"}
+SPAWNER = {"combat": "soldier", "worker": "miner", "priest": "priest", "courier": "courier", "trader": "trader"}
 paper = [f"{NS}:item/{n}" for n in ("spawner_base", "spawner_overlay_bottom", "spawner_overlay_top")]
 for n in ["spawner_base", "spawner_overlay_bottom", "spawner_overlay_top"] + [f"spawner_{v}" for v in SPAWNER.values()]:
     shutil.copyfile(src / f"textures/items/npc/{n}.png", out / f"textures/item/{n}.png")
@@ -117,14 +117,15 @@ write(res / f"data/{NS}/tags/items/medic_tools.json", {"values": ["minecraft:app
 p = res / "data/minecraft/tags/blocks/mineable/pickaxe.json"; now = json.loads(p.read_text("utf-8"))["values"]
 write(p, {"values": sorted(set(now) | {f"{NS}:town_hall"})})
 ORE = {"INGOTGOLD": "forge:ingots/gold", "INGOTIRON": "forge:ingots/iron", "GEMDIAMOND": "forge:gems/diamond", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "LOGWOOD": "minecraft:logs", "CHEST": "forge:chests/wooden",
-       "PAPER": None, "DYERED": "forge:dyes/red", "DYEBLACK": "forge:dyes/black", "STONE": "forge:stone", "COBBLESTONE": "forge:cobblestone", "FOODBUNDLE": None}
+       "PAPER": None, "DYERED": "forge:dyes/red", "DYEBLACK": "forge:dyes/black", "DYEGREEN": "forge:dyes/green", "STONE": "forge:stone", "COBBLESTONE": "forge:cobblestone", "FOODBUNDLE": None}
 PLAIN = {"PAPER": "minecraft:paper", "FOODBUNDLE": f"{NS}:food_bundle"}
 def part(o):
     n = o["item"]
     if n.startswith("#"): return {"item": PLAIN[n[1:]]} if n[1:] in PLAIN else {"tag": ORE[n[1:]]}
+    if n == "minecraft:wool" and o["data"] == 0: return {"item": "minecraft:white_wool"}
     if n in ("minecraft:stone", "minecraft:wooden_pickaxe", "minecraft:wooden_sword", "minecraft:book", "minecraft:stonebrick"): return {"item": n.replace("stonebrick", "stone_bricks")}
     raise SystemExit(f"unmapped item {n}")
-for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "wooden stone iron gold diamond".split()] + ["combat_order", "upkeep_order", "town_hall"]:
+for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "wooden stone iron gold diamond".split()] + ["combat_order", "upkeep_order", "trade_order", "town_hall"]:
     r = json.loads((src / f"research_recipes/npc/{name}.json").read_text("utf-8"))
     result = {"item": r["result"]["item"], **({"nbt": {"npcType": name[8:]}} if name.startswith("spawner_") else {})}
     write(res / f"data/ancientwarfare/recipes/npc/{name}.json", {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}", "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})

@@ -22,6 +22,8 @@ public final class AWAutomationConfig {
 	public static final ModConfigSpec.BooleanValue LEGACY_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue MOST_EFFICIENCY;
 	public static final ModConfigSpec.DoubleValue ENERGY_MULTIPLIER;
+	public static final ModConfigSpec.IntValue MAIL_BLOCK;
+	public static final ModConfigSpec.IntValue MAIL_DIMENSION;
 	public static final ModConfigSpec.DoubleValue TORQUE_RATE;
 	public static final ModConfigSpec.IntValue TORQUE_SYNC;
 	public static final ModConfigSpec.BooleanValue TORQUE_SEND;
@@ -59,6 +61,10 @@ public final class AWAutomationConfig {
 		Map.of(SiteUpgrade.TOOL_QUALITY_1, 0.05D, SiteUpgrade.TOOL_QUALITY_2, 0.15D, SiteUpgrade.TOOL_QUALITY_3, 0.25D, SiteUpgrade.ENCHANTED_TOOLS_1, 0.05D, SiteUpgrade.ENCHANTED_TOOLS_2, 0.1D).entrySet().stream()
 				.sorted(Map.Entry.comparingByKey()).forEach(e -> EFFICIENCY.put(e.getKey(), b.defineInRange(e.getKey().getSerializedName(), e.getValue(), 0.0D, WorkEnergy.LIMIT)));
 		b.pop(2);
+		b.comment("How long mail is under way, in ticks.").push("mail");
+		MAIL_BLOCK = b.comment("For each block between the two mailboxes.").defineInRange("travel_time_per_block", 10, 0, 72000);
+		MAIL_DIMENSION = b.comment("From one dimension to another, however far.").defineInRange("travel_time_per_dimension", 100, 0, 1728000);
+		b.pop();
 		b.comment("Shafts, junctions, distributors, flywheels and what drives them.").push("torque");
 		TORQUE_RATE = b.comment("Forge Energy for one unit of torque, both ways. 0: machines of this mod and Forge Energy have nothing to do with each other.").defineInRange("forge_energy_per_torque", 10.0D, 0.0D, 10000.0D);
 		TORQUE_SEND = b.comment("Tell clients how fast machines turn. Switched off, they stand still for everybody and work all the same.").define("send_updates", true);

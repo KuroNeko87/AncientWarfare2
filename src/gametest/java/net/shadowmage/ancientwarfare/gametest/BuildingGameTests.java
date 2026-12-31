@@ -182,7 +182,7 @@ public class BuildingGameTests {
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:gone"), c).status() == Status.FALLBACK, "fallback not used");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:empty"), c).status() == Status.REMOVED, "removal not reported");
 		check(Replacements.resolve(ReplacementType.BLOCK, rl("awtest:unknown"), c).status() == Status.UNRESOLVED, "unknown block not reported");
-		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfareautomation:mailbox"), c).status() == Status.PENDING, "unported AW block not reported as such");
+		check(Replacements.resolve(ReplacementType.BLOCK, rl("ancientwarfarevehicle:vehicle"), c).status() == Status.PENDING, "unported AW block not reported as such");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), c).id().equals(rl("minecraft:bat")), "plain rule");
 		ReplacementContext coven = new ReplacementContext(0, BlockPos.ZERO, null, "", "coven", 0, null, null, "");
 		check(Replacements.resolve(ReplacementType.ENTITY, rl("awtest:beast"), coven).id().equals(rl("minecraft:axolotl")), "faction rule with higher priority");

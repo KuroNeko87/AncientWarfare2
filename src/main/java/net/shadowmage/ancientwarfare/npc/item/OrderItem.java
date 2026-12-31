@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -28,7 +30,7 @@ import java.util.List;
 /** Written orders: a click on a block writes it down, a click into the air opens the paper, with sneaking it is wiped clean. */
 public class OrderItem extends Item {
 	/** Which things can be written on it. */
-	public enum Kind { PATROL, UPKEEP, WORK }
+	public enum Kind { PATROL, UPKEEP, WORK, ROUTE, TRADE }
 
 	/** Changes from the screen, one at a time; the server knows what is on the paper. */
 	public enum Change { UP, DOWN, REMOVE, SIDE, LONGER, SHORTER, TURN, SHIFT }
@@ -54,6 +56,20 @@ public class OrderItem extends Item {
 				said = Orders.addPoint(stack, level, pos) ? "point_added" : "too_many_points";
 			} else if (kind == Kind.WORK) {
 				said = !(level.getBlockEntity(pos) instanceof IWorkSite) ? "no_work_site" : Orders.addPlace(stack, level, pos) ? "place_added" : "too_many_points";
+			} else if (kind == Kind.ROUTE) {
+				Route now = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, context.getClickedFace()) == null ? null : Route.read(stack).plus(level, pos, context.getClickedFace());
+				said = now != null ? "point_added" : Route.read(stack).points().size() >= Route.MOST_POINTS ? "too_many_points" : "no_container";
+				if (now != null) {
+					stack.set(NpcComponents.ROUTE, now);
+				}
+			} else if (kind == Kind.TRADE) {
+				Shop old = Shop.read(stack);
+				boolean stop = old.mark() == Shop.Mark.STOP;
+				Shop now = !stop && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, context.getClickedFace()) == null ? null : old.plus(level, pos, context.getClickedFace());
+				said = now == null ? stop ? "too_many_points" : "no_container" : stop ? "point_added" : "store_" + old.mark().getSerializedName();
+				if (now != null) {
+					stack.set(NpcComponents.SHOP, now);
+				}
 			} else if (Food.isLarder(level, pos)) {
 				Orders.Upkeep old = Orders.Upkeep.read(stack);
 				new Orders.Upkeep(pos.immutable(), level.dimension().location(), null, old == null ? Orders.DEFAULT_UPKEEP : old.amount()).write(stack);
@@ -75,6 +91,8 @@ public class OrderItem extends Item {
 				Orders.clear(stack);
 				player.displayClientMessage(Component.translatable("message.ancientwarfarenpc.order_cleared"), true);
 			}
+		} else if (kind == Kind.ROUTE || kind == Kind.TRADE) {
+			OrderMenu.open(player, hand);
 		} else if (level.isClientSide) {
 			NpcScreens.order(hand);
 		}
@@ -82,6 +100,9 @@ public class OrderItem extends Item {
 	}
 
 	public void change(ItemStack stack, Change change, int index) {
+		if (kind == Kind.ROUTE || kind == Kind.TRADE) {
+			return; // they have a window
+		}
 		if (kind == Kind.PATROL) {
 			Orders.Patrol old = Orders.Patrol.read(stack);
 			List<BlockPos> points = new ArrayList<>(old.points());
@@ -145,7 +166,9 @@ public class OrderItem extends Item {
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		Orders.Work work = Orders.Work.read(stack);
-		int points = work != null ? work.places().size() : kind == Kind.PATROL ? Orders.Patrol.read(stack).points().size() : 0;
+		Route route = Route.read(stack);
+		Shop shop = Shop.read(stack);
+		int points = route != null ? route.points().size() : shop != null ? shop.stops().size() : work != null ? work.places().size() : kind == Kind.PATROL ? Orders.Patrol.read(stack).points().size() : 0;
 		Orders.Upkeep upkeep = kind == Kind.UPKEEP ? Orders.Upkeep.read(stack) : null;
 		if (points > 0) {
 			tooltip.add(Component.translatable("tooltip.ancientwarfarenpc.order.points", points).withStyle(ChatFormatting.GRAY));

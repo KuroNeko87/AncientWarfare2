@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import net.shadowmage.ancientwarfare.npc.item.Route;
+import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +40,7 @@ public final class NpcClient {
 	public static void screens(RegisterMenuScreensEvent event) {
 		event.register(AncientWarfareNpc.TRADE_MENU.get(), TradeScreen::new);
 		event.register(AncientWarfareNpc.NPC_MENU.get(), NpcScreen::new);
+		event.<OrderMenu, PaperScreen>register(AncientWarfareNpc.ORDER_MENU.get(), (menu, inventory, title) -> Route.read(menu.paper()) != null ? new RouteScreen(menu, inventory, title) : new ShopScreen(menu, inventory, title));
 		event.register(AncientWarfareNpc.TOWN_HALL_MENU.get(), TownHallScreen::new);
 	}
 
