@@ -248,12 +248,10 @@ public final class BuildPlan {
 			ListTag pos = new ListTag();
 			List.of(at.x, at.y, at.z).forEach(d -> pos.add(net.minecraft.nbt.DoubleTag.valueOf(d)));
 			nbt.put("Pos", pos);
-			if (nbt.contains("TileX")) { // frames and pictures say it twice, and the game complains if the two differ
-				BlockPos tile = BlockPos.containing(at);
-				nbt.putInt("TileX", tile.getX());
-				nbt.putInt("TileY", tile.getY());
-				nbt.putInt("TileZ", tile.getZ());
-			}
+			BlockPos tile = BlockPos.containing(at); // frames and pictures want it twice, and the game complains if it is missing or the two differ
+			nbt.putInt("TileX", tile.getX());
+			nbt.putInt("TileY", tile.getY());
+			nbt.putInt("TileZ", tile.getZ());
 			EntityType.create(nbt, level).ifPresent(entity -> {
 				float turn = entity.rotate(settings.getRotation()) + entity.mirror(settings.getMirror()) - entity.getYRot();
 				entity.moveTo(at.x, at.y, at.z, turn, entity.getXRot());

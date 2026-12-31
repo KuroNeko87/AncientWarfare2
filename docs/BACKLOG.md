@@ -54,7 +54,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-055 | M5 | done | Spell Engine as second spell provider |
 | W-060 | M6a | done | World generation from the recorded settings, spacing applied once, correct height |
 | W-061 | M6a | open | Territories and towns (the town hall block is in M3a) |
-| W-062 | M6a | open | Foundation: leveling, borders, biome block swaps |
+| W-062 | M6a | done | Foundation: leveling, borders, biome block swaps |
 | W-063 | M6a | done | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
 | W-071 | M6b | open | The remaining 261 of 281 gated recipes, as far as their items exist by then |

@@ -1,0 +1,26 @@
+{
+  "comment": "As in 1.12.2. For buildings with swap_biome_blocks",
+  "biomes": [
+    "#minecraft:is_savanna"
+  ],
+  "blocks": {
+    "minecraft:oak_log": "minecraft:acacia_log",
+    "minecraft:oak_wood": "minecraft:acacia_wood",
+    "minecraft:spruce_log": "minecraft:acacia_log",
+    "minecraft:spruce_wood": "minecraft:acacia_wood",
+    "minecraft:birch_log": "minecraft:acacia_log",
+    "minecraft:birch_wood": "minecraft:acacia_wood",
+    "minecraft:jungle_log": "minecraft:acacia_log",
+    "minecraft:jungle_wood": "minecraft:acacia_wood",
+    "minecraft:dark_oak_log": "minecraft:acacia_log",
+    "minecraft:dark_oak_wood": "minecraft:acacia_wood",
+    "minecraft:oak_planks": "minecraft:acacia_planks",
+    "minecraft:spruce_planks": "minecraft:acacia_planks",
+    "minecraft:birch_planks": "minecraft:acacia_planks",
+    "minecraft:jungle_planks": "minecraft:acacia_planks",
+    "minecraft:dark_oak_planks": "minecraft:acacia_planks",
+    "minecraft:oak_stairs": "minecraft:acacia_stairs",
+    "minecraft:oak_fence": "minecraft:acacia_fence",
+    "minecraft:cobblestone": "minecraft:acacia_log"
+  }
+}

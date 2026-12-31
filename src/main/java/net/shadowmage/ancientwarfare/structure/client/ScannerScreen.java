@@ -70,6 +70,11 @@ class ScannerScreen extends ToolScreen {
 		int bottom = Math.min(height - 24, 236);
 		validate = addRenderableWidget(Button.builder(text("scanner.validate"), b -> send(ScannerAction.VALIDATE)).bounds(right, bottom, w / 2 - 2, 20).build());
 		export = addRenderableWidget(Button.builder(text("scanner.export"), b -> send(ScannerAction.EXPORT)).bounds(right + w / 2 + 2, bottom, w / 2 - 2, 20).build());
+		Button world = addRenderableWidget(Button.builder(text("scanner.worldgen"), b -> {
+			settings = collect();
+			minecraft.setScreen(new WorldgenScreen(this, settings.getCompound("worldgen"), form -> settings.put("worldgen", form)));
+		}).bounds(right, bottom - 22, w, 20).build());
+		world.setTooltip(Tooltip.create(text("scanner.worldgen.tip")));
 		setInitialFocus(fields.get("id"));
 	}
 
@@ -77,6 +82,7 @@ class ScannerScreen extends ToolScreen {
 		CompoundTag tag = new CompoundTag();
 		fields.forEach((k, f) -> tag.putString(k, f.getValue().trim()));
 		flags.forEach((k, f) -> tag.putBoolean(k, f.selected()));
+		tag.put("worldgen", settings.getCompound("worldgen"));
 		return tag;
 	}
 
@@ -116,6 +122,6 @@ class ScannerScreen extends ToolScreen {
 			BoundingBox box = BoundingBox.fromCorners(from, to);
 			graphics.drawString(font, text("scanner.size", box.getXSpan(), box.getYSpan(), box.getZSpan()), right, 24, 0xC0C0C0);
 		}
-		messages(graphics, StructureClient.messages(), right, 36, column(), Math.min(height - 24, 236) - 4);
+		messages(graphics, StructureClient.messages(), right, 36, column(), Math.min(height - 24, 236) - 26);
 	}
 }

@@ -6,6 +6,8 @@ When new land is made, Ancient Warfare puts buildings into it: farms and castles
 
 **Where.** A building looks for ground that suits it. Around it the land is sloped, trees in the way go. It keeps clear of other buildings, villages and rivers, and of 400 blocks around the beginning of the world. A moment may pass between new land and its building.
 
+**What belongs to it.** Many buildings let no monsters appear inside until they are taken. Some are built from the wood or stone of their biome, and some bring a biome of their own.
+
 ## For server owners
 
 Settings are under `worldgen` in `ancientwarfare-structure-server.toml`, see [Configuration](Configuration.md). A world made without structures gets none.
@@ -21,4 +23,4 @@ Old worlds get buildings too, but only in chunks nobody has been to. Who wants n
 
 ## For authors of datapacks
 
-[`worldgen` in the file of a building](../datapack-reference.md#worldgen-in-a-building) and [`aw_territories`](../datapack-reference.md#datanamespaceaw_territoriesnamejson). The block tags `ancientwarfarestructure:worldgen_soil` (what a building may stand on) and `worldgen_cover` (what does not count as ground, such as trees) can be added to. Biomes of 1.12.2 are the biome tags `ancientwarfare:legacy/<mod>/<biome>`.
+[`worldgen` in the file of a building](../datapack-reference.md#worldgen-in-a-building) and [`aw_territories`](../datapack-reference.md#datanamespaceaw_territoriesnamejson), [`aw_biome_blocks`](../datapack-reference.md#datanamespaceaw_biome_blocksnamejson). The structure scanner writes the first for you: **In the world...** The block tags `ancientwarfarestructure:worldgen_soil` (what a building may stand on) and `worldgen_cover` (what does not count as ground, such as trees) can be added to. Biomes of 1.12.2 are the biome tags `ancientwarfare:legacy/<mod>/<biome>`.

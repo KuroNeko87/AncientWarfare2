@@ -186,7 +186,7 @@ public final class Protection {
 			return;
 		}
 		ServerLevel level = player.serverLevel();
-		List<Zone> zones = StructureRecords.of(level).entries().stream().filter(e -> e.box.inflatedBy(NEAR).isInside(player.blockPosition()))
+		List<Zone> zones = StructureRecords.of(level).around(player.blockPosition(), NEAR).stream()
 				.map(e -> new Zone(e.box, e.keepsOut(level, player), Set.copyOf(e.containers(level)))).toList();
 		if (!zones.equals(SENT.getOrDefault(player, List.of()))) {
 			SENT.put(player, zones);

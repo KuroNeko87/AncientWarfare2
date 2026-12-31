@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.conquest;
 
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +41,7 @@ public final class Conquest {
 		List<AdvancedSpawnerBlockEntity> spawners = new ArrayList<>();
 		for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
 			for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
-				if (!level.hasChunk(x, z)) {
+				if (!level.hasChunk(x, z) || !level.areEntitiesLoaded(ChunkPos.asLong(x, z))) { // creatures come a little after their chunk
 					return new Defence(false, Integer.MAX_VALUE, creatures, spawners);
 				}
 			}

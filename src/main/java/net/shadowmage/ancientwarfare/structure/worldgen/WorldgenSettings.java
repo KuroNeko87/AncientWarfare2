@@ -40,6 +40,10 @@ public record WorldgenSettings(boolean enabled, Terrain terrain, String territor
 
 	/** One line of a list of biomes: an id or a #tag. */
 	public record Matcher(ResourceLocation id, boolean tag) {
+		public static Matcher parse(String line) {
+			return line.startsWith("#") ? new Matcher(ResourceLocation.parse(line.substring(1)), true) : new Matcher(ResourceLocation.parse(line), false);
+		}
+
 		public boolean fits(Holder<Biome> biome) {
 			return tag ? biome.is(TagKey.create(Registries.BIOME, id)) : biome.is(id);
 		}
@@ -83,7 +87,7 @@ public record WorldgenSettings(boolean enabled, Terrain terrain, String territor
 
 	private static List<Matcher> biomes(JsonObject json, String key, String legacy) {
 		List<Matcher> out = new ArrayList<>();
-		GsonHelper.getAsJsonArray(json, key, new JsonArray()).forEach(e -> out.add(e.getAsString().startsWith("#") ? new Matcher(ResourceLocation.parse(e.getAsString().substring(1)), true) : new Matcher(ResourceLocation.parse(e.getAsString()), false)));
+		GsonHelper.getAsJsonArray(json, key, new JsonArray()).forEach(e -> out.add(Matcher.parse(e.getAsString())));
 		GsonHelper.getAsJsonArray(json, legacy, new JsonArray()).forEach(e -> {
 			ResourceLocation old = ResourceLocation.tryParse(e.getAsString().trim().toLowerCase(Locale.ROOT));
 			if (old != null) { // one of 1.12.2's lists names "byg:minecraft:swampland"

@@ -436,7 +436,7 @@ public class BuildJobs extends SavedData {
 		if (done.building.foundation().depth() > 0) {
 			BuildingPlacer.foundation(level, done.building, done.box());
 		}
-		StructureRecords.of(level).add(level, done.building.id(), done.box(), done.building.faction());
+		StructureRecords.of(level).add(level, done.building, done.box());
 		if (job.wild != null) {
 			WorldGenerator.finished(level, done);
 		} else {

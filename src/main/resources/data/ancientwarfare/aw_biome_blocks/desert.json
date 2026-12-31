@@ -1,0 +1,30 @@
+{
+  "comment": "As in 1.12.2. For buildings with swap_biome_blocks",
+  "biomes": [
+    "#c:is_desert"
+  ],
+  "blocks": {
+    "minecraft:oak_log": "minecraft:sandstone",
+    "minecraft:oak_wood": "minecraft:sandstone",
+    "minecraft:spruce_log": "minecraft:sandstone",
+    "minecraft:spruce_wood": "minecraft:sandstone",
+    "minecraft:birch_log": "minecraft:sandstone",
+    "minecraft:birch_wood": "minecraft:sandstone",
+    "minecraft:jungle_log": "minecraft:sandstone",
+    "minecraft:jungle_wood": "minecraft:sandstone",
+    "minecraft:acacia_log": "minecraft:sandstone",
+    "minecraft:acacia_wood": "minecraft:sandstone",
+    "minecraft:dark_oak_log": "minecraft:sandstone",
+    "minecraft:dark_oak_wood": "minecraft:sandstone",
+    "minecraft:oak_planks": "minecraft:cut_sandstone",
+    "minecraft:spruce_planks": "minecraft:cut_sandstone",
+    "minecraft:birch_planks": "minecraft:cut_sandstone",
+    "minecraft:jungle_planks": "minecraft:cut_sandstone",
+    "minecraft:acacia_planks": "minecraft:cut_sandstone",
+    "minecraft:dark_oak_planks": "minecraft:cut_sandstone",
+    "minecraft:cobblestone": "minecraft:sandstone",
+    "minecraft:oak_stairs": "minecraft:sandstone_stairs",
+    "minecraft:cobblestone_stairs": "minecraft:sandstone_stairs",
+    "minecraft:gravel": "minecraft:sandstone"
+  }
+}

@@ -101,6 +101,11 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		return Collections.unmodifiableMap(loaded);
 	}
 
+	/** What somebody has added stands before the many buildings of the mod. */
+	public static List<ResourceLocation> othersFirst(java.util.Collection<ResourceLocation> ids) {
+		return ids.stream().sorted(java.util.Comparator.comparing((ResourceLocation id) -> id.getNamespace().equals("ancientwarfare")).thenComparing(id -> id)).toList();
+	}
+
 	/** Buildings first, then every plain structure in any datapack. */
 	public static List<ResourceLocation> ids(MinecraftServer server) {
 		TreeSet<ResourceLocation> plain = new TreeSet<>();
@@ -113,7 +118,7 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 			}
 		}
 		plain.removeAll(definitions.keySet());
-		List<ResourceLocation> out = new ArrayList<>(definitions.keySet());
+		List<ResourceLocation> out = new ArrayList<>(othersFirst(definitions.keySet()));
 		out.addAll(plain);
 		return out;
 	}

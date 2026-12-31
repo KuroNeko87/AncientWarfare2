@@ -132,7 +132,9 @@ farming = closed(["kind", "block"], **conditions, comment=comment,
 plain = {k: v for k, v in building["properties"].items() if k not in ("$schema", "template")}
 library = closed(["buildings"], **conditions, comment=comment, buildings=table({**building, "required": ["tiles"], "properties": plain}, {"pattern": r"^[a-z0-9_./-]+$"}))
 
-SCHEMAS = {"aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+swaps = closed(["biomes", "blocks"], **conditions, comment=comment, biomes={"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Ids or #tags"}, blocks={"type": "object", "additionalProperties": {"type": "string"}, "description": "What stands there instead, by block"})
+
+SCHEMAS = {"aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():

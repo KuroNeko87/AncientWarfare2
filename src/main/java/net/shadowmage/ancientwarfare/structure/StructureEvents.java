@@ -1,5 +1,12 @@
 package net.shadowmage.ancientwarfare.structure;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.BiomeBlocks;
+import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.core.BlockPos;
+import java.util.Set;
 import net.shadowmage.ancientwarfare.structure.command.WorldgenCommand;
 import net.shadowmage.ancientwarfare.structure.worldgen.WorldGenerator;
 import net.shadowmage.ancientwarfare.structure.worldgen.TerritoryTypes;
@@ -35,6 +42,8 @@ public final class StructureEvents {
 			"chests/jungle_temple", "jungle_temple", "chests/simple_dungeon", "simple_dungeon", "chests/stronghold_corridor", "stronghold_corridor",
 			"chests/village/village_weaponsmith", "village_blacksmith");
 
+	private static final Set<MobSpawnType> FROM_NOWHERE = Set.of(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION, MobSpawnType.PATROL, MobSpawnType.REINFORCEMENT, MobSpawnType.JOCKEY);
+
 	private StructureEvents() {}
 
 	@SubscribeEvent
@@ -42,6 +51,7 @@ public final class StructureEvents {
 		event.addListener(new Buildings(event.getConditionContext()));
 		event.addListener(new Encounters(event.getConditionContext()));
 		event.addListener(new TerritoryTypes(event.getConditionContext()));
+		event.addListener(new BiomeBlocks(event.getConditionContext()));
 		event.addListener(new LootPlans(event.getConditionContext()));
 	}
 
@@ -75,12 +85,22 @@ public final class StructureEvents {
 		}
 	}
 
+	/** Not in the building, not on its roof, until it is taken. What its own spawners make comes nevertheless. */
+	@SubscribeEvent
+	public static void monsterComes(FinalizeSpawnEvent event) {
+		if (event.getEntity() instanceof Enemy && FROM_NOWHERE.contains(event.getSpawnType()) && event.getLevel() instanceof ServerLevel level
+				&& StructureRecords.of(level).keepsMonstersOut(level, BlockPos.containing(event.getX(), event.getY(), event.getZ()))) {
+			event.setSpawnCancelled(true);
+		}
+	}
+
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event) {
 		Buildings.clear();
 		BuildingPlacer.clearUndo();
 		Encounters.clear();
 		LootPlans.clear();
+		BiomeBlocks.clear();
 		SpawnerScheduler.clear();
 		EncounterMobs.clear();
 	}

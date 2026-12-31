@@ -20,7 +20,7 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 |---|---|
 | M6a-1 (built 2026-12-31) | Territories, biomes of 1.12.2 and today, choice, `/aw worldgen` (W-060, W-061 in part) |
 | M6a-2 (built 2026-12-31) | Placing on all eight kinds of terrain, slopes, water, the queue and its restart (W-060, W-062 in part, W-063) |
-| M6a-3 | What belongs to a building that came by itself: no monsters, blocks and biome of the place, the windows for all this in the exporter (W-062); looking up buildings by chunk instead of one after the other |
+| M6a-3 (built 2026-12-31) | What belongs to a building that came by itself: no monsters, blocks and biome of the place, the windows for all this in the exporter (W-062); looking up buildings by chunk instead of one after the other |
 | M6a-4 | Towns (W-061), with a converter for the ten town files |
 | M6a-5 (built 2026-12-31, before M6a-3) | All 1,471 buildings in the mod and on, as in 1.12.2: decided by the owner. Packs, categories and buildings can be switched off and made rarer, packs added (W-118) |
 | M6a-6 | A long walk through a new world, counted |

@@ -351,7 +351,7 @@ public class BuildingGameTests {
 
 	private static BuildingExporter.Request request(GameTestHelper h, String id, boolean contents, boolean vanilla, boolean overwrite) {
 		return new BuildingExporter.Request(h.absolutePos(ORIGIN), h.absolutePos(ORIGIN.offset(2, 1, 1)), h.absolutePos(ORIGIN.offset(1, 0, 1)), Direction.SOUTH, rl(id), "Test", "KuroNeko87",
-				"house", "coven", true, contents, true, vanilla, overwrite);
+				"house", "coven", true, contents, true, vanilla, overwrite, new com.google.gson.JsonObject());
 	}
 
 	private static void delete(Path dir) {

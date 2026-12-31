@@ -70,6 +70,8 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
 | Territories, buildings in new land, slopes, islands | Ported, tested | `WorldgenGameTests`, a new world with all 1,471 buildings (T-62, T-64). Not yet: no monsters, biome and blocks of the place |
 | The default pack of buildings | Ported, tested | All 1,471 in the jar, on by default, with a setting for each pack and category. [Building packs](wiki/Building-Packs.md), `LibraryGameTests` |
+| No monsters in buildings, blocks of the biome, change of biome | Ported, tested | Decisions 163 to 166, `SurroundingsGameTests` |
+| Settings for new land in the scanner | Ported, tested | One window instead of four; without the list of mods |
 | Towns | Not started | M6a |
 
 ### Deliberate changes to gates

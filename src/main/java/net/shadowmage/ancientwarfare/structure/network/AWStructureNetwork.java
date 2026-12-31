@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.network;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldgenForm;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
@@ -302,6 +303,7 @@ public final class AWStructureNetwork {
 			CompoundTag clean = new CompoundTag();
 			TEXTS.forEach(k -> clean.putString(k, settings.getString(k).substring(0, Math.min(160, settings.getString(k).length()))));
 			FLAGS.forEach(k -> clean.putBoolean(k, settings.getBoolean(k)));
+			clean.put("worldgen", WorldgenForm.clean(settings.getCompound("worldgen")));
 			StructureScannerItem.saveSettings(stack, clean);
 			if (action == SAVE) {
 				return;
@@ -410,7 +412,7 @@ public final class AWStructureNetwork {
 
 		private void run(ServerPlayer player) {
 			if (action == Draft.LIST) {
-				send(player, new BuildingList(Buildings.all().values().stream().filter(b -> b.constructionEnabled()).map(BuildingDefinition::id).toList()));
+				send(player, new BuildingList(Buildings.othersFirst(Buildings.all().values().stream().filter(b -> b.constructionEnabled()).map(BuildingDefinition::id).toList())));
 				return;
 			}
 			ResourceLocation wanted = ResourceLocation.tryParse(id);

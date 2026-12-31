@@ -123,7 +123,24 @@ final class BuildingSmoke {
 				id.setValue("awsmoke:cottage");
 				((EditBox) mc.screen.children().get(1)).setValue("Brick Cottage");
 			}
-			case 65 -> button(mc, "scanner.validate").onPress();
+			case 61 -> button(mc, "scanner.worldgen").onPress();
+			case 62 -> {
+				ClientSmoke.check(mc.screen != null && mc.screen.getTitle().getString().contains("by themselves"), "window for new land opened");
+				((net.minecraft.client.gui.components.Button) mc.screen.children().get(0)).onPress(); // comes by itself
+			}
+			case 64 -> {
+				ClientSmoke.check(mc.screen.children().size() > 20, "the form has " + mc.screen.children().size() + " parts");
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().startsWith("No monsters")).forEach(c -> ((net.minecraft.client.gui.components.Button) c).onPress());
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().startsWith("In every biome")).toList().forEach(c -> ((net.minecraft.client.gui.components.Button) c).onPress());
+			}
+			case 65 -> ClientSmoke.shot(mc, "5b_worldgen");
+			case 66 -> {
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().equals(net.minecraft.network.chat.CommonComponents.GUI_DONE)).toList().forEach(c -> ((net.minecraft.client.gui.components.Button) c).onPress());
+				ClientSmoke.check(((EditBox) mc.screen.children().get(0)).getValue().equals("awsmoke:cottage"), "back at the scanner with its name");
+
+			}
+			case 69 -> ClientSmoke.shot(mc, "5c_scanner");
+			case 70 -> button(mc, "scanner.validate").onPress();
 			case 75 -> {
 				ClientSmoke.check(!messages().isEmpty(), "server checked the building: " + messages());
 				button(mc, "scanner.export").onPress();
@@ -132,6 +149,13 @@ final class BuildingSmoke {
 				Path pack = BuildingExporter.root().resolve("awsmoke");
 				boolean done = Files.exists(pack.resolve("data/awsmoke/structure/cottage.nbt")) && Files.exists(pack.resolve("data/awsmoke/aw_buildings/cottage.json"));
 				ClientSmoke.check(done || messages().contains("exists"), "exported from the screen: " + messages());
+				try {
+					String file = done ? Files.readString(pack.resolve("data/awsmoke/aw_buildings/cottage.json")) : "";
+					ClientSmoke.check(messages().contains("exists") || file.contains("prevent_hostile_spawns") && file.contains("excluded_biomes"), "where it comes by itself is in the file");
+				}
+				catch (java.io.IOException e) {
+					throw new java.io.UncheckedIOException(e);
+				}
 				ClientSmoke.shot(mc, "6_export");
 				mc.setScreen(null);
 				ClientSmoke.server(mc, p -> { // put the pack into the world, as a player would copy the folder

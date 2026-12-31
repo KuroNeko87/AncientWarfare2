@@ -89,7 +89,17 @@ Optional. Any structure can be previewed and placed by its own ID without this f
 | `min_distance_from_spawn` | 0 | |
 | `mods` | none | Compared with `mod_distance_from_spawn` in the settings |
 
-`swap_biome_blocks`, `prevent_hostile_spawns` and `set_biome` are written by the converter and not used yet. Keys with `legacy_` hold names of 1.12.2.
+| `prevent_hostile_spawns` | `false` | No monsters come from nowhere inside it: not by darkness, patrols or reinforcements. Its spawners go on. Over when it is claimed; without a flag, when its defenders are beaten. Counts for buildings placed by hand too |
+| `swap_biome_blocks` | `false` | Made of what [`aw_biome_blocks`](#datanamespaceaw_biome_blocksnamejson) says for the biome |
+| `set_biome` | none | The land under it gets this biome, from the bottom of the building to the sky, in steps of four blocks. Not where water is on top. Only when it comes by itself. Names of 1.12.2 lead to the first biome of their tag |
+
+The scanner has a window for most of this: **In the world...** Keys with `legacy_` hold names of 1.12.2.
+
+## `data/<namespace>/aw_biome_blocks/<name>.json`
+
+What buildings with `swap_biome_blocks` are made of in some biomes. `desert`, `taiga` and `savanna` in the namespace `ancientwarfare` are as in 1.12.2 and can be replaced.
+
+`{"biomes": ["#c:is_desert"], "blocks": {"minecraft:oak_log": "minecraft:sandstone"}}`. Directions and shapes are kept where the new block has them. If two files have something for the same block and biome, the first by name counts; `biome_palettes` of the building itself come before all.
 
 ## `data/<namespace>/aw_library/<category>/<pack>.json`
 

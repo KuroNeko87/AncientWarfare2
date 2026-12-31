@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldgenSettings;
 import com.google.gson.JsonObject;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,7 +53,7 @@ public final class BuildingExporter {
 	private static final Pattern PRIVATE = Pattern.compile("(?i).*(owner|uuid|thrower|playername|lastplayer|placer|trusted|lovecause).*");
 
 	public record Request(BlockPos from, BlockPos to, BlockPos entrance, Direction facing, ResourceLocation id, String title, String author, String category,
-			String faction, boolean entities, boolean contents, boolean construction, boolean vanillaOnly, boolean overwrite) {
+			String faction, boolean entities, boolean contents, boolean construction, boolean vanillaOnly, boolean overwrite, JsonObject worldgen) {
 		public BoundingBox box() {
 			return BoundingBox.fromCorners(from, to);
 		}
@@ -97,7 +98,7 @@ public final class BuildingExporter {
 		BuildingDefinition.Entrance entrance = new BuildingDefinition.Entrance(request.entrance.offset(-box.minX(), -box.minY(), -box.minZ()), request.facing);
 		BuildingDefinition definition = new BuildingDefinition(request.id, request.id, null, request.title.isBlank() ? request.id.getPath() : request.title,
 				request.author, request.category, request.faction, 0, entrance, List.copyOf(exporter.mods), request.construction, BuildingDefinition.Foundation.NONE,
-				List.of(), null, new JsonObject());
+				List.of(), null, request.worldgen);
 		try {
 			Path pack = root().resolve(request.id.getNamespace());
 			int files = write(pack, definition, raw, !request.vanillaOnly, request.overwrite);
@@ -135,6 +136,12 @@ public final class BuildingExporter {
 	}
 
 	private boolean check() {
+		try {
+			WorldgenSettings.parse(request.worldgen, request.faction, 0);
+		}
+		catch (RuntimeException e) {
+			error("worldgen", String.valueOf(e.getMessage()));
+		}
 		BoundingBox box = request.box();
 		long volume = (long) box.getXSpan() * box.getYSpan() * box.getZSpan();
 		if (volume > AWStructureConfig.MAX_VOLUME.get()) {

@@ -116,7 +116,7 @@ config/ancientwarfare/structure_packs/my_castles/
 ```
 
 1. Build, and [export](#commands) it. `/aw structure export` writes such a datapack to `aw_exports/`.
-2. Give it a [`worldgen`](datapack-reference.md#worldgen-in-a-building) part: at least `enabled`, `weight` and `biomes`.
+2. Give it a [`worldgen`](datapack-reference.md#worldgen-in-a-building) part: at least `enabled`, `weight` and `biomes`. The button **In the world...** of the scanner does it before the export.
 3. Copy the datapack to the folder, `/reload`, and look with `/aw structure validate mypack:castles/keep` and `/aw worldgen build mypack:castles/keep <pos>`.
 
 Its pack is the first part of the id, here `mypack:castles`. Server owners switch it off with `disabled_other_packs` or `excluded_structures` and set its frequency under `frequency.others`, see [Building packs](wiki/Building-Packs.md). Hundreds of buildings are better a [library](datapack-reference.md#datanamespaceaw_librarycategorypackjson).

@@ -1,5 +1,12 @@
 package net.shadowmage.ancientwarfare.structure.conquest;
 
+import net.shadowmage.ancientwarfare.structure.building.Buildings;
+import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.util.GsonHelper;
+import java.util.LinkedHashSet;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -43,6 +50,12 @@ public class StructureRecords extends SavedData {
 		private final Set<BlockPos> containers = new HashSet<>();
 		/** Buildings from before 3.0.0-alpha.4 are looked over when someone comes near. */
 		private boolean surveyed;
+		/** Whether monsters keep away; null in worlds from before alpha 13 until somebody asks. */
+		@Nullable
+		private Boolean quiet;
+		/** Nobody defends it any more, although nobody has claimed it. */
+		private boolean beaten;
+		private long nextLook;
 
 		private Entry(ResourceLocation building, BoundingBox box, String faction) {
 			this.building = building;
@@ -67,6 +80,26 @@ public class StructureRecords extends SavedData {
 		public boolean keepsOut(ServerLevel level, Player player) {
 			survey(level, false);
 			return flag != null && !Access.mayCommand(level.getServer(), Owner.of(owner, ownerName), player);
+		}
+
+		private boolean keepsMonstersOut(ServerLevel level) {
+			if (quiet == null) {
+				BuildingDefinition definition = Buildings.all().get(building);
+				quiet = definition != null && noMonsters(definition);
+				of(level).setDirty();
+			}
+			if (!quiet || beaten || claimed()) {
+				return false;
+			}
+			survey(level, false);
+			if (flag == null && level.getGameTime() >= nextLook) { // with a flag it is over when somebody claims it
+				nextLook = level.getGameTime() + 200;
+				if (Conquest.defence(level, box).beaten()) {
+					beaten = true;
+					of(level).setDirty();
+				}
+			}
+			return !beaten;
 		}
 
 		/** Containers that came with the building. */
@@ -108,13 +141,44 @@ public class StructureRecords extends SavedData {
 		}
 	}
 
+	private static boolean noMonsters(BuildingDefinition building) {
+		return GsonHelper.getAsBoolean(building.worldgen(), "prevent_hostile_spawns", false);
+	}
+
 	private final List<Entry> entries = new ArrayList<>();
+	private final Long2ObjectMap<List<Entry>> byChunk = new Long2ObjectOpenHashMap<>();
+
+	private void put(Entry entry) {
+		entries.add(entry);
+		BoundingBox b = entry.box;
+		ChunkPos.rangeClosed(new ChunkPos(b.minX() >> 4, b.minZ() >> 4), new ChunkPos(b.maxX() >> 4, b.maxZ() >> 4)).forEach(c -> byChunk.computeIfAbsent(c.toLong(), k -> new ArrayList<>(1)).add(entry));
+	}
+
+	private List<Entry> inChunk(int x, int z) {
+		return byChunk.getOrDefault(ChunkPos.asLong(x >> 4, z >> 4), List.of());
+	}
+
+	/** Buildings no farther away than this. */
+	public List<Entry> around(BlockPos pos, int blocks) {
+		Set<Entry> out = new LinkedHashSet<>();
+		for (int x = pos.getX() - blocks >> 4; x <= pos.getX() + blocks >> 4; x++) {
+			for (int z = pos.getZ() - blocks >> 4; z <= pos.getZ() + blocks >> 4; z++) {
+				byChunk.getOrDefault(ChunkPos.asLong(x, z), List.of()).stream().filter(e -> e.box.inflatedBy(blocks).isInside(pos)).forEach(out::add);
+			}
+		}
+		return List.copyOf(out);
+	}
+
+	/** Whether a building here lets no monsters come from nowhere. */
+	public boolean keepsMonstersOut(ServerLevel level, BlockPos pos) {
+		return inChunk(pos.getX(), pos.getZ()).stream().anyMatch(e -> e.box.isInside(pos) && e.keepsMonstersOut(level));
+	}
 
 	public static StructureRecords of(ServerLevel level) {
 		return level.getDataStorage().computeIfAbsent(new Factory<>(StructureRecords::new, StructureRecords::read), FILE);
 	}
 
-	private static StructureRecords read(CompoundTag tag, HolderLookup.Provider registries) {
+	public static StructureRecords read(CompoundTag tag, HolderLookup.Provider registries) {
 		StructureRecords records = new StructureRecords();
 		for (Tag t : tag.getList("structures", Tag.TAG_COMPOUND)) {
 			CompoundTag e = (CompoundTag) t;
@@ -133,7 +197,9 @@ public class StructureRecords extends SavedData {
 					}
 					entry.flag = e.contains("flag") ? BlockPos.of(e.getLong("flag")) : null;
 				}
-				records.entries.add(entry);
+				entry.quiet = e.contains("quiet") ? e.getBoolean("quiet") : null;
+				entry.beaten = e.getBoolean("beaten");
+				records.put(entry);
 			}
 		}
 		return records;
@@ -158,6 +224,12 @@ public class StructureRecords extends SavedData {
 					e.putLong("flag", entry.flag.asLong());
 				}
 			}
+			if (entry.quiet != null) {
+				e.putBoolean("quiet", entry.quiet);
+			}
+			if (entry.beaten) {
+				e.putBoolean("beaten", true);
+			}
 			list.add(e);
 		}
 		tag.put("structures", list);
@@ -169,9 +241,10 @@ public class StructureRecords extends SavedData {
 	}
 
 	/** To be called when the building stands. */
-	public Entry add(ServerLevel level, ResourceLocation building, BoundingBox box, String faction) {
-		Entry entry = new Entry(building, box, faction);
-		entries.add(entry);
+	public Entry add(ServerLevel level, BuildingDefinition building, BoundingBox box) {
+		Entry entry = new Entry(building.id(), box, building.faction());
+		entry.quiet = noMonsters(building);
+		put(entry);
 		entry.survey(level, true);
 		setDirty();
 		return entry;
@@ -179,6 +252,7 @@ public class StructureRecords extends SavedData {
 
 	public void remove(Entry entry) {
 		entries.remove(entry);
+		byChunk.values().forEach(l -> l.remove(entry));
 		setDirty();
 	}
 
@@ -186,7 +260,7 @@ public class StructureRecords extends SavedData {
 	@Nullable
 	public Entry at(BlockPos pos) {
 		Entry best = null;
-		for (Entry e : entries) {
+		for (Entry e : inChunk(pos.getX(), pos.getZ())) {
 			if (e.box.isInside(pos) && (best == null || volume(e.box) < volume(best.box))) {
 				best = e;
 			}

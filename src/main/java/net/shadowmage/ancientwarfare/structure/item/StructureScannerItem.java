@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.item;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldgenForm;
 import java.util.Optional;
 import net.minecraft.world.item.component.CustomData;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents.Marked;
@@ -77,7 +78,7 @@ public class StructureScannerItem extends Item {
 		}
 		return new BuildingExporter.Request(get(stack, FROM), get(stack, TO), get(stack, ENTRANCE), facing(stack), id, s.getString("title"), s.getString("author"),
 				s.getString("category"), s.getString("faction"), s.getBoolean("entities"), s.getBoolean("contents"), s.getBoolean("construction"),
-				s.getBoolean("vanilla"), s.getBoolean("overwrite"));
+				s.getBoolean("vanilla"), s.getBoolean("overwrite"), WorldgenForm.toJson(s.getCompound("worldgen")));
 	}
 
 	public static void setPoint(ItemStack stack, Level level, String key, BlockPos pos, Direction facing) {

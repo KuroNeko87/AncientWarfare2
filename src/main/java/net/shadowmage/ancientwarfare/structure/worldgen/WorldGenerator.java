@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.worldgen;
 
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.core.Holder;
 import net.shadowmage.ancientwarfare.structure.library.LibraryConfig;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import java.io.IOException;
@@ -407,6 +409,10 @@ public final class WorldGenerator {
 		BoundingBox b = plan.box();
 		WorldgenSettings s = plan.building.worldgenSettings();
 		AncientWarfareCore.LOG.info("{} stands at {} {} {} in {}", plan.building.id(), plan.spot.entrance().getX(), plan.spot.entrance().getY(), plan.spot.entrance().getZ(), level.dimension().location());
+		Holder<Biome> biome = s.biome().isEmpty() ? null : BiomeChange.find(level, s.biome());
+		if (biome != null) {
+			BiomeChange.apply(level, b, biome);
+		}
 		if (s.terrain() != WorldgenSettings.Terrain.GROUND || s.keepTerrain()) {
 			return;
 		}

@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.BiomeBlocks;
+import net.minecraft.util.GsonHelper;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -88,6 +90,9 @@ public final class BuildingResolver {
 				if (palette.biomes().stream().anyMatch(b -> matches(b))) {
 					palette.blocks().forEach(biomeBlocks::putIfAbsent);
 				}
+			}
+			if (GsonHelper.getAsBoolean(building.worldgen(), "swap_biome_blocks", false)) {
+				BiomeBlocks.addTo(biomeBlocks, context.biome());
 			}
 		}
 		Vec3i size = Buildings.size(raw);

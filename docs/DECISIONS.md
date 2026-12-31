@@ -115,6 +115,12 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 160 | The world writes down why somebody has no body: packed, fallen, dead | Other mods can say more than "not here". Nobody searches contracts for it | Leave it unknown | Port |
 | 161 | Soldiers with a task from outside leave enemies alone beyond 24 blocks from the place; on the way there it counts from the way as well | Asked for by the bridge: one enemy after the other drew them 79 blocks away. Only from the place, they would walk past somebody who strikes them on a long way | No limit; only from the place | Port |
 | 162 | A build given to others between two milestones has a number of its own: 3.0.0-alpha.12.1, .2, … It sorts before alpha 13 | Two different builds were both alpha 12 | Commit in the file name only | Port |
+| 163 | Monsters are kept out of a building only where they come from nowhere. In 1.12.2 every monster that entered the world there was refused, except from its own spawners | The setting is called "prevent natural hostile spawns"; loaded monsters, eggs and commands of others vanished too | As it was | Port |
+| 164 | Asking whether a building is still defended takes nothing away. In 1.12.2 the last few defenders and spawners disappeared when a monster wanted to appear | A question must not change the world. When somebody claims it, they still go | As it was | Port |
+| 165 | Blocks by biome are data files | In 1.12.2 fixed in code, with an event for other mods that is gone | In code | Port |
+| 166 | `set_biome` only for buildings that come by themselves, and in steps of four blocks | Taking a building back could not restore the biome; the game has no finer ones | Also for those placed by hand | Port |
+| 167 | A building can only be claimed when its creatures are loaded too | They come a little after their chunk now; for a moment every castle was undefended | Only the chunks | Port |
+| 168 | Lists of buildings show those of others before the 1,471 of the mod | One's own export was at place 1,400 | By name only | Port |
 
 ## Missing content
 

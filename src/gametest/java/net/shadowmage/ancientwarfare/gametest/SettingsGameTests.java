@@ -246,7 +246,7 @@ public class SettingsGameTests {
 			check(!AWStructureConfig.lists(AWStructureConfig.EXCLUDED_ENTITIES, ResourceLocation.parse("spider")), "too much is excluded");
 			h.setBlock(MID, Blocks.SPONGE);
 			h.setBlock(MID.east(), Blocks.STONE);
-			var result = BuildingExporter.validate(h.getLevel(), new BuildingExporter.Request(h.absolutePos(MID), h.absolutePos(MID.east()), h.absolutePos(MID), Direction.SOUTH, ResourceLocation.parse("awtest_skip:a"), "", "", "", "", false, false, false, false, false));
+			var result = BuildingExporter.validate(h.getLevel(), new BuildingExporter.Request(h.absolutePos(MID), h.absolutePos(MID.east()), h.absolutePos(MID), Direction.SOUTH, ResourceLocation.parse("awtest_skip:a"), "", "", "", "", false, false, false, false, false, new com.google.gson.JsonObject()));
 			check(result.errors().isEmpty() && result.warnings().stream().anyMatch(w -> w.toString().contains("export.skipped")), "nobody says that the sponge is left out: " + result);
 		}
 		finally {

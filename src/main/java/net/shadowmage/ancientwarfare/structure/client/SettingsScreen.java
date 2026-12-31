@@ -47,6 +47,13 @@ abstract class SettingsScreen extends ToolScreen {
 		tag = settings.tag();
 	}
 
+	/** For forms about something else than a block; {@link #save} has to be replaced. */
+	SettingsScreen(String title, CompoundTag tag) {
+		super(text(title));
+		settings = null;
+		this.tag = tag;
+	}
+
 	/** Adds the rows, from top to bottom. Called again whenever a choice changes what else there is to set. */
 	abstract void form();
 
