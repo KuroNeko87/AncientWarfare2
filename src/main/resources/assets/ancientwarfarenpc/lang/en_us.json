@@ -125,6 +125,7 @@
   "item.ancientwarfarenpc.shield_witchbane_1": "Witchbane Shield",
   "item.ancientwarfarenpc.shield_witchbane_2": "Witchbane Shield",
   "item.ancientwarfarenpc.shield_buffloka": "Buffloka Shield",
+  "commands.ancientwarfarenpc.standing.all": "%s has a standing of %s with every faction",
   "commands.ancientwarfarenpc.standing": "%s and %s: %s",
   "item.ancientwarfarenpc.food_bundle": "Food Bundle",
   "message.ancientwarfarenpc.trader_busy": "%s is serving somebody else",

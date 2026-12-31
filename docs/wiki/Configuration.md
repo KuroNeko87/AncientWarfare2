@@ -104,6 +104,9 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `npcs.creatures_attack_npcs` | `true` | Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players. |
 | `npcs.use_shields` | `true` | NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away. |
 | `npcs.dimensions_by_the_clock` | `["twilightforest:twilight_forest"]` | Dimensions where the sun stands still, but people go to bed by the clock of the overworld, as in 1.12.2 for the Twilight Forest. In all others without day and night, people work without sleep, in day and night shifts alike. |
+| `npcs.archer_range` | `60.0` | From how far archers shoot, in blocks, also those of players. They have to notice somebody first, most of them at 35. Range: 4.0 ~ 128.0. |
+| `npcs.mounted_archer_range` | `60.0` | The same for archers on horses. Range: 4.0 ~ 128.0. |
+| `npcs.archer_spread` | `1.0` | How far the arrows of factions go astray. 0: every arrow flies as aimed, 1: as in 1.12.2, 6: like those of a skeleton in normal difficulty. Hired archers get better with their level. Range: 0.0 ~ 30.0. |
 | **`[experience]`** | | NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions. |
 | `experience.combat_max_level` | `10` |  Range: 0 ~ 1000. |
 | `experience.worker_max_level` | `10` | Everybody who does not fight. Range: 0 ~ 1000. |

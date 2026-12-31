@@ -94,6 +94,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 139 | The four instruments, one item with damage values in 1.12.2, are four items. The old name leads to the lute, and `ancientwarfare:backpack` to the smallest backpack, for buildings and trade lists made before. The converter of old files looks at the damage value | Damage values are gone. Without this, items vanish from chests and offers of traders close | One item with a component: recipes, tags and other mods would not see the difference | Port |
 | 140 | A bard who is asleep is silent. A list has at most 32 songs of up to an hour | A bed next to a tavern would be no use; a request from a client needs limits | No limits, as in 1.12.2 | Port |
 | 141 | A sound that does not exist stays in the list and takes its time in silence | Its mod may come back, and the rest keeps its rhythm | Removing it | Port |
+| 142 | Archers are those of 1.12.2 again: 60 blocks, full strength at any distance, a steady 45 ticks (35 for players' archers), little spread. So far they were Minecraft's skeletons: 20 and 24 blocks, weak up close, wide of the mark. `archer_range`, `mounted_archer_range` and `archer_spread` soften it | Fidelity. It makes buildings with archers harder, so there are settings | Keeping the skeletons | Port |
+| 143 | Mounted archers shoot as far as others, with a setting of their own | The description in 1.12.2 says half, its code never did it; players know the code | Half | Port |
 
 ## Missing content
 

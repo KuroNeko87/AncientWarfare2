@@ -88,7 +88,7 @@ npc,02_server_settings,npc_keep_equipment,npcKeepEquipment,ancientwarfare-npc-se
 npc,02_server_settings,town_hall_max_range,townMaxRange,ancientwarfare-npc-server.toml,hired.town_hall_max_range,ported,M3a,
 npc,02_server_settings,town_hall_ticks,townUpdateFreq,ancientwarfare-npc-server.toml,hired.town_hall_ticks,ported,M3a,
 npc,03_client_settings,load_default_skin_pack,loadDefaultSkinPack,,,pending,M6b,
-npc,02_server_settings,archer_attack_range,archerRange,,,pending,M5,
+npc,02_server_settings,archer_attack_range,archerRange,ancientwarfare-npc-server.toml,npcs.archer_range,ported,M5,mounted archers have npcs.mounted_archer_range
 npc,03_client_settings,render_npc_ai,true);,ancientwarfare-npc-client.toml,overhead.tasks,ported,M3a,
 npc,03_client_settings,render_work_points,true);,ancientwarfare-npc-client.toml,render_work_points,ported,M3b,
 npc,03_client_settings,render_friendly_nameplates,false);,ancientwarfare-npc-client.toml,overhead.friendly_names,ported,M3a,

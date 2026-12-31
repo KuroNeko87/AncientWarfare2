@@ -853,7 +853,7 @@ public class HiredNpc extends Npc {
 	@Override
 	public void performRangedAttack(LivingEntity target, float power) {
 		int highest = Math.max(1, AWNpcConfig.COMBAT_MAX_LEVEL.get());
-		shoot(target, power, 8.0F * (1.0F - (float) Math.sqrt(Math.min(1.0D, (double) levels().level() / highest))));
+		shoot(target, power, 3.0F * (1.0F - (float) Math.sqrt(Math.min(1.0D, (double) levels().level() / highest))));
 	}
 
 	// ---- saving

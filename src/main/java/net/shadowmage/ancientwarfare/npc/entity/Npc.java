@@ -304,7 +304,8 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 		double y = target.getY(0.33D) - arrow.getY();
 		double z = target.getZ() - getZ();
 		double flat = Math.sqrt(x * x + z * z);
-		arrow.shoot(x, y + flat * 0.2D, z, 1.6F, spread);
+		double away = distanceTo(target);
+		arrow.shoot(x, y + flat * 0.2D, z, (float) (0.00013D * away * away + 0.02D * away + 1.25D), spread); // by Funwayguy, from 1.12.2: carries just so far
 		arrow.setBaseDamage(arrow.getBaseDamage() + Math.max(0.0D, getAttributeValue(Attributes.ATTACK_DAMAGE) - 1.0D) * 0.5D);
 		playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (random.nextFloat() * 0.4F + 0.8F));
 		level().addFreshEntity(arrow);

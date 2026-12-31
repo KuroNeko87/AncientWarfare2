@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc;
 
+import net.minecraft.util.Mth;
 import net.shadowmage.ancientwarfare.npc.faction.Dialogue;
 import net.shadowmage.ancientwarfare.npc.person.People;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -130,6 +131,19 @@ public final class NpcEvents {
 					Standings.of(player.server).set(player.getUUID(), faction, value);
 					c.getSource().sendSuccess(() -> Component.translatable("commands.ancientwarfarenpc.standing", player.getDisplayName(), faction, value), true);
 					return value;
-				})))))));
+				})).then(Commands.literal("add").then(Commands.argument("value", IntegerArgumentType.integer(-100_000, 100_000)).executes(c -> {
+					ServerPlayer player = EntityArgument.getPlayer(c, "player");
+					String faction = StringArgumentType.getString(c, "faction");
+					int value = Mth.clamp(Standings.of(player.server).get(player.getUUID(), faction), -1_000_000_000, 1_000_000_000) + IntegerArgumentType.getInteger(c, "value");
+					Standings.of(player.server).set(player.getUUID(), faction, value);
+					c.getSource().sendSuccess(() -> Component.translatable("commands.ancientwarfarenpc.standing", player.getDisplayName(), faction, value), true);
+					return value;
+				})))))).then(Commands.literal("set_all").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("value", IntegerArgumentType.integer()).executes(c -> {
+					ServerPlayer player = EntityArgument.getPlayer(c, "player");
+					int value = IntegerArgumentType.getInteger(c, "value");
+					Factions.all().keySet().forEach(f -> Standings.of(player.server).set(player.getUUID(), f, value));
+					c.getSource().sendSuccess(() -> Component.translatable("commands.ancientwarfarenpc.standing.all", player.getDisplayName(), value), true);
+					return Factions.all().size();
+				}))))));
 	}
 }

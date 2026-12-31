@@ -27,6 +27,9 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.DoubleValue INVISIBLE;
 	public static final ModConfigSpec.DoubleValue HIDDEN;
 	public static final ModConfigSpec.IntValue ALARM_RANGE;
+	public static final ModConfigSpec.DoubleValue ARCHER_RANGE;
+	public static final ModConfigSpec.DoubleValue MOUNTED_ARCHER_RANGE;
+	public static final ModConfigSpec.DoubleValue ARCHER_SPREAD;
 	public static final ModConfigSpec.BooleanValue FIREPROOF_DEMONS;
 	public static final ModConfigSpec.BooleanValue HUNTED;
 	public static final ModConfigSpec.BooleanValue USE_SHIELDS;
@@ -71,6 +74,10 @@ public final class AWNpcConfig {
 		MIN_WINDUP = b.comment("With Better Combat, a blow of an NPC lands at least this many ticks after it starts. A shield needs 5 ticks to work, so with 8 you can still raise it when you see the blow coming.")
 				.defineInRange("better_combat_min_windup", 8, 1, 100);
 		MELEE_REACH = b.comment("Added to the reach of NPCs in hand-to-hand combat, in blocks.").defineInRange("melee_reach_modifier", 0.0D, -10.0D, 10.0D);
+		ARCHER_RANGE = b.comment("From how far archers shoot, in blocks, also those of players. They have to notice somebody first, most of them at 35.").defineInRange("archer_range", 60.0D, 4.0D, 128.0D);
+		MOUNTED_ARCHER_RANGE = b.comment("The same for archers on horses.").defineInRange("mounted_archer_range", 60.0D, 4.0D, 128.0D);
+		ARCHER_SPREAD = b.comment("How far the arrows of factions go astray. 0: every arrow flies as aimed, 1: as in 1.12.2, 6: like those of a skeleton in normal difficulty. Hired archers get better with their level.")
+				.defineInRange("archer_spread", 1.0D, 0.0D, 30.0D);
 		HUNTED = b.comment("Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players.").define("creatures_attack_npcs", true);
 		USE_SHIELDS = b.comment("NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away.").define("use_shields", true);
 		b.pop();

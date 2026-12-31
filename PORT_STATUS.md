@@ -5,12 +5,12 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | | |
 |---|---|
 | Last verified | **M4**, alpha 11: storage, crafting, machines, mail, couriers and traders, by tests on Linux and Windows. [Review](docs/audits/M4_AUDIT.md) |
-| Active | **M5**: talk, sneak, make enemies of enemies. [Plan](docs/plans/M5.md). Dialogue, stealth and rivals are built (M5-1), and bards (M5-2) |
+| Active | **M5**: talk, sneak, make enemies of enemies. [Plan](docs/plans/M5.md). Dialogue, stealth and rivals are built (M5-1), bards (M5-2) and archers as in 1.12.2 (M5-3) |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | World generation, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Waiting for the owner | A look at alpha 11 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M5-3: range of archers, friendly fire, the rest of the fork's friendlier behaviour |
+| Next step | M5-4: whether Spell Engine can be a second source of spells |
 
 ## Commands
 

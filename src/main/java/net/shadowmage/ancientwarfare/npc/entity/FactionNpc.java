@@ -146,7 +146,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				goalSelector.addGoal(2, new ShieldGoal(this));
 				goalSelector.addGoal(3, new Melee(this));
 			}
-			case BOW -> goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0D, 20, 60, 20.0F));
+			case BOW -> goalSelector.addGoal(3, new ArcheryGoal(this, () -> (role.mounted() ? AWNpcConfig.MOUNTED_ARCHER_RANGE : AWNpcConfig.ARCHER_RANGE).get(), 45));
 			case POTIONS -> {
 				goalSelector.addGoal(2, new HealGoal(this, () -> true, e -> e instanceof FactionNpc npc && npc.faction().equals(faction()), () -> (float) traits().healPerTry()));
 				goalSelector.addGoal(4, new RangedAttackGoal(this, 0.8D, 20, 80, 16.0F));
@@ -478,7 +478,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	@Override
 	public void performRangedAttack(LivingEntity target, float power) {
 		if (role.way == NpcRole.Way.BOW) {
-			shoot(target, power, 14 - level().getDifficulty().getId() * 4);
+			shoot(target, power, AWNpcConfig.ARCHER_SPREAD.get().floatValue());
 			return;
 		}
 		double x = target.getX() + target.getDeltaMovement().x - getX();

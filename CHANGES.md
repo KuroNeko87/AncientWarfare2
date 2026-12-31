@@ -30,7 +30,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Blocks of faction buildings take 100 times as long to mine | `AWCoreStatics` | Yes |
 | Stealth: sneaking, invisibility and cover shorten the range at which NPCs notice | `ca9d44db5` | Yes |
 | Nemesis factions: killing one faction pleases its enemies | `a1aa11cd6` | Yes, as `rivals` in the faction files |
-| NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | Dialogue yes, as `aw_dialogue` files |
+| NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | Yes, as `aw_dialogue` files; `/aw faction standing <player> <faction> add <n>` and `/aw faction set_all` |
 | Longer lists of creatures that NPCs fight | `4e42aafdb`, `f0da925d9` | Partly: as entity tags with vanilla creatures. Other mods' creatures are not listed yet |
 | `mob_replacement`: stand-ins for spawner creatures of missing mods | `d577bcf60` and later | Replaced by datapack rules for blocks, creatures, items, loot and spells |
 | `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
@@ -38,7 +38,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Demons immune to fire and lava | `d394ebc37` | Yes |
 | Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | Yes |
 | Move orders come before everything else | `c4ac27940` | Yes |
-| Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Loot table yes. Range is fixed at 20 blocks here |
+| Archers use their own range setting; archers have a loot table | `c4ac27940`, `3bea6b4fa` | Yes |
 | Shift-click trades a whole stack; trade crash fixes | `7829ad004`, `ae71a3ea5` | Yes, up to 64 times per click |
 | Every vehicle upgrade and armor value is a setting; turret jerk fixed; ram damage setting | `b85da0ade`, `d7c4c487f`, `1bfdf8c3b` | No (vehicles) |
 | Quarry fires harvest events | `9149c0f58` | Yes, as `BlockDropsEvent`, once for each block |
@@ -239,6 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | COMMIT, after alpha 11 | M5-3: archers shoot as in 1.12.2 (60 blocks, full strength, steady pace), three settings for them, drawn bows are seen, two commands for standings. The rest of the fork's changes to people compared line by line: nothing else was missing |
 | 2026-12-31 | `b12a7d923`, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |
 | 2026-12-31 | `29b419e82`, after alpha 11 | M5-1: people of factions talk, stealth, rivals |
 | 2026-12-30 | `68c6e739b`, `377bc3cf1`, alpha 11 | M4-4: the shaft coupling for Create. M4 complete |

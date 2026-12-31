@@ -13,7 +13,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -357,12 +356,17 @@ final class HiredGoals {
 		}
 	}
 
-	static final class Shoot extends RangedAttackGoal {
+	static final class Shoot extends ArcheryGoal {
 		private final HiredNpc npc;
 
 		Shoot(HiredNpc npc) {
-			super(npc, 1.0D, 20, 40, 24.0F);
+			super(npc, () -> AWNpcConfig.ARCHER_RANGE.get(), 35);
 			this.npc = npc;
+		}
+
+		@Override
+		protected boolean pursues() {
+			return !npc.standsGround();
 		}
 
 		@Override
@@ -371,17 +375,9 @@ final class HiredGoals {
 		}
 
 		@Override
-		public boolean canContinueToUse() {
-			return npc.is("archer") && super.canContinueToUse();
-		}
-
-		@Override
-		public void tick() {
-			super.tick();
+		public void start() {
+			super.start();
 			npc.task(NpcTask.ATTACK, true);
-			if (npc.standsGround()) {
-				npc.getNavigation().stop();
-			}
 		}
 
 		@Override
