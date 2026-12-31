@@ -1,0 +1,147 @@
+{
+  "territory": "norska",
+  "weight": 200,
+  "cluster_value": 250,
+  "min_size": 12,
+  "max_size": 16,
+  "block_size": 48,
+  "plot_size": 3,
+  "outskirts": 1,
+  "prevent_hostile_spawns": true,
+  "legacy_biomes": [
+    "minecraft:taiga_cold",
+    "biomesoplenty:cold_desert",
+    "traverse:snowy_coniferous_forest",
+    "minecraft:ice_flats"
+  ],
+  "legacy_dimensions": [
+    "0"
+  ],
+  "streets": [
+    "minecraft:coarse_dirt",
+    "minecraft:dirt_path"
+  ],
+  "lamp": "ancientwarfare:town_cosmetic_norska/norska_town_gen_lamppost",
+  "walls": {
+    "style": "pattern",
+    "size": 16,
+    "sections": {
+      "0": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_corner",
+        "part": "corner",
+        "weight": 10
+      },
+      "1": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_straight",
+        "part": "wall",
+        "weight": 10
+      },
+      "2": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate",
+        "part": "gate",
+        "weight": 10
+      },
+      "3": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate_r",
+        "part": "right_gate",
+        "weight": 10
+      },
+      "4": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate_l",
+        "part": "left_gate",
+        "weight": 10
+      },
+      "5": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_tower",
+        "part": "wall",
+        "weight": 10
+      }
+    },
+    "patterns": {
+      "6": "0 1 3 4 1 0",
+      "7": "0 1 1 2 1 1 0",
+      "8": "0 1 1 3 4 1 1 0",
+      "9": "0 1 1 1 2 1 1 1 0",
+      "10": "0 1 1 5 3 4 5 1 1 0",
+      "11": "0 1 1 1 5 2 5 1 1 1 0",
+      "12": "0 1 1 1 5 3 4 5 1 1 1 0",
+      "13": "0 1 1 1 1 5 2 5 1 1 1 1 0",
+      "14": "0 1 1 1 1 5 3 4 5 1 1 1 1 0",
+      "15": "0 1 1 5 1 1 5 2 5 1 1 5 1 1 0",
+      "16": "0 1 1 5 1 1 5 3 4 5 1 1 5 1 1 0",
+      "17": "0 1 1 5 1 1 1 5 2 5 1 1 1 5 1 1 0",
+      "18": "0 1 1 5 1 1 1 5 3 4 5 1 1 1 5 1 1 0",
+      "19": "0 1 1 1 5 1 1 1 5 2 5 1 1 1 5 1 1 1 0",
+      "20": "0 1 1 1 1 5 1 1 5 3 4 5 1 1 5 1 1 1 1 0",
+      "21": "0 1 1 1 1 5 1 1 1 5 2 5 1 1 1 5 1 1 1 1 0",
+      "22": "0 1 1 1 5 1 1 1 1 5 3 4 5 1 1 1 1 5 1 1 1 0",
+      "23": "0 1 1 1 1 5 1 1 1 1 5 2 5 1 1 1 1 5 1 1 1 1 0",
+      "24": "0 1 1 1 1 5 1 1 1 1 5 3 4 5 1 1 1 1 5 1 1 1 1 0"
+    }
+  },
+  "unique": [
+    "ancientwarfare:town_unique_norska/norska_town_gen_thing_meeting_place"
+  ],
+  "main": [
+    "ancientwarfare:town_structures_norska/norska_town_gen_main_waystone",
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_place",
+    "ancientwarfare:town_structures_norska/norska_town_gen_council_house",
+    "ancientwarfare:town_structures_norska/norska_town_gen_mage_tower",
+    "ancientwarfare:town_structures_norska/norska_town_gen_tavern_baldurs_bladdered",
+    "ancientwarfare:town_structures_norska/norska_town_gen_tavern_wodins_rest",
+    "ancientwarfare:town_structures_norska/norska_town_gen_grain_store",
+    "ancientwarfare:town_structures_norska/norska_town_gen_meeting_hall",
+    "ancientwarfare:town_structures_norska/norska_town_gen_brewery_ale_estriude_rustic",
+    "ancientwarfare:town_structures_norska/norska_town_gen_adventurers_house",
+    "ancientwarfare:town_structures_norska/norska_town_gen_blood_jarls_house"
+  ],
+  "houses": {
+    "ancientwarfare:town_structures_norska/norska_town_gen_blacksmiths_small": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_house1": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_house2": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_house3": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel1": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel2": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel3": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel4": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_carpenter_spruce": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_glass_worker": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_jewel": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_pottery": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_tannery_zawa": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_stone_trader": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_chips_and_drinks": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_stalls1": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_stalls2": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_tavern": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_blacksmiths_medium": 2
+  },
+  "decoration": {
+    "ancientwarfare:town_cosmetic_norska/norska_town_gen_stables": 2,
+    "ancientwarfare:town_cosmetic_norska/norska_town_gen_workshed": 2,
+    "ancientwarfare:town_cosmetic_norska/norska_town_gen_pig_pen": 2,
+    "ancientwarfare:town_cosmetic_norska/norska_town_gen_hen_house": 2,
+    "ancientwarfare:town_cosmetic_norska/norska_town_gen_woodpile": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_large1": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_large2": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_large3": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_medium1": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_small1": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_small2": 2
+  },
+  "surroundings": {
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_boat": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_field_large": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_field_small": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_barn": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_peasant_farm_tiny": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_mine": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_feasting_hall": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_beacon_tower": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_guard_tower": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_lumberjack_large": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_spruce_village_pond": 2,
+    "ancientwarfare:town_structures_norska/norska_town_gen_berserker_training": 1,
+    "ancientwarfare:town_structures_norska/norska_town_gen_lumberjack_small": 1
+  }
+}

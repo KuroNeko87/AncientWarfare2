@@ -19,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -81,15 +82,21 @@ public final class BulkConverter {
 		if (!files.isEmpty() && !LegacyConverter.upgradeWorks(server.getFixerUpper())) {
 			throw new IOException("a mod here keeps Minecraft from upgrading old creatures, so they would come out wrong. Convert in an instance with only Ancient Warfare, then use the finished datapack here");
 		}
+		List<Path> towns;
+		try (Stream<Path> walk = Files.walk(input())) {
+			towns = walk.filter(p -> p.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".awt")).sorted().toList();
+		}
 		int lists = Files.exists(input().resolve(LegacyTrades.FILE)) ? LegacyTrades.convert(input().resolve(LegacyTrades.FILE), BuildingExporter.root().resolve(namespace), namespace, server.getFixerUpper(), overwrite) : 0;
-		if (files.isEmpty() && lists == 0) {
-			throw new IOException("put .aws files into " + BuildingExporter.root().getFileName() + "/legacy_input first");
+		if (files.isEmpty() && lists == 0 && towns.isEmpty()) {
+			throw new IOException("put .aws or .awt files into " + BuildingExporter.root().getFileName() + "/legacy_input first");
 		}
 		Path pack = BuildingExporter.root().resolve(namespace);
 		List<String> report = new ArrayList<>();
 		report.add("file,building,size,status,replaced,fallback,removed,waiting_for_port,uncovered,details");
 		Map<String, Integer> waiting = new TreeMap<>();
 		Set<String> names = new HashSet<>();
+		Map<String, ResourceLocation> byName = new HashMap<>(); // for towns: what is there already, then what is converted now
+		net.shadowmage.ancientwarfare.structure.building.Buildings.all().values().forEach(b -> byName.put(b.title(), b.id()));
 		int converted = 0;
 		int failed = 0;
 		int withNotes = 0;
@@ -114,6 +121,7 @@ public final class BulkConverter {
 			try {
 				AwsTemplate template = AwsTemplate.parse(Files.readAllBytes(file));
 				LegacyConverter converter = new LegacyConverter(template, id, states);
+				byName.put(template.name(), id);
 				if (library) {
 					PlacementReport check = new PlacementReport();
 					libraries.add(place, name.substring(folder.length()), converter, check);
@@ -151,6 +159,20 @@ public final class BulkConverter {
 		}
 		if (library) {
 			libraries.finish();
+		}
+		for (Path file : towns) {
+			String relative = input().relativize(file).toString().replace('\\', '/');
+			LegacyTowns town = new LegacyTowns(byName::get, states);
+			try {
+				ResourceLocation id = town.convert(file, pack, namespace, overwrite);
+				converted++;
+				withNotes += town.notes.isEmpty() ? 0 : 1;
+				report.add(String.join(",", csv(relative), id.toString(), "town", "converted", "", "", "", "", "", csv(String.join("; ", town.notes))));
+			}
+			catch (IOException | RuntimeException e) {
+				failed++;
+				report.add(String.join(",", csv(relative), "", "town", "FAILED", "", "", "", "", "", csv(String.valueOf(e))));
+			}
 		}
 		Path reports = BuildingExporter.root().resolve("reports");
 		Files.createDirectories(reports);

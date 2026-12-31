@@ -8,6 +8,8 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.BlockPos;
 import java.util.Set;
 import net.shadowmage.ancientwarfare.structure.command.WorldgenCommand;
+import net.shadowmage.ancientwarfare.structure.town.TownTypes;
+import net.shadowmage.ancientwarfare.structure.town.Towns;
 import net.shadowmage.ancientwarfare.structure.worldgen.WorldGenerator;
 import net.shadowmage.ancientwarfare.structure.worldgen.TerritoryTypes;
 import net.minecraft.core.registries.Registries;
@@ -51,6 +53,7 @@ public final class StructureEvents {
 		event.addListener(new Buildings(event.getConditionContext()));
 		event.addListener(new Encounters(event.getConditionContext()));
 		event.addListener(new TerritoryTypes(event.getConditionContext()));
+		event.addListener(new TownTypes(event.getConditionContext()));
 		event.addListener(new BiomeBlocks(event.getConditionContext()));
 		event.addListener(new LootPlans(event.getConditionContext()));
 	}
@@ -100,6 +103,7 @@ public final class StructureEvents {
 		BuildingPlacer.clearUndo();
 		Encounters.clear();
 		LootPlans.clear();
+		TownTypes.clear();
 		BiomeBlocks.clear();
 		SpawnerScheduler.clear();
 		EncounterMobs.clear();
@@ -110,6 +114,7 @@ public final class StructureEvents {
 		if (event.getLevel() instanceof ServerLevel level) {
 			SpawnerScheduler.tick(level);
 			WorldGenerator.tick(level);
+			Towns.of(level).tick(level);
 			BuildJobs.of(level).tick(level);
 			if (level.getGameTime() % 10 == 0) {
 				EncounterMobs.tickBars(level);

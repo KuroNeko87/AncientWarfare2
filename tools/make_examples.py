@@ -362,4 +362,24 @@ def hamlet():
     pool("square", ("square", 1)); pool("homes", ("home", 2), ("shop", 1))
 
 
-watchtower(); farm(); settlement(); hamlet()
+
+def towns():
+    """A kind of town of its own, made of buildings that come with the mod, and two of the mod's own towns changed."""
+    p = Pack("aw_towns", "Ancient Warfare example: a new kind of town, one changed and one taken away")
+    norska = lambda n: f"ancientwarfare:town_{n}"
+    p.json("aw_towns/fishing_village.json", {
+        "comment": "Six to eight chunks wide, a fence of houses around a meeting place, no walls. It comes to beaches and rivers of any territory",
+        "weight": 100, "cluster_value": 40, "min_size": 6, "max_size": 7, "block_size": 32, "plot_size": 3, "outskirts": 1, "empty_plots": 5, "villagers_per_chunk": 0.5, "biomes": ["#minecraft:is_beach", "minecraft:plains"],
+        "streets": ["minecraft:gravel", "minecraft:gravel", "minecraft:dirt_path"], "lamp": norska("cosmetic_norska/norska_town_gen_lamppost"), "unique": [norska("unique_norska/norska_town_gen_thing_meeting_place")],
+        "main": [norska("structures_norska/norska_town_gen_craftsman_boat"), norska("structures_norska/norska_town_gen_market_tavern")],
+        "houses": {norska(f"house_norska/norska_town_gen_hovel{i}"): 2 for i in range(1, 5)}, "decoration": {norska("structures_norska/norska_town_gen_market_stalls1"): 1}})
+    p.json("aw_towns/walled_camp.json", {
+        "comment": "Walls without patterns: gates in the middle of each side, everything else by weight", "weight": 20, "cluster_value": 60, "min_size": 8, "max_size": 9, "biomes": ["#minecraft:is_taiga"],
+        "walls": {"style": "random", "sections": {n: {"building": norska(f"wall_norska/norska_town_wall_{f}"), "part": part, "weight": w} for n, f, part, w in (("corner", "corner", "corner", 1), ("plain", "straight", "wall", 4),
+                  ("tower", "tower", "wall", 1), ("gate", "gate", "gate", 1), ("left", "gate_l", "left_gate", 1), ("right", "gate_r", "right_gate", 1))}},
+        "houses": {norska("house_norska/norska_town_gen_house1"): 1, norska("house_norska/norska_town_gen_house2"): 1}})
+    p.ns = "ancientwarfare"
+    p.json("aw_towns/undead_unwalled_graveyard.json", {"comment": "The same name as in the mod: this file counts instead. No more open graveyards", "enabled": False})
+
+
+watchtower(); farm(); settlement(); hamlet(); towns()

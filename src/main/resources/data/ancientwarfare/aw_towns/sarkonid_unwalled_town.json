@@ -1,0 +1,98 @@
+{
+  "territory": "sarkonid",
+  "weight": 70,
+  "cluster_value": 250,
+  "min_size": 8,
+  "max_size": 10,
+  "block_size": 48,
+  "plot_size": 3,
+  "outskirts": 2,
+  "empty_plots": 1,
+  "prevent_hostile_spawns": true,
+  "set_biome": "minecraft:mutated_desert",
+  "legacy_biomes": [
+    "environs:sandstone_ranges",
+    "nt:sahel",
+    "minecraft:mutated_desert",
+    "traverse:desert_shrubland",
+    "minecraft:desert_hills",
+    "nt:tropical_desert",
+    "byg:bsonorandesert"
+  ],
+  "legacy_dimensions": [
+    "0"
+  ],
+  "streets": [
+    "minecraft:dirt_path"
+  ],
+  "lamp": "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_lamp",
+  "unique": [
+    "ancientwarfare:town_unique_sarkonid/sarkonid_town_gen_town_hall"
+  ],
+  "main": [
+    "ancientwarfare:town_structures_sarkonid/sarkonid_town_gen_main_oasis",
+    "ancientwarfare:town_cosmetic_generic/sarkonid_town_gen_waystone",
+    "ancientwarfare:town_structures_sarkonid/sarkonid_town_gen_market_square",
+    "ancientwarfare:town_structures_sarkonid/sarkonid_town_gen_inn",
+    "ancientwarfare:town_structures_sarkonid/sarkonid_town_gen_main_church",
+    "ancientwarfare:town_structures_sarkonid/sarkonid_town_gen_barracks"
+  ],
+  "houses": {
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house1": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house2": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house3": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house4": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house5": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house6": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house7": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house8": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house9": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house10": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house11": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house12": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house13": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house14": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house15": 2,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_guard_tower": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_mini_church": 1
+  },
+  "decoration": {
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_chicken_pen": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_cow_pen": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_pig_pen": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field1": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field2": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field3": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field4_rustic": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field5_rustic": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_hay_shack": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_lamp_post2": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_lamp_post1": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_llama1_parking": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_llama2_parking1": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_llama2_parking2": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_llama3_parking": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_palm_tree": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_palm_tree2": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_pic_nic": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_water_tank1": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_water_tank2": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_work_shed": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_cacti": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_well": 1
+  },
+  "surroundings": {
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_chicken_pen": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_cow_pen": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_pig_pen": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field1": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field2": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field3": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field4_rustic": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_field5_rustic": 1,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_hay_shack": 2,
+    "ancientwarfare:town_cosmetic_sarkonid/sarkonid_town_gen_fill_llama1_parking": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_house14": 1,
+    "ancientwarfare:town_house_sarkonid/sarkonid_town_gen_guard_tower": 1
+  }
+}

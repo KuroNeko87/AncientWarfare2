@@ -51,6 +51,7 @@ public class BuildJobs extends SavedData {
 		/** Where a building goes up that came by itself; null for those somebody has ordered. */
 		@Nullable
 		private BoundingBox wild;
+		private boolean town;
 		private boolean held;
 		/** Asked for while the building was still going up. */
 		private boolean takeBack;
@@ -100,6 +101,7 @@ public class BuildJobs extends SavedData {
 			job.restored = j.getInt("restored");
 			job.kept = j.getInt("kept");
 			job.takeBack = j.getBoolean("takeBack");
+			job.town = j.getBoolean("town");
 			int[] b = j.getIntArray("wild");
 			job.wild = b.length == 6 ? new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
 			jobs.waiting.add(job);
@@ -132,6 +134,9 @@ public class BuildJobs extends SavedData {
 			t.putInt("restored", job.restored);
 			t.putInt("kept", job.kept);
 			t.putBoolean("takeBack", job.takeBack);
+			if (job.town) {
+				t.putBoolean("town", true);
+			}
 			if (job.wild != null) {
 				t.putIntArray("wild", new int[] {job.wild.minX(), job.wild.minY(), job.wild.minZ(), job.wild.maxX(), job.wild.maxY(), job.wild.maxZ()});
 			}
@@ -163,7 +168,13 @@ public class BuildJobs extends SavedData {
 
 	/** A building that comes by itself. Nobody can take it back, and those that somebody has ordered go first. */
 	public void addWild(ServerLevel level, BuildPlan plan) {
+		addWild(level, plan, false);
+	}
+
+	/** @param town whether it is one of the many of a town, which looks after everything else */
+	public void addWild(ServerLevel level, BuildPlan plan, boolean town) {
 		Job job = new Job(null, plan.save(), null, Phase.BUILD);
+		job.town = town;
 		job.wild = plan.box();
 		hold(level, job, true);
 		waiting.add(job);
@@ -171,17 +182,22 @@ public class BuildJobs extends SavedData {
 	}
 
 	/** Keeps the land loaded until the building stands. */
-	private static void hold(ServerLevel level, Job job, boolean on) {
+	private void hold(ServerLevel level, Job job, boolean on) {
 		if (job.wild != null && job.held != on) {
 			job.held = on;
 			WorldGenerator.chunks(job.wild).forEach(c -> {
 				if (on) {
 					level.getChunkSource().addRegionTicket(TICKET, c, 0, c);
-				} else {
-					level.getChunkSource().removeRegionTicket(TICKET, c, 0, c);
+				} else if (waiting.stream().noneMatch(j -> j != job && j.held && j.wild.minX() >> 4 <= c.x && j.wild.maxX() >> 4 >= c.x && j.wild.minZ() >> 4 <= c.z && j.wild.maxZ() >> 4 >= c.z)) {
+					level.getChunkSource().removeRegionTicket(TICKET, c, 0, c); // unless the next one stands in it too
 				}
 			});
 		}
+	}
+
+	/** Whether something is still to be built in there. */
+	public boolean busy(BoundingBox box) {
+		return waiting.stream().anyMatch(j -> j.wild != null && j.wild.intersects(box));
 	}
 
 	public int wild() {
@@ -436,8 +452,12 @@ public class BuildJobs extends SavedData {
 		if (done.building.foundation().depth() > 0) {
 			BuildingPlacer.foundation(level, done.building, done.box());
 		}
-		StructureRecords.of(level).add(level, done.building, done.box());
-		if (job.wild != null) {
+		StructureRecords.Entry entry = StructureRecords.of(level).add(level, done.building, done.box());
+		if (job.town) {
+			if (entry.plain(level)) { // a town has hundreds of benches and trees, and its own entry speaks for them
+				StructureRecords.of(level).remove(entry);
+			}
+		} else if (job.wild != null) {
 			WorldGenerator.finished(level, done);
 		} else {
 			tell(level, job, Component.translatable("message.ancientwarfarestructure.job_done", done.building.title()));

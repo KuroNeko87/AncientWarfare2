@@ -1,0 +1,180 @@
+{
+  "territory": "nogg",
+  "weight": 250,
+  "cluster_value": 250,
+  "min_size": 10,
+  "max_size": 16,
+  "block_size": 48,
+  "plot_size": 3,
+  "outskirts": 2,
+  "prevent_hostile_spawns": true,
+  "set_biome": "minecraft:birch_forest",
+  "legacy_biomes": [
+    "nt:cold_birch_forest_hills",
+    "nt:cold_birch_forest",
+    "minecraft:birch_forest",
+    "traverse:birch_forested_hills",
+    "nt:birch_hills",
+    "minecraft:birch_forest_hills"
+  ],
+  "legacy_dimensions": [
+    "0"
+  ],
+  "streets": [
+    "minecraft:coarse_dirt",
+    "minecraft:dirt_path"
+  ],
+  "lamp": "ancientwarfare:town_cosmetic_nogg/nogg_town_gen_lamp_post",
+  "walls": {
+    "style": "pattern",
+    "size": 16,
+    "sections": {
+      "0": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_corner",
+        "part": "corner",
+        "weight": 10
+      },
+      "1": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_straight_section",
+        "part": "wall",
+        "weight": 10
+      },
+      "2": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_gate",
+        "part": "gate",
+        "weight": 10
+      },
+      "3": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_rgate",
+        "part": "right_gate",
+        "weight": 10
+      },
+      "4": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_lgate",
+        "part": "left_gate",
+        "weight": 10
+      },
+      "5": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_supply_section",
+        "part": "wall",
+        "weight": 10
+      },
+      "6": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_stairs_section",
+        "part": "wall",
+        "weight": 10
+      },
+      "7": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_ballistae_wall",
+        "part": "wall",
+        "weight": 10
+      },
+      "8": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_left_gate_tower",
+        "part": "wall",
+        "weight": 10
+      },
+      "9": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_right_gate_tower",
+        "part": "wall",
+        "weight": 10
+      },
+      "10": {
+        "building": "ancientwarfare:town_wall_nogg/nogg_city_walls_horn_tower_wall",
+        "part": "wall",
+        "weight": 10
+      }
+    },
+    "patterns": {
+      "6": "0 6 4 3 6 0",
+      "7": "0 6 8 2 9 6 0",
+      "8": "0 6 5 4 3 7 6 0",
+      "9": "0 6 7 8 2 9 7 6 0",
+      "10": "0 6 7 5 4 3 1 7 6 0",
+      "11": "0 6 7 5 8 2 9 1 7 6 0",
+      "12": "0 6 7 5 1 4 3 10 1 7 6 0",
+      "13": "0 6 7 5 1 8 2 9 1 5 7 6 0",
+      "14": "0 6 7 5 1 10 4 3 10 1 5 7 6 0",
+      "15": "0 6 7 5 1 1 8 2 9 1 1 5 7 6 0",
+      "16": "0 6 7 5 10 1 1 4 3 10 1 5 7 1 6 0",
+      "17": "0 6 1 7 5 1 10 8 2 9 10 5 7 1 1 6 0",
+      "18": "0 6 1 5 7 1 1 10 4 3 1 1 5 7 10 1 6 0",
+      "19": "0 6 1 5 7 1 1 10 8 2 9 1 1 5 7 1 1 6 0",
+      "20": "0 1 6 1 7 10 1 5 1 4 3 1 5 1 10 7 1 6 1 0",
+      "21": "0 1 6 1 10 7 5 1 1 8 2 9 1 1 5 7 10 1 6 1 0",
+      "22": "0 1 6 1 5 7 1 1 1 10 4 3 10 1 1 7 1 5 1 6 1 0",
+      "23": "0 6 1 5 1 10 7 1 5 1 8 2 9 1 5 1 7 10 1 1 6 1 0",
+      "24": "0 6 7 5 1 10 1 5 7 6 10 4 3 10 1 1 1 10 1 5 7 6 1 0"
+    }
+  },
+  "unique": [
+    "ancientwarfare:town_unique_nogg/nogg_town_gen_town_hall"
+  ],
+  "main": [
+    "ancientwarfare:town_cosmetic_generic/waypoint_shrine_town",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_clock_tower",
+    "ancientwarfare:town_unique_nogg/nogg_town_gen_market_square",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_well_square",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_court_magicians_house",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_unseen_university",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_tavern",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_mucky_duck_inn",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_market_place",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_royal_bank",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_church_small",
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_shop_gems_bop"
+  ],
+  "houses": {
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house1": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house2": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house3": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house4": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house5": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house6": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house7": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house8": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house9": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house10": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house11": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house12": 2,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house13": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_weapon_dealer": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_bakery": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_health_care": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_forge": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_inn": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_restaurant": 1
+  },
+  "decoration": {
+    "ancientwarfare:town_cosmetic_generic/town_gen_birch_tree_medium1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_birch_tree_large1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_birch_tree_small1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_birch_tree_tall_thin": 1,
+    "ancientwarfare:town_cosmetic_nogg/nogg_town_gen_hen_house": 1,
+    "ancientwarfare:town_cosmetic_nogg/nogg_town_gen_pig_pen": 1,
+    "ancientwarfare:town_cosmetic_nogg/nogg_town_gen_stables": 1,
+    "ancientwarfare:town_cosmetic_nogg/nogg_town_gen_work_shed": 1
+  },
+  "surroundings": {
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_charcoal_burner": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_medium_field_mixed": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_medium_field_wheat": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_large_field_wheat": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_small_field_mixed": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_blacksmith_and_stables": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_horse_trader": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_lumberjacks": 2,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_watermill": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_windmill": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_apple_orchard_rustic": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_birch_tree_village_pond": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house1": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house2": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house3": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house4": 1,
+    "ancientwarfare:town_house_nogg/nogg_town_gen_house5": 1,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_arborist": 3,
+    "ancientwarfare:town_cosmetic_generic/guild_town_gen_freelancer_camp": 3,
+    "ancientwarfare:town_structures_nogg/nogg_town_gen_smingol_large_invasion_force": 1
+  }
+}

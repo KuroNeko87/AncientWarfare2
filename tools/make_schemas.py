@@ -46,9 +46,22 @@ worldgen = closed(
     border=whole(0, 64, "Width of the slope around it"), leveling=whole(0, 384, "How much higher the land around may be"), fill=whole(0, 384, "How much lower. Default: the depth of the foundation"),
     min_height={"type": "integer", "minimum": -2048, "maximum": 2048}, max_height={"type": "integer", "minimum": -2048, "maximum": 2048}, min_water_depth=whole(0, 384), max_water_depth=whole(0, 384), min_depth=whole(0, 384), max_depth=whole(0, 384),
     min_cover=whole(0, 384), flying_height=whole(0, 384), keep_terrain=d(BOOL, "The land is not touched"), min_distance_from_spawn=whole(0, 30_000_000), mods=d(words, "Mods it was made with, see mod_distance_from_spawn in the settings"),
-    swap_biome_blocks=d(BOOL, "Not used yet"), prevent_hostile_spawns=d(BOOL, "Not used yet"), set_biome=d(TEXT, "Not used yet"), biomes=d(words, "Ids or #tags. Without a list of biomes it goes nowhere"), excluded_biomes=d(words, "Everywhere but there"),
+    swap_biome_blocks=d(BOOL, "Blocks follow aw_biome_blocks"), prevent_hostile_spawns=d(BOOL, "No monsters appear inside until it is taken"), set_biome=d(TEXT, "The land under it gets this biome"), biomes=d(words, "Ids or #tags. Without a list of biomes it goes nowhere"), excluded_biomes=d(words, "Everywhere but there"),
     dimensions=d(words, "Default: the overworld"), excluded_dimensions=words, legacy_biomes=old, legacy_excluded_biomes=old, legacy_biome_groups=old, legacy_dimensions=old, legacy_excluded_dimensions=old)
 territory = closed(**conditions, comment=comment, enabled=BOOL, max_radius=whole(1, 64, "In chunks"), value_per_chunk=d(NUMBER, "Budget for buildings"), chance=d(NUMBER, "Multiplies generation_chance"), weight=d(NUMBER, "How often it is chosen"))
+
+DRAW = d(table(whole(0, 1000), ID), "Buildings with their weight")
+SECTION = closed(["building"], building=ID, part=one("wall", "corner", "gate", "left_gate", "right_gate"), weight=whole(0, 1_000_000))
+PLACE = ("territory", "weight", "cluster_value", "set_biome", "prevent_hostile_spawns", "min_distance_from_spawn", "biomes", "excluded_biomes", "dimensions", "excluded_dimensions", "legacy_biomes", "legacy_excluded_biomes",
+         "legacy_dimensions", "legacy_excluded_dimensions")
+town = closed(
+    **conditions, comment=comment, enabled=BOOL, **{k: worldgen["properties"][k] for k in PLACE},
+    min_size=whole(4, 32, "Both sides at least, in chunks"), max_size=whole(4, 32, "A side gets one chunk longer than this at most"), block_size=whole(4, 256, "Blocks from one street to the next"),
+    plot_size=whole(1, 64, "Buildings are lined up to it"), margin=whole(0, 32, "Free space beside a building"), outskirts=whole(0, 8, "Land outside the walls, in chunks"), empty_plots=whole(0, 100, "Chance that a plot stays empty"),
+    villagers_per_chunk={"type": "number", "minimum": 0, "maximum": 16}, streets=many(TEXT, description="Block states, taken at random. Default: gravel"), lamp=ID,
+    walls=closed(style=one("none", "corners", "random", "pattern"), size=whole(1, 16, "How thick"), sections=table(SECTION), comment=comment,
+        patterns=d(table(TEXT, {"pattern": "^[0-9]+$"}), "By length in sections of 16 blocks: names of sections, corners included")),
+    unique=many(ID, description="One of these, in the middle"), main=many(ID, description="Each of these once, if there is room"), houses=DRAW, decoration=DRAW, surroundings=DRAW)
 
 building = closed(
     **conditions, comment=comment, template=d(ID, "The structure file. Default: the id of this file"),
@@ -134,7 +147,7 @@ library = closed(["buildings"], **conditions, comment=comment, buildings=table({
 
 swaps = closed(["biomes", "blocks"], **conditions, comment=comment, biomes={"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Ids or #tags"}, blocks={"type": "object", "additionalProperties": {"type": "string"}, "description": "What stands there instead, by block"})
 
-SCHEMAS = {"aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+SCHEMAS = {"aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_towns": ("Town", town), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():

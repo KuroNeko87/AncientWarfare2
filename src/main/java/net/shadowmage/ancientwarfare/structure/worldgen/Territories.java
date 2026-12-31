@@ -162,7 +162,7 @@ public class Territories extends SavedData {
 		return uniques.contains(unique);
 	}
 
-	void built(@Nullable Territory where, String building, int value, boolean unique) {
+	public void built(@Nullable Territory where, String building, int value, boolean unique) {
 		if (where != null) {
 			where.used += value;
 		}
@@ -252,7 +252,7 @@ public class Territories extends SavedData {
 	}
 
 	@Nullable
-	static <T> T pick(List<T> from, ToIntFunction<T> weight, RandomSource random) {
+	public static <T> T pick(List<T> from, ToIntFunction<T> weight, RandomSource random) {
 		long total = from.stream().mapToLong(weight::applyAsInt).sum();
 		if (total <= 0) {
 			return null;

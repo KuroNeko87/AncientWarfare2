@@ -94,6 +94,10 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `worldgen.spawn_protection_radius` | `400` | No buildings this near to where the world begins, in blocks. Range: 0 ~ 1000000. |
 | `worldgen.mod_distance_from_spawn` | `["iceandfire=1000", "ebwizardry=500"]` | How far from the beginning of the world buildings come that were made with things of a certain mod, as "mod=blocks". |
 | `worldgen.disabled_territories` | `[]` | Territories that never come, with all their buildings. /aw worldgen list names them. |
+| `worldgen.towns` | `true` | Whole towns, with walls, streets and houses. What they are made of is in data/&lt;namespace>/aw_towns. |
+| `worldgen.town_chance` | `0.125` | The chance that a town is tried in a new chunk. Few places are flat and wide enough, and town_distance keeps them apart, so far fewer come. Range: 0.0 ~ 1.0. |
+| `worldgen.town_distance` | `1440` | From the middle of one town to the next, in blocks. Range: 0 ~ 1000000. |
+| `worldgen.disabled_towns` | `[]` | Kinds of towns that never come. /aw worldgen towns names them. Ids, or patterns with *. |
 
 ## People (server)
 

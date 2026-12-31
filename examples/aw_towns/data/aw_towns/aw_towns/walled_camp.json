@@ -1,0 +1,49 @@
+{
+  "comment": "Walls without patterns: gates in the middle of each side, everything else by weight",
+  "weight": 20,
+  "cluster_value": 60,
+  "min_size": 8,
+  "max_size": 9,
+  "biomes": [
+    "#minecraft:is_taiga"
+  ],
+  "walls": {
+    "style": "random",
+    "sections": {
+      "corner": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_corner",
+        "part": "corner",
+        "weight": 1
+      },
+      "plain": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_straight",
+        "part": "wall",
+        "weight": 4
+      },
+      "tower": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_tower",
+        "part": "wall",
+        "weight": 1
+      },
+      "gate": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate",
+        "part": "gate",
+        "weight": 1
+      },
+      "left": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate_l",
+        "part": "left_gate",
+        "weight": 1
+      },
+      "right": {
+        "building": "ancientwarfare:town_wall_norska/norska_town_wall_gate_r",
+        "part": "right_gate",
+        "weight": 1
+      }
+    }
+  },
+  "houses": {
+    "ancientwarfare:town_house_norska/norska_town_gen_house1": 1,
+    "ancientwarfare:town_house_norska/norska_town_gen_house2": 1
+  }
+}

@@ -102,7 +102,7 @@ Anything longer than 48 blocks in any direction is cut into 48-block pieces auto
 | `/aw structure export` | Export the held scanner's selection |
 | `/aw structure packs` | Packs of buildings by category, and which are switched off |
 | `/aw structure convert <namespace> library` | The same as the next, but as a [library](datapack-reference.md#datanamespaceaw_librarycategorypackjson): one description for each folder and compact files, about a twentieth of the size |
-| `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4). If `faction_trade_lists.json` of a 1.12.2 instance (`config/ancientwarfare/registry/npc`) lies there too, its trade lists are converted as well. Do it in an instance with only Ancient Warfare: some mods keep Minecraft from upgrading old creatures, and the command then refuses |
+| `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4). Town files (`.awt`) beside them become [`aw_towns`](datapack-reference.md#datanamespaceaw_townsnamejson); they find their buildings by name among those converted now and those already there. If `faction_trade_lists.json` of a 1.12.2 instance (`config/ancientwarfare/registry/npc`) lies there too, its trade lists are converted as well. Do it in an instance with only Ancient Warfare: some mods keep Minecraft from upgrading old creatures, and the command then refuses |
 
 ## A pack of your own
 

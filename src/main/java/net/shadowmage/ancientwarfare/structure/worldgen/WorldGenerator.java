@@ -33,6 +33,7 @@ import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
 import net.shadowmage.ancientwarfare.structure.building.BuildPlan;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
 import net.shadowmage.ancientwarfare.structure.conquest.StructureRecords;
+import net.shadowmage.ancientwarfare.structure.town.Towns;
 import net.shadowmage.ancientwarfare.structure.worldgen.Territories.Territory;
 
 /**
@@ -74,8 +75,8 @@ public final class WorldGenerator {
 		}
 
 		private void need(ServerLevel level, List<ChunkPos> chunks) {
+			release(level); // first: a chunk in both has only one ticket
 			chunks.forEach(c -> level.getChunkSource().addRegionTicket(TICKET, c, 0, c));
-			release(level);
 			tickets = chunks;
 		}
 
@@ -118,7 +119,11 @@ public final class WorldGenerator {
 	}
 
 	public static boolean on(ServerLevel level) {
-		return AWStructureConfig.WORLDGEN.get() && AWStructureConfig.WORLDGEN_BUILDINGS.get() && level.getServer().getWorldData().worldGenOptions().generateStructures() && !Catalog.get().isEmpty();
+		return AWStructureConfig.WORLDGEN.get() && level.getServer().getWorldData().worldGenOptions().generateStructures() && (single() || Towns.on(level));
+	}
+
+	private static boolean single() {
+		return AWStructureConfig.WORLDGEN_BUILDINGS.get() && !Catalog.get().isEmpty();
 	}
 
 	// ---- new land
@@ -158,7 +163,7 @@ public final class WorldGenerator {
 
 	private static boolean ours(ServerLevel level, long chunk) {
 		Work work = WORK.get(level);
-		return work != null && work.attempt != null && work.attempt.tickets.stream().anyMatch(t -> t.toLong() == chunk) || BuildJobs.of(level).holds(chunk);
+		return work != null && work.attempt != null && work.attempt.tickets.stream().anyMatch(t -> t.toLong() == chunk) || BuildJobs.of(level).holds(chunk) || Towns.of(level).holds(chunk);
 	}
 
 	@SubscribeEvent
@@ -199,7 +204,11 @@ public final class WorldGenerator {
 			if (territories.chosen.isEmpty() || BuildJobs.of(level).wild() >= WAITING) {
 				return;
 			}
-			ChunkPos c = new ChunkPos(territories.chosen.firstLong());
+			long next = next(territories, Towns.of(level));
+			if (next == ChunkPos.INVALID_CHUNK_POS) {
+				return;
+			}
+			ChunkPos c = new ChunkPos(next);
 			work.attempt = new Attempt(c, random(level, c.x, c.z, 1), level.getGameTime());
 			work.attempt.need(level, List.of(c));
 		}
@@ -239,6 +248,18 @@ public final class WorldGenerator {
 		work.statistics.slowest = Math.max(work.statistics.slowest, System.nanoTime() - start);
 	}
 
+	/** The first of them where no town can come any more. Only some are looked at, because this is asked every tick. */
+	private static long next(Territories territories, Towns towns) {
+		int looked = 0;
+		for (var it = territories.chosen.iterator(); it.hasNext() && looked < 16; looked++) {
+			long c = it.nextLong();
+			if (!towns.undecided(c)) {
+				return c;
+			}
+		}
+		return ChunkPos.INVALID_CHUNK_POS;
+	}
+
 	public static List<ChunkPos> chunks(BoundingBox b) {
 		return ChunkPos.rangeClosed(new ChunkPos(b.minX() >> 4, b.minZ() >> 4), new ChunkPos(b.maxX() >> 4, b.maxZ() >> 4)).toList();
 	}
@@ -259,7 +280,8 @@ public final class WorldGenerator {
 		if (Mth.square(x * 16.0D - spawn.getX()) + Mth.square(z * 16.0D - spawn.getZ()) < Mth.square((double) AWStructureConfig.SPAWN_PROTECTION.get())) {
 			return false;
 		}
-		Territory t = territories.claim(level, x, z);
+		Towns.of(level).offer(level, x, z);
+		Territory t = single() ? territories.claim(level, x, z) : null;
 		return t != null && random(level, x, z, 0).nextFloat() < AWStructureConfig.GENERATION_CHANCE.get() * TerritoryTypes.get(t.name).chance() * LibraryConfig.territory(t.name);
 	}
 
@@ -340,7 +362,7 @@ public final class WorldGenerator {
 	}
 
 	/** Those that stand and those that are being built. */
-	private static List<Map.Entry<String, BoundingBox>> standing(ServerLevel level) {
+	public static List<Map.Entry<String, BoundingBox>> standing(ServerLevel level) {
 		List<Map.Entry<String, BoundingBox>> out = new ArrayList<>(BuildJobs.of(level).wildBoxes());
 		StructureRecords.of(level).entries().forEach(e -> out.add(Map.entry(e.building.toString(), e.box)));
 		return out;
@@ -418,11 +440,16 @@ public final class WorldGenerator {
 		}
 		for (int x = b.minX() - s.border(); x <= b.maxX() + s.border(); x++) {
 			for (int z = b.minZ() - s.border(); z <= b.maxZ() + s.border(); z++) {
-				BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
-				if (level.getBiome(top).value().shouldSnow(level, top)) {
-					Ground.set(level, top, net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState());
-				}
+				snow(level, x, z);
 			}
+		}
+	}
+
+	/** On whatever has been put there, where it is cold enough. */
+	public static void snow(ServerLevel level, int x, int z) {
+		BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
+		if (level.getBiome(top).value().shouldSnow(level, top)) {
+			Ground.set(level, top, net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState());
 		}
 	}
 }

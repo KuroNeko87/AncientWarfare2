@@ -53,7 +53,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-054 | M5 | done | Compare the rest of the friendlier behaviour of the fork; friendly fire |
 | W-055 | M5 | done | Spell Engine as second spell provider |
 | W-060 | M6a | done | World generation from the recorded settings, spacing applied once, correct height |
-| W-061 | M6a | open | Territories and towns (the town hall block is in M3a) |
+| W-061 | M6a | done | Territories and towns (the town hall block is in M3a) |
 | W-062 | M6a | done | Foundation: leveling, borders, biome block swaps |
 | W-063 | M6a | done | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |

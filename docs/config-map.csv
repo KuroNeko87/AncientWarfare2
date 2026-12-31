@@ -102,14 +102,14 @@ npc,01_shared_settings,npc_repack_creative_only,repackCreativeOnly,ancientwarfar
 npc,01_shared_settings,npc_death_keep_orders_items,persistOrdersOnDeath,ancientwarfare-npc-server.toml,hired.keep_orders,ported,M3a,
 structure,worldGenCategory,template_extension,"""aws""",data/<ns>/structures,,replaced,M2,templates are vanilla structure files in datapacks; .aws only through the converter
 structure,worldGenCategory,enable_structure_generation,enableStructureGeneration,ancientwarfare-structure-server.toml,worldgen.buildings,ported,M6a,
-structure,worldGenCategory,enable_town_generation,enableTownGeneration,,,pending,M6a,
+structure,worldGenCategory,enable_town_generation,enableTownGeneration,ancientwarfare-structure-server.toml,worldgen.towns,ported,M6a,
 structure,worldGenCategory,load_default_structure_pack,loadDefaultPack,ancientwarfare-library-common.toml,library.use_built_in_packs,ported,M6a,with toggles and frequencies for each pack and category
 structure,worldGenCategory,random_generation_chance,randomGenerationChance,ancientwarfare-structure-server.toml,worldgen.generation_chance,ported,M6a,
 structure,worldGenCategory,chunk_cluster_value,chunkClusterValue,ancientwarfare-structure-server.toml,worldgen.chunk_cluster_value,ported,M6a,
 structure,worldGenCategory,spawn_protection_radius,spawnProtectionRange,ancientwarfare-structure-server.toml,worldgen.spawn_protection_radius,ported,M6a,
 structure,02_server_settings,enable_world_generation,enableWorldGen,ancientwarfare-structure-server.toml,worldgen.enabled,ported,M6a,
-structure,worldGenCategory,town_min_distance,townClosestDistance,,,pending,M6a,
-structure,worldGenCategory,town_generation_chance,townGenerationChance,,,pending,M6a,
+structure,worldGenCategory,town_min_distance,townClosestDistance,ancientwarfare-structure-server.toml,worldgen.town_distance,ported,M6a,
+structure,worldGenCategory,town_generation_chance,townGenerationChance,ancientwarfare-structure-server.toml,worldgen.town_chance,ported,M6a,
 structure,worldGenCategory,gate_vertical_wooden_max_health,gateVerticalWoodenMaxHealth,ancientwarfare-structure-server.toml,gates.health.vertical_wooden,ported,M2b,
 structure,worldGenCategory,gate_vertical_iron_max_health,gateVerticalIronMaxHealth,ancientwarfare-structure-server.toml,gates.health.vertical_iron,ported,M2b,
 structure,worldGenCategory,gate_single_wood_max_health,gateSingleWoodMaxHealth,ancientwarfare-structure-server.toml,gates.health.single_wood,ported,M2b,

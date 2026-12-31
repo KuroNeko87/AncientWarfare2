@@ -462,6 +462,9 @@ public final class BuildingResolver {
 		if (id == null) {
 			return false;
 		}
+		if (nameless(tag) && tag.getString("id").equals("minecraft:book")) {
+			id = ResourceLocation.withDefaultNamespace("book");
+		}
 		Resolution r = Replacements.resolve(ReplacementType.ITEM, id, context);
 		if (r.status() == Status.KEPT) {
 			return true;
@@ -477,6 +480,31 @@ public final class BuildingResolver {
 		tag.putString("id", r.id().toString());
 		tag.remove("components"); // enchantments and settings of another item do not carry over
 		return true;
+	}
+
+	/**
+	 * Enchantments of other mods were only numbers in 1.12.2, and Minecraft made "null" of them, with which the whole item would not load. The item
+	 * stays, without them. @return whether it had one
+	 */
+	private boolean nameless(CompoundTag item) {
+		CompoundTag components = item.getCompound("components");
+		boolean found = false;
+		for (String kind : List.of("minecraft:enchantments", "minecraft:stored_enchantments")) {
+			CompoundTag levels = components.getCompound(kind).getCompound("levels");
+			if (levels.contains("null") || levels.contains("minecraft:null")) {
+				levels.remove("null");
+				levels.remove("minecraft:null");
+				found = true;
+				report.note("an enchantment that 1.12.2 only had as a number is gone from " + item.getString("id"));
+				if (levels.isEmpty()) {
+					components.remove(kind);
+					if (item.getString("id").equals("minecraft:enchanted_book")) {
+						item.putString("id", "minecraft:book");
+					}
+				}
+			}
+		}
+		return found;
 	}
 
 	private void record(String type, ResourceLocation id, Resolution r) {

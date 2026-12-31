@@ -4,7 +4,6 @@ import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -13,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * Makes a gentle slope between a building and the land around it, with the curves of 1.12.2: near the building level, then steeper, and gentle
  * again where it meets the land, unless the land goes on just as steeply behind it.
  */
-final class Leveling {
+public final class Leveling {
 	private final ServerLevel level;
 	private final BoundingBox box;
 	private final int border;
@@ -23,6 +22,9 @@ final class Leveling {
 	private final int z0;
 	private final int[][] heights;
 	private final int[][] wanted;
+	private int[][] before;
+	private int measured;
+	private int shaped;
 
 	private Leveling(ServerLevel level, BoundingBox box, int border, int ground) {
 		this.level = level;
@@ -37,7 +39,12 @@ final class Leveling {
 
 	/** @param clear takes away what is above the new ground */
 	static void apply(ServerLevel level, BoundingBox box, int border, int ground, Consumer<BlockPos> clear) {
-		new Leveling(level, box, border, ground).run(clear);
+		new Leveling(level, box, border, ground).step(Long.MAX_VALUE, clear);
+	}
+
+	/** For large places, which are done bit by bit with {@link #step}. */
+	public static Leveling begin(ServerLevel level, BoundingBox box, int border, int ground) {
+		return new Leveling(level, box, border, ground);
 	}
 
 	private int height(int x, int z) {
@@ -69,13 +76,37 @@ final class Leveling {
 		return map[Mth.clamp(x - x0, 0, map.length - 1)][Mth.clamp(z - z0, 0, map[0].length - 1)];
 	}
 
-	private void run(Consumer<BlockPos> clear) {
-		for (int x = 0; x < heights.length; x++) {
+	/** @param until the time to stop, as System.nanoTime tells it. @return whether it is done */
+	public boolean step(long until, Consumer<BlockPos> clear) {
+		for (; measured < heights.length; measured++) {
+			if (until != Long.MAX_VALUE && System.nanoTime() - until > 0) {
+				return false;
+			}
+			int x = measured;
 			for (int z = 0; z < heights[0].length; z++) {
 				boolean inside = away(x0 + x, z0 + z) == 0.0D;
 				wanted[x][z] = heights[x][z] = inside ? ground : height(x0 + x, z0 + z);
 			}
 		}
+		if (before == null) {
+			slopes();
+		}
+		for (; shaped < heights.length; shaped++) {
+			if (until != Long.MAX_VALUE && System.nanoTime() - until > 0) {
+				return false;
+			}
+			int x = x0 + shaped;
+			for (int z = z0; z < z0 + heights[0].length; z++) {
+				if (slope(x, z)) {
+					int sum = at(before, x, z) + at(before, x + 1, z) + at(before, x - 1, z) + at(before, x, z + 1) + at(before, x, z - 1);
+					shape(x, z, Math.round(sum / 5.0F), clear);
+				}
+			}
+		}
+		return true;
+	}
+
+	private void slopes() {
 		double outer = border + 1.0D;
 		for (int x = x0; x < x0 + heights.length; x++) {
 			for (int z = z0; z < z0 + heights[0].length; z++) {
@@ -100,22 +131,13 @@ final class Leveling {
 				wanted[x - x0][z - z0] = y;
 			}
 		}
-		RandomSource random = RandomSource.create(BlockPos.asLong(x0, ground, z0));
-		int[][] before = new int[wanted.length][];
+		before = new int[wanted.length][];
 		for (int i = 0; i < before.length; i++) {
 			before[i] = wanted[i].clone();
 		}
-		for (int x = x0; x < x0 + heights.length; x++) {
-			for (int z = z0; z < z0 + heights[0].length; z++) {
-				if (slope(x, z)) {
-					int sum = at(before, x, z) + at(before, x + 1, z) + at(before, x - 1, z) + at(before, x, z + 1) + at(before, x, z - 1);
-					shape(x, z, Math.round(sum / 5.0F), random, clear);
-				}
-			}
-		}
 	}
 
-	private void shape(int x, int z, int y, RandomSource random, Consumer<BlockPos> clear) {
+	private void shape(int x, int z, int y, Consumer<BlockPos> clear) {
 		int now = at(heights, x, z);
 		int surface = Ground.top(level, x, z, false);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, now, z);

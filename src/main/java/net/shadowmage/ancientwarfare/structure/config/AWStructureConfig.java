@@ -15,6 +15,10 @@ public final class AWStructureConfig {
 	public static final ModConfigSpec.IntValue MAX_VOLUME;
 	public static final ModConfigSpec.IntValue PERMISSION_LEVEL;
 	public static final ModConfigSpec.IntValue BLOCKS_PER_TICK;
+	public static final ModConfigSpec.BooleanValue TOWNS;
+	public static final ModConfigSpec.DoubleValue TOWN_CHANCE;
+	public static final ModConfigSpec.IntValue TOWN_DISTANCE;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_TOWNS;
 	public static final ModConfigSpec.IntValue INSTANT_VOLUME;
 	public static final ModConfigSpec.IntValue LARGE_UNDO;
 	public static final ModConfigSpec.IntValue GATE_SIZE;
@@ -125,6 +129,10 @@ public final class AWStructureConfig {
 		WORLDGEN_BUILDINGS = b.comment("Single buildings.").define("buildings", true);
 		GENERATION_CHANCE = b.comment("The chance that a building is tried in a new chunk. Most tries fail, because the ground does not suit it or its territory has enough already.").defineInRange("generation_chance", 0.075D, 0.0D, 1.0D);
 		CLUSTER_VALUE = b.comment("How much a territory may build for each of its chunks. Every building has its price, the cluster_value in its file. Files of territories multiply this.").defineInRange("chunk_cluster_value", 1.0D, 0.0D, 1000.0D);
+		TOWNS = b.comment("Whole towns, with walls, streets and houses. What they are made of is in data/<namespace>/aw_towns.").define("towns", true);
+		TOWN_CHANCE = b.comment("The chance that a town is tried in a new chunk. Few places are flat and wide enough, and town_distance keeps them apart, so far fewer come.").defineInRange("town_chance", 0.125D, 0.0D, 1.0D);
+		TOWN_DISTANCE = b.comment("From the middle of one town to the next, in blocks.").defineInRange("town_distance", 1440, 0, 1_000_000);
+		DISABLED_TOWNS = ids(b.comment("Kinds of towns that never come. /aw worldgen towns names them. Ids, or patterns with *."), "disabled_towns");
 		SPAWN_PROTECTION = b.comment("No buildings this near to where the world begins, in blocks.").defineInRange("spawn_protection_radius", 400, 0, 1_000_000);
 		MOD_DISTANCE = b.comment("How far from the beginning of the world buildings come that were made with things of a certain mod, as \"mod=blocks\".")
 				.defineListAllowEmpty(List.of("mod_distance_from_spawn"), () -> List.of("iceandfire=1000", "ebwizardry=500"), () -> "mod=500", o -> o instanceof String t && t.matches("\\s*[a-z0-9_.-]+\\s*=\\s*[0-9]{1,8}\\s*"));

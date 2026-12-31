@@ -1,0 +1,290 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_towns.schema.json",
+ "title": "Ancient Warfare 2: Town",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "enabled": {
+   "type": "boolean"
+  },
+  "territory": {
+   "type": "string",
+   "description": "Default: the faction. Empty: any"
+  },
+  "weight": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 1000000
+  },
+  "cluster_value": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 1000000,
+   "description": "What it takes from the budget of its territory. Above 50 it stands near the middle"
+  },
+  "set_biome": {
+   "type": "string",
+   "description": "The land under it gets this biome"
+  },
+  "prevent_hostile_spawns": {
+   "type": "boolean",
+   "description": "No monsters appear inside until it is taken"
+  },
+  "min_distance_from_spawn": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 30000000
+  },
+  "biomes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Ids or #tags. Without a list of biomes it goes nowhere"
+  },
+  "excluded_biomes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Everywhere but there"
+  },
+  "dimensions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Default: the overworld"
+  },
+  "excluded_dimensions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "legacy_biomes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Written by the converter: names of 1.12.2"
+  },
+  "legacy_excluded_biomes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Written by the converter: names of 1.12.2"
+  },
+  "legacy_dimensions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Written by the converter: names of 1.12.2"
+  },
+  "legacy_excluded_dimensions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Written by the converter: names of 1.12.2"
+  },
+  "min_size": {
+   "type": "integer",
+   "minimum": 4,
+   "maximum": 32,
+   "description": "Both sides at least, in chunks"
+  },
+  "max_size": {
+   "type": "integer",
+   "minimum": 4,
+   "maximum": 32,
+   "description": "A side gets one chunk longer than this at most"
+  },
+  "block_size": {
+   "type": "integer",
+   "minimum": 4,
+   "maximum": 256,
+   "description": "Blocks from one street to the next"
+  },
+  "plot_size": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 64,
+   "description": "Buildings are lined up to it"
+  },
+  "margin": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 32,
+   "description": "Free space beside a building"
+  },
+  "outskirts": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 8,
+   "description": "Land outside the walls, in chunks"
+  },
+  "empty_plots": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 100,
+   "description": "Chance that a plot stays empty"
+  },
+  "villagers_per_chunk": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 16
+  },
+  "streets": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Block states, taken at random. Default: gravel"
+  },
+  "lamp": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+  },
+  "walls": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "style": {
+     "enum": [
+      "none",
+      "corners",
+      "random",
+      "pattern"
+     ]
+    },
+    "size": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 16,
+     "description": "How thick"
+    },
+    "sections": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "building"
+      ],
+      "properties": {
+       "$schema": {
+        "type": "string"
+       },
+       "building": {
+        "type": "string",
+        "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+       },
+       "part": {
+        "enum": [
+         "wall",
+         "corner",
+         "gate",
+         "left_gate",
+         "right_gate"
+        ]
+       },
+       "weight": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+       }
+      }
+     }
+    },
+    "comment": {
+     "description": "For people. Ignored"
+    },
+    "patterns": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "propertyNames": {
+      "pattern": "^[0-9]+$"
+     },
+     "description": "By length in sections of 16 blocks: names of sections, corners included"
+    }
+   }
+  },
+  "unique": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "One of these, in the middle"
+  },
+  "main": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Each of these once, if there is room"
+  },
+  "houses": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 1000
+   },
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Buildings with their weight"
+  },
+  "decoration": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 1000
+   },
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Buildings with their weight"
+  },
+  "surroundings": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 1000
+   },
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Buildings with their weight"
+  }
+ }
+}

@@ -299,15 +299,15 @@
     },
     "swap_biome_blocks": {
      "type": "boolean",
-     "description": "Not used yet"
+     "description": "Blocks follow aw_biome_blocks"
     },
     "prevent_hostile_spawns": {
      "type": "boolean",
-     "description": "Not used yet"
+     "description": "No monsters appear inside until it is taken"
     },
     "set_biome": {
      "type": "string",
-     "description": "Not used yet"
+     "description": "The land under it gets this biome"
     },
     "biomes": {
      "type": "array",

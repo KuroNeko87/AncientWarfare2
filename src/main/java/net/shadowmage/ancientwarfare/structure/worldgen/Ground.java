@@ -66,12 +66,12 @@ public final class Ground {
 		return level.getMinBuildHeight() - 1;
 	}
 
-	static void set(ServerLevel level, BlockPos pos, BlockState state) {
+	public static void set(ServerLevel level, BlockPos pos, BlockState state) {
 		level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 	}
 
 	/** Away with it, and with a tree as a whole. */
-	static void clear(ServerLevel level, BlockPos pos) {
+	public static void clear(ServerLevel level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		if (state.isAir()) {
 			return;
@@ -85,7 +85,7 @@ public final class Ground {
 	}
 
 	/** What lies under this block when something comes on top. */
-	static BlockState under(BlockState top) {
+	public static BlockState under(BlockState top) {
 		return top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM) || top.is(Blocks.DIRT_PATH) || top.is(Blocks.FARMLAND) ? Blocks.DIRT.defaultBlockState() : top;
 	}
 

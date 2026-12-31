@@ -102,6 +102,12 @@ public class StructureRecords extends SavedData {
 			return !beaten;
 		}
 
+		/** Whether there is nothing in it to be taken or defended. */
+		public boolean plain(ServerLevel level) {
+			survey(level, false);
+			return flag == null && containers.isEmpty();
+		}
+
 		/** Containers that came with the building. */
 		public Set<BlockPos> containers(ServerLevel level) {
 			survey(level, false);
@@ -246,6 +252,16 @@ public class StructureRecords extends SavedData {
 		entry.quiet = noMonsters(building);
 		put(entry);
 		entry.survey(level, true);
+		setDirty();
+		return entry;
+	}
+
+	/** A whole town, before its first building. What is taken and defended in it are its buildings. */
+	public Entry addTown(ResourceLocation type, String faction, boolean noMonsters, BoundingBox box) {
+		Entry entry = new Entry(type, box, faction);
+		entry.quiet = noMonsters;
+		entry.surveyed = true;
+		put(entry);
 		setDirty();
 		return entry;
 	}

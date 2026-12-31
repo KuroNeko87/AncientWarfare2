@@ -127,6 +127,32 @@ Many buildings in few files. This is how the 1,471 buildings of the mod are kept
 
 `{"max_radius": 23, "value_per_chunk": 2.5, "chance": 1.0, "weight": 2.2}`. The name of the file is the name of the territory; what is missing comes from `_defaults`. `max_radius` is in chunks. `value_per_chunk` is its budget, `chance` multiplies the chance of a building, `weight` how often it is chosen where several fit. `"enabled": false` keeps it away with its buildings.
 
+## `data/<namespace>/aw_towns/<name>.json`
+
+A kind of town. A new file adds one, a file with the name of an existing one counts instead of it, `"enabled": false` takes one away. Example: `examples/aw_towns`.
+
+| Key | Default | |
+|---|---|---|
+| `territory` | any | Only there |
+| `weight`, `cluster_value` | 1, 1 | How often it is chosen; what it takes from the budget of its territory, which must have more than that left |
+| `biomes`, `excluded_biomes`, `dimensions`, `excluded_dimensions`, `min_distance_from_spawn`, `set_biome`, `prevent_hostile_spawns` | | As in [`worldgen` of a building](#worldgen-in-a-building). Without a list of biomes it goes nowhere |
+| `min_size`, `max_size` | 8, 16 | In chunks. Both sides have at least the first; no side is more than one chunk longer than the second. A strip of 8 blocks at the edge is only for the slope |
+| `outskirts` | 0 | So many chunks on every side lie outside the walls |
+| `block_size`, `plot_size` | 48, 3 | Blocks from street to street, and the grid buildings are lined up to. A building takes as many plots as it needs, but not across a street: nothing larger than `block_size` finds room |
+| `margin`, `empty_plots` | 0, 0 | Free blocks beside a building; chance of a hundred that a plot stays empty |
+| `streets` | gravel | Block states, `"minecraft:dirt_path"`. One of them at random for each block, so naming one twice makes it twice as frequent |
+| `lamp` | none | A building placed along the streets where nothing is in the way |
+| `villagers_per_chunk` | 0 | Villagers of the game |
+| `unique` | `[]` | One of these, in the middle |
+| `main` | `[]` | Each of these once, in this order from the middle, if there is room |
+| `houses`, `decoration` | `{}` | `{building: weight}`. Houses go to streets; decoration fills what is left |
+| `surroundings` | `{}` | The same for the land outside the walls, fewer with the distance |
+| `walls` | none | See below |
+
+Buildings are named by their ids. One that does not exist, or whose pack is off, is passed over.
+
+`walls`: `style` is `none`, `corners`, `random` or `pattern`. `size` (16) is how deep they are. `sections` names pieces: `{"tower": {"building": "...", "part": "wall", "weight": 1}}`; `part` is `wall`, `corner`, `gate`, `left_gate` or `right_gate`. A piece is 16 blocks wide, and its entrance side faces out. With `random`, the middle gets a `gate`, or `right_gate` and `left_gate` where the number of pieces is even. `patterns` says it exactly for one length: `{"5": "corner plain gate plain corner"}`; lengths without a pattern are done as with `random`. The length is the size in chunks, less one for the slope, less twice the `outskirts`.
+
 ## `data/<namespace>/aw_replacements/<name>.json`
 
 One rule, or `{"priority": 0, "rules": [ ... ]}`.

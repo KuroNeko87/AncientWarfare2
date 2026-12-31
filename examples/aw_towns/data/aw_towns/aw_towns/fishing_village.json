@@ -1,0 +1,38 @@
+{
+  "comment": "Six to eight chunks wide, a fence of houses around a meeting place, no walls. It comes to beaches and rivers of any territory",
+  "weight": 100,
+  "cluster_value": 40,
+  "min_size": 6,
+  "max_size": 7,
+  "block_size": 32,
+  "plot_size": 3,
+  "outskirts": 1,
+  "empty_plots": 5,
+  "villagers_per_chunk": 0.5,
+  "biomes": [
+    "#minecraft:is_beach",
+    "minecraft:plains"
+  ],
+  "streets": [
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:dirt_path"
+  ],
+  "lamp": "ancientwarfare:town_cosmetic_norska/norska_town_gen_lamppost",
+  "unique": [
+    "ancientwarfare:town_unique_norska/norska_town_gen_thing_meeting_place"
+  ],
+  "main": [
+    "ancientwarfare:town_structures_norska/norska_town_gen_craftsman_boat",
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_tavern"
+  ],
+  "houses": {
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel1": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel2": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel3": 2,
+    "ancientwarfare:town_house_norska/norska_town_gen_hovel4": 2
+  },
+  "decoration": {
+    "ancientwarfare:town_structures_norska/norska_town_gen_market_stalls1": 1
+  }
+}

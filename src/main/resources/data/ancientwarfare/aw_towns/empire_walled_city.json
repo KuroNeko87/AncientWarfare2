@@ -1,0 +1,199 @@
+{
+  "territory": "empire",
+  "weight": 90,
+  "cluster_value": 400,
+  "min_size": 14,
+  "max_size": 20,
+  "block_size": 50,
+  "plot_size": 3,
+  "outskirts": 2,
+  "prevent_hostile_spawns": true,
+  "legacy_biomes": [
+    "nt:oak_forest",
+    "nt:oak_forest_hills",
+    "nt:tall_oak_forest",
+    "nt:tall_oak_forest_hills",
+    "minecraft:forest",
+    "traverse:meadow",
+    "nt:cold_forest_hill",
+    "nt:tall_oak_forest_hills",
+    "traverse:forested_hills",
+    "environs:tall_oak_forest",
+    "environs:tall_oak_forest_hills",
+    "nt:tall_oak_forest",
+    "minecraft:forest_hills"
+  ],
+  "legacy_dimensions": [
+    "0"
+  ],
+  "streets": [
+    "minecraft:gravel"
+  ],
+  "lamp": "ancientwarfare:town_cosmetic_empire/empire_town_gen_lamp_post",
+  "walls": {
+    "style": "pattern",
+    "size": 16,
+    "sections": {
+      "0": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_corner_tower",
+        "part": "corner",
+        "weight": 10
+      },
+      "1": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_ordinary_wall",
+        "part": "wall",
+        "weight": 10
+      },
+      "2": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_main_gate",
+        "part": "gate",
+        "weight": 10
+      },
+      "3": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_right_gate",
+        "part": "right_gate",
+        "weight": 10
+      },
+      "4": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_left_gate",
+        "part": "left_gate",
+        "weight": 10
+      },
+      "5": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_ballistae_wall",
+        "part": "wall",
+        "weight": 10
+      },
+      "6": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_catapult_wall",
+        "part": "wall",
+        "weight": 10
+      },
+      "7": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_ordinary_wall_tower",
+        "part": "wall",
+        "weight": 10
+      },
+      "8": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_right_gate_tower",
+        "part": "wall",
+        "weight": 10
+      },
+      "9": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_left_gate_tower",
+        "part": "wall",
+        "weight": 10
+      },
+      "10": {
+        "building": "ancientwarfare:town_wall_empire/empire_city_wall_ballistae_wall_tower",
+        "part": "wall",
+        "weight": 10
+      }
+    },
+    "patterns": {
+      "4": "0 4 3 0",
+      "5": "0 8 2 9 0",
+      "6": "0 6 4 3 6 0",
+      "7": "0 6 8 2 9 6 0",
+      "8": "0 6 5 4 3 7 6 0",
+      "9": "0 6 7 8 2 9 7 6 0",
+      "10": "0 6 7 5 4 3 1 7 6 0",
+      "11": "0 6 7 5 8 2 9 1 7 6 0",
+      "12": "0 6 7 5 8 4 3 9 1 7 6 0",
+      "13": "0 6 7 5 1 8 2 9 1 5 7 6 0",
+      "14": "0 6 7 5 1 8 4 3 9 1 5 7 6 0",
+      "15": "0 6 7 5 1 1 8 2 9 1 1 5 7 6 0",
+      "16": "0 6 7 5 1 1 8 4 3 9 1 5 7 1 6 0",
+      "17": "0 6 1 7 5 1 1 8 2 9 1 5 7 1 1 6 0",
+      "18": "0 6 1 5 7 1 1 8 4 3 9 1 5 7 1 1 6 0",
+      "19": "0 6 1 5 7 1 1 1 8 2 9 1 1 5 7 1 1 6 0",
+      "20": "0 1 6 1 7 1 1 5 8 4 3 9 5 1 1 7 1 6 1 0",
+      "21": "0 1 6 1 1 7 5 1 1 8 2 9 1 1 5 7 1 1 6 1 0",
+      "22": "0 1 6 1 5 7 1 10 1 8 4 3 9 1 1 7 1 5 1 6 1 0",
+      "23": "0 6 1 5 1 1 7 1 5 1 8 2 9 1 5 1 7 1 10 1 6 1 0",
+      "24": "0 6 7 5 1 10 1 5 7 6 8 4 3 9 1 1 10 1 1 5 7 6 1 0"
+    }
+  },
+  "unique": [
+    "ancientwarfare:town_structures_empire/empire_city_gen_governors_hall"
+  ],
+  "main": [
+    "ancientwarfare:town_cosmetic_generic/waypoint_shrine_city",
+    "ancientwarfare:town_structures_empire/empire_city_gen_city_square",
+    "ancientwarfare:town_structures_empire/empire_city_gen_wizards_tower1",
+    "ancientwarfare:town_structures_empire/empire_city_gen_wizards_tower2",
+    "ancientwarfare:town_structures_empire/empire_city_gen_wizards_tower3",
+    "ancientwarfare:town_structures_empire/empire_city_gen_cathederal",
+    "ancientwarfare:town_structures_empire/empire_city_gen_prison",
+    "ancientwarfare:town_structures_empire/empire_city_gen_duelling_arena"
+  ],
+  "houses": {
+    "ancientwarfare:town_structures_empire/empire_city_gen_market_square_new": 3,
+    "ancientwarfare:town_structures_empire/empire_city_gen_market_square_large": 3,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house1": 1,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house2": 1,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house3": 1,
+    "ancientwarfare:town_structures_empire/empire_city_gen_bakery_and_restaurant": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_cheeky_monkey_tavern": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_housing1": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_housing2": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_housing3": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_housing4": 2,
+    "ancientwarfare:town_house_empire/empire_gity_gen_housing5": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_housing_and_shrine": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_manufactory1": 1,
+    "ancientwarfare:town_structures_empire/empire_city_gen_market_and_housing": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_shops_book_block": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_the_fountain_inn": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_wandas_workshop": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_iretons_ironworks": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_arkwrights_manufactory": 2,
+    "ancientwarfare:town_structures_empire/empire_city_gen_sacred_flame_shrine": 1
+  },
+  "decoration": {
+    "ancientwarfare:town_cosmetic_empire/empire_city_gen2_market_stalls": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_city_gen3_market_stalls": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_city_gen4_market_stalls": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_small1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_small2": 1,
+    "ancientwarfare:town_structures_empire/empire_town_gen_well": 1
+  },
+  "surroundings": {
+    "ancientwarfare:town_structures_empire/empire_city_gen_watch_commander_tower": 2,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_large1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_large2": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_medium1": 1,
+    "ancientwarfare:town_cosmetic_generic/town_gen_oak_tree_medium2": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_town_gen_hen_coup": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_town_gen_pig_pen": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_town_gen_pigsty": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_town_gen_stables": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_town_gen_work_shed": 1,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house1": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house2": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_artisans_house3": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_poor_house1": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_poor_house2": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_poor_house3": 2,
+    "ancientwarfare:town_house_empire/empire_city_gen_poor_house4": 2,
+    "ancientwarfare:town_cosmetic_empire/empire_city_gen_store_hut1": 1,
+    "ancientwarfare:town_cosmetic_empire/empire_city_gen_store_hut2": 1,
+    "ancientwarfare:town_structures_empire/empire_town_gen_stock_barn": 2,
+    "ancientwarfare:town_cosmetic_generic/guild_town_gen_freelancer_camp": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_mine": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_stone_mason": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_travelling_knight_tent": 1,
+    "ancientwarfare:town_structures_empire/empire_town_gen_lumberjack": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_charcoal_burners_oak": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_cow_field": 3,
+    "ancientwarfare:town_structures_empire/empire_city_gen_wizards_tower_small": 1,
+    "ancientwarfare:town_structures_empire/empire_town_gen_farm_pig_large": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_farm_sheep_large": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_farm_chicken_large": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_farm_large": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_mill_traditional": 3,
+    "ancientwarfare:town_structures_empire/empire_town_gen_blacksmith_large": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_blacksmith_small": 2,
+    "ancientwarfare:town_structures_empire/empire_town_gen_church_outraged": 2
+  }
+}

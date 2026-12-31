@@ -123,6 +123,15 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 168 | Lists of buildings show those of others before the 1,471 of the mod | One's own export was at place 1,400 | By name only | Port |
 | 169 | Other mods can ask what a faction thinks of a player, and say whom their creatures serve. `Access.relation` and `Access.allows` are public for good | Asked for by the bridge to Bannerhost; names no other mod | Only our own hired people | Owner |
 | 170 | A faction's soldier lets go of a player and his people when peace is made, unless they have just struck him | He fought on to the end although the faction was no enemy any more. Hired soldiers did so already | As it was | Port |
+| 171 | Kinds of towns are data files, `aw_towns`. The ten of 1.12.2 were converted with `/aw structure convert`, which does the same with anybody's `.awt` files | A datapack can add, change and take away. One converter for everybody, so ours is tested | Reading `.awt` as they are; a script only for our ten | Port |
+| 172 | Whether there is room for a town is first asked of the world generator, without making land. Only the place that may do is made and measured column by column | In 1.12.2 every eighth new chunk made up to a thousand others while the game stood still, just to look at them | Making the land; looking only where land is already | Port |
+| 173 | Halls a town must have are tried on every plot, and one without room does not keep the others away. In 1.12.2 the one in the middle had a single try, and the first hall that was too large ended the list | With the ten files in all their sizes, some hall found no room in many plans | As it was | Port |
+| 174 | Five names in the town files that were misspelt are corrected; three buildings that do not exist anywhere are left out. Without the first, the wall of the Empire's largest city had a gap in some lengths | `EmpireCityWallBallstaeWallTower` and the like. See the report in T-73 | Leaving them out as 1.12.2 did; something similar for the three | Port |
+| 175 | Towns keep clear of villages and temples of the game and other mods | As single buildings do | As in 1.12.2: over them | Port |
+| 176 | Nothing is built into the corner of a wall, and no lamp stands before a door | The corners of the graveyard are twice as thick as its walls; the look for doors only worked on one of four sides | As it was | Port |
+| 177 | A town is written down as a whole, and those of its buildings that have a flag or chests on their own. Taking one does not take the town | A flag stood for the whole town in 1.12.2, whichever of up to twenty it was | One flag for all | Port |
+| 178 | Single buildings wait until it is decided whether a town comes around them | In 1.12.2 a town was tried in the moment its land was made. Here looking takes a while, and by then farms and ruins had cut up the wide land | Towns first everywhere; letting them compete | Port |
+| 179 | An enchantment 1.12.2 only had as a number of another mod goes, the item stays | Which it was is written nowhere. Minecraft makes `null` of it and then drops the whole item | Dropping the item | Port |
 
 ## Missing content
 

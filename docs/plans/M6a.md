@@ -12,7 +12,7 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | Place | A random spot and direction. All around, at the end of the border, the ground may only be so much higher or lower, and no river |
 | Land | A slope from the walls to the land, trees taken away as a whole, holes under the building filled. Islands get a foundation, what lies below the water line is under water |
 | Time | After the land was made, some thousand blocks per tick |
-| Towns | A place of up to 12 by 12 chunks with walls, roads, blocks and plots |
+| Towns | A place of 6 to 21 chunks each way with walls, streets, blocks and plots |
 
 ## Steps
 
@@ -21,7 +21,7 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | M6a-1 (built 2026-12-31) | Territories, biomes of 1.12.2 and today, choice, `/aw worldgen` (W-060, W-061 in part) |
 | M6a-2 (built 2026-12-31) | Placing on all eight kinds of terrain, slopes, water, the queue and its restart (W-060, W-062 in part, W-063) |
 | M6a-3 (built 2026-12-31) | What belongs to a building that came by itself: no monsters, blocks and biome of the place, the windows for all this in the exporter (W-062); looking up buildings by chunk instead of one after the other |
-| M6a-4 | Towns (W-061), with a converter for the ten town files |
+| M6a-4 (built 2026-12-31) | Towns (W-061), with a converter for the ten town files |
 | M6a-5 (built 2026-12-31, before M6a-3) | All 1,471 buildings in the mod and on, as in 1.12.2: decided by the owner. Packs, categories and buildings can be switched off and made rarer, packs added (W-118) |
 | M6a-6 | A long walk through a new world, counted |
 
@@ -43,6 +43,6 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | G1 | Territories stay in their biomes and radius; same seed, same land; budget; saved; old biomes |
 | G2 | Hillside: refused if too steep, gentle otherwise; whole trees; no holes; not into another building. Island, depth of water, water line |
 | G3 | A new world with all buildings: territories hold together, no errors, the server keeps running, stopped in the middle |
-| G4 | Towns |
+| G4 | Towns: each kind in every size without a gap in its walls and nothing in anything else; the same land gives the same town; broken files keep nobody else away; one is really built, with a restart at every step; new land gets some by itself |
 | G6 | The library: all there; what is off is not opened; exclusions, frequencies; unfinished buildings survive switching off; packs of others from the config folder |
 | G5 | No monsters where a building says so; biome and blocks |

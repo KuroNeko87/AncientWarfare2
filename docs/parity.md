@@ -72,7 +72,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | The default pack of buildings | Ported, tested | All 1,471 in the jar, on by default, with a setting for each pack and category. [Building packs](wiki/Building-Packs.md), `LibraryGameTests` |
 | No monsters in buildings, blocks of the biome, change of biome | Ported, tested | Decisions 163 to 166, `SurroundingsGameTests` |
 | Settings for new land in the scanner | Ported, tested | One window instead of four; without the list of mods |
-| Towns | Not started | M6a |
+| Towns | Ported, tested | All ten kinds, `TownGameTests`, a new world (T-72, T-73). Files: `aw_towns`; `.awt` files can be converted |
 
 ### Deliberate changes to gates
 

@@ -223,12 +223,13 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 | All of the above but the last | `convert_datapack_1_21.py`, run by `regenerate.py` | From the format of 1.20.1 to that of 1.21.1 |
 | Kinds of weapons, shields, tools | `item_tags.py` | New; since 1.21 Minecraft wants tags for it |
 | Territories, biomes of 1.12.2 | `convert_worldgen_data.py` | `registry/structure/territory_settings.json`; what became of each biome is new, written for this port |
+| Towns | `/aw structure convert ancientwarfare` with the ten `.awt` files | `template/…/towns/town_templates/*.awt` |
 | Replacement rules | `legacy_replacements.py` | New, written for this port |
 | How Better Combat swings the weapons | `weapon_attributes.py` | New, written for this port |
 
 ### Not in this port yet
 
-Siege engines, vehicles, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines, vehicles, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -240,6 +241,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | `@@SHA@@`, after alpha 12.2 | M6a-4: towns. Empire, Norska, Nogg, Sarkonid and the undead, walled and open, with streets, halls, houses, lamps and outskirts; kinds of towns are data files, and `.awt` files of 1.12.2 can be converted. `/aw worldgen towns` and `town`. Items in buildings are no longer lost for an enchantment nobody can name. Buildings of new land no longer wait a minute for each other: two of them, or two steps of one, dropped the chunk they shared |
 | 2026-12-31 | `399bd842c`, alpha 12.2 | For other mods: `FactionPeople` says what a faction thinks of a player, `OtherPeople` lets their creatures count as somebody's people, `Access.relation` and `Access.allows` are public. Soldiers of factions stop fighting a player when peace is made |
 | 2026-12-31 | `18a027796`, after alpha 12.1 | No monsters appear in buildings that forbid them, until they are taken. Buildings made of the blocks of their biome, and with a biome of their own. The scanner has a window for where a building comes by itself. Own buildings stand first in lists. A building can only be claimed when its creatures are loaded. Buildings are looked up by chunk |
 | 2026-12-31 | `fcb3375e0`, alpha 12.1 | Soldiers led by another mod: archers go to their place before they shoot, nobody runs more than 24 blocks from post or leader (`hired.outside_task_range`), `whereabouts` is right while somebody is being packed up. All hired people: who stops short of where he is going walks the last steps, and does not search for a path all the time when there is none |
