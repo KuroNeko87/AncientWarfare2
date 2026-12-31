@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:mangrove_swamp",
+  {
+   "id": "byg:bmangrovemarshes",
+   "required": false
+  }
+ ]
+}

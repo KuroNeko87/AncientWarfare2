@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:stony_shore",
+  {
+   "id": "nt:iron_beach",
+   "required": false
+  }
+ ]
+}

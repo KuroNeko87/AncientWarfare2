@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:ice_spikes",
+  {
+   "id": "auxbiomes:ice_wasteland",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:forest",
+  {
+   "id": "environs:dry_oak_forest",
+   "required": false
+  }
+ ]
+}

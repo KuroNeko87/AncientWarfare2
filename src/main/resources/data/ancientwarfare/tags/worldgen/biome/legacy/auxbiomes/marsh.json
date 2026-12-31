@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "auxbiomes:marsh",
+   "required": false
+  }
+ ]
+}

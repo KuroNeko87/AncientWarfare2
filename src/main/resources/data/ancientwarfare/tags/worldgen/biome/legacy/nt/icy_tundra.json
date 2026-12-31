@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:snowy_plains",
+  {
+   "id": "nt:icy_tundra",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:desert",
+  {
+   "id": "traverse:mountainous_desert",
+   "required": false
+  }
+ ]
+}

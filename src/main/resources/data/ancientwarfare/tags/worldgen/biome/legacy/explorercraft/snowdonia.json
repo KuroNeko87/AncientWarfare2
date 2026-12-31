@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:snowy_slopes",
+  "minecraft:jagged_peaks",
+  "minecraft:frozen_peaks",
+  {
+   "id": "explorercraft:snowdonia",
+   "required": false
+  }
+ ]
+}

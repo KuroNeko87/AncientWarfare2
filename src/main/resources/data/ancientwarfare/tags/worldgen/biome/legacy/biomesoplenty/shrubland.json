@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "biomesoplenty:shrubland",
+   "required": false
+  }
+ ]
+}

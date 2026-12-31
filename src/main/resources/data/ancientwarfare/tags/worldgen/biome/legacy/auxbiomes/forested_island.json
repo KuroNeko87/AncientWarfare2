@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:jungle",
+  "minecraft:beach",
+  {
+   "id": "auxbiomes:forested_island",
+   "required": false
+  }
+ ]
+}

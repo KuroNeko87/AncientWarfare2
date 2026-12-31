@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:mushroom_fields",
+  {
+   "id": "nt:fungal_jungle",
+   "required": false
+  }
+ ]
+}

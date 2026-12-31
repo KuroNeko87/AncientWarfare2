@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "environs:roofed_swamp",
+   "required": false
+  }
+ ]
+}

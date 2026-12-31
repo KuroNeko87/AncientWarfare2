@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:cherry_grove",
+  {
+   "id": "pvj:blossoming_fields",
+   "required": false
+  }
+ ]
+}

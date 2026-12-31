@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:forest",
+  {
+   "id": "nt:oak_forest",
+   "required": false
+  }
+ ]
+}

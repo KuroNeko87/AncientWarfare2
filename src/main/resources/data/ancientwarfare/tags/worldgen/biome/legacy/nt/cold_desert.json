@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:snowy_plains",
+  {
+   "id": "nt:cold_desert",
+   "required": false
+  }
+ ]
+}

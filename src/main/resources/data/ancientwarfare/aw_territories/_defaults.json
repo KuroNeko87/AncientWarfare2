@@ -1,0 +1,6 @@
+{
+ "max_radius": 11,
+ "value_per_chunk": 1.0,
+ "chance": 1.0,
+ "weight": 1.0
+}

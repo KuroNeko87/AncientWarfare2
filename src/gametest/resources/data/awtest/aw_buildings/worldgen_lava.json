@@ -1,0 +1,16 @@
+{
+ "comment": "For WorldgenGameTests, which writes the structure file",
+ "template": "awtest:worldgen_house",
+ "entrance": {
+  "pos": [
+   4,
+   1,
+   8
+  ],
+  "facing": "south"
+ },
+ "worldgen": {
+  "enabled": false,
+  "terrain": "lava"
+ }
+}

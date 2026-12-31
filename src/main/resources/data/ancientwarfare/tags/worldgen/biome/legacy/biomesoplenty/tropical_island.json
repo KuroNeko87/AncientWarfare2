@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:jungle",
+  "minecraft:beach",
+  {
+   "id": "biomesoplenty:tropical_island",
+   "required": false
+  }
+ ]
+}

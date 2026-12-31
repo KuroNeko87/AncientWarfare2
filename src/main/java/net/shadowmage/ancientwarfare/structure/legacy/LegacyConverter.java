@@ -591,11 +591,14 @@ public final class LegacyConverter {
 		entities.add(new Placed(x, y, z, nbt));
 	}
 
+	/** Slips in the names of territories. */
+	private static final Map<String, String> TERRITORIES = Map.of("sawmpruins", "swampruins", "ruin", "ruins", "orcruined,ruins", "orcruined");
+
 	private BuildingDefinition definition(ResourceLocation id) {
 		Map<String, String> v = template.validation();
 		int depth = Math.max(0, Math.min(64, integer(v, "fill", 0)));
 		JsonObject worldgen = new JsonObject();
-		worldgen.addProperty("comment", "Recorded from the 1.12.2 template. World generation is not connected yet.");
+		worldgen.addProperty("comment", "Recorded from the 1.12.2 template");
 		text(worldgen, v, "type", "terrain");
 		number(worldgen, v, "selectionWeight", "weight");
 		number(worldgen, v, "clusterValue", "cluster_value");
@@ -604,11 +607,37 @@ public final class LegacyConverter {
 		number(worldgen, v, "border", "border");
 		number(worldgen, v, "minWaterDepth", "min_water_depth");
 		number(worldgen, v, "maxWaterDepth", "max_water_depth");
+		if (!v.getOrDefault("territoryName", "").isBlank()) {
+			String territory = v.get("territoryName").trim().toLowerCase(java.util.Locale.ROOT);
+			worldgen.addProperty("territory", TERRITORIES.getOrDefault(territory, territory));
+		}
+		number(worldgen, v, "minGenerationHeight", "min_height");
+		if (integer(v, "maxGenerationHeight", 0) > integer(v, "minGenerationHeight", 0)) { // seven buildings have 0 for both and never came
+			number(worldgen, v, "maxGenerationHeight", "max_height");
+		}
+		number(worldgen, v, "minGenDepth", "min_depth");
+		number(worldgen, v, "maxGenDepth", "max_depth");
+		number(worldgen, v, "minOverfill", "min_cover");
+		number(worldgen, v, "minFlyingHeight", "flying_height");
+		number(worldgen, v, "fill", "fill");
+		flag(worldgen, v, "preserveBlocks", "keep_terrain");
+		if (!template.mods().isEmpty()) {
+			JsonArray mods = new JsonArray();
+			template.mods().forEach(mods::add);
+			worldgen.add("mods", mods);
+		}
+		String replace = v.getOrDefault("biomeReplacement", "").trim();
+		if (!replace.isEmpty() && !replace.equals("minecraft:")) {
+			worldgen.addProperty("set_biome", replace);
+		}
 		flag(worldgen, v, "worldGenEnabled", "enabled");
 		flag(worldgen, v, "unique", "unique");
 		flag(worldgen, v, "blockSwap", "swap_biome_blocks");
 		flag(worldgen, v, "preventNaturalHostileSpawns", "prevent_hostile_spawns");
 		list(worldgen, v, "biomeList", Boolean.parseBoolean(v.getOrDefault("biomeWhiteList", "false")) ? "legacy_biomes" : "legacy_excluded_biomes");
+		if (v.getOrDefault("biomeWhiteList", "true").equals("false") && !worldgen.has("legacy_excluded_biomes")) {
+			worldgen.add("legacy_excluded_biomes", new JsonArray()); // everywhere
+		}
 		list(worldgen, v, "biomeGroupList", "legacy_biome_groups");
 		list(worldgen, v, "dimensionList", Boolean.parseBoolean(v.getOrDefault("dimensionWhiteList", "false")) ? "legacy_dimensions" : "legacy_excluded_dimensions");
 		Vec3i size = template.size();

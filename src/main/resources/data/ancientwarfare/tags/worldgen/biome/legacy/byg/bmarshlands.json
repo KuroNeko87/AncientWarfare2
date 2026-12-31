@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "byg:bmarshlands",
+   "required": false
+  }
+ ]
+}

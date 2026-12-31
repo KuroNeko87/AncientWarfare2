@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:warm_ocean",
+  {
+   "id": "nt:aegean_archipelago",
+   "required": false
+  }
+ ]
+}

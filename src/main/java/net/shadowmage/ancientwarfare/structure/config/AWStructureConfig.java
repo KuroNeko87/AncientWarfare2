@@ -49,6 +49,14 @@ public final class AWStructureConfig {
 	public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_ENTITIES;
 	public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_LOOT;
 
+	public static final ModConfigSpec.BooleanValue WORLDGEN;
+	public static final ModConfigSpec.BooleanValue WORLDGEN_BUILDINGS;
+	public static final ModConfigSpec.DoubleValue GENERATION_CHANCE;
+	public static final ModConfigSpec.DoubleValue CLUSTER_VALUE;
+	public static final ModConfigSpec.IntValue SPAWN_PROTECTION;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> MOD_DISTANCE;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_TERRITORIES;
+
 	/** Whether each player finds their own loot in Ancient Warfare containers. */
 	public enum PerPlayer { AUTO, ALWAYS, NEVER }
 
@@ -111,6 +119,16 @@ public final class AWStructureConfig {
 		LOOTR_HANDOVER = b.comment("Turn loot chests without traps or messages into vanilla chests when a building is placed, so that Lootr takes them over completely.").define("hand_chests_to_lootr", true);
 		EXCLUDED_LOOT = ids(b.comment("Loot tables that the settings window of a loot chest does not offer. Tables of blocks are never offered. Ids, or patterns with *."), "excluded_loot_tables");
 		LOOT_TRAPS = b.comment("Allow potion traps and creatures in loot containers.").define("traps", true);
+		b.pop();
+		b.comment("Buildings that come into new land by themselves. Which, and where, is in their files. A world made without structures gets none.").push("worldgen");
+		WORLDGEN = b.comment("Off: nothing of Ancient Warfare comes into the world by itself.").define("enabled", true);
+		WORLDGEN_BUILDINGS = b.comment("Single buildings.").define("buildings", true);
+		GENERATION_CHANCE = b.comment("The chance that a building is tried in a new chunk. Most tries fail, because the ground does not suit it or its territory has enough already.").defineInRange("generation_chance", 0.075D, 0.0D, 1.0D);
+		CLUSTER_VALUE = b.comment("How much a territory may build for each of its chunks. Every building has its price, the cluster_value in its file. Files of territories multiply this.").defineInRange("chunk_cluster_value", 1.0D, 0.0D, 1000.0D);
+		SPAWN_PROTECTION = b.comment("No buildings this near to where the world begins, in blocks.").defineInRange("spawn_protection_radius", 400, 0, 1_000_000);
+		MOD_DISTANCE = b.comment("How far from the beginning of the world buildings come that were made with things of a certain mod, as \"mod=blocks\".")
+				.defineListAllowEmpty(List.of("mod_distance_from_spawn"), () -> List.of("iceandfire=1000", "ebwizardry=500"), () -> "mod=500", o -> o instanceof String t && t.matches("\\s*[a-z0-9_.-]+\\s*=\\s*[0-9]{1,8}\\s*"));
+		DISABLED_TERRITORIES = b.comment("Territories that never come, with all their buildings. /aw worldgen list names them.").defineListAllowEmpty(List.of("disabled_territories"), List::of, () -> "empire", o -> o instanceof String);
 		b.pop();
 		SPEC = b.build();
 	}

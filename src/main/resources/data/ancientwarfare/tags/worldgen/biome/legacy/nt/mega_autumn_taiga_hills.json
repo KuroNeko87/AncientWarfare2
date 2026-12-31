@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:taiga",
+  {
+   "id": "nt:mega_autumn_taiga_hills",
+   "required": false
+  }
+ ]
+}

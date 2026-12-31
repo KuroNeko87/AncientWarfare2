@@ -20,19 +20,19 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /** Which blocks belong to a tree. As in 1.12.2, with a limit to how many blocks are looked at. */
-final class TreeFinder {
+public final class TreeFinder {
 	/** Sideways from the block where it starts. */
 	private static final int WIDEST = 15;
 	private static final int MOST = 20_000;
 
 	/** The farthest blocks first, the lowest trunk last. */
-	record Tree(List<BlockPos> trunk, List<BlockPos> leaves) {
+	public record Tree(List<BlockPos> trunk, List<BlockPos> leaves) {
 		static final Tree NONE = new Tree(List.of(), List.of());
 	}
 
 	private TreeFinder() {}
 
-	static Tree find(ServerLevel level, BlockPos from) {
+	public static Tree find(ServerLevel level, BlockPos from) {
 		BlockState state = level.getBlockState(from);
 		if (state.is(AncientWarfareAutomation.NOT_FELLED)) {
 			return Tree.NONE;

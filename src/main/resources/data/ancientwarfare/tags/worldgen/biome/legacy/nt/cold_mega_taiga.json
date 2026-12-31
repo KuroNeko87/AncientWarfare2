@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:snowy_taiga",
+  "minecraft:grove",
+  {
+   "id": "nt:cold_mega_taiga",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "biomesoplenty:moor",
+   "required": false
+  }
+ ]
+}

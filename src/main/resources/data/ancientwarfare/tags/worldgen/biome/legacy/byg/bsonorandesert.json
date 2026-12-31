@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:desert",
+  {
+   "id": "byg:bsonorandesert",
+   "required": false
+  }
+ ]
+}

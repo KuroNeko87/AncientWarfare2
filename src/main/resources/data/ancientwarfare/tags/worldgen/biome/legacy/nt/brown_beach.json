@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:beach",
+  {
+   "id": "nt:brown_beach",
+   "required": false
+  }
+ ]
+}

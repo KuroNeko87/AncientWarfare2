@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "environs:silk_wetland",
+   "required": false
+  }
+ ]
+}

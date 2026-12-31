@@ -50,6 +50,10 @@ public final class BuildPlan {
 	@Nullable
 	private BuildingResolver.Resolved resolved;
 	public final PlacementReport report = new PlacementReport();
+	/** Fills what the file leaves empty up to a height; null for buildings on land. */
+	@Nullable
+	private BlockState flood;
+	private int floodTop;
 
 	public BuildPlan(ServerLevel level, BuildingDefinition building, BuildingPlacer.Spot spot) throws IOException {
 		this.building = building;
@@ -59,8 +63,18 @@ public final class BuildPlan {
 		settings = BuildingPlacer.settings(spot);
 	}
 
+	/** For buildings in water or lava, before the first block. */
+	public void flood(@Nullable BlockState with, int top) {
+		flood = with;
+		floodTop = top;
+	}
+
 	public CompoundTag save() {
 		CompoundTag tag = new CompoundTag();
+		if (flood != null) {
+			tag.put("flood", NbtUtils.writeBlockState(flood));
+			tag.putInt("floodTop", floodTop);
+		}
 		tag.putString("building", building.id().toString());
 		tag.put("entrance", NbtUtils.writeBlockPos(spot.entrance()));
 		tag.putInt("rotation", spot.rotation().ordinal());
@@ -81,6 +95,9 @@ public final class BuildPlan {
 		BuildPlan plan = new BuildPlan(level, building, new BuildingPlacer.Spot(NbtUtils.readBlockPos(tag, "entrance").orElseThrow(() -> new IOException("no entrance")), Rotation.values()[tag.getInt("rotation") & 3], Mirror.values()[tag.getInt("mirror") % 3]));
 		plan.piece = tag.getInt("piece");
 		plan.index = tag.getInt("index");
+		if (tag.contains("flood")) {
+			plan.flood(NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), tag.getCompound("flood")), tag.getInt("floodTop"));
+		}
 		return plan;
 	}
 
@@ -161,7 +178,9 @@ public final class BuildPlan {
 		List<Cell> list = new ArrayList<>();
 		for (Tag t : resolved.nbt().getList("blocks", Tag.TAG_COMPOUND)) {
 			CompoundTag b = (CompoundTag) t;
-			list.add(new Cell(world(TemplateBuilder.pos(b).offset(p.at())), states[b.getInt("state")], b.contains("nbt") ? b.getCompound("nbt") : null));
+			BlockPos pos = world(TemplateBuilder.pos(b).offset(p.at()));
+			BlockState state = states[b.getInt("state")];
+			list.add(new Cell(pos, flood != null && state.isAir() && pos.getY() <= floodTop ? flood : state, b.contains("nbt") ? b.getCompound("nbt") : null));
 		}
 		// Bottom up, and in every layer what others lean on first.
 		list.sort(Comparator.<Cell>comparingInt(c -> c.pos.getY()).thenComparingInt(c -> c.state.getBlock().hasDynamicShape() || c.nbt != null ? 2 : c.state.canOcclude() || c.state.isAir() ? 0 : 1));

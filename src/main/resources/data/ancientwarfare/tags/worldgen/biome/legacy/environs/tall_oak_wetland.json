@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "environs:tall_oak_wetland",
+   "required": false
+  }
+ ]
+}

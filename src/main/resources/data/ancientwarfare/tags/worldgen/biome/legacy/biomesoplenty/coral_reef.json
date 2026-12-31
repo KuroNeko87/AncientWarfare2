@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:warm_ocean",
+  {
+   "id": "biomesoplenty:coral_reef",
+   "required": false
+  }
+ ]
+}

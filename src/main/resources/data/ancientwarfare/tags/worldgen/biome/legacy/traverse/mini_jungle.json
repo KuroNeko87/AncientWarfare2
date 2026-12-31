@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:sparse_jungle",
+  {
+   "id": "traverse:mini_jungle",
+   "required": false
+  }
+ ]
+}

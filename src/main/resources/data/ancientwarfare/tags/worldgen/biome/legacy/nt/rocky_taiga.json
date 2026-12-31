@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:taiga",
+  {
+   "id": "nt:rocky_taiga",
+   "required": false
+  }
+ ]
+}

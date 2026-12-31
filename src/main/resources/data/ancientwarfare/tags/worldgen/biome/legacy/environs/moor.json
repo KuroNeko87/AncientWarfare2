@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "environs:moor",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:forest",
+  {
+   "id": "biomesoplenty:woodland",
+   "required": false
+  }
+ ]
+}

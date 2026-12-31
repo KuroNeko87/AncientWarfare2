@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "byg:bprairie",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:dark_forest",
+  {
+   "id": "thaumcraft:magical_forest",
+   "required": false
+  }
+ ]
+}

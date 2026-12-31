@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "nt:fen",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "environs:sludgepit",
+   "required": false
+  }
+ ]
+}

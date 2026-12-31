@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:beach",
+  {
+   "id": "biomesoplenty:origin_beach",
+   "required": false
+  }
+ ]
+}

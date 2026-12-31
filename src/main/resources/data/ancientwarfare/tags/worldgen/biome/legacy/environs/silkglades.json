@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "environs:silkglades",
+   "required": false
+  }
+ ]
+}

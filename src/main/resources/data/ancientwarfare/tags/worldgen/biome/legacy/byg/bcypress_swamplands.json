@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "byg:bcypress_swamplands",
+   "required": false
+  }
+ ]
+}

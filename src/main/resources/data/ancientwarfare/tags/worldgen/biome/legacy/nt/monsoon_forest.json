@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:sparse_jungle",
+  {
+   "id": "nt:monsoon_forest",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "nt:estuary",
+   "required": false
+  }
+ ]
+}

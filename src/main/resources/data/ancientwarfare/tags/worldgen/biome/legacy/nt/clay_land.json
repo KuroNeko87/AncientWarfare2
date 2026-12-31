@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:badlands",
+  "minecraft:eroded_badlands",
+  {
+   "id": "nt:clay_land",
+   "required": false
+  }
+ ]
+}

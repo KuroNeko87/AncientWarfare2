@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure;
 
+import net.shadowmage.ancientwarfare.structure.command.WorldgenCommand;
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldGenerator;
+import net.shadowmage.ancientwarfare.structure.worldgen.TerritoryTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +41,7 @@ public final class StructureEvents {
 	public static void addReloadListeners(AddReloadListenerEvent event) {
 		event.addListener(new Buildings(event.getConditionContext()));
 		event.addListener(new Encounters(event.getConditionContext()));
+		event.addListener(new TerritoryTypes(event.getConditionContext()));
 		event.addListener(new LootPlans(event.getConditionContext()));
 	}
 
@@ -57,6 +61,7 @@ public final class StructureEvents {
 	public static void registerCommands(RegisterCommandsEvent event) {
 		StructureCommand.register(event.getDispatcher());
 		EncounterCommand.register(event.getDispatcher());
+		WorldgenCommand.register(event.getDispatcher());
 	}
 
 	/** Creatures of a building that was taken back while they were not loaded. */
@@ -84,6 +89,7 @@ public final class StructureEvents {
 	public static void levelTick(LevelTickEvent.Post event) {
 		if (event.getLevel() instanceof ServerLevel level) {
 			SpawnerScheduler.tick(level);
+			WorldGenerator.tick(level);
 			BuildJobs.of(level).tick(level);
 			if (level.getGameTime() % 10 == 0) {
 				EncounterMobs.tickBars(level);

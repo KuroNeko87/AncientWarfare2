@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:mushroom_fields",
+  {
+   "id": "byg:bfungaljungle",
+   "required": false
+  }
+ ]
+}

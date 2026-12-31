@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:warm_ocean",
+  {
+   "id": "biomesoplenty:kelp_forest",
+   "required": false
+  }
+ ]
+}

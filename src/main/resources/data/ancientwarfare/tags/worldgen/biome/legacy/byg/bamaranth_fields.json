@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:meadow",
+  "minecraft:flower_forest",
+  "minecraft:sunflower_plains",
+  {
+   "id": "byg:bamaranth_fields",
+   "required": false
+  }
+ ]
+}

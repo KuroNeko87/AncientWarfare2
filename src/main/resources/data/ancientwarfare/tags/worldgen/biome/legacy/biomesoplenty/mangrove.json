@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:mangrove_swamp",
+  {
+   "id": "biomesoplenty:mangrove",
+   "required": false
+  }
+ ]
+}

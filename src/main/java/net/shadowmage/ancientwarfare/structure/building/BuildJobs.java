@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldGenerator;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -45,6 +48,10 @@ public class BuildJobs extends SavedData {
 		private int step;
 		private int restored;
 		private int kept;
+		/** Where a building goes up that came by itself; null for those somebody has ordered. */
+		@Nullable
+		private BoundingBox wild;
+		private boolean held;
 		/** Asked for while the building was still going up. */
 		private boolean takeBack;
 
@@ -93,6 +100,8 @@ public class BuildJobs extends SavedData {
 			job.restored = j.getInt("restored");
 			job.kept = j.getInt("kept");
 			job.takeBack = j.getBoolean("takeBack");
+			int[] b = j.getIntArray("wild");
+			job.wild = b.length == 6 ? new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
 			jobs.waiting.add(job);
 		}
 		tag.getList("journals", Tag.TAG_COMPOUND).forEach(t -> jobs.journals.add(Journal.load((CompoundTag) t)));
@@ -123,6 +132,9 @@ public class BuildJobs extends SavedData {
 			t.putInt("restored", job.restored);
 			t.putInt("kept", job.kept);
 			t.putBoolean("takeBack", job.takeBack);
+			if (job.wild != null) {
+				t.putIntArray("wild", new int[] {job.wild.minX(), job.wild.minY(), job.wild.minZ(), job.wild.maxX(), job.wild.maxY(), job.wild.maxZ()});
+			}
 			list.add(t);
 		}
 		tag.put("jobs", list);
@@ -139,8 +151,52 @@ public class BuildJobs extends SavedData {
 		boolean remember = AWStructureConfig.LARGE_UNDO.get() > 0;
 		BoundingBox box = plan.box();
 		BoundingBox area = new BoundingBox(box.minX(), Math.max(level.getMinBuildHeight(), box.minY() - Math.max(BELOW, plan.building.foundation().depth())), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
-		waiting.add(new Job(player, plan.save(), remember ? new Journal(player, plan.building.title(), box, area) : null, remember ? Phase.SAVE : Phase.BUILD));
+		int before = plan == null ? 0 : Math.min(1, waiting.size()); // the one that is being worked on stays the first
+		while (before < waiting.size() && waiting.get(before).wild == null) {
+			before++;
+		}
+		waiting.add(before, new Job(player, plan.save(), remember ? new Journal(player, plan.building.title(), box, area) : null, remember ? Phase.SAVE : Phase.BUILD));
 		setDirty();
+	}
+
+	private static final TicketType<ChunkPos> TICKET = TicketType.create("ancientwarfare_building", Comparator.comparingLong(ChunkPos::toLong));
+
+	/** A building that comes by itself. Nobody can take it back, and those that somebody has ordered go first. */
+	public void addWild(ServerLevel level, BuildPlan plan) {
+		Job job = new Job(null, plan.save(), null, Phase.BUILD);
+		job.wild = plan.box();
+		hold(level, job, true);
+		waiting.add(job);
+		setDirty();
+	}
+
+	/** Keeps the land loaded until the building stands. */
+	private static void hold(ServerLevel level, Job job, boolean on) {
+		if (job.wild != null && job.held != on) {
+			job.held = on;
+			WorldGenerator.chunks(job.wild).forEach(c -> {
+				if (on) {
+					level.getChunkSource().addRegionTicket(TICKET, c, 0, c);
+				} else {
+					level.getChunkSource().removeRegionTicket(TICKET, c, 0, c);
+				}
+			});
+		}
+	}
+
+	public int wild() {
+		return (int) waiting.stream().filter(j -> j.wild != null).count();
+	}
+
+	public List<java.util.Map.Entry<String, BoundingBox>> wildBoxes() {
+		return waiting.stream().filter(j -> j.wild != null).map(j -> java.util.Map.entry(j.plan.getString("building"), j.wild)).toList();
+	}
+
+	/** Whether a building that comes by itself keeps this chunk loaded. */
+	public boolean holds(long chunk) {
+		int x = ChunkPos.getX(chunk);
+		int z = ChunkPos.getZ(chunk);
+		return waiting.stream().anyMatch(j -> j.wild != null && x >= j.wild.minX() >> 4 && x <= j.wild.maxX() >> 4 && z >= j.wild.minZ() >> 4 && z <= j.wild.maxZ() >> 4);
 	}
 
 	/** For the command: one line per job. */
@@ -167,7 +223,7 @@ public class BuildJobs extends SavedData {
 			job.phase = Phase.SEAL;
 			job.step = 0;
 		} else if (job.phase != Phase.SEAL) {
-			end();
+			end(level);
 			if (job.journal != null) {
 				job.journal.delete(level);
 			}
@@ -176,8 +232,8 @@ public class BuildJobs extends SavedData {
 		return true;
 	}
 
-	private void end() {
-		waiting.remove(0);
+	private void end(ServerLevel level) {
+		hold(level, waiting.remove(0), false);
 		plan = null;
 		setDirty();
 	}
@@ -334,7 +390,7 @@ public class BuildJobs extends SavedData {
 				return;
 			}
 			tell(level, job, Component.translatable("message.ancientwarfarestructure." + (job.phase == Phase.VERIFY ? "undo_damaged" : "job_failed"), job.title(), String.valueOf(e.getMessage())));
-			end();
+			end(level);
 			if (job.phase == Phase.SAVE) {
 				job.journal.delete(level);
 			} else if (job.phase == Phase.RESTORE || job.phase == Phase.WAKE) {
@@ -344,6 +400,7 @@ public class BuildJobs extends SavedData {
 	}
 
 	private void build(ServerLevel level, Job job) throws IOException {
+		hold(level, job, true); // also after a restart
 		if (plan == null) {
 			plan = BuildPlan.load(level, job.plan);
 			if (plan == null) {
@@ -380,10 +437,14 @@ public class BuildJobs extends SavedData {
 			BuildingPlacer.foundation(level, done.building, done.box());
 		}
 		StructureRecords.of(level).add(level, done.building.id(), done.box(), done.building.faction());
-		tell(level, job, Component.translatable("message.ancientwarfarestructure.job_done", done.building.title()));
-		done.report.chat(12).forEach(line -> tell(level, job, line));
+		if (job.wild != null) {
+			WorldGenerator.finished(level, done);
+		} else {
+			tell(level, job, Component.translatable("message.ancientwarfarestructure.job_done", done.building.title()));
+			done.report.chat(12).forEach(line -> tell(level, job, line));
+		}
 		if (job.journal == null) {
-			end();
+			end(level);
 			return;
 		}
 		plan = null;
@@ -393,7 +454,7 @@ public class BuildJobs extends SavedData {
 	}
 
 	private void seal(ServerLevel level, Job job) {
-		end();
+		end(level);
 		job.journal.fallen(level).forEach(e -> job.journal.creatures.add(e.getUUID()));
 		if (job.takeBack) {
 			waiting.add(0, new Job(job.player, new CompoundTag(), job.journal, Phase.VERIFY));
@@ -412,7 +473,7 @@ public class BuildJobs extends SavedData {
 		StructureRecords records = StructureRecords.of(level);
 		records.entries().stream().filter(e -> e.box.equals(job.journal.box)).reduce((a, b) -> b).ifPresent(records::remove);
 		job.journal.delete(level);
-		end();
+		end(level);
 		tell(level, job, Component.translatable("message.ancientwarfarestructure.undone", job.restored, job.kept));
 	}
 

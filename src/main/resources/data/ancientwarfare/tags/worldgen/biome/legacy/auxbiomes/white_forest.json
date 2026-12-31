@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:snowy_taiga",
+  "minecraft:grove",
+  {
+   "id": "auxbiomes:white_forest",
+   "required": false
+  }
+ ]
+}

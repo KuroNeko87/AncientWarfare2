@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:dark_forest",
+  {
+   "id": "spookybiomes:bloodied_forest",
+   "required": false
+  }
+ ]
+}

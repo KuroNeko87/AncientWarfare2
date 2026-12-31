@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "nt:green_swamp",
+   "required": false
+  }
+ ]
+}

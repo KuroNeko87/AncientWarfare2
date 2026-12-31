@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "nt:moorland",
+   "required": false
+  }
+ ]
+}

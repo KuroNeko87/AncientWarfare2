@@ -8,7 +8,7 @@ way it does for anybody's datapack. Without --write nothing is changed and the e
 """
 import pathlib, shutil, subprocess, sys, tempfile
 
-STEPS = ("convert_core_data.py", "convert_loot_tables.py", "convert_structure_assets.py", "convert_npc_data.py", "convert_automation_data.py")
+STEPS = ("convert_core_data.py", "convert_loot_tables.py", "convert_structure_assets.py", "convert_npc_data.py", "convert_automation_data.py", "convert_worldgen_data.py")
 tools = pathlib.Path(__file__).resolve().parent
 old, port = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 write = "--write" in sys.argv

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "biomesoplenty:dead_swamp",
+   "required": false
+  }
+ ]
+}

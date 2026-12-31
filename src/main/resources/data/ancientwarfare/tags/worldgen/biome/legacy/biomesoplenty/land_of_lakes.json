@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "biomesoplenty:land_of_lakes",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:jungle",
+  {
+   "id": "byg:btropicalrainforest",
+   "required": false
+  }
+ ]
+}

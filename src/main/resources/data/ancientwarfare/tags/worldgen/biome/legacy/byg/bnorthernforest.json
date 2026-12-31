@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:taiga",
+  {
+   "id": "byg:bnorthernforest",
+   "required": false
+  }
+ ]
+}

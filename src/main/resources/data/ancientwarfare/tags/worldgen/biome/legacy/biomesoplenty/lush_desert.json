@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:desert",
+  {
+   "id": "biomesoplenty:lush_desert",
+   "required": false
+  }
+ ]
+}

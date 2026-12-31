@@ -1,0 +1,29 @@
+{
+ "values": [
+  "#minecraft:logs",
+  "#minecraft:leaves",
+  "#minecraft:flowers",
+  "#minecraft:wart_blocks",
+  "minecraft:bamboo",
+  "minecraft:cactus",
+  "minecraft:pumpkin",
+  "minecraft:carved_pumpkin",
+  "minecraft:melon",
+  "minecraft:cocoa",
+  "minecraft:brown_mushroom_block",
+  "minecraft:red_mushroom_block",
+  "minecraft:mushroom_stem",
+  "minecraft:shroomlight",
+  "minecraft:big_dripleaf",
+  "minecraft:big_dripleaf_stem",
+  "minecraft:azalea",
+  "minecraft:flowering_azalea",
+  "minecraft:bee_nest",
+  "minecraft:chorus_plant",
+  "minecraft:chorus_flower",
+  "minecraft:powder_snow",
+  "minecraft:mangrove_roots",
+  "minecraft:lily_pad",
+  "minecraft:snow"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "values": [
+  "#minecraft:dirt",
+  "#minecraft:sand",
+  "#minecraft:base_stone_overworld",
+  "#minecraft:base_stone_nether",
+  "#minecraft:terracotta",
+  "#minecraft:nylium",
+  "#minecraft:ice",
+  "#minecraft:stone_ore_replaceables",
+  "#c:ores",
+  "#c:stones",
+  "#c:gravels",
+  "#c:sandstone/blocks",
+  "#c:end_stones",
+  "minecraft:gravel",
+  "minecraft:clay",
+  "minecraft:dirt_path",
+  "minecraft:snow_block",
+  "minecraft:sandstone",
+  "minecraft:red_sandstone",
+  "minecraft:cobblestone",
+  "minecraft:mossy_cobblestone",
+  "minecraft:calcite",
+  "minecraft:dripstone_block",
+  "minecraft:magma_block",
+  "minecraft:soul_sand",
+  "minecraft:soul_soil",
+  "minecraft:obsidian",
+  "minecraft:end_stone"
+ ]
+}

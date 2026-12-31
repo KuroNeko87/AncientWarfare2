@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:snowy_plains",
+  {
+   "id": "biomesoplenty:cold_desert",
+   "required": false
+  }
+ ]
+}

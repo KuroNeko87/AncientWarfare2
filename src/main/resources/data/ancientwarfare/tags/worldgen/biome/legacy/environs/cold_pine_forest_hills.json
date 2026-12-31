@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:snowy_taiga",
+  "minecraft:grove",
+  {
+   "id": "environs:cold_pine_forest_hills",
+   "required": false
+  }
+ ]
+}

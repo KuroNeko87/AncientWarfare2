@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:jungle",
+  "minecraft:beach",
+  {
+   "id": "byg:btropical_islands",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:cherry_grove",
+  {
+   "id": "biomesoplenty:cherry_blossom_grove",
+   "required": false
+  }
+ ]
+}

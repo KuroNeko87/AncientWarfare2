@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:plains",
+  {
+   "id": "pvj:prairie",
+   "required": false
+  }
+ ]
+}

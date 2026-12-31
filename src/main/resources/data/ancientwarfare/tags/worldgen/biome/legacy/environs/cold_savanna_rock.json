@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:windswept_savanna",
+  {
+   "id": "environs:cold_savanna_rock",
+   "required": false
+  }
+ ]
+}

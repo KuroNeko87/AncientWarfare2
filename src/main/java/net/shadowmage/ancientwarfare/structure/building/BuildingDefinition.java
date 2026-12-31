@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.WorldgenSettings;
 import net.shadowmage.ancientwarfare.core.replace.DataFiles;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -90,6 +91,11 @@ public record BuildingDefinition(ResourceLocation id, ResourceLocation template,
 				GsonHelper.getAsString(json, "author", ""), GsonHelper.getAsString(json, "category", ""), GsonHelper.getAsString(json, "faction", ""),
 				GsonHelper.getAsInt(json, "tier", 0), entrance, strings(json, "required_mods"), GsonHelper.getAsBoolean(construction, "enabled", false), foundation,
 				List.copyOf(palettes), json.has("loot_table") ? id(json, "loot_table") : null, GsonHelper.getAsJsonObject(json, "worldgen", new JsonObject()));
+	}
+
+	/** Read each time; the lists of {@link net.shadowmage.ancientwarfare.structure.worldgen.Catalog} keep it. */
+	public WorldgenSettings worldgenSettings() {
+		return WorldgenSettings.parse(worldgen, faction, foundation.depth);
 	}
 
 	public JsonObject toJson() {

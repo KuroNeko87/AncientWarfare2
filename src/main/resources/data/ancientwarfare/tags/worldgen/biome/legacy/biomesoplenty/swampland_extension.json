@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:swamp",
+  {
+   "id": "biomesoplenty:swampland_extension",
+   "required": false
+  }
+ ]
+}
