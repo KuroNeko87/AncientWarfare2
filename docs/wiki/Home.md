@@ -5,6 +5,7 @@ For players, server owners and authors of datapacks. The wiki grows with the mil
 | For players | |
 |---|---|
 | [Workers](Workers.md) | Hiring somebody, tools, food, sleep, work orders |
+| [Buildings that come by themselves](World-Generation.md) | Territories, and what stands in them |
 | [Factions](Factions.md) | Talk, stealth, rivals |
 | [Bards](Bards.md) | Songs, and who hears them |
 | [Work sites](Work-Sites.md) | What all sites have in common: energy, area, storage, sides, upgrades |

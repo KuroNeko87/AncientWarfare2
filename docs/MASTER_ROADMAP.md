@@ -27,11 +27,11 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tweaked's own changes | 11 | 1 | 3 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 95 of 163 settled (85 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 68 open. Every open one has its milestone:
+**Settings of 1.12.2:** 104 of 163 settled (94 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 59 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M6a | 13 |
+| M6a | 4 |
 | M6b | 3 |
 | M7 | 52 |
 
@@ -47,7 +47,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 41 done, 30 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 240.
+**Work items:** 43 done, 28 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 244.
 
 <!-- stats:end -->
 
@@ -72,7 +72,7 @@ These were built before this roadmap existed. Their records were written afterwa
 
 ## Active: M6a, the living world
 
-**A player can** discover living settlements: buildings, territories and towns that come with the world. Its plan is the next thing to be written.
+**A player can** discover living settlements: buildings, territories and towns that come with the world. [Plan](plans/M6a.md). M6a-1 and M6a-2, territories and buildings in new land, are built.
 
 ## Upcoming
 

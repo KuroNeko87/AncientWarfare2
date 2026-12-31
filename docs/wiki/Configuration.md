@@ -84,6 +84,14 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `loot.hand_chests_to_lootr` | `true` | Turn loot chests without traps or messages into vanilla chests when a building is placed, so that Lootr takes them over completely. |
 | `loot.excluded_loot_tables` | `[]` | Loot tables that the settings window of a loot chest does not offer. Tables of blocks are never offered. Ids, or patterns with *. |
 | `loot.traps` | `true` | Allow potion traps and creatures in loot containers. |
+| **`[worldgen]`** | | Buildings that come into new land by themselves. Which, and where, is in their files. A world made without structures gets none. |
+| `worldgen.enabled` | `true` | Off: nothing of Ancient Warfare comes into the world by itself. |
+| `worldgen.buildings` | `true` | Single buildings. |
+| `worldgen.generation_chance` | `0.075` | The chance that a building is tried in a new chunk. Most tries fail, because the ground does not suit it or its territory has enough already. Range: 0.0 ~ 1.0. |
+| `worldgen.chunk_cluster_value` | `1.0` | How much a territory may build for each of its chunks. Every building has its price, the cluster_value in its file. Files of territories multiply this. Range: 0.0 ~ 1000.0. |
+| `worldgen.spawn_protection_radius` | `400` | No buildings this near to where the world begins, in blocks. Range: 0 ~ 1000000. |
+| `worldgen.mod_distance_from_spawn` | `["iceandfire=1000", "ebwizardry=500"]` | How far from the beginning of the world buildings come that were made with things of a certain mod, as "mod=blocks". |
+| `worldgen.disabled_territories` | `[]` | Territories that never come, with all their buildings. /aw worldgen list names them. |
 
 ## People (server)
 

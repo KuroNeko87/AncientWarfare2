@@ -33,8 +33,8 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | NPC dialogue in `dialogue.json`, `/faction` additions | `ee0340f1f`, `54d5b5f9b`, `fb348b771` | Yes, as `aw_dialogue` files; `/aw faction standing <player> <faction> add <n>` and `/aw faction set_all` |
 | Longer lists of creatures that NPCs fight | `4e42aafdb`, `f0da925d9` | Partly: as entity tags with vanilla creatures. Other mods' creatures are not listed yet |
 | `mob_replacement`: stand-ins for spawner creatures of missing mods | `d577bcf60` and later | Replaced by datapack rules for blocks, creatures, items, loot and spells |
-| `mod_distance_from_spawn` | `AWCoreStatics` | No (world generation) |
-| `faction_blacklist` for generation | `80e1c9382` | No (world generation) |
+| `mod_distance_from_spawn` | `AWCoreStatics` | Yes |
+| `faction_blacklist` for generation | `80e1c9382` | Yes, as `disabled_territories` |
 | Demons immune to fire and lava | `d394ebc37` | Yes |
 | Combat NPCs may go without food; owned NPCs may keep equipment; priests respect that | `3bea6b4fa`, `2733945f7`, `9d867a2dd`, `ec0ebd0ae` | Yes |
 | Move orders come before everything else | `c4ac27940` | Yes |
@@ -44,7 +44,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 | Quarry fires harvest events | `9149c0f58` | Yes, as `BlockDropsEvent`, once for each block |
 | Many chest tables reworked or added | `58d2358bf`, `652d69bd1`, `a394262e7`, `38290a359`, `ca5ea8caf` | Yes, converted |
 | Building pack renamed from `MohawkyPack1.12.2V72` to `MohawkyPackTweaked1.12.2V75`. Demon buildings added, some empty ruins removed, coal in the Volcano Island replaced, water and Cursed Mobs creatures fixed | `467134fe3`, `4e42aafdb`, `d394ebc37`, `05a034b33` | Yes, all 1,471 convert |
-| Lava buildings; bad template files are reported instead of crashing | `5d46ee53a`, `362903c4b` | Bad files are reported. Lava placement waits for world generation |
+| Lava buildings; bad template files are reported instead of crashing | `5d46ee53a`, `362903c4b` | Bad files are reported. Yes, terrain `lava` |
 | Dragons of Ice and Fire no longer come back endlessly | `e1f7176bb`, `5b50e2f2a`, `455ea495f`, `08620a11b` | Spawner counts are limited here for every creature; not tested with Ice and Fire |
 | Russian translation | `4f4551c59` | No. Only English so far |
 
@@ -222,12 +222,13 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 | Building templates | in game, `/aw structure convert` | Blocks and creatures renamed to 1.21.1. The originals stay in the 1.12.x branch |
 | All of the above but the last | `convert_datapack_1_21.py`, run by `regenerate.py` | From the format of 1.20.1 to that of 1.21.1 |
 | Kinds of weapons, shields, tools | `item_tags.py` | New; since 1.21 Minecraft wants tags for it |
+| Territories, biomes of 1.12.2 | `convert_worldgen_data.py` | `registry/structure/territory_settings.json`; what became of each biome is new, written for this port |
 | Replacement rules | `legacy_replacements.py` | New, written for this port |
 | How Better Combat swings the weapons | `weapon_attributes.py` | New, written for this port |
 
 ### Not in this port yet
 
-Siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines, vehicles, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -239,6 +240,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-31 | COMMIT, after alpha 12 | M6a-1 and M6a-2: territories, and buildings that come into new land by themselves, on eight kinds of terrain, with slopes. Packs converted before have to be converted again for it. Frames and pictures in buildings no longer fill the log |
 | 2026-12-31 | `21568e6e8`, alpha 12 | M5-4: spells of Spell Engine and mods built on it, for casters of factions and encounters. Its spells know friend from enemy among our people. M5 complete |
 | 2026-12-31 | `47b4668c9`, after alpha 11 | M5-3: archers shoot as in 1.12.2 (60 blocks, full strength, steady pace), three settings for them, drawn bows are seen, two commands for standings. The rest of the fork's changes to people compared line by line: nothing else was missing |
 | 2026-12-31 | `b12a7d923`, after alpha 11 | M5-2: bards of factions and players, four instruments. Old files keep the kind of backpacks and instruments; an item with a new name counts as present for replacement rules |

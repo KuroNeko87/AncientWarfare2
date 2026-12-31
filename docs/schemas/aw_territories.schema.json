@@ -1,0 +1,43 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_territories.schema.json",
+ "title": "Ancient Warfare 2: Territory",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "enabled": {
+   "type": "boolean"
+  },
+  "max_radius": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 64,
+   "description": "In chunks"
+  },
+  "value_per_chunk": {
+   "type": "number",
+   "description": "Budget for buildings"
+  },
+  "chance": {
+   "type": "number",
+   "description": "Multiplies generation_chance"
+  },
+  "weight": {
+   "type": "number",
+   "description": "How often it is chosen"
+  }
+ }
+}

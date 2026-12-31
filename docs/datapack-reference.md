@@ -59,7 +59,41 @@ Optional. Any structure can be previewed and placed by its own ID without this f
 | `loot_table` | none | Used when a container's own loot table is missing and no rule covers it |
 | `construction.enabled` | `false` | Players may draw a plan of it at a drafting station and build it from materials |
 | `required_mods` | `[]` | Written by the exporter for information. A missing mod does not block the building; replacement rules decide |
-| `worldgen` | none | Written by the converter, not used yet |
+| `worldgen` | none | Makes it come into new land by itself, see below |
+
+### `worldgen` in a building
+
+```json
+"worldgen": {"enabled": true, "terrain": "ground", "territory": "empire", "weight": 30, "cluster_value": 30, "min_duplicate_distance": 1000,
+  "border": 10, "leveling": 25, "fill": 25, "biomes": ["#minecraft:is_forest"]}
+```
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `false` | |
+| `terrain` | `ground` | Also `island`, `water` (floats), `underwater`, `harbor` (its back in the water), `lava`, `underground`, `sky` |
+| `territory` | the faction | Without any it stands in every territory (`generic`) |
+| `biomes`, `excluded_biomes` | none | Ids or #tags. Without either it goes nowhere; an empty `excluded_biomes` means everywhere |
+| `dimensions`, `excluded_dimensions` | the overworld | |
+| `weight` | 1 | How often it is chosen among those that fit |
+| `cluster_value` | 1 | What it takes from the budget of the territory. Above 50 it stands near the middle |
+| `min_duplicate_distance` | 1 | Blocks to the next of the same kind |
+| `unique` | `false` | Only one in each dimension |
+| `border` | 0 | Width of the slope around it |
+| `leveling`, `fill` | 0, depth of the foundation | How much higher or lower the land at the end of the border may be |
+| `min_height`, `max_height` | none | For the ground |
+| `min_water_depth`, `max_water_depth` | 0 | For islands and under water |
+| `min_depth`, `max_depth`, `min_cover` | 0 | Underground |
+| `flying_height` | 0 | In the sky |
+| `keep_terrain` | `false` | The land is not touched |
+| `min_distance_from_spawn` | 0 | |
+| `mods` | none | Compared with `mod_distance_from_spawn` in the settings |
+
+`swap_biome_blocks`, `prevent_hostile_spawns` and `set_biome` are written by the converter and not used yet. Keys with `legacy_` hold names of 1.12.2.
+
+## `data/<namespace>/aw_territories/<name>.json`
+
+`{"max_radius": 23, "value_per_chunk": 2.5, "chance": 1.0, "weight": 2.2}`. The name of the file is the name of the territory; what is missing comes from `_defaults`. `max_radius` is in chunks. `value_per_chunk` is its budget, `chance` multiplies the chance of a building, `weight` how often it is chosen where several fit. `"enabled": false` keeps it away with its buildings.
 
 ## `data/<namespace>/aw_replacements/<name>.json`
 

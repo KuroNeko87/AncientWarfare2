@@ -177,7 +177,201 @@
   },
   "worldgen": {
    "type": "object",
-   "description": "Not used yet"
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "comment": {
+     "description": "For people. Ignored"
+    },
+    "enabled": {
+     "type": "boolean"
+    },
+    "terrain": {
+     "enum": [
+      "ground",
+      "underground",
+      "sky",
+      "water",
+      "underwater",
+      "harbor",
+      "island",
+      "lava"
+     ]
+    },
+    "territory": {
+     "type": "string",
+     "description": "Default: the faction. Empty: any"
+    },
+    "weight": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000000
+    },
+    "cluster_value": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000000,
+     "description": "What it takes from the budget of its territory. Above 50 it stands near the middle"
+    },
+    "min_duplicate_distance": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000000
+    },
+    "unique": {
+     "type": "boolean"
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64,
+     "description": "Width of the slope around it"
+    },
+    "leveling": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384,
+     "description": "How much higher the land around may be"
+    },
+    "fill": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384,
+     "description": "How much lower. Default: the depth of the foundation"
+    },
+    "min_height": {
+     "type": "integer",
+     "minimum": -2048,
+     "maximum": 2048
+    },
+    "max_height": {
+     "type": "integer",
+     "minimum": -2048,
+     "maximum": 2048
+    },
+    "min_water_depth": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "max_water_depth": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "min_depth": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "max_depth": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "min_cover": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "flying_height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 384
+    },
+    "keep_terrain": {
+     "type": "boolean",
+     "description": "The land is not touched"
+    },
+    "min_distance_from_spawn": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 30000000
+    },
+    "mods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Mods it was made with, see mod_distance_from_spawn in the settings"
+    },
+    "swap_biome_blocks": {
+     "type": "boolean",
+     "description": "Not used yet"
+    },
+    "prevent_hostile_spawns": {
+     "type": "boolean",
+     "description": "Not used yet"
+    },
+    "set_biome": {
+     "type": "string",
+     "description": "Not used yet"
+    },
+    "biomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Ids or #tags. Without a list of biomes it goes nowhere"
+    },
+    "excluded_biomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Everywhere but there"
+    },
+    "dimensions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Default: the overworld"
+    },
+    "excluded_dimensions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "legacy_biomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Written by the converter: names of 1.12.2"
+    },
+    "legacy_excluded_biomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Written by the converter: names of 1.12.2"
+    },
+    "legacy_biome_groups": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Written by the converter: names of 1.12.2"
+    },
+    "legacy_dimensions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Written by the converter: names of 1.12.2"
+    },
+    "legacy_excluded_dimensions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Written by the converter: names of 1.12.2"
+    }
+   }
   }
  }
 }

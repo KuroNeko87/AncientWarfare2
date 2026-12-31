@@ -45,7 +45,7 @@ core,04_tweaks,vehicle_armor_stone_fire_defense,7.0f,,,pending,M7,
 core,04_tweaks,vehicle_armor_stone_explosive_defense,2.5f,,,pending,M7,
 core,04_tweaks,highlight_duration,6000,ancientwarfare-structure-server.toml,conquest.highlight_duration,ported,M2d,
 core,04_tweaks,nemesis_rep_change,1,ancientwarfare-npc-server.toml,standing.rival_change,ported,M5,
-core,04_tweaks,mod_distance_from_spawn,defaultModDistanceFromSpawnArray,,,pending,M6a,
+core,04_tweaks,mod_distance_from_spawn,defaultModDistanceFromSpawnArray,ancientwarfare-structure-server.toml,worldgen.mod_distance_from_spawn,ported,M6a,
 core,04_tweaks,mob_replacement,defaultMobReplacementArray,data/<ns>/aw_replacements,ancientwarfare-compat-server.toml: replacements.overrides,replaced,M2,now replacement rules
 core,04_tweaks,nemesis_factions_list,defaultNemesisFactionsArray,data/ancientwarfarenpc/aw_factions,rivals,ported,M5,in the faction files
 core,04_tweaks,medic_items,defaultMedicItems,data/ancientwarfarenpc/tags/items/medic_tools.json,,replaced,M3a,now an item tag
@@ -101,13 +101,13 @@ npc,01_shared_settings,npc_vanilla_equipment_drop_rate,vanillaEquipmentDropRate,
 npc,01_shared_settings,npc_repack_creative_only,repackCreativeOnly,ancientwarfare-npc-server.toml,hired.pack_up_creative_only,ported,M3a,
 npc,01_shared_settings,npc_death_keep_orders_items,persistOrdersOnDeath,ancientwarfare-npc-server.toml,hired.keep_orders,ported,M3a,
 structure,worldGenCategory,template_extension,"""aws""",data/<ns>/structures,,replaced,M2,templates are vanilla structure files in datapacks; .aws only through the converter
-structure,worldGenCategory,enable_structure_generation,enableStructureGeneration,,,pending,M6a,
+structure,worldGenCategory,enable_structure_generation,enableStructureGeneration,ancientwarfare-structure-server.toml,worldgen.buildings,ported,M6a,
 structure,worldGenCategory,enable_town_generation,enableTownGeneration,,,pending,M6a,
 structure,worldGenCategory,load_default_structure_pack,loadDefaultPack,,,pending,M6a,
-structure,worldGenCategory,random_generation_chance,randomGenerationChance,,,pending,M6a,
-structure,worldGenCategory,chunk_cluster_value,chunkClusterValue,,,pending,M6a,
-structure,worldGenCategory,spawn_protection_radius,spawnProtectionRange,,,pending,M6a,
-structure,02_server_settings,enable_world_generation,enableWorldGen,,,pending,M6a,
+structure,worldGenCategory,random_generation_chance,randomGenerationChance,ancientwarfare-structure-server.toml,worldgen.generation_chance,ported,M6a,
+structure,worldGenCategory,chunk_cluster_value,chunkClusterValue,ancientwarfare-structure-server.toml,worldgen.chunk_cluster_value,ported,M6a,
+structure,worldGenCategory,spawn_protection_radius,spawnProtectionRange,ancientwarfare-structure-server.toml,worldgen.spawn_protection_radius,ported,M6a,
+structure,02_server_settings,enable_world_generation,enableWorldGen,ancientwarfare-structure-server.toml,worldgen.enabled,ported,M6a,
 structure,worldGenCategory,town_min_distance,townClosestDistance,,,pending,M6a,
 structure,worldGenCategory,town_generation_chance,townGenerationChance,,,pending,M6a,
 structure,worldGenCategory,gate_vertical_wooden_max_health,gateVerticalWoodenMaxHealth,ancientwarfare-structure-server.toml,gates.health.vertical_wooden,ported,M2b,
@@ -117,12 +117,12 @@ structure,worldGenCategory,gate_single_iron_max_health,gateSingleIronMaxHealth,a
 structure,worldGenCategory,gate_double_wood_max_health,gateDoubleWoodMaxHealth,ancientwarfare-structure-server.toml,gates.health.double_wood,ported,M2b,
 structure,worldGenCategory,gate_double_iron_max_health,gateDoubleIronMaxHealth,ancientwarfare-structure-server.toml,gates.health.double_iron,ported,M2b,
 structure,worldGenCategory,drawbridge_max_health,drawbridgeMaxHealth,ancientwarfare-structure-server.toml,gates.health.drawbridge,ported,M2b,
-structure,worldGenCategory,collect_worldgen_statistics,collectWorldGenStatistics,,,pending,M6a,
+structure,worldGenCategory,collect_worldgen_statistics,collectWorldGenStatistics,/aw worldgen stats,,ported,M6a,always counted and only shown
 structure,excludedLootTables,excluded_loot_tables,new String[] {,ancientwarfare-structure-server.toml,loot.excluded_loot_tables,ported,M2e,The list starts empty: its old names were of tables of other mods
-structure,worldGenBlocks,skippable_blocks,defaultSkippableBlocks).getStringList();,,,pending,M6a,
+structure,worldGenBlocks,skippable_blocks,defaultSkippableBlocks).getStringList();,data/ancientwarfarestructure/tags/block/worldgen_cover.json,,ported,M6a,a block tag
 structure,excludedEntitiesCategory,excluded_entities,defaultExcludedEntities).getStringList();,ancientwarfare-structure-server.toml,spawners.excluded_entities,ported,M2e,The list starts empty: only living creatures are offered
 structure,scanSkippedBlocks,scanner_skipped_blocks,defaultSkippableBlocks,ancientwarfare-structure-server.toml,authoring.scanner_skipped_blocks,ported,M2e,
-structure,blacklistedFactions,faction_blacklist,defaultFactionBlacklist,,,pending,M6a,
+structure,blacklistedFactions,faction_blacklist,defaultFactionBlacklist,ancientwarfare-structure-server.toml,worldgen.disabled_territories,ported,M6a,
 vehicle,annotated,owned_soldiers_use_ammo,true,,,pending,M7,
 vehicle,annotated,vehicles_tear_up_grass,true,,,pending,M7,
 vehicle,annotated,shots_destroys_blocks,true,,,pending,M7,

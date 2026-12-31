@@ -39,6 +39,17 @@ words = many(TEXT)
 strings = table({"type": ["string", "boolean", "number"]})
 xyz = many({"type": "integer"}, minItems=3, maxItems=3)
 
+old = d(words, "Written by the converter: names of 1.12.2")
+worldgen = closed(
+    comment=comment, enabled=BOOL, terrain=one("ground", "underground", "sky", "water", "underwater", "harbor", "island", "lava"), territory=d(TEXT, "Default: the faction. Empty: any"),
+    weight=whole(0, 1_000_000), cluster_value=whole(0, 1_000_000, "What it takes from the budget of its territory. Above 50 it stands near the middle"), min_duplicate_distance=whole(0, 1_000_000), unique=BOOL,
+    border=whole(0, 64, "Width of the slope around it"), leveling=whole(0, 384, "How much higher the land around may be"), fill=whole(0, 384, "How much lower. Default: the depth of the foundation"),
+    min_height={"type": "integer", "minimum": -2048, "maximum": 2048}, max_height={"type": "integer", "minimum": -2048, "maximum": 2048}, min_water_depth=whole(0, 384), max_water_depth=whole(0, 384), min_depth=whole(0, 384), max_depth=whole(0, 384),
+    min_cover=whole(0, 384), flying_height=whole(0, 384), keep_terrain=d(BOOL, "The land is not touched"), min_distance_from_spawn=whole(0, 30_000_000), mods=d(words, "Mods it was made with, see mod_distance_from_spawn in the settings"),
+    swap_biome_blocks=d(BOOL, "Not used yet"), prevent_hostile_spawns=d(BOOL, "Not used yet"), set_biome=d(TEXT, "Not used yet"), biomes=d(words, "Ids or #tags. Without a list of biomes it goes nowhere"), excluded_biomes=d(words, "Everywhere but there"),
+    dimensions=d(words, "Default: the overworld"), excluded_dimensions=words, legacy_biomes=old, legacy_excluded_biomes=old, legacy_biome_groups=old, legacy_dimensions=old, legacy_excluded_dimensions=old)
+territory = closed(**conditions, comment=comment, enabled=BOOL, max_radius=whole(1, 64, "In chunks"), value_per_chunk=d(NUMBER, "Budget for buildings"), chance=d(NUMBER, "Multiplies generation_chance"), weight=d(NUMBER, "How often it is chosen"))
+
 building = closed(
     **conditions, comment=comment, template=d(ID, "The structure file. Default: the id of this file"),
     tiles=closed(["size", "tile"], size=many(whole(1), minItems=3, maxItems=3), tile=d(whole(1), "Edge length of the pieces <template>/x_y_z.nbt")),
@@ -47,7 +58,7 @@ building = closed(
     required_mods=d(words, "Written by the exporter for information"), construction=closed(enabled=d(BOOL, "Players may build it from materials")),
     foundation=closed(["depth"], depth=whole(0, 64), block=ID),
     biome_palettes=many(closed(["blocks"], biomes=d(words, "Ids or #tags"), blocks=table(ID, ID))),
-    loot_table=d(ID, "Used when the own loot table of a container is missing and no rule covers it"), worldgen=d(FREE, "Not used yet"))
+    loot_table=d(ID, "Used when the own loot table of a container is missing and no rule covers it"), worldgen=worldgen)
 
 option = {"anyOf": [ID, {**closed(
     id=ID, block=ID, item=ID, entity=ID, weight=whole(1), required_mod=TEXT, required_mods=d(table(TEXT), "Mod id: version range"), properties=strings,
@@ -118,7 +129,7 @@ farming = closed(["kind", "block"], **conditions, comment=comment,
     search=one("connected_up_or_level", "connected_down_or_level", "connected_around", "all_up_or_level", "all_around", text="For tree: where the next block may be. all: also over corners"),
     picked=d(STATE, "For pick and fruit: the properties after picking"), drop=d(ID, "For pick and fruit: this item instead of what the block drops"), drop_most=d(whole(1, 64), "Between one and so many of it"), in_water=d(BOOL, "For the crop farm: sown into a water source"), keeps_one=d(BOOL, "For pick and fruit: one item goes back into the plant"))
 
-SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():

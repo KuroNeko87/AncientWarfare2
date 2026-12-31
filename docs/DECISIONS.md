@@ -98,6 +98,11 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 143 | Mounted archers shoot as far as others, with a setting of their own | The description in 1.12.2 says half, its code never did it; players know the code | Half | Port |
 | 144 | Spell Engine supplies the spells that Iron's Spells does not know, or all if that is missing. Casting uses the calls it has for its own summoned creatures; Wizards' spells stand in for those of Electroblob's where something like it exists, the rest is left out | GPL 3 like this mod as a whole, runs on servers. The calls are not its public interface and may change; then the integration reports it and creatures fight without spells | Only Iron's Spells; reflection as for that one, which would only hide the same dependency | Port |
 | 145 | For Spell Engine our people say themselves who is friend, enemy or bystander | It sorts creatures by their kind, as a player sees them: spells around the caster passed over an iron golem that was attacked and would have hit comrades | Its own table | Port |
+| 146 | Buildings come after the land was made, over some ticks, not as structures of Minecraft's own generator | They depend on the finished land, on what stands around and on a budget that is spent as players explore; so it is in 1.12.2 | Native structures: `/locate` and no late arrival, but no slopes, no budget, and another distribution | Port |
+| 147 | The biomes of 1.12.2 lead to today's through 285 biome tags, 53 of the game by hand, those of other mods by the words in their names | Most of those mods are gone, and 78 buildings name no biome of the game. Tags can be changed by any datapack | Leaving the 78 out | Port |
+| 148 | Chunks that were only made to look at the surroundings throw their dice when somebody comes | Otherwise one building makes land for the next without end | As in 1.12.2 | Port |
+| 149 | Buildings keep clear of villages and other structures | In 1.12.2 they were built into them | As in 1.12.2 | Port |
+| 150 | A slope is not planted again. In 1.12.2 the game's decorator ran a second time over every chunk it touched, also where nothing had changed | It would double trees and ores there; today's generator has no such call for a finished chunk | Bone meal | Port |
 
 ## Missing content
 

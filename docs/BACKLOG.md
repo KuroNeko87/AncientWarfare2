@@ -52,10 +52,10 @@ IDs are never reused. State: open, active, done, dropped.
 | W-053 | M5 | done | Bard songs |
 | W-054 | M5 | done | Compare the rest of the friendlier behaviour of the fork; friendly fire |
 | W-055 | M5 | done | Spell Engine as second spell provider |
-| W-060 | M6a | open | World generation from the recorded settings, spacing applied once, correct height |
+| W-060 | M6a | done | World generation from the recorded settings, spacing applied once, correct height |
 | W-061 | M6a | open | Territories and towns (the town hall block is in M3a) |
 | W-062 | M6a | open | Foundation: leveling, borders, biome block swaps |
-| W-063 | M6a | open | Lava buildings; bad templates do not stop the others (Tweaked) |
+| W-063 | M6a | done | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
 | W-071 | M6b | open | The remaining 261 of 281 gated recipes, as far as their items exist by then |
 | W-072 | M6b | open | Research notes in chests, manual, info tool (the backpack came with M4) |
