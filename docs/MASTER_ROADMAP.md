@@ -68,7 +68,7 @@ These were built before this roadmap existed. Their records were written afterwa
 | N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux and Windows | [Audit](audits/N0_AUDIT.md) |
 | M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux and Windows | [Audit](audits/M3b_AUDIT.md) |
 | M4 | store, craft and drive machines, send couriers and mail, keep a trader | verified by tests on Linux and Windows | [Audit](audits/M4_AUDIT.md) |
-| M5 | talk, sneak, make enemies of enemies, hire a bard, meet archers and casters | verified by tests on Linux | [Audit](audits/M5_AUDIT.md) |
+| M5 | talk, sneak, make enemies of enemies, hire a bard, meet archers and casters | verified by tests on Linux and Windows | [Audit](audits/M5_AUDIT.md) |
 
 ## Active: M6a, the living world
 

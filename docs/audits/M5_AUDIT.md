@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M5.md) on 2026-12-31. Build 3.0.0-alpha.12.
 
-**Result: verified by automated tests on Linux (T-60). The run on Windows is outstanding. Not yet played by a person.**
+**Result: verified by automated tests on Linux and Windows (T-60). Not yet played by a person.**
 
 ## What a player can do now
 

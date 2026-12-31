@@ -4,12 +4,12 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M5**, alpha 12: dialogue, stealth, rivals, bards, archers, spells, by tests on Linux. [Review](docs/audits/M5_AUDIT.md). M4 also on Windows |
+| Last verified | **M5**, alpha 12: dialogue, stealth, rivals, bards, archers, spells, by tests on Linux and Windows. [Review](docs/audits/M5_AUDIT.md) |
 | Active | **M6a**: buildings, territories and towns that come with the world |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | World generation, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | The run of the verify script on Windows; a look at alpha 12 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Waiting for the owner | A look at alpha 12 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
 | Next step | The plan of M6a from the source of 1.12.2 |
 
 ## Commands
