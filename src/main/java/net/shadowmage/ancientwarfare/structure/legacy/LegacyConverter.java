@@ -66,7 +66,7 @@ public final class LegacyConverter {
 	private final Map<CompoundTag, Map<CompoundTag, CompoundTag>> joined = new HashMap<>();
 	private final List<Placed> entities = new ArrayList<>();
 	private final Map<BlockPos, Converted> added = new HashMap<>();
-	final BuildingDefinition building;
+	public final BuildingDefinition building;
 
 	/** Some mods keep Minecraft from upgrading old creatures. Their names, equipment and settings would be wrong, and nothing would say so. */
 	public static boolean upgradeWorks(DataFixer fixer) {
@@ -232,12 +232,16 @@ public final class LegacyConverter {
 
 	private record Placed(double x, double y, double z, CompoundTag nbt) {}
 
+	public Vec3i size() {
+		return template.size();
+	}
+
 	Map<String, Integer> notes() {
 		return notes;
 	}
 
 	/** @param name the piece as named by {@link TemplateBuilder#pieceAt}, or empty for the whole building */
-	CompoundTag piece(BlockPos corner, Vec3i size, String name, int tile) {
+	public CompoundTag piece(BlockPos corner, Vec3i size, String name, int tile) {
 		boolean keepTerrain = Boolean.parseBoolean(template.validation().getOrDefault("preserveBlocks", "false"));
 		Converted air = new Converted(LegacyStates.state("minecraft:air", Map.of()), null);
 		TemplateBuilder out = new TemplateBuilder(size);

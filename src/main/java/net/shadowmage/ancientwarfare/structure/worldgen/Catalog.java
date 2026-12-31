@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -14,17 +15,24 @@ import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
 import net.shadowmage.ancientwarfare.structure.building.Buildings;
 import net.shadowmage.ancientwarfare.structure.config.AWStructureConfig;
+import net.shadowmage.ancientwarfare.structure.library.LibraryConfig;
 
 /** Which buildings come into the world by themselves, sorted by territory and biome. Made anew when the datapacks were read again. */
 public final class Catalog {
-	public record Candidate(BuildingDefinition building, WorldgenSettings settings) {
+	/** @param weight how often it is chosen, with the frequencies of its pack, times a hundred */
+	public record Candidate(BuildingDefinition building, WorldgenSettings settings, int weight) {
+		public Candidate(BuildingDefinition building, WorldgenSettings settings) {
+			this(building, settings, (int) Math.min(100_000_000L, Math.round(settings.weight() * 100.0D * LibraryConfig.frequency(building.id()))));
+		}
+
 		public ResourceLocation id() {
 			return building.id();
 		}
 	}
 
-	private static volatile Map<ResourceLocation, BuildingDefinition> madeFrom = Map.of();
-	private static volatile Catalog current = new Catalog(Map.of());
+	@Nullable
+	private static Map<ResourceLocation, BuildingDefinition> madeFrom;
+	private static Catalog current = new Catalog(Map.of());
 
 	/** By name of the territory. */
 	private final Map<String, List<Candidate>> territories = new TreeMap<>();
@@ -39,8 +47,9 @@ public final class Catalog {
 			}
 			try {
 				WorldgenSettings s = b.worldgenSettings();
-				if (s.enabled() && s.weight() > 0) {
-					territories.computeIfAbsent(s.territory().isEmpty() ? TerritoryTypes.GENERIC : s.territory(), k -> new ArrayList<>()).add(new Candidate(b, s));
+				Candidate c = new Candidate(b, s);
+				if (s.enabled() && c.weight > 0) {
+					territories.computeIfAbsent(s.territory().isEmpty() ? TerritoryTypes.GENERIC : s.territory(), k -> new ArrayList<>()).add(c);
 				}
 			}
 			catch (RuntimeException e) {
@@ -49,7 +58,7 @@ public final class Catalog {
 		});
 	}
 
-	public static Catalog get() {
+	public static synchronized Catalog get() {
 		if (madeFrom != Buildings.all()) {
 			madeFrom = Buildings.all();
 			current = new Catalog(madeFrom);
@@ -57,9 +66,9 @@ public final class Catalog {
 		return current;
 	}
 
-	/** Tags and settings may have changed. */
-	public static void clear() {
-		madeFrom = Map.of();
+	/** Tags and settings may have changed. Those come from another thread. */
+	public static synchronized void clear() {
+		madeFrom = null;
 		current = new Catalog(Map.of());
 	}
 

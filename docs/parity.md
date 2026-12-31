@@ -68,7 +68,8 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Loot chest, basket, urn, gravestone, coffins | Ported, tested | `EncounterGameTests`, client run | Per-player loot, refill, Lootr handover |
 | Furniture, flags, totems, coins | Ported, tested | Client run, `statuesAndStakesKeepTheirFigures` | Statues can show any creature |
 | Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
-| Territories, buildings in new land, slopes, islands | Ported, tested | `WorldgenGameTests`, a new world with all 1,471 buildings (T-62). Not yet: no monsters, biome and blocks of the place |
+| Territories, buildings in new land, slopes, islands | Ported, tested | `WorldgenGameTests`, a new world with all 1,471 buildings (T-62, T-64). Not yet: no monsters, biome and blocks of the place |
+| The default pack of buildings | Ported, tested | All 1,471 in the jar, on by default, with a setting for each pack and category. [Building packs](wiki/Building-Packs.md), `LibraryGameTests` |
 | Towns | Not started | M6a |
 
 ### Deliberate changes to gates
@@ -91,6 +92,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Engineers wait for siege engines (M7) |
 | Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns: M6a |
 | Permanent identity of hired people, list of the baton's group | New, tested | Not in 1.12.2, where the baton forgot people who were packed up or revived. [hired-people.md](hired-people.md), `PersonGameTests` |
+| Orders to hired soldiers by other mods | New, tested | Not in 1.12.2. [hired-people.md](hired-people.md#orders-to-soldiers), `OrdersGameTests` |
 | Quarry, its upgrades, chunk loaders and their upgrades | Ported, tested | `QuarryGameTests`, client run, restart |
 | Animal farm, fish farm | Ported, tested | `LivestockGameTests`, client run. Animals of Livestock Overhaul too |
 | Tree farm, fruit farm | Ported, tested | `OrchardGameTests`, client run, `OtherModsGameTests` |

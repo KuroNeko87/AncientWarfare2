@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.structure;
 
+import net.shadowmage.ancientwarfare.structure.worldgen.Catalog;
+import net.shadowmage.ancientwarfare.structure.library.LibraryFolder;
+import net.shadowmage.ancientwarfare.structure.library.LibraryConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -16,6 +20,13 @@ public class AncientWarfareStructure {
 	public AncientWarfareStructure(IEventBus bus, ModContainer container) {
 		AWStructureRegistries.register(bus);
 		bus.addListener(AWStructureNetwork::register);
+		bus.addListener(LibraryFolder::find);
+		bus.addListener((ModConfigEvent.Reloading event) -> {
+			if (event.getConfig().getSpec() == LibraryConfig.SPEC || event.getConfig().getSpec() == AWStructureConfig.SPEC) {
+				Catalog.clear();
+			}
+		});
+		container.registerConfig(ModConfig.Type.COMMON, LibraryConfig.SPEC, "ancientwarfare-library-common.toml");
 		container.registerConfig(ModConfig.Type.SERVER, AWStructureConfig.SPEC, "ancientwarfare-structure-server.toml");
 	}
 

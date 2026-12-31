@@ -5,6 +5,7 @@ For players, server owners and authors of datapacks. The wiki grows with the mil
 | For players | |
 |---|---|
 | [Workers](Workers.md) | Hiring somebody, tools, food, sleep, work orders |
+| [Building packs](Building-Packs.md) | The 1,471 buildings that come with the mod: choose, make rarer, add your own |
 | [Buildings that come by themselves](World-Generation.md) | Territories, and what stands in them |
 | [Factions](Factions.md) | Talk, stealth, rivals |
 | [Bards](Bards.md) | Songs, and who hears them |

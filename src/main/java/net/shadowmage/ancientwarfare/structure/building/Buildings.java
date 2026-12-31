@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.building;
 
+import net.shadowmage.ancientwarfare.structure.library.Libraries;
+import net.shadowmage.ancientwarfare.structure.library.CompactStructure;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.datafix.fixes.References;
 import com.mojang.serialization.Dynamic;
@@ -60,6 +62,15 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 
 	public static void clear() {
 		definitions = Map.of();
+		Libraries.clear();
+	}
+
+	/** The files of datapacks, and the packs of libraries that are switched on. */
+	@Override
+	protected Map<ResourceLocation, JsonElement> prepare(ResourceManager manager, ProfilerFiller profiler) {
+		Map<ResourceLocation, JsonElement> files = super.prepare(manager, profiler);
+		Libraries.load(manager, files);
+		return files;
 	}
 
 	@Override
@@ -113,6 +124,10 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		if (definition != null) {
 			return Optional.of(definition);
 		}
+		Optional<BuildingDefinition> off = Libraries.find(server.getResourceManager(), id);
+		if (off.isPresent()) {
+			return off;
+		}
 		return server.getResourceManager().getResource(FILES.idToFile(id)).isPresent() || Files.isRegularFile(generated(server, id))
 				? Optional.of(BuildingDefinition.bare(id)) : Optional.empty();
 	}
@@ -123,13 +138,17 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 
 	/** Structure NBT in the current data version with a single palette. Tiled buildings are joined. */
 	public static CompoundTag readRaw(MinecraftServer server, BuildingDefinition building) throws IOException {
+		CompactStructure compact = compact(server, building);
 		if (building.tiles() == null) {
-			return readFile(server, building.template());
+			return compact == null ? readFile(server, building.template()) : upgrade(server, compact.whole());
 		}
 		Vec3i size = building.tiles().size();
 		long volume = (long) size.getX() * size.getY() * size.getZ();
 		if (volume > AWStructureConfig.MAX_VOLUME.get()) { // before reading hundreds of pieces into memory
 			throw new IOException(volume + " blocks is over the limit max_volume = " + AWStructureConfig.MAX_VOLUME.get());
+		}
+		if (compact != null) {
+			return upgrade(server, compact.whole());
 		}
 		int step = building.tiles().tile();
 		TemplateBuilder joined = new TemplateBuilder(size);
@@ -173,6 +192,11 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 
 	public static Piece piece(MinecraftServer server, BuildingDefinition building, int index) throws IOException {
 		BlockPos at = pieceAt(building, index).at;
+		CompactStructure compact = compact(server, building);
+		if (compact != null) {
+			int tile = building.tiles() == null ? Integer.MAX_VALUE : building.tiles().tile();
+			return new Piece(upgrade(server, compact.piece(at, PackWriter.pieceSize(compact.size(), at, tile), tile)), at);
+		}
 		if (building.tiles() == null) {
 			return new Piece(readFile(server, building.template()), at);
 		}
@@ -180,8 +204,16 @@ public class Buildings extends SimpleJsonResourceReloadListener {
 		return new Piece(readFile(server, building.template().withSuffix("/" + at.getX() / step + "_" + at.getY() / step + "_" + at.getZ() / step)), at);
 	}
 
+	/** From a library, unless a datapack has ordinary structure files under the same name. */
+	@javax.annotation.Nullable
+	private static CompactStructure compact(MinecraftServer server, BuildingDefinition building) throws IOException {
+		ResourceManager files = server.getResourceManager();
+		return files.getResource(FILES.idToFile(building.tiles() == null ? building.template() : building.template().withSuffix("/0_0_0"))).isPresent() ? null : Libraries.structure(files, building.template());
+	}
+
 	public static Vec3i fullSize(MinecraftServer server, BuildingDefinition building) throws IOException {
-		return building.tiles() == null ? size(readFile(server, building.template())) : building.tiles().size();
+		CompactStructure compact = building.tiles() == null ? compact(server, building) : null;
+		return compact != null ? compact.size() : building.tiles() == null ? size(readFile(server, building.template())) : building.tiles().size();
 	}
 
 	private static CompoundTag readFile(MinecraftServer server, ResourceLocation id) throws IOException {

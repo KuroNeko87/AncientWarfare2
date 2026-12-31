@@ -253,11 +253,11 @@ public class Territories extends SavedData {
 
 	@Nullable
 	static <T> T pick(List<T> from, ToIntFunction<T> weight, RandomSource random) {
-		int total = from.stream().mapToInt(weight).sum();
+		long total = from.stream().mapToLong(weight::applyAsInt).sum();
 		if (total <= 0) {
 			return null;
 		}
-		int n = random.nextInt(total);
+		long n = total <= Integer.MAX_VALUE ? random.nextInt((int) total) : Math.floorMod(random.nextLong(), total);
 		for (T t : from) {
 			n -= weight.applyAsInt(t);
 			if (n < 0) {

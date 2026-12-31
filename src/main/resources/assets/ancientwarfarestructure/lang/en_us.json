@@ -369,5 +369,6 @@
   "commands.ancientwarfarestructure.worldgen.why.other_building": "another building is in the way or at an odd distance",
   "commands.ancientwarfarestructure.worldgen.why.outside_world": "it would stick out of the world",
   "commands.ancientwarfarestructure.worldgen.why.height": "too high or too low",
-  "commands.ancientwarfarestructure.worldgen.why.surroundings": "the land around it is too steep, or a river"
+  "commands.ancientwarfarestructure.worldgen.why.surroundings": "the land around it is too steep, or a river",
+  "commands.ancientwarfarestructure.packs": "%s of %s packs are used, %s buildings in all. - means switched off"
 }

@@ -28,3 +28,24 @@ What it says:
 Not measured: a client, the full pack, several settlements at once, normal terrain, workers and vehicles (not ported).
 
 To repeat: `gradlew gametestJar`, put both jars on a server, then `/awtest player <pos>` for a stand-in player and `/awtest measure <ticks> <name>`. The result is printed in the log.
+
+## The library of buildings, on 1.21.1
+
+Measured on 2026-12-31 on a dedicated server with nothing but Ancient Warfare, 4 GB heap, two cores, after alpha 12. "Without" is the same code without the library in the jar. "Partly" has `towns`, `ocean` and `mod_lairs` off, about half of all buildings.
+
+| | Without | All | Partly | All off |
+|---|---|---|---|---|
+| Jar | 42.4 MB | 57.8 MB | 57.8 MB | 57.8 MB |
+| Start to "Done", mean of four | 11.4 s | 12.0 s | 12.0 s | 11.4 s |
+| from and to | 11.0 to 11.7 s | 10.2 to 13.1 s | 11.6 to 12.4 s | 10.4 to 12.7 s |
+| Heap afterwards, cleaned | 159 MB | 164 MB | 162 MB | 160 MB |
+| `/reload`, mean of twelve | 0.70 s | 0.79 s | 0.74 s | 0.75 s |
+| 4,096 new chunks, nobody near | 305 s | 241 s | 237 s | |
+
+- **Start and reload:** differences are smaller than from one start to the next. Only descriptions are read, 1 MB of text; blocks are read when a building is considered or built.
+- **Memory:** 5 MB for all descriptions. The building read last stays in memory while there is room.
+- **New land:** choosing costs nothing that can be measured. That the run without the library was slower is chance, probably other work on the same machine; it was measured once.
+- **Building:** with the land kept loaded, 4,491 new chunks brought 32 buildings; the longest single step took 80 ms (199 ms with the datapack of ordinary structure files before). Afterwards a tick took 23 to 29 ms on average with 4,096 chunks held loaded; how much of it is the buildings was not separated.
+- **Waiting buildings** keep their surroundings loaded, at most three and the next place: about 45 MB. On a server without players they wait until somebody comes. It does not grow with the land.
+
+Not measured: with the pack, a client, a slow disk.

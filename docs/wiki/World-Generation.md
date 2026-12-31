@@ -1,6 +1,6 @@
 # Buildings that come by themselves
 
-When new land is made, Ancient Warfare puts buildings into it: farms and castles of factions, ruins, lairs, islands. Which, is a matter of datapacks. The mod itself brings none yet; the 1,471 buildings of 1.12.2 can be [converted](../datapack-reference.md) with `/aw structure convert` from your own copy.
+When new land is made, Ancient Warfare puts buildings into it: farms and castles of factions, ruins, lairs, islands. All 1,471 buildings of 1.12.2 come with the mod; 924 of them come by themselves. [Building packs](Building-Packs.md) says how to leave some out, make some rarer or add others.
 
 **Territories.** Land belongs to somebody. A territory lies in biomes its buildings are made for and is up to 23 chunks from its middle to its edge. Every chunk adds to what it may build; large buildings cost more and stand near the middle. Stand somewhere and use `/aw worldgen here`.
 
@@ -17,7 +17,7 @@ Settings are under `worldgen` in `ancientwarfare-structure-server.toml`, see [Co
 | `/aw worldgen stats` | What was built since the server started, and why the rest was not |
 | `/aw worldgen build <building> <pos>` | Tries one there, with everything but dice and budget. Without taking it back: use a copy of your world |
 
-Old worlds get buildings only in chunks nobody has been to. Tools that make land in advance work too.
+Old worlds get buildings too, but only in chunks nobody has been to. Who wants none there sets `worldgen.enabled = false` before opening the world. Tools that make land in advance work too.
 
 ## For authors of datapacks
 

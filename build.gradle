@@ -124,10 +124,12 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
     from(zipTree('media/npc_media.zip')) // skins and voices, see tools/convert_npc_data.py
     from(zipTree('media/structure_sounds.zip')) // sounds of places, see tools/convert_structure_assets.py
+    from(zipTree('media/structure_library.zip')) // the buildings of 1.12.2, see tools/pack_structure_library.py
 }
 
 tasks.named('jar', Jar).configure {
     from('LICENSE.txt') { into 'META-INF' }
+    from('docs/structure-credits.md') { into 'META-INF' } // who built the buildings
     manifest {
         attributes(['Implementation-Title': 'Ancient Warfare 2', 'Implementation-Version': project.version])
     }

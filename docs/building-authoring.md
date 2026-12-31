@@ -100,11 +100,32 @@ Anything longer than 48 blocks in any direction is cut into 48-block pieces auto
 | `/aw structure undo` | |
 | `/aw structure jobs [cancel]` | Large buildings going up in this dimension |
 | `/aw structure export` | Export the held scanner's selection |
+| `/aw structure packs` | Packs of buildings by category, and which are switched off |
+| `/aw structure convert <namespace> library` | The same as the next, but as a [library](datapack-reference.md#datanamespaceaw_librarycategorypackjson): one description for each folder and compact files, about a twentieth of the size |
 | `/aw structure convert <namespace> [overwrite]` | Convert 1.12.2 `.aws` files from `aw_exports/legacy_input` (operator level 4). If `faction_trade_lists.json` of a 1.12.2 instance (`config/ancientwarfare/registry/npc`) lies there too, its trade lists are converted as well. Do it in an instance with only Ancient Warfare: some mods keep Minecraft from upgrading old creatures, and the command then refuses |
+
+## A pack of your own
+
+For a modpack: a datapack in `config/ancientwarfare/structure_packs/`, as folder or zip. It is there in every world.
+
+```
+config/ancientwarfare/structure_packs/my_castles/
+  pack.mcmeta                                        {"pack": {"pack_format": 48, "description": "My castles"}}
+  data/mypack/structure/castles/keep.nbt             the blocks, from the exporter, a structure block or another mod
+  data/mypack/aw_buildings/castles/keep.json         what it is, and under "worldgen" where it comes by itself
+```
+
+1. Build, and [export](#commands) it. `/aw structure export` writes such a datapack to `aw_exports/`.
+2. Give it a [`worldgen`](datapack-reference.md#worldgen-in-a-building) part: at least `enabled`, `weight` and `biomes`.
+3. Copy the datapack to the folder, `/reload`, and look with `/aw structure validate mypack:castles/keep` and `/aw worldgen build mypack:castles/keep <pos>`.
+
+Its pack is the first part of the id, here `mypack:castles`. Server owners switch it off with `disabled_other_packs` or `excluded_structures` and set its frequency under `frequency.others`, see [Building packs](wiki/Building-Packs.md). Hundreds of buildings are better a [library](datapack-reference.md#datanamespaceaw_librarycategorypackjson).
+
+**Only yours:** set `library.use_built_in_packs = false`. **Instead of one of ours:** a file `data/ancientwarfare/aw_buildings/<pack>/<name>.json` with your own `template`.
 
 ## Not in this version
 
-- Workers. A construction site builds by itself; NPCs cannot carry materials or build yet.
-- World generation. Converted templates keep their old settings under `worldgen`, unused.
+- Builders. A construction site builds by itself; NPCs cannot carry materials or build.
+- Towns. Their houses and walls are there, but nothing puts them together yet.
 - Marker kinds for beds, workstations and patrols. They come with the workers.
 - Moving the corners from the screen. Select again instead.

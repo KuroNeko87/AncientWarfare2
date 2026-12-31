@@ -71,7 +71,7 @@ public final class PackWriter {
 		return tiled() ? pieces(size, TILE) : Map.of("", BlockPos.ZERO);
 	}
 
-	static Map<String, BlockPos> pieces(Vec3i size, int tile) {
+	public static Map<String, BlockPos> pieces(Vec3i size, int tile) {
 		Map<String, BlockPos> out = new LinkedHashMap<>();
 		for (int x = 0; x < size.getX(); x += tile) {
 			for (int y = 0; y < size.getY(); y += tile) {

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.legacy;
 
+import net.shadowmage.ancientwarfare.structure.library.LibraryWriter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -41,7 +42,7 @@ public final class BulkConverter {
 	}
 
 	/** Runs beside the game, because a full set takes minutes. {@code done} is called on the server thread with a result or an error. */
-	public static void start(MinecraftServer server, String namespace, boolean overwrite, BiConsumer<Summary, String> done) {
+	public static void start(MinecraftServer server, String namespace, boolean overwrite, boolean library, BiConsumer<Summary, String> done) {
 		if (!RUNNING.compareAndSet(false, true)) {
 			done.accept(null, "a conversion is already running");
 			return;
@@ -50,7 +51,7 @@ public final class BulkConverter {
 			Summary summary = null;
 			String error = null;
 			try {
-				summary = run(server, namespace, overwrite);
+				summary = run(server, namespace, overwrite, library);
 			}
 			catch (IOException | RuntimeException e) {
 				AncientWarfareCore.LOG.error("Conversion stopped", e);
@@ -68,7 +69,7 @@ public final class BulkConverter {
 		thread.start();
 	}
 
-	private static Summary run(MinecraftServer server, String namespace, boolean overwrite) throws IOException {
+	private static Summary run(MinecraftServer server, String namespace, boolean overwrite, boolean library) throws IOException {
 		if (!namespace.matches("[a-z0-9_-]{1,48}") || namespace.equals("minecraft")) {
 			throw new IOException("bad namespace " + namespace);
 		}
@@ -93,6 +94,7 @@ public final class BulkConverter {
 		int failed = 0;
 		int withNotes = 0;
 		LegacyStates states = new LegacyStates(server.getFixerUpper());
+		LibraryWriter libraries = new LibraryWriter(pack, namespace);
 		for (Path file : files) {
 			if (!server.isRunning()) {
 				throw new IOException("the server stopped");
@@ -102,7 +104,8 @@ public final class BulkConverter {
 			}
 			String relative = input().relativize(file).toString().replace('\\', '/');
 			String stem = file.getFileName().toString().replaceAll("(?i)\\.aws$", "");
-			String folder = file.getParent().equals(input()) ? "" : LegacyConverter.cleanName(file.getParent().getFileName().toString()) + "/";
+			LibraryWriter.Place place = library ? LibraryWriter.place(input().relativize(file)) : null;
+			String folder = place != null ? place.pack() + "/" : file.getParent().equals(input()) ? "" : LegacyConverter.cleanName(file.getParent().getFileName().toString()) + "/";
 			String name = folder + LegacyConverter.cleanName(stem);
 			for (int i = 2; !names.add(name); i++) {
 				name = folder + LegacyConverter.cleanName(stem) + "_" + i;
@@ -111,6 +114,15 @@ public final class BulkConverter {
 			try {
 				AwsTemplate template = AwsTemplate.parse(Files.readAllBytes(file));
 				LegacyConverter converter = new LegacyConverter(template, id, states);
+				if (library) {
+					PlacementReport check = new PlacementReport();
+					libraries.add(place, name.substring(folder.length()), converter, check);
+					check.entries(Status.UNRESOLVED).forEach((k, n) -> converter.notes().merge("not covered: " + k, n, Integer::sum));
+					withNotes += converter.notes().isEmpty() ? 0 : 1;
+					converted++;
+					report.add(String.join(",", csv(relative), id.toString(), csv(template.size().getX() + "x" + template.size().getY() + "x" + template.size().getZ()), "converted", "", "", "", "", String.valueOf(check.count(Status.UNRESOLVED)), csv(String.join("; ", converter.notes().keySet()))));
+					continue;
+				}
 				PackWriter writer = new PackWriter(pack, id, template.size(), true, overwrite);
 				PlacementReport check = new PlacementReport();
 				for (Map.Entry<String, BlockPos> piece : writer.pieces().entrySet()) {
@@ -136,6 +148,9 @@ public final class BulkConverter {
 				failed++;
 				report.add(String.join(",", csv(relative), id.toString(), "", "FAILED", "", "", "", "", "", csv(String.valueOf(e))));
 			}
+		}
+		if (library) {
+			libraries.finish();
 		}
 		Path reports = BuildingExporter.root().resolve("reports");
 		Files.createDirectories(reports);

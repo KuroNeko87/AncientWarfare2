@@ -40,4 +40,4 @@ Package `net.shadowmage.ancientwarfare`:
 
 ## Generated files
 
-Edit the script, not the file: `tools/convert_*.py` (data of 1.12.2), `legacy_replacements.py` (rules and three CSVs), `make_examples.py`, `weapon_attributes.py`, `structure_inventory.py`, and the numbers in the roadmap by `roadmap_stats.py`.
+Edit the script, not the file: `tools/convert_*.py` (data of 1.12.2), `legacy_replacements.py` (rules and three CSVs), `make_examples.py`, `weapon_attributes.py`, `structure_inventory.py`, `pack_structure_library.py` and `library_reference.py` (buildings in the mod), and the numbers in the roadmap by `roadmap_stats.py`.

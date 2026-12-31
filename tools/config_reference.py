@@ -10,11 +10,11 @@ root = pathlib.Path(__file__).resolve().parent.parent
 files = {}
 for folder in [a for a in sys.argv[1:] if a != "--check"]:
     for f in pathlib.Path(folder).glob("ancientwarfare-*.toml"): files.setdefault(f.name, f)
-TITLES = {"core": "Core: research, work, integrations", "structure": "Buildings", "npc": "People", "automation": "Work sites", "compat": "Stand-ins for missing mods"}
-missing = {f"ancientwarfare-{k}-server.toml" for k in TITLES} | {"ancientwarfare-npc-client.toml", "ancientwarfare-automation-client.toml"}
+TITLES = {"core": "Core: research, work, integrations", "structure": "Buildings", "npc": "People", "automation": "Work sites", "compat": "Stand-ins for missing mods", "library": "Building packs"}
+missing = {f"ancientwarfare-{k}-server.toml" for k in TITLES if k != "library"} | {"ancientwarfare-library-common.toml", "ancientwarfare-npc-client.toml", "ancientwarfare-automation-client.toml"}
 if missing - files.keys(): raise SystemExit(f"no {', '.join(sorted(missing - files.keys()))}")
 cell = lambda s: s.replace("|", "\\|").replace("<", "&lt;")
-out = ["# Configuration", "", "Every setting of the mod with its default, written by `tools/config_reference.py` from the files that the mod makes. All files are in `config/`. Those with `server` count for everybody on a server, and a world can have its own copy in `serverconfig/`; those with `client` are each player's own.",
+out = ["# Configuration", "", "Every setting of the mod with its default, written by `tools/config_reference.py` from the files that the mod makes. All files are in `config/`. Those with `server` count for everybody on a server, and a world can have its own copy in `serverconfig/`; those with `client` are each player's own. The one with `common` is for the whole game or server, whatever the world.", "", "**When a change counts.** Within a moment of saving the file, or the copy in the `serverconfig/` of the world if there is one. Exception: `[library]` in `ancientwarfare-library-common.toml` waits for `/reload` or for the next time a world is loaded. What a setting gives a creature or a block when it is made counts for new ones. No setting needs a restart of the game.",
        "", "A value that is out of range is put back to its default by NeoForge, with a line in the log. How work is paid for is explained on [Work sites](Work-Sites.md#what-work-costs).", ""]
 count = 0
 for name in sorted(files, key=lambda n: (list(TITLES).index(n.split("-")[1]), "client" in n)):

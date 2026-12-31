@@ -103,6 +103,16 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 148 | Chunks that were only made to look at the surroundings throw their dice when somebody comes | Otherwise one building makes land for the next without end | As in 1.12.2 | Port |
 | 149 | Buildings keep clear of villages and other structures | In 1.12.2 they were built into them | As in 1.12.2 | Port |
 | 150 | A slope is not planted again. In 1.12.2 the game's decorator ran a second time over every chunk it touched, also where nothing had changed | It would double trees and ores there; today's generator has no such call for a finished chunk | Bone meal | Port |
+| 151 | The mod brings all 1,471 buildings of 1.12.2, switched on; no separate download | "Preserving the original out-of-the-box gameplay experience is more important to me than minimizing the download size" | A second file to download; only some of them | Owner |
+| 152 | They are kept in a format of our own, `.awb`, one description for each pack | Minecraft's format would take 441 MB on disk and needs one file for each piece; this takes 15.5 MB in the jar and one file for each building. Datapacks may use either | Minecraft's format, packed twice; reading the old `.aws` files at every start | Port |
+| 153 | Packs are the folders of 1.12.2, categories the groups their names formed. The category is not part of an id | An id must not change when somebody sorts anew; saved worlds have it | Category in the id | Port |
+| 154 | Which packs are used stands in one file for the whole game (`common`), not in the settings of a world | A world's settings are read after its datapacks: too late to leave a pack unopened | Settings of the world, with everything read first | Port |
+| 155 | A building of a pack that is off is still found by its id when something asks for that one | Buildings half finished would otherwise stay so. Only that one is read | Stop them | Port |
+| 156 | The lairs made for creatures of other mods come too, without these mods, with stand-ins. In 1.12.2 they came only with them | All mods they name are gone or changed; the owner asked for the complete library. `library.categories.mod_lairs` switches them off | Off unless the mods are there | Port |
+| 157 | Packs of others lie in `config/ancientwarfare/structure_packs` as ordinary datapacks | The place modpacks know from 1.12.2, in a format every tool knows | `.aws` files there | Port |
+| 158 | A public interface for orders to hired soldiers, before parity. The task lives with the body, unsaved, and ends when nobody asks | The bridge to Bannerhost runs and lacked only this; the owner sent the contract. No mistake in another mod can leave a soldier standing for ever | Wait for parity; saved tasks | Owner |
+| 159 | A player whom he shall follow by a click, not only the baton, takes a task away; a task takes both away | The last word counts, whoever said it | Only the baton, as the request says | Port |
+| 160 | The world writes down why somebody has no body: packed, fallen, dead | Other mods can say more than "not here". Nobody searches contracts for it | Leave it unknown | Port |
 
 ## Missing content
 

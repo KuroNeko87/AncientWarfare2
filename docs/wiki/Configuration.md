@@ -1,6 +1,8 @@
 # Configuration
 
-Every setting of the mod with its default, written by `tools/config_reference.py` from the files that the mod makes. All files are in `config/`. Those with `server` count for everybody on a server, and a world can have its own copy in `serverconfig/`; those with `client` are each player's own.
+Every setting of the mod with its default, written by `tools/config_reference.py` from the files that the mod makes. All files are in `config/`. Those with `server` count for everybody on a server, and a world can have its own copy in `serverconfig/`; those with `client` are each player's own. The one with `common` is for the whole game or server, whatever the world.
+
+**When a change counts.** Within a moment of saving the file, or the copy in the `serverconfig/` of the world if there is one. Exception: `[library]` in `ancientwarfare-library-common.toml` waits for `/reload` or for the next time a world is loaded. What a setting gives a creature or a block when it is made counts for new ones. No setting needs a restart of the game.
 
 A value that is out of range is put back to its default by NeoForge, with a line in the log. How work is paid for is explained on [Work sites](Work-Sites.md#what-work-costs).
 
@@ -234,3 +236,231 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `replacements.disabled_mods` | `[]` | Mod ids whose blocks, items and creatures are never used as replacements. Example: ["iceandfire"] |
 | `replacements.overrides` | `[]` | Replacements that beat every datapack rule, as "type original=replacement". Example: ["block ebwizardry:crystal_flower=minecraft:blue_orchid"] |
 | `replacements.weights` | `["primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemob ...` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. The strong ones in the built-in rules, with the weight they have there. The other choices of their rules add up to 90. |
+
+## Building packs (common)
+
+`ancientwarfare-library-common.toml`
+
+| Setting | Default | |
+|---|---|---|
+| **`[library]`** | | What is switched off is not read at all. Buildings that stand already stay. Changes to this part take effect with /reload or when a world is loaded; the game need not be started again. |
+| `library.use_built_in_packs` | `true` | The buildings that come with Ancient Warfare. Off: none of them, whatever is said below. |
+| `library.excluded_structures` | `[]` | Single buildings that are not used, also of datapacks. Ids as in /aw structure list, or patterns with *: "ancientwarfare:ocean_ships/*", "*dragon*". |
+| `library.disabled_other_packs` | `[]` | Packs of others that are not used, as namespace:pack, or patterns with *. /aw structure packs names them. |
+| **`[library.categories]`** | | Whole categories, also of packs of others that use the same names. |
+| `library.categories.mod_lairs` | `true` | 10 packs, 109 buildings |
+| `library.categories.monsters` | `true` | 2 packs, 27 buildings |
+| `library.categories.nations` | `true` | 16 packs, 326 buildings |
+| `library.categories.ocean` | `true` | 3 packs, 185 buildings |
+| `library.categories.powers` | `true` | 9 packs, 61 buildings |
+| `library.categories.ruins` | `true` | 3 packs, 15 buildings |
+| `library.categories.survival` | `true` | 5 packs, 90 buildings |
+| `library.categories.towns` | `true` | 27 packs, 454 buildings |
+| `library.categories.tribes` | `true` | 20 packs, 202 buildings |
+| `library.categories.wonders` | `true` | 1 packs, 2 buildings |
+| **`[library.packs]`** | | Single packs of Ancient Warfare. |
+| `library.packs.mod_lairs.mod_dungeon_mobs_lairs` | `true` | 3 buildings |
+| `library.packs.mod_lairs.mod_electroblobs_towers` | `true` | 25 buildings |
+| `library.packs.mod_lairs.mod_fish_undead_rising` | `true` | 2 buildings |
+| `library.packs.mod_lairs.mod_grimoire_of_gaia_goblins` | `true` | 6 buildings |
+| `library.packs.mod_lairs.mod_grimoire_of_gaia_lairs` | `true` | 25 buildings |
+| `library.packs.mod_lairs.mod_grimoire_of_gaia_orcs` | `true` | 3 buildings |
+| `library.packs.mod_lairs.mod_ice_fire_lairs` | `true` | 29 buildings |
+| `library.packs.mod_lairs.mod_mowzies_mobs_boss_lairs` | `true` | 3 buildings |
+| `library.packs.mod_lairs.mod_primitive_mobs_lairs` | `true` | 12 buildings |
+| `library.packs.mod_lairs.mod_rats_lairs` | `true` | 1 buildings |
+| `library.packs.monsters.monster_dungeons_and_lairs` | `true` | 6 buildings |
+| `library.packs.monsters.monster_natural_lairs` | `true` | 21 buildings |
+| `library.packs.nations.awnation_coven` | `true` | 18 buildings |
+| `library.packs.nations.awnation_dwarf` | `true` | 18 buildings |
+| `library.packs.nations.awnation_elf` | `true` | 1 buildings |
+| `library.packs.nations.awnation_empire` | `true` | 66 buildings |
+| `library.packs.nations.awnation_empire_coastal` | `true` | 7 buildings |
+| `library.packs.nations.awnation_empire_mod` | `true` | 27 buildings |
+| `library.packs.nations.awnation_guild_merchant` | `true` | 3 buildings |
+| `library.packs.nations.awnation_nogg` | `true` | 49 buildings |
+| `library.packs.nations.awnation_nogg_coastal` | `true` | 6 buildings |
+| `library.packs.nations.awnation_nogg_mod` | `true` | 27 buildings |
+| `library.packs.nations.awnation_norska` | `true` | 37 buildings |
+| `library.packs.nations.awnation_norska_coastal` | `true` | 7 buildings |
+| `library.packs.nations.awnation_reiksgard` | `true` | 1 buildings |
+| `library.packs.nations.awnation_sarkonid` | `true` | 25 buildings |
+| `library.packs.nations.awnation_witchbane` | `true` | 9 buildings |
+| `library.packs.nations.awnation_xoltec` | `true` | 25 buildings |
+| `library.packs.ocean.ocean_generic` | `true` | 16 buildings |
+| `library.packs.ocean.ocean_islands` | `true` | 156 buildings |
+| `library.packs.ocean.ocean_ships` | `true` | 13 buildings |
+| `library.packs.powers.awpower_archivist` | `true` | 2 buildings |
+| `library.packs.powers.awpowers_demon` | `true` | 6 buildings |
+| `library.packs.powers.awpowers_guardian` | `true` | 9 buildings |
+| `library.packs.powers.awpowers_icelord` | `true` | 3 buildings |
+| `library.packs.powers.awpowers_ishtari` | `true` | 4 buildings |
+| `library.packs.powers.awpowers_malice` | `true` | 14 buildings |
+| `library.packs.powers.awpowers_undead` | `true` | 18 buildings |
+| `library.packs.powers.awpowers_vampire` | `true` | 4 buildings |
+| `library.packs.powers.awpowers_wizardly` | `true` | 1 buildings |
+| `library.packs.ruins.ruins_desert` | `true` | 1 buildings |
+| `library.packs.ruins.ruins_swamps` | `true` | 10 buildings |
+| `library.packs.ruins.ruins_with_mobs` | `true` | 4 buildings |
+| `library.packs.survival.survival_airships` | `true` | 8 buildings |
+| `library.packs.survival.survival_balloons` | `true` | 11 buildings |
+| `library.packs.survival.survival_bridges` | `true` | 17 buildings |
+| `library.packs.survival.survival_ground_fills` | `true` | 12 buildings |
+| `library.packs.survival.survival_structures` | `true` | 42 buildings |
+| `library.packs.towns.town_cosmetic_empire` | `true` | 11 buildings |
+| `library.packs.towns.town_cosmetic_generic` | `true` | 25 buildings |
+| `library.packs.towns.town_cosmetic_nogg` | `true` | 5 buildings |
+| `library.packs.towns.town_cosmetic_norska` | `true` | 6 buildings |
+| `library.packs.towns.town_cosmetic_sarkonid` | `true` | 24 buildings |
+| `library.packs.towns.town_cosmetic_undead` | `true` | 14 buildings |
+| `library.packs.towns.town_house_empire` | `true` | 19 buildings |
+| `library.packs.towns.town_house_nogg` | `true` | 25 buildings |
+| `library.packs.towns.town_house_norska` | `true` | 7 buildings |
+| `library.packs.towns.town_house_sarkonid` | `true` | 17 buildings |
+| `library.packs.towns.town_house_undead` | `true` | 58 buildings |
+| `library.packs.towns.town_structures_empire` | `true` | 79 buildings |
+| `library.packs.towns.town_structures_nogg` | `true` | 35 buildings |
+| `library.packs.towns.town_structures_norska` | `true` | 53 buildings |
+| `library.packs.towns.town_structures_sarkonid` | `true` | 5 buildings |
+| `library.packs.towns.town_structures_undead` | `true` | 11 buildings |
+| `library.packs.towns.town_unique_empire` | `true` | 4 buildings |
+| `library.packs.towns.town_unique_nogg` | `true` | 2 buildings |
+| `library.packs.towns.town_unique_norska` | `true` | 1 buildings |
+| `library.packs.towns.town_unique_sarkonid` | `true` | 1 buildings |
+| `library.packs.towns.town_unique_undead` | `true` | 1 buildings |
+| `library.packs.towns.town_wall_empire` | `true` | 11 buildings |
+| `library.packs.towns.town_wall_nogg` | `true` | 11 buildings |
+| `library.packs.towns.town_wall_norska` | `true` | 6 buildings |
+| `library.packs.towns.town_wall_old` | `true` | 10 buildings |
+| `library.packs.towns.town_wall_sarkonid` | `true` | 7 buildings |
+| `library.packs.towns.town_wall_undead` | `true` | 6 buildings |
+| `library.packs.tribes.awtribal_barbarian` | `true` | 14 buildings |
+| `library.packs.tribes.awtribal_brigand` | `true` | 16 buildings |
+| `library.packs.tribes.awtribal_buffloka_forest` | `true` | 7 buildings |
+| `library.packs.tribes.awtribal_buffloka_plains` | `true` | 12 buildings |
+| `library.packs.tribes.awtribal_ent` | `true` | 1 buildings |
+| `library.packs.tribes.awtribal_giant` | `true` | 8 buildings |
+| `library.packs.tribes.awtribal_gnome` | `true` | 4 buildings |
+| `library.packs.tribes.awtribal_gremlin` | `true` | 1 buildings |
+| `library.packs.tribes.awtribal_hobbit` | `true` | 1 buildings |
+| `library.packs.tribes.awtribal_kong` | `true` | 23 buildings |
+| `library.packs.tribes.awtribal_lizardman` | `true` | 13 buildings |
+| `library.packs.tribes.awtribal_minossian` | `true` | 20 buildings |
+| `library.packs.tribes.awtribal_orc_forest` | `true` | 11 buildings |
+| `library.packs.tribes.awtribal_orc_ruined` | `true` | 13 buildings |
+| `library.packs.tribes.awtribal_pirate` | `true` | 15 buildings |
+| `library.packs.tribes.awtribal_rakshasa` | `true` | 1 buildings |
+| `library.packs.tribes.awtribal_sealsker` | `true` | 10 buildings |
+| `library.packs.tribes.awtribal_smingol` | `true` | 7 buildings |
+| `library.packs.tribes.awtribal_vyncan_jungle` | `true` | 11 buildings |
+| `library.packs.tribes.awtribal_zimba` | `true` | 14 buildings |
+| `library.packs.wonders.awwonders` | `true` | 2 buildings |
+| **`[frequency]`** | | How often buildings are chosen, compared with the others that could stand in the same place. 2 is twice as often, 0 never. Category and pack are multiplied. Changes count at once, for new land. How many buildings there are at all is generation_chance in ancientwarfare-structure-server.toml. |
+| `frequency.others` | `[]` | For packs of others and single buildings: "namespace:pack=0.5", "ancientwarfare:pack/name=3", also with *. |
+| `frequency.territories` | `[]` | How many buildings a territory has, compared with what its file says: "empire=0.5". /aw worldgen list names them. |
+| `frequency.categories.mod_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.monsters` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.nations` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.ocean` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.powers` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.ruins` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.survival` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.towns` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.tribes` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.categories.wonders` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_dungeon_mobs_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_electroblobs_towers` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_fish_undead_rising` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_grimoire_of_gaia_goblins` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_grimoire_of_gaia_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_grimoire_of_gaia_orcs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_ice_fire_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_mowzies_mobs_boss_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_primitive_mobs_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.mod_lairs.mod_rats_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.monsters.monster_dungeons_and_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.monsters.monster_natural_lairs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_coven` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_dwarf` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_elf` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_empire_coastal` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_empire_mod` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_guild_merchant` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_nogg_coastal` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_nogg_mod` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_norska_coastal` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_reiksgard` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_witchbane` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.nations.awnation_xoltec` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ocean.ocean_generic` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ocean.ocean_islands` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ocean.ocean_ships` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpower_archivist` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_demon` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_guardian` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_icelord` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_ishtari` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_malice` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_vampire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.powers.awpowers_wizardly` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ruins.ruins_desert` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ruins.ruins_swamps` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.ruins.ruins_with_mobs` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.survival.survival_airships` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.survival.survival_balloons` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.survival.survival_bridges` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.survival.survival_ground_fills` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.survival.survival_structures` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_generic` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_cosmetic_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_house_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_house_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_house_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_house_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_house_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_structures_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_structures_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_structures_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_structures_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_structures_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_unique_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_unique_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_unique_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_unique_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_unique_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_empire` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_nogg` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_norska` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_old` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_sarkonid` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.towns.town_wall_undead` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_barbarian` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_brigand` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_buffloka_forest` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_buffloka_plains` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_ent` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_giant` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_gnome` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_gremlin` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_hobbit` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_kong` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_lizardman` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_minossian` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_orc_forest` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_orc_ruined` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_pirate` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_rakshasa` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_sealsker` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_smingol` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_vyncan_jungle` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.tribes.awtribal_zimba` | `1.0` |  Range: 0.0 ~ 100.0. |
+| `frequency.packs.wonders.awwonders` | `1.0` |  Range: 0.0 ~ 100.0. |

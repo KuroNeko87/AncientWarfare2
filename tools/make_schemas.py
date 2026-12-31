@@ -129,7 +129,10 @@ farming = closed(["kind", "block"], **conditions, comment=comment,
     search=one("connected_up_or_level", "connected_down_or_level", "connected_around", "all_up_or_level", "all_around", text="For tree: where the next block may be. all: also over corners"),
     picked=d(STATE, "For pick and fruit: the properties after picking"), drop=d(ID, "For pick and fruit: this item instead of what the block drops"), drop_most=d(whole(1, 64), "Between one and so many of it"), in_water=d(BOOL, "For the crop farm: sown into a water source"), keeps_one=d(BOOL, "For pick and fruit: one item goes back into the plant"))
 
-SCHEMAS = {"aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+plain = {k: v for k, v in building["properties"].items() if k not in ("$schema", "template")}
+library = closed(["buildings"], **conditions, comment=comment, buildings=table({**building, "required": ["tiles"], "properties": plain}, {"pattern": r"^[a-z0-9_./-]+$"}))
+
+SCHEMAS = {"aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 for name, (title, schema) in SCHEMAS.items():

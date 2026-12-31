@@ -103,7 +103,7 @@ npc,01_shared_settings,npc_death_keep_orders_items,persistOrdersOnDeath,ancientw
 structure,worldGenCategory,template_extension,"""aws""",data/<ns>/structures,,replaced,M2,templates are vanilla structure files in datapacks; .aws only through the converter
 structure,worldGenCategory,enable_structure_generation,enableStructureGeneration,ancientwarfare-structure-server.toml,worldgen.buildings,ported,M6a,
 structure,worldGenCategory,enable_town_generation,enableTownGeneration,,,pending,M6a,
-structure,worldGenCategory,load_default_structure_pack,loadDefaultPack,,,pending,M6a,
+structure,worldGenCategory,load_default_structure_pack,loadDefaultPack,ancientwarfare-library-common.toml,library.use_built_in_packs,ported,M6a,with toggles and frequencies for each pack and category
 structure,worldGenCategory,random_generation_chance,randomGenerationChance,ancientwarfare-structure-server.toml,worldgen.generation_chance,ported,M6a,
 structure,worldGenCategory,chunk_cluster_value,chunkClusterValue,ancientwarfare-structure-server.toml,worldgen.chunk_cluster_value,ported,M6a,
 structure,worldGenCategory,spawn_protection_radius,spawnProtectionRange,ancientwarfare-structure-server.toml,worldgen.spawn_protection_radius,ported,M6a,

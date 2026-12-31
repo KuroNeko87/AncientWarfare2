@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.worldgen;
 
+import net.shadowmage.ancientwarfare.structure.library.LibraryConfig;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -257,7 +258,7 @@ public final class WorldGenerator {
 			return false;
 		}
 		Territory t = territories.claim(level, x, z);
-		return t != null && random(level, x, z, 0).nextFloat() < AWStructureConfig.GENERATION_CHANCE.get() * TerritoryTypes.get(t.name).chance();
+		return t != null && random(level, x, z, 0).nextFloat() < AWStructureConfig.GENERATION_CHANCE.get() * TerritoryTypes.get(t.name).chance() * LibraryConfig.territory(t.name);
 	}
 
 	// ---- one building
@@ -304,7 +305,7 @@ public final class WorldGenerator {
 
 	/** What costs much stands in the middle of a territory. */
 	private static int weight(Territory t, Catalog.Candidate c, int x, int z) {
-		int weight = c.settings().weight();
+		int weight = c.weight();
 		if (c.settings().value() <= 50) {
 			return weight;
 		}

@@ -22,7 +22,8 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | M6a-2 (built 2026-12-31) | Placing on all eight kinds of terrain, slopes, water, the queue and its restart (W-060, W-062 in part, W-063) |
 | M6a-3 | What belongs to a building that came by itself: no monsters, blocks and biome of the place, the windows for all this in the exporter (W-062); looking up buildings by chunk instead of one after the other |
 | M6a-4 | Towns (W-061), with a converter for the ten town files |
-| M6a-5 | How the 1,471 buildings reach a player: the mod does not contain them. The owner decides. Then a long walk through a new world, counted |
+| M6a-5 (built 2026-12-31, before M6a-3) | All 1,471 buildings in the mod and on, as in 1.12.2: decided by the owner. Packs, categories and buildings can be switched off and made rarer, packs added (W-118) |
+| M6a-6 | A long walk through a new world, counted |
 
 ## Corrections
 
@@ -43,4 +44,5 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | G2 | Hillside: refused if too steep, gentle otherwise; whole trees; no holes; not into another building. Island, depth of water, water line |
 | G3 | A new world with all buildings: territories hold together, no errors, the server keeps running, stopped in the middle |
 | G4 | Towns |
+| G6 | The library: all there; what is off is not opened; exclusions, frequencies; unfinished buildings survive switching off; packs of others from the config folder |
 | G5 | No monsters where a building says so; biome and blocks |

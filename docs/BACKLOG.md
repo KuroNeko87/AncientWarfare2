@@ -77,6 +77,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-114 | R2 | open | Somebody who has only the jar, the guides and the examples changes a setting, makes, overrides and disables entries, connects a mod and finds a mistake |
 | W-115 | R0 | open | Parity gate: every feature and setting of 1.12.2 with its evidence, in `docs/audits/PARITY_GATE.md`, accepted by the owner |
 | W-116 | R0 | open | 1.20.1: blank enchanted books in old loot (BUG-N0-01), with the next fix of that version, if there is one |
+| W-118 | M6a | done | The structure library in the mod: packs, categories, exclusions, frequencies, packs of others |
 | W-117 | R1 | open | Performance on 1.21.1. The [baseline](performance-baseline.md) is from 1.20.1, alpha 2 |
 
 ## Facts that shape later milestones

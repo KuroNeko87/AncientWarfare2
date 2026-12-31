@@ -91,6 +91,28 @@ Optional. Any structure can be previewed and placed by its own ID without this f
 
 `swap_biome_blocks`, `prevent_hostile_spawns` and `set_biome` are written by the converter and not used yet. Keys with `legacy_` hold names of 1.12.2.
 
+## `data/<namespace>/aw_library/<category>/<pack>.json`
+
+Many buildings in few files. This is how the 1,471 buildings of the mod are kept, and `/aw structure convert <namespace> library` writes it.
+
+```json
+{"buildings": {
+  "keep": {"tiles": {"size": [60, 40, 52], "tile": 48}, "title": "Keep", "faction": "empire", "worldgen": {"enabled": true, "weight": 10, "biomes": ["#minecraft:is_forest"]}},
+  "gatehouse": {"tiles": {"size": [20, 18, 12], "tile": 48}, "title": "Gatehouse"}
+}}
+```
+
+| | |
+|---|---|
+| A building | As in `aw_buildings`, but without `template` |
+| Its id | `<namespace>:<pack>/<name>`, here `mypack:castles/keep`. The category is not part of it, so a pack may change its category |
+| Its blocks | `<pack>/<name>.awb` in the folder of the same name beside the file |
+| Switched off | The files of a pack or category that is off in `ancientwarfare-library-common.toml` are not opened |
+| Same id in `aw_buildings` | That one counts, with the structure files it names |
+| `neoforge:conditions` | At the top for the whole pack, or in single buildings |
+
+`.awb` is Minecraft's structure format in short: same block states, block data and creatures, one run for equal neighbours, equal data once. It has the data version of the game that wrote it and is brought up to date like any structure. Reading and writing is in `CompactStructure`.
+
 ## `data/<namespace>/aw_territories/<name>.json`
 
 `{"max_radius": 23, "value_per_chunk": 2.5, "chance": 1.0, "weight": 2.2}`. The name of the file is the name of the territory; what is missing comes from `_defaults`. `max_radius` is in chunks. `value_per_chunk` is its budget, `chance` multiplies the chance of a building, `weight` how often it is chosen where several fit. `"enabled": false` keeps it away with its buildings.

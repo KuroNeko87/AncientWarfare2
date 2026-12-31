@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.command;
 
+import net.shadowmage.ancientwarfare.structure.library.Libraries;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -59,6 +60,7 @@ public final class StructureCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("aw").requires(s -> s.hasPermission(2)).then(Commands.literal("structure")
 				.then(Commands.literal("list").executes(StructureCommand::list))
+				.then(Commands.literal("packs").executes(StructureCommand::packs))
 				.then(Commands.literal("validate").then(id().executes(StructureCommand::validate)))
 				.then(Commands.literal("materials").then(id().executes(StructureCommand::materials)))
 				.then(Commands.literal("place").then(id().then(Commands.argument("pos", BlockPosArgument.blockPos())
@@ -72,8 +74,9 @@ public final class StructureCommand {
 				.then(Commands.literal("undo").executes(StructureCommand::undo))
 				.then(Commands.literal("export").executes(StructureCommand::export))
 				.then(Commands.literal("convert").requires(s -> s.hasPermission(4)).then(Commands.argument("namespace", StringArgumentType.word())
-						.executes(c -> convert(c, false))
-						.then(Commands.argument("overwrite", BoolArgumentType.bool()).executes(c -> convert(c, BoolArgumentType.getBool(c, "overwrite"))))))));
+						.executes(c -> convert(c, false, false))
+						.then(Commands.literal("library").executes(c -> convert(c, true, true)))
+						.then(Commands.argument("overwrite", BoolArgumentType.bool()).executes(c -> convert(c, BoolArgumentType.getBool(c, "overwrite"), false)))))));
 	}
 
 	private static RequiredArgumentBuilder<CommandSourceStack, ResourceLocation> id() {
@@ -107,6 +110,15 @@ public final class StructureCommand {
 		say(c, Component.translatable("commands.ancientwarfarestructure.list", buildings, all - buildings));
 		Buildings.all().keySet().stream().limit(20).forEach(id -> say(c, Component.literal("  " + id)));
 		return buildings;
+	}
+
+	/** Every pack of every library, by category, and whether it is used. */
+	private static int packs(CommandContext<CommandSourceStack> c) {
+		Libraries.byCategory().forEach((category, packs) -> say(c, Component.literal(category + ": ").append(Component.literal(String.join(", ", packs.stream()
+				.map(p -> (p.id().getNamespace().equals(AncientWarfareCore.MOD_ID) ? p.id().getPath() : p.id().toString()) + (p.on() ? " " + p.buildings() : " -")).toList())))));
+		int on = (int) Libraries.packs().values().stream().filter(Libraries.Pack::on).count();
+		say(c, Component.translatable("commands.ancientwarfarestructure.packs", on, Libraries.packs().size(), Buildings.all().size()));
+		return on;
 	}
 
 	/** @return number of blocks and creatures nothing covers, so 0 means fine */
@@ -214,9 +226,9 @@ public final class StructureCommand {
 		return result.files();
 	}
 
-	private static int convert(CommandContext<CommandSourceStack> c, boolean overwrite) {
+	private static int convert(CommandContext<CommandSourceStack> c, boolean overwrite, boolean library) {
 		c.getSource().sendSuccess(() -> Component.translatable("commands.ancientwarfarestructure.converting"), true);
-		BulkConverter.start(c.getSource().getServer(), StringArgumentType.getString(c, "namespace"), overwrite, (s, error) -> {
+		BulkConverter.start(c.getSource().getServer(), StringArgumentType.getString(c, "namespace"), overwrite, library, (s, error) -> {
 			if (error != null) {
 				c.getSource().sendFailure(Component.literal(error));
 			} else {

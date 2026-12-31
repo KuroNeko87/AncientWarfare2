@@ -20,6 +20,8 @@ One place for each topic. If two files disagree, the one listed here for the top
 | Who is a hired NPC, and how do other mods refer to one? | [hired-people.md](hired-people.md) |
 | How is it built? | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | How do I write datapacks and buildings? | [datapack-reference.md](datapack-reference.md), [schemas/](schemas), [building-authoring.md](building-authoring.md), `examples/` |
+| Which buildings come with the mod, and how do I choose? | [wiki/Building-Packs.md](wiki/Building-Packs.md), [structure-library.csv](structure-library.csv), [structure-credits.md](structure-credits.md) |
+| How does another mod give orders to soldiers? | [hired-people.md](hired-people.md#orders-to-soldiers) |
 | What is in the old templates? | [structure-inventory.md](structure-inventory.md), [template-inventory.csv](template-inventory.csv) |
 | What stands in for content of missing mods? | [replacement-matrix.csv](replacement-matrix.csv), [block-replacements.csv](block-replacements.csv), [entity-replacements.csv](entity-replacements.csv) |
 | Plans and reviews of milestones | [plans/](plans), [audits/](audits) |
