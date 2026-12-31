@@ -21,6 +21,14 @@ import net.shadowmage.ancientwarfare.automation.torque.StirlingMenu;
 import net.shadowmage.ancientwarfare.automation.torque.TorqueBlockEntity;
 import net.shadowmage.ancientwarfare.automation.torque.TorqueTier;
 
+import net.shadowmage.ancientwarfare.automation.warehouse.AutoCraftingBlockEntity;
+import net.shadowmage.ancientwarfare.automation.warehouse.Filter;
+import net.shadowmage.ancientwarfare.automation.warehouse.FilterMenu;
+import net.shadowmage.ancientwarfare.automation.warehouse.PartBlockEntity;
+import net.shadowmage.ancientwarfare.automation.warehouse.StockMenu;
+import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
+import net.shadowmage.ancientwarfare.automation.warehouse.WarehouseBlockEntity;
+
 import static net.shadowmage.ancientwarfare.gametest.ClientSmoke.check;
 import static net.shadowmage.ancientwarfare.gametest.ClientSmoke.shot;
 
@@ -41,6 +49,10 @@ final class MachineSmoke {
 
 	private static void look(ServerPlayer p, double x, double y, double z, float yaw, float pitch) {
 		p.teleportTo(p.serverLevel(), home.getX() + x, home.getY() + y, home.getZ() + z, yaw, pitch);
+	}
+
+	private static void open(ServerPlayer p, BlockPos pos) {
+		p.openMenu((net.minecraft.world.MenuProvider) p.serverLevel().getBlockEntity(pos), pos);
 	}
 
 	/** @return true when finished */
@@ -150,6 +162,114 @@ final class MachineSmoke {
 					for (BlockPos q : BlockPos.betweenClosed(at(-10, 0, -2), at(12, 9, 14))) {
 						p.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
 					}
+					p.getInventory().clearContent();
+					ServerLevel level = p.serverLevel();
+					level.setBlockAndUpdate(at(0, 0, 5), facing(Storages.WAREHOUSE.get(), Direction.NORTH));
+					var site = (WarehouseBlockEntity) level.getBlockEntity(at(0, 0, 5));
+					site.begin(net.shadowmage.ancientwarfare.core.access.Owner.of(p), Direction.SOUTH);
+					level.setBlockAndUpdate(at(0, 1, 5), facing(Storages.CRAFTING.get(), Direction.NORTH));
+					level.setBlockAndUpdate(at(-1, 0, 6), Storages.SMALL.get().defaultBlockState());
+					level.setBlockAndUpdate(at(0, 0, 6), Storages.MEDIUM.get().defaultBlockState());
+					level.setBlockAndUpdate(at(1, 0, 6), Storages.LARGE.get().defaultBlockState());
+					level.setBlockAndUpdate(at(1, 1, 6), Storages.INTERFACE.get().defaultBlockState());
+					level.setBlockAndUpdate(at(-1, 0, 5), facing(Storages.VIEWER.get(), Direction.NORTH));
+					level.setBlockAndUpdate(at(1, 0, 5), facing(Storages.LINKER.get(), Direction.NORTH));
+					level.setBlockAndUpdate(at(-2, 0, 5), facing(Storages.AUTO_CRAFTING.get(), Direction.NORTH));
+					((AutoCraftingBlockEntity) level.getBlockEntity(at(-2, 0, 5))).begin(net.shadowmage.ancientwarfare.core.access.Owner.of(p), Direction.SOUTH);
+					int n = 0;
+					for (var i : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+						if (n++ % 11 == 3 && n < 600) {
+							site.insert(new ItemStack(i), 1 + n * 7 % 90, false);
+						}
+					}
+					site.insert(new ItemStack(Items.WHEAT), 700, false);
+					site.insert(new ItemStack(Items.DIAMOND), 3, false);
+					for (var part : new PartBlockEntity[] {(PartBlockEntity) level.getBlockEntity(at(-1, 0, 5)), (PartBlockEntity) level.getBlockEntity(at(1, 0, 5)), (PartBlockEntity) level.getBlockEntity(at(1, 1, 6))}) {
+						part.filters().add(Filter.empty(64).with(new ItemStack(Items.WHEAT)));
+						part.filters().add(Filter.empty(5).with(new ItemStack(Items.DIAMOND)).with(Filter.Sign.LESS));
+						part.filters().add(Filter.empty(0));
+					}
+					((net.shadowmage.ancientwarfare.automation.warehouse.StockSignBlockEntity) level.getBlockEntity(at(1, 0, 5))).link(at(0, 0, 5));
+					site.addEnergyFromWorker(1.0D);
+					look(p, 0.9D, 0.0D, 3.4D, 0, 40);
+				});
+			}
+			case 185 -> {
+				shot(mc, "107_warehouse");
+				check(mc.level.getBlockState(at(1, 0, 5)).getValue(net.shadowmage.ancientwarfare.automation.warehouse.StockSignBlock.LIT), "the linker shines: 3 diamonds are less than 5");
+				ClientSmoke.server(mc, p -> open(p, at(0, 0, 5)));
+			}
+			case 200 -> {
+				check(mc.player.containerMenu instanceof StockMenu m && m.stored() > 1500 && m.most() == 576 * 6, "warehouse window: " + mc.player.containerMenu);
+				shot(mc, "108_warehouse_window");
+				var screen = mc.screen;
+				((net.minecraft.client.gui.components.EditBox) screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.EditBox).findFirst().orElseThrow()).setValue("diam");
+			}
+			case 205 -> {
+				shot(mc, "109_warehouse_search");
+				mc.screen.mouseClicked((mc.getWindow().getGuiScaledWidth() - 182) / 2.0D + 8 + 9, (mc.getWindow().getGuiScaledHeight() - 238) / 2.0D + 42 + 9, 0);
+			}
+			case 215 -> {
+				check(!mc.player.containerMenu.getCarried().isEmpty() && mc.player.containerMenu.getCarried().getDescriptionId().contains("diamond"), "took " + mc.player.containerMenu.getCarried());
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Area")).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().orElseThrow().onPress();
+			}
+			case 230 -> {
+				check(mc.player.containerMenu instanceof net.shadowmage.ancientwarfare.automation.site.WorkSiteMenu, "area of the warehouse: " + mc.player.containerMenu);
+				shot(mc, "110_warehouse_area");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> open(p, at(1, 1, 6)));
+			}
+			case 245 -> {
+				check(mc.player.containerMenu instanceof FilterMenu m && m.filters().size() == 3, "interface window");
+				shot(mc, "111_interface");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> open(p, at(1, 0, 5)));
+			}
+			case 260 -> {
+				shot(mc, "112_linker");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> open(p, at(-1, 0, 6)));
+			}
+			case 275 -> {
+				shot(mc, "113_storage_block");
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Filters")).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().orElseThrow().onPress();
+				mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Add new filter")).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().orElseThrow().onPress();
+			}
+			case 285 -> {
+				check(mc.player.containerMenu instanceof StockMenu m && m.filters().size() == 1, "a filter added from the window");
+				shot(mc, "114_storage_filters");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					var table = (net.shadowmage.ancientwarfare.automation.warehouse.WarehouseCraftingBlockEntity) p.serverLevel().getBlockEntity(at(0, 1, 5));
+					for (int i = 0; i < 3; i++) {
+						table.matrix.setStackInSlot(3 + i, new ItemStack(Items.WHEAT));
+					}
+					open(p, at(0, 1, 5));
+				});
+			}
+			case 300 -> {
+				check(mc.player.containerMenu.getSlot(0).getItem().is(Items.BREAD), "bread from the crafting table of the warehouse");
+				shot(mc, "115_warehouse_crafting");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					var auto = (AutoCraftingBlockEntity) p.serverLevel().getBlockEntity(at(-2, 0, 5));
+					for (int i = 0; i < 3; i++) {
+						auto.matrix.setStackInSlot(i, new ItemStack(Items.WHEAT));
+					}
+					auto.resources.setStackInSlot(0, new ItemStack(Items.WHEAT, 40));
+					open(p, at(-2, 0, 5));
+				});
+			}
+			case 315 -> mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Craft")).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().orElseThrow().onPress();
+			case 325 -> {
+				check(mc.player.containerMenu.getSlot(net.shadowmage.ancientwarfare.automation.warehouse.AutoCraftingMenu.PRODUCTS).getItem().is(Items.BREAD), "crafted with the button");
+				shot(mc, "116_auto_crafting");
+				ClientSmoke.close(mc);
+				ClientSmoke.server(mc, p -> {
+					for (BlockPos q : BlockPos.betweenClosed(at(-10, 0, -2), at(12, 9, 14))) {
+						p.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
+					}
+					p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(home).inflate(20.0D)).forEach(net.minecraft.world.entity.Entity::discard);
 					p.getInventory().clearContent();
 				});
 				return true;

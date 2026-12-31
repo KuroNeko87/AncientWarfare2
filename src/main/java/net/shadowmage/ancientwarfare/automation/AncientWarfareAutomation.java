@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation;
 
+import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 import net.shadowmage.ancientwarfare.automation.torque.TorqueEnergy;
 import net.shadowmage.ancientwarfare.automation.torque.Machines;
@@ -122,6 +123,7 @@ public class AncientWarfareAutomation {
 			SITES.forEach(site -> output.accept(site.get()));
 			output.accept(SIMPLE_LOADER.get());
 			output.accept(DELUXE_LOADER.get());
+			Storages.show(output::accept);
 			Machines.show(output::accept);
 			for (SiteUpgrade u : SiteUpgrade.values()) {
 				output.accept(SiteUpgradeItem.of(u));
@@ -169,6 +171,7 @@ public class AncientWarfareAutomation {
 		MENUS.register(bus);
 		TABS.register(bus);
 		Machines.register(bus);
+		Storages.register(bus);
 		bus.addListener(AWAutomationNetwork::register);
 		bus.addListener((RegisterTicketControllersEvent event) -> event.register(KeptChunks.CONTROLLER));
 		bus.addListener((RegisterCapabilitiesEvent event) -> List.of(CROP_FARM_ENTITY, TREE_FARM_ENTITY, FRUIT_FARM_ENTITY, ANIMAL_FARM_ENTITY, FISH_FARM_ENTITY, QUARRY_ENTITY).forEach(type -> {

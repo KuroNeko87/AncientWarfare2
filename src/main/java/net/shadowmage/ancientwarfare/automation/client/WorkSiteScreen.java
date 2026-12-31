@@ -32,6 +32,9 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 
 	public WorkSiteScreen(WorkSiteMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
+		if (menu.site != null && !menu.site.uses(Store.MAIN)) {
+			page = Page.AREA;
+		}
 		imageWidth = 176;
 		imageHeight = 216;
 		inventoryLabelY = 122;
@@ -71,7 +74,7 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 		boolean four = menu.site != null && !menu.site.settings().isEmpty();
 		int left = 7;
 		for (Page p : Page.values()) {
-			if (p == Page.SETTINGS && !four) {
+			if (p == Page.SETTINGS && !four || p == Page.SIDES && menu.site != null && !menu.site.uses(Store.MAIN)) {
 				continue;
 			}
 			int width = four ? switch (p) {
@@ -81,6 +84,10 @@ public class WorkSiteScreen extends StationScreen<WorkSiteMenu> {
 				case SETTINGS -> 49;
 			} : 54;
 			addRenderableWidget(Button.builder(text("page." + p.name().toLowerCase(java.util.Locale.ROOT)), b -> {
+				if (p == Page.STORAGE && !menu.site.uses(Store.MAIN)) {
+					ask(WorkSiteMenu.Request.BACK, 0);
+					return;
+				}
 				page = p;
 				rebuildWidgets();
 			}).bounds(leftPos + left, topPos + 5, width - 1, 14).build()).active = p != page;

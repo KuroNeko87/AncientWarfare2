@@ -88,6 +88,7 @@ public class AncientWarfareNpc {
 	public static final DeferredHolder<Item, Item> CONTRACT = ITEMS.register("npc_spawner", () -> new NpcContractItem(new Item.Properties().stacksTo(16)));
 	public static final DeferredHolder<Item, Item> COMBAT_ORDER = ITEMS.register("combat_order", () -> new OrderItem(OrderItem.Kind.PATROL, new Item.Properties()));
 	public static final DeferredHolder<Item, Item> UPKEEP_ORDER = ITEMS.register("upkeep_order", () -> new OrderItem(OrderItem.Kind.UPKEEP, new Item.Properties()));
+	public static final DeferredHolder<Item, Item> ROUTING_ORDER = ITEMS.register("routing_order", () -> new Item(new Item.Properties()));
 	public static final DeferredHolder<Item, Item> WORK_ORDER = ITEMS.register("work_order", () -> new OrderItem(OrderItem.Kind.WORK, new Item.Properties()));
 	public static final DeferredHolder<Block, Block> TOWN_HALL = BLOCKS.register("town_hall", () -> new TownHallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
 	@SuppressWarnings("DataFlowIssue") // no data fixer for this type

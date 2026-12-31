@@ -33,7 +33,7 @@ final class OwnBlocks {
 	/** What was one block with three kinds is three blocks now. @return the id today, or null if that block does not exist yet */
 	@Nullable
 	private static String machine(String name, @Nullable String tier) {
-		for (String id : List.of(name, name + "_" + (tier == null || tier.isEmpty() ? "light" : tier))) {
+		for (String id : tier == null || tier.isEmpty() ? List.of(name, name + "_light", name + "_small") : List.of(name, name + "_" + tier)) {
 			if (BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(id))) {
 				return id;
 			}
@@ -44,7 +44,7 @@ final class OwnBlocks {
 	/** They pointed somewhere in the block entity and point there in the state now. Their energy and their fuel are not brought along. */
 	private static Result machine(String name, AwsTemplate.Rule rule, CompoundTag state) {
 		CompoundTag tag = rule.tag();
-		String id = machine(name, state.getCompound("Properties").getString("tier"));
+		String id = machine(name, state.getCompound("Properties").getString(name.endsWith("_storage") && !name.contains("flywheel") ? "size" : "tier"));
 		int way = tag.contains("orientation") ? tag.getInt("orientation") : tag.getCompound("teData").contains("orientation") ? tag.getCompound("teData").getInt("orientation") : -1;
 		var facing = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).getStateDefinition().getProperty("facing");
 		String to = way < 0 ? "north" : Direction.from3DDataValue(way).getName();

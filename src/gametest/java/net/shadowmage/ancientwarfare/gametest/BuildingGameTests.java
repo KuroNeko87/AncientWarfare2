@@ -538,7 +538,7 @@ public class BuildingGameTests {
 	public static void legacyMachinesPointWhereTheyDid(GameTestHelper h) throws Exception {
 		String rule = "rule:\nplugin=rotatable\nnumber=%d\ndata:\nJSON:{blockState:{blockName:\"ancientwarfareautomation:%s\"%s},orientation:%d,teData:{orientation:%d,id:\"ancientwarfareautomation:x_tile\",torqueEnergy:5.0d}}\n:enddata\n:endrule\n";
 		String text = "header:\nversion=2.11\nname=t\nmods=\nsize=4,1,1\noffset=0,0,0\n:endheader\nlayer: 0\n1,2,3,4\n:endlayer\n" + String.format(rule, 1, "stirling_generator", "", 5, 5)
-				+ String.format(rule, 2, "torque_shaft", ",properties:{tier:\"heavy\"}", 1, 1) + String.format(rule, 3, "windmill_blade", "", 0, 0) + String.format(rule, 4, "torque_junction", ",properties:{tier:\"light\"}", 4, 4);
+				+ String.format(rule, 2, "torque_shaft", ",properties:{tier:\"heavy\"}", 1, 1) + String.format(rule, 3, "warehouse_storage", ",properties:{size:\"medium\"}", 0, 0) + String.format(rule, 4, "torque_junction", ",properties:{tier:\"light\"}", 4, 4);
 		var result = LegacyConverter.convert(AwsTemplate.parse(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)), rl("awtest:m"), h.getLevel().getServer().getFixerUpper());
 		ListTag palette = result.nbt().getList("palette", Tag.TAG_COMPOUND);
 		Map<BlockPos, String> at = new HashMap<>();
@@ -546,7 +546,7 @@ public class BuildingGameTests {
 			CompoundTag s = palette.getCompound(((CompoundTag) t).getInt("state"));
 			at.put(TemplateBuilder.pos((CompoundTag) t), s.getString("Name").replace("ancientwarfareautomation:", "") + new java.util.TreeMap<>(properties(s)));
 		});
-		check(at.values().containsAll(List.of("stirling_generator{facing=east}", "torque_shaft_heavy{facing=up}", "windmill_blade{}", "torque_junction_light{facing=west}")), "machines " + at);
+		check(at.values().containsAll(List.of("stirling_generator{facing=east}", "torque_shaft_heavy{facing=up}", "warehouse_storage_medium{}", "torque_junction_light{facing=west}")), "machines " + at);
 		h.succeed();
 	}
 

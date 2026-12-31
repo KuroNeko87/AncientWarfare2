@@ -1,0 +1,297 @@
+package net.shadowmage.ancientwarfare.automation.warehouse;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
+import net.shadowmage.ancientwarfare.automation.site.Store;
+import net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity;
+import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
+import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+
+/** Makes the same thing again and again: the grid shows how, the 18 places hold what it is made from. The book in it says whose research counts. */
+public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
+	/** The pattern. These things are not used up, except by being taken away. */
+	public final ItemStackHandler matrix = own(9);
+	public final ItemStackHandler resources = own(18);
+	public final ItemStackHandler products = own(9);
+	public final ItemStackHandler book = new ItemStackHandler(1) {
+		@Override
+		public boolean isItemValid(int slot, ItemStack stack) {
+			return ResearchBookItem.researcher(stack) != null;
+		}
+
+		@Override
+		protected void onContentsChanged(int slot) {
+			changed();
+		}
+	};
+	/** What pipes see: nothing can be put in, everything can be taken. */
+	private final IItemHandler outlet = new net.neoforged.neoforge.items.wrapper.RangedWrapper(products, 0, 9) {
+		@Override
+		public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+			return stack;
+		}
+
+		@Override
+		public boolean isItemValid(int slot, ItemStack stack) {
+			return false;
+		}
+	};
+	private int revision;
+	/** The revision at which there was nothing to do, so that recipes are not looked for all the time. */
+	private int idleAt = -1;
+	private long idleSince;
+
+	public AutoCraftingBlockEntity(BlockPos pos, BlockState state) {
+		super(Storages.AUTO_CRAFTING_ENTITY.get(), pos, state);
+	}
+
+	private ItemStackHandler own(int size) {
+		return new ItemStackHandler(size) {
+			@Override
+			protected void onContentsChanged(int slot) {
+				changed();
+			}
+		};
+	}
+
+	private void changed() {
+		revision++;
+		setChanged();
+	}
+
+	public int revision() {
+		return revision;
+	}
+
+	@Override
+	public WorkType getWorkType() {
+		return WorkType.CRAFTING;
+	}
+
+	@Override
+	public boolean uses(Store store) {
+		return false;
+	}
+
+	@Override
+	public boolean hasFields() {
+		return false;
+	}
+
+	/** It needs no room beside itself. */
+	@Override
+	public boolean hasArea() {
+		return false;
+	}
+
+	@Override
+	protected void areaChanged() {}
+
+	@Override
+	protected boolean isPlant(ItemStack stack) {
+		return false;
+	}
+
+	@Override
+	protected boolean isTool(ItemStack stack) {
+		return false;
+	}
+
+	@Override
+	protected Set<SiteUpgrade> possibleUpgrades() {
+		return EnumSet.of(SiteUpgrade.ENCHANTED_TOOLS_1, SiteUpgrade.ENCHANTED_TOOLS_2, SiteUpgrade.TOOL_QUALITY_1, SiteUpgrade.TOOL_QUALITY_2, SiteUpgrade.TOOL_QUALITY_3);
+	}
+
+	@Nullable
+	@Override
+	public IItemHandler through(@Nullable Direction side) {
+		return side == null ? null : side == Direction.DOWN ? outlet : resources;
+	}
+
+	// ---- crafting
+
+	private record Plan(ItemStackHandler resources, ItemStackHandler products) {}
+
+	@Nullable
+	public Recipe<CraftingInput> recipe() {
+		return level instanceof ServerLevel server ? CraftingMenu.findRecipe(server, matrix, ResearchBookItem.researcher(book.getStackInSlot(0))) : null;
+	}
+
+	/**
+	 * Works everything out on copies. For each place of the grid it takes the same thing as shown there, or something else that the recipe accepts
+	 * there. A thing that would come back unchanged, such as a mould, may also be the one on the grid itself.
+	 */
+	@Nullable
+	private Plan plan(ServerLevel level) {
+		Recipe<CraftingInput> recipe = recipe();
+		if (recipe == null) {
+			return null;
+		}
+		NonNullList<ItemStack> shown = NonNullList.withSize(9, ItemStack.EMPTY);
+		for (int i = 0; i < 9; i++) {
+			shown.set(i, matrix.getStackInSlot(i).copyWithCount(1));
+		}
+		CraftingInput.Positioned as = CraftingInput.ofPositioned(3, 3, shown);
+		ItemStack wanted = recipe.assemble(as.input(), level.registryAccess());
+		if (wanted.isEmpty() || !wanted.isItemEnabled(level.enabledFeatures())) {
+			return null;
+		}
+		NonNullList<ItemStack> back = recipe.getRemainingItems(as.input());
+		ItemStackHandler from = copy(resources);
+		boolean[] shownIsUsed = new boolean[9];
+		for (int i = 0; i < 9; i++) {
+			ItemStack like = shown.get(i);
+			if (like.isEmpty()) {
+				continue;
+			}
+			int at = -1;
+			for (int k = 0; k < from.getSlots() && at < 0; k++) {
+				at = ItemStack.isSameItemSameComponents(from.getStackInSlot(k), like) ? k : -1;
+			}
+			int place = (i / 3 - as.top()) * as.input().width() + i % 3 - as.left();
+			if (at < 0 && ItemStack.matches(back.get(place), like)) {
+				shownIsUsed[i] = true;
+				continue;
+			}
+			for (int k = 0; k < from.getSlots() && at < 0; k++) {
+				if (!from.getStackInSlot(k).isEmpty()) {
+					shown.set(i, from.getStackInSlot(k).copyWithCount(1));
+					at = recipe.matches(CraftingInput.of(3, 3, shown), level) ? k : -1;
+				}
+			}
+			if (at < 0) {
+				return null;
+			}
+			from.extractItem(at, 1, false);
+		}
+		as = CraftingInput.ofPositioned(3, 3, shown);
+		if (!recipe.matches(as.input(), level)) {
+			return null;
+		}
+		ItemStack made = recipe.assemble(as.input(), level.registryAccess());
+		if (made.isEmpty()) {
+			return null;
+		}
+		back = recipe.getRemainingItems(as.input());
+		List<ItemStack> rest = new ArrayList<>();
+		for (int i = 0; i < 9; i++) {
+			int row = i / 3 - as.top();
+			int col = i % 3 - as.left();
+			if (!shownIsUsed[i] && row >= 0 && col >= 0 && col < as.input().width() && row < as.input().height()) {
+				rest.add(back.get(row * as.input().width() + col).copy());
+			}
+		}
+		ItemStackHandler to = copy(products);
+		if (!ItemHandlerHelper.insertItemStacked(to, made, false).isEmpty()) {
+			return null;
+		}
+		for (ItemStack r : rest) {
+			// what goes in again, such as a worn tool, stays with the resources
+			boolean again = shown.stream().anyMatch(s -> !r.isEmpty() && s.is(r.getItem()));
+			ItemStack left = again ? ItemHandlerHelper.insertItemStacked(from, r, false) : r;
+			if (!ItemHandlerHelper.insertItemStacked(to, left, false).isEmpty()) {
+				return null;
+			}
+		}
+		return new Plan(from, to);
+	}
+
+	private static ItemStackHandler copy(ItemStackHandler of) {
+		ItemStackHandler copy = new ItemStackHandler(of.getSlots());
+		for (int i = 0; i < of.getSlots(); i++) {
+			copy.setStackInSlot(i, of.getStackInSlot(i).copy());
+		}
+		return copy;
+	}
+
+	/** @return false if something is missing or there is no room */
+	public boolean craft(ServerLevel level) {
+		Plan plan = plan(level);
+		if (plan == null) {
+			return false;
+		}
+		for (int i = 0; i < resources.getSlots(); i++) {
+			resources.setStackInSlot(i, plan.resources.getStackInSlot(i));
+		}
+		for (int i = 0; i < products.getSlots(); i++) {
+			products.setStackInSlot(i, plan.products.getStackInSlot(i));
+		}
+		return true;
+	}
+
+	@Nullable
+	@Override
+	protected Job next() {
+		if (energy() <= 0.0D || idleAt == revision && level.getGameTime() - idleSince < 100) {
+			return null; // research and datapacks may change without a word
+		}
+		if (!(level instanceof ServerLevel server) || plan(server) == null) {
+			idleAt = revision;
+			idleSince = level.getGameTime();
+			return null;
+		}
+		return new Job(1.0D, this::craft);
+	}
+
+	@Override
+	protected void spill() {
+		for (ItemStackHandler part : List.of(book, matrix, resources, products)) {
+			for (int i = 0; i < part.getSlots(); i++) {
+				ItemStack stack = part.getStackInSlot(i);
+				part.setStackInSlot(i, ItemStack.EMPTY);
+				spill(stack);
+			}
+		}
+		super.spill();
+	}
+
+	@Override
+	public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+		return new AutoCraftingMenu(id, inventory, this);
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.put("book", book.serializeNBT(registries));
+		tag.put("matrix", matrix.serializeNBT(registries));
+		tag.put("resourceInventory", resources.serializeNBT(registries));
+		tag.put("outputInventory", products.serializeNBT(registries));
+	}
+
+	@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		load(book, tag, "book", registries);
+		load(matrix, tag, "matrix", registries);
+		load(resources, tag, "resourceInventory", registries);
+		load(products, tag, "outputInventory", registries);
+	}
+
+	private static void load(ItemStackHandler into, CompoundTag tag, String key, HolderLookup.Provider registries) {
+		if (tag.getCompound(key).getInt("Size") == into.getSlots()) {
+			into.deserializeNBT(registries, tag.getCompound(key));
+		}
+	}
+}

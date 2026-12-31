@@ -181,6 +181,11 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		}
 	}
 
+	/** Whether it works on some land around it. */
+	public boolean hasArea() {
+		return true;
+	}
+
 	/** Whether single fields can be left out. */
 	public boolean hasFields() {
 		return true;
@@ -586,6 +591,10 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	/** Placed by somebody who looked that way. The first area is that of 1.12.2: seven wide, four deep. */
 	public void begin(Owner owner, Direction ahead) {
 		this.owner = owner;
+		if (!hasArea()) {
+			tell();
+			return;
+		}
 		BlockPos a = worldPosition.relative(ahead).relative(ahead.getCounterClockWise(), 2);
 		BlockPos b = worldPosition.relative(ahead, 4).relative(ahead.getClockWise(), 4);
 		setArea(a, b);
@@ -744,14 +753,14 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 		}
 	}
 
-	private void spill(ItemStack stack) {
+	protected final void spill(ItemStack stack) {
 		if (level != null && !stack.isEmpty()) {
 			Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
 		}
 	}
 
 	/** Everything comes out once. */
-	void spill() {
+	protected void spill() {
 		if (level instanceof ServerLevel server) {
 			kept.letGo(server, worldPosition);
 		}

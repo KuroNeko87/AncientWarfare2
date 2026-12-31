@@ -36,6 +36,10 @@ public class ResearchRecipe implements Recipe<CraftingInput> {
 
 	/** Ingredients laid out on the 3x3 grid, empty where nothing goes. */
 	public NonNullList<Ingredient> grid() {
+		return grid(inner);
+	}
+
+	public static NonNullList<Ingredient> grid(CraftingRecipe inner) {
 		NonNullList<Ingredient> grid = NonNullList.withSize(9, Ingredient.EMPTY);
 		int width = inner instanceof ShapedRecipe shaped ? shaped.getWidth() : 3;
 		NonNullList<Ingredient> ingredients = inner.getIngredients();

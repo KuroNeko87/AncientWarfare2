@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
-import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
+import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
 import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
 import net.shadowmage.ancientwarfare.core.research.ClientResearch;
 import net.shadowmage.ancientwarfare.core.research.ResearchEntry;
@@ -120,7 +120,7 @@ public final class AWNetwork {
 
 		void handle(IPayloadContext context) {
 			ServerPlayer player = (ServerPlayer) context.player();
-			if (player.containerMenu.containerId == containerId && player.containerMenu instanceof EngineeringStationMenu menu) {
+			if (player.containerMenu.containerId == containerId && player.containerMenu instanceof CraftingMenu<?> menu) {
 				menu.transferRecipe(player, recipe);
 			}
 		}

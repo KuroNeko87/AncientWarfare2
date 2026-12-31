@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /** Storage of a site. Area, fields and sides are asked for by number and shown when the block says that they changed. */
 public class WorkSiteMenu extends AbstractContainerMenu {
 	/** With a number: a direction, 0 and 1 for x and z, a field, a side, or twice a setting and one more for upwards. */
-	public enum Request { MOVE, LARGER, SMALLER, FIELD, SIDE, SETTING }
+	public enum Request { MOVE, LARGER, SMALLER, FIELD, SIDE, SETTING, BACK }
 
 	@Nullable
 	public final WorkSiteBlockEntity site;
@@ -123,6 +123,7 @@ public class WorkSiteMenu extends AbstractContainerMenu {
 			case MOVE -> site.move(Direction.from3DDataValue(number));
 			case LARGER, SMALLER -> site.resize(number == 0 ? Direction.Axis.X : Direction.Axis.Z, what == Request.LARGER);
 			case FIELD -> site.turnField(number);
+			case BACK -> from.openMenu(site, site.getBlockPos()); // to the window of the warehouse
 			case SETTING -> site.adjust(number >> 1, (number & 1) == 1);
 			case SIDE -> {
 				if (number >= 0 && number < Store.Side.values().length) {

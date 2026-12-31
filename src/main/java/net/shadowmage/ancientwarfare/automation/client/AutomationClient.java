@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.client;
 
+import net.shadowmage.ancientwarfare.core.client.CraftingScreen;
+import net.shadowmage.ancientwarfare.automation.warehouse.WarehouseCraftingMenu;
+import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
 import net.shadowmage.ancientwarfare.automation.torque.Machines;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -38,6 +41,10 @@ public final class AutomationClient {
 		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
 		event.register(AncientWarfareAutomation.LOADER_MENU.get(), ChunkLoaderScreen::new);
 		event.register(Machines.STIRLING_MENU.get(), StirlingScreen::new);
+		event.register(Storages.STOCK_MENU.get(), StockScreen::new);
+		event.register(Storages.FILTER_MENU.get(), FilterScreen::new);
+		event.register(Storages.CRAFTING_MENU.get(), CraftingScreen<WarehouseCraftingMenu>::new);
+		event.register(Storages.AUTO_CRAFTING_MENU.get(), AutoCraftingScreen::new);
 	}
 
 	@SubscribeEvent
@@ -48,6 +55,7 @@ public final class AutomationClient {
 	@SubscribeEvent
 	public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
 		TorqueRenderer.renderers(event);
+		event.registerBlockEntityRenderer(Storages.SIGN_ENTITY.get(), StockSignRenderer::new);
 	}
 
 	@SubscribeEvent

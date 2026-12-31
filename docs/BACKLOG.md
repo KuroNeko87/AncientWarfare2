@@ -41,8 +41,8 @@ IDs are never reused. State: open, active, done, dropped.
 | W-033 | M3b | done | Seasons, food freshness, crops of Farmer's Delight and others |
 | W-034 | M3b | done | Working hours by dimension, for the Twilight Forest |
 | W-040 | M4 | done | Torque network, generators, conduits, storage |
-| W-041 | M4 | open | Warehouse, stock viewer, mailboxes, couriers |
-| W-042 | M4 | open | Automatic crafting |
+| W-041 | M4 | open | Warehouse with its blocks (built); mailboxes, couriers |
+| W-042 | M4 | done | Automatic crafting |
 | W-043 | M4 | open | Forge Energy (done) and Create |
 | W-044 | M3b | done | Chunk loaders |
 | W-045 | M4 | done | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |

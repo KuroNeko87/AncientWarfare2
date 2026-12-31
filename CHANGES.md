@@ -134,6 +134,12 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
+**Warehouse and automatic crafting** ([how it works](docs/wiki/Warehouse.md))
+- All blocks of 1.12.2. The list, crafting table, interfaces, viewer and linker work as before; JEI lays recipes out from the warehouse.
+- Only the owner and his team can open them, and a warehouse leaves the storage of strangers alone.
+- Automatic crafting never drops or doubles anything when its places are full.
+- The size of the first area is that of the farms.
+
 **Torque** ([how it works](docs/wiki/Torque.md))
 - All generators, shafts, junctions, distributors and flywheels as in 1.12.2, with their models and the parts that turn. They drive work sites and the research bench.
 - Forge Energy instead of Redstone Flux, 10 for 1 as before, in whole units only: rounding gave a little for nothing.
@@ -217,6 +223,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2026-12-30 | after M4-1 | M4-2: warehouse with all its blocks, automatic crafting. The Engineering Bench and the warehouse's table share one grid |
 | 2026-12-30 | `b6c4478ac`, after alpha 10 | M4-1: torque machines, Forge Energy, work sites and research bench driven by them |
 | 2026-12-30 | `78d3699d2`, alpha 10 | The places of a written order show their numbers, also from the other hand, with the setting `render_work_points`. M3b complete |
 | 2026-12-30 | `318e9b5bd`, after alpha 9 | M3b-5: Dynamic Trees, Serene Seasons, crops of Farmer's Delight and Farm & Charm, working hours by dimension. With this M3b is built |

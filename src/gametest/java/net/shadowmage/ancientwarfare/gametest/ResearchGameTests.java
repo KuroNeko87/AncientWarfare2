@@ -40,7 +40,7 @@ import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
 import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
-import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu.TransferResult;
+import net.shadowmage.ancientwarfare.core.menu.CraftingMenu.TransferResult;
 import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
 import net.shadowmage.ancientwarfare.core.research.ResearchEntry;
@@ -127,7 +127,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 71, "expected 71 gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 81, "expected 71 gated recipes, got " + recipes.size());
 		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
 			ResearchRecipe recipe = holder.value();
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());
@@ -253,7 +253,7 @@ public class ResearchGameTests {
 		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.LOCKED, "locked recipe was transferred");
 		ResearchData.get(player.server).complete(player.server, player.getUUID(), ENGINEERING);
 		check(helper, menu.transferRecipe(player, id("nope")) == TransferResult.INVALID, "unknown recipe accepted");
-		check(helper, menu.transferRecipe(player, ResourceLocation.parse("minecraft:cake")) == TransferResult.INVALID, "other recipe types accepted");
+		check(helper, menu.transferRecipe(player, ResourceLocation.parse("minecraft:stone")) == TransferResult.INVALID, "other recipe types accepted");
 		player.containerMenu = player.inventoryMenu;
 		check(helper, menu.transferRecipe(player, IRON_HAMMER) == TransferResult.INVALID, "closed menu accepted a transfer");
 		player.containerMenu = menu;

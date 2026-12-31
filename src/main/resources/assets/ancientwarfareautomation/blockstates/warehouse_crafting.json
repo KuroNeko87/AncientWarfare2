@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancientwarfareautomation:block/warehouse_crafting"
+  },
+  "facing=east": {
+   "model": "ancientwarfareautomation:block/warehouse_crafting",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "ancientwarfareautomation:block/warehouse_crafting",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ancientwarfareautomation:block/warehouse_crafting",
+   "y": 270
+  }
+ }
+}

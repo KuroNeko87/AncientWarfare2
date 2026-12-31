@@ -29,14 +29,15 @@ for p, group in (("gear", "gears"), ("bearings", "bearings"), ("shaft", "shafts"
     for m, material in (("wooden", "wood"), ("iron", "iron"), ("steel", "steel")):
         write(res / f"data/forge/tags/items/{group}/{material}.json", {"values": [f"ancientwarfare:{m}_{p}"]})
 
-ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "PANEGLASS": "forge:glass_panes", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray", "ENDERPEARL": "forge:ender_pearls",
+ORE = {"INGOTIRON": "forge:ingots/iron", "INGOTSTEEL": "forge:ingots/steel", "STICKWOOD": "forge:rods/wooden", "PLANKWOOD": "minecraft:planks", "CHEST": "forge:chests/wooden", "WORKBENCH": "forge:player_workstations/crafting_tables", "STRING": "forge:string", "FENCEWOOD": "forge:fences/wooden", "PANEGLASS": "forge:glass_panes", "OBSIDIAN": "forge:obsidian", "DYEGRAY": "forge:dyes/gray", "DYELIGHTGRAY": "forge:dyes/light_gray", "ENDERPEARL": "forge:ender_pearls",
        **{f"{old}{m}": f"forge:{new}/{m.lower()}" for old, new in (("GEAR", "gears"), ("SHAFT", "shafts")) for m in ("WOOD", "IRON", "STEEL")}}
 LOADERS = [f"{NS}:chunk_loader_simple", f"{NS}:chunk_loader_deluxe"]
 def part(o):
     n = o["item"]
-    if n in LOADERS: return {"item": n}
+    if n in LOADERS or n == "ancientwarfarenpc:routing_order": return {"item": n}
     if n == "minecraft:stonebrick" and o["data"] == 0: return {"item": "minecraft:stone_bricks"}
     if n == "minecraft:wool" and o["data"] == 0: return {"item": "minecraft:white_wool"}
+    if n == "minecraft:sign": return {"tag": "minecraft:signs"}
     if n == "#PAPER": return {"item": "minecraft:paper"}
     if n.startswith("#"): return {"tag": ORE[n[1:]]}
     if o.get("type") == "ancientwarfare:item_nbt_relaxed":
@@ -49,7 +50,7 @@ def recipe(file, name, result, gated=True):
     head = {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}"} if gated else {"type": "minecraft:crafting_shaped", "category": "misc"}
     write(res / f"data/ancientwarfare/recipes/{name}.json", {**head, "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})
 for n in PARTS: recipe(f"automation/{n}", f"automation/{n}", {"item": f"ancientwarfare:{n}"}, False)
-recipe("npc/work_order", "npc/work_order", {"item": "ancientwarfarenpc:work_order"})
+for n in ("work_order", "routing_order"): recipe(f"npc/{n}", f"npc/{n}", {"item": f"ancientwarfarenpc:{n}"})
 
 # ---- work sites
 SITES = ["crop_farm", "tree_farm", "fruit_farm", "animal_farm", "fish_farm", "quarry"]
@@ -283,10 +284,52 @@ write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:{m}" for m in MACHIN
 p = res / "data/minecraft/tags/blocks/mineable/axe.json"
 write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:windmill_blade"})})
 
-# ---- the work order
+# ---- warehouse and automatic crafting
+def block(name, old_name=None, state="0", folder="automation", mineable="pickaxe", gated=None):
+    """What every block needs besides its models."""
+    write(data / f"loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    old_name = old_name or name
+    text[f"block.{NS}.{name}"] = lang.get(f"tile.{old_name}.{state}.name") or lang[f"tile.{old_name}.name"]
+    recipe(f"{folder}/{name}", f"automation/{name}", {"item": f"{NS}:{name}"})
+    p = res / f"data/minecraft/tags/blocks/mineable/{mineable}.json"
+    write(p, {"values": sorted(set(read(p)["values"]) | {f"{NS}:{name}"})})
+def picture(path):
+    f = path.split("/")[-1]; copy(old / f"textures/blocks/automation/{f}.png", assets / f"textures/block/{f}.png"); return f"{NS}:block/{f}"
+def cube(name, parent, textures, turns):
+    write(assets / f"models/block/{name}.json", {"parent": f"minecraft:block/{parent}", "textures": {k: picture(v) for k, v in textures.items()}})
+    write(assets / f"models/item/{name}.json", {"parent": f"{NS}:block/{name}"})
+    write(assets / f"blockstates/{name}.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/{name}", **({"y": y} if y else {})} for d, y in TURN.items()} if turns else {"": {"model": f"{NS}:block/{name}"}}})
+defaults = lambda n: read(old / f"blockstates/automation/{n}.json")["defaults"]["textures"]
+cube("warehouse_control", "cube", defaults("warehouse_control"), True); block("warehouse_control", mineable="axe")
+cube("warehouse_crafting", "cube", defaults("warehouse_crafting"), True); block("warehouse_crafting")
+cube("warehouse_interface", "cube_bottom_top", defaults("warehouse_interface"), False); block("warehouse_interface")
+for i, (size, v) in enumerate(read(old / "blockstates/automation/warehouse_storage.json")["variants"]["size"].items()):
+    cube(f"warehouse_storage_{size}", "cube_bottom_top", v["textures"], False); block(f"warehouse_storage_{size}", "warehouse_storage", i, mineable="axe")
+def shaped(name, source, textures):
+    """A model of its own, made for 1.12.2 in Blockbench or by hand."""
+    m = read(old / f"models/block/automation/{source}.json")
+    m = {k: v for k, v in m.items() if k in ("elements", "ambientocclusion", "display")}
+    for e in m["elements"]:
+        e.pop("name", None); e.pop("comment", None)
+        e["faces"] = {d: f for d, f in e["faces"].items() if f["texture"] != "#missing"}
+    write(assets / f"models/block/{name}.json", {"parent": "minecraft:block/block", "textures": {k: picture(v) for k, v in textures.items()}, **m})
+shaped("warehouse_stock_viewer", "sign", defaults("warehouse_stock_viewer"))
+write(assets / "blockstates/warehouse_stock_viewer.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/warehouse_stock_viewer", **({"y": y} if y else {})} for d, y in TURN.items()}})
+for lit in ("off", "on"):
+    t = f"ancientwarfare:blocks/automation/warehouse_stock_linker_{lit}"
+    shaped(f"warehouse_stock_linker_{lit}", "warehouse_stock_linker", {"texture": t, "particle": t})
+write(assets / "blockstates/warehouse_stock_linker.json", {"variants": {f"facing={d},lit={'true' if lit == 'on' else 'false'}": {"model": f"{NS}:block/warehouse_stock_linker_{lit}", **({"y": y} if y else {})} for lit in ("off", "on") for d, y in TURN.items()}})
+write(assets / "models/item/warehouse_stock_viewer.json", {"parent": f"{NS}:block/warehouse_stock_viewer"}); write(assets / "models/item/warehouse_stock_linker.json", {"parent": f"{NS}:block/warehouse_stock_linker_off"})
+block("warehouse_stock_viewer"); block("warehouse_stock_linker")
+shaped("auto_crafting", "auto_crafting", read(old / "models/block/automation/auto_crafting.json")["textures"])
+write(assets / "blockstates/auto_crafting.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/auto_crafting", "y": (y + 180) % 360} for d, y in TURN.items()}})
+write(assets / "models/item/auto_crafting.json", {"parent": f"{NS}:block/auto_crafting"}); block("auto_crafting", folder="automation/worksite", mineable="axe")
+
+# ---- orders
 npc = res / "assets/ancientwarfarenpc"
-copy(old / "textures/items/npc/work_order.png", npc / "textures/item/work_order.png")
-write(npc / "models/item/work_order.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "ancientwarfarenpc:item/work_order"}})
+for n in ("work_order", "routing_order"):
+    copy(old / f"textures/items/npc/{n}.png", npc / f"textures/item/{n}.png")
+    write(npc / f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"ancientwarfarenpc:item/{n}"}})
 
 more = json.loads((pathlib.Path(__file__).parent / "lang_automation_en_us.json").read_text("utf-8"))
 write(assets / "lang/en_us.json", {**text, **more})

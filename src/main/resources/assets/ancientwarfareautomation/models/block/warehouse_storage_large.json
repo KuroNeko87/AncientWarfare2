@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "particle": "ancientwarfareautomation:block/warehouse_storage_large_side",
+  "bottom": "ancientwarfareautomation:block/warehouse_storage_large_bottom",
+  "top": "ancientwarfareautomation:block/warehouse_storage_large_top",
+  "side": "ancientwarfareautomation:block/warehouse_storage_large_side"
+ }
+}

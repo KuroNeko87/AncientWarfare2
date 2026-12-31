@@ -72,6 +72,11 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 117 | Light, medium and heavy machines are blocks of their own (`torque_shaft_light`), as all things with damage values. Flywheels and sails find their shape by themselves, also when a building or `/fill` places them | Recipes, tags and loot can name them; 1.12.2 looked only when a player placed one | One block with a property | Port |
 | 118 | A stirling generator gives back the empty bucket of lava. The factor of the hand crank counts for the crank alone | The bucket was destroyed; the factor also changed all work at work sites, which its name and comment do not say | Keeping both | Port, decision 92 |
 | 119 | Machines of other mods cannot pull energy out | 1.12.2 pushed only. A pulling cable would drain flywheels | Letting them pull at the front | Port |
+| 120 | Storage, interfaces and signs have an owner. A warehouse counts only blocks of people who belong together | In 1.12.2 anybody could put a control block beside a stranger's warehouse and empty it | Trusting claims alone | Port |
+| 121 | A warehouse holds no list of its own; what is shown is counted from the storage blocks | 1.12.2 kept a second count, which could differ from what was there | A cache that is saved | Port |
+| 122 | Things of a mod that is gone stay in storage blocks unseen, take up their room, and are back with the mod | They would be lost at the first save, up to 1,728 at once | Vanilla's way, which drops them | Port |
+| 123 | Automatic crafting starts only if products and remains fit. Interfaces take turns | 1.12.2 dropped the whole stack on the ground if only a part of it fitted, and so doubled that part | Dropping only the rest | Port, decision 92 |
+| 124 | The debug command `/awwarehouse` is left out | It looked for errors of the second count that is not there any more | - | Port |
 
 ## Missing content
 
