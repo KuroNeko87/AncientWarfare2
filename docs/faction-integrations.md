@@ -57,6 +57,15 @@ All three need permission level 2 and work for players who are offline.
 
 `Access.register(name, Teams)` and `Access.register(name, Claims)` in `net.shadowmage.ancientwarfare.core.access` add a provider. An exception in it counts as "unknown".
 
+These two answer, and their names and meaning stay as they are, like `register`, `Owner`, `Relation`, `Verdict` and `Action`:
+
+| Method | Answer |
+|---|---|
+| `Access.relation(MinecraftServer, Owner, Owner)` | `SAME`, `TEAM`, `ALLY`, `NONE`, or `UNKNOWN` if somebody who should know could not say. Never take `UNKNOWN` for an enemy |
+| `Access.allows(ServerLevel, BlockPos, Owner, Action)` | Whether people of that owner may do that there. False if it cannot be found out |
+
+Server thread only. Ask each time: teams change. `Owner` wants the player's name too, because teams of the scoreboard know nothing else. What factions think has its own place: [friend and foe](hired-people.md#friend-and-foe).
+
 ## Tested
 
 FTB Teams 2001.3.2 with FTB Chunks 2001.3.8, and Open Parties and Claims 0.34.1, alone and together, on a dedicated server: `AccessGameTests`. All players were stand-ins on the server.

@@ -44,7 +44,7 @@ Whoever is loaded from a world without persons takes the UUID of the present bod
 
 ## For other mods
 
-The package `net.shadowmage.ancientwarfare.npc.api` is meant for others, and what is in it stays as it is. `HiredPeople` says who somebody is, `HiredOrders` [gives orders to soldiers](#orders-to-soldiers).
+The package `net.shadowmage.ancientwarfare.npc.api` is meant for others, and what is in it stays as it is. `HiredPeople` says who somebody is, `HiredOrders` [gives orders to soldiers](#orders-to-soldiers), `FactionPeople` and `OtherPeople` say [who is friend and who is foe](#friend-and-foe). `Access` in `core.access` [knows teams and land](faction-integrations.md#for-other-mods).
 
 | Method | Answer |
 |---|---|
@@ -56,6 +56,26 @@ The package `net.shadowmage.ancientwarfare.npc.api` is meant for others, and wha
 | `whereabouts(MinecraftServer, UUID)` | `LOADED`, `ASLEEP` (in the world, not loaded), `PACKED`, `FALLEN` (a priest can bring them back), `DEAD`, `UNKNOWN`. The last also for everybody packed up or dead before alpha 13. Nobody follows a contract: `PACKED` stays, even if it burns |
 
 Remember the person, ask for the body when needed, ask `mayCommand` each time.
+
+### Friend and foe
+
+| Question | Ask |
+|---|---|
+| Whose hired NPC is that? | `HiredPeople.ownerOf(Entity)` |
+| Are two players friends? | `Access.relation(server, Owner, Owner)` |
+| May this player's people hurt somebody there? | `Access.allows(level, pos, Owner, Action.FIGHT_PLAYERS)` |
+| Is that one of a faction? | `FactionPeople.factionOf(Entity)`, such as `empire` |
+| Is he an enemy of the player? | `FactionPeople.hostile(Entity, UUID)`: standing below 0, or after him for a deed. Also traders and others who do not fight. The player may be offline |
+
+**Creatures of your mod that serve players** and are not Minecraft's `OwnableEntity`:
+
+```java
+OtherPeople.register("mymod", entity -> entity instanceof MySoldier s ? s.owner() : null);
+```
+
+Then factions meet them like the player they serve, and a blow or a kill of theirs is his. Hired soldiers and medics treat them like the hired people of that player: friends are spared and healed, strangers are fought by the rules for fights between players (`attack_strangers`, PvP, claims). The same name replaces, null removes. If the function throws, the creature is nobody's, and the log says so once.
+
+Pets of players are as before: hired people know their owner, factions do not care.
 
 ### Orders to soldiers
 
@@ -128,5 +148,10 @@ In saved data: `person` in the entity, in the component `ancientwarfarenpc:npc_p
 | O13 | A place between blocks, and one inside a wall | `nobodySearchesForEver` in `OrdersGameTests` |
 | O14 | How far from the post, the player, the way; attack and baton | `nobodyRunsTooFar` in `OrdersGameTests` |
 | O11 | Asked while the body leaves | `packedFromTheFirstMoment` in `OrdersGameTests` |
+| F1 | What a faction thinks: below 0, at 0, changed, for a deed, player offline | `whatAFactionThinks` in `FriendOrFoeGameTests` |
+| F2, F3 | A faction and a servant of a player: both fight, peace ends it, blow and kill count for the player | `factionsMeetServants` in `FriendOrFoeGameTests` |
+| F4 | A medic and wounded servants of his master and of a stranger | `medicsHealServants` in `FriendOrFoeGameTests` |
+| F5 | Servants of one's own, strangers and allies; without PvP | `strangersAndFriends` in `FriendOrFoeGameTests` |
+| F6 | A function that throws; replaced; removed | `brokenFunctionsHarmNobody` in `FriendOrFoeGameTests` |
 | O10, O11 | Packed, sold, fallen, saved; whereabouts | `tasksBelongToTheBody` in `OrdersGameTests` |
 | | Real server stopped and started: asleep, packed up, fallen, copied contract | `V3-restart` of the verify script |

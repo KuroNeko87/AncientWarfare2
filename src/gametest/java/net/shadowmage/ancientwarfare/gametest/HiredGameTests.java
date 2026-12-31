@@ -73,6 +73,10 @@ public class HiredGameTests {
 	private static final Map<Set<UUID>, Relation> RELATIONS = new ConcurrentHashMap<>();
 	static final Map<BlockPos, Verdict> LAND = new ConcurrentHashMap<>();
 
+	static void relate(Owner a, Owner b, Relation relation) {
+		RELATIONS.put(Set.of(a.id(), b.id()), relation);
+	}
+
 	@BeforeBatch(batch = BATCH)
 	public static void begin(ServerLevel level) {
 		level.getServer().setPvpAllowed(true); // a test server starts without
@@ -97,6 +101,7 @@ public class HiredGameTests {
 		Settings.set(AWNpcConfig.ATTACK_STRANGERS, true);
 		Access.register("tests", (Access.Teams) null);
 		Access.register("tests", (Access.Claims) null);
+		net.shadowmage.ancientwarfare.npc.api.OtherPeople.register("tests", null);
 		RELATIONS.clear();
 		LAND.clear();
 		List<Entity> left = new java.util.ArrayList<>();

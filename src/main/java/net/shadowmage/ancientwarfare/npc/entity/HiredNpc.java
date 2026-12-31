@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.api.OtherPeople;
+import net.minecraft.server.MinecraftServer;
 import net.shadowmage.ancientwarfare.npc.item.Shop;
 import net.shadowmage.ancientwarfare.npc.trade.Stall;
 import net.shadowmage.ancientwarfare.core.api.Owned;
@@ -299,7 +301,25 @@ public class HiredNpc extends Npc {
 		if (e instanceof HiredNpc npc) {
 			return npc.owner;
 		}
+		UUID served = OtherPeople.ownerOf(e).orElse(null);
+		if (served != null) {
+			return new Owner(served, name(e.getServer(), served));
+		}
 		return e instanceof OwnableEntity pet && pet.getOwnerUUID() != null ? new Owner(pet.getOwnerUUID(), pet.getOwner() instanceof Player p ? p.getGameProfile().getName() : "") : null;
+	}
+
+	/** Teams of the scoreboard know players by name only, also those who are offline. */
+	private static String name(@Nullable MinecraftServer server, UUID player) {
+		if (server == null) {
+			return "";
+		}
+		Player online = server.getPlayerList().getPlayer(player);
+		return online != null ? online.getGameProfile().getName() : server.getProfileCache() == null ? "" : server.getProfileCache().get(player).map(com.mojang.authlib.GameProfile::getName).orElse("");
+	}
+
+	/** A player, or somebody who fights for one. Between them the rules for fights between players hold. */
+	private static boolean ofPlayer(Entity e) {
+		return e instanceof Player || e instanceof HiredNpc || OtherPeople.ownerOf(e).isPresent();
 	}
 
 	/** Between this NPC's owner and whoever the creature belongs to; null if it belongs to nobody. */
@@ -319,7 +339,7 @@ public class HiredNpc extends Npc {
 
 	/** Fights between players, also by their people, only where both the server and the land allow them. */
 	private boolean mayFight(LivingEntity other) {
-		return !(other instanceof Player || other instanceof HiredNpc) || level() instanceof ServerLevel server && Access.allows(server, other.blockPosition(), owner, Access.Action.FIGHT_PLAYERS);
+		return !ofPlayer(other) || level() instanceof ServerLevel server && Access.allows(server, other.blockPosition(), owner, Access.Action.FIGHT_PLAYERS);
 	}
 
 	@Override
@@ -327,7 +347,7 @@ public class HiredNpc extends Npc {
 		if (other == this || !(level() instanceof ServerLevel server)) {
 			return false;
 		}
-		if (other instanceof Player || other instanceof HiredNpc) {
+		if (ofPlayer(other)) {
 			return AWNpcConfig.ATTACK_STRANGERS.get() && !(other instanceof Player p && (p.isCreative() || p.isSpectator())) && relation(other) == Relation.NONE && mayFight(other);
 		}
 		if (other instanceof FactionNpc npc) {
@@ -358,7 +378,7 @@ public class HiredNpc extends Npc {
 			if (isFriend(attacker)) {
 				return false;
 			}
-			Owner theirs = attacker instanceof Player || attacker instanceof HiredNpc ? ownerOf(attacker) : null;
+			Owner theirs = ofPlayer(attacker) ? ownerOf(attacker) : null;
 			if (theirs != null && !Access.allows(server, blockPosition(), theirs, Access.Action.FIGHT_PLAYERS)) {
 				return false;
 			}

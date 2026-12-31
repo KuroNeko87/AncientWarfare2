@@ -47,7 +47,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 45 done, 27 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 266.
+**Work items:** 46 done, 27 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 271.
 
 <!-- stats:end -->
 

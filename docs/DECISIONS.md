@@ -121,6 +121,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 166 | `set_biome` only for buildings that come by themselves, and in steps of four blocks | Taking a building back could not restore the biome; the game has no finer ones | Also for those placed by hand | Port |
 | 167 | A building can only be claimed when its creatures are loaded too | They come a little after their chunk now; for a moment every castle was undefended | Only the chunks | Port |
 | 168 | Lists of buildings show those of others before the 1,471 of the mod | One's own export was at place 1,400 | By name only | Port |
+| 169 | Other mods can ask what a faction thinks of a player, and say whom their creatures serve. `Access.relation` and `Access.allows` are public for good | Asked for by the bridge to Bannerhost; names no other mod | Only our own hired people | Owner |
+| 170 | A faction's soldier lets go of a player and his people when peace is made, unless they have just struck him | He fought on to the end although the faction was no enemy any more. Hired soldiers did so already | As it was | Port |
 
 ## Missing content
 

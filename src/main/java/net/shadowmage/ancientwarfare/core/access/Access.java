@@ -122,6 +122,7 @@ public final class Access {
 	/** One line for each provider that has a say, for people who wonder why something is refused. */
 	public record Answer(String provider, String answer) {}
 
+	/** Also for other mods; name and meaning stay as they are. {@link Relation#UNKNOWN} if somebody who should know could not say: that is no enemy. Server thread only. */
 	public static Relation relation(MinecraftServer server, Owner owner, Owner other) {
 		return relation(server, owner, other, null);
 	}
@@ -167,7 +168,7 @@ public final class Access {
 
 	/**
 	 * Whether people or machines of this owner may do that there. Everybody who protects land has to agree; whoever cannot answer, or was switched
-	 * off although the mod protects land, does not agree. Nobody's people touch nothing.
+	 * off although the mod protects land, does not agree. Nobody's people touch nothing. Also for other mods; name and meaning stay as they are.
 	 */
 	public static boolean allows(ServerLevel level, BlockPos pos, @Nullable Owner owner, Action action) {
 		return allows(level, pos, owner, action, null);

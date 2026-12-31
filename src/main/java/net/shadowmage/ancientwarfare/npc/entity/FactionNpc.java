@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.shadowmage.ancientwarfare.npc.api.OtherPeople;
+import net.shadowmage.ancientwarfare.npc.api.HiredPeople;
+import net.shadowmage.ancientwarfare.npc.api.FactionPeople;
 import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
 import net.shadowmage.ancientwarfare.npc.faction.Dialogue;
 import net.minecraft.ChatFormatting;
@@ -260,7 +263,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 		return hunts(player.getUUID());
 	}
 
-	private boolean hunts(UUID player) {
+	public boolean hunts(UUID player) {
 		return revenge.getOrDefault(player, 0L) > level().getGameTime();
 	}
 
@@ -276,8 +279,12 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 		if (other instanceof FactionNpc npc) {
 			return AWNpcConfig.FIGHT_FACTIONS.get() && faction.enemies().contains(npc.faction());
 		}
-		if (other instanceof HiredNpc npc) { // the people of a player are met like the player
-			return npc.owner() != null && level() instanceof ServerLevel server && (hunts(npc.owner().id()) || Standings.of(server.getServer()).hostile(npc.owner().id(), faction()));
+		UUID served = servedBy(other);
+		if (served != null) { // the people of a player are met like the player
+			return FactionPeople.hostile(this, served);
+		}
+		if (other instanceof HiredNpc) {
+			return false;
 		}
 		return AWNpcConfig.FIGHT_MONSTERS.get() && other.getType().is(faction.targets());
 	}
@@ -300,11 +307,18 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 		}
 	}
 
+	/** The player for whom somebody works: hired people, and creatures of other mods that say so. */
+	@Nullable
+	private static UUID servedBy(@Nullable Entity e) {
+		return e == null ? null : HiredPeople.ownerOf(e).or(() -> OtherPeople.ownerOf(e)).orElse(null);
+	}
+
 	/** Who has to answer for it: a player, also for what his people do. */
 	@Nullable
 	private static UUID culprit(DamageSource source) {
-		if (source.getEntity() instanceof HiredNpc npc) {
-			return npc.owner() == null ? null : npc.owner().id();
+		UUID served = servedBy(source.getEntity());
+		if (served != null) {
+			return served;
 		}
 		return source.getEntity() instanceof Player player && !player.getAbilities().invulnerable ? player.getUUID() : null;
 	}
@@ -522,6 +536,10 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				} else if (helmet.isDamageableItem()) {
 					helmet.hurtAndBreak(random.nextInt(2) + 1, this, EquipmentSlot.HEAD);
 				}
+			}
+			LivingEntity target = getTarget();
+			if (tickCount % 20 == 0 && target != null && target != getLastHurtByMob() && (target instanceof Player || servedBy(target) != null) && !isEnemy(target)) {
+				setTarget(null); // peace was made
 			}
 			if (role.mounted() && !mountGiven) {
 				mountGiven = true;

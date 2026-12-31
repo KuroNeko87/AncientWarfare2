@@ -59,6 +59,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-67b | The bridge again, now with checks for A1 to A4 | By the owner, reported 2026-12-31 | The bridge 0.2.0 | 65 of 65 | alpha 12.1 |
 | T-68 | G5: monsters, blocks and biome of a building, the form of the scanner, lookup by chunk | Linux, dev server and client | `SurroundingsGameTests`, client script of the buildings | 266 of 266 game tests; client script without a failure, windows looked at | `18a027796`, after alpha 12.1 |
 | T-69 | New land with everything; six buildings with a biome of their own | Linux, finished jar, dedicated server | Forceload; `/aw worldgen build` and `execute if biome` | 6,667 new chunks, 70 buildings, longest step 249 ms. 29 complaints about frames without a place, corrected, none in the second run, where all six changed the biome under them and not 60 blocks away | `18a027796`, after alpha 12.1 |
+| T-70 | Friend and foe for other mods, F1 to F6 | Linux, dev server | `FriendOrFoeGameTests`, a husk stands in for the other mod | 271 of 271 game tests, twice | `FFCOMMIT`, alpha 12.2 |
 
 ## Automated, 1.20.1
 
