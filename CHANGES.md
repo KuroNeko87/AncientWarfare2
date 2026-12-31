@@ -240,8 +240,8 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-31 | `ORDCOMMIT`, after alpha 12 | A public place for other mods to give orders to hired soldiers, `HiredOrders`, and to ask what became of somebody, `HiredPeople.whereabouts`. Nothing changes without such a mod |
-| 2026-12-31 | `LIBCOMMIT`, after alpha 12 | All 1,471 buildings of 1.12.2 are in the mod and switched on. Packs, categories and single buildings can be switched off and made rarer in `ancientwarfare-library-common.toml`; packs of others go into `config/ancientwarfare/structure_packs`. A changed setting for territories counts at once |
+| 2026-12-31 | `01d019ad8`, after alpha 12 | A public place for other mods to give orders to hired soldiers, `HiredOrders`, and to ask what became of somebody, `HiredPeople.whereabouts`. Nothing changes without such a mod |
+| 2026-12-31 | `2f93cb837`, after alpha 12 | All 1,471 buildings of 1.12.2 are in the mod and switched on. Packs, categories and single buildings can be switched off and made rarer in `ancientwarfare-library-common.toml`; packs of others go into `config/ancientwarfare/structure_packs`. A changed setting for territories counts at once |
 | 2026-12-31 | `b877ba820`, `82ff6eb88`, after alpha 12 | M6a-1 and M6a-2: territories, and buildings that come into new land by themselves, on eight kinds of terrain, with slopes. Packs converted before have to be converted again for it. Frames and pictures in buildings no longer fill the log |
 | 2026-12-31 | `21568e6e8`, alpha 12 | M5-4: spells of Spell Engine and mods built on it, for casters of factions and encounters. Its spells know friend from enemy among our people. M5 complete |
 | 2026-12-31 | `47b4668c9`, after alpha 11 | M5-3: archers shoot as in 1.12.2 (60 blocks, full strength, steady pace), three settings for them, drawn bows are seen, two commands for standings. The rest of the fork's changes to people compared line by line: nothing else was missing |
