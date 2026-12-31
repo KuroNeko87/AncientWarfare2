@@ -239,7 +239,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2026-12-31 | after alpha 11 | M5-1: people of factions talk, stealth, rivals |
+| 2026-12-31 | `29b419e82`, after alpha 11 | M5-1: people of factions talk, stealth, rivals |
 | 2026-12-30 | `68c6e739b`, `377bc3cf1`, alpha 11 | M4-4: the shaft coupling for Create. M4 complete |
 | 2026-12-30 | `9239ba6f7`, `b5d165ef0`, after alpha 10 | M4-3: backpacks, mailboxes, couriers with routing orders, traders with trade orders |
 | 2026-12-30 | `bb1e38a7a`, after alpha 10 | M4-2: warehouse with all its blocks, automatic crafting. The Engineering Bench and the warehouse's table share one grid |
