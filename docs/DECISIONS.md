@@ -64,6 +64,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 109 | Serene Seasons is asked before anything is sown or fertilized | It stops bone meal only in the hand of a player, so a farm would have grown wheat in winter | Leaving seasons to that mod alone | Port |
 | 110 | Crops of other mods are described by farming files. New for it: `pick`, `grow`, `drop_most`, `in_water` | So others can do the same for the next mod without code | Code for each mod | Port |
 | 111 | Where the sun stands still, people work without sleep, except in a list of dimensions that go by the clock | 1.12.2 did this for the Twilight Forest only. In the Nether its people slept forever, and those on a night shift worked forever; as this port was, night shifts never worked there | As in 1.12.2 | Port |
+| 112 | A connection to Bannerhost will be a mod of its own that uses the public interfaces of both; neither depends on the other. It is not begun before Bannerhost's interface is implemented and tested. [Requirements](MODERNIZATION_BACKLOG.md#x-01-a-bridge-to-bannerhost) | Both mods stay whole without each other | An adapter inside this mod, as planned before | Owner |
+| 113 | No counter of bodies and no calls for packing, death and forgetting. Identity, ownership and permissions stay as they are, and Ancient Warfare alone decides about the life of its people | The identity and `HiredPeople` are enough as a foundation | The hooks an earlier plan listed | Owner |
 
 ## Missing content
 

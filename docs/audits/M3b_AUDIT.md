@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M3b.md) on 2026-12-30. Build 3.0.0-alpha.10.
 
-**Result: verified by automated tests on Linux (T-49). Not yet run on Windows, not yet played by a person.** All six work sites of 1.12.2 are there, with the people who work at them, their orders, upgrades and chunk loaders.
+**Result: verified by automated tests on Linux and Windows (T-49). Not yet played by a person.** All six work sites of 1.12.2 are there, with the people who work at them, their orders, upgrades and chunk loaders.
 
 ## What a player can do now
 
@@ -44,7 +44,7 @@ BUG-M3B-01, a tree farm that stopped the server when it got seeds of Dynamic Tre
 
 ## Left open
 
-- The script on Windows, and a look in game.
+- A look in game.
 - The whole pack at once: the mods above were tried together, not all 300.
 - Driving sites by torque, automatic crafting, warehouses: M4.
 - Two real clients, performance with many sites (W-117).

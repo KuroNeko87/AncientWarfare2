@@ -68,7 +68,7 @@ These were built before this roadmap existed. Their records were written afterwa
 | M2e | finish and repair any building with the tools in game, and take back a mistake of any size | verified | `7d43f710e`. [Audit](audits/M2e_AUDIT.md) |
 | M3a | hire people and decide who may do what | verified by tests on Linux | `cbe23c21a`. [Audit](audits/M3a_AUDIT.md) |
 | N0 | do all of this on Minecraft 1.21.1 | verified by tests on Linux and Windows | [Audit](audits/N0_AUDIT.md) |
-| M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux | [Audit](audits/M3b_AUDIT.md) |
+| M3b | live from the work of others: farms, animals, fish, quarry | verified by tests on Linux and Windows | [Audit](audits/M3b_AUDIT.md) |
 
 ## Active: M4, machines and storage
 
