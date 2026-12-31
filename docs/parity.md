@@ -68,7 +68,8 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Loot chest, basket, urn, gravestone, coffins | Ported, tested | `EncounterGameTests`, client run | Per-player loot, refill, Lootr handover |
 | Furniture, flags, totems, coins | Ported, tested | Client run, `statuesAndStakesKeepTheirFigures` | Statues can show any creature |
 | Taking a building | Ported, tested | `EncounterGameTests` | Flag, defenders, thresholds in the config |
-| World generation, territories, towns | Not started | | Old settings are kept under `worldgen` |
+| Territories, buildings in new land, slopes, islands | Ported, tested | `WorldgenGameTests`, a new world with all 1,471 buildings (T-62). Not yet: no monsters, biome and blocks of the place |
+| Towns | Not started | M6a |
 
 ### Deliberate changes to gates
 

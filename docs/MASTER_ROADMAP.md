@@ -22,7 +22,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Module | Ported | Partly | Not started | Rows |
 |---|---|---|---|---|
 | Core | 6 | 4 | 2 | 12 |
-| Structures | 12 | 1 | 1 | 14 |
+| Structures | 13 | 1 | 1 | 15 |
 | NPCs | 15 | 0 | 3 | 18 |
 | Tweaked's own changes | 11 | 1 | 3 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
