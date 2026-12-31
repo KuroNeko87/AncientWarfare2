@@ -134,6 +134,9 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Operators in creative mode can change what people of factions carry: sneak and click with an empty hand.
 - Names and health over heads depend on what the server knows about teams and factions, so allies of FTB Teams are not shown as enemies.
 
+**Create** ([how it works](docs/wiki/Torque.md#create))
+- New, only with Create: a shaft coupling that turns its rotation into torque. 1.12.2 had nothing of the kind.
+
 **Backpacks, mail, couriers and traders** ([couriers and mail](docs/wiki/Couriers-and-Mail.md), [traders](docs/wiki/Traders.md))
 - Routing orders know all twelve ways of 1.12.2. Things are drawn on the paper with a click, their number is changed with the mouse wheel.
 - Stops are written down with a click on the block, as with the other orders, not with extra keys.
@@ -220,7 +223,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Dialogue, bard songs, siege engines, player-owned NPCs, workers, orders, town halls, warehouses, mailboxes, torque, vehicles, world generation, territories, towns, statues, the backpack, the manual, coins as currency, FTB and RedstoneFlux links, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Dialogue, bard songs, siege engines, vehicles, world generation, territories, towns, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 

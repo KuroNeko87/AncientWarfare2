@@ -124,7 +124,7 @@ public class CourierGameTests {
 		return box;
 	}
 
-	/** Ten blocks are a hundred ticks. A name that nobody has gets nothing, a full box does not hold up others, a broken one lets the mail wait. */
+	/** Ten blocks are a hundred ticks, and so is another dimension. A name that nobody has gets nothing, a full box does not hold up others, a broken one lets the mail wait. */
 	@GameTest(template = EMPTY, timeoutTicks = 400)
 	public static void mailArrivesOnceAndInTime(GameTestHelper h) {
 		String a = "a" + UUID.randomUUID().toString().substring(0, 8);
@@ -157,6 +157,12 @@ public class CourierGameTests {
 		h.runAtTickTime(160, () -> {
 			MailboxBlockEntity next = (MailboxBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(11, 1, 4)));
 			check(count(next.arrived, Items.DIAMOND) == 40 && count(next.arrived, Items.EMERALD) == 3 && office.underWay(null, b) == 0, "the next box of that name got " + count(next.arrived, Items.DIAMOND) + " and " + count(next.arrived, Items.EMERALD));
+			office.post(null, b, new ItemStack(Items.GOLD_INGOT, 9), GlobalPos.of(net.minecraft.world.level.Level.NETHER, next.getBlockPos()));
+		});
+		h.runAtTickTime(240, () -> check(office.underWay(null, b) == 1, "mail from the Nether is faster than a hundred ticks"));
+		h.runAtTickTime(290, () -> {
+			MailboxBlockEntity next = (MailboxBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(11, 1, 4)));
+			check(count(next.arrived, Items.GOLD_INGOT) == 9 && office.underWay(null, b) == 0, "nothing came from the Nether");
 			next.call("");
 			check(!office.names(null).contains(b), "a name nobody has is still there");
 			from.call("");

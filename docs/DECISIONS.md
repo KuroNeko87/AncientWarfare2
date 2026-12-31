@@ -85,6 +85,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 130 | A trader stands still while somebody trades with him, and goes on with his goods if there is no place to eat | In 1.12.2 he walked away from customers, and stood still for ever without an upkeep point | - | Port, decision 92 |
 | 131 | Goods and payment of a trader are exchanged in one step on a copy of the backpack, and it is the very items that change hands | 1.12.2 gave out copies of what was painted on the order; a worn sword became a new one | - | Port, decision 92 |
 | 132 | New orders in the hand of a trader close the window of his customer | The number of an offer would mean another one | - | Port |
+| 133 | With Create: one block that turns its rotation into torque, 256 stress for 1 torque a tick. Only this way round, and it stores nothing | Create has no Forge Energy of its own, so its machines and ours had nothing to do with each other. At this rate the small water wheels of both mods are worth the same. The way back could turn our wind and water into Create's stress at a rate its authors did not weigh | Both ways; leaving it to add-ons | Port, W-043 |
+| 134 | The coupling exists only while Create is there. Its class files are compiled against Create's code (MIT); nothing of Create, neither code nor pictures, is in our jar | Create is optional | A block that does nothing without it | Port |
+| 135 | Windows get from the server what decides how many places they have | A client that has not heard of the block or the thing yet was thrown off the server | - | Port |
 
 ## Missing content
 

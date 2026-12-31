@@ -1,5 +1,21 @@
 package net.shadowmage.ancientwarfare.testmod;
 
+import net.shadowmage.ancientwarfare.npc.item.Wanted;
+import net.shadowmage.ancientwarfare.npc.item.Route;
+import net.shadowmage.ancientwarfare.core.item.BackpackItem;
+import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.api.TorqueTile;
+import net.shadowmage.ancientwarfare.automation.mail.PostOffice;
+import net.shadowmage.ancientwarfare.automation.mail.MailboxBlockEntity;
+import net.shadowmage.ancientwarfare.automation.mail.Mailboxes;
+import net.shadowmage.ancientwarfare.automation.warehouse.StorageBlockEntity;
+import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
+import net.shadowmage.ancientwarfare.automation.torque.FlywheelBlockEntity;
+import net.shadowmage.ancientwarfare.automation.torque.TorqueTier;
+import net.shadowmage.ancientwarfare.automation.torque.Machines;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.Direction;
 import net.shadowmage.ancientwarfare.automation.mine.QuarryBlockEntity;
 import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
 import net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation;
@@ -25,7 +41,7 @@ import java.util.UUID;
 /**
  * -Dawtest.only=restart, twice on the same world. The first time it leaves four people behind: one in the world, one in a contract, one waiting for a priest,
  * and the priest, with a baton that knows them. The second time it looks for them. A quarry far away keeps its chunk loaded
- * and digs on after the restart, though nobody is there. Each run ends with the line that the other tests end with.
+ * and digs on after the restart, though nobody is there. Beside them are a full storage block, mail that is still under way, a flywheel, and a courier with goods. Each run ends with the line that the other tests end with.
  */
 final class RestartRun {
 	private static final BlockPos PLACE = new BlockPos(3208, -60, 3208);
@@ -52,6 +68,14 @@ final class RestartRun {
 		npc.addExperience(500);
 		npc.setNoAi(true);
 		return npc;
+	}
+
+	private static MailboxBlockEntity mailbox(int x) {
+		BlockPos pos = PLACE.offset(x, 0, -6);
+		if (!(level.getBlockEntity(pos) instanceof MailboxBlockEntity)) {
+			level.setBlockAndUpdate(pos, Mailboxes.MAILBOX.get().defaultBlockState());
+		}
+		return (MailboxBlockEntity) level.getBlockEntity(pos);
 	}
 
 	static void tick() {
@@ -93,9 +117,38 @@ final class RestartRun {
 			quarry.begin(OWNER, net.minecraft.core.Direction.SOUTH);
 			quarry.improve(SiteUpgrade.QUARRY_CHUNK_LOADER);
 		}
+		if (wait == 40) {
+			level.setBlockAndUpdate(PLACE.offset(-4, 0, -4), Machines.FLYWHEELS.get(TorqueTier.HEAVY).get().defaultBlockState());
+			level.setBlockAndUpdate(PLACE.offset(-4, 1, -4), Machines.CONTROLLERS.get(TorqueTier.HEAVY).get().defaultBlockState());
+		}
+		if (wait > 60 && wait < 110 && level.getBlockEntity(PLACE.offset(-4, 1, -4)) instanceof TorqueTile controller) {
+			for (Direction d : Direction.values()) {
+				controller.addTorque(d, 50.0D);
+			}
+		}
+		if (wait == 110) {
+			mailbox(0).call("restart from");
+			MailboxBlockEntity to = mailbox(4);
+			to.call("restart to");
+			mailbox(0).sendTo("restart to");
+			mailbox(0).outgoing.setStackInSlot(0, new ItemStack(Items.EMERALD, 33));
+			level.setBlockAndUpdate(PLACE.offset(-6, 0, 0), Storages.LARGE.get().defaultBlockState());
+			((StorageBlockEntity) level.getBlockEntity(PLACE.offset(-6, 0, 0))).insert(new ItemStack(Items.WHEAT), 1700, false);
+			HiredNpc courier = hire(HiredKind.COURIER, -3, "courier");
+			ItemStack pack = new ItemStack(AWCoreRegistries.BACKPACKS.get(3).get());
+			BackpackItem.handler(pack).insertItem(35, new ItemStack(Items.BREAD, 20), false);
+			courier.setItemSlot(EquipmentSlot.MAINHAND, pack);
+			ItemStack order = new ItemStack(AncientWarfareNpc.ROUTING_ORDER.get());
+			order.set(NpcComponents.ROUTE, new Route(level.dimension().location(), List.of(new Route.Point(PLACE, Direction.UP, Route.Way.TAKE_MINIMUM, true, false, List.of(new Wanted(new ItemStack(Items.STONE), 3000, null))))));
+			courier.setPaper(HiredNpc.ORDERS, order);
+		}
 		if (wait < 120) {
 			return false;
 		}
+		PostOffice office = PostOffice.of(level.getServer());
+		check(office.underWay(null, "restart to") == 1, "mail under way: " + office.underWay(null, "restart to"));
+		double stored = ((FlywheelBlockEntity) level.getBlockEntity(PLACE.offset(-4, 0, -4))).energy();
+		check(stored > 1000.0D, "the flywheel has " + stored);
 		QuarryBlockEntity quarry = (QuarryBlockEntity) level.getBlockEntity(QUARRY);
 		check(quarry.keptChunks().size() == 1, "the quarry keeps " + quarry.keptChunks());
 		quarry.addEnergyFromWorker(3.0D); // it stops before it can use this
@@ -123,7 +176,7 @@ final class RestartRun {
 		level.setBlockAndUpdate(new BlockPos(8, -50, 8), Blocks.CHEST.defaultBlockState());
 		((ChestBlockEntity) level.getBlockEntity(new BlockPos(8, -50, 8))).setItem(0, copy);
 		java.nio.file.Files.write(file, List.of(stays.person().toString(), stays.getUUID().toString(), packed.person().toString(), packed.getUUID().toString(), fallen.person().toString(), fallen.getUUID().toString(), priest.person().toString(),
-				String.valueOf(stays.levels().level())));
+				String.valueOf(stays.levels().level()), String.valueOf(stored)));
 		level.setChunkForced(200, 200, false);
 		System.out.println("AWRESTART prepared");
 		return true;
@@ -151,6 +204,15 @@ final class RestartRun {
 		QuarryBlockEntity quarry = (QuarryBlockEntity) level.getBlockEntity(QUARRY);
 		int dug = java.util.stream.IntStream.range(0, quarry.main.getSlots()).map(i -> quarry.main.getStackInSlot(i).getCount()).sum();
 		check(dug == 3 && quarry.energy() == 0.0D, "the quarry dug " + dug + " blocks after the restart, energy " + quarry.energy());
+		check(((StorageBlockEntity) level.getBlockEntity(PLACE.offset(-6, 0, 0))).count(new ItemStack(Items.WHEAT)) == 1700, "the storage block lost something");
+		MailboxBlockEntity to = (MailboxBlockEntity) level.getBlockEntity(PLACE.offset(4, 0, -6));
+		check(to.arrived.getStackInSlot(0).is(Items.EMERALD) && to.arrived.getStackInSlot(0).getCount() == 33 && PostOffice.of(server).underWay(null, "restart to") == 0, "the mail did not arrive: " + to.arrived.getStackInSlot(0));
+		double was = Double.parseDouble(notes.get(8));
+		double now = ((FlywheelBlockEntity) level.getBlockEntity(PLACE.offset(-4, 0, -4))).energy();
+		check(now > was * 0.95D && now <= was + 400.0D, "the flywheel had " + was + " and has " + now);
+		HiredNpc courier = level.getEntitiesOfClass(HiredNpc.class, new net.minecraft.world.phys.AABB(PLACE).inflate(12.0D), n -> n.kind() == HiredKind.COURIER).get(0);
+		Route route = Route.read(courier.paper(HiredNpc.ORDERS));
+		check(BackpackItem.handler(courier.getMainHandItem()).getStackInSlot(35).getCount() == 20 && route.points().size() == 1 && route.points().get(0).things().get(0).amount() == 3000 && route.points().get(0).way() == Route.Way.TAKE_MINIMUM, "the courier lost his goods or his order");
 		int skill = Integer.parseInt(notes.get(7));
 		HiredNpc same = People.find(server, stays);
 		check(same != null && same.getUUID().toString().equals(notes.get(1)) && same.levels().level() == skill, "the one who stayed is another");

@@ -109,6 +109,12 @@ public class OtherModsGameTests {
 		return foot;
 	}
 
+	/** Also if the test has failed, or all after it would pay three times as much. */
+	@net.minecraft.gametest.framework.AfterBatch(batch = "othermods_trees")
+	public static void ordinaryCosts(net.minecraft.server.level.ServerLevel level) {
+		Settings.set(AWAutomationConfig.ENERGY_MULTIPLIER, 1.0D);
+	}
+
 	/** Decisions 95 and 96: by the amount of wood, in parts, and what is paid is saved. Then new seeds at a distance. */
 	@GameTest(template = EMPTY, batch = "othermods_trees", timeoutTicks = 900)
 	public static void dynamicTreesFallWhenPaid(GameTestHelper h) {
@@ -117,6 +123,9 @@ public class OtherModsGameTests {
 		}
 		TreeFarmBlockEntity farm = site(h, AncientWarfareAutomation.TREE_FARM.get(), Blocks.GRASS_BLOCK);
 		BlockPos foot = oak(h, new BlockPos(3, 1, 5), 300);
+		for (int i = 0; i < 20 && tree(h, foot).logs() < 2.5D; i++) { // how it grows is chance
+			grow(h, foot, 50);
+		}
 		Settings.set(AWAutomationConfig.ENERGY_MULTIPLIER, 3.0D);
 		double logs = tree(h, foot).logs();
 		double cost = Math.max(1.0D, logs) * 25.0D * 3.0D;

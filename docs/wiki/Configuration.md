@@ -188,6 +188,8 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | **`[mail]`** | | How long mail is under way, in ticks. |
 | `mail.travel_time_per_block` | `10` | For each block between the two mailboxes. Range: 0 ~ 72000. |
 | `mail.travel_time_per_dimension` | `100` | From one dimension to another, however far. Range: 0 ~ 1728000. |
+| **`[create]`** | | Only with the mod Create. |
+| `create.stress_per_torque` | `256.0` | Stress units for one unit of torque a tick, from Create to machines of this mod. 256: a small water wheel of Create is worth one of ours. Range: 1.0 ~ 1000000.0. |
 
 ## Work sites (client)
 

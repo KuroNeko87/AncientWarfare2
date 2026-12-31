@@ -397,6 +397,14 @@ final class MachineSmoke {
 				Shop shop = Shop.read(order);
 				check(shop.deals().size() == 3 && shop.stops().get(0).ticks() == 3600 && shop.mark() == Shop.Mark.BRING, "the trade order says " + shop);
 				ServerLevel level = p.serverLevel();
+				if (AncientWarfareAutomation.CREATE) {
+					java.util.function.Function<String, Block> of = id -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(id));
+					level.setBlockAndUpdate(at(6, 2, 0), facing(of.apply("create:creative_motor"), Direction.WEST));
+					level.setBlockAndUpdate(at(5, 2, 0), of.apply("create:shaft").defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+					level.setBlockAndUpdate(at(4, 2, 0), facing(of.apply("ancientwarfareautomation:create_coupling"), Direction.WEST));
+					level.setBlockAndUpdate(at(3, 2, 0), facing(Machines.SHAFTS.get(TorqueTier.MEDIUM).get(), Direction.WEST));
+					level.setBlockAndUpdate(at(2, 2, 0), facing(Machines.CONTROLLERS.get(TorqueTier.MEDIUM).get(), Direction.WEST));
+				}
 				Owner stranger = new Owner(java.util.UUID.randomUUID(), "Somebody");
 				for (HiredKind kind : new HiredKind[] {HiredKind.TRADER, HiredKind.COURIER}) {
 					HiredNpc npc = NpcContractItem.hire(level, NpcContractItem.of(kind), at(kind == HiredKind.TRADER ? 3 : 5, 0, 0), kind == HiredKind.TRADER ? stranger : Owner.of(p));

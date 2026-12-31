@@ -5,12 +5,12 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | | |
 |---|---|
 | Last verified | **M3b**, alpha 10: work sites and the people who work at them, by tests on Linux and Windows. [Review](docs/audits/M3b_AUDIT.md) |
-| Active | **M4**: store, craft and drive machines. [Plan](docs/plans/M4.md). Torque, warehouses, mail, couriers and traders are built (M4-1 to M4-3), Create is next |
+| Active | **M4**: store, craft and drive machines. [Plan](docs/plans/M4.md). Built and tested on Linux, alpha 11: torque, warehouses, mail, couriers, traders, Create. [Review](docs/audits/M4_AUDIT.md). Not yet run on Windows |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | World generation, dialogue, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | A look at alpha 10 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M4-4: Create, and everything together with the mods of the pack |
+| Waiting for the owner | The verify script and a look in game with alpha 11; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Next step | The plan of the next milestone in [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 
 ## Commands
 

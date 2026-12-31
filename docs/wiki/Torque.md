@@ -46,6 +46,14 @@ A work site uses 50 for most things it does and stores 150, so a stirling genera
 
 10 Forge Energy are 1 torque. Cables may bring energy to the back of a shaft or to any side of a work site, and take it from the front of a shaft or generator. Machines of this mod push; nobody can pull energy out of them. Nothing is won or lost on the way. `forge_energy_per_torque` changes the rate, and 0 cuts the connection.
 
+### Create
+
+With Create there is a **shaft coupling**. A shaft of Create goes in at its back, and torque comes out at its front, into a shaft or any other machine of this mod.
+
+It uses 8 stress for each turn a minute. 256 stress are 1 torque a tick, so a small water wheel of Create is worth one of ours, and 256 turns a minute give 8. `stress_per_torque` changes the rate. What no machine takes is gone. There is no way back from torque to Create.
+
+Funnels, chutes and arms of Create reach into work sites, warehouse interfaces, mailboxes and automatic crafting tables like into any container.
+
 ## Settings
 
 Under `torque` in `ancientwarfare-automation-server.toml`, see [Configuration](Configuration.md). `torque_animations = false` in `ancientwarfare-automation-client.toml` lets machines stand still, for slow computers.

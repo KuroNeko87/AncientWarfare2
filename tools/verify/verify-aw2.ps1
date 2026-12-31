@@ -8,13 +8,15 @@
     V0-jdk     a JDK 21
     V1-build   gradlew build from a fresh clone
     V2-tests   all game tests on a development server
+    V2-create  the same with Create
     V2-combat  the same with Better Combat
     V3-server  the finished jar alone on a real NeoForge server: starts, no errors, stops
     V3-tests   the finished jar on that server with all game tests
     V3-claims  parties and claims of Open Parties and Claims, which is downloaded for it
-    V3-restart a quarry that keeps its chunk loaded, and hired people asleep, packed up and fallen, before and after the server was stopped and started again
+    V3-restart a quarry that keeps its chunk loaded, storage, a flywheel, mail under way, and hired people asleep, packed up and fallen, before and after the server was stopped and started again
     V4-client  scripted client with JEI: benches, building tools, examples, trade, settings, digging, gates, fighting
     V4-people  scripted client: hired people, their window, the baton, orders, town hall
+    V4-create  scripted client with Create: machines, warehouse, mail, backpacks, orders, a trader and his customer
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
 
   V3 needs -AcceptMinecraftEula: it writes eula=true for the test server, which accepts https://aka.ms/MinecraftEULA.
@@ -177,6 +179,7 @@ try {
 
   # ---- V2
   Add-Tests 'V2-tests' 'V2-tests.log' (Invoke-Gradle 'runGameTestServer' 'V2-tests.log' 20) 'on a development server'
+  Add-Tests 'V2-create' 'V2-create.log' (Invoke-Gradle 'runGameTestServer -PwithCreate' 'V2-create.log' 20) 'with Create'
   Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
 
   # ---- V3
@@ -252,16 +255,17 @@ try {
         $lines = Read-Log "V3-restart-$part.log"
         if (@($lines | Where-Object { $_ -match $(if ($part -eq 1) { 'AWRESTART prepared' } else { 'AWRESTART found everybody' }) }).Count) { $good = $part } else { break }
       }
-      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen are the same after a restart, and a quarry digs on' }
+      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen, storage, flywheel, courier and mail under way are the same after a restart, and a quarry digs on' }
       else { Add-Result 'V3-restart' 'FAIL' "part $($good + 1) (V3-restart-$($good + 1).log, exit code $code): $((@($lines | Where-Object { $_ -match 'restart failed!' }) -replace '^.*restart failed! ', '') -join ' | ')" }
     }
   }
 
   # ---- V4, V5
-  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
+  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V4-create', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
   else {
     Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour'
     Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall'
+    Add-Client 'V4-create' 'V4-create.log' '-PwithCreate -Psmoke=machines' 'machines, storage and traders, with Create'
     Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat'
   }
 } catch {

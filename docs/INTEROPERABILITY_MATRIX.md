@@ -16,6 +16,8 @@ What a player can do across mods, and how sure we are. **Coexistence**: both run
 | Work sites sow and fertilize what grows now | Serene Seasons 10.1.0.9 | that mod: seasons, greenhouses, what grows when | `integrations.serene_seasons` | Everything grows always | Interoperability | T-47 | A person in game |
 | Crop farms grow all its crops | Farmer's Delight 1.3.4, Farm & Charm 1.1.32 | farming files | a datapack | | Integration | T-47 | Tomatoes on ropes of Farmer's Delight |
 | The quality of a harvest stays on the way into the storage | Quality Food 2.4.7 | that mod | none | | Coexistence | T-47 | Whether a farm's harvest gets quality was not looked at |
+| Its shafts drive our machines through a coupling; its chutes reach into mailboxes and warehouses | Create 6.0.10 | that mod: speed and stress; the rate is ours | `create.stress_per_torque` | No coupling | Integration | T-53 | Playing with it; contraptions |
+| Couriers and traders carry them; couriers also those of other mods | any backpack with NeoForge's item capability | that mod | none | Our four sizes | Not tested | | Sophisticated Backpacks |
 | Loot for each player | Lootr | Lootr | `integrations.lootr`, `per_player` | Shared loot | Not tested on 1.21.1 | | W-110 |
 | Horses that are replaced | mods with own horses | that mod | none | Vanilla horses | Not tested on 1.21.1 | | W-110 |
 

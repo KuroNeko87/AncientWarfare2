@@ -1,6 +1,5 @@
 package net.shadowmage.ancientwarfare.testmod;
 
-import net.shadowmage.ancientwarfare.gametest.PersonGameTests;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -42,23 +41,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLLoader;
 
-import net.shadowmage.ancientwarfare.gametest.AccessGameTests;
-import net.shadowmage.ancientwarfare.gametest.BuildingGameTests;
-import net.shadowmage.ancientwarfare.gametest.CombatGameTests;
-import net.shadowmage.ancientwarfare.gametest.ConstructionGameTests;
-import net.shadowmage.ancientwarfare.gametest.EncounterGameTests;
-import net.shadowmage.ancientwarfare.gametest.GateGameTests;
-import net.shadowmage.ancientwarfare.gametest.HiredGameTests;
-import net.shadowmage.ancientwarfare.gametest.PropertyGameTests;
-import net.shadowmage.ancientwarfare.gametest.QuarryGameTests;
-import net.shadowmage.ancientwarfare.gametest.ResearchGameTests;
-import net.shadowmage.ancientwarfare.gametest.SettingsGameTests;
-import net.shadowmage.ancientwarfare.gametest.TradeGameTests;
-import net.shadowmage.ancientwarfare.gametest.WorkGameTests;
-import net.shadowmage.ancientwarfare.gametest.WorkEnergyGameTests;
-import net.shadowmage.ancientwarfare.gametest.LivestockGameTests;
-import net.shadowmage.ancientwarfare.gametest.OrchardGameTests;
-import net.shadowmage.ancientwarfare.gametest.OtherModsGameTests;
 
 import java.util.ArrayList;
 
@@ -67,13 +49,24 @@ import java.util.ArrayList;
 public class TestServerMod {
 	private MultipleTestTracker tracker;
 
-	public TestServerMod() {
+	public TestServerMod(net.neoforged.bus.api.IEventBus bus) {
 		if (!FMLLoader.isProduction()) {
 			return;
 		}
-		for (Class<?> tests : new Class<?>[] {AccessGameTests.class, BuildingGameTests.class, CombatGameTests.class, ConstructionGameTests.class, EncounterGameTests.class, GateGameTests.class, HiredGameTests.class, PersonGameTests.class, WorkGameTests.class, WorkEnergyGameTests.class, OrchardGameTests.class, OtherModsGameTests.class, LivestockGameTests.class, QuarryGameTests.class, PropertyGameTests.class, ResearchGameTests.class, SettingsGameTests.class, TradeGameTests.class}) {
-			GameTestRegistry.register(tests);
-		}
+		// These listen in the name of the mod they belong to in development, which is not this one.
+		bus.addListener(net.shadowmage.ancientwarfare.gametest.TorqueGameTests.Foreign::energy);
+		NeoForge.EVENT_BUS.addListener(net.shadowmage.ancientwarfare.gametest.TestConfigs::started);
+		// All classes that say so themselves. A list here was forgotten three times in a row.
+		var holder = org.objectweb.asm.Type.getType(net.neoforged.neoforge.gametest.GameTestHolder.class);
+		net.neoforged.fml.ModList.get().getAllScanData().stream().flatMap(d -> d.getAnnotations().stream()).filter(a -> a.annotationType().equals(holder)).map(a -> a.clazz().getClassName())
+				.filter(name -> name.startsWith("net.shadowmage.ancientwarfare.")).sorted().forEach(name -> {
+					try {
+						GameTestRegistry.register(Class.forName(name));
+					}
+					catch (ClassNotFoundException e) {
+						throw new IllegalStateException(e);
+					}
+				});
 		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(Commands.literal("awtest").requires(s -> s.hasPermission(4)).executes(c -> run(c.getSource().getLevel(), ""))
 				.then(Commands.literal("only").then(Commands.argument("names", StringArgumentType.word()).executes(c -> run(c.getSource().getLevel(), StringArgumentType.getString(c, "names")))))
 				.then(Commands.literal("player").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> join(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos")))))

@@ -48,7 +48,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 34 done, 37 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 222.
+**Work items:** 35 done, 36 open. **Defects:** 30 fixed, 6 open. **Automated game tests:** 224.
 
 <!-- stats:end -->
 
@@ -71,7 +71,7 @@ These were built before this roadmap existed. Their records were written afterwa
 
 ## Active: M4, machines and storage
 
-**A player can** store, craft and drive machines. [Plan](plans/M4.md). M4-1, torque, M4-2, warehouses, and M4-3, mail, couriers and traders, are built.
+**A player can** store, craft and drive machines. [Plan](plans/M4.md). All four steps are built and tested on Linux, alpha 11. [Review](audits/M4_AUDIT.md). It is complete when it has run on Windows.
 
 ## Upcoming
 

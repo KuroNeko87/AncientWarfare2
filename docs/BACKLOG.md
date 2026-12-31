@@ -43,7 +43,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-040 | M4 | done | Torque network, generators, conduits, storage |
 | W-041 | M4 | done | Warehouse with its blocks, mailboxes, couriers |
 | W-042 | M4 | done | Automatic crafting |
-| W-043 | M4 | open | Forge Energy (done) and Create |
+| W-043 | M4 | done | Forge Energy and Create |
 | W-044 | M3b | done | Chunk loaders |
 | W-045 | M4 | done | Torque input of the research bench; gears, bearings and shafts, without which *Machinery* and *Mass Production* cannot be researched |
 | W-050 | M5 | open | Dialogue (Tweaked) |

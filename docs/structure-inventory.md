@@ -27,12 +27,12 @@ It is not a play test: a script has placed every building and taken it back (tem
 |---|---|---|---|---|---|---|---|
 | `vehicle` | missing | 438 | 88 | 81 | 3 | Catapults, ballistae, rams and boats standing in castles and harbours | Vehicles module: models, ammunition, crews, claims |
 | `faction npcs` | partial | 51 | 18 | 12 | 5 | Recorded people outside spawners | Bard songs and siege engines |
-| `auto_crafting` | missing | 10 | 7 | 6 | 2 | Workshops | Automation and research |
-| `hand_cranked_generator` | missing | 6 | 2 | 1 | 1 | Workshops | Torque network |
-| `windmill_blade` | missing | 225 | 1 | 1 | 1 | One windmill | Torque network |
+| `auto_crafting` | ported | 10 | 7 | 6 | 2 | Workshops |  |
+| `hand_cranked_generator` | ported | 6 | 2 | 1 | 1 | Workshops |  |
+| `windmill_blade` | ported | 225 | 1 | 1 | 1 | One windmill |  |
 | `missile` | missing | 3 | 1 | 1 | 1 | Shots frozen in flight | Vehicles module |
-| `windmill_generator` | missing | 2 | 1 | 0 | 2 | One windmill | Torque network |
-| `stirling_generator` | missing | 1 | 1 | 0 | 1 | Workshops | Torque network |
+| `windmill_generator` | ported | 2 | 1 | 0 | 2 | One windmill |  |
+| `stirling_generator` | ported | 1 | 1 | 0 | 1 | Workshops |  |
 | `advanced_spawner` | ported | 35,354 | 1,171 |  | 5 | Garrisons, monsters, bosses |  |
 | `advanced_loot_chest` | ported | 3,457 | 507 |  | 5 | Treasure |  |
 | `fire_pit` | ported | 3,966 | 593 |  | 2 | Furniture and decoration |  |
