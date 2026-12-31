@@ -1,5 +1,10 @@
 package net.shadowmage.ancientwarfare.npc.person;
 
+import java.util.Locale;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.IntArrayTag;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +32,10 @@ public final class People extends SavedData {
 	private static final Map<UUID, List<HiredNpc>> LOADED = new HashMap<>();
 
 	private final Map<UUID, UUID> bodies = new HashMap<>();
+	/** Why somebody has no body, as far as that is known. */
+	private final Map<UUID, Gone> gone = new HashMap<>();
+
+	public enum Gone { PACKED, FALLEN, DEAD }
 
 	public static People of(MinecraftServer server) {
 		return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(People::new, People::read), "ancientwarfare_people");
@@ -45,6 +54,13 @@ public final class People extends SavedData {
 				LOGGER.warn("Not a person: {}", key);
 			}
 		}
+		for (Gone why : Gone.values()) {
+			for (Tag person : tag.getCompound("gone").getList(why.name().toLowerCase(Locale.ROOT), Tag.TAG_INT_ARRAY)) {
+				if (person instanceof IntArrayTag t && t.size() == 4) {
+					out.gone.put(NbtUtils.loadUUID(person), why);
+				}
+			}
+		}
 		return out;
 	}
 
@@ -53,6 +69,17 @@ public final class People extends SavedData {
 		CompoundTag list = new CompoundTag();
 		bodies.forEach((person, body) -> list.putUUID(person.toString(), body));
 		tag.put("bodies", list);
+		CompoundTag reasons = new CompoundTag();
+		for (Gone why : Gone.values()) {
+			ListTag people = new ListTag();
+			gone.forEach((person, g) -> {
+				if (g == why) {
+					people.add(NbtUtils.createUUID(person));
+				}
+			});
+			reasons.put(why.name().toLowerCase(Locale.ROOT), people);
+		}
+		tag.put("gone", reasons);
 		return tag;
 	}
 
@@ -79,7 +106,7 @@ public final class People extends SavedData {
 			LOGGER.warn("Two bodies for the hired person {}: {} and {}. Both stay. Pack one up and open the contract to make it somebody of its own", person, here.get(0), npc);
 		}
 		People people = of(level.getServer());
-		if (people.bodies.putIfAbsent(person, npc.getUUID()) == null) {
+		if (people.bodies.putIfAbsent(person, npc.getUUID()) == null | people.gone.remove(person) != null) {
 			people.setDirty();
 		}
 	}
@@ -103,6 +130,16 @@ public final class People extends SavedData {
 		}
 	}
 
+	/** What became of somebody who has no body any more. */
+	public static void note(ServerLevel level, @Nullable UUID person, Gone why) {
+		if (person != null) {
+			People people = of(level.getServer());
+			if (people.gone.put(person, why) != why) {
+				people.setDirty();
+			}
+		}
+	}
+
 	public static void clear() {
 		LOADED.clear();
 	}
@@ -120,6 +157,12 @@ public final class People extends SavedData {
 			}
 		}
 		return found;
+	}
+
+	/** Null if nobody has written it down: a world from before, or somebody who was taken away by a command. */
+	@Nullable
+	public Gone gone(UUID person) {
+		return gone.get(person);
 	}
 
 	/** Whether somebody with this identity walks the world already, also in a place that is not loaded. */

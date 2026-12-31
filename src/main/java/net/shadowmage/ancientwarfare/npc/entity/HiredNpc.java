@@ -101,7 +101,10 @@ public class HiredNpc extends Npc {
 	private NpcCommand command;
 	@Nullable
 	private UUID following;
+	private final OutsideOrders outside = new OutsideOrders(this);
 	int patrolIndex;
+	/** Fallen, and a town hall knows. */
+	private boolean mourned;
 	/** Also the stop of a courier or trader. */
 	int workIndex;
 	/** For how long it has been at the present place of its work order; for a courier how long he still has to do there. */
@@ -147,10 +150,13 @@ public class HiredNpc extends Npc {
 		goalSelector.addGoal(5, new HiredGoals.FetchFood(this));
 		goalSelector.addGoal(6, new HiredGoals.Hungry(this));
 		if (fights) {
+			goalSelector.addGoal(6, new HiredGoals.Errand(this, true));
 			goalSelector.addGoal(7, new ShieldGoal(this));
 			goalSelector.addGoal(8, new HiredGoals.Fight(this));
 			goalSelector.addGoal(8, new HiredGoals.Shoot(this));
+			goalSelector.addGoal(8, new HealGoal(this, () -> is("medic") && outside.busy(), this::isFriend, () -> 0.5F)); // before the ranks, after a hurried way
 			goalSelector.addGoal(9, new HiredGoals.Follow(this));
+			goalSelector.addGoal(9, new HiredGoals.Errand(this, false));
 			goalSelector.addGoal(10, new HiredGoals.Shelter(this));
 			goalSelector.addGoal(11, new HealGoal(this, () -> is("medic"), this::isFriend, () -> 0.5F));
 			goalSelector.addGoal(12, new HiredGoals.Patrol(this));
@@ -256,8 +262,8 @@ public class HiredNpc extends Npc {
 	/** Another owner starts afresh: nothing the last one said or showed goes on. */
 	public void setOwner(@Nullable Owner owner) {
 		if (this.owner != null && (owner == null || !owner.id().equals(this.owner.id()))) {
-			command = null;
-			following = null;
+			forgetOrders();
+			outside.drop();
 			larder = null;
 			townHall = null;
 			alarmed = false;
@@ -385,20 +391,23 @@ public class HiredNpc extends Npc {
 	public void obey(CommandBatonItem.Mode mode, @Nullable BlockPos pos, @Nullable LivingEntity target) {
 		switch (mode) {
 			case CLEAR -> {
-				command = null;
-				following = null;
+				forgetOrders();
+				outside.drop();
 				setTarget(null);
 			}
 			case ATTACK -> {
 				if (target == null) {
+					outside.drop();
 					command = pos == null ? null : new NpcCommand(NpcCommand.Type.ATTACK_AREA, pos, null);
 				} else if (kind == HiredKind.COMBAT && canAttack(target)) {
+					outside.drop();
 					command = null;
 					setTarget(target);
 				}
 			}
 			case MOVE -> {
 				if (target != this) {
+					outside.drop();
 					command = target != null ? new NpcCommand(NpcCommand.Type.GUARD, null, target.getUUID()) : pos == null ? null : new NpcCommand(NpcCommand.Type.MOVE, pos, null);
 				}
 			}
@@ -414,6 +423,17 @@ public class HiredNpc extends Npc {
 		command = null;
 	}
 
+	/** What the baton said, and whom to follow. */
+	void forgetOrders() {
+		command = null;
+		following = null;
+	}
+
+	/** The task from another mod. Those use {@link net.shadowmage.ancientwarfare.npc.api.HiredOrders}. */
+	public OutsideOrders outside() {
+		return outside;
+	}
+
 	@Nullable
 	public UUID following() {
 		return following;
@@ -421,10 +441,18 @@ public class HiredNpc extends Npc {
 
 	public void follow(@Nullable Player player) {
 		following = player == null ? null : player.getUUID();
+		if (player != null) {
+			outside.drop();
+		}
 	}
 
 	public boolean standsGround() {
 		return standGround;
+	}
+
+	/** Does not run after enemies, by the button in his window or by a task. */
+	boolean holds() {
+		return standGround || outside.stays();
 	}
 
 	public void setStandGround(boolean stand) {
@@ -700,7 +728,9 @@ public class HiredNpc extends Npc {
 		stopRiding();
 		ItemStack contract = NpcContractItem.of(kind);
 		NpcContractItem.setPortrait(contract, portrait());
+		UUID who = person();
 		discard();
+		People.note((ServerLevel) level(), who, People.Gone.PACKED);
 		return contract;
 	}
 
@@ -740,6 +770,8 @@ public class HiredNpc extends Npc {
 		}
 		if (hall != null) {
 			hall.mourn(this, subtype, name, cause);
+			People.note(level, person(), People.Gone.FALLEN);
+			mourned = true;
 			for (EquipmentSlot slot : EquipmentSlot.values()) {
 				setItemSlot(slot, ItemStack.EMPTY);
 			}
@@ -816,6 +848,9 @@ public class HiredNpc extends Npc {
 		super.die(source);
 		if (dead && level() instanceof ServerLevel server) {
 			People.gaveUp(this, server);
+			if (!mourned) {
+				People.note(server, person(), People.Gone.DEAD);
+			}
 		}
 	}
 
@@ -835,6 +870,7 @@ public class HiredNpc extends Npc {
 			if (tickCount % 20 == 0 && getTarget() != null && !canAttack(getTarget())) {
 				setTarget(null); // peace was made, or the enemy stepped onto protected land
 			}
+			outside.tick();
 		}
 		super.aiStep();
 	}

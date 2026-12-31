@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.town;
 
+import net.shadowmage.ancientwarfare.npc.person.People;
 import net.shadowmage.ancientwarfare.core.api.Owned;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.HolderLookup;
@@ -174,7 +175,7 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Ow
 	/** Called when what is not kept has been taken from the dead. */
 	public void mourn(HiredNpc npc, String subtype, Component name, Component cause) {
 		while (fallen.size() >= MOST_DEAD) {
-			fallen.remove(0).belongings(level.registryAccess()).forEach(this::spill);
+			giveUp(fallen.remove(0));
 		}
 		CompoundTag portrait = npc.portrait();
 		portrait.remove("Health");
@@ -205,9 +206,16 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Ow
 		changed();
 	}
 
+	private void giveUp(Fallen f) {
+		f.belongings(level.registryAccess()).forEach(this::spill);
+		if (level instanceof ServerLevel server && f.portrait.hasUUID("person")) {
+			People.note(server, f.portrait.getUUID("person"), People.Gone.DEAD);
+		}
+	}
+
 	/** Gives up on everybody in the list. What was kept for them comes out. */
 	public void forget() {
-		fallen.forEach(f -> f.belongings(level.registryAccess()).forEach(this::spill));
+		fallen.forEach(this::giveUp);
 		fallen.clear();
 		changed();
 	}

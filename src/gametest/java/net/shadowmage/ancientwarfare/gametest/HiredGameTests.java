@@ -143,7 +143,7 @@ public class HiredGameTests {
 	}
 
 	/** Not invulnerable, or nobody would count it as an enemy. */
-	private static void tough(LivingEntity e) {
+	static void tough(LivingEntity e) {
 		e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0D);
 		e.setHealth(1000.0F);
 	}
@@ -153,7 +153,7 @@ public class HiredGameTests {
 		return new BlockHitResult(p.getCenter(), Direction.UP, p, false);
 	}
 
-	private static void larder(GameTestHelper h, BlockPos at, int bread) {
+	static void larder(GameTestHelper h, BlockPos at, int bread) {
 		h.setBlock(at, Blocks.CHEST);
 		((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(at))).setItem(3, new ItemStack(Items.BREAD, bread));
 	}
@@ -162,9 +162,17 @@ public class HiredGameTests {
 		return ((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(at))).countItem(Items.BREAD);
 	}
 
-	private static ItemStack upkeep(GameTestHelper h, BlockPos at) {
+	static ItemStack upkeep(GameTestHelper h, BlockPos at) {
 		ItemStack order = new ItemStack(AncientWarfareNpc.UPKEEP_ORDER.get());
 		new Orders.Upkeep(h.absolutePos(at), h.getLevel().dimension().location(), null, Orders.DEFAULT_UPKEEP).write(order);
+		return order;
+	}
+
+	static ItemStack patrol(GameTestHelper h, BlockPos... points) {
+		ItemStack order = new ItemStack(AncientWarfareNpc.COMBAT_ORDER.get());
+		for (BlockPos p : points) {
+			Orders.addPoint(order, h.getLevel(), h.absolutePos(p));
+		}
 		return order;
 	}
 

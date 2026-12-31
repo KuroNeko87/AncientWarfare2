@@ -166,6 +166,41 @@ final class HiredGoals {
 		}
 	}
 
+	/** Walks where another mod has sent him, and stays there. In a hurry before fighting, otherwise after it. */
+	static final class Errand extends Walk {
+		private final boolean hurried;
+
+		Errand(HiredNpc npc, boolean hurried) {
+			super(npc);
+			this.hurried = hurried;
+			setFlags(EnumSet.of(Flag.MOVE)); // may look around
+		}
+
+		@Override
+		public boolean canUse() {
+			return npc.outside().walks(hurried);
+		}
+
+		@Override
+		public void tick() {
+			npc.task(npc.outside().follows() ? NpcTask.FOLLOW : NpcTask.GUARD, true);
+			Vec3 to = npc.outside().destination();
+			if (to == null) {
+				npc.getNavigation().stop();
+				npc.task(NpcTask.MOVE, false);
+			} else if (walk(to, npc.outside().near())) {
+				npc.outside().arrived();
+			}
+		}
+
+		@Override
+		public void stop() {
+			super.stop();
+			npc.task(NpcTask.FOLLOW, false);
+			npc.task(NpcTask.GUARD, false);
+		}
+	}
+
 	/** Whoever cannot fight runs home, or simply away, and calls soldiers of the same side. */
 	static final class Flee extends Walk {
 		private static final double SEES = 16.0D;
@@ -342,7 +377,7 @@ final class HiredGoals {
 
 		/** Standing ground, it only takes on who comes within reach. */
 		private boolean allowed() {
-			return !npc.is("archer") && (!npc.standsGround() || npc.getTarget() != null && npc.melee().inReach(npc.getTarget()));
+			return !npc.is("archer") && (!npc.holds() || npc.getTarget() != null && npc.melee().inReach(npc.getTarget()));
 		}
 
 		@Override
@@ -366,7 +401,7 @@ final class HiredGoals {
 
 		@Override
 		protected boolean pursues() {
-			return !npc.standsGround();
+			return !npc.holds();
 		}
 
 		@Override

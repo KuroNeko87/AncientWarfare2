@@ -26,7 +26,7 @@ Level, equipment, food and everything else stay with the person: in the entity, 
 
 ## Copies
 
-The world remembers for each person which body they live in, also while that place is asleep (`data/ancientwarfare_people.dat`, two UUIDs for each living person, written with the world). If a contract is opened and its person has a body, a new person comes out, with the same skills, and the player is told.
+The world remembers for each person which body they live in, also while that place is asleep (`data/ancientwarfare_people.dat`, two UUIDs for each living person, written with the world, and for those without a body why, as far as known). If a contract is opened and its person has a body, a new person comes out, with the same skills, and the player is told.
 
 If something else copies an entity with all its data, such as a structure block, both stay. The body known to the world is the one that is found, by batons too. If it is asleep, the other one is found until it wakes. The log names both. Pack the wrong one up and open the contract: then it is somebody of their own.
 
@@ -44,7 +44,7 @@ Whoever is loaded from a world without persons takes the UUID of the present bod
 
 ## For other mods
 
-`net.shadowmage.ancientwarfare.npc.api.HiredPeople` is the only class of this that is meant for others, and it stays as it is:
+The package `net.shadowmage.ancientwarfare.npc.api` is meant for others, and what is in it stays as it is. `HiredPeople` says who somebody is, `HiredOrders` [gives orders to soldiers](#orders-to-soldiers).
 
 | Method | Answer |
 |---|---|
@@ -53,8 +53,46 @@ Whoever is loaded from a world without persons takes the UUID of the present bod
 | `find(MinecraftServer, UUID)` | The loaded body in any dimension |
 | `ownerOf(Entity)` | The present owner |
 | `mayCommand(Entity, Player)` | Whether that player may give orders now. False if it cannot be found out |
+| `whereabouts(MinecraftServer, UUID)` | `LOADED`, `ASLEEP` (in the world, not loaded), `PACKED`, `FALLEN` (a priest can bring them back), `DEAD`, `UNKNOWN`. The last also for everybody packed up or dead before alpha 13. Nobody follows a contract: `PACKED` stays, even if it burns |
 
 Remember the person, ask for the body when needed, ask `mayCommand` each time.
+
+### Orders to soldiers
+
+`HiredOrders`, server thread only. For anything that leads troops: formations, a map, a script.
+
+```java
+UUID id = UUID.randomUUID();
+if (HiredPeople.mayCommand(soldier, player)) {
+    HiredOrders.give(soldier, new HiredOrders.Task(id, player.getUUID(), null, null, false)); // follow the player
+}
+// at least every 100 ticks:
+switch (HiredOrders.ask(soldier, id)) {
+    case ON_IT, OWN_NEEDS_FIRST -> HiredOrders.place(soldier, id, placeInTheRanks, false);
+    case OTHER_TASK, REFUSED, DONE -> forget(soldier);
+}
+```
+
+| Method | |
+|---|---|
+| `isSoldier(Entity)` | Living hired soldiers of every trade. Not workers, priests, people of factions |
+| `canAttack(Entity)` | Whether he takes attacks. Not while he holds the tools of a medic |
+| `give(Entity, Task)` | Follow a player, stay at a post, or attack one enemy |
+| `ask(Entity, UUID)` | How it stands |
+| `place(Entity, UUID, Vec3, boolean)` | Where he stands instead of beside the player or on the post. `stay`: he does not run after enemies |
+| `end(Entity, UUID)` | He is free |
+
+1. **The last word counts.** A new task, an order to go or attack with the baton, or a player he shall follow takes the place of what was before, whoever gave it. Then `ask` answers `OTHER_TASK`. Setting his home or his food is no such order, nor is one he refuses.
+2. **Old messages do nothing.** `ask`, `place` and `end` name their task. If he has another one, nothing happens.
+3. **It ends by itself** when nobody has asked for 100 ticks.
+4. **It is not saved** and belongs to the body: gone after loading, packing, death, another dimension and a new owner.
+5. **Rights are the caller's business.** `give` does not know who is behind it. Ask `mayCommand` first, every time.
+6. **Food comes first.** `OWN_NEEDS_FIRST` until he has eaten; the task stays. Soldiers do not sleep, and heal while they do other things. Medics go to the wounded before they go back to their place.
+7. `REFUSED`: no soldier, an enemy who is not there or whom he must not harm, a post in another dimension. He keeps what he had. If peace is made later, `ask` says it.
+8. **A written patrol rests** and goes on afterwards. An alarm of the town hall does not call him away.
+9. `atOnce`: he leaves the present fight and does not begin another until he has arrived. Otherwise he fights first. With an attack: this enemy now, and again if another one draws him away; otherwise after the present one.
+
+Following and staying are never `DONE`; an attack is when the enemy is dead or gone. If the player to follow is elsewhere, he waits.
 
 In saved data: `person` in the entity, in the component `ancientwarfarenpc:npc_portrait` of a contract and in `portrait` of a town hall's `deathNotices`. In `ancientwarfarenpc:baton_group` a list of `{person, name}`; a plain UUID is read as well.
 
@@ -75,4 +113,13 @@ In saved data: `person` in the entity, in the component `ancientwarfarenpc:npc_p
 | I16 | Saved, sent, edited | `savingKeepsThePerson` |
 | I17 | Entity, baton, contract and town hall of an older world | `oldWorldsGetPersons` |
 | I18 | Public class; buildings | `otherMobsHaveNoPerson` |
+| O1 | Who takes tasks; medics; a post in another dimension; a task with two aims | `onlySoldiersTakeTasks` in `OrdersGameTests` |
+| O2, O3 | Baton, player and tasks in quick alternation; refused orders; old messages | `theLastWordCounts` in `OrdersGameTests` |
+| O4 | Asked, and not asked for 100 ticks | `tasksNobodyAsksAboutEnd` in `OrdersGameTests` |
+| O5 | Post, places beside it, moving places | `placesInTheRanks` in `OrdersGameTests` |
+| O6 | Hungry with a task | `theHungryEatFirst` in `OrdersGameTests` |
+| O7 | Leaving a fight, and not | `atOnceLeavesTheFight` in `OrdersGameTests` |
+| O8 | The enemy named, drawn away, enemy gone, end | `attacksWhoItIsTold` in `OrdersGameTests` |
+| O9 | A written patrol before and after | `patrolsRest` in `OrdersGameTests` |
+| O10, O11 | Packed, sold, fallen, saved; whereabouts | `tasksBelongToTheBody` in `OrdersGameTests` |
 | | Real server stopped and started: asleep, packed up, fallen, copied contract | `V3-restart` of the verify script |
