@@ -193,7 +193,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 
 ### Different after alpha 13.2
 
-All in `<placeholder>`.
+All in `d3ffdbc93`.
 
 - Spears, lances and halberds, fire pits, totems and piles of coins can be made at a crafting table, as in 1.12.2. Before, they could only be found, bought or taken from creative mode.
 - The recipe of the second middle piece of a totem has two dyes swapped; in 1.12.2 it was the same as the first for a crafting table.
