@@ -199,7 +199,7 @@ All in `d3ffdbc93`.
 - The recipe of the second middle piece of a totem has two dyes swapped; in 1.12.2 it was the same as the first for a crafting table.
 - Research notes lie in chests and teach their goal. Who knows it already gets a quarter of its time for what he is researching. Notes in old buildings keep what they are about.
 - The manual is back, in English, German and Chinese, with its pictures. Whoever makes something of this mod for the first time gets one, as in 1.12.2; `manual.give_manual` switches that off. Resource packs can change chapters and add to them.
-- The research book opens its overview: all goals with what they give and need, all things with their recipes. Both books are `<placeholder>`.
+- The research book opens its overview: all goals with what they give and need, all things with their recipes. Both books are `58f1b59d8`.
 
 ### Different between alpha 13 and alpha 13.1
 

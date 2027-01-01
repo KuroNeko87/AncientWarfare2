@@ -73,7 +73,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-81 | A trader with the money of Numismatic Overhaul, seen by a player | Linux, client | `-Psmoke=money -PwithJars`: pays with a silver coin, change in the purse, too little is refused, is paid in coins | 3 of 3 checks, pictures looked at | `fd6616fb0`, alpha 13.2 |
 | T-82 | The finished jar on a dedicated server with 41 jars of the pack and the tests: the mods of T-80, FTB Teams and Chunks, Iron's Spells, Farmer's Delight, Naturalist, Fowl Play and others | Linux, dedicated server | `/aw compat validate`, `/awtest only claims` | 748 rules, 11 of them from the tests, no broken name; 2 of 2 | alpha 13.2 |
 | T-83 | Recipes for any crafting table, research notes | Linux, dev server | `runGameTestServer` | 286 of 286; each recipe is laid out and gives its own thing and no other | `d3ffdbc93`, after alpha 13.2 |
-| T-84 | The manual and the research book, as a player reads them | Linux, client, dev server, finished jar on a dedicated server | `-Psmoke=books`, `runGameTestServer` | 5 of 5 checks: 26 chapters, every picture, link and item there but those of W-120 and W-121; pictures looked at. 287 of 287. The finished jar starts without a client | `<placeholder>`, alpha 13.3 |
+| T-84 | The manual and the research book, as a player reads them | Linux, client, dev server, finished jar on a dedicated server | `-Psmoke=books`, `runGameTestServer` | 5 of 5 checks: 26 chapters, every picture, link and item there but those of W-120 and W-121; pictures looked at. 287 of 287. The finished jar starts without a client | `58f1b59d8`, alpha 13.3 |
 
 ## Automated, 1.20.1
 
