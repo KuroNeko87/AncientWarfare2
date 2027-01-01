@@ -71,6 +71,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-79 | His four findings | Linux, dev server and client | `runGameTestServer`, also with Better Combat; `-Psmoke=town` | 279 of 279 game tests in both; riders on a horse, a polar bear and a pig looked at; 12 people in the street of a town when a player in survival stands there | `aaf89fcd6`, alpha 13.1 |
 | T-80 | Stand-ins and money, M6b-1 | Linux, dev server | `runGameTestServer`; the same with `-PwithJars` and 17 jars: Ice and Fire CE 2.2.4, Vampirism 1.10.14, Numismatic Overhaul 2.0.1, Rustic Recrafted 1.0.4, Dungeons2 3.0.2, Dungeon Denizens 2.0.0, Grimoire of Gaia 6.0.0-alpha.9, Alex's Mobs 1.22.17, Mob Classes 1.2.2, Reliable Gliders 2.2.3 and their libraries | 284 of 284 both times | `fd6616fb0`, alpha 13.2 |
 | T-81 | A trader with the money of Numismatic Overhaul, seen by a player | Linux, client | `-Psmoke=money -PwithJars`: pays with a silver coin, change in the purse, too little is refused, is paid in coins | 3 of 3 checks, pictures looked at | `fd6616fb0`, alpha 13.2 |
+| T-82 | The finished jar on a dedicated server with 41 jars of the pack and the tests: the mods of T-80, FTB Teams and Chunks, Iron's Spells, Farmer's Delight, Naturalist, Fowl Play and others | Linux, dedicated server | `/aw compat validate`, `/awtest only claims` | 748 rules, no broken name; 2 of 2 | alpha 13.2 |
 
 ## Automated, 1.20.1
 

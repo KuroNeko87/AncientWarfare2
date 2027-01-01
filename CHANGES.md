@@ -224,7 +224,7 @@ All in `fd6616fb0`.
 - Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role of a faction. `npc_spawner` is the contract for people one hires.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
-- 737 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- 748 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.
 
 ### Converted data
