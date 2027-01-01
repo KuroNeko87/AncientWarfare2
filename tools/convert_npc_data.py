@@ -142,6 +142,12 @@ for name in [f"spawner_{k}" for k in SPAWNER] + [f"{t}_command_baton" for t in "
     result = {"item": r["result"]["item"], **({"nbt": {"npcType": name[8:]}} if name.startswith("spawner_") else {})}
     write(res / f"data/ancientwarfare/recipes/npc/{name}.json", {"type": "ancientwarfare:research_shaped", "research": f"ancientwarfare:{r['research']}", "pattern": r["pattern"], "key": {k: part(v) for k, v in r["key"].items()}, "result": result})
 
+# ---- long weapons, at any crafting table
+METAL = {"PLANKWOOD": {"tag": "minecraft:planks"}, "COBBLESTONE": {"tag": "forge:cobblestone"}, "STONE": {"tag": "forge:stone"}, "INGOTIRON": {"tag": "forge:ingots/iron"}, "INGOTGOLD": {"tag": "forge:ingots/gold"}, "GEMDIAMOND": {"tag": "forge:gems/diamond"}, "STICKWOOD": {"tag": "forge:rods/wooden"}}
+for f in sorted((src / "recipes/npc").glob("*.json")):
+    r = json.loads(f.read_text("utf-8"))
+    write(res / f"data/ancientwarfare/recipes/npc/{f.stem}.json", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": r["pattern"], "key": {k: METAL[v["item"][1:]] for k, v in r["key"].items()}, "result": {"item": r["result"]["item"]}})
+
 # ---- voices
 voices = {x["voice"] for f in (res / f"data/{NS}/aw_factions").glob("*.json") for x in [json.loads(f.read_text("utf-8"))] for x in [x.get("all", {}), *x.get("types", {}).values()] if "voice" in x}
 sounds = json.loads((old / f"{NS}/sounds.json").read_text("utf-8")); kept, files = {}, {}

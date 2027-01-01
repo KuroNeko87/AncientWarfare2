@@ -200,7 +200,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"trade\"}"
+        "ancientwarfare:research": "ancientwarfare:trade"
        }
       }
      ]

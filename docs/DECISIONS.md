@@ -144,6 +144,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 189 | A copper coin is worth 2 bronze, silver 18, gold 162. Offers that only change coins are left out with Numismatic Overhaul | Compared over 83 goods that both sell or buy: the median is 2.4. All settings | 1, which makes armor very cheap; 5, which makes buyers pay more than the villagers ask | Port |
 | 190 | Where the usual stand-in is missing, a rare strong one no longer takes its share: the haunted guard and the bone knight are out of their rules, and dragon lilies stay rare without Hexalia | Weights are shared out among those that are there, so one in ten became one in five, or all | Changing how weights work, which packs rely on | Port |
 | 191 | Different goods get different stand-ins where traders buy and sell them. `tools/trade_loops.py --check` looks for goods that can be bought for less than another trader pays because of a replacement. The 25 such goods of the original stay | All goods of Rustic had become apples, which one trader sells for 2 copper and another bought for 126 | Changing prices | Port |
+| 192 | The second middle piece of a totem has red and blue dye the other way round in its recipe | In 1.12.2 it was the mirror image of the first, which a crafting table takes for the same, so that one of the two could not be made | Leaving it | Port |
 
 ## Missing content
 

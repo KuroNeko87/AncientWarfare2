@@ -259,4 +259,16 @@ npc = out.parent / "ancientwarfarenpc"
 (npc / "textures/item").mkdir(parents=True, exist_ok=True); shutil.copyfile(src / "textures/items/npc/coin.png", npc / "textures/item/coin.png")
 p = npc / "models/item/coin.json"; p.parent.mkdir(parents=True, exist_ok=True)
 p.write_text(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "ancientwarfarenpc:item/coin"}}, indent=1) + "\n", encoding="utf-8", newline="\n")
+# ---- decoration made at any crafting table
+ORE = {"STICKWOOD": "forge:rods/wooden", "COBBLESTONE": "forge:cobblestone", "LOGWOOD": "minecraft:logs", "DYEBLACK": "forge:dyes/black", "DYEWHITE": "forge:dyes/white", "DYERED": "forge:dyes/red", "DYEBLUE": "forge:dyes/blue", "DYEYELLOW": "forge:dyes/yellow", "FEATHER": "forge:feathers"}
+TOTEMS = ("base", "mid", "mid_alt", "top")
+for f in sorted((src / "recipes/structure").glob("*.json")):
+    r = json.loads(f.read_text("utf-8")); nbt = r["result"]["nbt"]
+    if f.stem == "totem_part_mid_alt": r["pattern"][1] = "RLE"  # was the mirror image of totem_part_mid, and a table takes both for the same
+    variant = re.search(r'variant:"?(\w+)', nbt); size = re.search(r"size:(\d+)", nbt)
+    look = {"size": size[1]} if size else {"variant": TOTEMS[int(variant[1].rstrip("b"))] if "totem" in f.stem else variant[1]}
+    key = {k: {"tag": ORE[v["item"][1:]]} if v["item"].startswith("#") else {"type": "forge:partial_nbt", "item": v["item"], "nbt": {"metal": re.search(r'metal:"(\w+)', v["nbt"])[1]}} for k, v in r["key"].items()}
+    p = out.parent.parent / f"data/ancientwarfare/recipes/structure/{f.stem}.json"; p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"type": "minecraft:crafting_shaped", "category": "building", "pattern": r["pattern"], "key": key, "result": {"item": r["result"]["item"], "nbt": {"BlockStateTag": look}}}, indent=1) + "\n", encoding="utf-8", newline="\n")
+
 print(f"{len(BLOCKS)} blocks, {len(models)} models, {len(made)} recoloured, {len(used)} textures, {len(kept)} sounds")

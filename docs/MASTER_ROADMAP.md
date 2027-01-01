@@ -21,17 +21,17 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 
 | Module | Ported | Partly | Not started | Rows |
 |---|---|---|---|---|
-| Core | 6 | 4 | 2 | 12 |
+| Core | 7 | 5 | 2 | 14 |
 | Structures | 17 | 1 | 0 | 18 |
 | NPCs | 16 | 0 | 3 | 19 |
 | Tweaked's own changes | 11 | 1 | 3 | 15 |
 | Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
 
-**Settings of 1.12.2:** 108 of 163 settled (98 ported, 5 replaced by datapack features, 5 were already switched off in the old code), 55 open. Every open one has its milestone:
+**Settings of 1.12.2:** 109 of 163 settled (98 ported, 6 replaced by datapack features, 5 were already switched off in the old code), 54 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M6b | 3 |
+| M6b | 2 |
 | M7 | 52 |
 
 **Compatibility:** 677 jars in [compat-matrix.csv](compat-matrix.csv): 621 active in the reference pack, the rest disabled there or test tools. Many states have no test behind them yet beyond starting together.
@@ -46,7 +46,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Partially integrated | 4 |
 | Known conflict | 1 |
 
-**Work items:** 1 active, 48 done, 24 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 284.
+**Work items:** 2 active, 49 done, 22 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 286.
 
 <!-- stats:end -->
 

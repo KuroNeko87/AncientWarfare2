@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "G G",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "type": "neoforge:components",
+   "items": "ancientwarfarenpc:coin",
+   "components": {
+    "ancientwarfarenpc:metal": "gold"
+   },
+   "strict": false
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:coin_stack_gold",
+  "components": {
+   "minecraft:block_state": {
+    "size": "8"
+   }
+  }
+ }
+}

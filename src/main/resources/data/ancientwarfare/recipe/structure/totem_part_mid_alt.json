@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "B W",
+  "RLE"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:dyes/black"
+  },
+  "W": {
+   "tag": "c:dyes/white"
+  },
+  "R": {
+   "tag": "c:dyes/red"
+  },
+  "E": {
+   "tag": "c:dyes/blue"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:totem_part",
+  "components": {
+   "minecraft:block_state": {
+    "variant": "mid_alt"
+   }
+  }
+ }
+}

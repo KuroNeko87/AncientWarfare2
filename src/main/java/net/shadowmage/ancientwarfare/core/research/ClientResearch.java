@@ -15,7 +15,19 @@ public final class ClientResearch {
 	private static final Map<ResourceLocation, ResearchGoal> GOALS = new LinkedHashMap<>();
 	private static final Map<UUID, ResearchEntry> ENTRIES = new HashMap<>();
 
+	/** Who sits before this screen; set on the client only. */
+	private static java.util.function.Supplier<UUID> reader = () -> null;
+
 	private ClientResearch() {}
+
+	public static void reader(java.util.function.Supplier<UUID> who) {
+		reader = who;
+	}
+
+	/** Whether the player of this client has completed it. */
+	public static boolean knows(ResourceLocation goal) {
+		return entry(reader.get()).completed().contains(goal);
+	}
 
 	public static void setGoals(Collection<ResearchGoal> goals) {
 		GOALS.clear();

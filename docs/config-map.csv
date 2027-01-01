@@ -2,7 +2,7 @@ module,legacy_category,legacy_key,legacy_default,new_file,new_key,status,milesto
 core,02_server_settings,energy_per_work_unit,energyPerWorkUnit,ancientwarfare-core-server.toml,work.energy_per_work_unit,ported,M1,
 core,01_shared_settings,debug_ouput,false,,,pending,M6b,
 core,02_server_settings,fire_block_break_events,fireBlockBreakEvents,ancientwarfare-automation-server.toml,fire_block_break_events,ported,M3b,work sites; vehicles follow with M7
-core,02_server_settings,include_research_in_chests,includeResearchInChests,,,pending,M6b,
+core,02_server_settings,include_research_in_chests,includeResearchInChests,,,replaced,M6b,nothing in the old code read it; notes are in the loot tables
 core,06_research,use_research_system,useResearchSystem,ancientwarfare-core-server.toml,research.use_research_system,ported,M1,
 core,06_research,use_research_resources,enableResearchResourceUse,ancientwarfare-core-server.toml,research.use_research_resources,ported,M1,
 core,04_tweaks,npc_dialogue,true,ancientwarfare-npc-server.toml,standing.dialogue,ported,M5,

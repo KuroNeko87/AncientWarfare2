@@ -488,4 +488,72 @@ public class ResearchGameTests {
 		check(helper, BuiltInRegistries.BLOCK.getKey(bench).equals(id("research_station")), "block ID changed");
 		helper.succeed();
 	}
+
+	/** Every recipe of ours for the usual crafting table gives what it says, and no other recipe is in its way. */
+	@GameTest(template = ARENA)
+	public static void plainRecipesGiveTheirOwnThing(GameTestHelper helper) {
+		var manager = helper.getLevel().getRecipeManager();
+		int seen = 0;
+		for (var holder : manager.getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING)) {
+			if (!holder.id().getNamespace().equals("ancientwarfare") || !(holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped)) {
+				continue;
+			}
+			List<ItemStack> grid = new java.util.ArrayList<>();
+			for (var ingredient : shaped.getIngredients()) {
+				check(helper, ingredient.isEmpty() || ingredient.getItems().length > 0, holder.id() + " needs something that does not exist");
+				grid.add(ingredient.isEmpty() ? ItemStack.EMPTY : ingredient.getItems()[0].copy());
+			}
+			var input = net.minecraft.world.item.crafting.CraftingInput.of(shaped.getWidth(), shaped.getHeight(), grid);
+			var found = manager.getRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, helper.getLevel());
+			check(helper, found.size() == 1 && found.get(0).id().equals(holder.id()), holder.id() + " is one of " + found.stream().map(r -> r.id().toString()).toList());
+			ItemStack made = shaped.assemble(input, helper.getLevel().registryAccess());
+			check(helper, !made.isEmpty(), holder.id() + " gives nothing");
+			if (holder.id().getPath().startsWith("structure/totem") || holder.id().getPath().startsWith("structure/fire_pit") || holder.id().getPath().startsWith("structure/coin")) {
+				check(helper, made.has(net.minecraft.core.component.DataComponents.BLOCK_STATE), holder.id() + " has no look");
+			}
+			seen++;
+		}
+		check(helper, seen >= 26, "only " + seen + " plain recipes");
+		for (String tier : List.of("wooden", "stone", "iron", "golden", "diamond")) {
+			for (String kind : List.of("spear", "lance", "halberd")) {
+				check(helper, manager.byKey(id("npc/" + tier + "_" + kind)).isPresent(), "no " + tier + " " + kind);
+			}
+		}
+		helper.succeed();
+	}
+
+	/** A note teaches its goal without what comes before it; the second one helps with what is being researched, and is kept where nothing is. */
+	@GameTest(template = ARENA)
+	public static void notesTeach(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		var server = helper.getLevel().getServer();
+		ResearchData data = ResearchData.get(server);
+		ResourceLocation trade = id("trade");
+		ItemStack notes = net.shadowmage.ancientwarfare.core.item.ResearchNoteItem.of(trade).copyWithCount(4);
+		player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, notes);
+		notes.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+		check(helper, data.entry(player.getUUID()).completed().equals(java.util.Set.of(trade)) && notes.getCount() == 3, "learned " + data.entry(player.getUUID()).completed() + ", left " + notes);
+		notes.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+		check(helper, notes.getCount() == 3, "a note is used up for nothing");
+		data.start(server, player.getUUID(), INVENTION);
+		int quarter = ResearchGoals.all().get(trade).time() / 4;
+		int time = ResearchGoals.all().get(INVENTION).time();
+		notes.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+		boolean done = quarter >= time;
+		check(helper, notes.getCount() == 2 && (done ? data.entry(player.getUUID()).completed().contains(INVENTION) : data.entry(player.getUUID()).progress() == quarter), "a quarter of its time: " + data.entry(player.getUUID()).progress());
+		data.setProgress(player.getUUID(), Math.max(0, time - quarter));
+		if (!done) {
+			notes.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+			check(helper, data.entry(player.getUUID()).completed().contains(INVENTION) && data.entry(player.getUUID()).current() == null, "the last quarter does not finish it");
+		}
+		var at = new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel()).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, player.position())
+				.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+		for (int i = 0; i < 20; i++) {
+			for (ItemStack found : server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id("chests/research_note"))).getRandomItems(at)) {
+				ResourceLocation goal = found.get(net.shadowmage.ancientwarfare.core.init.AWComponents.RESEARCH);
+				check(helper, found.is(AWCoreRegistries.RESEARCH_NOTE.get()) && goal != null && ResearchGoals.all().containsKey(goal), "a note about " + goal + " in a chest");
+			}
+		}
+		helper.succeed();
+	}
 }

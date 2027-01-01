@@ -191,6 +191,14 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
 - Scanners that builders forgot inside templates are left out.
 
+### Different after alpha 13.2
+
+All in `<placeholder>`.
+
+- Spears, lances and halberds, fire pits, totems and piles of coins can be made at a crafting table, as in 1.12.2. Before, they could only be found, bought or taken from creative mode.
+- The recipe of the second middle piece of a totem has two dyes swapped; in 1.12.2 it was the same as the first for a crafting table.
+- Research notes lie in chests and teach their goal. Who knows it already gets a quarter of its time for what he is researching. Notes in old buildings keep what they are about.
+
 ### Different between alpha 13 and alpha 13.1
 
 - People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.
@@ -248,7 +256,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Siege engines, vehicles, the manual, research notes, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines, vehicles, the manual, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 

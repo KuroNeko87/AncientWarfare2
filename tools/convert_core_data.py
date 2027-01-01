@@ -55,7 +55,7 @@ for f in sorted((old / "registry/research").glob("*.json")):
         "resources": [{"ingredient": ingredient(r), "count": r.get("count", 1)} for r in o["resources"]]})
     goals += 1
 
-PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot"} | {f"backpack_{i}" for i in range(4)}
+PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot", "research_note"} | {f"backpack_{i}" for i in range(4)}
 deferred, recipes = [], 0
 def convert(f, gated):
     global recipes

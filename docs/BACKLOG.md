@@ -57,8 +57,8 @@ IDs are never reused. State: open, active, done, dropped.
 | W-062 | M6a | done | Foundation: leveling, borders, biome block swaps |
 | W-063 | M6a | done | Lava buildings; bad templates do not stop the others (Tweaked) |
 | W-070 | M6b | open | Research book screen; choice between several matching recipes; counted ingredients |
-| W-071 | M6b | open | The remaining 261 of 281 gated recipes, as far as their items exist by then |
-| W-072 | M6b | open | Research notes in chests, manual, info tool (the backpack came with M4) |
+| W-071 | M6b | done | All recipes whose items exist: 94 of 281 gated ones, the rest belongs to the siege engines (M7); 38 of 39 others |
+| W-072 | M6b | active | Research notes in chests (done 2027-01-01), manual, info tool (the backpack came with M4) |
 | W-073 | M6b | open | Jade, KubeJS |
 | W-074 | M6b | open | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | open | Translations other than English |

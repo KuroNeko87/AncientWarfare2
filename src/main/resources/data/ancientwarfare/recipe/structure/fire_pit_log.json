@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " S ",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "tag": "c:rods/wooden"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:fire_pit",
+  "components": {
+   "minecraft:block_state": {
+    "variant": "log"
+   }
+  }
+ }
+}

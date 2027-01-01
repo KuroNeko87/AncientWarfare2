@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
@@ -27,6 +28,9 @@ public final class AWComponents {
 
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Researcher>> RESEARCHER = COMPONENTS.registerComponentType("researcher",
 			b -> b.persistent(Researcher.CODEC).networkSynchronized(Researcher.STREAM_CODEC));
+	/** What a research note tells. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> RESEARCH = COMPONENTS.registerComponentType("research",
+			b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 	/** On a hammer: it works instead of turning blocks. */
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> WORK_MODE = COMPONENTS.registerComponentType("work_mode",
 			b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CCC",
+  "C C",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "type": "neoforge:components",
+   "items": "ancientwarfarenpc:coin",
+   "components": {
+    "ancientwarfarenpc:metal": "copper"
+   },
+   "strict": false
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:coin_stack_copper",
+  "components": {
+   "minecraft:block_state": {
+    "size": "8"
+   }
+  }
+ }
+}

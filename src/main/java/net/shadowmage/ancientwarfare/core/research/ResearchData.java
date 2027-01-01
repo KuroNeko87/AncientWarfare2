@@ -100,6 +100,22 @@ public class ResearchData extends SavedData {
 		setDirty();
 	}
 
+	/** From a note about something he already knows. @return false if he is researching nothing */
+	public boolean addProgress(MinecraftServer server, UUID id, int amount) {
+		ResourceLocation current = entry(id).current();
+		ResearchGoal goal = current == null ? null : ResearchGoals.all().get(current);
+		if (goal == null) {
+			return false;
+		}
+		if (entry(id).progress() + amount >= goal.time()) {
+			complete(server, id, current);
+		} else {
+			setProgress(id, entry(id).progress() + amount);
+			changed(server, id);
+		}
+		return true;
+	}
+
 	public void abandonCurrent(MinecraftServer server, UUID id) {
 		entry(id).setCurrent(null, 0);
 		changed(server, id);

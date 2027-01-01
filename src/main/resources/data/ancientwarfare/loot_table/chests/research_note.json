@@ -13,7 +13,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"advanced_siege_warfare\"}"
+        "ancientwarfare:research": "ancientwarfare:advanced_siege_warfare"
        }
       }
      ]
@@ -26,7 +26,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"agriculture\"}"
+        "ancientwarfare:research": "ancientwarfare:agriculture"
        }
       }
      ]
@@ -39,7 +39,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"animal_husbandry\"}"
+        "ancientwarfare:research": "ancientwarfare:animal_husbandry"
        }
       }
      ]
@@ -52,7 +52,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"ballistics\"}"
+        "ancientwarfare:research": "ancientwarfare:ballistics"
        }
       }
      ]
@@ -65,7 +65,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"chemistry\"}"
+        "ancientwarfare:research": "ancientwarfare:chemistry"
        }
       }
      ]
@@ -78,7 +78,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"combustion\"}"
+        "ancientwarfare:research": "ancientwarfare:combustion"
        }
       }
      ]
@@ -91,7 +91,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"command\"}"
+        "ancientwarfare:research": "ancientwarfare:command"
        }
       }
      ]
@@ -104,7 +104,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"conscription\"}"
+        "ancientwarfare:research": "ancientwarfare:conscription"
        }
       }
      ]
@@ -117,7 +117,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"construction\"}"
+        "ancientwarfare:research": "ancientwarfare:construction"
        }
       }
      ]
@@ -130,7 +130,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"engineering\"}"
+        "ancientwarfare:research": "ancientwarfare:engineering"
        }
       }
      ]
@@ -143,7 +143,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"explosives\"}"
+        "ancientwarfare:research": "ancientwarfare:explosives"
        }
       }
      ]
@@ -156,7 +156,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"farming\"}"
+        "ancientwarfare:research": "ancientwarfare:farming"
        }
       }
      ]
@@ -169,7 +169,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"fishing\"}"
+        "ancientwarfare:research": "ancientwarfare:fishing"
        }
       }
      ]
@@ -182,7 +182,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"gunpowder\"}"
+        "ancientwarfare:research": "ancientwarfare:gunpowder"
        }
       }
      ]
@@ -195,7 +195,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"invention\"}"
+        "ancientwarfare:research": "ancientwarfare:invention"
        }
       }
      ]
@@ -208,7 +208,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"leadership\"}"
+        "ancientwarfare:research": "ancientwarfare:leadership"
        }
       }
      ]
@@ -221,7 +221,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"machinery\"}"
+        "ancientwarfare:research": "ancientwarfare:machinery"
        }
       }
      ]
@@ -234,7 +234,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"mass_production\"}"
+        "ancientwarfare:research": "ancientwarfare:mass_production"
        }
       }
      ]
@@ -247,7 +247,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"mathematics\"}"
+        "ancientwarfare:research": "ancientwarfare:mathematics"
        }
       }
      ]
@@ -260,7 +260,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"mining\"}"
+        "ancientwarfare:research": "ancientwarfare:mining"
        }
       }
      ]
@@ -273,7 +273,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"naval_warfare\"}"
+        "ancientwarfare:research": "ancientwarfare:naval_warfare"
        }
       }
      ]
@@ -286,7 +286,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"navigation\"}"
+        "ancientwarfare:research": "ancientwarfare:navigation"
        }
       }
      ]
@@ -299,7 +299,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"refining\"}"
+        "ancientwarfare:research": "ancientwarfare:refining"
        }
       }
      ]
@@ -312,7 +312,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"rocketry\"}"
+        "ancientwarfare:research": "ancientwarfare:rocketry"
        }
       }
      ]
@@ -325,7 +325,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"seafaring\"}"
+        "ancientwarfare:research": "ancientwarfare:seafaring"
        }
       }
      ]
@@ -338,7 +338,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"siege_warfare\"}"
+        "ancientwarfare:research": "ancientwarfare:siege_warfare"
        }
       }
      ]
@@ -351,7 +351,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"tactics\"}"
+        "ancientwarfare:research": "ancientwarfare:tactics"
        }
       }
      ]
@@ -364,7 +364,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"theory_of_gravity\"}"
+        "ancientwarfare:research": "ancientwarfare:theory_of_gravity"
        }
       }
      ]
@@ -377,7 +377,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"the_wheel\"}"
+        "ancientwarfare:research": "ancientwarfare:the_wheel"
        }
       }
      ]
@@ -390,7 +390,7 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "minecraft:custom_data": "{researchName:\"trade\"}"
+        "ancientwarfare:research": "ancientwarfare:trade"
        }
       }
      ]

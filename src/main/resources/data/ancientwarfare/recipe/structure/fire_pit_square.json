@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CSC",
+  "SSS",
+  "C C"
+ ],
+ "key": {
+  "S": {
+   "tag": "c:rods/wooden"
+  },
+  "C": {
+   "tag": "c:cobblestones"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:fire_pit",
+  "components": {
+   "minecraft:block_state": {
+    "variant": "square"
+   }
+  }
+ }
+}

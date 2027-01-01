@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "AAA",
+  "A A",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "type": "neoforge:components",
+   "items": "ancientwarfarenpc:coin",
+   "components": {
+    "ancientwarfarenpc:metal": "ancient"
+   },
+   "strict": false
+  }
+ },
+ "result": {
+  "id": "ancientwarfarestructure:coin_stack_ancient",
+  "components": {
+   "minecraft:block_state": {
+    "size": "8"
+   }
+  }
+ }
+}

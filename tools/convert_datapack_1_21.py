@@ -147,6 +147,7 @@ def convert_nbt(item, nbt, notes):
             if "id" not in entity: notes.append(f"{item}: BlockEntityTag without an id"); entity["id"] = item
             out["minecraft:block_entity_data"] = snbt(entity)
     if item == "ancientwarfarenpc:coin" and "metal" in nbt: out["ancientwarfarenpc:metal"] = nbt.pop("metal")
+    if item == "ancientwarfare:research_note" and "researchName" in nbt: out["ancientwarfare:research"] = "ancientwarfare:" + nbt.pop("researchName").removeprefix("research.")
     if item == "ancientwarfarenpc:npc_spawner":
         if "npcType" in nbt: out["ancientwarfarenpc:npc_kind"] = nbt.pop("npcType")
         if "npcStoredData" in nbt: notes.append(f"{item}: a packed-up person cannot be converted here; pack one up in 1.21.1"); nbt.pop("npcStoredData")

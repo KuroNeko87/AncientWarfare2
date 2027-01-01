@@ -19,6 +19,7 @@ public final class CoreClient {
 			event.register(AWCoreRegistries.ENGINEERING_STATION_MENU.get(), EngineeringStationScreen::new);
 			event.register(AWCoreRegistries.BACKPACK_MENU.get(), BackpackScreen::new);
 			event.register(AWCoreRegistries.RESEARCH_STATION_MENU.get(), ResearchStationScreen::new);
+			ClientResearch.reader(() -> net.minecraft.client.Minecraft.getInstance().player == null ? null : net.minecraft.client.Minecraft.getInstance().player.getUUID());
 		}
 	}
 

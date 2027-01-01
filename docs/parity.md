@@ -27,12 +27,14 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
 | Research Book | Partly ported | `gatedRecipeNeedsResearch` | Binding works. The book's own overview screen is not ported |
 | Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
-| Gated recipes | 20 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | Others wait for their items. Counted ingredients in recipes are not supported yet (goals support them) |
+| Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Counted ingredients in recipes are not supported yet (goals support them) |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
 | Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
 | Backpack | Ported, tested | `backpacksKeepWhatIsInThem` | Four items for the four damage values |
-| Research notes in chests, manual, info tool | Not started | | |
+| Research notes in chests | Ported, tested | `notesTeach` | |
+| Recipes for any crafting table | 38 of 39 | `plainRecipesGiveTheirOwnThing` | The manual is missing |
+| Manual, info tool | Not started | | |
 | FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
 
 ### Deliberate changes

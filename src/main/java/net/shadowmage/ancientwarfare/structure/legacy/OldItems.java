@@ -93,6 +93,14 @@ public final class OldItems {
 				old.remove("npcType");
 				old.remove("npcStoredData");
 			}
+			case "ancientwarfare:research_note" -> {
+				String goal = old.getString("researchName");
+				goal = goal.startsWith("research.") ? goal.substring(9) : goal; // as the oldest ones were written
+				if (goal.matches("[a-z0-9_]+")) {
+					out.putString("ancientwarfare:research", "ancientwarfare:" + goal);
+				}
+				old.remove("researchName");
+			}
 			case "ancientwarfare:research_book" -> {
 				if (old.hasUUID("researcher")) {
 					CompoundTag who = new CompoundTag();
