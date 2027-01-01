@@ -81,7 +81,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-89 | Keys, construction tool, lake builder, info tool, skins of players | Linux, dev server, client | `runGameTestServer`, `-Psmoke=books` | 295 of 295; 11 of 11 checks with real key presses, pictures looked at. The skin is that of the player himself; one from Mojang was not fetched | `3500e6cd0` |
 | T-90 | The example datapack that changes one entry of every kind, switched on and off in a running world | Linux, dev server | `runGameTestServer` | 296 of 296: everything counts, what needs another mod waits, the defaults come back | `9b3cb8037`, alpha 14 |
 | T-91 | The checkpoint of M6b: everything | Linux and Windows | `tools\verify\verify-aw2.ps1` | All 15 parts passed: 296 of 296 game tests in development, with Create, Spell Engine, Better Combat and with the finished jar; server, claims, restart; 121, 41, 19, 11 and 6 client checks. Windows (`e6848eb78`): 14 of 15 passed; V4-client was thrown out of its world after 2 checks, BUG-M6B-03, and waited 20 minutes | `3f64f50b5`, alpha 14 |
-| T-92 | The correction of BUG-M6B-03: everything again | Linux; V4-client follows on Windows | `tools\verify\verify-aw2.ps1`, there with `-Only V4-client` | <result> | `<fix>`, alpha 14.1 |
+| T-92 | The correction of BUG-M6B-03: everything again | Linux; V4-client follows on Windows | `tools\verify\verify-aw2.ps1`, there with `-Only V4-client` | All 15 parts passed: 297 of 297 game tests four times in development and with the finished jar; 121, 41, 19, 11 and 6 client checks. A client thrown out on purpose ends its test after a minute and says why | `a047316d5`, alpha 14.1 |
 
 ## Automated, 1.20.1
 

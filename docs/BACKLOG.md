@@ -63,7 +63,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-074 | M6b | done | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | done | Translations of 1.12.2, where the English text is the same. Everything new is English only |
 | W-076 | M6b | done | Keys for the hammer mode and other items |
-| W-080 | M7 | open | Vehicles, ammunition, upgrades, armor, crews, missiles in flight |
+| W-080 | M7 | open | Vehicles, ammunition, upgrades, armor, crews, missiles in flight ([plan](plans/M7.md)) |
 | W-081 | M7 | open | Siege engineers of the factions |
 | W-090 | R0 | open | Final review of parity, licenses and issues |
 | W-091 | R1 | open | Full pack: 470 jars have never run with this port |

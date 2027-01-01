@@ -4,13 +4,13 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M6b**, alpha 14: the pack's creatures, goods and money, all recipes but those of siege engines, manual, keys, Jade, KubeJS, by tests on Linux. M5, alpha 12: Linux and Windows. [Review](docs/audits/M6b_AUDIT.md) |
+| Last verified | **M6b**, alpha 14.1: the pack's creatures, goods and money, all recipes but those of siege engines, manual, keys, Jade, KubeJS, by tests on Linux; on Windows alpha 14 passed 14 of 15 parts, the last one found BUG-M6B-03. M5, alpha 12: Linux and Windows. [Review](docs/audits/M6b_AUDIT.md) |
 | Active | **M7**: siege engines and boats. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Vehicles, siege engines. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Since then | Nothing |
-| Waiting for the owner | The checkpoint on Windows for alpha 14, which covers alpha 13 too; a look at a town, the manual and the keys in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Waiting for the owner | `verify-aw2.ps1 -Only V4-client` on Windows for alpha 14.1; a look at a town, the manual and the keys in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
 | Next step | The plan of M7, from the code of 1.12.2 |
 
 ## Commands

@@ -69,7 +69,7 @@ These were built before this roadmap existed. Their records were written afterwa
 
 ## Active: M7, siege engines and boats
 
-**A player can** build, crew and drive the siege engines and boats of 1.12.2. Its plan is written first.
+**A player can** build, crew and drive the siege engines and boats of 1.12.2. [Plan](plans/M7.md).
 
 ## Upcoming
 

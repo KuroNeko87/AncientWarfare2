@@ -215,7 +215,7 @@ All in `d3ffdbc93`.
 
 ### Different between alpha 14 and alpha 14.1
 
-- A player could be thrown out of the world with "Failed to encode packet" when his research changed, for example while choosing goals at the bench. Rare, and since alpha 1 on NeoForge (`<fix>`).
+- A player could be thrown out of the world with "Failed to encode packet" when his research changed, for example while choosing goals at the bench. Rare, and since the first version for NeoForge, alpha 9 (`a047316d5`).
 
 ### Different between alpha 13 and alpha 13.1
 
