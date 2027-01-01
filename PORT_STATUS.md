@@ -4,14 +4,14 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M6a**, alpha 13: territories, buildings and towns that come with new land, all 1,471 buildings of 1.12.2, by tests on Linux. M5, alpha 12: Linux and Windows. [Review](docs/audits/M6a_AUDIT.md) |
-| Active | **M6b**: economy and integrations. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
-| Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
+| Last verified | **M6b**, alpha 14: the pack's creatures, goods and money, all recipes but those of siege engines, manual, keys, Jade, KubeJS, by tests on Linux. M5, alpha 12: Linux and Windows. [Review](docs/audits/M6b_AUDIT.md) |
+| Active | **M7**: siege engines and boats. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Vehicles, siege engines. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Since then | Alpha 13.1: his four findings from playing alpha 13 (riders, temples in the sea, people who came too late, too few sentences), game tests on Linux only. Alpha 13.2: M6b-1, creatures, goods and money of the pack. Alpha 13.3: recipes, research notes, manual and research book |
-| Waiting for the owner | The checkpoint on Windows for alpha 13; a look at new land and a town in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | the rest of M6b-3, M6b-2 and M6b-4 of [docs/plans/M6b.md](docs/plans/M6b.md): choice between recipes, prices of the pack, Jade and KubeJS |
+| Since then | Nothing |
+| Waiting for the owner | The checkpoint on Windows for alpha 14, which covers alpha 13 too; a look at a town, the manual and the keys in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Next step | The plan of M7, from the code of 1.12.2 |
 
 ## Commands
 
@@ -23,6 +23,8 @@ gradlew runClient -PwithJei -Psmoke    unattended client check, screenshots in r
 gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest or /awtest only <part of a name>. Never publish it
 gradlew runClient -Psmoke=people         hired people and town hall only
 gradlew runClient -Psmoke=town         a walled town only
+gradlew runClient -Psmoke=books         manual, research book, choosing recipes, keys, tools of creative mode
+gradlew runClient -Psmoke=jade -PwithJars=<folder with Jade>   what Jade shows
 gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons only, with Better Combat
 python tools/regenerate.py <1.12.2 checkout> .      all generated data: compares, --write to write it
 python tools/check_artifact.py <our jar> [other jars]   nothing of other mods in the jar
@@ -31,6 +33,9 @@ python tools/config_reference.py <folder with the settings files>   docs/wiki/Co
 python tools/make_schemas.py             JSON Schemas; --check before a commit
 python tools/roadmap_stats.py          numbers in docs/MASTER_ROADMAP.md; --check before a commit
 python tools/check_change_record.py    commits that forgot CHANGES.md
+python tools/trade_loops.py --check     new circles of trade
+python tools/recipe_loops.py <jars and packs>   goods that are worth more than what they are made of
+python tools/convert_lang.py <1.12.2 checkout> .   translations of 1.12.2
 python tools/structure_inventory.py <1.12.2 checkout> <convert report csv> .
 ```
 

@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M6b.md) on 2027-01-01. Build 3.0.0-alpha.14.
 
-**Result: @RESULT@ Windows follows at the checkpoint. Not yet played by a person.**
+**Result: verified by automated tests on Linux, all 15 parts of the verify script (T-91). Windows follows at the checkpoint. Not yet played by a person.**
 
 ## What a player can do now
 

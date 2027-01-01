@@ -65,16 +65,16 @@ These were built before this roadmap existed. Their records were written afterwa
 | M4 | store, craft and drive machines, send couriers and mail, keep a trader | verified by tests on Linux and Windows | [Audit](audits/M4_AUDIT.md) |
 | M5 | talk, sneak, make enemies of enemies, hire a bard, meet archers and casters | verified by tests on Linux and Windows | [Audit](audits/M5_AUDIT.md) |
 | M6a | discover living settlements: buildings, territories and towns that come with the world | verified by tests on Linux | [Audit](audits/M6a_AUDIT.md) |
+| M6b | use it with the mods of the pack: creatures, goods, money, recipes, manual, keys, Jade, KubeJS | verified by tests on Linux | [Audit](audits/M6b_AUDIT.md) |
 
-## Active: M6b, economy and integrations
+## Active: M7, siege engines and boats
 
-**A player can** shape economy and integrations: which mods stand in for those of 1.12.2, checked recipes and prices, and the settings that remain. Its plan is written first.
+**A player can** build, crew and drive the siege engines and boats of 1.12.2. Its plan is written first.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M6b | shape economy and integrations | M4, M6a | Pack recipes and data checked; no money loops; loot, Jade, KubeJS; remaining parity and settings settled |
 | M7 | drive siege engines and boats | M3a | Crew, movement, damage, protected targets, saving; a large battle measured |
 | R0 | - | M2 to M7 | Parity, licenses and issues reviewed; every open point accepted or fixed; the parity gate accepted by the owner |
 | R1 | - | R0 | The full pack, two independent clients, long play, performance |
