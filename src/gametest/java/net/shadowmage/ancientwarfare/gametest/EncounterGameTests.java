@@ -214,11 +214,13 @@ public class EncounterGameTests {
 				.map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 200)
+	@GameTest(batch = "nobodyNear", template = EMPTY, timeoutTicks = 200)
 	public static void oldGuardWaitsForAPlayerAndComesOnce(GameTestHelper h) {
 		spawner(h, MID, settings("minecraft:zombie", 1, 1, 1, "", "CustomName:'{\"text\":\"Bob\"}',HandItems:[{id:\"minecraft:stone_axe\",count:1},{}],UUID:[I;1,2,3,4]"));
+		List<String> passing = new java.util.ArrayList<>();
+		h.onEachTick(() -> h.getLevel().players().stream().filter(p -> h.getTick() < 40 && p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(MID))) < 100).forEach(p -> passing.add(h.getTick() + ": " + p.getGameProfile().getName() + " " + h.relativePos(p.blockPosition()).toShortString())));
 		h.runAfterDelay(40, () -> {
-			check(mobs(h, Mob.class).isEmpty(), "spawned without a player: " + mobs(h, Mob.class) + h.getLevel().players().stream().map(p -> h.relativePos(p.blockPosition()).toShortString()).toList());
+			check(mobs(h, Mob.class).isEmpty(), "spawned without a player: " + passing + mobs(h, Mob.class) + h.getLevel().players().stream().map(p -> h.relativePos(p.blockPosition()).toShortString()).toList());
 			h.assertBlockPresent(AWStructureRegistries.ADVANCED_SPAWNER.get(), MID);
 			ServerPlayer player = player(h, MID.offset(2, 0, 0));
 			Mob[] came = new Mob[1]; // soldiers of a neighbouring test may shoot at a zombie; they shall not have this one
@@ -244,7 +246,7 @@ public class EncounterGameTests {
 		});
 	}
 
-	@GameTest(template = EMPTY, timeoutTicks = 200)
+	@GameTest(batch = "nobodyNear", template = EMPTY, timeoutTicks = 200)
 	public static void creativePlayersWakeNothing(GameTestHelper h) {
 		spawner(h, MID, settings("minecraft:zombie", 1, 1, 1, "", ""));
 		ServerPlayer player = player(h, MID.offset(2, 0, 0));
