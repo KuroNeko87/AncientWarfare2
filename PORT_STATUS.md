@@ -11,7 +11,7 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
 | Since then | Alpha 13.1: his four findings from playing alpha 13 (riders, temples in the sea, people who came too late, too few sentences), game tests on Linux only |
 | Waiting for the owner | The checkpoint on Windows for alpha 13; a look at new land and a town in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | The plan of M6b: which mods stand in for those of 1.12.2 |
+| Next step | M6b-1 of [docs/plans/M6b.md](docs/plans/M6b.md): stand-ins for the creatures and goods of 1.12.2 |
 
 ## Commands
 

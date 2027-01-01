@@ -8,6 +8,7 @@ Nothing here is worked on before the parity gate. Parity work is in [BACKLOG.md]
 | X-02 | Three internal classes of Better Combat are named: the registry, a helper for reach, the settings | Work out reach from its public `WeaponAttributes`; ask its author for a public way to the other two. [List](better-combat.md) | A new version of it breaks less | small | with the next change of that code |
 | X-03 | FTB mods are called by name | Their API, if their Maven can be used | A changed name fails when building, not when playing | small | open |
 | X-04 | Tool upgrades of work sites save almost no energy, by a slip in 1.12.2 ([plan](plans/M3b.md)) | Let them save the 5 to 35 % that were meant | Upgrades are worth their price | Sites get faster; tiny | **done 2026-12-30**, approved by the owner. Decision 90; `legacy_efficiency` brings the old way back |
+| X-05 | Stealing from a faction's chests costs nothing, and being seen at it only keeps them shut, as in 1.12.2 | Being caught, and stealing unseen, lower the standing with the faction. A setting of its own, off by default | Theft has a price | Balance; small | wanted by the owner 2027-01-01, after parity |
 
 ## X-01: a bridge to Bannerhost
 
