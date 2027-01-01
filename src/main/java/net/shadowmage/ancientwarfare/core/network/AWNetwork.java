@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.network;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -45,7 +46,7 @@ public final class AWNetwork {
 	}
 
 	public static void sendEntry(ServerPlayer player, UUID researcher, ResearchEntry entry) {
-		PacketDistributor.sendToPlayer(player, new Entry(researcher, entry));
+		PacketDistributor.sendToPlayer(player, Entry.of(researcher, entry));
 	}
 
 	/** One of the keys for special functions. The server looks for itself what is in the hands and where the player points. */
@@ -89,7 +90,8 @@ public final class AWNetwork {
 		}
 	}
 
-	public record Entry(UUID researcher, ResearchEntry entry) implements CustomPacketPayload {
+	/** The entry as it was when it was sent. Packets are written later, in a thread of their own, so nothing that still changes may go into one. */
+	public record Entry(UUID researcher, CompoundTag entry) implements CustomPacketPayload {
 		public static final Type<Entry> TYPE = new Type<>(AncientWarfareCore.id("entry"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Entry> CODEC = StreamCodec.ofMember(Entry::write, Entry::read);
 
@@ -98,13 +100,19 @@ public final class AWNetwork {
 
 		void write(RegistryFriendlyByteBuf buf) {
 			buf.writeUUID(researcher);
-			entry.write(buf);
+			buf.writeNbt(entry);
 		}
 
-		static Entry read(RegistryFriendlyByteBuf buf) {return new Entry(buf.readUUID(), ResearchEntry.read(buf));}
+		public static Entry of(UUID researcher, ResearchEntry entry) {return new Entry(researcher, entry.save());}
+
+		static Entry read(RegistryFriendlyByteBuf buf) {
+			UUID researcher = buf.readUUID();
+			CompoundTag entry = buf.readNbt();
+			return new Entry(researcher, entry == null ? new CompoundTag() : entry);
+		}
 
 		void handle(IPayloadContext context) {
-			ClientResearch.setEntry(researcher, entry);
+			ClientResearch.setEntry(researcher, ResearchEntry.load(entry));
 		}
 	}
 

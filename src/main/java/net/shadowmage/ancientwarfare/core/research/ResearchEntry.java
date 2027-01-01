@@ -4,7 +4,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
@@ -106,14 +105,5 @@ public class ResearchEntry {
 				into.add(id);
 			}
 		}
-	}
-
-	public void write(FriendlyByteBuf buf) {
-		buf.writeNbt(save());
-	}
-
-	public static ResearchEntry read(FriendlyByteBuf buf) {
-		CompoundTag tag = buf.readNbt();
-		return tag == null ? new ResearchEntry() : load(tag);
 	}
 }

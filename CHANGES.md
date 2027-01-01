@@ -213,6 +213,10 @@ All in `d3ffdbc93`.
 - The example datapack `aw_changes` shows one entry of every kind added, changed and switched off.
 - Rice and the cultivator of Growthcraft have stand-ins, and thick fur of ZAWA is leather, not a bone.
 
+### Different between alpha 14 and alpha 14.1
+
+- A player could be thrown out of the world with "Failed to encode packet" when his research changed, for example while choosing goals at the bench. Rare, and since alpha 1 on NeoForge (`<fix>`).
+
 ### Different between alpha 13 and alpha 13.1
 
 - People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.

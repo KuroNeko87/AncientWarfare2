@@ -41,6 +41,7 @@ What a player of the pack will notice: with Overgeared, a quarry needs its first
 | Our wooden bearings need the same things as the cross brace of Supplementaries | One chooses at the engineering bench; a usual crafting table makes what it finds first |
 | The schemas marked a file that only switches something off as wrong | They allow it now |
 | Seven rows of the parity list were out of date | Corrected; automation is listed there now |
+| On Windows the client was thrown out of its world when its research changed | BUG-M6B-03, corrected in alpha 14.1. A client that loses its world now ends its test at once |
 
 ## Left open
 

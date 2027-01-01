@@ -601,4 +601,21 @@ public class ResearchGameTests {
 		check(helper, result(again).is(Items.OAK_PLANKS) && again.choices() == 1 && !again.clickMenuButton(player, EngineeringStationMenu.NEXT), "the choice stays where it does not fit: " + result(again));
 		helper.succeed();
 	}
+
+	/** A packet is written later than it is sent, by another thread. What changes in between must not get into it. Once it threw the player out. */
+	@GameTest(template = ARENA)
+	public static void researchIsSentAsItWas(GameTestHelper helper) {
+		UUID id = UUID.randomUUID();
+		ResearchEntry entry = new ResearchEntry();
+		entry.queue().add(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ancientwarfare", "invention"));
+		var packet = net.shadowmage.ancientwarfare.core.network.AWNetwork.Entry.of(id, entry);
+		entry.queue().add(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ancientwarfare", "farming"));
+		entry.completed().add(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ancientwarfare", "command"));
+		var buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.getLevel().registryAccess(), net.neoforged.neoforge.network.connection.ConnectionType.NEOFORGE);
+		net.shadowmage.ancientwarfare.core.network.AWNetwork.Entry.CODEC.encode(buf, packet);
+		ResearchEntry read = ResearchEntry.load(net.shadowmage.ancientwarfare.core.network.AWNetwork.Entry.CODEC.decode(buf).entry());
+		buf.release();
+		check(helper, read.queue().equals(java.util.List.of(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ancientwarfare", "invention"))) && read.completed().isEmpty(), "sent " + read.queue() + ", " + read.completed());
+		helper.succeed();
+	}
 }

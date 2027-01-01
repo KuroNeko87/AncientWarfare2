@@ -28,6 +28,7 @@
   Usage:
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-aw2.ps1 -AcceptMinecraftEula
       [-SkipClient]  without V4 and V5, so that no window opens     [-KeepClone]  leave the temporary folder
+      [-Only V4-client,V4-books]  only these parts, after V0 and V1, for a second look at what failed
       [-JavaHome <JDK 21>] [-Source <repository>] [-Branch <name>]
 #>
 param(
@@ -35,6 +36,7 @@ param(
   [switch] $AcceptMinecraftEula,
   [switch] $SkipClient,
   [switch] $KeepClone,
+  [string] $Only = '',
   [string] $Source = 'https://github.com/KuroNeko87/AncientWarfare2.git',
   [string] $Branch = 'port/1.21.1'
 )
@@ -51,6 +53,10 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 $results = New-Object System.Collections.Generic.List[object]
 $facts = [ordered]@{}
 $script:running = $null
+$parts = 'V2-tests', 'V2-create', 'V2-spells', 'V2-combat', 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart', 'V4-client', 'V4-people', 'V4-create', 'V4-books', 'V5-combat'
+$chosen = @($Only -split '[,; ]+' | Where-Object { $_ })
+foreach ($c in $chosen) { if ($parts -notcontains $c) { Write-Host "no part is called $c. There are: $($parts -join ', ')" -ForegroundColor Red; exit 2 } }
+function Test-Wanted([string] $id) { return -not $chosen.Count -or $chosen -contains $id }
 
 function Write-Log([string] $text, [string] $color = 'Gray') {
   Write-Host $text -ForegroundColor $color
@@ -180,13 +186,15 @@ try {
   Add-Result 'V1-build' 'PASS' "$($jar.Name), $([math]::Round($jar.Length / 1MB, 1)) MB"
 
   # ---- V2
-  Add-Tests 'V2-tests' 'V2-tests.log' (Invoke-Gradle 'runGameTestServer' 'V2-tests.log' 20) 'on a development server'
-  Add-Tests 'V2-create' 'V2-create.log' (Invoke-Gradle 'runGameTestServer -PwithCreate' 'V2-create.log' 20) 'with Create'
-  Add-Tests 'V2-spells' 'V2-spells.log' (Invoke-Gradle 'runGameTestServer -PwithSpellEngine' 'V2-spells.log' 20) 'with Spell Engine'
-  Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat'
+  if (Test-Wanted 'V2-tests') { Add-Tests 'V2-tests' 'V2-tests.log' (Invoke-Gradle 'runGameTestServer' 'V2-tests.log' 20) 'on a development server' }
+  if (Test-Wanted 'V2-create') { Add-Tests 'V2-create' 'V2-create.log' (Invoke-Gradle 'runGameTestServer -PwithCreate' 'V2-create.log' 20) 'with Create' }
+  if (Test-Wanted 'V2-spells') { Add-Tests 'V2-spells' 'V2-spells.log' (Invoke-Gradle 'runGameTestServer -PwithSpellEngine' 'V2-spells.log' 20) 'with Spell Engine' }
+  if (Test-Wanted 'V2-combat') { Add-Tests 'V2-combat' 'V2-combat.log' (Invoke-Gradle 'runGameTestServer -PwithBetterCombat' 'V2-combat.log' 20) 'with Better Combat' }
 
   # ---- V3
-  if (-not $AcceptMinecraftEula) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
+  $servers = @($parts | Where-Object { $_ -like 'V3-*' -and (Test-Wanted $_) })
+  if (-not $servers.Count) { }
+  elseif (-not $AcceptMinecraftEula) { foreach ($id in $servers) { Add-Result $id 'SKIP' 'needs -AcceptMinecraftEula' } }
   else {
     $forgeVersion = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^neoforge_version=') -replace '^neoforge_version=', '')".Trim()
     $forge = Join-Path $cache "neoforge-$forgeVersion"
@@ -203,74 +211,82 @@ try {
         $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$forge`"" $forge 'V3-neoforge-install.log' 15
       } catch { Write-Log "$_" 'Red' }
     }
-    if (-not $free) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
-    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart') { Add-Result $id 'FAIL' 'the NeoForge server could not be installed (V3-neoforge-install.log)' } }
+    if (-not $free) { foreach ($id in $servers) { Add-Result $id 'FAIL' 'port 25621 is in use: is another test still running?' } }
+    elseif (-not (Test-Path -LiteralPath (Join-Path $forge $list))) { foreach ($id in $servers) { Add-Result $id 'FAIL' 'the NeoForge server could not be installed (V3-neoforge-install.log)' } }
     else {
-      $dir = New-Server 'V3-server' @($jar.FullName) $forge
-      [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
-      $code = Invoke-Logged $java "-Xmx3G @$list nogui" $dir 'V3-server.log' 10 (Join-Path $dir 'commands.txt')
-      $log = Join-Path $out 'V3-server.log' # not logs/latest.log: Minecraft starts a new one at midnight
-      $errors = Get-LogErrors $log
-      $up = (Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet)
-      if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server.log)" }
-      elseif ($errors.Count) { Add-Result 'V3-server' 'FAIL' "started, but with $($errors.Count) errors: $(($errors | Select-Object -First 3) -join ' | ')" }
-      else { Add-Result 'V3-server' 'PASS' "started on NeoForge $forgeVersion without errors" }
-
-      $dir = New-Server 'V3-tests' @($jar.FullName, $testJar.FullName) $forge
-      $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true @$list nogui" $dir 'V3-tests.log' 15
-      $lines = Read-Log 'V3-tests.log'
-      $line = @($lines | Where-Object { $_ -match 'AWTEST DONE: (\d+) tests, (\d+) failed' }) | Select-Object -Last 1
-      if (-not $line) { Add-Result 'V3-tests' 'FAIL' "the tests did not finish (exit code $code, V3-tests.log)" }
-      else {
-        $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'; $all = [int] $Matches[1]; $lost = [int] $Matches[2]
-        if ($lost -eq 0 -and $all -gt 0) { Add-Result 'V3-tests' 'PASS' "$all of $all game tests with the finished jar" }
-        else { Add-Result 'V3-tests' 'FAIL' "$lost of $all failed: $((Get-Failures $lines) -join ' | ')" }
+      if (Test-Wanted 'V3-server') {
+        $dir = New-Server 'V3-server' @($jar.FullName) $forge
+        [IO.File]::WriteAllText((Join-Path $dir 'commands.txt'), "stop`n")
+        $code = Invoke-Logged $java "-Xmx3G @$list nogui" $dir 'V3-server.log' 10 (Join-Path $dir 'commands.txt')
+        $log = Join-Path $out 'V3-server.log' # not logs/latest.log: Minecraft starts a new one at midnight
+        $errors = Get-LogErrors $log
+        $up = (Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'Done \(' -Quiet)
+        if (-not $up) { Add-Result 'V3-server' 'FAIL' "the server did not start (exit code $code, V3-server.log)" }
+        elseif ($errors.Count) { Add-Result 'V3-server' 'FAIL' "started, but with $($errors.Count) errors: $(($errors | Select-Object -First 3) -join ' | ')" }
+        else { Add-Result 'V3-server' 'PASS' "started on NeoForge $forgeVersion without errors" }
       }
 
-      # Whose land is whose, asked of a real claim mod. It cannot run on the development server.
-      $pac = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^open_pac_version=') -replace '^open_pac_version=', '')".Trim()
-      $pacJar = Join-Path $cache "open-parties-and-claims-$pac.jar"
-      if (-not (Test-Path -LiteralPath $pacJar)) {
-        try {
-          [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-          Invoke-WebRequest -UseBasicParsing -Uri "https://api.modrinth.com/maven/maven/modrinth/open-parties-and-claims/$pac/open-parties-and-claims-$pac.jar" -OutFile $pacJar
-        } catch { Write-Log "$_" 'Red'; Remove-Item -LiteralPath $pacJar -ErrorAction SilentlyContinue }
-      }
-      if (-not (Test-Path -LiteralPath $pacJar)) { Add-Result 'V3-claims' 'FAIL' 'Open Parties and Claims could not be downloaded from Modrinth' }
-      else {
-        $dir = New-Server 'V3-claims' @($jar.FullName, $testJar.FullName, $pacJar) $forge
-        $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=claims @$list nogui" $dir 'V3-claims.log' 10
-        $lines = Read-Log 'V3-claims.log'
+      if (Test-Wanted 'V3-tests') {
+        $dir = New-Server 'V3-tests' @($jar.FullName, $testJar.FullName) $forge
+        $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true @$list nogui" $dir 'V3-tests.log' 15
+        $lines = Read-Log 'V3-tests.log'
         $line = @($lines | Where-Object { $_ -match 'AWTEST DONE: (\d+) tests, (\d+) failed' }) | Select-Object -Last 1
-        if (-not $line) { Add-Result 'V3-claims' 'FAIL' "the tests did not finish (exit code $code, V3-claims.log)" }
+        if (-not $line) { Add-Result 'V3-tests' 'FAIL' "the tests did not finish (exit code $code, V3-tests.log)" }
         else {
-          $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'
-          if ([int] $Matches[2] -eq 0 -and [int] $Matches[1] -gt 0) { Add-Result 'V3-claims' 'PASS' "parties, allies and borders of Open Parties and Claims $($pac -replace '^neoforge-1\.21\.1-', '')" }
-          else { Add-Result 'V3-claims' 'FAIL' "$((Get-Failures $lines) -join ' | ')" }
+          $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'; $all = [int] $Matches[1]; $lost = [int] $Matches[2]
+          if ($lost -eq 0 -and $all -gt 0) { Add-Result 'V3-tests' 'PASS' "$all of $all game tests with the finished jar" }
+          else { Add-Result 'V3-tests' 'FAIL' "$lost of $all failed: $((Get-Failures $lines) -join ' | ')" }
         }
       }
 
-      # The same world twice. Hired people have to be the same afterwards, wherever they were.
-      $dir = New-Server 'V3-restart' @($jar.FullName, $testJar.FullName) $forge
-      $good = 0
-      foreach ($part in 1, 2) {
-        $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=restart @$list nogui" $dir "V3-restart-$part.log" 10
-        $lines = Read-Log "V3-restart-$part.log"
-        if (@($lines | Where-Object { $_ -match $(if ($part -eq 1) { 'AWRESTART prepared' } else { 'AWRESTART found everybody' }) }).Count) { $good = $part } else { break }
+      if (Test-Wanted 'V3-claims') {
+        # Whose land is whose, asked of a real claim mod. It cannot run on the development server.
+        $pac = "$((@(Get-Content (Join-Path $clone 'gradle.properties')) -match '^open_pac_version=') -replace '^open_pac_version=', '')".Trim()
+        $pacJar = Join-Path $cache "open-parties-and-claims-$pac.jar"
+        if (-not (Test-Path -LiteralPath $pacJar)) {
+          try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+            Invoke-WebRequest -UseBasicParsing -Uri "https://api.modrinth.com/maven/maven/modrinth/open-parties-and-claims/$pac/open-parties-and-claims-$pac.jar" -OutFile $pacJar
+          } catch { Write-Log "$_" 'Red'; Remove-Item -LiteralPath $pacJar -ErrorAction SilentlyContinue }
+        }
+        if (-not (Test-Path -LiteralPath $pacJar)) { Add-Result 'V3-claims' 'FAIL' 'Open Parties and Claims could not be downloaded from Modrinth' }
+        else {
+          $dir = New-Server 'V3-claims' @($jar.FullName, $testJar.FullName, $pacJar) $forge
+          $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=claims @$list nogui" $dir 'V3-claims.log' 10
+          $lines = Read-Log 'V3-claims.log'
+          $line = @($lines | Where-Object { $_ -match 'AWTEST DONE: (\d+) tests, (\d+) failed' }) | Select-Object -Last 1
+          if (-not $line) { Add-Result 'V3-claims' 'FAIL' "the tests did not finish (exit code $code, V3-claims.log)" }
+          else {
+            $null = $line -match 'AWTEST DONE: (\d+) tests, (\d+) failed'
+            if ([int] $Matches[2] -eq 0 -and [int] $Matches[1] -gt 0) { Add-Result 'V3-claims' 'PASS' "parties, allies and borders of Open Parties and Claims $($pac -replace '^neoforge-1\.21\.1-', '')" }
+            else { Add-Result 'V3-claims' 'FAIL' "$((Get-Failures $lines) -join ' | ')" }
+          }
+        }
       }
-      if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen, storage, flywheel, courier and mail under way are the same after a restart, and a quarry digs on' }
-      else { Add-Result 'V3-restart' 'FAIL' "part $($good + 1) (V3-restart-$($good + 1).log, exit code $code): $((@($lines | Where-Object { $_ -match 'restart failed!' }) -replace '^.*restart failed! ', '') -join ' | ')" }
+
+      if (Test-Wanted 'V3-restart') {
+        # The same world twice. Hired people have to be the same afterwards, wherever they were.
+        $dir = New-Server 'V3-restart' @($jar.FullName, $testJar.FullName) $forge
+        $good = 0
+        foreach ($part in 1, 2) {
+          $code = Invoke-Logged $java "-Xmx3G -Dawtest.auto=true -Dawtest.only=restart @$list nogui" $dir "V3-restart-$part.log" 10
+          $lines = Read-Log "V3-restart-$part.log"
+          if (@($lines | Where-Object { $_ -match $(if ($part -eq 1) { 'AWRESTART prepared' } else { 'AWRESTART found everybody' }) }).Count) { $good = $part } else { break }
+        }
+        if ($good -eq 2) { Add-Result 'V3-restart' 'PASS' 'people asleep, packed up and fallen, storage, flywheel, courier and mail under way are the same after a restart, and a quarry digs on' }
+        else { Add-Result 'V3-restart' 'FAIL' "part $($good + 1) (V3-restart-$($good + 1).log, exit code $code): $((@($lines | Where-Object { $_ -match 'restart failed!' }) -replace '^.*restart failed! ', '') -join ' | ')" }
+      }
     }
   }
 
   # ---- V4, V5
-  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V4-create', 'V4-books', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
+  if ($SkipClient) { foreach ($id in @($parts | Where-Object { $_ -match '^V[45]-' -and (Test-Wanted $_) })) { Add-Result $id 'SKIP' '-SkipClient' } }
   else {
-    Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour'
-    Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall'
-    Add-Client 'V4-create' 'V4-create.log' '-PwithCreate -Psmoke=machines' 'machines, storage and traders, with Create'
-    Add-Client 'V4-books' 'V4-books.log' '-Psmoke=books' 'manual, research book, choosing recipes, keys, tools of creative mode'
-    Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat'
+    if (Test-Wanted 'V4-client') { Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour' }
+    if (Test-Wanted 'V4-people') { Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall' }
+    if (Test-Wanted 'V4-create') { Add-Client 'V4-create' 'V4-create.log' '-PwithCreate -Psmoke=machines' 'machines, storage and traders, with Create' }
+    if (Test-Wanted 'V4-books') { Add-Client 'V4-books' 'V4-books.log' '-Psmoke=books' 'manual, research book, choosing recipes, keys, tools of creative mode' }
+    if (Test-Wanted 'V5-combat') { Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat' }
   }
 } catch {
   if ("$_" -ne 'stopped') { Add-Result 'script' 'FAIL' "$_ ($($_.InvocationInfo.ScriptLineNumber))" }
@@ -285,7 +301,7 @@ try {
   }
   $failed = @($results | Where-Object { $_.Status -eq 'FAIL' }).Count
   $skipped = @($results | Where-Object { $_.Status -eq 'SKIP' }).Count
-  $verdict = if ($failed) { "$failed FAILED" } elseif ($skipped) { "passed, $skipped skipped" } else { 'ALL PASSED' }
+  $verdict = if ($failed) { "$failed FAILED" } elseif ($skipped) { "passed, $skipped skipped" } elseif ($chosen.Count) { "passed, only $($chosen -join ', ')" } else { 'ALL PASSED' }
   $md = New-Object System.Collections.Generic.List[string]
   $md.Add('# Ancient Warfare 2 verification'); $md.Add(''); $md.Add("**$verdict** on $($began.ToString('yyyy-MM-dd HH:mm')), $([math]::Round(((Get-Date) - $began).TotalMinutes)) minutes"); $md.Add('')
   $md.Add('| | |'); $md.Add('|---|---|')

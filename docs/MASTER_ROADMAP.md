@@ -42,7 +42,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tests ran together | 71 |
 | Started together | 15 |
 
-**Work items:** 61 done, 14 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 296.
+**Work items:** 61 done, 14 open. **Defects:** 37 fixed, 5 open. **Automated game tests:** 297.
 
 <!-- stats:end -->
 

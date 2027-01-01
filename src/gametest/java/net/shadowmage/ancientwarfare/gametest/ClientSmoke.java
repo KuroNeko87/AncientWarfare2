@@ -81,6 +81,11 @@ public class ClientSmoke {
 					new WorldOptions(1, false, false), r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
 			return;
 		}
+		if (mc.screen instanceof net.minecraft.client.gui.screens.DisconnectedScreen lost) { // nothing more will come, and nobody is there to click
+			LOG.error("AW SMOKE FAIL disconnected at tick {}: {}", tick, lost.getNarrationMessage().getString().replace('\n', ' '));
+			mc.stop();
+			return;
+		}
 		if (mc.player == null || mc.level == null) {
 			return;
 		}
