@@ -3,7 +3,12 @@ package net.shadowmage.ancientwarfare.npc.config;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import net.shadowmage.ancientwarfare.npc.item.CoinItem;
+import net.shadowmage.ancientwarfare.npc.trade.Money;
+
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /** ancientwarfare-npc-server.toml */
 public final class AWNpcConfig {
@@ -57,6 +62,9 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue TOWN_INTERVAL;
 
 	public static final ModConfigSpec.ConfigValue<List<? extends String>> CLOCK_DIMENSIONS;
+	public static final ModConfigSpec.EnumValue<Money.Provider> PROVIDER;
+	/** In bronze coins of Numismatic Overhaul. */
+	public static final Map<CoinItem.Metal, ModConfigSpec.IntValue> COIN_VALUES = new EnumMap<>(CoinItem.Metal.class);
 
 	static {
 		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -125,6 +133,18 @@ public final class AWNpcConfig {
 		TELL_EACH = b.comment("Tell the player each time.").define("tell_rival_changes", false);
 		TELL_PEACE = b.comment("Tell the player when a hostile faction becomes peaceful by it.").define("tell_rival_peace", true);
 		STANDING_FACTOR = b.comment("Multiplies every change of standing. 0: opinions never change.").defineInRange("change_factor", 1.0D, 0.0D, 100.0D);
+		b.pop();
+		b.push("money");
+		PROVIDER = b.comment("Whose coins the traders of factions take and give, and lie in loot. NUMISMATIC_OVERHAUL: bronze, silver, gold and the purse of that mod, worked out by the values below;",
+				"coins of Ancient Warfare are still taken, and a click with them puts their value into the purse. Without that mod the coins of Ancient Warfare are used.",
+				"Offers are saved in coins of Ancient Warfare either way, so this can be changed at any time. Traders of players ask what their owners wrote down.").defineEnum("provider", Money.Provider.ANCIENT_WARFARE);
+		b.comment("What one coin of Ancient Warfare is worth in bronze coins of Numismatic Overhaul, of which 100 are a silver and 10000 a gold one. In the original 9 copper make a silver",
+				"and 9 silver a gold coin. 0: this metal is no money there and stays as it is.").push("values");
+		COIN_VALUES.put(CoinItem.Metal.COPPER, b.defineInRange("copper", 2, 0, 1_000_000));
+		COIN_VALUES.put(CoinItem.Metal.SILVER, b.defineInRange("silver", 18, 0, 1_000_000));
+		COIN_VALUES.put(CoinItem.Metal.GOLD, b.defineInRange("gold", 162, 0, 1_000_000));
+		COIN_VALUES.put(CoinItem.Metal.ANCIENT, b.defineInRange("ancient", 0, 0, 1_000_000));
+		b.pop();
 		b.pop();
 		SPEC = b.build();
 	}

@@ -6,40 +6,36 @@
       "type": "entity",
       "replacements": [
         {
-          "id": "mythsandlegends:possessed_armor",
-          "weight": 45
+          "id": "dungeons2:animated_weapon"
         },
         {
-          "id": "minecraft:vex",
-          "weight": 45
+          "id": "ddenizens:animated_weapon"
         },
         {
-          "id": "legendary_monsters:haunted_guard",
-          "weight": 10
+          "id": "mythsandlegends:possessed_armor"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "primitivemobs:skeleton_warrior",
       "type": "entity",
       "replacements": [
         {
-          "id": "born_in_chaos_v1:decrepit_skeleton",
-          "weight": 50
+          "id": "dungeons2:skeleton_warrior"
         },
         {
-          "id": "minecraft:skeleton",
-          "weight": 40
+          "id": "ddenizens:skeleton_warrior"
         },
         {
-          "id": "grimoireofgaia:bone_knight",
-          "weight": 10
+          "id": "born_in_chaos_v1:decrepit_skeleton"
         }
       ],
       "fallback": "minecraft:skeleton",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "primitivemobs:support_creeper",
@@ -80,10 +76,14 @@
       "replacements": [
         {
           "id": "twilightforest:death_tome"
+        },
+        {
+          "id": "grimoireofgaia:deathword"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "primitivemobs:mimic",
@@ -259,10 +259,15 @@
       "replacements": [
         {
           "id": "vampirism:vampire"
+        },
+        {
+          "id": "ancientwarfarenpc:faction.soldier",
+          "faction": "vampire"
         }
       ],
       "fallback": "minecraft:zombie",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "vampirism:advanced_vampire",
@@ -271,10 +276,15 @@
       "replacements": [
         {
           "id": "vampirism:advanced_vampire"
+        },
+        {
+          "id": "ancientwarfarenpc:faction.soldier.elite",
+          "faction": "vampire"
         }
       ],
       "fallback": "minecraft:vindicator",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "vampirism:converted_sheep",
@@ -355,10 +365,17 @@
       "replacements": [
         {
           "id": "mowziesmobs:ferrous_wroughtnaut"
+        },
+        {
+          "id": "dungeons2:animated_armor"
+        },
+        {
+          "id": "ddenizens:animated_armor"
         }
       ],
       "fallback": "minecraft:vindicator",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mowziesmobs:grottol",
@@ -450,10 +467,17 @@
       "replacements": [
         {
           "id": "twilightforest:wraith"
+        },
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "ddenizens:shadow"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "ebwizardry:frost_sigil",
@@ -487,6 +511,9 @@
         },
         {
           "id": "twilightforest:mist_wolf"
+        },
+        {
+          "id": "grimoireofgaia:werecat"
         }
       ],
       "fallback": "minecraft:wolf",
@@ -512,6 +539,12 @@
       "original": "mocreatures:rat",
       "type": "entity",
       "replacements": [
+        {
+          "id": "dungeons2:rat"
+        },
+        {
+          "id": "ddenizens:rat"
+        },
         {
           "id": "naturalist:rat"
         },
@@ -543,6 +576,9 @@
         },
         {
           "id": "cataclysm:draugr"
+        },
+        {
+          "id": "bones_uprising:skeleton_warrior"
         }
       ],
       "fallback": "minecraft:stray",
@@ -581,10 +617,14 @@
       "replacements": [
         {
           "id": "hmag:savagefang"
+        },
+        {
+          "id": "grimoireofgaia:gryphon"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mocreatures:cod",
@@ -603,10 +643,17 @@
       "replacements": [
         {
           "id": "twilightforest:wraith"
+        },
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "ddenizens:shadow"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mocreatures:flamewraith",
@@ -680,10 +727,14 @@
       "replacements": [
         {
           "id": "hmag:ogre"
+        },
+        {
+          "id": "iceandfire:troll"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mocreatures:greenogre",
@@ -691,10 +742,14 @@
       "replacements": [
         {
           "id": "hmag:ogre"
+        },
+        {
+          "id": "iceandfire:troll"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mocreatures:cricket",
@@ -961,10 +1016,14 @@
       "replacements": [
         {
           "id": "born_in_chaos_v1:pumpkin_dunce"
+        },
+        {
+          "id": "ddenizens:headless"
         }
       ],
       "fallback": "minecraft:husk",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mod_lavacow:mimic",
@@ -998,10 +1057,14 @@
       "replacements": [
         {
           "id": "born_in_chaos_v1:decaying_zombie"
+        },
+        {
+          "id": "grimoireofgaia:matango"
         }
       ],
       "fallback": "minecraft:zombie",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mod_lavacow:undertaker",
@@ -1009,10 +1072,17 @@
       "replacements": [
         {
           "id": "born_in_chaos_v1:zombie_lumberjack"
+        },
+        {
+          "id": "dungeons2:grave_zombie"
+        },
+        {
+          "id": "ddenizens:grave_zombie"
         }
       ],
       "fallback": "minecraft:husk",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mod_lavacow:boneworm",
@@ -1031,10 +1101,17 @@
       "replacements": [
         {
           "id": "born_in_chaos_v1:decaying_zombie"
+        },
+        {
+          "id": "dungeons2:grave_zombie"
+        },
+        {
+          "id": "ddenizens:grave_zombie"
         }
       ],
       "fallback": "minecraft:zombie",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mod_lavacow:ptera",
@@ -1059,10 +1136,17 @@
       "replacements": [
         {
           "id": "born_in_chaos_v1:restless_spirit"
+        },
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "ddenizens:shadow"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "mod_lavacow:ghostray",
@@ -1113,10 +1197,17 @@
       "replacements": [
         {
           "id": "iceandfire:dread_beast"
+        },
+        {
+          "id": "dungeons2:margoyle"
+        },
+        {
+          "id": "ddenizens:margoyle"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "dungeonmobs:dmvampire",
@@ -1124,10 +1215,15 @@
       "replacements": [
         {
           "id": "vampirism:vampire"
+        },
+        {
+          "id": "ancientwarfarenpc:faction.soldier",
+          "faction": "vampire"
         }
       ],
       "fallback": "minecraft:vindicator",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "dungeonmobs:dmghoul",
@@ -1138,6 +1234,12 @@
         },
         {
           "id": "born_in_chaos_v1:decaying_zombie"
+        },
+        {
+          "id": "dungeons2:ghoul"
+        },
+        {
+          "id": "ddenizens:ghoul"
         }
       ],
       "fallback": "minecraft:husk",
@@ -1149,11 +1251,18 @@
       "type": "entity",
       "replacements": [
         {
+          "id": "dungeons2:beholder"
+        },
+        {
+          "id": "ddenizens:beholder"
+        },
+        {
           "id": "grimoireofgaia:behender"
         }
       ],
       "fallback": "minecraft:guardian",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "dungeonmobs:dmrustmonster",
@@ -1198,10 +1307,17 @@
       "replacements": [
         {
           "id": "twilightforest:pinch_beetle"
+        },
+        {
+          "id": "dungeons2:margoyle"
+        },
+        {
+          "id": "ddenizens:margoyle"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "dungeonmobs:dmillithid",
@@ -1234,6 +1350,9 @@
         },
         {
           "id": "hmag:ghost"
+        },
+        {
+          "id": "ddenizens:shadow"
         }
       ],
       "fallback": "minecraft:vex",
@@ -1268,10 +1387,14 @@
       "replacements": [
         {
           "id": "hmag:savagefang"
+        },
+        {
+          "id": "grimoireofgaia:gryphon"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "betteranimalsplus:crab",
@@ -1698,6 +1821,12 @@
       "type": "entity",
       "replacements": [
         {
+          "id": "dungeons2:animated_armor"
+        },
+        {
+          "id": "ddenizens:animated_armor"
+        },
+        {
           "id": "mythsandlegends:possessed_armor"
         },
         {
@@ -1712,6 +1841,12 @@
       "original": "gravestone-extended:gspossessedarmor",
       "type": "entity",
       "replacements": [
+        {
+          "id": "dungeons2:animated_armor"
+        },
+        {
+          "id": "ddenizens:animated_armor"
+        },
         {
           "id": "mythsandlegends:possessed_armor"
         },
@@ -1746,10 +1881,14 @@
       "replacements": [
         {
           "id": "twilightforest:carminite_golem"
+        },
+        {
+          "id": "grimoireofgaia:cobble_golem"
         }
       ],
       "fallback": "minecraft:vindicator",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "twilightforest:skeleton_druid",
@@ -1758,10 +1897,14 @@
       "replacements": [
         {
           "id": "twilightforest:skeleton_druid"
+        },
+        {
+          "id": "mobclasses:bogged_venomshot"
         }
       ],
       "fallback": "minecraft:skeleton",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "quark:glass_item_frame",
@@ -1781,10 +1924,17 @@
       "replacements": [
         {
           "id": "quark:wraith"
+        },
+        {
+          "id": "iceandfire:ghost"
+        },
+        {
+          "id": "ddenizens:shadow"
         }
       ],
       "fallback": "minecraft:vex",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "rats:rat",
@@ -1984,10 +2134,14 @@
       "replacements": [
         {
           "id": "iceandfire:siren"
+        },
+        {
+          "id": "grimoireofgaia:siren"
         }
       ],
       "fallback": "minecraft:drowned",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:gorgon",
@@ -2008,10 +2162,17 @@
       "replacements": [
         {
           "id": "iceandfire:dread_ghoul"
+        },
+        {
+          "id": "dungeons2:ghoul"
+        },
+        {
+          "id": "ddenizens:ghoul"
         }
       ],
       "fallback": "minecraft:husk",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:dread_scuttler",
@@ -2032,10 +2193,14 @@
       "replacements": [
         {
           "id": "iceandfire:dread_beast"
+        },
+        {
+          "id": "alexsmobs:froststalker"
         }
       ],
       "fallback": "minecraft:ravager",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:dread_knight",
@@ -2044,10 +2209,14 @@
       "replacements": [
         {
           "id": "iceandfire:dread_knight"
+        },
+        {
+          "id": "mobclasses:fallen_paladin"
         }
       ],
       "fallback": "minecraft:wither_skeleton",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:dread_thrall",
@@ -2056,10 +2225,14 @@
       "replacements": [
         {
           "id": "iceandfire:dread_thrall"
+        },
+        {
+          "id": "ddenizens:frost_skeleton"
         }
       ],
       "fallback": "minecraft:stray",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:dread_lich",
@@ -2068,10 +2241,14 @@
       "replacements": [
         {
           "id": "iceandfire:dread_lich"
+        },
+        {
+          "id": "irons_spellbooks:cryomancer"
         }
       ],
       "fallback": "minecraft:evoker",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "iceandfire:dread_horse",
@@ -2144,10 +2321,14 @@
       "replacements": [
         {
           "id": "illagerinvasion:inquisitor"
+        },
+        {
+          "id": "irons_spellbooks:magehunter_vindicator"
         }
       ],
       "fallback": "minecraft:vindicator",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "grimoireofgaia:illager_fire",
@@ -2155,10 +2336,14 @@
       "replacements": [
         {
           "id": "illagerinvasion:firecaller"
+        },
+        {
+          "id": "irons_spellbooks:pyromancer"
         }
       ],
       "fallback": "minecraft:evoker",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "grimoireofgaia:harpy_wizard",
@@ -2188,10 +2373,15 @@
       "replacements": [
         {
           "id": "vampirism:advanced_vampire"
+        },
+        {
+          "id": "ancientwarfarenpc:faction.soldier.elite",
+          "faction": "vampire"
         }
       ],
       "fallback": "minecraft:witch",
-      "per": "block"
+      "per": "block",
+      "pick": "first"
     },
     {
       "original": "grimoireofgaia:yeti",

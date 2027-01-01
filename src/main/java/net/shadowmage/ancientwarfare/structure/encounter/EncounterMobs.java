@@ -116,8 +116,9 @@ public final class EncounterMobs {
 			return new Outcome(null, false, false);
 		}
 		boolean single = encounter.single();
-		if (entity instanceof Member member && !entry.faction().isEmpty()) {
-			member.join(entry.faction());
+		String faction = faction(r, entry.faction());
+		if (entity instanceof Member member && !faction.isEmpty()) {
+			member.join(faction);
 		}
 		if (entity instanceof Mob mob) {
 			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), single ? MobSpawnType.STRUCTURE : MobSpawnType.SPAWNER, null);
@@ -214,8 +215,9 @@ public final class EncounterMobs {
 			return null;
 		}
 		entity.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
-		if (entity instanceof Member member && !nbt.getString("factionName").isEmpty()) {
-			member.join(nbt.getString("factionName"));
+		String faction = faction(r, nbt.getString("factionName"));
+		if (entity instanceof Member member && !faction.isEmpty()) {
+			member.join(faction);
 		}
 		if (entity instanceof Mob mob) {
 			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null);
@@ -224,6 +226,11 @@ public final class EncounterMobs {
 			apply(entity, nbt);
 		}
 		return level.addFreshEntity(entity);
+	}
+
+	/** A rule may say whom the one who stands in belongs to. */
+	private static String faction(Replacements.Resolution r, String recorded) {
+		return r.option() == null || r.option().faction().isEmpty() ? recorded : r.option().faction();
 	}
 
 	private static int resistance(Rank rank) {

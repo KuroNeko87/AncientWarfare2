@@ -17,6 +17,7 @@ import net.shadowmage.ancientwarfare.core.client.StationScreen;
 import net.shadowmage.ancientwarfare.npc.network.AWNpcNetwork;
 import net.shadowmage.ancientwarfare.npc.trade.Offer;
 import net.shadowmage.ancientwarfare.npc.trade.Offers;
+import net.shadowmage.ancientwarfare.npc.trade.Money;
 import net.shadowmage.ancientwarfare.npc.trade.TradeMenu;
 import net.shadowmage.ancientwarfare.npc.trade.Trading;
 
@@ -85,7 +86,12 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 	// ---- buying
 
 	private List<Offer> offers() {
-		return menu.shown() == null ? List.of() : menu.shown().list().stream().filter(Offer::usable).toList();
+		return menu.shown() == null ? List.of() : menu.shown().list().stream().filter(TradeScreen::listed).toList();
+	}
+
+	/** Exchanging coins is left out where all money is one. */
+	private static boolean listed(Offer offer) {
+		return offer.usable() && !offer.blank();
 	}
 
 	private static int rows(Offer offer) {
@@ -105,7 +111,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 			ItemStack stack = items.get(i);
 			int sx = x + i % 3 * 18;
 			int sy = y + i / 3 * 18;
-			inset(graphics, sx, sy, 18, 18, price && Trading.count(minecraft.player, stack) < stack.getCount() ? 0xFFB08080 : 0xFF8B8B8B);
+			inset(graphics, sx, sy, 18, 18, price && (!menu.ofPlayer && Money.is(stack) ? !Money.enough(minecraft.player, items) : Trading.count(minecraft.player, stack) < stack.getCount()) ? 0xFFB08080 : 0xFF8B8B8B);
 			graphics.renderItem(stack, sx + 1, sy + 1);
 			graphics.renderItemDecorations(font, stack, sx + 1, sy + 1);
 			if (mouseX >= sx && mouseX < sx + 18 && mouseY >= sy && mouseY < sy + 18 && mouseY >= topPos + TOP && mouseY < topPos + BOTTOM) {
@@ -115,7 +121,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 	}
 
 	private boolean canTrade(Offer offer) {
-		return offer.stock() > 0 && Trading.canPay(minecraft.player, offer);
+		return offer.stock() > 0 && (menu.ofPlayer ? Trading.canPay(minecraft.player, offer) : Trading.canAfford(minecraft.player, offer));
 	}
 
 	/** Two largest units are enough to decide whether to wait. */
@@ -204,7 +210,7 @@ public class TradeScreen extends StationScreen<TradeMenu> {
 		int y = topPos + TOP - scroll;
 		List<Offer> all = menu.shown().list();
 		for (int i = 0; i < all.size(); i++) {
-			if (all.get(i).usable()) {
+			if (listed(all.get(i))) {
 				if (overButton(y, mouseX, mouseY) && canTrade(all.get(i))) {
 					click();
 					PacketDistributor.sendToServer(new AWNpcNetwork.Trade(menu.containerId, i, hasShiftDown()));

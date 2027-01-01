@@ -69,6 +69,8 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-77 | The checks of the bridge to Bannerhost, version 0.3.0 at `822b573` | Linux, finished jar, dedicated server, all three mods | `gradlew interopTest` in the repository of the bridge | 74 of 75 in both runs, another one missing each time: "shoots from there" and "he does not even try". Both are uncertain in themselves, see T-71 | `81d7a1428`, alpha 13 |
 | T-78 | Alpha 13 played by the owner | Windows, his test instance | By hand | A walled Norska town was built in 25 seconds; the world closed in about 3.5 seconds while land was being made. Found: BUG-M6A-03, BUG-M6A-04, people appearing too late, too few sentences | `54fd5813f`, alpha 13 |
 | T-79 | His four findings | Linux, dev server and client | `runGameTestServer`, also with Better Combat; `-Psmoke=town` | 279 of 279 game tests in both; riders on a horse, a polar bear and a pig looked at; 12 people in the street of a town when a player in survival stands there | `aaf89fcd6`, alpha 13.1 |
+| T-80 | Stand-ins and money, M6b-1 | Linux, dev server | `runGameTestServer`; the same with `-PwithJars` and 17 jars: Ice and Fire CE 2.2.4, Vampirism 1.10.14, Numismatic Overhaul 2.0.1, Rustic Recrafted 1.0.4, Dungeons2 3.0.2, Dungeon Denizens 2.0.0, Grimoire of Gaia 6.0.0-alpha.9, Alex's Mobs 1.22.17, Mob Classes 1.2.2, Reliable Gliders 2.2.3 and their libraries | 284 of 284 both times | `<placeholder>`, alpha 13.2 |
+| T-81 | A trader with the money of Numismatic Overhaul, seen by a player | Linux, client | `-Psmoke=money -PwithJars`: pays with a silver coin, change in the purse, too little is refused, is paid in coins | 3 of 3 checks, pictures looked at | `<placeholder>`, alpha 13.2 |
 
 ## Automated, 1.20.1
 

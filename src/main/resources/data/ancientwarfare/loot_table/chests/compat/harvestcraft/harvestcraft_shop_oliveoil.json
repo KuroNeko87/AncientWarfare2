@@ -26,13 +26,10 @@
      "type": "ancientwarfare:item",
      "weight": 5,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "oliveoil"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"oliveoil\",Amount:1000}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {

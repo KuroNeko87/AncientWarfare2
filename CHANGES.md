@@ -198,6 +198,18 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - People of buildings are there when a player is 40 blocks away, and no longer appear in front of him. 1.12.2 used the range of each spawner, mostly 16. `spawners.residents_range = 0` brings that back.
 - People of factions say something else with each click, and have 409 more sentences, written for this port (`aaf89fcd6`). In 1.12.2 each had one for life. `standing.dialogue_goes_on = false` brings that back; the new sentences are in files of their own, `aw_dialogue/more`, so a datapack can take them out.
 
+### Different between alpha 13.1 and alpha 13.2
+
+All in `<placeholder>`.
+
+- Old buildings have more fitting creatures where today's mods are installed: Dungeons2, Dungeon Denizens, Grimoire of Gaia, Iron's Spells, Mob Classes, Alex's Mobs, Bones Uprising, Vampirism and Ice and Fire. Each one is in [docs/entity-replacements.csv](docs/entity-replacements.csv) with its strength.
+- Without Vampirism, vampires are people of Ancient Warfare's vampire faction instead of zombies.
+- Haunted guards and bone knights no longer stand in for ordinary skeletons and flying weapons.
+- Traders of factions can use the coins and the purse of Numismatic Overhaul: `money.provider` in `ancientwarfare-npc-server.toml`. Coins in chests and pockets follow, and a click with coins of Ancient Warfare puts their value into the purse.
+- Foods and crops of Pam's HarvestCraft are those of HarvestCraft 2 where it is installed, instead of bread. Raw fish is fish.
+- Bottles of Rustic are the bottle of the same drink, in trades, chests and buildings. They were "Uncraftable Potions". Its logs are logs; they were apples.
+- Sleeping bags come from Let's Do Camping where Comforts is missing, hang gliders from Reliable Gliders.
+
 ### Different between alpha 8 and alpha 9
 
 - All weapons reach exactly as far as in 1.12.2, with Better Combat too. Alphas 2 to 8 took half a block off there.
@@ -212,7 +224,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role of a faction. `npc_spawner` is the contract for people one hires.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
-- 580 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- 737 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.
 
 ### Converted data

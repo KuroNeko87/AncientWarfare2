@@ -121,6 +121,10 @@ def entry(e, source):
         out.update(type="ancientwarfare:item", name=f"forge:bucketfilled/{fluid}")
     elif ":" in name and not name.startswith("minecraft:"):
         out.update(type="ancientwarfare:item", name=name + (f"/{int(data)}" if data else ""))
+        if name == "rustic:fluid_bottle":  # a bottle of each drink today; the rules ask what was in it
+            tags = [parse(f["tag"])["Fluid"] for f in fs if f["function"].endswith("set_nbt")]
+            out["settings"] = {"Fluid.FluidName": tags[0]["FluidName"].strip('"')}
+            fs = [f for f in fs if not f["function"].endswith("set_nbt")]
     else:
         n = vanilla(name.replace("minecraft:", ""), data)
         if n.startswith("any_"): out.update(type="minecraft:loot_table", name=f"ancientwarfare:chests/parts/{n}")

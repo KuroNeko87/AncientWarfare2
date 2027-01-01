@@ -105,7 +105,7 @@ public class TradeMenu extends AbstractContainerMenu {
 		super.broadcastChanges();
 		if (trader != null && player instanceof ServerPlayer customer && (trader.restock(npc.level().getGameTime()) || !sent)) {
 			sent = true;
-			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, trader.offers().save(customer.registryAccess()), editable && lists.isEmpty() && npc instanceof FactionNpc f ? lists = TradeLists.names(f.faction()) : List.of()));
+			AWNpcNetwork.send(customer, new AWNpcNetwork.OffersMessage(containerId, (ofPlayer || editable ? trader.offers() : Money.shown(trader.offers(), customer.registryAccess())).save(customer.registryAccess()), editable && lists.isEmpty() && npc instanceof FactionNpc f ? lists = TradeLists.names(f.faction()) : List.of()));
 		}
 	}
 

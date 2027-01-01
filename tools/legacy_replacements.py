@@ -17,7 +17,7 @@ import re
 import sys
 
 BLOCKS = """
-ebwizardry:crystal_flower = hexalia:celestial_bloom*60 hexalia:spirit_bloom*30 iceandfire:frost_lily*5 iceandfire:fire_lily*3 iceandfire:lightning_lily*2 | allium | Directive section 5
+ebwizardry:crystal_flower = hexalia:celestial_bloom*600 hexalia:spirit_bloom*300 minecraft:allium*90 iceandfire:frost_lily*5 iceandfire:fire_lily*3 iceandfire:lightning_lily*2 | allium | Directive section 5. The lilies of dragons stay rare where Hexalia is missing
 eplus:advanced_table = @enchanting enchantinginfuser:enchanting_infuser | enchanting_table | Use enchantinginfuser:advanced_enchanting_infuser in high-tier structures by datapack
 ebwizardry:arcane_workbench = @enchanting irons_spellbooks:inscription_table | lectern | Two blocks wide; the fallback is used where the second half has no room
 ebwizardry:crystal_ore = @valuable amethyst_block | stone | Legacy ore was mostly decoration here
@@ -39,18 +39,18 @@ harvestcraft:pamdragonfruit = pamhc2trees:pamdragonfruit | spore_blossom | The f
 harvestcraft:pamcashew = pamhc2trees:pamcashew | hanging_roots | The fruit only stays under leaves, and the old buildings use it bare inside stone; roots hang there instead
 harvestcraft:pammaple = pamhc2trees:pammaple | oak_log | Trunk block
 harvestcraft:olive_sapling = pamhc2trees:olive_sapling natures_spirit:olive_sapling | oak_sapling |
-harvestcraft:pambeancrop = farm_and_charm:strawberry_crop | wheat | No bean crop is installed; age is copied when valid
-harvestcraft:pamryecrop = farm_and_charm:barley_crop | wheat |
-harvestcraft:pambarleycrop = farm_and_charm:barley_crop | wheat |
-harvestcraft:pamcabbagecrop = farmersdelight:cabbages | beetroots |
-harvestcraft:pamlettucecrop = farmersdelight:cabbages farm_and_charm:lettuce_crop | beetroots |
-harvestcraft:pampeascrop = farmersdelight:cabbages | potatoes | No pea crop is installed
-harvestcraft:pamonioncrop = farmersdelight:onions farm_and_charm:onion_crop | carrots |
-harvestcraft:pamoatscrop = farm_and_charm:oat_crop | wheat |
-harvestcraft:pamcorncrop = farm_and_charm:corn_crop{half=lower} | wheat | Only the bottom half was recorded
+harvestcraft:pambeancrop = pamhc2crops:pambeancrop farm_and_charm:strawberry_crop | wheat | No bean crop is installed; age is copied when valid
+harvestcraft:pamryecrop = pamhc2crops:pamryecrop farm_and_charm:barley_crop | wheat |
+harvestcraft:pambarleycrop = pamhc2crops:pambarleycrop farm_and_charm:barley_crop | wheat |
+harvestcraft:pamcabbagecrop = pamhc2crops:pamcabbagecrop farmersdelight:cabbages | beetroots |
+harvestcraft:pamlettucecrop = pamhc2crops:pamlettucecrop farmersdelight:cabbages farm_and_charm:lettuce_crop | beetroots |
+harvestcraft:pampeascrop = pamhc2crops:pampeascrop farmersdelight:cabbages | potatoes | No pea crop is installed
+harvestcraft:pamonioncrop = pamhc2crops:pamonioncrop farmersdelight:onions farm_and_charm:onion_crop | carrots |
+harvestcraft:pamoatscrop = pamhc2crops:pamoatscrop farm_and_charm:oat_crop | wheat |
+harvestcraft:pamcorncrop = pamhc2crops:pamcorncrop farm_and_charm:corn_crop{half=lower} | wheat | Only the bottom half was recorded
 harvestcraft:apiary = rustic:apiary beehive | beehive | Bees are not created
 harvestcraft:beehive = rustic:beehive bee_nest | bee_nest |
-harvestcraft:windygarden = tall_grass{half=lower} | grass |
+harvestcraft:windygarden = tall_grass{half=lower} | short_grass |
 harvestcraft:well = water_cauldron{level=3} | water_cauldron{level=3} |
 harvestcraft:chocolatesprinklecake = cake | cake |
 comforts:hammock_silver = comforts:hammock_light_gray | light_gray_wool | Silver became light gray in 1.13
@@ -90,7 +90,7 @@ spookybiomes:ghostly_sapling = birch_sapling | birch_sapling |
 byg:aspen_sapling = natures_spirit:aspen_sapling | birch_sapling |
 futuremc:grindstone = grindstone | grindstone |
 minecraftfuture:grindstone = grindstone | grindstone |
-biomesoplenty:plant_1 = tall_grass{half=lower} | grass | Wild barley
+biomesoplenty:plant_1 = tall_grass{half=lower} | short_grass | Wild barley
 biomesoplenty:mud = mud | mud |
 rats:garbage_pile = coarse_dirt | coarse_dirt |
 rats:rattrap = oak_pressure_plate | oak_pressure_plate |
@@ -106,8 +106,8 @@ quark:sandstone_new = quark:sandstone_bricks | smooth_sandstone |
 quark:marble = calcite | calcite |
 quark:slate = deepslate | deepslate |
 quark:carved_wood = chiseled_bookshelf | oak_planks |
-quark:stained_clay_tiles_cyan_stairs = quark:cyan_shingles_stairs | prismarine_brick_stairs |
-quark:stained_clay_tiles_cyan_slab = quark:cyan_shingles_slab | prismarine_brick_slab |
+quark:stained_clay_tiles_cyan_stairs = quark:cyan_shingles_stairs arts_and_crafts:cyan_terracotta_shingle_stairs | prismarine_brick_stairs |
+quark:stained_clay_tiles_cyan_slab = quark:cyan_shingles_slab arts_and_crafts:cyan_terracotta_shingle_slab | prismarine_brick_slab |
 quark:stained_clay_tiles = quark:cyan_shingles | cyan_terracotta |
 quark:smoker = smoker | smoker |
 dungeontactics:trap_fire = magma_block | magma_block | Trap is not reproduced
@@ -229,23 +229,23 @@ NO_CONTENTS = {"waystones:waystone", "ebwizardry:arcane_workbench", "xreliquary:
                "ebwizardry:runestone_pedestal", "ebwizardry:transportation_stone"}
 
 ENTITIES = """
-primitivemobs:haunted_tool = mythsandlegends:possessed_armor*45 minecraft:vex*45 legendary_monsters:haunted_guard*10 | vex | Haunted Guard (50 health, 11 attack, 10 armor) is too strong to be the usual choice in 161 templates
-primitivemobs:skeleton_warrior = born_in_chaos_v1:decrepit_skeleton*50 minecraft:skeleton*40 grimoireofgaia:bone_knight*10 | skeleton | Bone Knight (80 health, 8 attack, 8 armor) is too strong to be the usual choice in 156 templates
+primitivemobs:haunted_tool = dungeons2:animated_weapon ddenizens:animated_weapon mythsandlegends:possessed_armor | vex | The haunted guard (50 health, 11 attack, 10 armor) was one in ten before and is out: no elite instead of something ordinary
+primitivemobs:skeleton_warrior = dungeons2:skeleton_warrior ddenizens:skeleton_warrior born_in_chaos_v1:decrepit_skeleton | skeleton | The bone knight (80 health, 8 attack, 8 armor) was one in ten before and is out: no elite instead of something ordinary
 primitivemobs:support_creeper = born_in_chaos_v1:phantom_creeper | creeper |
 primitivemobs:treasure_slime = alexsmobs:mimicube | slime |
 thesummoner:summoner = irons_spellbooks:necromancer illagerinvasion:necromancer | evoker |
-vampirism:vampire = same vampirism:vampire | zombie |
-vampirism:advanced_vampire = same vampirism:advanced_vampire | vindicator |
+vampirism:vampire = same vampirism:vampire ancientwarfarenpc:faction.soldier@vampire | zombie |
+vampirism:advanced_vampire = same vampirism:advanced_vampire ancientwarfarenpc:faction.soldier.elite@vampire | vindicator |
 mowziesmobs:naga = same mowziesmobs:naga | phantom |
 ebwizardry:evil_wizard = irons_spellbooks:pyromancer*50 irons_spellbooks:cryomancer*50 | witch |
 ebwizardry:wizard = ancientwarfarenpc:faction.spellcaster irons_spellbooks:apothecarist | wandering_trader | Friendly
-ebwizardry:shadow_wraith = twilightforest:wraith | vex |
+ebwizardry:shadow_wraith = twilightforest:wraith iceandfire:ghost ddenizens:shadow | vex |
 ebwizardry:frost_sigil = none | none | A spell trap, not a creature
 ebwizardry:lightning_sigil = none | none | A spell trap, not a creature
 explorercraft:wizard = ancientwarfarenpc:faction.spellcaster | wandering_trader |
-mocreatures:werewolf = mowziesmobs:elokosa_howler twilightforest:mist_wolf | wolf | 
+mocreatures:werewolf = mowziesmobs:elokosa_howler twilightforest:mist_wolf grimoireofgaia:werecat | wolf | 
 primitivemobs:trollager = iceandfire:troll | ravager |
-primitivemobs:bewitched_tome = twilightforest:death_tome | vex |
+primitivemobs:bewitched_tome = twilightforest:death_tome grimoireofgaia:deathword | vex |
 primitivemobs:mimic = grimoireofgaia:mimic | zombie |
 primitivemobs:traveling_merchant = ancientwarfarenpc:faction.trader | wandering_trader |
 primitivemobs:mother_spider = born_in_chaos_v1:mother_spider | spider |
@@ -261,50 +261,50 @@ primitivemobs:chameleon = dragnreptiles:chameleon | frog |
 primitivemobs:grovesprite = iceandfire:pixie | allay |
 primitivemobs:harpy = grimoireofgaia:harpy hmag:harpy | phantom |
 mod_lavacow:raven = twilightforest:raven fowlplay:raven | parrot |
-mod_lavacow:scarecrow = born_in_chaos_v1:pumpkin_dunce | husk |
+mod_lavacow:scarecrow = born_in_chaos_v1:pumpkin_dunce ddenizens:headless | husk |
 mod_lavacow:mimic = grimoireofgaia:mimic | zombie |
 mod_lavacow:banshee = grimoireofgaia:banshee hmag:banshee | vex |
-mod_lavacow:zombiemushroom = born_in_chaos_v1:decaying_zombie | zombie |
-mod_lavacow:undertaker = born_in_chaos_v1:zombie_lumberjack | husk |
+mod_lavacow:zombiemushroom = born_in_chaos_v1:decaying_zombie grimoireofgaia:matango | zombie |
+mod_lavacow:undertaker = born_in_chaos_v1:zombie_lumberjack dungeons2:grave_zombie ddenizens:grave_zombie | husk |
 mod_lavacow:boneworm = iceandfire:dread_scuttler | silverfish |
-mod_lavacow:unburied = born_in_chaos_v1:decaying_zombie | zombie |
+mod_lavacow:unburied = born_in_chaos_v1:decaying_zombie dungeons2:grave_zombie ddenizens:grave_zombie | zombie |
 mod_lavacow:ptera = alexsmobs:soul_vulture | phantom |
 mod_lavacow:undeadswine = | zoglin |
-mod_lavacow:foglet = born_in_chaos_v1:restless_spirit | vex |
+mod_lavacow:foglet = born_in_chaos_v1:restless_spirit iceandfire:ghost ddenizens:shadow | vex |
 mod_lavacow:ghostray = iceandfire:ghost | phantom |
 mod_lavacow:ithaqua = twilightforest:winter_wolf twilightforest:yeti | stray | Legacy boss replaced with an ordinary mob
 mod_lavacow:piranha = naturalist:piranha | pufferfish |
 dungeonmobs:dmshrieker =  | none | A shrieking mushroom; use an AW sound block or sculk shrieker where wanted
-dungeonmobs:dmhookhorror = iceandfire:dread_beast | ravager |
-dungeonmobs:dmvampire = vampirism:vampire | vindicator |
-dungeonmobs:dmghoul = iceandfire:dread_ghoul born_in_chaos_v1:decaying_zombie | husk |
-dungeonmobs:dmbeholder = grimoireofgaia:behender | guardian |
+dungeonmobs:dmhookhorror = iceandfire:dread_beast dungeons2:margoyle ddenizens:margoyle | ravager |
+dungeonmobs:dmvampire = vampirism:vampire ancientwarfarenpc:faction.soldier@vampire | vindicator |
+dungeonmobs:dmghoul = iceandfire:dread_ghoul born_in_chaos_v1:decaying_zombie dungeons2:ghoul ddenizens:ghoul | husk |
+dungeonmobs:dmbeholder = dungeons2:beholder ddenizens:beholder grimoireofgaia:behender | guardian |
 dungeonmobs:dmrustmonster = twilightforest:slime_beetle | spider |
 dungeonmobs:dmcavefisher = grimoireofgaia:arachne | cave_spider |
 dungeonmobs:dmtroll = twilightforest:troll iceandfire:troll | ravager |
-dungeonmobs:dmumberhulk = twilightforest:pinch_beetle | ravager |
+dungeonmobs:dmumberhulk = twilightforest:pinch_beetle dungeons2:margoyle ddenizens:margoyle | ravager |
 dungeonmobs:dmillithid = irons_spellbooks:cultist | evoker |
 dungeonmobs:dmeldermob = grimoireofgaia:creep | vex |
-dungeonmobs:dmghost = iceandfire:ghost hmag:ghost | vex |
+dungeonmobs:dmghost = iceandfire:ghost hmag:ghost ddenizens:shadow | vex |
 dungeonmobs:dmrakshasa = grimoireofgaia:werecat | vindicator |
 dungeonmobs:dmdestrachan = alexsmobs:skreecher | zombie |
-dungeonmobs:dmmanticore = hmag:savagefang | ravager |
+dungeonmobs:dmmanticore = hmag:savagefang grimoireofgaia:gryphon | ravager |
 mocreatures:snail = naturalist:snail crittersandcompanions:snail | none |
-mocreatures:rat = naturalist:rat caverns_and_chasms:rat | silverfish |
+mocreatures:rat = dungeons2:rat ddenizens:rat naturalist:rat caverns_and_chasms:rat | silverfish |
 mocreatures:mouse = faunify:mouse | rabbit |
-mocreatures:silverskeleton = born_in_chaos_v1:skeleton_thrasher cataclysm:draugr | stray |
+mocreatures:silverskeleton = born_in_chaos_v1:skeleton_thrasher cataclysm:draugr bones_uprising:skeleton_warrior | stray |
 mocreatures:ant = grimoireofgaia:ant naturalist:ant | silverfish |
 mocreatures:horsemob = dragnlivestock:o_horse | skeleton_horse |
-mocreatures:manticore = hmag:savagefang | ravager |
+mocreatures:manticore = hmag:savagefang grimoireofgaia:gryphon | ravager |
 mocreatures:cod = dragnlivestock:o_cod | cod |
-mocreatures:wraith = twilightforest:wraith | vex |
+mocreatures:wraith = twilightforest:wraith iceandfire:ghost ddenizens:shadow | vex |
 mocreatures:flamewraith = undead_unleashed:flamebreather | blaze |
 mocreatures:crocodile = naturalist:alligator alexsmobs:crocodile | none |
 mocreatures:roach = alexsmobs:cockroach | silverfish |
 mocreatures:firefly = naturalist:firefly | none |
 mocreatures:scorpion = naturalist:jungle_scorpion naturalist:desert_scorpion hmag:scorpion | cave_spider |
-mocreatures:fireogre = hmag:ogre | ravager |
-mocreatures:greenogre = hmag:ogre | ravager |
+mocreatures:fireogre = hmag:ogre iceandfire:troll | ravager |
+mocreatures:greenogre = hmag:ogre iceandfire:troll | ravager |
 mocreatures:cricket = dragnreptiles:cricket faunify:grasshopper | none |
 mocreatures:dragonfly = naturalist:dragonfly crittersandcompanions:dragonfly | none |
 mocreatures:bee = dragnlivestock:o_bee | bee |
@@ -360,8 +360,8 @@ reptilemod:croc = alexsmobs:crocodile | none |
 astikorcarts:mobcart = dragnlivestock:livestock_wagon | none | Needs a check that the wagon works without its driver
 astikorcarts:cargocart = dragnlivestock:goods_cart | none |
 astikorcarts:plowcart = dragnlivestock:plow | none |
-eerieentities:cursed_armor = mythsandlegends:possessed_armor irons_spellbooks:cursed_armor_stand | zombie |
-gravestone-extended:gspossessedarmor = mythsandlegends:possessed_armor irons_spellbooks:cursed_armor_stand | zombie |
+eerieentities:cursed_armor = dungeons2:animated_armor ddenizens:animated_armor mythsandlegends:possessed_armor irons_spellbooks:cursed_armor_stand | zombie |
+gravestone-extended:gspossessedarmor = dungeons2:animated_armor ddenizens:animated_armor mythsandlegends:possessed_armor irons_spellbooks:cursed_armor_stand | zombie |
 gravestone-extended:gsvampirebat = | bat |
 gravestone-extended:gsskeletonraider = born_in_chaos_v1:decrepit_skeleton | skeleton |
 vampirism:converted_sheep = same vampirism:converted_sheep | sheep |
@@ -369,15 +369,15 @@ vampirism:converted_creature = same vampirism:converted_creature | cow |
 vampirism:converted_horse = same vampirism:converted_horse | skeleton_horse |
 mowziesmobs:foliaath = same mowziesmobs:foliaath | none |
 mowziesmobs:frostmaw = same mowziesmobs:frostmaw | polar_bear | World boss; stays only where the original structure had it
-mowziesmobs:ferrous_wroughtnaut = same mowziesmobs:ferrous_wroughtnaut | vindicator | World boss; stays only where the original structure had it
+mowziesmobs:ferrous_wroughtnaut = same mowziesmobs:ferrous_wroughtnaut dungeons2:animated_armor ddenizens:animated_armor | vindicator | World boss; stays only where the original structure had it
 mowziesmobs:grottol = same mowziesmobs:grottol | silverfish |
 mowziesmobs:barakoana = mowziesmobs:umvuthana_raptor grimoireofgaia:goblin_feral | pillager | Barakoa were renamed Umvuthana
 mowziesmobs:barakoaya = mowziesmobs:umvuthana_crane grimoireofgaia:shaman | witch | Barakoa were renamed Umvuthana
 mowziesmobs:barako = mowziesmobs:umvuthi | evoker | Renamed; world boss, stays only where the original structure had it
-twilightforest:tower_golem = twilightforest:carminite_golem | vindicator | Renamed
-twilightforest:skeleton_druid = same twilightforest:skeleton_druid | skeleton |
+twilightforest:tower_golem = twilightforest:carminite_golem grimoireofgaia:cobble_golem | vindicator | Renamed
+twilightforest:skeleton_druid = same twilightforest:skeleton_druid mobclasses:bogged_venomshot | skeleton |
 quark:glass_item_frame = quark:glass_frame | glow_item_frame | Renamed
-quark:wraith = same quark:wraith | vex |
+quark:wraith = same quark:wraith iceandfire:ghost ddenizens:shadow | vex |
 rats:rat = naturalist:rat caverns_and_chasms:rat | silverfish |
 rats:black_death = irons_spellbooks:necromancer | witch | Legacy boss replaced with an ordinary mob
 rats:plague_doctor = irons_spellbooks:apothecarist | wandering_trader |
@@ -395,25 +395,25 @@ iceandfire:if_pixie = iceandfire:pixie | allay | Renamed
 iceandfire:dragonskull = iceandfire:dragon_skull | none | Renamed; decoration
 iceandfire:snowvillager = villager | villager | Removed by IaF; the snowy villager type stands in
 iceandfire:cyclops = same iceandfire:cyclops | ravager |
-iceandfire:siren = same iceandfire:siren | drowned |
+iceandfire:siren = same iceandfire:siren grimoireofgaia:siren | drowned |
 iceandfire:gorgon = same iceandfire:gorgon | witch |
-iceandfire:dread_ghoul = same iceandfire:dread_ghoul | husk |
+iceandfire:dread_ghoul = same iceandfire:dread_ghoul dungeons2:ghoul ddenizens:ghoul | husk |
 iceandfire:dread_scuttler = same iceandfire:dread_scuttler | spider |
-iceandfire:dread_beast = same iceandfire:dread_beast | ravager |
-iceandfire:dread_knight = same iceandfire:dread_knight | wither_skeleton |
-iceandfire:dread_thrall = same iceandfire:dread_thrall | stray |
-iceandfire:dread_lich = same iceandfire:dread_lich | evoker |
+iceandfire:dread_beast = same iceandfire:dread_beast alexsmobs:froststalker | ravager |
+iceandfire:dread_knight = same iceandfire:dread_knight mobclasses:fallen_paladin | wither_skeleton |
+iceandfire:dread_thrall = same iceandfire:dread_thrall ddenizens:frost_skeleton | stray |
+iceandfire:dread_lich = same iceandfire:dread_lich irons_spellbooks:cryomancer | evoker |
 iceandfire:dread_horse = same iceandfire:dread_horse | skeleton_horse |
 iceandfire:amphithere = same iceandfire:amphithere | parrot |
 iceandfire:hippogryph = same iceandfire:hippogryph | horse |
 iceandfire:hippocampus = same iceandfire:hippocampus | dolphin |
 grimoireofgaia:butler = | villager |
 grimoireofgaia:beholder = grimoireofgaia:behender | guardian |
-grimoireofgaia:illager_inquisitor = illagerinvasion:inquisitor | vindicator |
-grimoireofgaia:illager_fire = illagerinvasion:firecaller | evoker |
+grimoireofgaia:illager_inquisitor = illagerinvasion:inquisitor irons_spellbooks:magehunter_vindicator | vindicator |
+grimoireofgaia:illager_fire = illagerinvasion:firecaller irons_spellbooks:pyromancer | evoker |
 grimoireofgaia:harpy_wizard = grimoireofgaia:wizard_harpy | phantom | Renamed
 grimoireofgaia:selkie = grimoireofgaia:cecaelia | drowned |
-grimoireofgaia:vampire = vampirism:advanced_vampire | witch |
+grimoireofgaia:vampire = vampirism:advanced_vampire ancientwarfarenpc:faction.soldier.elite@vampire | witch |
 grimoireofgaia:yeti = twilightforest:yeti | polar_bear |
 grimoireofgaia:witch = same grimoireofgaia:witch | witch |
 grimoireofgaia:trader = same grimoireofgaia:trader | wandering_trader |
@@ -463,21 +463,127 @@ ebwizardry:wizard_leggings* = irons_spellbooks:wizard_leggings | leather_legging
 ebwizardry:wizard_boots* = irons_spellbooks:wizard_boots | leather_boots |
 ebwizardry:*wand* = irons_spellbooks:graybeard_staff | stick |
 iceandfire:sapphire_gem = | lapis_lazuli |
-comforts:sleeping_bag = comforts:sleeping_bag_red | red_bed |
+comforts:sleeping_bag = comforts:sleeping_bag_red camping:sleeping_bag_red | red_bed |
 exoticbirds:phoenix_dust = | blaze_powder |
-rustic:fluid_bottle = | potion |
+rustic:fluid_bottle = | beetroot_soup | Something red to drink; what was in it is asked below. Not honey, which traders buy for much more than an ale
+rustic:log = rustic:log_olive | oak_log |
+rustic:log/1 = rustic:log_ironwood | oak_log |
+rustic:planks/1 = rustic:planks_ironwood | oak_planks |
+rustic:sapling = rustic:sapling_olive | oak_sapling |
+rustic:sapling/1 = rustic:sapling_ironwood | oak_sapling |
+rustic:leaves = rustic:leaves_olive | oak_leaves |
+rustic:ironwood_slab_item = rustic:ironwood_slab | oak_slab |
+forge:bucketfilled/oliveoil = rustic:fluid_bucket_olive_oil | none |
+openglider:* = reliable_gliders:glider | none |
+biomesoplenty:plant_1* = farm_and_charm:barley | wheat | Wild barley
 grimoireofgaia:shield_prop = | shield |
 grimoireofgaia:weapon_prop_axe_wood = | wooden_axe |
 grimoireofgaia:weapon_prop_sword_gold = | golden_sword |
 grimoireofgaia:weapon_prop_sword_wood = | wooden_sword |
 grimoireofgaia:weapon_prop* = | iron_sword |
 explorercraft:cheese = | bread |
+explorercraft:rice_straw = | wheat |
+explorercraft:rice_bowl = | mushroom_stew |
+explorercraft:leek_bowl = | mushroom_stew |
+explorercraft:rice = pamhc2crops:riceitem | wheat |
+explorercraft:leek = pamhc2crops:leekitem | carrot |
 explorercraft:* = | emerald |
 harvestcraft:honeycombitem = | honeycomb |
 harvestcraft:waxcombitem = | honeycomb |
 harvestcraft:grubitem = | rotten_flesh |
 harvestcraft:barleyitem = | wheat |
 harvestcraft:queenbeeitem = | honeycomb |
+harvestcraft:apple_sapling = pamhc2trees:apple_sapling | oak_sapling |
+harvestcraft:applepieitem = pamhc2foodcore:applepieitem | bread |
+harvestcraft:bakedsweetpotatoitem = pamhc2crops:bakedsweetpotatoitem | bread |
+harvestcraft:bakewareitem = pamhc2foodcore:bakewareitem | bowl |
+harvestcraft:barleyseeditem = pamhc2crops:barleyseeditem | wheat_seeds |
+harvestcraft:beanitem = pamhc2crops:beanitem | bread |
+harvestcraft:beanseeditem = pamhc2crops:beanseeditem | wheat_seeds |
+harvestcraft:biscuititem = pamhc2foodextended:biscuititem | bread |
+harvestcraft:blackpepperitem = pamhc2foodextended:blackpepperitem | bread |
+harvestcraft:blueberrypieitem = pamhc2foodextended:blueberrypieitem | bread |
+harvestcraft:cabbageitem = pamhc2crops:cabbageitem | bread |
+harvestcraft:cabbageseeditem = pamhc2crops:cabbageseeditem | wheat_seeds |
+harvestcraft:cherrypieitem = pamhc2foodextended:cherrypieitem | bread |
+harvestcraft:chickenpotpieitem = pamhc2foodcore:chickenpotpieitem | bread |
+harvestcraft:cinnamonbreaditem = pamhc2foodextended:cinnamonbreaditem | bread |
+harvestcraft:cinnamonitem = pamhc2trees:cinnamonitem | bread |
+harvestcraft:cinnamonsugardonutitem = pamhc2foodextended:cinnamonsugardonutitem | bread |
+harvestcraft:cocoapowderitem = pamhc2foodcore:cocoapowderitem | bread |
+harvestcraft:coffeebeanitem = pamhc2crops:coffeebeanitem | bread |
+harvestcraft:cornitem = pamhc2crops:cornitem | bread |
+harvestcraft:cottonitem = pamhc2crops:cottonitem | string |
+harvestcraft:cottonseeditem = pamhc2crops:cottonseeditem | wheat_seeds |
+harvestcraft:croissantitem = pamhc2foodextended:croissantitem | bread |
+harvestcraft:currypowderitem = pamhc2foodextended:currypowderitem | bread |
+harvestcraft:doughitem = pamhc2foodcore:doughitem | bread |
+harvestcraft:festivalbreaditem = pamhc2foodextended:festivalbreaditem | bread |
+harvestcraft:fishandchipsitem = pamhc2foodcore:fishandchipsitem | bread |
+harvestcraft:fishdinneritem = pamhc2foodextended:fishdinneritem | bread |
+harvestcraft:fivespiceitem = pamhc2foodextended:fivespiceitem | bread |
+harvestcraft:flaxitem = pamhc2crops:flaxitem | string |
+harvestcraft:flaxseeditem = pamhc2crops:flaxseeditem | wheat_seeds |
+harvestcraft:flouritem = pamhc2foodcore:flouritem | bread |
+harvestcraft:friesitem = pamhc2foodcore:friesitem | bread |
+harvestcraft:garlicitem = pamhc2crops:garlicitem | bread |
+harvestcraft:garlicseeditem = pamhc2crops:garlicseeditem | wheat_seeds |
+harvestcraft:gingeritem = pamhc2crops:gingeritem | bread |
+harvestcraft:gingersodaitem = pamhc2foodextended:gingersodaitem | bread |
+harvestcraft:groundbeefitem = pamhc2foodcore:groundbeefitem | bread |
+harvestcraft:groundchickenitem = pamhc2foodcore:groundchickenitem | bread |
+harvestcraft:groundcinnamonitem = pamhc2foodextended:groundcinnamonitem | bread |
+harvestcraft:groundmuttonitem = pamhc2foodcore:groundmuttonitem | bread |
+harvestcraft:groundnutmegitem = pamhc2foodextended:groundnutmegitem | bread |
+harvestcraft:groundporkitem = pamhc2foodcore:groundporkitem | bread |
+harvestcraft:imitationcrabsticksitem = pamhc2foodextended:imitationcrabsticksitem | bread |
+harvestcraft:lavendershortbreaditem = pamhc2foodextended:lavendershortbreaditem | bread |
+harvestcraft:leekitem = pamhc2crops:leekitem | bread |
+harvestcraft:leekseeditem = pamhc2crops:leekseeditem | wheat_seeds |
+harvestcraft:lemon_sapling = pamhc2trees:lemon_sapling | oak_sapling |
+harvestcraft:liverandonionsitem = pamhc2foodextended:liverandonionsitem | bread |
+harvestcraft:mincepieitem = pamhc2foodextended:mincepieitem | bread |
+harvestcraft:mixingbowlitem = pamhc2foodcore:mixingbowlitem | bowl |
+harvestcraft:mustardseedsitem = pamhc2crops:mustardseedsitem | bread |
+harvestcraft:nutmegitem = pamhc2trees:nutmegitem | bread |
+harvestcraft:oatsitem = pamhc2crops:oatsitem | bread |
+harvestcraft:oatsseeditem = pamhc2crops:oatsseeditem | wheat_seeds |
+harvestcraft:oliveitem = pamhc2trees:oliveitem | bread |
+harvestcraft:onionitem = pamhc2crops:onionitem | bread |
+harvestcraft:onionseeditem = pamhc2crops:onionseeditem | wheat_seeds |
+harvestcraft:pampaperbark = pamhc2trees:pampaperbark | birch_log |
+harvestcraft:paperbark_sapling = pamhc2trees:paperbark_sapling | oak_sapling |
+harvestcraft:peanutbuttercookiesitem = pamhc2foodextended:peanutbuttercookiesitem | bread |
+harvestcraft:peasitem = pamhc2crops:peasitem | bread |
+harvestcraft:peasseeditem = pamhc2crops:peasseeditem | wheat_seeds |
+harvestcraft:potitem = pamhc2foodcore:potitem | bowl |
+harvestcraft:refriedbeansitem = pamhc2foodextended:refriedbeansitem | bread |
+harvestcraft:riceitem = pamhc2crops:riceitem | bread |
+harvestcraft:riceseeditem = pamhc2crops:riceseeditem | wheat_seeds |
+harvestcraft:rootbeerfloatitem = pamhc2foodextended:rootbeerfloatitem | bread |
+harvestcraft:ryeitem = pamhc2crops:ryeitem | bread |
+harvestcraft:ryeseeditem = pamhc2crops:ryeseeditem | wheat_seeds |
+harvestcraft:saltitem = pamhc2foodcore:saltitem | bread |
+harvestcraft:shepardspieitem = pamhc2foodextended:shepardspieitem | bread |
+harvestcraft:skilletitem = pamhc2foodcore:skilletitem | bowl |
+harvestcraft:softpretzelitem = pamhc2foodcore:softpretzelitem | bread |
+harvestcraft:spiceleafitem = pamhc2crops:spiceleafitem | bread |
+harvestcraft:spiceleafseeditem = pamhc2crops:spiceleafseeditem | wheat_seeds |
+harvestcraft:strawberrypieitem = pamhc2foodextended:strawberrypieitem | bread |
+harvestcraft:sugarcookieitem = pamhc2foodextended:sugarcookieitem | bread |
+harvestcraft:surfandturfitem = pamhc2foodextended:surfandturfitem | bread |
+harvestcraft:sweetpotatoitem = pamhc2crops:sweetpotatoitem | bread |
+harvestcraft:turnipitem = pamhc2crops:turnipitem | bread |
+harvestcraft:whitemushroomitem = pamhc2crops:whitemushroomitem | bread |
+harvestcraft:zucchinifriesitem = pamhc2foodextended:zucchinifriesitem | bread |
+harvestcraft:hardenedleatheritem = | leather |
+harvestcraft:hardenedleatherhelmitem = | leather_helmet |
+harvestcraft:hardenedleatherchestitem = | leather_chestplate |
+harvestcraft:hardenedleatherleggingsitem = | leather_leggings |
+harvestcraft:hardenedleatherbootsitem = | leather_boots |
+harvestcraft:wovencottonitem = | white_wool |
+harvestcraft:beetsoupitem = | beetroot_soup |
+harvestcraft:*rawitem = | cod | Fish
 harvestcraft:*seeditem = | wheat_seeds |
 harvestcraft:* = | bread | Foods without a listed match become bread so provisions stay edible
 xreliquary:* = | glowstone_dust |
@@ -494,11 +600,47 @@ spartanweaponry:*gold = | golden_sword |
 spartanweaponry:* = | iron_sword |
 spartanshields:* = | shield |
 gemsplusplus:* = | amethyst_shard |
+betteranimalsplus:*egg = | egg |
+betteranimalsplus:goatmilk = | milk_bucket |
+betteranimalsplus:goatcheese = dragnlivestock:cheese | bread |
+betteranimalsplus:turkey*raw = wildernature:turkey_meat | chicken |
+betteranimalsplus:pheasantraw = | chicken |
 betteranimalsplus:* = | leather |
 mod_lavacow:* = | rotten_flesh |
 mocreatures:* = | leather |
 simplytea:* = | sugar |
 ebwizardry:* = | paper |
+rustic:wildberries = | sweet_berries |
+rustic:grape_stem = | vine |
+rustic:tomato = | beetroot |
+rustic:bee = | honeycomb |
+rustic:wildberry_bush = | azalea |
+rustic:slate = | cobbled_deepslate |
+rustic:honeycomb = | honeycomb |
+rustic:beeswax = | honeycomb |
+rustic:chili_pepper_seeds = | beetroot_seeds |
+rustic:apple_seeds = | cherry_sapling |
+rustic:ironberries = | glow_berries |
+rustic:tomato_seeds = | torchflower_seeds |
+rustic:grapes = | melon_slice |
+rustic:vase = | flower_pot |
+rustic:liquid_barrel = | barrel |
+rustic:barrel = | barrel |
+rustic:brewing_barrel = | barrel |
+rustic:olives = | cocoa_beans |
+rustic:chili_pepper = | carrot |
+rustic:apiary = | beehive |
+rustic:beehive = | bee_nest |
+rustic:book = | book |
+rustic:marsh_mallow = | sugar |
+rustic:crushing_tub = | composter |
+rustic:table_ironwood = | dark_oak_slab |
+rustic:chair_ironwood = | dark_oak_stairs |
+rustic:stairs_ironwood = | dark_oak_stairs |
+rustic:ironwood_door = | dark_oak_door |
+rustic:fence_ironwood = | dark_oak_fence |
+rustic:fence_gate_ironwood = | dark_oak_fence_gate |
+rustic:aloe_vera = | cactus |
 rustic:*seeds = | wheat_seeds |
 rustic:* = | apple |
 iceandfire:silver_ingot = | iron_ingot |
@@ -525,6 +667,26 @@ charm:bound_compass = | compass |
 charm:gold_lantern = | lantern |
 traverse:fir_planks = | spruce_planks |
 solcarrot:food_book = | book |
+"""
+
+# Items told apart by their data: "item path value"
+ITEM_DATA = """
+rustic:fluid_bottle Fluid.FluidName ale = rustic:fluid_bottle_ale | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName alewort = rustic:fluid_bottle_ale_wort | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName ambrosia = rustic:fluid_bottle_ambrosia | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName applejuice = rustic:fluid_bottle_apple_juice | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName cider = rustic:fluid_bottle_cider | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName goldenapplejuice = rustic:fluid_bottle_golden_apple_juice | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName grapejuice = rustic:fluid_bottle_grape_juice | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName honey = rustic:fluid_bottle_honey | honey_bottle |
+rustic:fluid_bottle Fluid.FluidName ironberryjuice = rustic:fluid_bottle_ironberry_juice | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName ironwine = rustic:fluid_bottle_iron_wine | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName mead = rustic:fluid_bottle_mead | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName oliveoil = rustic:fluid_bottle_olive_oil | honey_bottle |
+rustic:fluid_bottle Fluid.FluidName vantaoil = rustic:fluid_bottle_vanta_oil | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName wildberryjuice = rustic:fluid_bottle_wildberry_juice | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName wildberrywine = rustic:fluid_bottle_wildberry_wine | beetroot_soup |
+rustic:fluid_bottle Fluid.FluidName wine = rustic:fluid_bottle_wine | beetroot_soup |
 """
 
 LOOT = """
@@ -561,7 +723,7 @@ def full(i):
 
 
 def parse_option(text):
-    m = re.fullmatch(r"([a-z0-9_.:/-]+)(?:\{([^}]*)\})?(?:\*(\d+))?", text)
+    m = re.fullmatch(r"([a-z0-9_.:/-]+)(?:\{([^}]*)\})?(?:\*(\d+))?(?:@([a-z_]+))?", text)
     if not m:
         raise SystemExit("bad option " + text)
     out = {"id": full(m[1])}
@@ -569,6 +731,8 @@ def parse_option(text):
         out["properties"] = dict(p.split("=") for p in m[2].split(","))
     if m[3]:
         out["weight"] = int(m[3])
+    if m[4]:
+        out["faction"] = m[4]
     return out
 
 
@@ -660,10 +824,16 @@ def main():
         rule["fallback"] = full(fallback[0])
         out["block"][block.split(":")[0]].append(rule)
 
+    for legacy, options, fallback, note in lines(ITEM_DATA):
+        item, path, value = legacy.split()
+        out["item"][item.split(":")[0]].append({"original": item, "type": "item", "original_properties": {path: value}, "priority": -90,
+                                                "replacements": [parse_option(o) for o in options], "fallback": full(fallback[0])})
+
     root = os.path.join(port, "src/main/resources/data/ancientwarfare/aw_replacements/legacy")
     for d, _, fs in os.walk(root):
         for f in fs:
-            os.remove(os.path.join(d, f))
+            if f != "spell.json":  # of convert_npc_data.py
+                os.remove(os.path.join(d, f))
     total = 0
     for kind, mods in out.items():
         rules = [rule for mod in mods.values() for rule in mod]
@@ -713,7 +883,7 @@ def main():
                             runtime_note(runtime, "block", r)])
     with open(os.path.join(docs, "entity-replacements.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(header + ["health/attack/size of each option (measured on Forge 47.4.28)"])
+        w.writerow(header + ["health/attack/size of each option (measured on NeoForge 21.1.269)"])
         for r in rows:
             if r[0] == "entity":
                 ids = [o["id"] for o in r[4]] + ([fallback_name(r[5])] if r[5] not in ("", "none") else [])

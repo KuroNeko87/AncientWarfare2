@@ -177,7 +177,7 @@ One rule, or `{"priority": 0, "rules": [ ... ]}`.
 | `type` | required | `block`, `item`, `entity`, `fluid`, `enchantment`, `effect`, `potion`, `profession`, `spell`, `biome`, `loot_table`, `recipe`. Also `weapon`, `armor`, `equipment` (items), `crop`, `block_entity` (blocks), `spawner` (entities) |
 | `fallback` | required | An ID, a replacement object, or `"none"` to leave the place empty on purpose |
 | `replacements` | `[]` | See below. Unavailable ones are skipped |
-| `original_properties` | any | Only match these block state values |
+| `original_properties` | any | Blocks: only match these state values. Items: simple values of the custom data by their path, such as `{"Fluid.FluidName": "wine"}` |
 | `when_present` | `false` | Also apply when the original is installed |
 | `when` | always | `structures`, `categories`, `factions`, `biomes` (IDs or #tags), `dimensions`, `difficulties`, `min_tier`, `max_tier` |
 | `per` | `structure` | `structure`: one choice for the whole building. `block`: a choice for each block or creature |
@@ -196,6 +196,7 @@ A replacement is an ID or an object:
 | `property_map` | `{"old property": {"old value": {"new property": "new value"}}}` |
 | `extra` | Further blocks it needs, as `{"offset": [right, up, forward], "block": ..., "properties": ...}`. Used only where the building has air there |
 | `any_facing` | Try all four directions to find room for `extra` |
+| `faction` | Whom a person of Ancient Warfare belongs to who stands in, such as `{"id": "ancientwarfarenpc:faction.soldier", "faction": "vampire"}`. Without it the faction of the building |
 | `feature` | `waystone`, `enchanting` or `valuable`: can be switched off in the server config |
 
 Old block state values that still exist are copied without being listed.
@@ -265,7 +266,7 @@ What a loot chest, basket, urn, gravestone or coffin gives. In a building: `{loo
 
 One choice from every pool is rolled. A choice without a `table` is nothing. Choices can also be limited by `factions`. `trap` and `message` use the 1.12.2 fields. Tables run through Minecraft's normal loot code, so global loot modifiers, LootJS and Loot Integrations apply. With Lootr installed, chests without a trap or message become vanilla chests that Lootr takes over.
 
-In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` is an item that may be missing: it goes through the replacement rules, and steps aside if nothing stands in.
+In any loot table, `{"type": "ancientwarfare:item", "name": "some_mod:thing"}` is an item that may be missing: it goes through the replacement rules, and steps aside if nothing stands in. `"settings": {"Fluid.FluidName": "wine"}` says what rules with `original_properties` ask for.
 
 ## `data/<namespace>/aw_farming/<name>.json`
 

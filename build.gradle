@@ -111,6 +111,10 @@ dependencies {
     if (project.hasProperty('withCreate')) {
         runtimeOnly "maven.modrinth:create:${create_version}"
     }
+    // Any other mods for development runs, from a folder of jars: -PwithJars=path. They are neither needed to build nor passed on.
+    if (project.hasProperty('withJars')) {
+        runtimeOnly fileTree(dir: project.property('withJars'), include: '*.jar')
+    }
     if (project.hasProperty('withBetterCombat')) {
         runtimeOnly "maven.modrinth:better-combat:${better_combat_version}"
         runtimeOnly "maven.modrinth:playeranimator:${player_animator_version}"

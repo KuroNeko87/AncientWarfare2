@@ -1,6 +1,6 @@
 # The 1.21.1 pack, as far as this mod is concerned
 
-What the owner's pack for Minecraft 1.21.1 had on 2026-12-30: about 440 jars, still changing. Read from its mods folder and its own documents. **An overview, not a plan:** which mod does what for Ancient Warfare is decided in the integration step (M6b). Until then the 580 replacement rules are those for the 1.20.1 pack, and many of the mods they name do not exist here.
+What the owner's pack for Minecraft 1.21.1 had on 2026-12-30: about 440 jars, still changing. Read from its mods folder and its own documents. **An overview;** which mod does what for Ancient Warfare is in the [plan of M6b](plans/M6b.md).
 
 | Topic | Mods | Touches |
 |---|---|---|
@@ -17,4 +17,4 @@ What the owner's pack for Minecraft 1.21.1 had on 2026-12-30: about 440 jars, st
 
 The pack's own rules that matter here: one mod owns each system; it is meant to be relaxing, so NPCs that attack on sight need a look; structure mods share spacing rules.
 
-In the 1.20.1 pack but not here: L_Ender's Cataclysm, Mowzie's Mobs, Vampirism and others, which today's rules name first.
+Added on 2027-01-01: Ice and Fire Community Edition 2.2.4, Vampirism 1.10.14. In the 1.20.1 pack but not here: L_Ender's Cataclysm, Mowzie's Mobs, Twilight Forest, Born in Chaos and others.

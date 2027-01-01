@@ -66,7 +66,8 @@
          "boolean",
          "number"
         ]
-       }
+       },
+       "description": "Of a block: states. Of an item: simple values of its custom data by path, such as Fluid.FluidName"
       },
       "when_present": {
        "type": "boolean",
@@ -240,6 +241,10 @@
            "any_facing": {
             "type": "boolean"
            },
+           "faction": {
+            "type": "string",
+            "description": "Whom a person of Ancient Warfare who stands in belongs to"
+           },
            "comment": {
             "description": "For people. Ignored"
            }
@@ -389,6 +394,10 @@
             "any_facing": {
              "type": "boolean"
             },
+            "faction": {
+             "type": "string",
+             "description": "Whom a person of Ancient Warfare who stands in belongs to"
+            },
             "comment": {
              "description": "For people. Ignored"
             }
@@ -510,7 +519,8 @@
       "boolean",
       "number"
      ]
-    }
+    },
+    "description": "Of a block: states. Of an item: simple values of its custom data by path, such as Fluid.FluidName"
    },
    "when_present": {
     "type": "boolean",
@@ -684,6 +694,10 @@
         "any_facing": {
          "type": "boolean"
         },
+        "faction": {
+         "type": "string",
+         "description": "Whom a person of Ancient Warfare who stands in belongs to"
+        },
         "comment": {
          "description": "For people. Ignored"
         }
@@ -832,6 +846,10 @@
          },
          "any_facing": {
           "type": "boolean"
+         },
+         "faction": {
+          "type": "string",
+          "description": "Whom a person of Ancient Warfare who stands in belongs to"
          },
          "comment": {
           "description": "For people. Ignored"

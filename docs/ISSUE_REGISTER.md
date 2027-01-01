@@ -43,7 +43,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-N0-02 | medium | fixed before release | Potions in piles lost what is in them: 1.21 refuses components for a pile larger than the item allows | alpha 9 | `allOldLootTablesWork` looks at every potion |
 | BUG-N0-03 | high | fixed before release | No settings window of a block opened: the client took the answer for a request | alpha 9 | T-34 |
 | BUG-N0-04 | medium | fixed before release | Replacement rules and encounters with conditions were refused | alpha 9 | `conditionsDecideWhetherAFileCounts`, schema check |
-| BUG-N0-05 | low | open | Bottles of Rustic (wine, oil) in old loot become an "Uncraftable Potion" where that mod is missing. Since alpha 1 | M6b | |
+| BUG-N0-05 | low | fixed in alpha 13.2 | Bottles of Rustic (wine, oil) in old loot become an "Uncraftable Potion" where that mod is missing. Since alpha 1 | M6b | |
 | BUG-N0-06 | low | fixed before release | A building counted as undefended in the tick it was placed, because spawners report a tick later on NeoForge | alpha 9 | `buildingIsClaimedOnceItsDefendersAreBeaten` |
 | BUG-M3B-01 | high | fixed the same day, before release | A tree farm took whatever has the tag `saplings` for a block. Seeds of Dynamic Trees have it and are none: the server stopped as soon as the farm planted one, or picked one up. Its branches have the tag `logs`, and would have been cut without giving wood | after alpha 9, found by reading the mod's files when the owner asked about it | `whatOnlyItsModCanPlant`, also with Dynamic Trees 1.7.2 |
 | BUG-M3B-02 | low | open | Now and then an NPC hesitates once, 4 to 10 ticks, between his first blows. He never strikes too fast. Seen in 2 of about 10 runs on a finished server, never in development; the cause is not known | after alpha 9 | `blowsKeepTheirPace` allows it once |
@@ -51,6 +51,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M6A-02 | critical | fixed | The server stops when a soldier has his shield up and his enemy is gone in the same moment. Made likely by decision 170: soldiers looked for peace just before. They also let go of somebody they had only been told to fight | 12.2 only; found on 2027-01-01 by the client scripts | `shieldWithoutEnemy` crashes without the change |
 | BUG-M6A-03 | medium | fixed | People float above the animals they ride. The port gave them a size without saying how they sit | all alphas; found by the owner in alpha 13 | `ridersSitInTheSaddle`; picture `44_riders` of the client script `town` |
 | BUG-M6A-04 | medium | fixed | Minossian temples stand in the ocean: a stand-in for the islands of another mod was too wide | alpha 13, found by the owner | `noTemplesInTheSea` |
+| BUG-M6B-01 | medium | fixed | Without Rustic all its goods became apples. Sixteen of its logs, as a price, were sixteen apples, and one trader bought for 126 copper what another sells for 2 | since alpha 4, found 2027-01-01 | `bottlesHoldWhatTheyHeld`, `tools/trade_loops.py --check` |
+| BUG-M6B-02 | low | fixed | Rice and leek of Explorercraft in loot became emeralds | since alpha 4, found 2027-01-01 | the table of replacements |
 
 ## Environment, not this mod
 

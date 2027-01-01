@@ -46,9 +46,8 @@ public final class AWCompatConfig {
 				"Example: [\"block ebwizardry:crystal_flower=minecraft:blue_orchid\"]")
 				.defineListAllowEmpty(List.of("overrides"), List::of, o -> o instanceof String s && parse(s) != null);
 		WEIGHTS = b.comment("How often a replacement is chosen, as \"replacement=weight\" for every rule or \"original>replacement=weight\" for one. 0 means never.",
-				"The strong ones in the built-in rules, with the weight they have there. The other choices of their rules add up to 90.")
-				.defineListAllowEmpty(List.of("weights"), () -> List.of("primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemobs:skeleton_warrior>grimoireofgaia:bone_knight=10"),
-						o -> o instanceof String s && weight(s) != null);
+				"Example: [\"ebwizardry:crystal_flower>iceandfire:fire_lily=0\"]")
+				.defineListAllowEmpty(List.of("weights"), List::of, o -> o instanceof String s && weight(s) != null);
 		b.pop();
 		SPEC = b.build();
 	}
@@ -128,7 +127,7 @@ public final class AWCompatConfig {
 		for (String line : OVERRIDES.get()) {
 			Override o = parse(line);
 			if (o != null && o.type == type && o.original.equals(id)) {
-				return new Option(o.replacement, 1, Map.of(), Map.of(), Map.of(), "", List.of(), false);
+				return new Option(o.replacement, 1, Map.of(), Map.of(), Map.of(), "", List.of(), false, "");
 			}
 		}
 		return null;

@@ -12,13 +12,10 @@
      "type": "ancientwarfare:item",
      "weight": 3,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "ironwine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.75f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -32,13 +29,10 @@
      "type": "ancientwarfare:item",
      "weight": 4,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "ironwine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"ironwine\",Amount:1000,Tag:{Quality:0.5f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -52,13 +46,10 @@
      "type": "ancientwarfare:item",
      "weight": 3,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "wildberrywine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.75f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -72,13 +63,10 @@
      "type": "ancientwarfare:item",
      "weight": 4,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "wildberrywine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"wildberrywine\",Amount:1000,Tag:{Quality:0.5f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -92,13 +80,10 @@
      "type": "ancientwarfare:item",
      "weight": 3,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "wine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.75f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -112,13 +97,10 @@
      "type": "ancientwarfare:item",
      "weight": 4,
      "name": "rustic:fluid_bottle",
+     "settings": {
+      "Fluid.FluidName": "wine"
+     },
      "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:custom_data": "{Fluid:{FluidName:\"wine\",Amount:1000,Tag:{Quality:0.5f}}}"
-       }
-      },
       {
        "function": "minecraft:set_count",
        "count": {

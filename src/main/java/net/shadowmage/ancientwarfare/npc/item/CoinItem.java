@@ -5,7 +5,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -14,7 +17,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.shadowmage.ancientwarfare.core.compat.numismatic.Numismatic;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.trade.Money;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 import javax.annotation.Nullable;
@@ -66,6 +71,22 @@ public class CoinItem extends Item {
 		if (metal(stack) == Metal.ANCIENT) {
 			lines.add(Component.translatable("item.ancientwarfarenpc.coin.ancient.tooltip").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
 		}
+	}
+
+	/** Where the money is that of another mod, these are changed into it, and go into the purse. */
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (!Money.is(stack)) {
+			return InteractionResultHolder.pass(stack);
+		}
+		if (!level.isClientSide) {
+			long value = Money.value(stack);
+			player.setItemInHand(hand, ItemStack.EMPTY); // in creative mode as well: it is no gift
+			Numismatic.change(player, value);
+			level.playSound(null, player, AWStructureRegistries.COIN_STACK_INTERACT.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
+		}
+		return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY, level.isClientSide);
 	}
 
 	@Override

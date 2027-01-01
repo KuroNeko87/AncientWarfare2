@@ -149,6 +149,7 @@ public class EncounterGameTests {
 		h.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
 		player.setGameMode(GameType.SURVIVAL);
 		player.setInvulnerable(true);
+		player.getInventory().clearContent(); // other mods welcome players with books
 		BlockPos p = h.absolutePos(at);
 		wake(h, p, 16);
 		player.teleportTo(p.getX() + 0.5D, p.getY(), p.getZ() + 0.5D);

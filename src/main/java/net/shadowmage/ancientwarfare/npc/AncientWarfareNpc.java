@@ -37,6 +37,10 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import com.mojang.serialization.MapCodec;
+import net.shadowmage.ancientwarfare.npc.trade.MoneyInLoot;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcClientConfig;
@@ -77,6 +81,7 @@ public class AncientWarfareNpc {
 	private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, MOD_ID);
 	private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, MOD_ID);
 	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, MOD_ID);
+	private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MOD_ID);
 	private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 	/** Each has the sounds &lt;name&gt;_attack, _hurt and _death, as far as they exist. */
 	private static final List<String> VOICES = List.of("barbarian", "brigand", "coven_dryad", "coven_familiar", "coven_puppet", "coven_satyr", "coven_scarecrow", "coven_witch", "ent", "gargoyle", "giant", "gnome",
@@ -191,6 +196,8 @@ public class AncientWarfareNpc {
 		SOUNDS.register(bus);
 		MENUS.register(bus);
 		bus.addListener(AWNpcNetwork::register);
+		LOOT_MODIFIERS.register("money", () -> MoneyInLoot.CODEC);
+		LOOT_MODIFIERS.register(bus);
 		TABS.register(bus);
 		bus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TOWN_HALL_ENTITY.get(), (hall, side) -> hall.stores));
 		bus.addListener((EntityAttributeCreationEvent event) -> {

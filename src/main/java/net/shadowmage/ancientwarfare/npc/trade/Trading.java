@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.shadowmage.ancientwarfare.core.compat.numismatic.Numismatic;
 import net.shadowmage.ancientwarfare.npc.config.AWNpcConfig;
 import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
 import net.shadowmage.ancientwarfare.npc.faction.Factions;
@@ -57,6 +58,11 @@ public final class Trading {
 		return out;
 	}
 
+	/** At a trader of a faction, whose prices may be in the money of another mod. */
+	public static boolean canAfford(Player player, Offer offer) {
+		return Money.foreign() ? Money.enough(player, offer.price()) && total(Money.others(offer.price())).stream().allMatch(s -> count(player, s) >= s.getCount()) : canPay(player, offer);
+	}
+
 	public static boolean canPay(Player player, Offer offer) {
 		return total(offer.price()).stream().allMatch(s -> count(player, s) >= s.getCount());
 	}
@@ -68,16 +74,26 @@ public final class Trading {
 			return 0;
 		}
 		Offer offer = offers.get(index);
+		boolean foreign = Money.foreign();
+		if (foreign && Money.exchange(offer)) {
+			return 0;
+		}
 		long now = trader.level().getGameTime();
 		int done = 0;
 		while (done < (repeat ? AT_ONCE : 1)) {
 			offer.restock(now);
-			if (offer.stock() <= 0 || !canPay(player, offer)) {
+			if (offer.stock() <= 0 || !canAfford(player, offer)) {
 				break;
 			}
-			pay(player, offer);
+			if (foreign) {
+				total(Money.others(offer.price())).forEach(s -> take(player.getInventory(), s, new ArrayList<>()));
+				Money.take(player, Money.value(offer.price()));
+			} else {
+				pay(player, offer);
+			}
 			offer.sold(now);
-			offer.goods().stream().filter(s -> !s.isEmpty()).forEach(s -> give(player, s.copy()));
+			(foreign ? Stream.concat(Numismatic.coins(Money.value(offer.goods())).stream(), Money.others(offer.goods()).stream()) : offer.goods().stream())
+					.filter(s -> !s.isEmpty()).forEach(s -> give(player, s.copy()));
 			Standings.of(player.server).change(player.getUUID(), trader.faction(), Factions.get(trader.faction()).tradeChange());
 			trader.addExperience(AWNpcConfig.XP_PER_TRADE.get());
 			done++;

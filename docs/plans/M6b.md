@@ -1,6 +1,6 @@
 # M6b: economy and integrations
 
-Written 2027-01-01. **A player can** meet the creatures, goods and blocks of the pack he really has in old buildings, trade without money machines, and read what things are. The mods that stand in for those of 1.12.2 are the owner's choice; what is proposed here waits for his word.
+Written 2027-01-01. **A player can** meet the creatures, goods and blocks of the pack he really has in old buildings, trade without money machines, and read what things are. The owner chose on 2027-01-01: the table below, Vampirism and Ice and Fire, which he added, and a setting for the money.
 
 ## What the 1.21.1 pack has
 
@@ -14,9 +14,9 @@ Read from a list of all registered names that the running pack wrote on 2026-12-
 | Nothing, only vanilla is left | 83 | 29 | 1 |
 | Were always vanilla | 35 | 76 | 64 |
 
-What is missing is mostly Ice and Fire, Twilight Forest, Born in Chaos, Vampirism, Mowzie's Mobs, Quark, Waystones, Comforts and Hexalia. Their names stay in the rules, since others may have them; new ones are added behind.
+This was counted before the owner added Vampirism and Ice and Fire, which bring back their own. What else is missing is mostly Twilight Forest, Born in Chaos, Mowzie's Mobs, Quark, Waystones, Comforts and Hexalia. Their names stay in the rules, since others may have them; new ones are added behind.
 
-## Proposed stand-ins
+## Stand-ins
 
 Numbers are health / attack / armor. An ordinary enemy stays ordinary.
 
@@ -50,7 +50,7 @@ Numbers are health / attack / armor. An ordinary enemy stays ordinary.
 
 **Stay as they are:** dragons, hydras, and sea serpents (nothing of their kind but bosses), the support creeper, Mowzie's naga, big spiders, yetis and the small animals whose kind is missing. Everything Grimoire of Gaia had and still has keeps its own creature.
 
-**Open, the owner decides:** vampires (65 buildings); trolls, ogres and cyclopes (65); money.
+**Decided by the owner:** vampires (65 buildings) come from Vampirism, otherwise from Ancient Warfare's own vampires; trolls, ogres and cyclopes (65) from Ice and Fire, otherwise ravagers as now; coins are those of a setting, Ancient Warfare or Numismatic Overhaul.
 
 **Blocks and items**
 
@@ -66,8 +66,8 @@ Numbers are health / attack / armor. An ordinary enemy stays ordinary.
 
 | Step | Contents |
 |---|---|
-| M6b-1 | Stand-ins (W-110), rules that look into the data of an item (BUG-N0-05), logs for apples |
-| M6b-2 | Prices: all 132 lists compared after replacement, no buying here and selling there for more (W-095 comes forward, W-074); coins and Numismatic Overhaul |
+| M6b-1 (built 2027-01-01) | Stand-ins (W-110), rules that look into the data of an item (BUG-N0-05), foods of HarvestCraft, logs for apples, Numismatic Overhaul, no new circles of trade (W-095) |
+| M6b-2 | The pack's own recipes against prices, 36 compatibility loot tables (W-074) |
 | M6b-3 | Recipes of 1.12.2 whose things exist now (W-071), research book with choices (W-070), notes in chests, info tool, manual (W-072) |
 | M6b-4 | Jade, KubeJS (W-073), Lootr and horses of other mods (rest of W-110) |
 | M6b-5 | Skins by name (W-101), keys (W-076), translations (W-075), the last three settings, markers (W-097, W-098) |

@@ -157,6 +157,12 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `stealth.sneaking` | `0.5` | Who sneaks. Minecraft itself never lets it be more than 0.8. Range: 0.0 ~ 1.0. |
 | `stealth.invisible` | `0.1` | Who is invisible. Minecraft itself makes it less still for those without armor. Range: 0.0 ~ 1.0. |
 | `stealth.behind_cover` | `0.75` | Who is behind something, for instance when he shoots at them from there. Range: 0.0 ~ 1.0. |
+| `money.provider` | `"ANCIENT_WARFARE"` | Whose coins the traders of factions take and give, and lie in loot. NUMISMATIC_OVERHAUL: bronze, silver, gold and the purse of that mod, worked out by the values below; coins of Ancient Warfare are still taken, and a click with them puts their value into the purse. Without that mod the coins of Ancient Warfare are used. Offers are saved in coins of Ancient Warfare either way, so this can be changed at any time. Traders of players ask what their owners wrote down. One of: ANCIENT_WARFARE, NUMISMATIC_OVERHAUL. |
+| **`[money.values]`** | | What one coin of Ancient Warfare is worth in bronze coins of Numismatic Overhaul, of which 100 are a silver and 10000 a gold one. In the original 9 copper make a silver and 9 silver a gold coin. 0: this metal is no money there and stays as it is. |
+| `money.values.copper` | `2` |  Range: 0 ~ 1000000. |
+| `money.values.silver` | `18` |  Range: 0 ~ 1000000. |
+| `money.values.gold` | `162` |  Range: 0 ~ 1000000. |
+| `money.values.ancient` | `0` |  Range: 0 ~ 1000000. |
 
 ## People (client)
 
@@ -242,7 +248,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `replacements.valuable_blocks` | `true` | Allow ore, gold piles and similar valuable blocks as replacements. |
 | `replacements.disabled_mods` | `[]` | Mod ids whose blocks, items and creatures are never used as replacements. Example: ["iceandfire"] |
 | `replacements.overrides` | `[]` | Replacements that beat every datapack rule, as "type original=replacement". Example: ["block ebwizardry:crystal_flower=minecraft:blue_orchid"] |
-| `replacements.weights` | `["primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemob ...` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. The strong ones in the built-in rules, with the weight they have there. The other choices of their rules add up to 90. |
+| `replacements.weights` | `["primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemob ...` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. Example: ["ebwizardry:crystal_flower>iceandfire:fire_lily=0"] |
 
 ## Building packs (common)
 

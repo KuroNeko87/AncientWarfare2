@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.core.loot;
 
 import java.util.List;
+import java.util.Map;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,13 +27,17 @@ import java.util.function.Consumer;
  * in for it the entry does not take part, so the other entries of its pool come more often instead of the pool coming up empty.
  */
 public class ReplacedItemEntry extends LootPoolSingletonContainer {
-	public static final MapCodec<ReplacedItemEntry> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(ResourceLocation.CODEC.fieldOf("name").forGetter(e -> e.name)).and(singletonFields(i)).apply(i, ReplacedItemEntry::new));
+	public static final MapCodec<ReplacedItemEntry> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(ResourceLocation.CODEC.fieldOf("name").forGetter(e -> e.name),
+			Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("settings", Map.of()).forGetter(e -> e.settings)).and(singletonFields(i)).apply(i, ReplacedItemEntry::new));
 
 	private final ResourceLocation name;
+	/** What the old item said about itself, for rules that ask for it. */
+	private final Map<String, String> settings;
 
-	private ReplacedItemEntry(ResourceLocation name, int weight, int quality, List<LootItemCondition> conditions, List<LootItemFunction> functions) {
+	private ReplacedItemEntry(ResourceLocation name, Map<String, String> settings, int weight, int quality, List<LootItemCondition> conditions, List<LootItemFunction> functions) {
 		super(weight, quality, conditions, functions);
 		this.name = name;
+		this.settings = settings;
 	}
 
 	@Override
@@ -40,7 +46,7 @@ public class ReplacedItemEntry extends LootPoolSingletonContainer {
 	}
 
 	private Replacements.Resolution resolve() {
-		return Replacements.resolve(ReplacementType.ITEM, name, ReplacementContext.NONE);
+		return Replacements.resolve(ReplacementType.ITEM, name, settings, ReplacementContext.NONE, null);
 	}
 
 	@Override

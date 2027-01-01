@@ -162,9 +162,13 @@
       "replacements": [
         {
           "id": "comforts:sleeping_bag_red"
+        },
+        {
+          "id": "camping:sleeping_bag_red"
         }
       ],
-      "fallback": "minecraft:red_bed"
+      "fallback": "minecraft:red_bed",
+      "pick": "first"
     },
     {
       "original": "exoticbirds:phoenix_dust",
@@ -174,7 +178,232 @@
     {
       "original": "rustic:fluid_bottle",
       "type": "item",
-      "fallback": "minecraft:potion"
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:log",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:log_olive"
+        }
+      ],
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "rustic:log/1",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:log_ironwood"
+        }
+      ],
+      "fallback": "minecraft:oak_log"
+    },
+    {
+      "original": "rustic:planks/1",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:planks_ironwood"
+        }
+      ],
+      "fallback": "minecraft:oak_planks"
+    },
+    {
+      "original": "rustic:sapling",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:sapling_olive"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling"
+    },
+    {
+      "original": "rustic:sapling/1",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:sapling_ironwood"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling"
+    },
+    {
+      "original": "rustic:leaves",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:leaves_olive"
+        }
+      ],
+      "fallback": "minecraft:oak_leaves"
+    },
+    {
+      "original": "rustic:ironwood_slab_item",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:ironwood_slab"
+        }
+      ],
+      "fallback": "minecraft:oak_slab"
+    },
+    {
+      "original": "rustic:wildberries",
+      "type": "item",
+      "fallback": "minecraft:sweet_berries"
+    },
+    {
+      "original": "rustic:grape_stem",
+      "type": "item",
+      "fallback": "minecraft:vine"
+    },
+    {
+      "original": "rustic:tomato",
+      "type": "item",
+      "fallback": "minecraft:beetroot"
+    },
+    {
+      "original": "rustic:bee",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "rustic:wildberry_bush",
+      "type": "item",
+      "fallback": "minecraft:azalea"
+    },
+    {
+      "original": "rustic:slate",
+      "type": "item",
+      "fallback": "minecraft:cobbled_deepslate"
+    },
+    {
+      "original": "rustic:honeycomb",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "rustic:beeswax",
+      "type": "item",
+      "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "rustic:chili_pepper_seeds",
+      "type": "item",
+      "fallback": "minecraft:beetroot_seeds"
+    },
+    {
+      "original": "rustic:apple_seeds",
+      "type": "item",
+      "fallback": "minecraft:cherry_sapling"
+    },
+    {
+      "original": "rustic:ironberries",
+      "type": "item",
+      "fallback": "minecraft:glow_berries"
+    },
+    {
+      "original": "rustic:tomato_seeds",
+      "type": "item",
+      "fallback": "minecraft:torchflower_seeds"
+    },
+    {
+      "original": "rustic:grapes",
+      "type": "item",
+      "fallback": "minecraft:melon_slice"
+    },
+    {
+      "original": "rustic:vase",
+      "type": "item",
+      "fallback": "minecraft:flower_pot"
+    },
+    {
+      "original": "rustic:liquid_barrel",
+      "type": "item",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:barrel",
+      "type": "item",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:brewing_barrel",
+      "type": "item",
+      "fallback": "minecraft:barrel"
+    },
+    {
+      "original": "rustic:olives",
+      "type": "item",
+      "fallback": "minecraft:cocoa_beans"
+    },
+    {
+      "original": "rustic:chili_pepper",
+      "type": "item",
+      "fallback": "minecraft:carrot"
+    },
+    {
+      "original": "rustic:apiary",
+      "type": "item",
+      "fallback": "minecraft:beehive"
+    },
+    {
+      "original": "rustic:beehive",
+      "type": "item",
+      "fallback": "minecraft:bee_nest"
+    },
+    {
+      "original": "rustic:book",
+      "type": "item",
+      "fallback": "minecraft:book"
+    },
+    {
+      "original": "rustic:marsh_mallow",
+      "type": "item",
+      "fallback": "minecraft:sugar"
+    },
+    {
+      "original": "rustic:crushing_tub",
+      "type": "item",
+      "fallback": "minecraft:composter"
+    },
+    {
+      "original": "rustic:table_ironwood",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_slab"
+    },
+    {
+      "original": "rustic:chair_ironwood",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_stairs"
+    },
+    {
+      "original": "rustic:stairs_ironwood",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_stairs"
+    },
+    {
+      "original": "rustic:ironwood_door",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_door"
+    },
+    {
+      "original": "rustic:fence_ironwood",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_fence"
+    },
+    {
+      "original": "rustic:fence_gate_ironwood",
+      "type": "item",
+      "fallback": "minecraft:dark_oak_fence_gate"
+    },
+    {
+      "original": "rustic:aloe_vera",
+      "type": "item",
+      "fallback": "minecraft:cactus"
     },
     {
       "original": "rustic:*seeds",
@@ -185,6 +414,260 @@
       "original": "rustic:*",
       "type": "item",
       "fallback": "minecraft:apple"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "ale"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_ale"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "alewort"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_ale_wort"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "ambrosia"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_ambrosia"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "applejuice"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_apple_juice"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "cider"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_cider"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "goldenapplejuice"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_golden_apple_juice"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "grapejuice"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_grape_juice"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "honey"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_honey"
+        }
+      ],
+      "fallback": "minecraft:honey_bottle"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "ironberryjuice"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_ironberry_juice"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "ironwine"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_iron_wine"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "mead"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_mead"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "oliveoil"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_olive_oil"
+        }
+      ],
+      "fallback": "minecraft:honey_bottle"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "vantaoil"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_vanta_oil"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "wildberryjuice"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_wildberry_juice"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "wildberrywine"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_wildberry_wine"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "rustic:fluid_bottle",
+      "type": "item",
+      "original_properties": {
+        "Fluid.FluidName": "wine"
+      },
+      "priority": -90,
+      "replacements": [
+        {
+          "id": "rustic:fluid_bottle_wine"
+        }
+      ],
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "forge:bucketfilled/oliveoil",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "rustic:fluid_bucket_olive_oil"
+        }
+      ],
+      "fallback": "none"
+    },
+    {
+      "original": "openglider:*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "reliable_gliders:glider"
+        }
+      ],
+      "fallback": "none"
+    },
+    {
+      "original": "biomesoplenty:plant_1*",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "farm_and_charm:barley"
+        }
+      ],
+      "fallback": "minecraft:wheat"
     },
     {
       "original": "grimoireofgaia:shield_prop",
@@ -222,6 +705,41 @@
       "fallback": "minecraft:bread"
     },
     {
+      "original": "explorercraft:rice_straw",
+      "type": "item",
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "explorercraft:rice_bowl",
+      "type": "item",
+      "fallback": "minecraft:mushroom_stew"
+    },
+    {
+      "original": "explorercraft:leek_bowl",
+      "type": "item",
+      "fallback": "minecraft:mushroom_stew"
+    },
+    {
+      "original": "explorercraft:rice",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:riceitem"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "explorercraft:leek",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:leekitem"
+        }
+      ],
+      "fallback": "minecraft:carrot"
+    },
+    {
       "original": "explorercraft:*",
       "type": "item",
       "fallback": "minecraft:emerald"
@@ -250,6 +768,876 @@
       "original": "harvestcraft:queenbeeitem",
       "type": "item",
       "fallback": "minecraft:honeycomb"
+    },
+    {
+      "original": "harvestcraft:apple_sapling",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:apple_sapling"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling"
+    },
+    {
+      "original": "harvestcraft:applepieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:applepieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:bakedsweetpotatoitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:bakedsweetpotatoitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:bakewareitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:bakewareitem"
+        }
+      ],
+      "fallback": "minecraft:bowl"
+    },
+    {
+      "original": "harvestcraft:barleyseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:barleyseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:beanitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:beanitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:beanseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:beanseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:biscuititem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:biscuititem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:blackpepperitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:blackpepperitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:blueberrypieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:blueberrypieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cabbageitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:cabbageitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cabbageseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:cabbageseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:cherrypieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:cherrypieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:chickenpotpieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:chickenpotpieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cinnamonbreaditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:cinnamonbreaditem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cinnamonitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:cinnamonitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cinnamonsugardonutitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:cinnamonsugardonutitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cocoapowderitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:cocoapowderitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:coffeebeanitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:coffeebeanitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cornitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:cornitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:cottonitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:cottonitem"
+        }
+      ],
+      "fallback": "minecraft:string"
+    },
+    {
+      "original": "harvestcraft:cottonseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:cottonseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:croissantitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:croissantitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:currypowderitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:currypowderitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:doughitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:doughitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:festivalbreaditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:festivalbreaditem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:fishandchipsitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:fishandchipsitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:fishdinneritem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:fishdinneritem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:fivespiceitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:fivespiceitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:flaxitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:flaxitem"
+        }
+      ],
+      "fallback": "minecraft:string"
+    },
+    {
+      "original": "harvestcraft:flaxseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:flaxseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:flouritem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:flouritem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:friesitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:friesitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:garlicitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:garlicitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:garlicseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:garlicseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:gingeritem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:gingeritem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:gingersodaitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:gingersodaitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundbeefitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:groundbeefitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundchickenitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:groundchickenitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundcinnamonitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:groundcinnamonitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundmuttonitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:groundmuttonitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundnutmegitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:groundnutmegitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:groundporkitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:groundporkitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:imitationcrabsticksitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:imitationcrabsticksitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:lavendershortbreaditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:lavendershortbreaditem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:leekitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:leekitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:leekseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:leekseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:lemon_sapling",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:lemon_sapling"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling"
+    },
+    {
+      "original": "harvestcraft:liverandonionsitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:liverandonionsitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:mincepieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:mincepieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:mixingbowlitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:mixingbowlitem"
+        }
+      ],
+      "fallback": "minecraft:bowl"
+    },
+    {
+      "original": "harvestcraft:mustardseedsitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:mustardseedsitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:nutmegitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:nutmegitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:oatsitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:oatsitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:oatsseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:oatsseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:oliveitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:oliveitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:onionitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:onionitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:onionseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:onionseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:pampaperbark",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:pampaperbark"
+        }
+      ],
+      "fallback": "minecraft:birch_log"
+    },
+    {
+      "original": "harvestcraft:paperbark_sapling",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2trees:paperbark_sapling"
+        }
+      ],
+      "fallback": "minecraft:oak_sapling"
+    },
+    {
+      "original": "harvestcraft:peanutbuttercookiesitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:peanutbuttercookiesitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:peasitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:peasitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:peasseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:peasseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:potitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:potitem"
+        }
+      ],
+      "fallback": "minecraft:bowl"
+    },
+    {
+      "original": "harvestcraft:refriedbeansitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:refriedbeansitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:riceitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:riceitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:riceseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:riceseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:rootbeerfloatitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:rootbeerfloatitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:ryeitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:ryeitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:ryeseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:ryeseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:saltitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:saltitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:shepardspieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:shepardspieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:skilletitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:skilletitem"
+        }
+      ],
+      "fallback": "minecraft:bowl"
+    },
+    {
+      "original": "harvestcraft:softpretzelitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodcore:softpretzelitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:spiceleafitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:spiceleafitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:spiceleafseeditem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:spiceleafseeditem"
+        }
+      ],
+      "fallback": "minecraft:wheat_seeds"
+    },
+    {
+      "original": "harvestcraft:strawberrypieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:strawberrypieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:sugarcookieitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:sugarcookieitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:surfandturfitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:surfandturfitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:sweetpotatoitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:sweetpotatoitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:turnipitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:turnipitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:whitemushroomitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:whitemushroomitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:zucchinifriesitem",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2foodextended:zucchinifriesitem"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "harvestcraft:hardenedleatheritem",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "harvestcraft:hardenedleatherhelmitem",
+      "type": "item",
+      "fallback": "minecraft:leather_helmet"
+    },
+    {
+      "original": "harvestcraft:hardenedleatherchestitem",
+      "type": "item",
+      "fallback": "minecraft:leather_chestplate"
+    },
+    {
+      "original": "harvestcraft:hardenedleatherleggingsitem",
+      "type": "item",
+      "fallback": "minecraft:leather_leggings"
+    },
+    {
+      "original": "harvestcraft:hardenedleatherbootsitem",
+      "type": "item",
+      "fallback": "minecraft:leather_boots"
+    },
+    {
+      "original": "harvestcraft:wovencottonitem",
+      "type": "item",
+      "fallback": "minecraft:white_wool"
+    },
+    {
+      "original": "harvestcraft:beetsoupitem",
+      "type": "item",
+      "fallback": "minecraft:beetroot_soup"
+    },
+    {
+      "original": "harvestcraft:*rawitem",
+      "type": "item",
+      "fallback": "minecraft:cod"
     },
     {
       "original": "harvestcraft:*seeditem",
@@ -335,6 +1723,41 @@
       "original": "gemsplusplus:*",
       "type": "item",
       "fallback": "minecraft:amethyst_shard"
+    },
+    {
+      "original": "betteranimalsplus:*egg",
+      "type": "item",
+      "fallback": "minecraft:egg"
+    },
+    {
+      "original": "betteranimalsplus:goatmilk",
+      "type": "item",
+      "fallback": "minecraft:milk_bucket"
+    },
+    {
+      "original": "betteranimalsplus:goatcheese",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "dragnlivestock:cheese"
+        }
+      ],
+      "fallback": "minecraft:bread"
+    },
+    {
+      "original": "betteranimalsplus:turkey*raw",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "wildernature:turkey_meat"
+        }
+      ],
+      "fallback": "minecraft:chicken"
+    },
+    {
+      "original": "betteranimalsplus:pheasantraw",
+      "type": "item",
+      "fallback": "minecraft:chicken"
     },
     {
       "original": "betteranimalsplus:*",

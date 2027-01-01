@@ -76,11 +76,12 @@ building = closed(
 option = {"anyOf": [ID, {**closed(
     id=ID, block=ID, item=ID, entity=ID, weight=whole(1), required_mod=TEXT, required_mods=d(table(TEXT), "Mod id: version range"), properties=strings,
     property_map=d(table(table(strings)), "{old property: {old value: {new property: new value}}}"), feature=TEXT,
-    extra=many(closed(["offset"], offset=d(xyz, "[right, up, forward]"), block=ID, properties=strings)), any_facing=BOOL, comment=comment),
+    extra=many(closed(["offset"], offset=d(xyz, "[right, up, forward]"), block=ID, properties=strings)), any_facing=BOOL,
+    faction=d(TEXT, "Whom a person of Ancient Warfare who stands in belongs to"), comment=comment),
     "oneOf": [{"required": [k]} for k in ("id", "block", "item", "entity")]}]}
 rule_keys = dict(
     original=PATTERN, type=one("block", "item", "entity", "fluid", "enchantment", "effect", "potion", "profession", "spell", "biome", "loot_table", "recipe", "weapon", "armor", "equipment", "crop", "block_entity", "spawner"),
-    original_properties=strings, when_present=d(BOOL, "Also when the original is installed"),
+    original_properties=d(strings, "Of a block: states. Of an item: simple values of its custom data by path, such as Fluid.FluidName"), when_present=d(BOOL, "Also when the original is installed"),
     when=closed(structures=words, categories=words, factions=words, biomes=d(words, "Ids or #tags"), dimensions=words, difficulties=words, min_tier=whole(), max_tier=whole()),
     replacements=many(option), fallback=d({"anyOf": [{"const": "none"}, option]}, "Used when no replacement is there. \"none\" leaves the place empty on purpose"),
     per=one("structure", "block"), pick=one("weighted", "first"), contents=one("keep_items", "discard"), priority=whole(), comment=comment)

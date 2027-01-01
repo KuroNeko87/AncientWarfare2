@@ -27,11 +27,11 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 	private static final Set<String> KEYS = Set.of("original", "type", "original_properties", "when_present", "when", "replacements", "fallback", "per", "pick",
 			"contents", "priority", "comment");
 	private static final Set<String> OPTION_KEYS = Set.of("id", "block", "item", "entity", "weight", "required_mod", "required_mods", "properties", "property_map",
-			"feature", "extra", "any_facing", "comment");
+			"feature", "extra", "any_facing", "faction", "comment");
 
-	/** One possible replacement. {@code extra} are further blocks it needs, with x pointing right of its facing. */
+	/** One possible replacement. {@code extra} are further blocks it needs, with x pointing right of its facing. {@code faction}: whom one of our people belongs to. */
 	public record Option(ResourceLocation id, int weight, Map<String, VersionRange> mods, Map<String, String> properties,
-			Map<String, Map<String, Map<String, String>>> propertyMap, String feature, List<Extra> extra, boolean anyFacing) {
+			Map<String, Map<String, Map<String, String>>> propertyMap, String feature, List<Extra> extra, boolean anyFacing, String faction) {
 
 		boolean modsLoaded() {
 			return mods.entrySet().stream().allMatch(e -> ModList.get().getModContainerById(e.getKey())
@@ -135,7 +135,7 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 
 	private static Option option(JsonElement element) {
 		if (element.isJsonPrimitive()) {
-			return new Option(id(element.getAsString()), 1, Map.of(), Map.of(), Map.of(), "", List.of(), false);
+			return new Option(id(element.getAsString()), 1, Map.of(), Map.of(), Map.of(), "", List.of(), false, "");
 		}
 		JsonObject json = GsonHelper.convertToJsonObject(element, "replacement");
 		unknownKeys(json, OPTION_KEYS, "replacement");
@@ -175,7 +175,7 @@ public record ReplacementRule(String source, int priority, ReplacementType type,
 					o.has("block") ? id(GsonHelper.getAsString(o, "block")) : null, stringMap(GsonHelper.getAsJsonObject(o, "properties", new JsonObject()))));
 		}
 		return new Option(id(name), weight, Map.copyOf(mods), stringMap(GsonHelper.getAsJsonObject(json, "properties", new JsonObject())), map,
-				GsonHelper.getAsString(json, "feature", ""), List.copyOf(extra), GsonHelper.getAsBoolean(json, "any_facing", false));
+				GsonHelper.getAsString(json, "feature", ""), List.copyOf(extra), GsonHelper.getAsBoolean(json, "any_facing", false), GsonHelper.getAsString(json, "faction", ""));
 	}
 
 	static ResourceLocation id(String text) {

@@ -465,7 +465,7 @@ public final class BuildingResolver {
 		if (nameless(tag) && tag.getString("id").equals("minecraft:book")) {
 			id = ResourceLocation.withDefaultNamespace("book");
 		}
-		Resolution r = Replacements.resolve(ReplacementType.ITEM, id, context);
+		Resolution r = Replacements.resolve(ReplacementType.ITEM, id, net.shadowmage.ancientwarfare.core.item.ItemData.settings(tag.getCompound("components")), context, null);
 		if (r.status() == Status.KEPT) {
 			return true;
 		}
@@ -541,6 +541,9 @@ public final class BuildingResolver {
 			out = new CompoundTag();
 			KEEP_ON_REPLACED_ENTITY.stream().filter(nbt::contains).forEach(k -> out.put(k, nbt.get(k).copy()));
 			out.putString("id", r.id().toString());
+			if (r.option() != null && !r.option().faction().isEmpty()) {
+				out.putString("factionName", r.option().faction());
+			}
 		}
 		if (out.getAllKeys().size() > 1) {
 			String kept = out.getString("id");

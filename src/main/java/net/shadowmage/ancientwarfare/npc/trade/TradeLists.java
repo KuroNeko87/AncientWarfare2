@@ -145,7 +145,7 @@ public class TradeLists extends SimpleJsonResourceReloadListener {
 
 	private static boolean item(CompoundTag tag) {
 		ResourceLocation id = ResourceLocation.parse(tag.getString("id"));
-		Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ReplacementContext.NONE);
+		Replacements.Resolution r = Replacements.resolve(ReplacementType.ITEM, id, ItemData.settings(tag.getCompound("components")), ReplacementContext.NONE, null);
 		if (r.empty()) {
 			return false;
 		}

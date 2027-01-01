@@ -15,7 +15,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-007 | M2d | done | Demons do not burn |
 | W-008 | M2d | done | Recount the templates that only lack trading |
 | W-094 | M3a | done | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
-| W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
+| W-095 | M6b | done | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
 | W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
 | W-097 | M6b | open | Marker kinds for beds, workstations and patrols, once settlements use them |
 | W-098 | M6b | open | Replacement rules, biome palettes and building records for pieces that vanilla itself places (jigsaw, /place, world generation). Markers work there already |
@@ -70,7 +70,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-092 | R1 | open | Two independent clients; long play; normal terrain; chunk unloading |
 | W-093 | R2 | open | Clean checkout build, packaged candidate, documentation |
 
-| W-110 | M6b | open | The integration step for the 1.21.1 pack: 580 replacement rules against the mods it has, compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
+| W-110 | M6b | active | The integration step for the 1.21.1 pack: replacement rules against the mods it has (done 2027-01-01), compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
 | W-111 | R0 | open | License review of the integration with Better Combat, before a release. Settled: nothing of it is copied, embedded or passed on, checked by `tools/check_artifact.py`. Open: whether our GPL allows distributing code that names its classes, and which of the two licenses in its jar holds. It does not stop development, and the integration stays. [Facts and questions](better-combat.md) |
 | W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
 | W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Begun with M3b: workers, work sites, all six sites, chunk loaders, all settings. More pages come with each milestone; the rest is written for R2 |

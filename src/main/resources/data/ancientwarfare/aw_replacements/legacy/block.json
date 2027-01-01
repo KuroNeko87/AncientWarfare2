@@ -7,11 +7,15 @@
       "replacements": [
         {
           "id": "hexalia:celestial_bloom",
-          "weight": 60
+          "weight": 600
         },
         {
           "id": "hexalia:spirit_bloom",
-          "weight": 30
+          "weight": 300
+        },
+        {
+          "id": "minecraft:allium",
+          "weight": 90
         },
         {
           "id": "iceandfire:frost_lily",
@@ -876,45 +880,64 @@
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pambeancrop"
+        },
+        {
           "id": "farm_and_charm:strawberry_crop"
         }
       ],
-      "fallback": "minecraft:wheat"
+      "fallback": "minecraft:wheat",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pamryecrop",
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pamryecrop"
+        },
+        {
           "id": "farm_and_charm:barley_crop"
         }
       ],
-      "fallback": "minecraft:wheat"
+      "fallback": "minecraft:wheat",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pambarleycrop",
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pambarleycrop"
+        },
+        {
           "id": "farm_and_charm:barley_crop"
         }
       ],
-      "fallback": "minecraft:wheat"
+      "fallback": "minecraft:wheat",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pamcabbagecrop",
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pamcabbagecrop"
+        },
+        {
           "id": "farmersdelight:cabbages"
         }
       ],
-      "fallback": "minecraft:beetroots"
+      "fallback": "minecraft:beetroots",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pamlettucecrop",
       "type": "block",
       "replacements": [
+        {
+          "id": "pamhc2crops:pamlettucecrop"
+        },
         {
           "id": "farmersdelight:cabbages"
         },
@@ -930,15 +953,22 @@
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pampeascrop"
+        },
+        {
           "id": "farmersdelight:cabbages"
         }
       ],
-      "fallback": "minecraft:potatoes"
+      "fallback": "minecraft:potatoes",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pamonioncrop",
       "type": "block",
       "replacements": [
+        {
+          "id": "pamhc2crops:pamonioncrop"
+        },
         {
           "id": "farmersdelight:onions"
         },
@@ -954,15 +984,22 @@
       "type": "block",
       "replacements": [
         {
+          "id": "pamhc2crops:pamoatscrop"
+        },
+        {
           "id": "farm_and_charm:oat_crop"
         }
       ],
-      "fallback": "minecraft:wheat"
+      "fallback": "minecraft:wheat",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:pamcorncrop",
       "type": "block",
       "replacements": [
+        {
+          "id": "pamhc2crops:pamcorncrop"
+        },
         {
           "id": "farm_and_charm:corn_crop",
           "properties": {
@@ -970,7 +1007,8 @@
           }
         }
       ],
-      "fallback": "minecraft:wheat"
+      "fallback": "minecraft:wheat",
+      "pick": "first"
     },
     {
       "original": "harvestcraft:apiary",
@@ -1627,9 +1665,13 @@
       "replacements": [
         {
           "id": "quark:cyan_shingles_stairs"
+        },
+        {
+          "id": "arts_and_crafts:cyan_terracotta_shingle_stairs"
         }
       ],
-      "fallback": "minecraft:prismarine_brick_stairs"
+      "fallback": "minecraft:prismarine_brick_stairs",
+      "pick": "first"
     },
     {
       "original": "quark:stained_clay_tiles_cyan_slab",
@@ -1637,6 +1679,19 @@
       "replacements": [
         {
           "id": "quark:cyan_shingles_slab",
+          "property_map": {
+            "half": {
+              "top": {
+                "type": "top"
+              },
+              "bottom": {
+                "type": "bottom"
+              }
+            }
+          }
+        },
+        {
+          "id": "arts_and_crafts:cyan_terracotta_shingle_slab",
           "property_map": {
             "half": {
               "top": {
@@ -1661,7 +1716,8 @@
             }
           }
         }
-      }
+      },
+      "pick": "first"
     },
     {
       "original": "quark:stained_clay_tiles",

@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.compat.ftb;
 
+import net.shadowmage.ancientwarfare.core.compat.Reflect;
 import net.minecraft.server.MinecraftServer;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
