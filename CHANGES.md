@@ -206,7 +206,7 @@ All in `d3ffdbc93`.
 - Where several recipes fit the same things, arrows beside the result choose one: at the engineering bench, the warehouse crafting station and the auto crafting table, as in 1.12.2. The port made the first one it found (`155b47b2c`).
 - With Jade installed, a look at machines, warehouses, mailboxes, town halls, guarded chests and people says whose they are, and to those who may use them how much energy, food or room there is. 1.12.2 had nothing like it (`45393cb01`).
 - KubeJS knows the recipes that need research.
-- The five keys of 1.12.2 are back: Z, X, C, V and B, for hammers, batons, orders, scanner, builder and gates, and F8 shows the areas of work sites. What a click does still works (`<placeholder>`).
+- The five keys of 1.12.2 are back: Z, X, C, V and B, for hammers, batons, orders, scanner, builder and gates, and F8 shows the areas of work sites. What a click does still works (`3500e6cd0`).
 - Construction tool, lake builder, info tool and block info clicker are there; they had been missing in all alphas. The first two need the right to build.
 - People can wear the skin of a player: type the name where you choose their look.
 - German, French, Japanese, Dutch, Russian and Chinese where 1.12.2 had a translation of the same text.
