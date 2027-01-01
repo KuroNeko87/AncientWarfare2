@@ -1,0 +1,9 @@
+{
+  "biomes": [
+    "#minecraft:is_jungle"
+  ],
+  "blocks": {
+    "minecraft:oak_log": "minecraft:jungle_log",
+    "minecraft:oak_planks": "minecraft:jungle_planks"
+  }
+}

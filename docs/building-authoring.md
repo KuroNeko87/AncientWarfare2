@@ -48,7 +48,7 @@ Water, fire and the second half of doors, beds and large furniture are free. Gra
 
 ## Example datapacks
 
-`examples/` holds four packs to copy into `datapacks`, made by `tools/make_examples.py`:
+`examples/` holds six packs to copy into `datapacks`, made by `tools/make_examples.py`:
 
 | Pack | Shows |
 |---|---|
@@ -56,6 +56,8 @@ Water, fire and the second half of doors, beds and large furniture are free. Gra
 | `aw_faction_farm` | People and animals, night raiders, a crop from an optional mod with a replacement, loot for each player |
 | `aw_settlement` | Modules on a 12-block grid (wall, gate, corner tower, house, great hall) and two functions that put them together: `/function aw_settlement:small` and `large`. A module's entrance is its anchor, so turned pieces line up |
 | `aw_hamlet` | Vanilla jigsaw pieces with guards, traders and loot from Building Markers |
+| `aw_towns` | A new kind of town, one changed, one taken away |
+| `aw_changes` | One entry of every kind of file added, one of the mod's own changed, one switched off, and one that waits for another mod. To look things up in, not to play with |
 
 ## Settings of spawners, loot, sounds and gates
 

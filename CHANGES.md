@@ -201,7 +201,7 @@ All in `d3ffdbc93`.
 - The manual is back, in English, German and Chinese, with its pictures. Whoever makes something of this mod for the first time gets one, as in 1.12.2; `manual.give_manual` switches that off. Resource packs can change chapters and add to them.
 - The research book opens its overview: all goals with what they give and need, all things with their recipes. Both books are `58f1b59d8`.
 
-### After alpha 13.3
+### Different between alpha 13.3 and alpha 14
 
 - Where several recipes fit the same things, arrows beside the result choose one: at the engineering bench, the warehouse crafting station and the auto crafting table, as in 1.12.2. The port made the first one it found (`155b47b2c`).
 - With Jade installed, a look at machines, warehouses, mailboxes, town halls, guarded chests and people says whose they are, and to those who may use them how much energy, food or room there is. 1.12.2 had nothing like it (`45393cb01`).
@@ -210,6 +210,7 @@ All in `d3ffdbc93`.
 - Construction tool, lake builder, info tool and block info clicker are there; they had been missing in all alphas. The first two need the right to build.
 - People can wear the skin of a player: type the name where you choose their look.
 - German, French, Japanese, Dutch, Russian and Chinese where 1.12.2 had a translation of the same text.
+- The example datapack `aw_changes` shows one entry of every kind added, changed and switched off.
 - Rice and the cultivator of Growthcraft have stand-ins, and thick fur of ZAWA is leather, not a bone.
 
 ### Different between alpha 13 and alpha 13.1
@@ -246,7 +247,7 @@ All in `fd6616fb0`.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
 - 740 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
-- Three example datapacks in `examples/`.
+- Six example datapacks in `examples/`.
 
 ### Converted data
 

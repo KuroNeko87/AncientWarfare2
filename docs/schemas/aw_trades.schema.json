@@ -4,9 +4,6 @@
  "title": "Ancient Warfare 2: Trade list",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "offers"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -130,5 +127,16 @@
     }
    }
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "offers"
+  ]
  }
 }

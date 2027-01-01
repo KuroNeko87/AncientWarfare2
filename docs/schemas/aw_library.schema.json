@@ -4,9 +4,6 @@
  "title": "Ancient Warfare 2: Library of buildings",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "buildings"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -396,5 +393,16 @@
     "pattern": "^[a-z0-9_./-]+$"
    }
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "buildings"
+  ]
  }
 }

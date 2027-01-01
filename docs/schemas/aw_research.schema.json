@@ -3,9 +3,6 @@
  "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_research.schema.json",
  "title": "Ancient Warfare 2: Research goal",
  "type": "object",
- "required": [
-  "time"
- ],
  "properties": {
   "time": {
    "type": "integer",
@@ -49,5 +46,16 @@
     }
    }
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "time"
+  ]
  }
 }

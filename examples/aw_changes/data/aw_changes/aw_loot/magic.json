@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "pools": [
+    [
+      {
+        "table": "irons_spellbooks:chests/generic_magic_treasure"
+      }
+    ]
+  ]
+}

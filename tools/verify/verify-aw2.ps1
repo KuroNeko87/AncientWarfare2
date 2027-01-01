@@ -18,6 +18,7 @@
     V4-client  scripted client with JEI: benches, building tools, examples, trade, settings, digging, gates, fighting
     V4-people  scripted client: hired people, their window, the baton, orders, town hall
     V4-create  scripted client with Create: machines, warehouse, mail, backpacks, orders, a trader and his customer
+    V4-books   scripted client: manual, research book, choosing between recipes, keys, construction and info tool, skins
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
 
   V3 needs -AcceptMinecraftEula: it writes eula=true for the test server, which accepts https://aka.ms/MinecraftEULA.
@@ -263,11 +264,12 @@ try {
   }
 
   # ---- V4, V5
-  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V4-create', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
+  if ($SkipClient) { foreach ($id in 'V4-client', 'V4-people', 'V4-create', 'V4-books', 'V5-combat') { Add-Result $id 'SKIP' '-SkipClient' } }
   else {
     Add-Client 'V4-client' 'V4-client.log' '-PwithJei -Psmoke' 'the whole tour'
     Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall'
     Add-Client 'V4-create' 'V4-create.log' '-PwithCreate -Psmoke=machines' 'machines, storage and traders, with Create'
+    Add-Client 'V4-books' 'V4-books.log' '-Psmoke=books' 'manual, research book, choosing recipes, keys, tools of creative mode'
     Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat'
   }
 } catch {

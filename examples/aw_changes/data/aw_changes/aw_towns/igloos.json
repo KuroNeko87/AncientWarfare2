@@ -1,0 +1,12 @@
+{
+  "weight": 5,
+  "cluster_value": 10,
+  "min_size": 5,
+  "max_size": 6,
+  "biomes": [
+    "minecraft:snowy_plains"
+  ],
+  "houses": {
+    "aw_changes:igloo": 1
+  }
+}

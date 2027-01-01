@@ -1,0 +1,9 @@
+{
+  "color": "#e0a020",
+  "standing": {
+    "start": 20
+  },
+  "enemies": [
+    "brigand"
+  ]
+}

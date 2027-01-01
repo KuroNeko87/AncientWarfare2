@@ -33,7 +33,7 @@ parity, section = collections.defaultdict(collections.Counter), ""
 for line in read("docs/parity.md").splitlines():
     if line.startswith("## "): section = line[3:]
     cells = [c.strip() for c in line.strip("|").split("|")]
-    if section in ("Core", "Structures", "NPCs") and len(cells) > 2 and cells[0] not in ("Feature", "---"): state = cells[1]
+    if section in ("Core", "Structures", "NPCs", "Automation") and len(cells) > 2 and cells[0] not in ("Feature", "---"): state = cells[1]
     elif section.startswith("Behaviour this fork added") and len(cells) == 3 and cells[0] not in ("Fork feature", "---"): state = cells[2]; 
     else: continue
     low = state.lower()
@@ -58,7 +58,7 @@ text = "\n\n".join([
     table([["Converted: the file is read without an error", level(1) + " of 1,471"], ["Functionally complete: everything of Ancient Warfare in it exists and works, judged by a list", level(4) + " of 1,471"],
            ["Placed by script, compared with the file and taken back. Nobody has walked through them", placed[1]], ["Played", played[1]]], ["Question", "Templates"]),
     "**Features** (rows of [parity.md](parity.md), which are of very different size):",
-    table([[s, c["ported"], c["partly"], c["missing"], sum(c.values())] for s, c in parity.items()] + [["Automation, Vehicles", 0, 0, "all", "not listed one by one yet"]], ["Module", "Ported", "Partly", "Not started", "Rows"]),
+    table([[s, c["ported"], c["partly"], c["missing"], sum(c.values())] for s, c in parity.items()] + [["Vehicles", 0, 0, "all", "not listed one by one yet"]], ["Module", "Ported", "Partly", "Not started", "Rows"]),
     f"**Settings of 1.12.2:** {done} of {len(settings)} settled ({states['ported']} ported, {states['replaced']} replaced by datapack features, {states['inactive in 1.12.2']} were already switched off in the old code), {states['pending']} open. Every open one has its milestone:",
     table([[m, open_by[m]] for m in MILESTONES if open_by[m]], ["Milestone", "Open settings"]),
     f"**Compatibility:** {sum(jars.values())} jars in [compat-matrix.csv](compat-matrix.csv): those of the 1.21.1 pack on 2027-01-01. The 1.20.1 pack is in [a file of its own](compat-matrix-1.20.1.csv).",

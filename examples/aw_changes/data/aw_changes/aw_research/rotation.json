@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "time": 1200,
+  "dependencies": [
+    "ancientwarfare:farming"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:honeycomb"
+      },
+      "count": 3
+    }
+  ]
+}

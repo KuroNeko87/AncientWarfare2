@@ -26,10 +26,10 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Research queue, progress, resources | Ported, tested | `benchCompletesQueuedResearch`, `queueRulesHold`, client run | |
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
 | Research Book | Ported, tested | `gatedRecipeNeedsResearch`, client run `books` | |
-| Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
+| Engineering Bench | Ported, tested | 8 tests, client run | |
 | Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Where several recipes fit, one is chosen with arrows: `recipeCanBeChosen`, `automaticCraftingMakesWhatWasChosen`. No recipe asks for more than one thing in a place |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
-| Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
+| Hammers and quills | Ported, tested | `toolsWork`, `keysDoWhatTheThingInTheHandDoes` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
 | Backpack | Ported, tested | `backpacksKeepWhatIsInThem` | Four items for the four damage values |
 | Research notes in chests | Ported, tested | `notesTeach` | |
@@ -40,7 +40,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Five keys for things in the hand | Ported, tested | `keysDoWhatTheThingInTheHandDoes`, client run `books` | |
 | Placers for spawners and loot chests | Replaced | | The settings windows of the blocks, `/aw encounter` and `/aw loot` |
 | Structure builder with terrain, town builder | Replaced | | `/aw worldgen build` and `/aw worldgen town` |
-| FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
+| FTB teams, scoreboard teams, torque input to the Research Bench | Ported, tested | `ftbTeamsAndClaims`, `stirlingEnginesDriveSites`, T-33 | |
 
 ### Deliberate changes
 
@@ -66,7 +66,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Structure Builder (creative) | Ported, tested | `everyTurnAndMirrorKeepsTheEntrance`, client run | Now also mirrors, moves, undoes, and shows any structure in any datapack |
 | Old templates | Converter ported, tested | `legacyVillageConverts`, `legacyDoorsPlantsAndVinesKeepTheirShape`, all 1,471 on a server | See [structure-inventory.md](structure-inventory.md) for what they still lack |
 | Template mod requirements | Replaced | `statusesAndConditions`, `replacementsArePlacedAndReported` | The old loader skipped a template if a mod was missing. Now rules pick a stand-in |
-| Foundation under buildings (`fill`) | Partly ported | `foundationFillsTheGap` | Leveling, borders and biome block swaps are kept as data only |
+| Foundation, leveling, borders, blocks of the biome | Ported, tested | `foundationFillsTheGap`, `theLandRunsUpToTheWalls`, `SurroundingsGameTests` | |
 | Survival construction, drafting station | Ported, tested | `siteTakesMaterialsAndNeverMakesTreasure`, `siteRespectsProtection`, client run, FTB Chunks claim on a server | The site takes materials while it builds; in 1.12 the station took them beforehand. A plan costs paper |
 | Large buildings | New, tested | `overTimeGivesTheSameAsAtOnce`, a 4.2 million block island across a server restart | 1.12 placed everything in one tick |
 | Gates and drawbridge | Ported, tested | `gatesBlockOpenAndBreak`, `drawbridgeCanBeWalkedOn`, `gatesTurnWithTheirBuilding`, `factionGatesKnowTheirFriends`, client run | See changes below. |
@@ -112,6 +112,25 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Bards of players | Ported, tested | As above |
 | Siege engineers of players | Not started | M7 |
 
+## Automation
+
+Compared with the 26 blocks and the items of 1.12.2 on 2027-01-01. Details of each in the [wiki](wiki/Home.md).
+
+| Feature | State | Evidence | Notes |
+|---|---|---|---|
+| Crop farm | Ported, tested | `farmTillsPlantsAndHarvests`, `specialCrops`, T-47 | Farming files for other mods |
+| Tree farm, fruit farm | Ported, tested | `OrchardGameTests`, T-47 | Dynamic Trees too |
+| Animal farm, fish farm | Ported, tested | `LivestockGameTests`, T-43 | |
+| Quarry | Ported, tested | `quarryDigsWhatItsToolsCan`, `quarryWaitsForRoomAndGoesOn` | |
+| Work, energy, areas, sides, upgrades | Ported, tested | `WorkGameTests`, `WorkEnergyGameTests` | Tool upgrades save what was meant, decision 90 |
+| Warehouse: control, storage, interface, crafting station, stock viewer, stock linker | Ported, tested | `WarehouseGameTests`, client run `machines` | |
+| Auto crafting table | Ported, tested | `automaticCrafting`, `automaticCraftingMakesWhatWasChosen` | |
+| Mailboxes, couriers, traders of players | Ported, tested | `CourierGameTests` | |
+| Torque: shafts, junctions, distributors, flywheels | Ported, tested | `TorqueGameTests`, client run `machines` | |
+| Generators: hand crank, Stirling, water wheel, windmill | Ported, tested | `stirlingEnginesDriveSites`, `waterWheelsNeedWater`, `windmillsNeedWholeSails` | |
+| Redstone Flux | Ported, tested | `forgeEnergyIsNeverFree` | As Forge Energy |
+| Chunk loaders | Ported, tested | `chunksAreKeptAndLetGo` | |
+
 ## Behaviour this fork added (since upstream `446b7db2c`)
 
 1,590 files changed: 55 Java files (2 new), and 1,494 template files, nearly all renames. These must survive the port:
@@ -126,12 +145,12 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Slow mining in faction buildings (`block_protection`) | `AWCoreStatics`, `EventHandler` | Ported, tested: `PropertyGameTests`, client run |
 | `mob_replacement` for missing creatures | `AWCoreStatics`, `SpawnerSettings` | Replaced by the datapack rules |
 | Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
-| Faction blacklist for generation | `WorldGenStructureManager` | Not started |
+| Faction blacklist for generation | `TerritoryManager` | Ported: `worldgen.disabled_territories` |
 | Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
 | NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Ported, tested: `nothingIsLostOrDoubledInDeath` |
 | Move orders come first | `NpcPlayerOwned` | Ported, tested: `moveOrdersComeFirst` |
 | Demons immune to fire | `NpcFaction` | Ported (M2d) |
-| Lava structures, bad template handling | `StructureValidatorLava`, `TemplateLoader` | Not started |
+| Lava structures, bad template handling | `StructureValidatorLava`, `TemplateLoader` | Ported, tested: `WorldgenGameTests`, T-62 |
 | Quarry fires harvest events | `WorkSiteQuarry` | Ported, tested |
 
 ## Legacy integrations

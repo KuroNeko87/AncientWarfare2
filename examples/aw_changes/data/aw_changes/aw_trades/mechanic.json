@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "title": "Beekeeper",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
+        }
+      ],
+      "goods": [
+        "create:cogwheel"
+      ],
+      "stock": 8,
+      "restock_ticks": 6000
+    }
+  ]
+}

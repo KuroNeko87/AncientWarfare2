@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "aw_changes:beekeeping",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "minecraft:candle",
+    "count": 4
+  }
+}

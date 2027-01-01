@@ -1,0 +1,21 @@
+{
+  "title": "Beekeeper",
+  "offers": [
+    {
+      "price": [
+        {
+          "item": "ancientwarfarenpc:coin",
+          "count": 3,
+          "components": {
+            "ancientwarfarenpc:metal": "copper"
+          }
+        }
+      ],
+      "goods": [
+        "minecraft:bread"
+      ],
+      "stock": 8,
+      "restock_ticks": 6000
+    }
+  ]
+}

@@ -4,9 +4,6 @@
  "title": "Ancient Warfare 2: Encounter of an advanced spawner",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "pools"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -582,5 +579,16 @@
     }
    }
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "pools"
+  ]
  }
 }

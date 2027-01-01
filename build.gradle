@@ -134,6 +134,12 @@ tasks.named('processResources', ProcessResources).configure {
     from(zipTree('media/structure_library.zip')) // the buildings of 1.12.2, see tools/pack_structure_library.py
 }
 
+// Packs that change the mod's own files must not count all the time; a test switches them on.
+tasks.named('processGametestResources', ProcessResources).configure {
+    from('examples/aw_changes') { into 'example_packs/aw_changes' }
+    from('examples/aw_towns') { into 'example_packs/aw_towns' }
+}
+
 tasks.named('jar', Jar).configure {
     from('LICENSE.txt') { into 'META-INF' }
     from('docs/structure-credits.md') { into 'META-INF' } // who built the buildings

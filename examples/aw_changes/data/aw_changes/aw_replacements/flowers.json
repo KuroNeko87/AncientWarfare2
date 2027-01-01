@@ -1,0 +1,26 @@
+{
+  "rules": [
+    {
+      "original": "ebwizardry:crystal_flower",
+      "type": "block",
+      "replacements": [
+        {
+          "block": "hexalia:celestial_bloom",
+          "required_mod": "hexalia"
+        }
+      ],
+      "fallback": "minecraft:blue_orchid"
+    },
+    {
+      "original": "minecraft:poppy",
+      "type": "block",
+      "when_present": true,
+      "when": {
+        "factions": [
+          "undead"
+        ]
+      },
+      "fallback": "minecraft:wither_rose"
+    }
+  ]
+}

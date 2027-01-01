@@ -70,8 +70,8 @@ Numbers are health / attack / armor. An ordinary enemy stays ordinary.
 | M6b-2 (built 2027-01-01, see below) | The pack's own recipes against prices, 36 compatibility loot tables (W-074) |
 | M6b-3 (recipes, notes, manual and research book, choice between recipes built 2027-01-01) | Recipes of 1.12.2 whose things exist now (W-071), research book with choices (W-070), notes in chests, info tool, manual (W-072) |
 | M6b-4 (built 2027-01-01) | Jade, KubeJS (W-073), Lootr and horses of other mods (rest of W-110) |
-| M6b-5 (built 2027-01-01 but for the markers) | Skins by name (W-101), keys (W-076), construction tool (W-120), translations (W-075), the last three settings, markers (W-097, W-098) |
-| M6b-6 | The client run `books` in the verify script. Example datapack for every kind of entry (W-112), compatibility matrix anew, audit, checkpoint |
+| M6b-5 (built 2027-01-01; the markers wait, decision 204) | Skins by name (W-101), keys (W-076), construction tool (W-120), translations (W-075), the last three settings, markers (W-097, W-098) |
+| M6b-6 (built 2027-01-01) | The client run `books` in the verify script. Example datapack for every kind of entry (W-112), compatibility matrix anew, audit, checkpoint |
 
 ## What the check of recipes and prices found (M6b-2)
 

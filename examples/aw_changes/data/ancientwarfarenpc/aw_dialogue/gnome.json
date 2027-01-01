@@ -1,0 +1,9 @@
+{
+  "faction": "gnome",
+  "friendly": [
+    "Good day, tall one."
+  ],
+  "hostile": [
+    "Mind your feet!"
+  ]
+}

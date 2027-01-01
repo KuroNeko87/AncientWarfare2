@@ -7,7 +7,7 @@ All file types accept `neoforge:conditions`, as recipes do, and `$schema`: with 
 {"$schema": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_encounters.schema.json", "pools": []}
 ```
 
- Working examples of everything here are in `examples/`.
+Working examples of everything here are in `examples/`; `aw_changes` adds, changes and switches off one entry of every kind. A file that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` switches off the one of the same name below it. Territories and towns have `"enabled": false` as well.
 
 ## Coming from 1.20.1
 

@@ -1,0 +1,11 @@
+{
+  "time": 100,
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:book"
+      },
+      "count": 1
+    }
+  ]
+}

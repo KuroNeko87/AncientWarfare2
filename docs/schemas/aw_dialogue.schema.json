@@ -4,9 +4,6 @@
  "title": "Ancient Warfare 2: What people say",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "faction"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -47,5 +44,16 @@
    },
    "description": "Text, or a text component such as {\"translate\": \"...\"}"
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "faction"
+  ]
  }
 }

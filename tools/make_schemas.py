@@ -87,7 +87,7 @@ rule_keys = dict(
     per=one("structure", "block"), pick=one("weighted", "first"), contents=one("keep_items", "discard"), priority=whole(), comment=comment)
 rule = closed(["original", "type", "fallback"], **rule_keys)
 alone = {**rule, "properties": {**rule["properties"], **conditions}}
-replacements = {"if": {"required": ["rules"]}, "then": closed(["rules"], rules=many(rule), priority=whole(), comment=comment, **conditions), "else": alone}
+replacements = {"if": {"required": ["rules"]}, "then": closed(["rules"], rules=many(rule), priority=whole(), comment=comment, **conditions), "else": {"if": {"required": ["neoforge:conditions"], "maxProperties": 1}, "then": {}, "else": alone}}
 
 encounter = closed(
     ["pools"], comment=comment, **conditions,
@@ -151,7 +151,10 @@ swaps = closed(["biomes", "blocks"], **conditions, comment=comment, biomes={"typ
 SCHEMAS = {"aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_towns": ("Town", town), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
+# A file with nothing but conditions switches off the one of the same name below it.
 for name, (title, schema) in SCHEMAS.items():
+    needs = {k: schema[k] for k in ("required", "anyOf", "oneOf") if k in schema}
+    schema = {**{k: v for k, v in schema.items() if k not in needs}, "if": {"required": ["neoforge:conditions"], "maxProperties": 1}, "else": needs} if needs else schema
     text = json.dumps({"$schema": "http://json-schema.org/draft-07/schema#", "$id": f"{RAW}{name}.schema.json", "title": f"Ancient Warfare 2: {title}", **schema}, indent=1) + "\n"
     file = out / f"{name}.schema.json"
     if "--check" in sys.argv:

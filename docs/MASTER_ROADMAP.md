@@ -21,11 +21,12 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 
 | Module | Ported | Partly | Not started | Rows |
 |---|---|---|---|---|
-| Core | 14 | 4 | 1 | 19 |
-| Structures | 17 | 1 | 0 | 18 |
+| Core | 17 | 2 | 0 | 19 |
+| Structures | 18 | 0 | 0 | 18 |
 | NPCs | 17 | 0 | 2 | 19 |
-| Tweaked's own changes | 11 | 1 | 3 | 15 |
-| Automation, Vehicles | 0 | 0 | all | not listed one by one yet |
+| Automation | 12 | 0 | 0 | 12 |
+| Tweaked's own changes | 13 | 1 | 1 | 15 |
+| Vehicles | 0 | 0 | all | not listed one by one yet |
 
 **Settings of 1.12.2:** 111 of 163 settled (98 ported, 8 replaced by datapack features, 5 were already switched off in the old code), 52 open. Every open one has its milestone:
 
@@ -41,7 +42,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tests ran together | 71 |
 | Started together | 15 |
 
-**Work items:** 58 done, 17 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 295.
+**Work items:** 61 done, 14 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 296.
 
 <!-- stats:end -->
 

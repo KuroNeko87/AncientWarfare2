@@ -1,0 +1,17 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "entity": "ancientwarfarenpc:faction.soldier",
+          "faction": "empire",
+          "weight": 1,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

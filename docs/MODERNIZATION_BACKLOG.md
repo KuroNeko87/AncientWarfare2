@@ -9,6 +9,8 @@ Nothing here is worked on before the parity gate. Parity work is in [BACKLOG.md]
 | X-03 | FTB mods are called by name | Their API, if their Maven can be used | A changed name fails when building, not when playing | small | open |
 | X-04 | Tool upgrades of work sites save almost no energy, by a slip in 1.12.2 ([plan](plans/M3b.md)) | Let them save the 5 to 35 % that were meant | Upgrades are worth their price | Sites get faster; tiny | **done 2026-12-30**, approved by the owner. Decision 90; `legacy_efficiency` brings the old way back |
 | X-05 | Stealing from a faction's chests costs nothing, and being seen at it only keeps them shut, as in 1.12.2 | Being caught, and stealing unseen, lower the standing with the faction. A setting of its own, off by default | Theft has a price | Balance; small | wanted by the owner 2027-01-01, after parity |
+| X-06 | Building Markers stand for guards, traders, loot and encounters | Also for beds, places of work and rounds of guards | Buildings of datapacks come with people who live in them | small | open, was W-097 |
+| X-07 | Pieces that vanilla places itself (jigsaw, `/place`) know markers, but no replacement rules, palettes or claiming | The same services as for buildings of this mod | Vanilla's way to build villages can be used fully | medium | open, was W-098 |
 
 ## X-01: a bridge to Bannerhost
 

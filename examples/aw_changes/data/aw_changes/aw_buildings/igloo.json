@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:igloo/top",
+  "title": "A small igloo",
+  "worldgen": {
+    "enabled": true,
+    "weight": 5,
+    "biomes": [
+      "minecraft:snowy_plains"
+    ]
+  }
+}

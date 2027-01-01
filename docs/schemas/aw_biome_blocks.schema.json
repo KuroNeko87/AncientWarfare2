@@ -4,10 +4,6 @@
  "title": "Ancient Warfare 2: Blocks of a biome",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "biomes",
-  "blocks"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -37,5 +33,17 @@
    },
    "description": "What stands there instead, by block"
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "biomes",
+   "blocks"
+  ]
  }
 }

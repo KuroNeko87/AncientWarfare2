@@ -382,4 +382,44 @@ def towns():
     p.json("aw_towns/undead_unwalled_graveyard.json", {"comment": "The same name as in the mod: this file counts instead. No more open graveyards", "enabled": False})
 
 
-watchtower(); farm(); settlement(); hamlet(); towns()
+def changes():
+    """One of every kind of file added, one of the mod's own changed, one taken away, and one that waits for another mod."""
+    p = Pack("aw_changes", "Ancient Warfare example: adds, changes and takes away one entry of every kind")
+    mine, off = "aw_changes", {"conditions": [{"type": "forge:false"}]}
+    only = lambda mod, value: {"conditions": [{"type": "forge:mod_loaded", "modid": mod}], **value}
+    coins = lambda metal, n: {"item": "ancientwarfarenpc:coin", "count": n, "nbt": '{metal:"%s"}' % metal}
+
+    def put(ns, path, value): p.ns = ns; p.json(path, value)
+    bees = {"time": 1200, "dependencies": ["ancientwarfare:farming"], "resources": [{"ingredient": {"item": "minecraft:honeycomb"}, "count": 3}]}
+    put(mine, "aw_research/beekeeping.json", bees); put(mine, "aw_research/rotation.json", only("create", bees))
+    put("ancientwarfare", "aw_research/invention.json", {"time": 100, "resources": [{"ingredient": {"item": "minecraft:book"}, "count": 1}]}); put("ancientwarfare", "aw_research/rocketry.json", off)
+    honey = {"type": "ancientwarfare:research_shapeless", "research": "aw_changes:beekeeping", "ingredients": [{"item": "minecraft:honeycomb"}, {"item": "minecraft:stick"}], "result": {"item": "minecraft:candle", "count": 4}}
+    put(mine, "recipes/candles.json", honey); put(mine, "recipes/shafts.json", only("create", {**honey, "result": {"item": "create:shaft", "count": 2}}))
+    put("ancientwarfare", "recipes/core/wooden_hammer.json", {**honey, "research": "ancientwarfare:invention", "ingredients": [{"item": "minecraft:stick"}, {"item": "minecraft:oak_log"}], "result": {"item": "ancientwarfare:wooden_hammer"}})
+    put("ancientwarfare", "recipes/core/iron_hammer.json", off)
+    shop = lambda goods: {"title": "Beekeeper", "offers": [{"price": [coins("copper", 3)], "goods": [goods], "stock": 8, "restock_ticks": 6000}]}
+    put(mine, "aw_trades/beekeeper.json", shop("minecraft:honey_bottle")); put(mine, "aw_trades/mechanic.json", only("create", shop("create:cogwheel")))
+    put("ancientwarfarenpc", "aw_trades/simple_grocer.json", shop("minecraft:bread")); put("ancientwarfarenpc", "aw_trades/nautical_ned.json", off)
+    put(mine, "aw_dialogue/empire.json", {"faction": "empire", "friendly": ["Have you seen my bees?"]}); put(mine, "aw_dialogue/engineers.json", only("create", {"faction": "empire", "friendly": ["Everything turns these days."]}))
+    put("ancientwarfarenpc", "aw_dialogue/gnome.json", {"faction": "gnome", "friendly": ["Good day, tall one."], "hostile": ["Mind your feet!"]}); put("ancientwarfarenpc", "aw_dialogue/more/gnome.json", off)
+    put(mine, "aw_farming/spare_lilies.json", {"kind": "ignore", "block": "minecraft:lily_of_the_valley"}); put(mine, "aw_farming/hemp.json", only("supplementaries", {"kind": "take", "block": "supplementaries:flax"}))
+    put("ancientwarfareautomation", "aw_farming/sugar_cane.json", {"kind": "ignore", "block": "minecraft:sugar_cane"}); put("ancientwarfareautomation", "aw_farming/nether_wart.json", off)
+    put(mine, "aw_replacements/flowers.json", {"rules": [
+        {"original": "ebwizardry:crystal_flower", "type": "block", "replacements": [{"block": "hexalia:celestial_bloom", "required_mod": "hexalia"}], "fallback": "minecraft:blue_orchid"},
+        {"original": "minecraft:poppy", "type": "block", "when_present": True, "when": {"factions": ["undead"]}, "fallback": "minecraft:wither_rose"}]})
+    put("ancientwarfare", "aw_replacements/legacy/spell.json", off)
+    guard = {"pools": [{"entries": [npc("soldier", "empire", count=[1, 2])]}]}
+    put(mine, "aw_encounters/patrol.json", guard); put(mine, "aw_encounters/drake.json", only("iceandfire", {"pools": [{"entries": [{"entity": "iceandfire:hippogryph"}]}]}))
+    put(mine, "aw_loot/hive.json", {"pools": [[{"table": "minecraft:chests/village/village_plains_house"}]]}); put(mine, "aw_loot/magic.json", only("irons_spellbooks", {"pools": [[{"table": "irons_spellbooks:chests/generic_magic_treasure"}]]}))
+    put(mine, "aw_biome_blocks/jungle.json", {"biomes": ["#minecraft:is_jungle"], "blocks": {"minecraft:oak_log": "minecraft:jungle_log", "minecraft:oak_planks": "minecraft:jungle_planks"}})
+    put("ancientwarfare", "aw_biome_blocks/savanna.json", {"biomes": ["#minecraft:is_savanna"], "blocks": {"minecraft:oak_log": "minecraft:stripped_acacia_log"}}); put("ancientwarfare", "aw_biome_blocks/taiga.json", off)
+    put(mine, "aw_territories/meadow.json", {"max_radius": 9, "value_per_chunk": 1.0, "chance": 0.5}); put("ancientwarfare", "aw_territories/brigand.json", {"max_radius": 20, "value_per_chunk": 4.0}); put("ancientwarfare", "aw_territories/malice.json", {"enabled": False})
+    put(mine, "aw_factions/beekeepers.json", {"color": "#e0a020", "standing": {"start": 20}, "enemies": ["brigand"]}); put("ancientwarfarenpc", "aw_factions/hobbit.json", {"color": "#70a040", "standing": {"start": 100}}); put("ancientwarfarenpc", "aw_factions/klown.json", off)
+    put(mine, "aw_buildings/igloo.json", {"template": "minecraft:igloo/top", "title": "A small igloo", "worldgen": {"enabled": True, "weight": 5, "biomes": ["minecraft:snowy_plains"]}})
+    put("ancientwarfare", "aw_buildings/town_unique_norska/norska_town_gen_thing_meeting_place.json", {"template": "minecraft:igloo/top", "title": "Another building under the name of one of the mod's own"})
+    put("ancientwarfare", "aw_library/mod_lairs/mod_rats_lairs.json", {**off, "buildings": {}})
+    put(mine, "aw_towns/igloos.json", {"weight": 5, "cluster_value": 10, "min_size": 5, "max_size": 6, "biomes": ["minecraft:snowy_plains"], "houses": {"aw_changes:igloo": 1}})
+    put("ancientwarfare", "aw_towns/undead_unwalled_graveyard.json", {"enabled": False})
+
+
+watchtower(); farm(); settlement(); hamlet(); towns(); changes()

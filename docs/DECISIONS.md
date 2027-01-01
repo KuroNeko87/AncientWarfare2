@@ -156,6 +156,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 201 | The construction tool and the lake builder need creative mode and the right of operators, and a box is no larger than the game rule `commandModificationBlockLimit` | In 1.12.2 whoever held them could change any land, and one wrong corner stopped the server | As it was | Port, by decision 92 |
 | 202 | Each client looks up the skin of a player by itself, as for the heads of players | The server of 1.12.2 asked and told everybody | | Port |
 | 203 | Translations are taken from 1.12.2 by script where the English text did not change. Nothing is machine-translated | They are the work of people who knew the language | | Port |
+| 204 | More kinds of markers, and our services for what vanilla places, wait until after parity (X-06, X-07) | 1.12.2 had neither, and nothing in the mod needs them | Building them in M6b as planned | Port |
 
 ## Missing content
 

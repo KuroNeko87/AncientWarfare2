@@ -4,9 +4,6 @@
  "title": "Ancient Warfare 2: Loot plan",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "pools"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -103,5 +100,16 @@
   "message": {
    "type": "string"
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "pools"
+  ]
  }
 }

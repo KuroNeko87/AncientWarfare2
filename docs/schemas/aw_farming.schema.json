@@ -4,10 +4,6 @@
  "title": "Ancient Warfare 2: What crop farms know",
  "type": "object",
  "additionalProperties": false,
- "required": [
-  "kind",
-  "block"
- ],
  "properties": {
   "$schema": {
    "type": "string"
@@ -140,5 +136,17 @@
    "type": "boolean",
    "description": "For pick and fruit: one item goes back into the plant"
   }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "kind",
+   "block"
+  ]
  }
 }

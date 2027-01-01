@@ -1,0 +1,14 @@
+{
+  "time": 1200,
+  "dependencies": [
+    "ancientwarfare:farming"
+  ],
+  "resources": [
+    {
+      "ingredient": {
+        "item": "minecraft:honeycomb"
+      },
+      "count": 3
+    }
+  ]
+}
