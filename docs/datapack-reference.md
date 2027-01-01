@@ -406,6 +406,26 @@ Items go through the replacement rules. An offer with an item nothing stands in 
 
 A trader gets a list with `trades`: `/summon ancientwarfarenpc:faction.trader ~ ~ ~ {factionName:"empire",trades:"ancientwarfarenpc:simple_grocer"}`. The same key works in the `nbt` of an encounter. In creative mode the window of a trader has an Edit button to change offers, load lists and save them to `aw_exports/trade_lists`.
 
+## KubeJS
+
+Scripts can use the two gated recipe types, with the research as the last value:
+
+```js
+ServerEvents.recipes(event => {
+  event.recipes.ancientwarfare.research_shaped('4x minecraft:torch', ['C', 'S'], { C: '#minecraft:coals', S: 'minecraft:stick' }, 'ancientwarfare:engineering')
+  event.recipes.ancientwarfare.research_shapeless('minecraft:emerald', ['minecraft:dirt', 'minecraft:gravel'], 'ancientwarfare:invention')
+  event.remove({ id: 'ancientwarfare:core/iron_hammer' })
+})
+```
+
+Every file described here can be written by a script or put into `kubejs/data`:
+
+```js
+ServerEvents.generateData('after_mods', event => {
+  event.json('mypack:aw_research/beekeeping', { time: 1200, dependencies: ['ancientwarfare:farming'], resources: [{ ingredient: { item: 'minecraft:honeycomb' }, count: 3 }] })
+})
+```
+
 ## Resource packs: `assets/<namespace>/aw_manual/<language>/<chapter>.json`
 
 Chapters of the manual. A file at the same place replaces one; what another namespace has under the same name of language and chapter is added at the end, so `assets/mypack/aw_manual/en_us/table_of_contents.json` adds to the contents. What a language does not have is shown in English.

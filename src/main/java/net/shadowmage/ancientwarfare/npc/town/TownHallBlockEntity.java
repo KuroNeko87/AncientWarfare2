@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.town;
 
 import net.shadowmage.ancientwarfare.npc.person.People;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import net.shadowmage.ancientwarfare.core.api.Owned;
 import net.shadowmage.ancientwarfare.core.item.ItemData;
 import net.minecraft.core.HolderLookup;
@@ -38,7 +40,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Tells the people around that it exists, stores food for them, gives the alarm under redstone power and remembers the dead. */
-public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Owned {
+public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Owned, Glance {
 	/** The oldest are forgotten first. */
 	private static final int MOST_DEAD = 100;
 	private static final int LONGEST_NAME = 48;
@@ -281,6 +283,17 @@ public class TownHallBlockEntity extends BlockEntity implements MenuProvider, Ow
 			if (f != null) {
 				fallen.add(f);
 			}
+		}
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		Glance.owner(this, say);
+		if (!name.isEmpty()) {
+			say.accept(Glance.line("name", name));
+		}
+		if (mayUse(who) && !fallen.isEmpty()) {
+			say.accept(Glance.line("fallen", fallen.size()));
 		}
 	}
 }

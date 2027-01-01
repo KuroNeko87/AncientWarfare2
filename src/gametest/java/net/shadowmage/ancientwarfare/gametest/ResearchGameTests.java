@@ -505,7 +505,8 @@ public class ResearchGameTests {
 			}
 			var input = net.minecraft.world.item.crafting.CraftingInput.of(shaped.getWidth(), shaped.getHeight(), grid);
 			var found = manager.getRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, helper.getLevel());
-			check(helper, found.size() == 1 && found.get(0).id().equals(holder.id()), holder.id() + " is one of " + found.stream().map(r -> r.id().toString()).toList());
+			// other mods may use the same things; then one chooses at the engineering bench
+			check(helper, found.stream().anyMatch(r -> r.id().equals(holder.id())) && found.stream().filter(r -> r.id().getNamespace().equals("ancientwarfare") || r.id().getNamespace().equals("minecraft")).count() == 1, holder.id() + " is one of " + found.stream().map(r -> r.id().toString()).toList());
 			ItemStack made = shaped.assemble(input, helper.getLevel().registryAccess());
 			check(helper, !made.isEmpty(), holder.id() + " gives nothing");
 			if (holder.id().getPath().startsWith("structure/totem") || holder.id().getPath().startsWith("structure/fire_pit") || holder.id().getPath().startsWith("structure/coin")) {

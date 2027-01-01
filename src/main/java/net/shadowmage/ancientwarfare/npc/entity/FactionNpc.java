@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
 import net.shadowmage.ancientwarfare.npc.api.OtherPeople;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import net.shadowmage.ancientwarfare.npc.api.HiredPeople;
 import net.shadowmage.ancientwarfare.npc.api.FactionPeople;
 import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
@@ -88,7 +90,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Everyone who belongs to a faction. {@link NpcRole} decides how they fight, {@link NpcTraits} what they are like. */
-public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
+public class FactionNpc extends Npc implements EncounterMobs.Member, Trader, Glance {
 	private static final EntityDataAccessor<String> FACTION = SynchedEntityData.defineId(FactionNpc.class, EntityDataSerializers.STRING);
 	/** Of 1.12.2 NPCs, for later: nothing reads these yet, but they must not get lost. */
 	private static final List<String> KEPT = List.of("npcAIOrders", "spells");
@@ -789,5 +791,12 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 			return net.minecraft.world.InteractionResult.SUCCESS;
 		}
 		return super.mobInteract(player, hand);
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		if (!faction().isEmpty() && getServer() != null) {
+			say.accept(Glance.line(Standings.of(getServer()).hostile(who.getUUID(), faction()) ? "enemy" : "peaceful", Component.translatable("faction.ancientwarfarenpc." + faction())));
+		}
 	}
 }

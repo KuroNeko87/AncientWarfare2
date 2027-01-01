@@ -1,9 +1,12 @@
 package net.shadowmage.ancientwarfare.automation.warehouse;
 
 import net.minecraft.world.level.Level;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -360,5 +363,13 @@ public class WarehouseBlockEntity extends WorkSiteBlockEntity implements Stock {
 	protected void readOwn(CompoundTag tag) {
 		sort = Sort.values()[Math.floorMod(tag.getByte("sortType"), Sort.values().length)];
 		backwards = tag.getBoolean("backwards");
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		super.glance(who, say);
+		if (mayUse(who)) {
+			say.accept(Glance.line("stored", stored(), most()));
+		}
 	}
 }

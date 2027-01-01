@@ -48,7 +48,7 @@ placed = re.search(r"^\| Placed .*?\| ([^|]+) \|", read("docs/TEST_MATRIX.md"), 
 played = re.search(r"^\| Played .*?\| ([^|]+) \|", read("docs/TEST_MATRIX.md"), re.M)
 
 # compatibility
-jars = collections.Counter(r["status"] or "not assessed" for r in csv.DictReader(read("docs/compat-matrix.csv").splitlines()))
+jars = collections.Counter(r["state"] for r in csv.DictReader(read("docs/compat-matrix.csv").splitlines()))
 tests = sum(len(re.findall(r"^\t@GameTest\b", p.read_text("utf-8"), re.M)) for p in (ROOT / "src/gametest").rglob("*.java"))
 issues = collections.Counter(re.findall(r"^\| BUG-\S+ \| \w+ \| (\w+) \|", read("docs/ISSUE_REGISTER.md"), re.M))
 
@@ -61,7 +61,7 @@ text = "\n\n".join([
     table([[s, c["ported"], c["partly"], c["missing"], sum(c.values())] for s, c in parity.items()] + [["Automation, Vehicles", 0, 0, "all", "not listed one by one yet"]], ["Module", "Ported", "Partly", "Not started", "Rows"]),
     f"**Settings of 1.12.2:** {done} of {len(settings)} settled ({states['ported']} ported, {states['replaced']} replaced by datapack features, {states['inactive in 1.12.2']} were already switched off in the old code), {states['pending']} open. Every open one has its milestone:",
     table([[m, open_by[m]] for m in MILESTONES if open_by[m]], ["Milestone", "Open settings"]),
-    f"**Compatibility:** {sum(jars.values())} jars in [compat-matrix.csv](compat-matrix.csv): 621 active in the reference pack, the rest disabled there or test tools. Many states have no test behind them yet beyond starting together.",
+    f"**Compatibility:** {sum(jars.values())} jars in [compat-matrix.csv](compat-matrix.csv): those of the 1.21.1 pack on 2027-01-01. The 1.20.1 pack is in [a file of its own](compat-matrix-1.20.1.csv).",
     table([[k, v] for k, v in jars.most_common()], ["State", "Jars"]),
     "**Work items:** " + ", ".join(f"{v} {k}" for k, v in sorted(collections.Counter(s for _, _, s in work).items())) + f". **Defects:** " + (", ".join(f"{v} {k}" for k, v in sorted(issues.items())) or "none recorded") + f". **Automated game tests:** {tests}.",
 ])

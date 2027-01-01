@@ -1,0 +1,47 @@
+{
+  "keys": [
+    {
+      "name": "result",
+      "role": "output",
+      "type": "item_stack"
+    },
+    {
+      "name": "pattern",
+      "type": {
+        "type": "list",
+        "component": "string"
+      }
+    },
+    {
+      "name": "key",
+      "role": "input",
+      "type": {
+        "type": "pattern",
+        "component": "ingredient"
+      }
+    },
+    {
+      "name": "research",
+      "role": "other",
+      "type": "string"
+    }
+  ],
+  "unique": [
+    "result"
+  ],
+  "constructors": [
+    {
+      "keys": [
+        "result",
+        "pattern",
+        "key",
+        "research"
+      ]
+    }
+  ],
+  "post_processors": [
+    {
+      "type": "kubejs:key_pattern_cleanup"
+    }
+  ]
+}

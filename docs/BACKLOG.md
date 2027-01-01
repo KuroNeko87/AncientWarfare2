@@ -59,7 +59,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-070 | M6b | done | Research book screen; choice between several matching recipes. Counted ingredients are not needed: no recipe of 1.12.2 asks for more than one in a place |
 | W-071 | M6b | done | All recipes whose items exist: 94 of 281 gated ones, the rest belongs to the siege engines (M7); 39 of 39 others |
 | W-072 | M6b | active | Research notes in chests and the manual (done 2027-01-01), info tool, block info clicker (the backpack came with M4) |
-| W-073 | M6b | open | Jade, KubeJS |
+| W-073 | M6b | done | Jade, KubeJS |
 | W-074 | M6b | done | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | open | Translations other than English |
 | W-076 | M6b | open | Keys for the hammer mode and other items |
@@ -70,7 +70,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-092 | R1 | open | Two independent clients; long play; normal terrain; chunk unloading |
 | W-093 | R2 | open | Clean checkout build, packaged candidate, documentation |
 
-| W-110 | M6b | active | The integration step for the 1.21.1 pack: replacement rules against the mods it has (done 2027-01-01), compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
+| W-110 | M6b | done | The integration step for the 1.21.1 pack: replacement rules against the mods it has (done 2027-01-01), compatibility matrix anew, Lootr and horses of other mods. [What the pack has](pack-1.21.md) |
 | W-111 | R0 | open | License review of the integration with Better Combat, before a release. Settled: nothing of it is copied, embedded or passed on, checked by `tools/check_artifact.py`. Open: whether our GPL allows distributing code that names its classes, and which of the two licenses in its jar holds. It does not stop development, and the integration stays. [Facts and questions](better-combat.md) |
 | W-112 | M6b | open | An example datapack that adds, overrides and switches off one entry of every kind, with one that needs another mod, and a test that the defaults come back |
 | W-113 | R2 | open | A wiki in `docs/wiki` for players, server owners and pack authors, with an offline export. Begun with M3b: workers, work sites, all six sites, chunk loaders, all settings. More pages come with each milestone; the rest is written for R2 |

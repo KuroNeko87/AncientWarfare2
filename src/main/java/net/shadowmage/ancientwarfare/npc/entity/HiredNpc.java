@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
 import net.shadowmage.ancientwarfare.npc.api.OtherPeople;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import net.minecraft.server.MinecraftServer;
 import net.shadowmage.ancientwarfare.npc.item.Shop;
 import net.shadowmage.ancientwarfare.npc.trade.Stall;
@@ -76,7 +78,7 @@ import java.util.UUID;
  * Somebody who works for a player. Whatever it does to the world, it does in the name of its {@link Owner}, who may be offline; {@link Access}
  * is asked every time. {@link HiredKind} says what it can be, the thing in its hand what it is.
  */
-public class HiredNpc extends Npc {
+public class HiredNpc extends Npc implements Glance {
 	private static final TagKey<EntityType<?>> ENEMIES = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(AncientWarfareNpc.MOD_ID, "targets/hostile"));
 	private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(HiredNpc.class, EntityDataSerializers.STRING);
 	/** Who this is, for life. The UUID of the entity is only that of the present body. */
@@ -1009,5 +1011,16 @@ public class HiredNpc extends Npc {
 		workTime = tag.getInt("workTime");
 		setSkin(tag.getCompound("skinSettings"));
 		applyLevels();
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		if (!ownerName().isEmpty()) {
+			say.accept(Glance.line("owner", ownerName()));
+		}
+		say.accept(Component.translatable("gui.ancientwarfarenpc.npc.level", levels().level(trade())));
+		if (needsFood() && mayCommand(who)) {
+			say.accept(hungry() ? Glance.line("hungry") : Glance.line("food", food / 1200));
+		}
 	}
 }

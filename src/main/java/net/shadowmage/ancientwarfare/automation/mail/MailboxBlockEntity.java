@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.mail;
 
 import java.util.Arrays;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +26,7 @@ import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.api.Owned;
 
 /** Sends what is put into one half of it to a mailbox with another name, and keeps what arrives in the other half. */
-public class MailboxBlockEntity extends BlockEntity implements MenuProvider, Owned {
+public class MailboxBlockEntity extends BlockEntity implements MenuProvider, Owned, Glance {
 	public static final int PLACES = 18;
 
 	/** What pipes and couriers find at a side. */
@@ -280,6 +282,14 @@ public class MailboxBlockEntity extends BlockEntity implements MenuProvider, Own
 		int[] kept = tag.getIntArray("sides");
 		for (int i = 0; i < SIDES && kept.length == SIDES; i++) {
 			sides[i] = Side.values()[Math.floorMod(kept[i], Side.values().length)];
+		}
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		Glance.owner(this, say);
+		if (!name.isEmpty() && (!secret || mayUse(who))) {
+			say.accept(Glance.line("name", name));
 		}
 	}
 }

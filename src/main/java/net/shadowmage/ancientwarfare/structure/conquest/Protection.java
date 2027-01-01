@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.structure.conquest;
 
+import net.shadowmage.ancientwarfare.core.api.Glance;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -98,6 +100,14 @@ public final class Protection {
 			}
 		}
 		return null;
+	}
+
+	/** Whose a container of a building is, as long as nobody has claimed the building. */
+	public static void glance(ServerLevel level, BlockPos pos, Player player, Consumer<Component> say) {
+		StructureRecords.Entry building = !AWStructureConfig.CHEST_PROTECTION.get() ? null : StructureRecords.of(level).at(pos);
+		if (building != null && !building.faction.isEmpty() && building.keepsOut(level, player) && holdsLoot(level, building, pos)) {
+			say.accept(building.claimed() ? Glance.line("owner", building.ownerName()) : Glance.line("faction_owner", Component.translatable("faction.ancientwarfarenpc." + building.faction)));
+		}
 	}
 
 	/** A container that came with the building. What players put there themselves is theirs. */

@@ -196,6 +196,13 @@ public class ClientSmoke {
 			}
 			return;
 		}
+		if ("jade".equals(System.getProperty("aw.smoke"))) { // -Psmoke=jade -PwithJars=...: what Jade shows
+			if (t > 100 && JadeSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		if ("money".equals(System.getProperty("aw.smoke"))) { // -Psmoke=money -PwithJars=...: a trader who takes the money of another mod
 			if (t > 100 && MoneySmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");

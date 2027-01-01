@@ -150,6 +150,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 195 | The research book shows recipes and goals in one window without a place for items; whoever has not done the research sees what there is, not how it is made | As in 1.12.2 | | Port |
 | 196 | Where several recipes fit, the one somebody chose stays chosen for that bench or machine as long as it fits. Recipes that make the very same thing count once | 1.12.2 kept the choice in the block too; the pack has many doubles, which would be turns of the arrow without an effect | | Port |
 | 197 | Goods that can be made from bought things for less than a trader pays keep their prices | They come from plain recipes of Minecraft, nearly all the same in 1.12.2, and four from other mods. The recipes the pack brings itself add none | Lower prices, see 193 | Port, after 193 |
+| 198 | Jade is told what a player may know: whose a thing is, and numbers only if he may use it. The things say it themselves (`Glance`), Jade only shows it | Looking must not tell what opening would refuse; another mod of this kind needs one small class | Everything for everybody | Port |
+| 199 | KubeJS gets two files that describe our recipe types, no code. Everything else of ours is a datapack, which its scripts can write | Nothing to break with its next version | Script events of our own | Port |
 
 ## Missing content
 

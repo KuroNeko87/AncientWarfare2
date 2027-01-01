@@ -34,19 +34,15 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | M6b | 2 |
 | M7 | 52 |
 
-**Compatibility:** 677 jars in [compat-matrix.csv](compat-matrix.csv): 621 active in the reference pack, the rest disabled there or test tools. Many states have no test behind them yet beyond starting together.
+**Compatibility:** 425 jars in [compat-matrix.csv](compat-matrix.csv): those of the 1.21.1 pack on 2027-01-01. The 1.20.1 pack is in [a file of its own](compat-matrix-1.20.1.csv).
 
 | State | Jars |
 |---|---|
-| Untested | 470 |
-| Loads together | 64 |
-| not assessed | 54 |
-| Tested coexistence | 44 |
-| Datapack compatibility | 40 |
-| Partially integrated | 4 |
-| Known conflict | 1 |
+| Not run together | 339 |
+| Tests ran together | 71 |
+| Started together | 15 |
 
-**Work items:** 2 active, 51 done, 22 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 289.
+**Work items:** 1 active, 53 done, 21 open. **Defects:** 36 fixed, 5 open. **Automated game tests:** 290.
 
 <!-- stats:end -->
 

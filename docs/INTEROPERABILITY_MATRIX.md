@@ -1,6 +1,6 @@
 # Working together with other mods
 
-What a player can do across mods, and how sure we are. **Coexistence**: both run. **Integration**: one uses the other. **Interoperability**: a player finishes something that needs both, with the right costs and permissions. Versions are those for Minecraft 1.21.1. Jars nobody has looked at are in [compat-matrix.csv](compat-matrix.csv), which still describes the 1.20.1 pack.
+What a player can do across mods, and how sure we are. **Coexistence**: both run. **Integration**: one uses the other. **Interoperability**: a player finishes something that needs both, with the right costs and permissions. Versions are those for Minecraft 1.21.1. Every jar of the 1.21.1 pack is in [compat-matrix.csv](compat-matrix.csv), with the test it took part in, if any.
 
 | What | With | Who decides | Switch | Without it | Claim | Evidence | Missing |
 |---|---|---|---|---|---|---|---|
@@ -20,7 +20,11 @@ What a player can do across mods, and how sure we are. **Coexistence**: both run
 | The quality of a harvest stays on the way into the storage | Quality Food 2.4.7 | that mod | none | | Coexistence | T-47 | Whether a farm's harvest gets quality was not looked at |
 | Its shafts drive our machines through a coupling; its chutes reach into mailboxes and warehouses | Create 6.0.10 | that mod: speed and stress; the rate is ours | `create.stress_per_torque` | No coupling | Integration | T-53 | Playing with it; contraptions |
 | Couriers and traders carry them; couriers also those of other mods | any backpack with NeoForge's item capability | that mod | none | Our four sizes | Not tested | | Sophisticated Backpacks |
-| Loot for each player | Lootr | Lootr | `integrations.lootr`, `per_player` | Shared loot | Not tested on 1.21.1 | | W-110 |
-| Horses that are replaced | mods with own horses | that mod | none | Vanilla horses | Not tested on 1.21.1 | | W-110 |
+| Loot for each player | Lootr 1.11.38.128 | Lootr | `integrations.lootr`, `per_player` | Shared loot | Integration | T-87 | Opening one in game |
+| Riders get a horse of a mod that replaces those of the game | Livestock Overhaul 4.0.3 | that mod | none | Horses of the game | Integration | T-88 | |
+| A look at machines, mailboxes, guarded chests and people says whose they are, their energy, food, level and mood | Jade 15.11.0 | the server; numbers only for those who may use the thing | in Jade's own settings | Nothing is shown | Integration | T-87 | |
+| Scripts add, change and remove gated recipes, and write all our datapack files | KubeJS 2101.7.2 | the script | none | Datapacks | Integration | T-87 | |
+| Creatures and people of buildings get its strength | Dungeon Difficulty 3.9.2 | that mod | none | Strength of 1.12.2 | Coexistence | T-88: a soldier had its health, not ours | How hard that is in play |
+| Quarries know its kinds of tools: iron ore needs the first tool upgrade | Overgeared 1.7.6 | that mod, by the tags of the game | a datapack | Stone tools suffice | Coexistence | T-88 | |
 
 Every key is explained in `ancientwarfare-core-server.toml`; `/aw compat integrations` says what is active and why not. For authors of datapacks: tags, recipes, loot tables and [our own files](datapack-reference.md) need no Java.

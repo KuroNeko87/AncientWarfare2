@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.warehouse;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Holds things by number. With filters, the warehouse puts only those in, and before all storage without. */
-public class StorageBlockEntity extends PartBlockEntity implements Stock, MenuProvider {
+public class StorageBlockEntity extends PartBlockEntity implements Stock, MenuProvider, Glance {
 	private final Pile pile = new Pile();
 	private int version;
 
@@ -122,5 +124,12 @@ public class StorageBlockEntity extends PartBlockEntity implements Stock, MenuPr
 		super.loadAdditional(tag, registries);
 		pile.load(tag.getList("things", Tag.TAG_COMPOUND), registries);
 		version++;
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		if (mayUse(who)) {
+			say.accept(Glance.line("stored", stored(), most()));
+		}
 	}
 }

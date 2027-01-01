@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.automation.site;
 
 import net.shadowmage.ancientwarfare.core.api.TorqueTile;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import java.util.HashSet;
@@ -70,7 +72,7 @@ import java.util.Set;
  * What all work sites share: energy that workers bring, an area, storage, upgrades. It acts for its owner; every block it changes is asked about,
  * because the area may reach into somebody else's land. It loads no chunks to look at its area.
  */
-public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSite, TorqueTile, MenuProvider {
+public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSite, TorqueTile, MenuProvider, Glance {
 	/** Fields are counted in rows of this length, whatever size the area has. */
 	public static final int ROW = 16;
 	private static final int PAUSE = 20;
@@ -870,5 +872,19 @@ public abstract class WorkSiteBlockEntity extends BlockEntity implements IWorkSi
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {
 		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		Glance.owner(this, say);
+		if (mayUse(who)) {
+			say.accept(Glance.line("energy", Math.round(energy), Math.round(most())));
+			Component doing = describe(status());
+			if (stopped()) {
+				say.accept(Glance.line("stopped"));
+			} else if (doing != null) {
+				say.accept(doing);
+			}
+		}
 	}
 }

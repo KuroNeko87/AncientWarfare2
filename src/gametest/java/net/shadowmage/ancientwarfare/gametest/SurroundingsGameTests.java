@@ -95,7 +95,7 @@ public class SurroundingsGameTests {
 			check(comes(h, EntityType.ZOMBIE, outside, why), "G5: none outside by " + why);
 		}
 		check(comes(h, EntityType.ZOMBIE, MID, MobSpawnType.SPAWNER) && comes(h, EntityType.ZOMBIE, MID, MobSpawnType.SPAWN_EGG), "G5: its own spawners and eggs stopped too");
-		check(comes(h, EntityType.PIG, MID, MobSpawnType.NATURAL), "G5: a pig is no monster");
+		check(comes(h, EntityType.BAT, MID, MobSpawnType.NATURAL), "G5: a bat is no monster");
 		CompoundTag saved = records.save(new CompoundTag(), level.registryAccess());
 		ListTag all = saved.getList("structures", 10);
 		check(all.getCompound(all.size() - 1).getBoolean("quiet"), "G5: not saved");

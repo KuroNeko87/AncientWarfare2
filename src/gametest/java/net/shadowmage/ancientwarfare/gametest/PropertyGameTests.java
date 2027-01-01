@@ -228,4 +228,33 @@ public class PropertyGameTests {
 		with(AWStructureConfig.SPAWNER_RESISTANCE, 7, () -> check(Conquest.defence(h.getLevel(), box).resistance() == 7, "setting has no effect"));
 		h.succeed();
 	}
+
+	private static java.util.List<String> glance(java.util.function.Consumer<java.util.function.Consumer<net.minecraft.network.chat.Component>> of) {
+		java.util.List<String> out = new java.util.ArrayList<>();
+		of.accept(c -> out.add(((net.minecraft.network.chat.contents.TranslatableContents) c.getContents()).getKey().replaceFirst(".*[.]", "")));
+		return out;
+	}
+
+	/** What mods that show things are told: whose a chest is until the building is taken, and numbers only to those who may use the thing. */
+	@GameTest(template = EMPTY)
+	public static void aGlanceTellsOnlyWhatOneMayKnow(GameTestHelper h) {
+		build(h, true);
+		ServerPlayer player = player(h, new BlockPos(2, 1, 2));
+		ServerPlayer other = player(h, new BlockPos(2, 1, 3));
+		BlockPos chest = h.absolutePos(CHEST);
+		check(glance(say -> Protection.glance(h.getLevel(), chest, player, say)).equals(java.util.List.of("faction_owner")), "a guarded chest");
+		check(glance(say -> Protection.glance(h.getLevel(), h.absolutePos(WALL), player, say)).isEmpty(), "a wall");
+		EncounterGameTests.use(h, player, FLAG);
+		check(glance(say -> Protection.glance(h.getLevel(), chest, player, say)).isEmpty() && glance(say -> Protection.glance(h.getLevel(), chest, other, say)).equals(java.util.List.of("owner")), "after it was taken");
+		h.setBlock(new BlockPos(8, 1, 8), net.shadowmage.ancientwarfare.automation.warehouse.Storages.AUTO_CRAFTING.get());
+		var site = (net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(8, 1, 8)));
+		site.begin(net.shadowmage.ancientwarfare.core.access.Owner.of(player), net.minecraft.core.Direction.SOUTH);
+		check(glance(say -> site.glance(player, say)).equals(java.util.List.of("owner", "energy")) && glance(say -> site.glance(other, say)).equals(java.util.List.of("owner")), "a machine: " + glance(say -> site.glance(other, say)));
+		FactionNpc npc = npc(h, NpcRole.SOLDIER, new BlockPos(7, 1, 3));
+		npc.join("pirate");
+		check(glance(say -> npc.glance(player, say)).equals(java.util.List.of("enemy")), "a pirate");
+		npc.join("empire");
+		npc.discard();
+		h.succeed();
+	}
 }

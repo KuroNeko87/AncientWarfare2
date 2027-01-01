@@ -1,6 +1,9 @@
 package net.shadowmage.ancientwarfare.automation.torque;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import java.util.function.Consumer;
+import net.shadowmage.ancientwarfare.core.api.Glance;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -26,7 +29,7 @@ import javax.annotation.Nullable;
 import java.util.Locale;
 
 /** What all torque machines share: they lose a little, push on what they have, and tell the clients how fast they turn. */
-public abstract class TorqueBlockEntity extends BlockEntity implements TorqueTile {
+public abstract class TorqueBlockEntity extends BlockEntity implements TorqueTile, Glance {
 	/** At full speed: 100 turns in a minute. */
 	public static final double FASTEST = 2.0D * Math.PI * 100.0D / 60.0D / 20.0D;
 
@@ -264,5 +267,10 @@ public abstract class TorqueBlockEntity extends BlockEntity implements TorqueTil
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {
 		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public void glance(Player who, Consumer<Component> say) {
+		say.accept(Glance.line("torque", number(total()), number(in), number(out)));
 	}
 }
