@@ -46,7 +46,7 @@ Seed 12345, the usual settings, finished jar on a dedicated server with two core
 
 ## Changed against 1.12.2
 
-In [CHANGES.md](../../CHANGES.md) and the [plan](../plans/M6a.md#corrections), with the reasons in decisions 146 to 179. What a player notices: villages of the game are left alone; the same seed gives the same land; taking one building of a town does not take the town.
+In [CHANGES.md](../../CHANGES.md) and the [plan](../plans/M6a.md#corrections), with the reasons in decisions 146 to 181. What a player notices: villages of the game are left alone; the same seed gives the same land; taking one building of a town does not take the town.
 
 ## Findings, all corrected
 
@@ -55,6 +55,7 @@ In [CHANGES.md](../../CHANGES.md) and the [plan](../plans/M6a.md#corrections), w
 | A town that came by itself waited for its land for ever: the search gave back the chunks the town had just asked for | Found on a finished server, not by the game test, which starts towns by hand |
 | Single buildings of new land dropped a chunk they shared with the next step or the next building, and then waited a minute | The same mistake, since M6a-2 |
 | Closing a world while buildings were pending could hang for ever, in every build since M6a-2 | The worst finding of this milestone, BUG-M6A-01. Seen because the walk stops a server in the middle |
+| A soldier with a raised shield whose enemy was suddenly gone stopped the server, in 12.2 | BUG-M6A-02, made by our own change for the bridge |
 | Single buildings took the wide land before a town was tried | They wait (decision 178) |
 | Books with enchantments nobody can name were lost with the enchantment | Decision 179 |
 

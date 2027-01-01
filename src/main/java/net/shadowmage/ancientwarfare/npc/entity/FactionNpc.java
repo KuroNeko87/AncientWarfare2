@@ -109,6 +109,9 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	private boolean nothingToSell;
 	@Nullable
 	private Player customer;
+	/** Whom he fights because his faction is at war with him, and not because somebody else told him to. */
+	@Nullable
+	private LivingEntity foe;
 	private boolean mountGiven;
 	private int mountSearch;
 	private int mountTries = 5;
@@ -538,7 +541,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 				}
 			}
 			LivingEntity target = getTarget();
-			if (tickCount % 20 == 0 && target != null && target != getLastHurtByMob() && (target instanceof Player || servedBy(target) != null) && !isEnemy(target)) {
+			if (tickCount % 20 == 0 && target != null && target == foe && target != getLastHurtByMob() && !isEnemy(target)) {
 				setTarget(null); // peace was made
 			}
 			if (role.mounted() && !mountGiven) {
@@ -555,6 +558,13 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 			}
 		}
 		super.aiStep();
+	}
+
+	@Override
+	public void setTarget(@Nullable LivingEntity target) {
+		super.setTarget(target);
+		LivingEntity now = getTarget();
+		foe = now != null && (now instanceof Player || servedBy(now) != null) && isEnemy(now) ? now : now == foe ? foe : null;
 	}
 
 	private void mount() {

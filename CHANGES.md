@@ -241,6 +241,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2027-01-01 | `@@SHC@@`, alpha 13 | Soldiers with a raised shield no longer stop the server when their enemy is suddenly gone; that could happen in alpha 12.2. They keep fighting whom they were told to fight |
 | 2026-12-31 | `46bdb86a1`, alpha 13 | A world can be closed while buildings of new land are pending; since alpha 12.1 that could hang. Looking for a place for a town has a thread of its own. Pictures of a town in the client script |
 | 2026-12-31 | `986bae93d`, after alpha 12.2 | M6a-4: towns. Empire, Norska, Nogg, Sarkonid and the undead, walled and open, with streets, halls, houses, lamps and outskirts; kinds of towns are data files, and `.awt` files of 1.12.2 can be converted. `/aw worldgen towns` and `town`. Items in buildings are no longer lost for an enchantment nobody can name. Buildings of new land no longer wait a minute for each other: two of them, or two steps of one, dropped the chunk they shared |
 | 2026-12-31 | `399bd842c`, alpha 12.2 | For other mods: `FactionPeople` says what a faction thinks of a player, `OtherPeople` lets their creatures count as somebody's people, `Access.relation` and `Access.allows` are public. Soldiers of factions stop fighting a player when peace is made |

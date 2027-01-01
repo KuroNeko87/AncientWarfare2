@@ -133,6 +133,7 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 178 | Single buildings wait until it is decided whether a town comes around them | In 1.12.2 a town was tried in the moment its land was made. Here looking takes a while, and by then farms and ruins had cut up the wide land | Towns first everywhere; letting them compete | Port |
 | 179 | An enchantment 1.12.2 only had as a number of another mod goes, the item stays | Which it was is written nowhere. Minecraft makes `null` of it and then drops the whole item | Dropping the item | Port |
 | 180 | When the server stops, the chunks asked for by world generation are given back first, and what was begun with them ends | Otherwise it can hang (BUG-M6A-01). One access transformer, to see whether work on a chunk has ended | Changing how Minecraft unloads chunks, with a mixin | Port |
+| 181 | Decision 170 holds for those who were enemies of the faction. Whom a soldier was told to fight by a command or another mod he keeps fighting | He let go of them after a second | As in 12.2 | Port |
 
 ## Missing content
 

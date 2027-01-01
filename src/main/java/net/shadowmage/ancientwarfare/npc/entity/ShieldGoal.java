@@ -62,7 +62,9 @@ class ShieldGoal extends Goal {
 		if (!npc.shielding()) {
 			npc.startUsingItem(InteractionHand.OFF_HAND);
 		}
-		npc.getLookControl().setLookAt(npc.getTarget(), 30.0F, 30.0F);
+		if (npc.getTarget() != null) { // it can be gone since this was last asked
+			npc.getLookControl().setLookAt(npc.getTarget(), 30.0F, 30.0F);
+		}
 		left--;
 	}
 

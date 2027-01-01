@@ -740,6 +740,35 @@ public class EncounterGameTests {
 	}
 
 	/** Somebody behind a raised shield who looks at the attacker takes nothing, and has time to strike back. */
+	/** Somebody told to fight a neutral player goes on, and the enemy may be gone in any moment while the shield is up. */
+	@GameTest(batch = "shieldWithoutEnemy", template = EMPTY, timeoutTicks = 400)
+	public static void shieldWithoutEnemy(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(7, 1, 4));
+		FactionNpc npc = npc(h, NpcRole.SOLDIER, "empire", new BlockPos(7, 1, 12));
+		npc.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ancientwarfarenpc:iron_shield"))));
+		check(!npc.isEnemy(player), "the empire is neutral");
+		player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BOW));
+		player.getInventory().add(new ItemStack(Items.ARROW, 9));
+		int[] up = {0};
+		h.onEachTick(() -> {
+			player.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND); // whoever aims at him makes him raise it
+			if (h.getTick() == 1) {
+				npc.setTarget(player);
+			} else if (h.getTick() == 50) {
+				check(npc.getTarget() == player, "he has let go of whom he was told to fight");
+			} else if (h.getTick() > 50 && npc.shielding()) {
+				npc.setTarget(null);
+				if (++up[0] == 4) {
+					npc.discard();
+					leave(player);
+					h.succeed();
+				}
+			} else if (h.getTick() > 50) {
+				npc.setTarget(player);
+			}
+		});
+	}
+
 	@GameTest(batch = "shieldsStopBlows", template = EMPTY, timeoutTicks = 500)
 	public static void shieldsStopBlows(GameTestHelper h) {
 		String[] arms = {"minecraft:diamond_sword", "ancientwarfarenpc:iron_spear", "ancientwarfarenpc:iron_halberd"};
