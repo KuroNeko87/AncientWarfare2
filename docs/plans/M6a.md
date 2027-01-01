@@ -23,7 +23,7 @@ Written 2026-12-31 from the source of 1.12.2 (`structure/worldgen`, `structure/t
 | M6a-3 (built 2026-12-31) | What belongs to a building that came by itself: no monsters, blocks and biome of the place, the windows for all this in the exporter (W-062); looking up buildings by chunk instead of one after the other |
 | M6a-4 (built 2026-12-31) | Towns (W-061), with a converter for the ten town files |
 | M6a-5 (built 2026-12-31, before M6a-3) | All 1,471 buildings in the mod and on, as in 1.12.2: decided by the owner. Packs, categories and buildings can be switched off and made rarer, packs added (W-118) |
-| M6a-6 | A long walk through a new world, counted |
+| M6a-6 (done 2026-12-31) | A long walk through a new world, counted: [audit](../audits/M6a_AUDIT.md) |
 
 ## Corrections
 

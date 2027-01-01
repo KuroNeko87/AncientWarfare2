@@ -92,7 +92,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Bard songs, instruments | Ported, tested | `BardGameTests`, client run |
 | Siege engines | Not started | M7 |
 | Hired soldiers, workers, priests: contract, equipment, levels, food, patrol and upkeep orders, command baton, medics, engineers and commanders | Ported, tested | `HiredGameTests`, client run. Engineers wait for siege engines (M7) |
-| Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns: M6a |
+| Town hall: stores, alarm, the dead, revival | Ported, tested | Territories and towns stand above |
 | Permanent identity of hired people, list of the baton's group | New, tested | Not in 1.12.2, where the baton forgot people who were packed up or revived. [hired-people.md](hired-people.md), `PersonGameTests` |
 | Orders to hired soldiers by other mods | New, tested | Not in 1.12.2. [hired-people.md](hired-people.md#orders-to-soldiers), `OrdersGameTests` |
 | Quarry, its upgrades, chunk loaders and their upgrades | Ported, tested | `QuarryGameTests`, client run, restart |

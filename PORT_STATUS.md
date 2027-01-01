@@ -4,13 +4,13 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M5**, alpha 12: dialogue, stealth, rivals, bards, archers, spells, by tests on Linux and Windows. [Review](docs/audits/M5_AUDIT.md) |
-| Active | **M6a**: buildings, territories and towns that come with the world. [Plan](docs/plans/M6a.md). Territories and buildings in new land work (M6a-1, M6a-2) |
+| Last verified | **M6a**, alpha 13: territories, buildings and towns that come with new land, all 1,471 buildings of 1.12.2, by tests on Linux. M5, alpha 12: Linux and Windows. [Review](docs/audits/M6a_AUDIT.md) |
+| Active | **M6b**: economy and integrations. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | Towns, vehicles. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
+| Does not exist yet | Vehicles, siege engines. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Waiting for the owner | A look at alpha 12 in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M6a-3: no monsters, biome and blocks of the place, windows |
+| Waiting for the owner | The checkpoint on Windows for alpha 13; a look at new land and a town in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Next step | The plan of M6b: which mods stand in for those of 1.12.2 |
 
 ## Commands
 
@@ -21,6 +21,7 @@ gradlew runClient -PwithJei            play with JEI
 gradlew runClient -PwithJei -Psmoke    unattended client check, screenshots in run/client/screenshots
 gradlew gametestJar                    tests as a mod for a finished server: build/testlibs, then /awtest or /awtest only <part of a name>. Never publish it
 gradlew runClient -Psmoke=people         hired people and town hall only
+gradlew runClient -Psmoke=town         a walled town only
 gradlew runClient -Psmoke=combat -PwithBetterCombat   pictures of the weapons only, with Better Combat
 python tools/regenerate.py <1.12.2 checkout> .      all generated data: compares, --write to write it
 python tools/check_artifact.py <our jar> [other jars]   nothing of other mods in the jar

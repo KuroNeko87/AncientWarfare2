@@ -17,8 +17,8 @@ IDs are never reused. State: open, active, done, dropped.
 | W-094 | M3a | done | Changing what an NPC carries, in creative mode (the Inventory button in the window of a trader) |
 | W-095 | R0 | open | Prices after replacement: several old items can become the same one today, so that buying from one trader and selling to another may pay. Compare all 132 lists by script |
 | W-096 | R0 | open | The 43 templates that were not taken back without a trace, and the 8 that lacked more than 1 % of their blocks: look at each (template-run.csv) |
-| W-097 | M6a | open | Marker kinds for beds, workstations and patrols, once settlements use them |
-| W-098 | M6a | open | Replacement rules, biome palettes and building records for pieces that vanilla itself places (jigsaw, /place, world generation). Markers work there already |
+| W-097 | M6b | open | Marker kinds for beds, workstations and patrols, once settlements use them |
+| W-098 | M6b | open | Replacement rules, biome palettes and building records for pieces that vanilla itself places (jigsaw, /place, world generation). Markers work there already |
 | W-099 | M4 | done | Traders and couriers of players: trade orders, routing orders, the routes between places |
 | W-100 | M3a | done | Town hall block: registers NPCs, alarm, list of the dead, revival by priests |
 | W-101 | M6b | open | Skins of players by name for NPCs |

@@ -14,6 +14,9 @@ import java.util.TreeMap;
 import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import java.util.concurrent.locks.LockSupport;
+import net.minecraft.server.level.ChunkHolder;
+import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
 import net.shadowmage.ancientwarfare.structure.AncientWarfareStructure;
 import net.shadowmage.ancientwarfare.structure.building.BuildJobs;
@@ -44,6 +48,8 @@ import net.shadowmage.ancientwarfare.structure.worldgen.Territories.Territory;
 @EventBusSubscriber(modid = AncientWarfareStructure.MOD_ID)
 public final class WorldGenerator {
 	private static final TicketType<ChunkPos> TICKET = TicketType.create("ancientwarfare_worldgen", java.util.Comparator.comparingLong(ChunkPos::toLong));
+	/** When the server stops it waits no longer than this for our chunks, in nanoseconds. */
+	private static final long STOPPING = 30_000_000_000L;
 	/** Time per tick for throwing dice, in nanoseconds. */
 	private static final long DICE = 2_000_000L;
 	/** So many buildings may wait to be built before the next place is looked for. */
@@ -171,6 +177,38 @@ public final class WorldGenerator {
 		if (event.getPlayer() == null) {
 			Catalog.clear();
 		}
+	}
+
+	/**
+	 * Minecraft 1.21.1 hangs for ever when it stops ("Saving world") while a chunk nobody wants any more is still being loaded: it goes round
+	 * and round over the chunks to unload, and the loading waits for the same thread. So our chunks are given back before, and what was begun
+	 * with them ends here. A building that was looked for is looked for again after the next start.
+	 */
+	@SubscribeEvent
+	public static void serverStopping(ServerStoppingEvent event) {
+		long until = System.nanoTime() + STOPPING;
+		for (ServerLevel level : event.getServer().getAllLevels()) {
+			List<ChunkPos> ours = new ArrayList<>(BuildJobs.of(level).letGo(level));
+			ours.addAll(Towns.of(level).letGo(level));
+			Work work = WORK.get(level);
+			if (work != null && work.attempt != null) {
+				ours.addAll(work.attempt.tickets);
+				work.attempt.release(level);
+				work.attempt = null;
+			}
+			level.getChunkSource().pollTask();
+			while (!ours.stream().allMatch(c -> ended(level, c)) && System.nanoTime() - until < 0) {
+				if (!level.getChunkSource().pollTask()) {
+					LockSupport.parkNanos(100_000L);
+				}
+			}
+		}
+	}
+
+	/** Nothing works on it, or others want it. */
+	private static boolean ended(ServerLevel level, ChunkPos c) {
+		ChunkHolder holder = level.getChunkSource().chunkMap.getVisibleChunkIfPresent(c.toLong());
+		return holder == null || holder.getGenerationRefCount() == 0 || ChunkLevel.isLoaded(holder.getTicketLevel());
 	}
 
 	@SubscribeEvent

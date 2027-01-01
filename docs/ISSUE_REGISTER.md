@@ -47,6 +47,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-N0-06 | low | fixed before release | A building counted as undefended in the tick it was placed, because spawners report a tick later on NeoForge | alpha 9 | `buildingIsClaimedOnceItsDefendersAreBeaten` |
 | BUG-M3B-01 | high | fixed the same day, before release | A tree farm took whatever has the tag `saplings` for a block. Seeds of Dynamic Trees have it and are none: the server stopped as soon as the farm planted one, or picked one up. Its branches have the tag `logs`, and would have been cut without giving wood | after alpha 9, found by reading the mod's files when the owner asked about it | `whatOnlyItsModCanPlant`, also with Dynamic Trees 1.7.2 |
 | BUG-M3B-02 | low | open | Now and then an NPC hesitates once, 4 to 10 ticks, between his first blows. He never strikes too fast. Seen in 2 of about 10 runs on a finished server, never in development; the cause is not known | after alpha 9 | `blowsKeepTheirPace` allows it once |
+| BUG-M6A-01 | critical | fixed | A world or server that is closed while buildings of new land are pending can hang for ever ("Saving world"), and is not saved to the end. Minecraft waits for a chunk that is being loaded on the thread that would load it; our requests for chunks made it likely | after alpha 12, also in 12.1 and 12.2; found on 2026-12-31 | T-75: 3 of 6 stops hung before, 0 of 10 after |
 
 ## Environment, not this mod
 

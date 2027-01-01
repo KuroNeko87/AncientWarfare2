@@ -59,6 +59,8 @@ public class ClientSmoke {
 	private static int hiredAt;
 	private static boolean driven;
 	private static int drivenAt;
+	private static boolean fought;
+	private static int foughtAt;
 
 	@SubscribeEvent
 	public static void clientTick(ClientTickEvent.Post event) {
@@ -175,6 +177,13 @@ public class ClientSmoke {
 	private static void step(Minecraft mc, int t) {
 		if ("combat".equals(System.getProperty("aw.smoke"))) { // -Psmoke=combat: only the fighting
 			if (t > 100 && CombatSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
+		if ("town".equals(System.getProperty("aw.smoke"))) { // -Psmoke=town: only a town
+			if (t > 100 && TownSmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");
 				mc.stop();
 			}
@@ -311,7 +320,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !driven) {
 					driven = MachineSmoke.step(mc, t - hiredAt);
 					drivenAt = t;
-				} else if (t > 480 && CombatSmoke.step(mc, t - drivenAt)) {
+				} else if (t > 480 && !fought) {
+					fought = CombatSmoke.step(mc, t - drivenAt);
+					foughtAt = t;
+				} else if (t > 480 && TownSmoke.step(mc, t - foughtAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

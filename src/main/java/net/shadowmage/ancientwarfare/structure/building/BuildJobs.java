@@ -200,6 +200,13 @@ public class BuildJobs extends SavedData {
 		return waiting.stream().anyMatch(j -> j.wild != null && j.wild.intersects(box));
 	}
 
+	/** Gives back all chunks, because the server stops. The next start asks for them again. @return which */
+	public List<ChunkPos> letGo(ServerLevel level) {
+		List<Job> holding = waiting.stream().filter(j -> j.held).toList();
+		holding.forEach(j -> hold(level, j, false));
+		return holding.stream().flatMap(j -> WorldGenerator.chunks(j.wild).stream()).toList();
+	}
+
 	public int wild() {
 		return (int) waiting.stream().filter(j -> j.wild != null).count();
 	}

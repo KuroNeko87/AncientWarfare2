@@ -14,7 +14,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.Util;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -64,6 +65,13 @@ import net.shadowmage.ancientwarfare.structure.worldgen.WorldGenerator;
  */
 public class Towns extends SavedData {
 	private static final TicketType<ChunkPos> TICKET = TicketType.create("ancientwarfare_town", Comparator.comparingLong(ChunkPos::toLong));
+	/** A thread of its own: the game makes land with few threads, on small computers with one, and looking would keep it from that. */
+	private static final Executor BESIDE = Executors.newSingleThreadExecutor(r -> {
+		Thread thread = new Thread(r, "Ancient Warfare town search");
+		thread.setDaemon(true);
+		thread.setPriority(Thread.MIN_PRIORITY);
+		return thread;
+	});
 	/** Time per tick for looking and for digging, in nanoseconds. */
 	private static final long LOOKING = 2_000_000L;
 	private static final long DIGGING = 8_000_000L;
@@ -127,7 +135,7 @@ public class Towns extends SavedData {
 				TownSite found = new TownSite(level, start.x, start.z, height);
 				found.grow(c -> free(standing, c) ? guess.applyAsInt(c) : TownSite.UNFIT, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
 				return Optional.of(found);
-			}, Util.backgroundExecutor());
+			}, BESIDE);
 			random = RandomSource.create(level.getSeed() ^ start.x * 341873128712L ^ start.z * 132897987541L ^ 0x546F776EL);
 		}
 	}
@@ -331,6 +339,21 @@ public class Towns extends SavedData {
 			}
 		}
 		return false;
+	}
+
+	/** Gives back all chunks, because the server stops. What was looked for is tried again. @return which */
+	public List<ChunkPos> letGo(ServerLevel level) {
+		List<ChunkPos> out = new ArrayList<>();
+		if (search != null) {
+			out.addAll(search.tickets);
+			search.tickets.forEach(c -> level.getChunkSource().removeRegionTicket(TICKET, c, 0, c));
+			search = null;
+		}
+		if (work != null && work.held) {
+			out.addAll(WorldGenerator.chunks(work.wide()));
+			hold(level, false);
+		}
+		return out;
 	}
 
 	public static boolean on(ServerLevel level) {
