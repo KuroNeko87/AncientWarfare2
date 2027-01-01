@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.shadowmage.ancientwarfare.automation.item.SiteUpgrade;
 import net.shadowmage.ancientwarfare.automation.site.Store;
 import net.shadowmage.ancientwarfare.automation.site.WorkSiteBlockEntity;
-import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
+import net.shadowmage.ancientwarfare.core.crafting.RecipeChoice;
 import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
 
 import javax.annotation.Nullable;
@@ -58,6 +59,9 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 		}
 	};
 	private int revision;
+	/** The recipe somebody chose where several fit the pattern. */
+	@Nullable
+	private ResourceLocation chosen;
 	/** The revision at which there was nothing to do, so that recipes are not looked for all the time. */
 	private int idleAt = -1;
 	private long idleSince;
@@ -135,7 +139,24 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 
 	@Nullable
 	public Recipe<CraftingInput> recipe() {
-		return level instanceof ServerLevel server ? CraftingMenu.findRecipe(server, matrix, ResearchBookItem.researcher(book.getStackInSlot(0))) : null;
+		return level instanceof ServerLevel server ? RecipeChoice.find(server, input(), ResearchBookItem.researcher(book.getStackInSlot(0)), chosen) : null;
+	}
+
+	private CraftingInput input() {
+		return CraftingInput.of(3, 3, java.util.stream.IntStream.range(0, 9).mapToObj(matrix::getStackInSlot).toList());
+	}
+
+	int choices() {
+		return level instanceof ServerLevel server ? RecipeChoice.all(server, input(), ResearchBookItem.researcher(book.getStackInSlot(0))).size() : 0;
+	}
+
+	boolean turn(int by) {
+		ResourceLocation to = level instanceof ServerLevel server ? RecipeChoice.turn(server, input(), ResearchBookItem.researcher(book.getStackInSlot(0)), chosen, by) : null;
+		if (to != null) {
+			chosen = to;
+			changed();
+		}
+		return to != null;
 	}
 
 	/**
@@ -278,6 +299,9 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 		tag.put("matrix", matrix.serializeNBT(registries));
 		tag.put("resourceInventory", resources.serializeNBT(registries));
 		tag.put("outputInventory", products.serializeNBT(registries));
+		if (chosen != null) {
+			tag.putString("recipe", chosen.toString());
+		}
 	}
 
 	@Override
@@ -287,6 +311,7 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 		load(matrix, tag, "matrix", registries);
 		load(resources, tag, "resourceInventory", registries);
 		load(products, tag, "outputInventory", registries);
+		chosen = tag.getString("recipe").isEmpty() ? null : ResourceLocation.tryParse(tag.getString("recipe"));
 	}
 
 	private static void load(ItemStackHandler into, CompoundTag tag, String key, HolderLookup.Provider registries) {

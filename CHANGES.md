@@ -201,6 +201,11 @@ All in `d3ffdbc93`.
 - The manual is back, in English, German and Chinese, with its pictures. Whoever makes something of this mod for the first time gets one, as in 1.12.2; `manual.give_manual` switches that off. Resource packs can change chapters and add to them.
 - The research book opens its overview: all goals with what they give and need, all things with their recipes. Both books are `58f1b59d8`.
 
+### After alpha 13.3
+
+- Where several recipes fit the same things, arrows beside the result choose one: at the engineering bench, the warehouse crafting station and the auto crafting table, as in 1.12.2. The port made the first one it found (`<placeholder>`).
+- Rice and the cultivator of Growthcraft have stand-ins, and thick fur of ZAWA is leather, not a bone.
+
 ### Different between alpha 13 and alpha 13.1
 
 - People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.
@@ -234,7 +239,7 @@ All in `fd6616fb0`.
 - Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role of a faction. `npc_spawner` is the contract for people one hires.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
-- 737 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- 740 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.
 
 ### Converted data

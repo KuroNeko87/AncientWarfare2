@@ -26,4 +26,6 @@ Nothing is stored in the control block. If it breaks, the storage blocks keep ev
 
 Lay the recipe out in the grid, put a research book in if the recipe needs one, and fill the 18 places below, by hand or by hoppers from the top and the sides. Products go to the nine places above them and leave through the bottom.
 
+If more than one recipe fits the grid, arrows beside the result go through them. The engineering bench and the warehouse crafting station have the same arrows, and each block remembers the choice.
+
 It is a work site for people with a hammer, 50 energy each time, less with tool upgrades. The button crafts once by hand, without energy. The things in the grid are only the pattern and stay there. If exactly these run out, it takes others that the recipe accepts, such as birch planks for oak. It starts nothing for which there is no room.

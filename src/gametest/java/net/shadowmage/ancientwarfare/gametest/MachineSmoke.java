@@ -70,7 +70,7 @@ final class MachineSmoke {
 		p.teleportTo(p.serverLevel(), home.getX() + x, home.getY() + y, home.getZ() + z, yaw, pitch);
 	}
 
-	private static void open(ServerPlayer p, BlockPos pos) {
+	static void open(ServerPlayer p, BlockPos pos) {
 		p.openMenu((net.minecraft.world.MenuProvider) p.serverLevel().getBlockEntity(pos), pos);
 	}
 

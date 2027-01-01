@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
 
 import javax.annotation.Nullable;
 
@@ -23,6 +24,7 @@ public class AutoCraftingMenu extends AbstractContainerMenu {
 	private final Player player;
 	private final SimpleContainer shown = new SimpleContainer(1);
 	private final DataSlot energy = DataSlot.standalone();
+	private final DataSlot choices = DataSlot.standalone();
 	private int seen = -1;
 	private int untilLook;
 
@@ -69,10 +71,15 @@ public class AutoCraftingMenu extends AbstractContainerMenu {
 			addSlot(new Slot(inventory, col, 8 + col * 18, 206));
 		}
 		addDataSlot(energy);
+		addDataSlot(choices);
 	}
 
 	public int energy() {
 		return energy.get();
+	}
+
+	public int choices() {
+		return choices.get();
 	}
 
 	@Override
@@ -83,6 +90,7 @@ public class AutoCraftingMenu extends AbstractContainerMenu {
 				seen = site.revision();
 				untilLook = 20;
 				Recipe<CraftingInput> recipe = site.recipe();
+				choices.set(site.choices());
 				shown.setItem(0, recipe == null ? ItemStack.EMPTY : recipe.assemble(CraftingInput.of(3, 3, java.util.stream.IntStream.range(0, 9).mapToObj(site.matrix::getStackInSlot).toList()), level.registryAccess()));
 			}
 		}
@@ -91,7 +99,12 @@ public class AutoCraftingMenu extends AbstractContainerMenu {
 
 	@Override
 	public boolean clickMenuButton(Player player, int button) {
-		return button == 0 && stillValid(player) && player.level() instanceof ServerLevel level && site.craft(level);
+		return stillValid(player) && player.level() instanceof ServerLevel level && switch (button) {
+			case 0 -> site.craft(level);
+			case CraftingMenu.PREVIOUS -> site.turn(-1);
+			case CraftingMenu.NEXT -> site.turn(1);
+			default -> false;
+		};
 	}
 
 	@Override

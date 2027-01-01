@@ -422,6 +422,7 @@ item,zawa:reptile_hide,27,vanilla,,minecraft:leather,
 item,primitivemobs:goblin_mace,26,vanilla,,minecraft:stone_axe,
 item,harvestcraft:queenbeeitem,24,vanilla,,minecraft:honeycomb,
 item,rustic:barrel,22,vanilla,,minecraft:barrel,
+item,zawa:thick_fur,19,vanilla,,minecraft:leather,
 item,rustic:bee,17,vanilla,,minecraft:honeycomb,
 item,rustic:grape_stem,16,vanilla,,minecraft:vine,
 item,rustic:log,15,verified id,rustic:log_olive,minecraft:oak_log,
@@ -558,6 +559,8 @@ item,forge:bucketfilled/oliveoil,,verified id,rustic:fluid_bucket_olive_oil,none
 item,gemsplusplus:*,,vanilla,,minecraft:amethyst_shard,
 item,grimoireofgaia:*,,vanilla,,minecraft:emerald,
 item,grimoireofgaia:weapon_prop*,,vanilla,,minecraft:iron_sword,
+item,growthcraft_rice:cultivator,,vanilla,,minecraft:iron_hoe,
+item,growthcraft_rice:rice,,verified id,pamhc2crops:riceitem,minecraft:wheat,
 item,harvestcraft:*,,vanilla,,minecraft:bread,Foods without a listed match become bread so provisions stay edible
 item,harvestcraft:*rawitem,,vanilla,,minecraft:cod,Fish
 item,harvestcraft:*seeditem,,vanilla,,minecraft:wheat_seeds,

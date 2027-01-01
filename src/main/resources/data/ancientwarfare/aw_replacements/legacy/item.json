@@ -745,6 +745,21 @@
       "fallback": "minecraft:emerald"
     },
     {
+      "original": "growthcraft_rice:rice",
+      "type": "item",
+      "replacements": [
+        {
+          "id": "pamhc2crops:riceitem"
+        }
+      ],
+      "fallback": "minecraft:wheat"
+    },
+    {
+      "original": "growthcraft_rice:cultivator",
+      "type": "item",
+      "fallback": "minecraft:iron_hoe"
+    },
+    {
       "original": "harvestcraft:honeycombitem",
       "type": "item",
       "fallback": "minecraft:honeycomb"
@@ -1686,6 +1701,11 @@
     },
     {
       "original": "zawa:fur",
+      "type": "item",
+      "fallback": "minecraft:leather"
+    },
+    {
+      "original": "zawa:thick_fur",
       "type": "item",
       "fallback": "minecraft:leather"
     },

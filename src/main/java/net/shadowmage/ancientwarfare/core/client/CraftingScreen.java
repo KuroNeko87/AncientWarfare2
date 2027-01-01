@@ -1,6 +1,8 @@
 package net.shadowmage.ancientwarfare.core.client;
 
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
@@ -11,6 +13,29 @@ public class CraftingScreen<T extends CraftingMenu<?>> extends StationScreen<T> 
 		super(menu, inventory, title);
 		imageHeight = menu.playerY() + 82;
 		inventoryLabelY = menu.playerY() - 11;
+	}
+
+	private Button previous;
+	private Button next;
+
+	@Override
+	protected void init() {
+		super.init();
+		previous = arrow("<", 117, CraftingMenu.PREVIOUS);
+		next = arrow(">", 133, CraftingMenu.NEXT);
+		containerTick();
+	}
+
+	private Button arrow(String text, int x, int id) {
+		return addRenderableWidget(Button.builder(Component.literal(text), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id))
+				.bounds(leftPos + x, topPos + 56, 14, 12).tooltip(Tooltip.create(Component.translatable("gui.ancientwarfare.other_recipe"))).build());
+	}
+
+	/** Only where there is something to choose. */
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		previous.visible = next.visible = menu.choices() > 1;
 	}
 
 	@Override

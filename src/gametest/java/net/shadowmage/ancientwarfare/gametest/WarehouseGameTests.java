@@ -338,4 +338,25 @@ public class WarehouseGameTests {
 	private static Item item(String id) {
 		return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ancientwarfare", id));
 	}
+
+	/** The choice between recipes that fit counts for the machine as well. */
+	@GameTest(template = EMPTY)
+	public static void automaticCraftingMakesWhatWasChosen(GameTestHelper h) {
+		AutoCraftingBlockEntity site = put(h, 4, 1, 4, Storages.AUTO_CRAFTING.get());
+		var player = EncounterGameTests.player(h, new BlockPos(3, 1, 3));
+		site.begin(Owner.of(player), Direction.SOUTH);
+		site.matrix.setStackInSlot(0, new ItemStack(Items.BEDROCK));
+		site.matrix.setStackInSlot(1, new ItemStack(Items.BARRIER));
+		site.resources.setStackInSlot(0, new ItemStack(Items.BEDROCK, 4));
+		site.resources.setStackInSlot(1, new ItemStack(Items.BARRIER, 4));
+		check(site.craft(h.getLevel()), "nothing made");
+		boolean dirt = sum(site.products, Items.DIRT) == 1;
+		var menu = site.createMenu(5, player.getInventory(), player);
+		check(menu.clickMenuButton(player, CraftingMenu.NEXT) && site.craft(h.getLevel()) && sum(site.products, Items.DIRT) == 1 && sum(site.products, Items.STONE) == 2, "the other: " + sum(site.products, Items.DIRT) + " dirt, " + sum(site.products, Items.STONE) + " stone");
+		var tag = site.saveWithoutMetadata(h.getLevel().registryAccess());
+		check(menu.clickMenuButton(player, CraftingMenu.PREVIOUS), "back");
+		site.loadWithComponents(tag, h.getLevel().registryAccess());
+		check(site.craft(h.getLevel()) && sum(site.products, Items.DIRT) == (dirt ? 1 : 2) && sum(site.products, Items.STONE) == (dirt ? 4 : 2), "the choice is not saved");
+		h.succeed();
+	}
 }

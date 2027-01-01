@@ -74,6 +74,8 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-82 | The finished jar on a dedicated server with 41 jars of the pack and the tests: the mods of T-80, FTB Teams and Chunks, Iron's Spells, Farmer's Delight, Naturalist, Fowl Play and others | Linux, dedicated server | `/aw compat validate`, `/awtest only claims` | 748 rules, 11 of them from the tests, no broken name; 2 of 2 | alpha 13.2 |
 | T-83 | Recipes for any crafting table, research notes | Linux, dev server | `runGameTestServer` | 286 of 286; each recipe is laid out and gives its own thing and no other | `d3ffdbc93`, after alpha 13.2 |
 | T-84 | The manual and the research book, as a player reads them | Linux, client, dev server, finished jar on a dedicated server | `-Psmoke=books`, `runGameTestServer` | 5 of 5 checks: 26 chapters, every picture, link and item there but those of W-120 and W-121; pictures looked at. 287 of 287. The finished jar starts without a client | `58f1b59d8`, alpha 13.3 |
+| T-85 | Choosing between recipes: kept when saved, used by the machine, and as a player does it | Linux, dev server, client | `runGameTestServer`, `-Psmoke=books` | 289 of 289; 7 of 7 checks, pictures looked at | `<placeholder>` |
+| T-86 | Prices against 6,588 recipes of Minecraft, this mod, 56 jars and the datapacks of the pack | Script | `tools/recipe_loops.py` | No circle by a recipe of the pack; 20 goods by recipes of Minecraft and three mods, see the [plan of M6b](plans/M6b.md) | `<placeholder>` |
 
 ## Automated, 1.20.1
 

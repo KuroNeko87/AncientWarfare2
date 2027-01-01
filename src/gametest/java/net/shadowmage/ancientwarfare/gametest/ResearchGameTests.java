@@ -571,4 +571,33 @@ public class ResearchGameTests {
 		check(helper, manuals.getAsInt() == 1, manuals.getAsInt() + " manuals for two hammers");
 		helper.succeed();
 	}
+
+	/** Two recipes make earth of the same two things and one makes stone: two choices, kept when saved and when the grid changes. */
+	@GameTest(template = ARENA)
+	public static void recipeCanBeChosen(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		EngineeringStationMenu menu = openBench(helper, player, false);
+		menu.station.matrix.setStackInSlot(0, new ItemStack(Items.BEDROCK, 3));
+		check(helper, result(menu).isEmpty() && menu.choices() == 0 && !menu.clickMenuButton(player, EngineeringStationMenu.NEXT), "a choice without a recipe");
+		menu.station.matrix.setStackInSlot(4, new ItemStack(Items.BARRIER, 3));
+		Item first = result(menu).getItem();
+		Item second = first == Items.DIRT ? Items.STONE : Items.DIRT;
+		check(helper, menu.choices() == 2 && (first == Items.DIRT || first == Items.STONE), menu.choices() + " choices, first " + first);
+		check(helper, menu.clickMenuButton(player, EngineeringStationMenu.NEXT) && result(menu).is(second), "next: " + result(menu));
+		check(helper, !menu.clickMenuButton(player, 9) && result(menu).is(second), "an unknown button");
+		CompoundTag saved = menu.station.saveWithoutMetadata(helper.getLevel().registryAccess());
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		check(helper, menu.getCarried().is(second) && result(menu).is(second) && menu.station.matrix.getStackInSlot(0).getCount() == 2, "made " + menu.getCarried());
+		check(helper, menu.clickMenuButton(player, EngineeringStationMenu.NEXT) && result(menu).is(first), "round");
+		check(helper, menu.clickMenuButton(player, EngineeringStationMenu.PREVIOUS) && result(menu).is(second), "back");
+		check(helper, menu.clickMenuButton(player, EngineeringStationMenu.NEXT) && result(menu).is(first), "first again");
+		menu.station.loadWithComponents(saved, helper.getLevel().registryAccess());
+		EngineeringStationMenu again = new EngineeringStationMenu(8, player.getInventory(), menu.station);
+		check(helper, result(again).is(second), "the choice is not saved");
+		// with something else on the grid the choice does not matter
+		menu.station.matrix.setStackInSlot(4, ItemStack.EMPTY);
+		menu.station.matrix.setStackInSlot(0, new ItemStack(Items.OAK_LOG));
+		check(helper, result(again).is(Items.OAK_PLANKS) && again.choices() == 1 && !again.clickMenuButton(player, EngineeringStationMenu.NEXT), "the choice stays where it does not fit: " + result(again));
+		helper.succeed();
+	}
 }

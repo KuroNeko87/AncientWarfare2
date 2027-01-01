@@ -1,4 +1,5 @@
 {
+  "gui.ancientwarfare.other_recipe": "Another recipe fits as well",
   "item.ancientwarfare.manual.tooltip": "Ancient Warfare Manual",
   "gui.ancientwarfare.manual.back": "Back",
   "gui.ancientwarfare.manual.missing": "This chapter is not in this language, nor in English.",

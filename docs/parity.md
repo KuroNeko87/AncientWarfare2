@@ -27,7 +27,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
 | Research Book | Ported, tested | `gatedRecipeNeedsResearch`, client run `books` | |
 | Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
-| Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Counted ingredients in recipes are not supported yet (goals support them) |
+| Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Where several recipes fit, one is chosen with arrows: `recipeCanBeChosen`, `automaticCraftingMakesWhatWasChosen`. No recipe asks for more than one thing in a place |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
 | Hammers and quills | Partly ported, tested | `toolsWork` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
@@ -150,7 +150,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 
 - **Settings:** 163 rows in `config-map.csv`, each open one with its milestone; the count is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md). In 1.12, two pairs of vehicle health settings share a key (`vehicle_ballista_health`, `vehicle_catapult_health`), so the boats could never be set separately.
 - **Templates:** all 1,471 are listed in `template-inventory.csv` with size, territory and the other mods they need.
-- **Loot:** 36 compatibility chest tables. Better Animals Plus, ExplorerCraft, Gems++, Growthcraft and ZAWA are not in the pack, and Biomes O' Plenty is disabled.
+- **Loot:** 36 compatibility chest tables are ported. What they name of missing mods has stand-ins.
 
 ## Another port to know about
 

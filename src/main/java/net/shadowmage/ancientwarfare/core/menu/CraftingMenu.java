@@ -1,6 +1,5 @@
 package net.shadowmage.ancientwarfare.core.menu;
 
-import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -12,11 +11,11 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.event.EventHooks;
@@ -28,8 +27,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.shadowmage.ancientwarfare.core.config.AWCoreConfig;
 import net.shadowmage.ancientwarfare.core.crafting.HandlerCraftingContainer;
+import net.shadowmage.ancientwarfare.core.crafting.RecipeChoice;
 import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
-import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
 
 import javax.annotation.Nullable;
@@ -43,8 +42,12 @@ import java.util.List;
 public abstract class CraftingMenu<T extends StationBlockEntity> extends StationMenu<T> {
 	public static final int RESULT = 0, BOOK = 1, MATRIX_START = 2, STORAGE_START = 11;
 
+	/** Buttons where several recipes fit. */
+	public static final int PREVIOUS = 1, NEXT = 2;
+
 	public enum TransferResult {DONE, INVALID, LOCKED, MISSING_ITEMS, NO_ROOM}
 
+	private final DataSlot choices = DataSlot.standalone();
 	private final ResultContainer result = new ResultContainer();
 	private final CraftingContainer matrix;
 	private int seenRevision = -1;
@@ -71,6 +74,7 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 		}
 		playerStart = this.slots.size();
 		addPlayerSlots(inventory, 8, playerY);
+		addDataSlot(choices);
 	}
 
 	/** Where the player's own things begin in the window. */
@@ -121,26 +125,24 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 
 	@Nullable
 	private Recipe<CraftingInput> findRecipe() {
-		return player.level() instanceof ServerLevel level ? findRecipe(level, matrix, researcher()) : null;
+		return player.level() instanceof ServerLevel level ? RecipeChoice.find(level, matrix.asCraftInput(), researcher(), station.recipe()) : null;
 	}
 
-	@Nullable
-	public static Recipe<CraftingInput> findRecipe(ServerLevel level, ItemStackHandler grid, @Nullable UUID researcher) {
-		return findRecipe(level, new HandlerCraftingContainer(grid), researcher);
+	/** How many recipes fit, for the buttons on the client. */
+	public int choices() {
+		return choices.get();
 	}
 
-	@Nullable
-	private static Recipe<CraftingInput> findRecipe(ServerLevel level, CraftingContainer matrix, @Nullable UUID researcher) {
-		if (matrix.isEmpty()) {
-			return null;
+	@Override
+	public boolean clickMenuButton(Player player, int button) {
+		if (button != PREVIOUS && button != NEXT || !stillValid(player) || !(player.level() instanceof ServerLevel level)) {
+			return false;
 		}
-		for (RecipeHolder<ResearchRecipe> holder : level.getRecipeManager().getRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get(), matrix.asCraftInput(), level)) {
-			ResearchRecipe recipe = holder.value();
-			if (ResearchData.isUnlocked(level.getServer(), researcher, recipe.research())) {
-				return recipe;
-			}
+		ResourceLocation to = RecipeChoice.turn(level, matrix.asCraftInput(), researcher(), station.recipe(), button == NEXT ? 1 : -1);
+		if (to != null) {
+			station.choose(to);
 		}
-		return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, matrix.asCraftInput(), level).map(RecipeHolder::value).orElse(null);
+		return to != null;
 	}
 
 	private ItemStack currentResult() {
@@ -151,6 +153,7 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 
 	private void refreshResult() {
 		result.setItem(0, currentResult());
+		choices.set(player.level() instanceof ServerLevel level ? RecipeChoice.all(level, matrix.asCraftInput(), researcher()).size() : 0);
 		seenRevision = station.revision();
 	}
 
@@ -306,6 +309,7 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 			grid.setStackInSlot(i, now.get(i));
 		}
 		storage.commit();
+		station.choose(recipeId); // that one and no other that looks the same
 		for (int i = 0; i < 36; i++) {
 			player.getInventory().setItem(i, inventory.getStackInSlot(i));
 		}

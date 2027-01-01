@@ -148,6 +148,8 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 193 | The 25 goods that one trader of 1.12.2 sells for less than another pays keep their prices for now. Nothing in the replacements adds to them, see 191 | They are the original's prices | Changing them | Owner, 2027-01-01 |
 | 194 | The manual keeps its words of 1.12.2, also where the port differs, and is a resource: `aw_manual/<language>/<chapter>.json`. Its pictures are half as wide and PNG | The original first; Minecraft reads no JPG any more, and a page is never wider than that on the screen | Writing it anew: the wiki says what is different | Port |
 | 195 | The research book shows recipes and goals in one window without a place for items; whoever has not done the research sees what there is, not how it is made | As in 1.12.2 | | Port |
+| 196 | Where several recipes fit, the one somebody chose stays chosen for that bench or machine as long as it fits. Recipes that make the very same thing count once | 1.12.2 kept the choice in the block too; the pack has many doubles, which would be turns of the arrow without an effect | | Port |
+| 197 | Goods that can be made from bought things for less than a trader pays keep their prices | They come from plain recipes of Minecraft, nearly all the same in 1.12.2, and four from other mods. The recipes the pack brings itself add none | Lower prices, see 193 | Port, after 193 |
 
 ## Missing content
 

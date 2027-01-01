@@ -56,11 +56,11 @@ IDs are never reused. State: open, active, done, dropped.
 | W-061 | M6a | done | Territories and towns (the town hall block is in M3a) |
 | W-062 | M6a | done | Foundation: leveling, borders, biome block swaps |
 | W-063 | M6a | done | Lava buildings; bad templates do not stop the others (Tweaked) |
-| W-070 | M6b | active | Research book screen (done 2027-01-01); choice between several matching recipes; counted ingredients |
+| W-070 | M6b | done | Research book screen; choice between several matching recipes. Counted ingredients are not needed: no recipe of 1.12.2 asks for more than one in a place |
 | W-071 | M6b | done | All recipes whose items exist: 94 of 281 gated ones, the rest belongs to the siege engines (M7); 39 of 39 others |
 | W-072 | M6b | active | Research notes in chests and the manual (done 2027-01-01), info tool, block info clicker (the backpack came with M4) |
 | W-073 | M6b | open | Jade, KubeJS |
-| W-074 | M6b | open | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
+| W-074 | M6b | done | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | open | Translations other than English |
 | W-076 | M6b | open | Keys for the hammer mode and other items |
 | W-080 | M7 | open | Vehicles, ammunition, upgrades, armor, crews, missiles in flight |
