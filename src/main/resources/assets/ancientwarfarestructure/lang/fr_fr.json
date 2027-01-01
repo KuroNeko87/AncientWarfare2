@@ -1,0 +1,14 @@
+{
+  "gui.ancientwarfarestructure.builder.east": "Est",
+  "gui.ancientwarfarestructure.builder.north": "Nord",
+  "gui.ancientwarfarestructure.builder.south": "Sud",
+  "gui.ancientwarfarestructure.builder.west": "Ouest",
+  "gui.ancientwarfarestructure.loot.source.none": "Aucune",
+  "gui.ancientwarfarestructure.scanner.export": "Exporter",
+  "gui.ancientwarfarestructure.settings.remove": "Retirer",
+  "gui.ancientwarfarestructure.worldgen.add": "Ajouter",
+  "item.ancientwarfarestructure.structure_builder": "Constructeur de structure",
+  "item.ancientwarfarestructure.structure_scanner": "Scanneur de structure",
+  "itemGroup.ancientwarfarestructure": "Structures Ancient Warfare",
+  "variant.ancientwarfarestructure.top": "Sommet"
+}

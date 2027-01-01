@@ -106,7 +106,7 @@ for d in ("models/block", "models/item", "blockstates", "textures/block"):
     p = out / d
     if p.exists():
         for f in p.rglob("*"):
-            if f.is_file() and "building_marker" not in f.name and not f.stem.startswith("builder_") and f.stem not in ("structure_scanner", "structure_builder", "structure_builder_ticked"): f.unlink()
+            if f.is_file() and "building_marker" not in f.name and not f.stem.startswith("builder_") and f.stem not in ("structure_scanner", "structure_builder", "structure_builder_ticked", "construction_tool", "construction_tool_lakes", "block_info_clicker"): f.unlink()
 write("models/block/empty.json", {"textures": {"particle": "minecraft:block/oak_planks"}})
 
 def resolve(j, state):

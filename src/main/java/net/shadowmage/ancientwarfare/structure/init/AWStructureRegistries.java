@@ -104,6 +104,9 @@ public final class AWStructureRegistries {
 
 	public static final DeferredHolder<Item, Item> STRUCTURE_SCANNER = ITEMS.register("structure_scanner", () -> new StructureScannerItem(tool()));
 	public static final DeferredHolder<Item, Item> STRUCTURE_BUILDER = ITEMS.register("structure_builder", () -> new StructureBuilderItem(tool()));
+	public static final DeferredHolder<Item, Item> CONSTRUCTION_TOOL = ITEMS.register("construction_tool", () -> new net.shadowmage.ancientwarfare.structure.item.ConstructionToolItem(tool()));
+	public static final DeferredHolder<Item, Item> CONSTRUCTION_TOOL_LAKES = ITEMS.register("construction_tool_lakes", () -> new net.shadowmage.ancientwarfare.structure.item.LakeToolItem(tool()));
+	public static final DeferredHolder<Item, Item> BLOCK_INFO_CLICKER = ITEMS.register("block_info_clicker", () -> new net.shadowmage.ancientwarfare.structure.item.BlockInfoItem(tool()));
 	public static final DeferredHolder<Item, Item> BUILDING_MARKER_ITEM = ITEMS.register("building_marker",
 			() -> new GameMasterBlockItem(BUILDING_MARKER.get(), new Item.Properties().rarity(Rarity.EPIC)));
 

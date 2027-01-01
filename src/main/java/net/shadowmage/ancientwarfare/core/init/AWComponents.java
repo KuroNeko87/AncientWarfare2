@@ -35,5 +35,9 @@ public final class AWComponents {
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> WORK_MODE = COMPONENTS.registerComponentType("work_mode",
 			b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
+	/** How the info tool speaks. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.shadowmage.ancientwarfare.core.item.InfoToolItem.Mode>> INFO_MODE = COMPONENTS.registerComponentType("info_mode",
+			b -> b.persistent(net.minecraft.util.StringRepresentable.fromEnum(net.shadowmage.ancientwarfare.core.item.InfoToolItem.Mode::values)));
+
 	private AWComponents() {}
 }

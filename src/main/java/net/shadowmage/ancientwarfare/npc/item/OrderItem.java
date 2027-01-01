@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import net.shadowmage.ancientwarfare.npc.menu.OrderMenu;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.shadowmage.ancientwarfare.core.api.IWorkSite;
@@ -28,7 +30,7 @@ import java.util.Collections;
 import java.util.List;
 
 /** Written orders: a click on a block writes it down, a click into the air opens the paper, with sneaking it is wiped clean. */
-public class OrderItem extends Item {
+public class OrderItem extends Item implements KeyItem {
 	/** Which things can be written on it. */
 	public enum Kind { PATROL, UPKEEP, WORK, ROUTE, TRADE }
 
@@ -160,6 +162,28 @@ public class OrderItem extends Item {
 				default -> {}
 			}
 			old.with(places).write(stack);
+		}
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1 || kind == Kind.TRADE && key <= 3;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		if (player.isSecondaryUseActive()) {
+			use(player.level(), player, hand);
+			return;
+		}
+		if (kind == Kind.TRADE) { // stop, where to bring, where to fetch
+			stack.set(NpcComponents.SHOP, Shop.read(stack).with(key == 2 ? Shop.Mark.BRING : key == 3 ? Shop.Mark.FETCH : Shop.Mark.STOP));
+		}
+		UseOnContext at = KeyItem.use(player, hand, stack);
+		if (at != null) {
+			onItemUseFirst(stack, at);
+		} else if (kind != Kind.PATROL) {
+			use(player.level(), player, hand);
 		}
 	}
 

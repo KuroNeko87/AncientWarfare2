@@ -270,13 +270,18 @@ public class NpcMenu extends AbstractContainerMenu {
 				npc.setCustomName(name.isEmpty() ? null : Component.literal(name.substring(0, Math.min(LONGEST_NAME, name.length()))));
 			}
 			case SKIN -> {
-				String[] parts = text.split("/", 2); // kind/one of its skins, or nothing for the usual one
+				String[] parts = text.split("/", 2); // kind/one of its skins, the name of a player, or nothing for the usual one
 				CompoundTag skin = new CompoundTag();
 				if (parts.length == 2 && parts[0].matches("[a-z0-9_.]{1,64}") && parts[1].matches("[a-z0-9_.:-]{1,128}")) {
 					skin.putString("skinTypeSelected", "npc_type");
 					skin.putString("npcTypeName", parts[0]);
 					skin.putString("npcTypeSkin", parts[1]);
 					skin.putBoolean("random", false);
+				} else if (text.matches("[A-Za-z0-9_]{1,16}")) { // arms as that player has them
+					skin.putString("skinTypeSelected", "player");
+					skin.putString("playerName", text);
+					npc.setSkin(skin);
+					return;
 				}
 				skin.putBoolean("isAlexModel", npc.slim());
 				npc.setSkin(skin);

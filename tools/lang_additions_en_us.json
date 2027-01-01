@@ -1,4 +1,8 @@
 {
+  "gui.ancientwarfare.info_tool.info": "Names",
+  "gui.ancientwarfare.info_tool.json": "JSON",
+  "gui.ancientwarfare.info_tool.loot_entry": "Entry of a loot table",
+  "gui.ancientwarfare.info_tool.use": "Click a block, or the air for your items. Sneak and click the air to change what it says",
   "glance.ancientwarfare.owner": "Belongs to %s",
   "glance.ancientwarfare.faction_owner": "Belongs to the %s people",
   "glance.ancientwarfare.energy": "Energy: %1$s of %2$s",

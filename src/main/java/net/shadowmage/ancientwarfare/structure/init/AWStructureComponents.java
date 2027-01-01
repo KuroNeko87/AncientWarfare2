@@ -55,6 +55,10 @@ public final class AWStructureComponents {
 	/** The first corner of a gate. */
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> CORNER = register("corner", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
+	/** What the construction tool does, with what and where. */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.shadowmage.ancientwarfare.structure.item.ConstructionToolItem.Settings>> CONSTRUCTION = register("construction",
+			b -> b.persistent(net.shadowmage.ancientwarfare.structure.item.ConstructionToolItem.Settings.CODEC));
+
 	private AWStructureComponents() {}
 
 	private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> settings) {

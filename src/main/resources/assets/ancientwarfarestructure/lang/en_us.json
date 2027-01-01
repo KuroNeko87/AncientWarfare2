@@ -1,4 +1,12 @@
 {
+  "gui.ancientwarfarestructure.construction.solid_fill": "Solid Fill",
+  "gui.ancientwarfarestructure.construction.box_fill": "Box Fill",
+  "gui.ancientwarfarestructure.construction.lake_fill": "Lake Fill",
+  "gui.ancientwarfarestructure.construction.layer_fill": "Layer Fill",
+  "message.ancientwarfarestructure.construction.incomplete": "Choose a block first, and for a box both corners",
+  "message.ancientwarfarestructure.construction.too_large": "%1$s blocks are too many. The game rule commandModificationBlockLimit allows %2$s",
+  "message.ancientwarfarestructure.construction.not_loaded": "Part of the box is too far away",
+  "message.ancientwarfarestructure.construction.done": "%s blocks changed",
   "block.ancientwarfarestructure.building_marker": "Building Marker",
   "commands.ancientwarfarestructure.convert": "Converted %1$s templates, %2$s failed, %3$s have notes. Report: %4$s",
   "commands.ancientwarfarestructure.converting": "Converting in the background. You will get a message when it is done.",

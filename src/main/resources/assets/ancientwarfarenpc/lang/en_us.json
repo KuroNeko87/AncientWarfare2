@@ -234,7 +234,7 @@
   "tooltip.ancientwarfarenpc.baton.3": "Sneak and turn the wheel: other command",
   "gui.ancientwarfarenpc.npc.name": "Name",
   "gui.ancientwarfarenpc.npc.look": "Look",
-  "gui.ancientwarfarenpc.npc.look.tooltip": "Choose one of all the skins",
+  "gui.ancientwarfarenpc.npc.look.tooltip": "Choose one of all the skins, or type the name of a player",
   "gui.ancientwarfarenpc.npc.slim": "Arms",
   "gui.ancientwarfarenpc.npc.slim.tooltip": "Narrow or wide arms",
   "gui.ancientwarfarenpc.npc.follow": "Follow me",

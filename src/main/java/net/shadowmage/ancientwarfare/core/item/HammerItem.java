@@ -1,5 +1,7 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import net.shadowmage.ancientwarfare.core.block.Turning;
 import net.shadowmage.ancientwarfare.core.init.AWComponents;
 import net.minecraft.ChatFormatting;
@@ -30,7 +32,7 @@ import net.shadowmage.ancientwarfare.core.api.IWorkSite;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class HammerItem extends WorkToolItem {
+public class HammerItem extends WorkToolItem implements KeyItem {
 	private static final TagKey<Block> CANNOT_ROTATE = TagKey.create(Registries.BLOCK, AncientWarfareCore.id("hammer_cannot_rotate"));
 
 	public HammerItem(Tier tier, Properties properties) {
@@ -48,10 +50,14 @@ public class HammerItem extends WorkToolItem {
 			return InteractionResultHolder.pass(stack);
 		}
 		if (!level.isClientSide) {
-			stack.set(AWComponents.WORK_MODE, !isWorkMode(stack));
-			player.displayClientMessage(modeText(stack), true);
+			toggle(player, stack);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	private static void toggle(Player player, ItemStack stack) {
+		stack.set(AWComponents.WORK_MODE, !isWorkMode(stack));
+		player.displayClientMessage(modeText(stack), true);
 	}
 
 	@Override
@@ -98,6 +104,16 @@ public class HammerItem extends WorkToolItem {
 
 	private static Component modeText(ItemStack stack) {
 		return Component.translatable(isWorkMode(stack) ? "guistrings.core.hammer.work_mode" : "guistrings.core.hammer.rotate_mode");
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		toggle(player, stack);
 	}
 
 	@Override

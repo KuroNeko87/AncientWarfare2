@@ -117,4 +117,13 @@ public final class StructureClient {
 		messages = List.of();
 		buildings = List.of();
 	}
+
+	/** What the keys of the construction tool do, with the names they have for this player. */
+	public static void constructionKeys(java.util.List<net.minecraft.network.chat.Component> tooltip) {
+		String[] what = {"do_action", "toggle_mode", "set_fill_block", "set_pos_1", "set_pos_2", "clear_positions"};
+		for (int i = 0; i < what.length; i++) {
+			net.minecraft.network.chat.Component key = i == 0 ? net.minecraft.client.Minecraft.getInstance().options.keyUse.getTranslatedKeyMessage() : net.shadowmage.ancientwarfare.core.client.ItemKeys.name(i);
+			tooltip.add(key.copy().append(" = ").append(net.minecraft.network.chat.Component.translatable("guistrings.construction." + what[i])).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+		}
+	}
 }

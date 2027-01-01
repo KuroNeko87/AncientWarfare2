@@ -66,6 +66,7 @@ public final class AWCoreRegistries {
 	public static final DeferredHolder<Item, Item> RESEARCH_STATION_ITEM = ITEMS.register("research_station", () -> new BlockItem(RESEARCH_STATION.get(), new Item.Properties()));
 	public static final DeferredHolder<Item, Item> RESEARCH_BOOK = ITEMS.register("research_book", () -> new ResearchBookItem(new Item.Properties().stacksTo(1)));
 	public static final DeferredHolder<Item, Item> MANUAL = ITEMS.register("manual", () -> new ManualItem(new Item.Properties().stacksTo(1)));
+	public static final DeferredHolder<Item, Item> INFO_TOOL = ITEMS.register("info_tool", () -> new net.shadowmage.ancientwarfare.core.item.InfoToolItem(new Item.Properties().stacksTo(1)));
 	public static final DeferredHolder<Item, Item> RESEARCH_NOTE = ITEMS.register("research_note", () -> new ResearchNoteItem(new Item.Properties()));
 	/** Parts of machines; one item with damage values in 1.12.2. */
 	public static final java.util.List<DeferredHolder<Item, Item>> PARTS = java.util.stream.Stream.of("gear", "bearings", "shaft").flatMap(p -> java.util.stream.Stream.of("wooden", "iron", "steel").map(m -> m + "_" + p))
@@ -98,6 +99,8 @@ public final class AWCoreRegistries {
 			() -> IMenuTypeExtension.create((id, inventory, buf) -> new ResearchStationMenu(id, inventory, buf)));
 
 	public static final DeferredHolder<MenuType<?>, MenuType<BackpackMenu>> BACKPACK_MENU = MENUS.register("backpack", () -> IMenuTypeExtension.create((id, inventory, buf) -> new BackpackMenu(id, inventory, buf)));
+
+	public static final DeferredHolder<MenuType<?>, MenuType<net.shadowmage.ancientwarfare.core.menu.InfoMenu>> INFO_MENU = MENUS.register("info_tool", () -> new MenuType<>(net.shadowmage.ancientwarfare.core.menu.InfoMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 
 	public static final DeferredHolder<RecipeType<?>, RecipeType<ResearchRecipe>> RESEARCH_CRAFTING = RECIPE_TYPES.register("research_crafting",
 			() -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MOD_ID, "research_crafting")));

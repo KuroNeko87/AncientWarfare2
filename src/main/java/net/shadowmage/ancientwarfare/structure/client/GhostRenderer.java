@@ -36,6 +36,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.shadowmage.ancientwarfare.structure.item.ConstructionToolItem;
 import net.shadowmage.ancientwarfare.structure.item.StructureScannerItem;
 import net.shadowmage.ancientwarfare.structure.network.AWStructureNetwork.Preview;
 
@@ -139,6 +140,19 @@ final class GhostRenderer {
 			}
 			outline(pose, camera, AABB.of(box), 0.4F, 0.8F, 1.0F);
 			outline(pose, camera, new AABB(preview.entrance()), 0.3F, 1.0F, 0.3F);
+		}
+		net.minecraft.world.item.ItemStack tool = mc.player.getMainHandItem().getItem() instanceof ConstructionToolItem ? mc.player.getMainHandItem() : mc.player.getOffhandItem();
+		if (tool.getItem() instanceof ConstructionToolItem) {
+			ConstructionToolItem.Settings settings = ConstructionToolItem.settings(tool);
+			BlockPos pointed = ConstructionToolItem.pointed(mc.player);
+			BlockPos first = settings.first().orElse(pointed);
+			BlockPos second = settings.second().orElse(pointed);
+			if (first != null && second != null) {
+				outline(pose, camera, AABB.of(BoundingBox.fromCorners(first, second)), 1.0F, 1.0F, 1.0F);
+			}
+			if (pointed != null) {
+				outline(pose, camera, new AABB(pointed), 1.0F, 0.0F, 0.0F);
+			}
 		}
 		ItemStackView held = ItemStackView.of(mc.player.getMainHandItem(), mc.player.getOffhandItem());
 		if (held != null && StructureScannerItem.inDimension(held.stack, mc.level)) {

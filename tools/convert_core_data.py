@@ -55,7 +55,7 @@ for f in sorted((old / "registry/research").glob("*.json")):
         "resources": [{"ingredient": ingredient(r), "count": r.get("count", 1)} for r in o["resources"]]})
     goals += 1
 
-PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot", "research_note", "manual"} | {f"backpack_{i}" for i in range(4)}
+PORTED = {f"{m}_{t}" for m in "wooden stone iron gold diamond".split() for t in ("hammer", "quill")} | {"steel_ingot", "research_note", "manual", "info_tool"} | {f"backpack_{i}" for i in range(4)}
 deferred, recipes = [], 0
 def convert(f, gated):
     global recipes
@@ -80,6 +80,7 @@ LANG = {"tile.engineering_station.0.name": "block.ancientwarfare.engineering_sta
 LANG["item.manual.tooltip"] = "item.ancientwarfare.manual.tooltip"
 LANG.update({f"item.{n}.name": f"item.ancientwarfare.{n}" for n in PORTED})
 LANG["item.manual.tooltip"] = "item.ancientwarfare.manual.tooltip"
+LANG.update({f"item.{n}.name": f"item.ancientwarfarestructure.{n}" for n in ("construction_tool", "construction_tool_lakes", "block_info_clicker")})
 LANG.update({f"item.backpack.{i}.name": f"item.ancientwarfare.backpack_{i}" for i in range(4)})
 FIX = {"Gold Quil": "Gold Quill"}
 for f in sorted((old / "lang").glob("*.lang")):
@@ -89,12 +90,16 @@ for f in sorted((old / "lang").glob("*.lang")):
         k, v = line.split("=", 1); k, v = k.strip(), FIX.get(v.strip(), v.strip())
         if k in LANG: out[LANG[k]] = v
         elif re.fullmatch(r"research\.[a-z_]+", k): out["research.ancientwarfare." + k[9:]] = v
-        elif k.startswith(("guistrings.research.", "guistrings.core.hammer.", "guistrings.core.quill.", "jei.tooltip.error.recipe.transfer.")): out[k] = v
+        elif k.startswith(("guistrings.research.", "guistrings.core.hammer.", "guistrings.core.quill.", "guistrings.construction.", "guistrings.info_tool.", "keybind.awCore.", "keybind.category.awCore", "keybind.awAutomation.", "jei.tooltip.error.recipe.transfer.")): out[k] = v
     if f.stem.lower() == "en_us": out.update(json.loads((pathlib.Path(__file__).parent / "lang_additions_en_us.json").read_text("utf-8")))
     write(assets / "lang" / f"{f.stem.lower()}.json", dict(sorted(out.items())))
 
 def copy(a, b):
     b.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(a, b)
+for n in ("construction_tool", "construction_tool_lakes", "block_info_clicker"):  # two of them had no name of their own in some languages
+    picture = n.replace("_clicker", ""); other = assets.parent / "ancientwarfarestructure"
+    copy(old / f"textures/items/structure/{picture}.png", other / f"textures/item/{n}.png")
+    write(other / f"models/item/{n}.json", {"parent": "item/handheld_rod" if "tool" in n else "item/generated", "textures": {"layer0": f"ancientwarfarestructure:item/{n}"}})
 for n in ("research_station", "engineering_station"): copy(old / f"textures/blocks/core/{n}.png", assets / f"textures/block/core/{n}.png")
 for n in sorted(PORTED | {"research_book"}):
     picture = "backpack" if n.startswith("backpack") else n

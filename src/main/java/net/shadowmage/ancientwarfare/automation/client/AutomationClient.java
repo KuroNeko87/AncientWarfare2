@@ -37,6 +37,15 @@ import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 public final class AutomationClient {
 	private AutomationClient() {}
 
+	/** Shows or hides the areas of work sites, as in 1.12.2. */
+	private static final net.minecraft.client.KeyMapping AREAS = new net.minecraft.client.KeyMapping("keybind.awAutomation.toggle_workbounds_render", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+			com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_F8, "keybind.category.awCore");
+
+	@SubscribeEvent
+	public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+		event.register(AREAS);
+	}
+
 	@SubscribeEvent
 	public static void screens(RegisterMenuScreensEvent event) {
 		event.register(AncientWarfareAutomation.SITE_MENU.get(), WorkSiteScreen::new);
@@ -74,6 +83,14 @@ public final class AutomationClient {
 		}
 
 		/** Borders of the work sites around, while one holds something that has to do with them. */
+		@SubscribeEvent
+		public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+			while (AREAS.consumeClick()) {
+				AWAutomationConfig.SHOW_AREAS.set(!AWAutomationConfig.SHOW_AREAS.get());
+				AWAutomationConfig.SHOW_AREAS.save();
+			}
+		}
+
 		@SubscribeEvent
 		public static void areas(RenderLevelStageEvent event) {
 			LocalPlayer player = Minecraft.getInstance().player;

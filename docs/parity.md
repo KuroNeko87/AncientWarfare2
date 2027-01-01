@@ -35,8 +35,9 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Research notes in chests | Ported, tested | `notesTeach` | |
 | Recipes for any crafting table | 39 of 39 | `plainRecipesGiveTheirOwnThing` | |
 | Manual | Ported, tested | `firstCraftBringsTheManual`, client run `books` | English, German, Chinese, as in 1.12.2 |
-| Info tool, block info clicker | Not started | | For authors, creative mode |
-| Construction tool, lake builder | Not started | | Creative mode: fill a box, its walls, a layer or a lake. Found missing on 2027-01-01, when the manual named them |
+| Info tool, block info clicker | Ported, tested | `infoToolWritesLoot`, client run `books` | It speaks of components and states instead of numbers; a click on the text copies it, the clipboard of the server is left alone |
+| Construction tool, lake builder | Ported, tested | `constructionToolFills`, `lakesComeAndGo`, client run `books` | Needs the right to build, like the scanner. A box is no larger than `/fill` allows. Missing until alpha 13.3 |
+| Five keys for things in the hand | Ported, tested | `keysDoWhatTheThingInTheHandDoes`, client run `books` | |
 | Placers for spawners and loot chests | Replaced | | The settings windows of the blocks, `/aw encounter` and `/aw loot` |
 | Structure builder with terrain, town builder | Replaced | | `/aw worldgen build` and `/aw worldgen town` |
 | FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
@@ -46,7 +47,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 - **Research belongs to the player's UUID, not name.** A name change used to lose progress.
 - **Each client receives only its own research**, plus that of a book in a bench it has open. 1.12 sent everyone's to everyone.
 - **Quills work on a plain use.** Sneak to open the bench with a quill in hand. In 1.12 the screen opened first.
-- **The hammer changes mode with sneak-use in the air** instead of a key. The key will return with the other item keys.
+- **The hammer changes mode with its key, and also with sneak-use in the air.**
 - **Shift-clicking the result crafts until ingredients or space run out,** like vanilla. 1.12 stopped at one stack.
 - **Items are taken all or nothing** when research starts or JEI fills the grid.
 - Dyes changed in Minecraft 1.13. Black dye or ink sacs, and blue dye or lapis, are both accepted.
@@ -106,7 +107,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Tree farm, fruit farm | Ported, tested | `OrchardGameTests`, client run, `OtherModsGameTests` |
 | Crop farm; workers at work sites; work orders; upgrades for size, tools and enchanted tools; machine parts | Ported, tested | `WorkGameTests`, client run. Driving sites by torque: M4 |
 | Teams and claims | New, tested | [faction-integrations.md](faction-integrations.md). 1.12.2 knew teams of the scoreboard and FTB, but no claims |
-| Skins of players by name | Not started | Any of the mod's own skins can be chosen. The rest: M6b |
+| Skins of players by name | Ported, tested | `looksAreChosen`, client run `books` with a player who is there. Looking up others needs Mojang, which the test machine cannot reach |
 | Traders and couriers of players; work, trade and routing orders | Ported, tested | M3b, M4 |
 | Bards of players | Ported, tested | As above |
 | Siege engineers of players | Not started | M7 |

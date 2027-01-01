@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.npc.item;
 
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import java.util.Optional;
 import java.util.Map;
 import java.util.LinkedHashMap;
@@ -51,7 +52,7 @@ import java.util.UUID;
  * command there. With sneaking, a click on your own people counts as "anything else", to have somebody guarded. The server looks for itself where the
  * player points, so there is nothing a client could claim.
  */
-public class CommandBatonItem extends SwordItem {
+public class CommandBatonItem extends SwordItem implements KeyItem {
 	public static final double RANGE = 120.0D;
 	public static final int MAX_GROUP = 64;
 
@@ -242,6 +243,16 @@ public class CommandBatonItem extends SwordItem {
 	@Override
 	public boolean shouldCauseReequipAnimation(ItemStack old, ItemStack now, boolean slotChanged) {
 		return slotChanged || old.getItem() != now.getItem();
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		point(player, stack, look(player));
 	}
 
 	@Override

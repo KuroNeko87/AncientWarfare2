@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.item;
 
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import java.util.Optional;
 import net.minecraft.core.GlobalPos;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents.Placing;
@@ -33,7 +34,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** Previews any structure in the world and places it for testing. */
-public class StructureBuilderItem extends Item {
+public class StructureBuilderItem extends Item implements KeyItem {
 	public StructureBuilderItem(Properties properties) {
 		super(properties);
 	}
@@ -64,6 +65,16 @@ public class StructureBuilderItem extends Item {
 		return placing.mirror() ? Mirror.FRONT_BACK : Mirror.NONE;
 	}
 
+	private static void show(ServerPlayer player, ItemStack stack, UseOnContext context) {
+		BuildingDefinition building = AWStructureNetwork.building(player, selected(stack));
+		if (building != null) {
+			BlockPos at = context.getClickedPos().relative(context.getClickedFace());
+			Direction look = context.getHorizontalDirection();
+			save(stack, context.getLevel(), Spot.facing(building, at, look, mirror(stack.getOrDefault(AWStructureComponents.PLACING, Placing.NOWHERE))));
+			AWStructureNetwork.preview(player, stack);
+		}
+	}
+
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		ItemStack stack = context.getItemInHand();
@@ -71,13 +82,7 @@ public class StructureBuilderItem extends Item {
 			return InteractionResult.PASS;
 		}
 		if (context.getPlayer() instanceof ServerPlayer player && AWStructureNetwork.allowed(player)) {
-			BuildingDefinition building = AWStructureNetwork.building(player, selected(stack));
-			if (building != null) {
-				BlockPos at = context.getClickedPos().relative(context.getClickedFace());
-				Direction look = context.getHorizontalDirection();
-				save(stack, context.getLevel(), Spot.facing(building, at, look, mirror(stack.getOrDefault(AWStructureComponents.PLACING, Placing.NOWHERE))));
-				AWStructureNetwork.preview(player, stack);
-			}
+			show(player, stack, context);
 		}
 		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
 	}
@@ -93,6 +98,25 @@ public class StructureBuilderItem extends Item {
 			StructureClient.openBuilder(hand, stack);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		if (selected(stack) == null || !AWStructureNetwork.allowed(player)) {
+			return;
+		}
+		UseOnContext at = spot(stack, player.level()) == null ? KeyItem.use(player, hand, stack) : null;
+		if (at != null) {
+			show(player, stack, at);
+		}
+		if (spot(stack, player.level()) != null) {
+			AWStructureNetwork.place(player, stack);
+		}
 	}
 
 	@Override

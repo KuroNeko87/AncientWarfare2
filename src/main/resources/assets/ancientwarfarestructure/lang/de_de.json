@@ -1,0 +1,22 @@
+{
+  "block.ancientwarfarestructure.gate_proxy": "Tor",
+  "block.ancientwarfarestructure.sound_block": "Musik Block",
+  "entity.ancientwarfarestructure.aw_gate": "Tor",
+  "gui.ancientwarfarestructure.builder.east": "Osten",
+  "gui.ancientwarfarestructure.builder.north": "Norden",
+  "gui.ancientwarfarestructure.builder.south": "Süden",
+  "gui.ancientwarfarestructure.builder.west": "Westen",
+  "gui.ancientwarfarestructure.gate": "Tor",
+  "gui.ancientwarfarestructure.loot.source.none": "Keiner",
+  "gui.ancientwarfarestructure.settings.remove": "Löschen",
+  "gui.ancientwarfarestructure.sound": "Musik Block",
+  "gui.ancientwarfarestructure.spawner.total": "Gesamt",
+  "gui.ancientwarfarestructure.worldgen.add": "Hinzufügen",
+  "item.ancientwarfarestructure.structure_builder": "Struktur-Generator",
+  "item.ancientwarfarestructure.structure_scanner": "Struktur-Scanner",
+  "itemGroup.ancientwarfarestructure": "Ancient Warfare Strukturen",
+  "variant.ancientwarfarestructure.irminsul_base": "Irminsul Sockel",
+  "variant.ancientwarfarestructure.irminsul_mid": "Irminsul Mittelteil",
+  "variant.ancientwarfarestructure.irminsul_side": "Irminsul Seitenteil",
+  "variant.ancientwarfarestructure.irminsul_top": "Irminsul oberes Element"
+}

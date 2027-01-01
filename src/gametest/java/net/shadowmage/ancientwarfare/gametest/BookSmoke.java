@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.gametest;
 
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.BlockPos;
@@ -17,13 +18,21 @@ import net.shadowmage.ancientwarfare.automation.warehouse.AutoCraftingBlockEntit
 import net.shadowmage.ancientwarfare.automation.warehouse.Storages;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.core.blockentity.EngineeringStationBlockEntity;
+import net.shadowmage.ancientwarfare.core.client.ItemKeys;
 import net.shadowmage.ancientwarfare.core.client.ManualPages;
 import net.shadowmage.ancientwarfare.core.client.ManualScreen;
 import net.shadowmage.ancientwarfare.core.client.ResearchBookScreen;
 import net.shadowmage.ancientwarfare.core.init.AWCoreRegistries;
+import net.shadowmage.ancientwarfare.core.item.HammerItem;
 import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
 import net.shadowmage.ancientwarfare.core.menu.EngineeringStationMenu;
 import net.shadowmage.ancientwarfare.core.research.ResearchData;
+
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.entity.HiredKind;
+import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
+import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
+import net.shadowmage.ancientwarfare.structure.item.ConstructionToolItem;
 
 import java.util.List;
 import java.util.Set;
@@ -44,6 +53,10 @@ final class BookSmoke {
 			}
 			p.setItemInHand(InteractionHand.MAIN_HAND, book);
 		});
+	}
+
+	private static void give(Minecraft mc, Item item) {
+		ClientSmoke.server(mc, p -> p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item)));
 	}
 
 	private static Item first;
@@ -70,7 +83,7 @@ final class BookSmoke {
 					if (e instanceof ManualPages.Items items) {
 						for (CompoundTag tag : items.items()) {
 							ResourceLocation id = ResourceLocation.parse(tag.getString("id"));
-							if (!BuiltInRegistries.ITEM.containsKey(id) && !id.getNamespace().equals("ancientwarfarevehicle") && !id.getPath().startsWith("construction_tool")) {
+							if (!BuiltInRegistries.ITEM.containsKey(id) && !id.getNamespace().equals("ancientwarfarevehicle")) {
 								strange.add(id.toString());
 							}
 						}
@@ -128,7 +141,48 @@ final class BookSmoke {
 			case 180 -> choose(mc, 0);
 			case 205 -> chosen(mc, 0, "67_automatic_choice");
 			case 210 -> ClientSmoke.close(mc);
-			case 215 -> {
+			case 215 -> give(mc, AWCoreRegistries.HAMMERS.get("iron").get());
+			case 225 -> KeyMapping.click(ItemKeys.ALL.get(0).getKey());
+			case 235 -> {
+				ClientSmoke.check(HammerItem.isWorkMode(mc.player.getMainHandItem()), "the first key changes the hammer");
+				ClientSmoke.server(mc, p -> p.setGameMode(net.minecraft.world.level.GameType.CREATIVE));
+				give(mc, AWStructureRegistries.CONSTRUCTION_TOOL.get());
+			}
+			case 245 -> ClientSmoke.server(mc, p -> p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.blockPosition().offset(1, 0, 3).getBottomCenter()));
+			case 255 -> KeyMapping.click(ItemKeys.ALL.get(2).getKey());
+			case 262 -> ClientSmoke.server(mc, p -> p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.blockPosition().offset(-2, 0, 2).getBottomCenter()));
+			case 272 -> {
+				ClientSmoke.check(ConstructionToolItem.settings(mc.player.getMainHandItem()).first().isPresent(), "the third key sets a corner: " + ConstructionToolItem.settings(mc.player.getMainHandItem()));
+				ClientSmoke.shot(mc, "68_construction");
+			}
+			case 276 -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+			case 280 -> System.out.println("AW TOOLTIP " + net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, mc.player.getMainHandItem()).stream().map(net.minecraft.network.chat.Component::getString).toList());
+			case 282 -> mc.setScreen(null);
+			case 285 -> give(mc, AWCoreRegistries.INFO_TOOL.get());
+			case 290 -> ClientSmoke.server(mc, p -> p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, q) -> new net.shadowmage.ancientwarfare.core.menu.InfoMenu(id, inventory), net.minecraft.network.chat.Component.empty())));
+			case 305 -> {
+				ClientSmoke.check(mc.screen instanceof net.shadowmage.ancientwarfare.core.client.InfoScreen, "the window of the info tool");
+				ClientSmoke.shot(mc, "69_info");
+			}
+			case 310 -> ClientSmoke.close(mc);
+			case 315 -> ClientSmoke.server(mc, p -> {
+				HiredNpc npc = AncientWarfareNpc.HIRED.get(HiredKind.WORKER).get().create(p.serverLevel());
+				npc.setOwner(Owner.of(p));
+				npc.setNoAi(true);
+				npc.moveTo(p.getX(), p.getY(), p.getZ() + 2.0D, 180.0F, 0.0F);
+				net.minecraft.nbt.CompoundTag skin = new net.minecraft.nbt.CompoundTag();
+				skin.putString("skinTypeSelected", "player");
+				skin.putString("playerName", p.getGameProfile().getName());
+				npc.setSkin(skin);
+				p.serverLevel().addFreshEntity(npc);
+				p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc.getEyePosition());
+			});
+			case 335 -> {
+				HiredNpc npc = mc.level.getEntitiesOfClass(HiredNpc.class, mc.player.getBoundingBox().inflate(5.0D)).get(0);
+				ClientSmoke.check(mc.getEntityRenderDispatcher().getRenderer(npc).getTextureLocation(npc).equals(mc.player.getSkin().texture()), "wears the skin of a player: " + mc.getEntityRenderDispatcher().getRenderer(npc).getTextureLocation(npc));
+				ClientSmoke.shot(mc, "69b_skin");
+			}
+			case 340 -> {
 				return true;
 			}
 			default -> {}

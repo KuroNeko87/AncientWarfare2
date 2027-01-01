@@ -720,4 +720,21 @@ public class HiredGameTests {
 		h.succeed();
 	}
 
+
+	/** A look is one of ours, that of a player by name, or the usual one. */
+	@GameTest(template = EMPTY, batch = BATCH)
+	public static void looksAreChosen(GameTestHelper h) {
+		ServerPlayer player = player(h, MID);
+		HiredNpc npc = hire(h, HiredKind.WORKER, Owner.of(player), MID.east());
+		NpcMenu menu = open(player, npc);
+		menu.request(player, NpcMenu.Request.SKIN, "KuroNeko87");
+		check(npc.skin().getString("skinTypeSelected").equals("player") && npc.skin().getString("playerName").equals("KuroNeko87"), "of a player: " + npc.skin());
+		menu.request(player, NpcMenu.Request.SKIN, "a name that no player has");
+		check(!npc.skin().getString("skinTypeSelected").equals("player"), "nonsense: " + npc.skin());
+		menu.request(player, NpcMenu.Request.SKIN, "worker/one");
+		check(npc.skin().getString("npcTypeName").equals("worker"), "one of ours: " + npc.skin());
+		menu.request(player, NpcMenu.Request.SKIN, "");
+		check(npc.skin().getString("skinTypeSelected").isEmpty(), "the usual one: " + npc.skin());
+		h.succeed();
+	}
 }

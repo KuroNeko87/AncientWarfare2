@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.structure.item;
 
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.server.level.ServerPlayer;
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import net.shadowmage.ancientwarfare.structure.worldgen.WorldgenForm;
 import java.util.Optional;
 import net.minecraft.world.item.component.CustomData;
@@ -30,7 +33,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** Selects an area: corner, corner, entrance. Then a screen names and exports it. The selection lives on the item. */
-public class StructureScannerItem extends Item {
+public class StructureScannerItem extends Item implements KeyItem {
 	public static final String FROM = "from";
 	public static final String TO = "to";
 	public static final String ENTRANCE = "entrance";
@@ -91,6 +94,17 @@ public class StructureScannerItem extends Item {
 		stack.remove(AWStructureComponents.MARKED);
 	}
 
+	private static void mark(Player player, ItemStack stack, BlockHitResult hit) {
+		if (!inDimension(stack, player.level())) {
+			clear(stack);
+		}
+		int step = step(stack);
+		// Corners are the clicked blocks, with sneaking the space before them; the entrance is the open space where a visitor would stand.
+		BlockPos pos = step < 2 && !player.isSecondaryUseActive() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
+		setPoint(stack, player.level(), step == 0 ? FROM : step == 1 ? TO : ENTRANCE, pos, player.getDirection().getOpposite());
+		player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.scanner.set_" + step, pos.toShortString()), true);
+	}
+
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		Player player = context.getPlayer();
@@ -99,14 +113,7 @@ public class StructureScannerItem extends Item {
 			return InteractionResult.PASS; // handled by use()
 		}
 		if (!context.getLevel().isClientSide && AWStructureNetwork.allowed(player)) {
-			if (!inDimension(stack, context.getLevel())) {
-				clear(stack);
-			}
-			int step = step(stack);
-			// Corners are the clicked blocks; the entrance is the open space where a visitor would stand.
-			BlockPos pos = step < 2 ? context.getClickedPos() : context.getClickedPos().relative(context.getClickedFace());
-			setPoint(stack, context.getLevel(), step == 0 ? FROM : step == 1 ? TO : ENTRANCE, pos, context.getHorizontalDirection().getOpposite());
-			player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.scanner.set_" + step, pos.toShortString()), true);
+			mark(player, stack, new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside()));
 		}
 		return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
 	}
@@ -123,6 +130,24 @@ public class StructureScannerItem extends Item {
 			StructureClient.openScanner(hand, stack);
 		}
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		BlockHitResult hit = KeyItem.target(player, false);
+		if (hit == null || !AWStructureNetwork.allowed(player)) {
+			return;
+		}
+		if (step(stack) == 3) {
+			player.displayClientMessage(Component.translatable("tooltip.ancientwarfarestructure.scanner.step_3"), true);
+			return;
+		}
+		mark(player, stack, hit);
 	}
 
 	@Override

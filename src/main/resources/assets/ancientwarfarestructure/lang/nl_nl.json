@@ -1,0 +1,11 @@
+{
+  "gui.ancientwarfarestructure.builder.down": "Omlaag",
+  "gui.ancientwarfarestructure.builder.up": "Omhoog",
+  "gui.ancientwarfarestructure.loot.source.none": "Non",
+  "gui.ancientwarfarestructure.settings.remove": "Verwijderen",
+  "gui.ancientwarfarestructure.sound.up": "Omhoog",
+  "gui.ancientwarfarestructure.worldgen.add": "ToeVoegen",
+  "item.ancientwarfarestructure.structure_builder": "Gebouwen Bouwer",
+  "item.ancientwarfarestructure.structure_scanner": "Gebouwen Scanner",
+  "itemGroup.ancientwarfarestructure": "Ancient Warfare Gebouwen"
+}

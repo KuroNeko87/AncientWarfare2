@@ -1,6 +1,6 @@
 module,legacy_category,legacy_key,legacy_default,new_file,new_key,status,milestone,note
 core,02_server_settings,energy_per_work_unit,energyPerWorkUnit,ancientwarfare-core-server.toml,work.energy_per_work_unit,ported,M1,
-core,01_shared_settings,debug_ouput,false,,,pending,M6b,
+core,01_shared_settings,debug_ouput,false,,,replaced,M6b,it printed a few lines about standings; the level of the log and /aw faction do that
 core,02_server_settings,fire_block_break_events,fireBlockBreakEvents,ancientwarfare-automation-server.toml,fire_block_break_events,ported,M3b,work sites; vehicles follow with M7
 core,02_server_settings,include_research_in_chests,includeResearchInChests,,,replaced,M6b,nothing in the old code read it; notes are in the loot tables
 core,06_research,use_research_system,useResearchSystem,ancientwarfare-core-server.toml,research.use_research_system,ported,M1,
@@ -87,7 +87,7 @@ npc,02_server_settings,allow_upkeep_any_inventory,npcAllowUpkeepAnyInventory,anc
 npc,02_server_settings,npc_keep_equipment,npcKeepEquipment,ancientwarfare-npc-server.toml,hired.keep_equipment,ported,M3a,
 npc,02_server_settings,town_hall_max_range,townMaxRange,ancientwarfare-npc-server.toml,hired.town_hall_max_range,ported,M3a,
 npc,02_server_settings,town_hall_ticks,townUpdateFreq,ancientwarfare-npc-server.toml,hired.town_hall_ticks,ported,M3a,
-npc,03_client_settings,load_default_skin_pack,loadDefaultSkinPack,,,pending,M6b,
+npc,03_client_settings,load_default_skin_pack,loadDefaultSkinPack,assets/ancientwarfarenpc/npc_skins.json,,replaced,M6b,a resource pack replaces the list of each kind
 npc,02_server_settings,archer_attack_range,archerRange,ancientwarfare-npc-server.toml,npcs.archer_range,ported,M5,mounted archers have npcs.mounted_archer_range
 npc,03_client_settings,render_npc_ai,true);,ancientwarfare-npc-client.toml,overhead.tasks,ported,M3a,
 npc,03_client_settings,render_work_points,true);,ancientwarfare-npc-client.toml,render_work_points,ported,M3b,

@@ -10,6 +10,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.shadowmage.ancientwarfare.core.AncientWarfareCore;
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import net.shadowmage.ancientwarfare.core.menu.CraftingMenu;
 import net.shadowmage.ancientwarfare.core.menu.ResearchStationMenu;
 import net.shadowmage.ancientwarfare.core.research.ClientResearch;
@@ -25,7 +26,7 @@ import java.util.function.Supplier;
 
 /** Every packet Core sends. Requests from clients carry only IDs; the server works everything else out itself. */
 public final class AWNetwork {
-	private static final String VERSION = "2";
+	private static final String VERSION = "3";
 
 	private AWNetwork() {}
 
@@ -35,6 +36,7 @@ public final class AWNetwork {
 		registrar.playToClient(Entry.TYPE, Entry.CODEC, Entry::handle);
 		registrar.playToServer(ChangeQueue.TYPE, ChangeQueue.CODEC, ChangeQueue::handle);
 		registrar.playToServer(TransferRecipe.TYPE, TransferRecipe.CODEC, TransferRecipe::handle);
+		registrar.playToServer(ItemKey.TYPE, ItemKey.CODEC, ItemKey::handle);
 		registrar.playToClient(WeaponSwing.TYPE, WeaponSwing.CODEC, WeaponSwing::handle);
 	}
 
@@ -44,6 +46,31 @@ public final class AWNetwork {
 
 	public static void sendEntry(ServerPlayer player, UUID researcher, ResearchEntry entry) {
 		PacketDistributor.sendToPlayer(player, new Entry(researcher, entry));
+	}
+
+	/** One of the keys for special functions. The server looks for itself what is in the hands and where the player points. */
+	public record ItemKey(int key) implements CustomPacketPayload {
+		public static final Type<ItemKey> TYPE = new Type<>(AncientWarfareCore.id("item_key"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, ItemKey> CODEC = StreamCodec.ofMember((m, buf) -> buf.writeByte(m.key), buf -> new ItemKey(buf.readByte()));
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {return TYPE;}
+
+		void handle(IPayloadContext context) {
+			if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
+				press(player, key);
+			}
+		}
+
+		public static void press(ServerPlayer player, int key) {
+			for (net.minecraft.world.InteractionHand hand : net.minecraft.world.InteractionHand.values()) {
+				net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+				if (key >= 1 && key <= KeyItem.KEYS && stack.getItem() instanceof KeyItem item && item.listensTo(stack, key)) {
+					item.onKey(player, hand, stack, key);
+					return;
+				}
+			}
+		}
 	}
 
 	public record Goals(List<ResearchGoal> goals) implements CustomPacketPayload {

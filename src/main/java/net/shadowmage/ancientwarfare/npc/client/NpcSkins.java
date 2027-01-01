@@ -1,5 +1,13 @@
 package net.shadowmage.ancientwarfare.npc.client;
 
+import javax.annotation.Nullable;
+import java.util.function.Supplier;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.world.level.block.entity.SkullBlockEntity;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.Minecraft;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.nbt.CompoundTag;
@@ -75,14 +83,39 @@ public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<Re
 		return list.isEmpty() ? DEFAULT : list.get((int) Math.floorMod(npc.getUUID().getLeastSignificantBits(), (long) list.size()));
 	}
 
+	/** What is known about the players whose names somebody has given to an NPC. Asked for once, as for the heads of players; until the answer is there, and without one, the usual skin stays. */
+	private static final Map<String, Supplier<PlayerSkin>> PLAYERS = new ConcurrentHashMap<>();
+
+	@Nullable
+	private static PlayerSkin player(CompoundTag set) {
+		String name = set.getString("playerName");
+		if (!set.getString("skinTypeSelected").equals("player") || !net.minecraft.util.StringUtil.isValidPlayerName(name) || name.isEmpty()) {
+			return null;
+		}
+		Minecraft mc = Minecraft.getInstance();
+		PlayerInfo here = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(name);
+		if (here != null) {
+			return here.getSkin();
+		}
+		return PLAYERS.computeIfAbsent(name.toLowerCase(Locale.ROOT), n -> {
+			AtomicReference<PlayerSkin> found = new AtomicReference<>();
+			SkullBlockEntity.fetchGameProfile(n).thenAcceptAsync(profile -> profile.ifPresent(p -> mc.getSkinManager().getOrLoad(p).thenAccept(found::set)), mc);
+			return found::get;
+		}).get();
+	}
+
 	static ResourceLocation of(Npc npc) {
 		CompoundTag set = npc.skin();
+		PlayerSkin player = player(set);
+		if (player != null) {
+			return player.texture();
+		}
 		if (set.getString("skinTypeSelected").equals("npc_type")) {
 			String one = set.getString("npcTypeSkin");
 			if (set.contains("random") && !set.getBoolean("random") && !one.isEmpty()) {
 				String name = one.substring(one.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT).replaceAll("^.*:", "").replace(".png", "").replaceAll("[^a-z0-9_.-]", "_");
 				ResourceLocation texture = texture(name);
-				if (net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(texture).isPresent()) {
+				if (Minecraft.getInstance().getResourceManager().getResource(texture).isPresent()) {
 					return texture;
 				}
 			}
@@ -92,6 +125,7 @@ public class NpcSkins extends SimplePreparableReloadListener<Map<String, List<Re
 	}
 
 	static boolean slim(Npc npc) {
-		return npc.slim();
+		PlayerSkin player = npc.skin().contains("isAlexModel") ? null : player(npc.skin());
+		return player == null ? npc.slim() : player.model() == PlayerSkin.Model.SLIM;
 	}
 }

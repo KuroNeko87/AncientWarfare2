@@ -10,6 +10,7 @@ For players, server owners and authors of datapacks. The wiki grows with the mil
 | [Factions](Factions.md) | Talk, stealth, rivals |
 | [Money](Money.md) | Coins, and those of Numismatic Overhaul |
 | [Bards](Bards.md) | Songs, and who hears them |
+| [Tools and keys](Tools-and-Keys.md) | The five keys, tools of creative mode, the look of your people |
 | [Work sites](Work-Sites.md) | What all sites have in common: energy, area, storage, sides, upgrades |
 | [Crop farm](Crop-Farm.md) · [Tree farm](Tree-Farm.md) · [Fruit farm](Fruit-Farm.md) · [Animal farm](Animal-Farm.md) · [Fish farm](Fish-Farm.md) · [Quarry](Quarry.md) | The six work sites |
 | [Warehouse and auto crafting](Warehouse.md) | Storage without slots, interfaces for pipes, crafting from it |

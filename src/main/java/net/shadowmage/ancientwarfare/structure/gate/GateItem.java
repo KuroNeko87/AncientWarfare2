@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.structure.gate;
 
+import net.shadowmage.ancientwarfare.core.api.KeyItem;
 import net.minecraft.core.GlobalPos;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureComponents;
 import net.minecraft.ChatFormatting;
@@ -25,7 +26,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** Click one corner of the opening, then the opposite one. */
-public class GateItem extends Item {
+public class GateItem extends Item implements KeyItem {
 	private final GateType type;
 
 	public GateItem(GateType type, Properties properties) {
@@ -95,6 +96,19 @@ public class GateItem extends Item {
 
 	private static void say(ServerPlayer player, String key) {
 		player.displayClientMessage(Component.translatable("message.ancientwarfarestructure.gate." + key), true);
+	}
+
+	@Override
+	public boolean listensTo(ItemStack stack, int key) {
+		return key == 1;
+	}
+
+	@Override
+	public void onKey(ServerPlayer player, InteractionHand hand, ItemStack stack, int key) {
+		UseOnContext at = KeyItem.use(player, hand, stack);
+		if (at != null) {
+			useOn(at);
+		}
 	}
 
 	@Override

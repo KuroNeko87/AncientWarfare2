@@ -20,8 +20,14 @@ public final class CoreClient {
 		}
 
 		@SubscribeEvent
+		public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+			ItemKeys.ALL.forEach(event::register);
+		}
+
+		@SubscribeEvent
 		public static void screens(RegisterMenuScreensEvent event) {
 			event.register(AWCoreRegistries.ENGINEERING_STATION_MENU.get(), EngineeringStationScreen::new);
+			event.register(AWCoreRegistries.INFO_MENU.get(), InfoScreen::new);
 			event.register(AWCoreRegistries.BACKPACK_MENU.get(), BackpackScreen::new);
 			event.register(AWCoreRegistries.RESEARCH_STATION_MENU.get(), ResearchStationScreen::new);
 			ClientResearch.reader(() -> net.minecraft.client.Minecraft.getInstance().player == null ? null : net.minecraft.client.Minecraft.getInstance().player.getUUID());
@@ -30,6 +36,13 @@ public final class CoreClient {
 
 	@EventBusSubscriber(modid = AncientWarfareCore.MOD_ID, value = Dist.CLIENT)
 	public static final class GameEvents {
+		@SubscribeEvent
+		public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+			if (net.minecraft.client.Minecraft.getInstance().player != null) {
+				ItemKeys.tick(net.minecraft.client.Minecraft.getInstance().player);
+			}
+		}
+
 		@SubscribeEvent
 		public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
 			ClientResearch.clear();

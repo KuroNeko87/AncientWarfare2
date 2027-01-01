@@ -152,6 +152,10 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 197 | Goods that can be made from bought things for less than a trader pays keep their prices | They come from plain recipes of Minecraft, nearly all the same in 1.12.2, and four from other mods. The recipes the pack brings itself add none | Lower prices, see 193 | Port, after 193 |
 | 198 | Jade is told what a player may know: whose a thing is, and numbers only if he may use it. The things say it themselves (`Glance`), Jade only shows it | Looking must not tell what opening would refuse; another mod of this kind needs one small class | Everything for everybody | Port |
 | 199 | KubeJS gets two files that describe our recipe types, no code. Everything else of ours is a datapack, which its scripts can write | Nothing to break with its next version | Script events of our own | Port |
+| 200 | The keys do what a click of the thing does, and both stay | 1.12.2 had the keys, this port the clicks; nobody has to learn anew | Only one of them | Port |
+| 201 | The construction tool and the lake builder need creative mode and the right of operators, and a box is no larger than the game rule `commandModificationBlockLimit` | In 1.12.2 whoever held them could change any land, and one wrong corner stopped the server | As it was | Port, by decision 92 |
+| 202 | Each client looks up the skin of a player by itself, as for the heads of players | The server of 1.12.2 asked and told everybody | | Port |
+| 203 | Translations are taken from 1.12.2 by script where the English text did not change. Nothing is machine-translated | They are the work of people who knew the language | | Port |
 
 ## Missing content
 
