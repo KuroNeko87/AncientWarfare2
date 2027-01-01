@@ -9,9 +9,9 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Open defects | 6, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Vehicles, siege engines. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Since then | Alpha 13.1: his four findings from playing alpha 13 (riders, temples in the sea, people who came too late, too few sentences), game tests on Linux only. Alpha 13.2: M6b-1, creatures, goods and money of the pack |
+| Since then | Alpha 13.1: his four findings from playing alpha 13 (riders, temples in the sea, people who came too late, too few sentences), game tests on Linux only. Alpha 13.2: M6b-1, creatures, goods and money of the pack. Alpha 13.3: recipes, research notes, manual and research book |
 | Waiting for the owner | The checkpoint on Windows for alpha 13; a look at new land and a town in game; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M6b-2 and M6b-3 of [docs/plans/M6b.md](docs/plans/M6b.md): recipes, research book |
+| Next step | the rest of M6b-3, M6b-2 and M6b-4 of [docs/plans/M6b.md](docs/plans/M6b.md): choice between recipes, prices of the pack, Jade and KubeJS |
 
 ## Commands
 

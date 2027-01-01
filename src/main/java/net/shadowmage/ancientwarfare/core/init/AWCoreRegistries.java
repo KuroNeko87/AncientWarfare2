@@ -35,6 +35,7 @@ import net.shadowmage.ancientwarfare.core.blockentity.ResearchStationBlockEntity
 import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
 import net.shadowmage.ancientwarfare.core.crafting.UngatedResearchRecipe;
 import net.shadowmage.ancientwarfare.core.item.HammerItem;
+import net.shadowmage.ancientwarfare.core.item.ManualItem;
 import net.shadowmage.ancientwarfare.core.loot.ReplacedItemEntry;
 import net.shadowmage.ancientwarfare.core.item.QuillItem;
 import net.shadowmage.ancientwarfare.core.item.ResearchBookItem;
@@ -64,6 +65,7 @@ public final class AWCoreRegistries {
 	public static final DeferredHolder<Item, Item> ENGINEERING_STATION_ITEM = ITEMS.register("engineering_station", () -> new BlockItem(ENGINEERING_STATION.get(), new Item.Properties()));
 	public static final DeferredHolder<Item, Item> RESEARCH_STATION_ITEM = ITEMS.register("research_station", () -> new BlockItem(RESEARCH_STATION.get(), new Item.Properties()));
 	public static final DeferredHolder<Item, Item> RESEARCH_BOOK = ITEMS.register("research_book", () -> new ResearchBookItem(new Item.Properties().stacksTo(1)));
+	public static final DeferredHolder<Item, Item> MANUAL = ITEMS.register("manual", () -> new ManualItem(new Item.Properties().stacksTo(1)));
 	public static final DeferredHolder<Item, Item> RESEARCH_NOTE = ITEMS.register("research_note", () -> new ResearchNoteItem(new Item.Properties()));
 	/** Parts of machines; one item with damage values in 1.12.2. */
 	public static final java.util.List<DeferredHolder<Item, Item>> PARTS = java.util.stream.Stream.of("gear", "bearings", "shaft").flatMap(p -> java.util.stream.Stream.of("wooden", "iron", "steel").map(m -> m + "_" + p))

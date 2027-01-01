@@ -1,6 +1,6 @@
 # Ancient Warfare 2 for Minecraft 1.21.1
 
-For players, server owners and authors of datapacks. The wiki grows with the milestones; so far it covers work and machines.
+For players, server owners and authors of datapacks. The wiki grows with the milestones; so far it covers work and machines. In the game there is the manual, which has the words of 1.12.2.
 
 | For players | |
 |---|---|

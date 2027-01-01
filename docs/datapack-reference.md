@@ -405,3 +405,19 @@ What a trader sells. The 132 lists of 1.12.2 are in the namespace `ancientwarfar
 Items go through the replacement rules. An offer with an item nothing stands in for is closed until the item exists.
 
 A trader gets a list with `trades`: `/summon ancientwarfarenpc:faction.trader ~ ~ ~ {factionName:"empire",trades:"ancientwarfarenpc:simple_grocer"}`. The same key works in the `nbt` of an encounter. In creative mode the window of a trader has an Edit button to change offers, load lists and save them to `aw_exports/trade_lists`.
+
+## Resource packs: `assets/<namespace>/aw_manual/<language>/<chapter>.json`
+
+Chapters of the manual. A file at the same place replaces one; what another namespace has under the same name of language and chapter is added at the end, so `assets/mypack/aw_manual/en_us/table_of_contents.json` adds to the contents. What a language does not have is shown in English.
+
+```json
+{"content": [
+  {"type": "heading", "level": 1, "text": "My chapter"},
+  {"type": "text", "text": "One line.\nAnother."},
+  {"type": "image", "texture": "mypack:textures/gui/picture.png", "width": 756, "height": 413},
+  {"type": "items", "items": [{"id": "minecraft:stick"}, {"id": "ancientwarfarenpc:npc_spawner", "components": {"ancientwarfarenpc:npc_kind": "worker"}}]},
+  {"type": "chapters", "chapters": [{"text": "My chapter", "chapter": "my_chapter"}]}
+]}
+```
+
+`width` and `height` only say what shape the picture has. Items that do not exist are left out.

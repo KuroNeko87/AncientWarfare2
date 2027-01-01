@@ -29,6 +29,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `integrations.lootr` | `"AUTO"` | Loot chests of buildings are handed to Lootr, and per-player loot follows it. One of: AUTO, ON, OFF. |
 | `integrations.dynamic_trees` | `"AUTO"` | Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit. Off: they leave them alone. One of: AUTO, ON, OFF. |
 | `integrations.serene_seasons` | `"AUTO"` | Work sites plant and fertilize only what grows in the season. One of: AUTO, ON, OFF. |
+| `manual.give_manual` | `true` | Who makes something of Ancient Warfare for the first time gets the manual, once. Default: true |
 
 ## Buildings (server)
 

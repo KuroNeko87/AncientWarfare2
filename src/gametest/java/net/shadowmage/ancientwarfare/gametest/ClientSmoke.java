@@ -189,6 +189,13 @@ public class ClientSmoke {
 			}
 			return;
 		}
+		if ("books".equals(System.getProperty("aw.smoke"))) { // -Psmoke=books: only the manual and the research book
+			if (t > 100 && BookSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		if ("money".equals(System.getProperty("aw.smoke"))) { // -Psmoke=money -PwithJars=...: a trader who takes the money of another mod
 			if (t > 100 && MoneySmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");

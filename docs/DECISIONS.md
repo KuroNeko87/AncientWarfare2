@@ -145,6 +145,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 190 | Where the usual stand-in is missing, a rare strong one no longer takes its share: the haunted guard and the bone knight are out of their rules, and dragon lilies stay rare without Hexalia | Weights are shared out among those that are there, so one in ten became one in five, or all | Changing how weights work, which packs rely on | Port |
 | 191 | Different goods get different stand-ins where traders buy and sell them. `tools/trade_loops.py --check` looks for goods that can be bought for less than another trader pays because of a replacement. The 25 such goods of the original stay | All goods of Rustic had become apples, which one trader sells for 2 copper and another bought for 126 | Changing prices | Port |
 | 192 | The second middle piece of a totem has red and blue dye the other way round in its recipe | In 1.12.2 it was the mirror image of the first, which a crafting table takes for the same, so that one of the two could not be made | Leaving it | Port |
+| 193 | The 25 goods that one trader of 1.12.2 sells for less than another pays keep their prices for now. Nothing in the replacements adds to them, see 191 | They are the original's prices | Changing them | Owner, 2027-01-01 |
+| 194 | The manual keeps its words of 1.12.2, also where the port differs, and is a resource: `aw_manual/<language>/<chapter>.json`. Its pictures are half as wide and PNG | The original first; Minecraft reads no JPG any more, and a page is never wider than that on the screen | Writing it anew: the wiki says what is different | Port |
+| 195 | The research book shows recipes and goals in one window without a place for items; whoever has not done the research sees what there is, not how it is made | As in 1.12.2 | | Port |
 
 ## Missing content
 

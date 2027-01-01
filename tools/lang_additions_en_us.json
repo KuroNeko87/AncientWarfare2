@@ -1,4 +1,10 @@
 {
+  "item.ancientwarfare.manual.tooltip": "Ancient Warfare Manual",
+  "gui.ancientwarfare.manual.back": "Back",
+  "gui.ancientwarfare.manual.missing": "This chapter is not in this language, nor in English.",
+  "gui.ancientwarfare.research.by_research": "By research",
+  "gui.ancientwarfare.research.by_item": "By item",
+  "gui.ancientwarfare.research.choose": "Choose something on the left",
   "research.ancientwarfare.unknown": "Unknown research (%s)",
   "gui.ancientwarfare.research.no_book": "Insert a bound Research Book",
   "gui.ancientwarfare.research.energy": "Energy: %s / %s",

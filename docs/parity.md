@@ -25,7 +25,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | 30 research goals | Ported, tested | `allLegacyDataLoads`, `brokenGoalsAreRejected`, server run | Now datapack files: `data/<ns>/aw_research/*.json` |
 | Research queue, progress, resources | Ported, tested | `benchCompletesQueuedResearch`, `queueRulesHold`, client run | |
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
-| Research Book | Partly ported | `gatedRecipeNeedsResearch` | Binding works. The book's own overview screen is not ported |
+| Research Book | Ported, tested | `gatedRecipeNeedsResearch`, client run `books` | |
 | Engineering Bench | Partly ported, tested | 7 tests, client run | Choosing between several matching recipes is not ported |
 | Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Counted ingredients in recipes are not supported yet (goals support them) |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
@@ -33,8 +33,12 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | `/awresearch` | Ported, tested | Server run | Added `list` |
 | Backpack | Ported, tested | `backpacksKeepWhatIsInThem` | Four items for the four damage values |
 | Research notes in chests | Ported, tested | `notesTeach` | |
-| Recipes for any crafting table | 38 of 39 | `plainRecipesGiveTheirOwnThing` | The manual is missing |
-| Manual, info tool | Not started | | |
+| Recipes for any crafting table | 39 of 39 | `plainRecipesGiveTheirOwnThing` | |
+| Manual | Ported, tested | `firstCraftBringsTheManual`, client run `books` | English, German, Chinese, as in 1.12.2 |
+| Info tool, block info clicker | Not started | | For authors, creative mode |
+| Construction tool, lake builder | Not started | | Creative mode: fill a box, its walls, a layer or a lake. Found missing on 2027-01-01, when the manual named them |
+| Placers for spawners and loot chests | Replaced | | The settings windows of the blocks, `/aw encounter` and `/aw loot` |
+| Structure builder with terrain, town builder | Replaced | | `/aw worldgen build` and `/aw worldgen town` |
 | FTB teams, scoreboard teams, torque input to the Research Bench | Not started | | M3 and M4 |
 
 ### Deliberate changes

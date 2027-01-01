@@ -9,6 +9,7 @@ import java.util.Map;
 /** Per-world rules. Forge sends these to connected clients. Legacy keys are listed in docs/config-map.csv. */
 public final class AWCoreConfig {
 	public static final ModConfigSpec SPEC;
+	public static final ModConfigSpec.BooleanValue GIVE_MANUAL;
 	public static final ModConfigSpec.BooleanValue USE_RESEARCH_SYSTEM;
 	public static final ModConfigSpec.BooleanValue USE_RESEARCH_RESOURCES;
 	public static final ModConfigSpec.DoubleValue ENERGY_PER_WORK_UNIT;
@@ -28,6 +29,9 @@ public final class AWCoreConfig {
 				.defineInRange("energy_per_research_unit", 1.0D, 0.0D, 1600.0D);
 		RESEARCH_PER_TICK = b.comment("Energy a Research Bench gains each tick for every player who has it open.",
 				"0 means only quills, workers and torque power it. Default: 1.0").defineInRange("research_per_tick", 1.0D, 0.0D, 100.0D);
+		b.pop();
+		b.push("manual");
+		GIVE_MANUAL = b.comment("Who makes something of Ancient Warfare for the first time gets the manual, once. Default: true").define("give_manual", true);
 		b.pop();
 		b.push("work");
 		ENERGY_PER_WORK_UNIT = b.comment("Energy a work site gains from one use of a quill or hammer. Default: 50.0")

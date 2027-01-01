@@ -15,6 +15,11 @@ public final class CoreClient {
 	@EventBusSubscriber(modid = AncientWarfareCore.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static final class ModEvents {
 		@SubscribeEvent
+		public static void reload(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+			event.registerReloadListener(new ManualPages());
+		}
+
+		@SubscribeEvent
 		public static void screens(RegisterMenuScreensEvent event) {
 			event.register(AWCoreRegistries.ENGINEERING_STATION_MENU.get(), EngineeringStationScreen::new);
 			event.register(AWCoreRegistries.BACKPACK_MENU.get(), BackpackScreen::new);

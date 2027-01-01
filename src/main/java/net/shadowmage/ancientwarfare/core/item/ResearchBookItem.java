@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.core.item;
 
+import net.shadowmage.ancientwarfare.core.client.BookScreen;
 import net.shadowmage.ancientwarfare.core.init.AWComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -35,7 +36,10 @@ public class ResearchBookItem extends Item {
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (researcher(stack) != null) {
-			return InteractionResultHolder.pass(stack);
+			if (level.isClientSide) {
+				BookScreen.openResearch();
+			}
+			return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 		}
 		if (!level.isClientSide) {
 			bind(stack, player);
@@ -49,8 +53,6 @@ public class ResearchBookItem extends Item {
 		boolean bound = researcher(stack) != null;
 		Component who = bound ? Component.literal(stack.get(AWComponents.RESEARCHER).name()) : Component.translatable("guistrings.research.no_researcher");
 		tooltip.add(Component.translatable("guistrings.research.researcher_name").append(": ").append(who).withStyle(ChatFormatting.GRAY));
-		if (!bound) {
-			tooltip.add(Component.translatable("guistrings.research.right_click_to_bind").withStyle(ChatFormatting.GRAY));
-		}
+		tooltip.add(Component.translatable("guistrings.research.right_click_to_" + (bound ? "view" : "bind")).withStyle(ChatFormatting.GRAY));
 	}
 }

@@ -191,13 +191,15 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
 - Scanners that builders forgot inside templates are left out.
 
-### Different after alpha 13.2
+### Different between alpha 13.2 and alpha 13.3
 
 All in `d3ffdbc93`.
 
 - Spears, lances and halberds, fire pits, totems and piles of coins can be made at a crafting table, as in 1.12.2. Before, they could only be found, bought or taken from creative mode.
 - The recipe of the second middle piece of a totem has two dyes swapped; in 1.12.2 it was the same as the first for a crafting table.
 - Research notes lie in chests and teach their goal. Who knows it already gets a quarter of its time for what he is researching. Notes in old buildings keep what they are about.
+- The manual is back, in English, German and Chinese, with its pictures. Whoever makes something of this mod for the first time gets one, as in 1.12.2; `manual.give_manual` switches that off. Resource packs can change chapters and add to them.
+- The research book opens its overview: all goals with what they give and need, all things with their recipes. Both books are `<placeholder>`.
 
 ### Different between alpha 13 and alpha 13.1
 
@@ -232,7 +234,7 @@ All in `fd6616fb0`.
 - Items `gate_vertical_wooden`, `gate_vertical_iron`, `gate_single_wood`, `gate_single_iron`, `gate_double_wood`, `gate_double_iron`, `gate_drawbridge` in place of `gate_spawner`, and one spawn egg per NPC role of a faction. `npc_spawner` is the contract for people one hires.
 - Commands `/aw structure`, `/aw encounter`, `/aw loot`, `/aw conquest`, `/aw compat` with `integrations` and `access`, `/aw faction`, `/awresearch list`.
 - Datapack folders `aw_research`, `aw_replacements`, `aw_buildings`, `aw_encounters`, `aw_loot`, `aw_factions`, `aw_trades`. See [docs/datapack-reference.md](docs/datapack-reference.md).
-- 748 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
+- 737 replacement rules for content of other mods. Every single one is in [docs/block-replacements.csv](docs/block-replacements.csv), [docs/entity-replacements.csv](docs/entity-replacements.csv) and [docs/replacement-matrix.csv](docs/replacement-matrix.csv) with its reason.
 - Three example datapacks in `examples/`.
 
 ### Converted data
@@ -256,7 +258,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Siege engines, vehicles, the manual, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines, vehicles, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 

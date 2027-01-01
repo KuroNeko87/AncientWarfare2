@@ -556,4 +556,19 @@ public class ResearchGameTests {
 		}
 		helper.succeed();
 	}
+
+	/** The manual comes with the first thing of ours that somebody makes, and only once. */
+	@GameTest(template = ARENA)
+	public static void firstCraftBringsTheManual(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		java.util.function.IntSupplier manuals = () -> helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player.getBoundingBox().inflate(1.0D), e -> e.getItem().is(AWCoreRegistries.MANUAL.get())).size();
+		var nothing = new net.minecraft.world.SimpleContainer(9);
+		net.neoforged.neoforge.event.EventHooks.firePlayerCraftingEvent(player, new ItemStack(Items.STICK), nothing);
+		net.neoforged.neoforge.event.EventHooks.firePlayerCraftingEvent(player, new ItemStack(AWCoreRegistries.MANUAL.get()), nothing);
+		check(helper, manuals.getAsInt() == 0, "a manual for sticks, or for a manual");
+		net.neoforged.neoforge.event.EventHooks.firePlayerCraftingEvent(player, new ItemStack(hammer()), nothing);
+		net.neoforged.neoforge.event.EventHooks.firePlayerCraftingEvent(player, new ItemStack(hammer()), nothing);
+		check(helper, manuals.getAsInt() == 1, manuals.getAsInt() + " manuals for two hammers");
+		helper.succeed();
+	}
 }
