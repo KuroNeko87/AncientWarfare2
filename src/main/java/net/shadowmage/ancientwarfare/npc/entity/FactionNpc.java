@@ -113,6 +113,8 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	@Nullable
 	private LivingEntity foe;
 	private boolean mountGiven;
+	/** How often he has said something, since his land was loaded. */
+	private int spoken;
 	private int mountSearch;
 	private int mountTries = 5;
 
@@ -375,10 +377,11 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader {
 	/** To a player who clicks. An enemy with something in the hand means to use that and not to talk. @return whether there was something to say */
 	private boolean speak(Player player) {
 		boolean hostile = level() instanceof ServerLevel && isEnemy(player);
-		Component line = AWNpcConfig.TALK.get() ? Dialogue.line(faction(), hostile, getUUID()) : null;
+		Component line = AWNpcConfig.TALK.get() ? Dialogue.line(faction(), hostile, getUUID(), AWNpcConfig.TALK_ON.get() ? spoken : 0) : null;
 		if (line == null) {
 			return false;
 		}
+		spoken++;
 		player.sendSystemMessage(Component.literal("[").append(getDisplayName()).append("] ").withStyle(ChatFormatting.YELLOW).append(line.copy().withStyle(s -> s.getColor() == null ? s.withColor(ChatFormatting.WHITE) : s)));
 		return true;
 	}

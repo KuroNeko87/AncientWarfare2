@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "orc",
+ "friendly": [
+  "You have scars. Good.",
+  "Sharpen it again. Then sharpen it again.",
+  "Hobbits run fast. It builds appetite.",
+  "The war drum has a hole. Somebody will pay.",
+  "Chief is in a good mood. Only one broken nose today.",
+  "Small folk build walls. We like walls. Walls mean something is inside."
+ ],
+ "hostile": [
+  "WAAAR!",
+  "Meat!",
+  "Crush the small one!",
+  "Your bones for my drum!"
+ ]
+}

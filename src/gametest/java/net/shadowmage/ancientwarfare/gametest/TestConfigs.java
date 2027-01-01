@@ -15,6 +15,8 @@ public final class TestConfigs {
 
 	@SubscribeEvent
 	public static void started(ServerStartedEvent event) {
+		// Players of the neighbouring tests would wake everybody; EncounterGameTests looks at it alone.
+		Settings.set(net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.RESIDENTS_RANGE, 0);
 		net.neoforged.fml.config.ModConfigs.getFileMap().values().forEach(config -> {
 			if (config.getFileName().startsWith("ancientwarfare") && config.getLoadedConfig() != null) {
 				FileWatcher.defaultInstance().removeWatch(config.getFullPath());

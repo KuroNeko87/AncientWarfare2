@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "zimba",
+ "friendly": [
+  "The river is low. We will have to walk further.",
+  "Our drums can be heard a day away. Ours and no others.",
+  "The lions sleep in the noon heat. So should you.",
+  "My mother carved that mask. It took her three rains.",
+  "Walk softly in the tall grass.",
+  "A guest eats first. That is how it is done here."
+ ],
+ "hostile": [
+  "Protect the village!",
+  "You have come far to lose!",
+  "The drums are calling for you!",
+  "Out of our land!"
+ ]
+}

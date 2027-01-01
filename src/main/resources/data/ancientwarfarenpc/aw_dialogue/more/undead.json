@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "undead",
+ "friendly": [
+  "Braaa... good evening...",
+  "*An arm falls off. He puts it back*",
+  "*Stares through you*",
+  "Coooold...",
+  "Is it... Tuesday?"
+ ],
+ "hostile": [
+  "Graaaah!",
+  "Joooin us...",
+  "*The jaw opens much too wide*"
+ ]
+}

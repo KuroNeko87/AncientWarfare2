@@ -1,0 +1,17 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "barbarian",
+ "friendly": [
+  "Me had plan. Plan was: hit it.",
+  "Big rock good. Bigger rock better.",
+  "Fire warm. Fire friend.",
+  "You small. You eat more.",
+  "Shirt? Why shirt?",
+  "Last winter was soft. Only lost two toes."
+ ],
+ "hostile": [
+  "SMASH!",
+  "Me hit you now!",
+  "Head go off!"
+ ]
+}

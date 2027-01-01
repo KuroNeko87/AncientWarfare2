@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "guild",
+ "friendly": [
+  "Read the contract. Nobody ever reads the contract.",
+  "Payment in advance, heroics afterwards.",
+  "The notice board is over there. The easy ones are gone.",
+  "Members get a discount. On funerals, mostly.",
+  "We had a dragon job last year. We still have the job."
+ ],
+ "hostile": [
+  "This will cost you extra!",
+  "You are off the list!",
+  "Contract accepted!"
+ ]
+}

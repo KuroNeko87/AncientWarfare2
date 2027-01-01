@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "brigand",
+ "friendly": [
+  "You did not see me, and I did not see you.",
+  "That is a nice purse. I am only saying.",
+  "Honest work? I tried it once. Terrible hours.",
+  "The Empire has a price on my head. It is a bit low, if you ask me.",
+  "Toll road. Since about a minute ago.",
+  "Never steal from a witch. Ask me how I know."
+ ],
+ "hostile": [
+  "Your money and your life!",
+  "Grab the bags!",
+  "Wrong road, friend!",
+  "Should have paid the toll!"
+ ]
+}

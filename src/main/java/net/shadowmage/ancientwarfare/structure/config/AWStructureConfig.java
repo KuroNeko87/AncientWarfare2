@@ -30,6 +30,7 @@ public final class AWStructureConfig {
 	public static final ModConfigSpec.IntValue SPAWNER_INTERVAL;
 	public static final ModConfigSpec.IntValue SPAWNER_CHECKS;
 	public static final ModConfigSpec.IntValue SPAWNER_SPAWNS;
+	public static final ModConfigSpec.IntValue RESIDENTS_RANGE;
 	public static final ModConfigSpec.IntValue LEGACY_REARM;
 	public static final ModConfigSpec.DoubleValue COUNT_PER_PLAYER;
 	public static final ModConfigSpec.DoubleValue HEALTH_PER_PLAYER;
@@ -91,6 +92,7 @@ public final class AWStructureConfig {
 		b.comment("Advanced spawners. The defaults repeat 1.12.2.").push("spawners");
 		SPAWNER_INTERVAL = b.comment("Ticks between searches for spawners near players.").defineInRange("search_interval", 5, 1, 100);
 		SPAWNER_CHECKS = b.comment("Most spawners worked on per tick, per dimension. The rest wait for the next tick.").defineInRange("checks_per_tick", 32, 1, 10_000);
+		RESIDENTS_RANGE = b.comment("People who belong to a building, and come once, are there when a player is at least this near, in blocks, so that nobody sees them appear. Spawners with a larger range keep it. An ambush by enemies, with a range below 8, stays one. 0: as the buildings say, as in 1.12.2.").defineInRange("residents_range", 40, 0, 128);
 		SPAWNER_SPAWNS = b.comment("Most creatures spawned per tick, per dimension. A single wave may go over it.").defineInRange("spawns_per_tick", 24, 1, 10_000);
 		LEGACY_REARM = b.comment("Ticks until a used-up spawner of an old building starts again, except single guards. 0: never, as in 1.12.2. 24000 is one day.",
 				"Spawners with an encounter file use the setting in that file.").defineInRange("rearm_old_spawners", 0, 0, Integer.MAX_VALUE);

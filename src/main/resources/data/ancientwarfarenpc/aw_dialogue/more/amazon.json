@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "amazon",
+ "friendly": [
+  "Our daughters learn the bow before they learn to count.",
+  "The river marks the border. You have crossed it. I am letting you.",
+  "Strength is quiet. Noise is for people who doubt.",
+  "Drink. The jungle heat kills more strangers than we do.",
+  "You may stay until sunset."
+ ],
+ "hostile": [
+  "Sisters, to arms!",
+  "You were given a chance!",
+  "The jungle closes behind you!"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "empire",
+ "friendly": [
+  "The roads are safe as long as our patrols walk them.",
+  "Taxes are due at the end of the season. They always are.",
+  "My father laid the first stone of these walls. Or so he says.",
+  "If you find a brigand on the road, do us all a favor.",
+  "Order is what separates us from the barbarians.",
+  "I hear the Sarkonid have more books than we have soldiers. What a waste of shelves.",
+  "Mind the patrol. They walk straight and expect you to move.",
+  "A new decree came this morning. Nobody has dared to read it aloud yet.",
+  "My boots have marched further than most maps reach.",
+  "You look like you could use a proper road and a proper meal."
+ ],
+ "hostile": [
+  "For the Emperor!",
+  "Lay down your arms!",
+  "You were warned, outlaw!",
+  "Guards! To me!"
+ ]
+}

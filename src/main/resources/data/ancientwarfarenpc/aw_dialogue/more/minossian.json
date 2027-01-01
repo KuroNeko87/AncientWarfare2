@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "minossian",
+ "friendly": [
+  "The labyrinth is not open to visitors. It is open to everybody else.",
+  "The bull is patient. We have learned it from him.",
+  "The columns were white once. We prefer them as they are.",
+  "The sea brought you. The sea can take you back.",
+  "A hero came last spring. His shield hangs over there.",
+  "Do not run in the halls. Something might think you are playing."
+ ],
+ "hostile": [
+  "By horn and hoof!",
+  "The labyrinth is hungry!",
+  "Another hero? Good!",
+  "You will not find the way out!"
+ ]
+}

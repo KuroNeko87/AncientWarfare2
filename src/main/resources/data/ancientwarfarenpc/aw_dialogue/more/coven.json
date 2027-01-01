@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "coven",
+ "friendly": [
+  "A pinch more newt, I think.",
+  "The broom is not for sweeping, dear.",
+  "You have lovely eyes. Are you using both?",
+  "The cauldron likes you. It bubbled.",
+  "Full moon on Friday. Bring a dish to share.",
+  "The Witchbane were here again. They make such good compost."
+ ],
+ "hostile": [
+  "Hex upon you!",
+  "Into the pot!",
+  "You will croak, little toad!",
+  "Cackle all you like, sisters!"
+ ]
+}

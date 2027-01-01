@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "dwarf",
+ "friendly": [
+  "The vein runs deep. So does the ale.",
+  "Elves build with leaves. Leaves!",
+  "Listen to the stone. It tells ye when to run.",
+  "My beard is older than yer kingdom.",
+  "Measure it in hammer strokes, not in hours.",
+  "Gold is nice. Good iron is better."
+ ],
+ "hostile": [
+  "By me beard, ye'll regret it!",
+  "Axes out, lads!",
+  "Into the forge with 'em!",
+  "The mountain stands!"
+ ]
+}

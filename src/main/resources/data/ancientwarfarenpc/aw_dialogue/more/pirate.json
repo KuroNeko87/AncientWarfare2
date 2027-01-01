@@ -1,0 +1,19 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "pirate",
+ "friendly": [
+  "There be treasure, and there be maps. They rarely agree.",
+  "The ship is sound. Mostly. Bring a bucket.",
+  "Three weeks without wind. Ye learn a lot about yer crew.",
+  "Me parrot said somethin' about ye. I'd not repeat it.",
+  "Keep yer feet dry and yer powder drier.",
+  "Salt in the beard, gold in the boots.",
+  "Red sky this mornin'. Stay ashore."
+ ],
+ "hostile": [
+  "Board 'em!",
+  "To the depths with ye!",
+  "No quarter!",
+  "Feed the fishes!"
+ ]
+}

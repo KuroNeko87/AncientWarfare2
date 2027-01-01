@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "smingol",
+ "friendly": [
+  "My horse likes you. My horse likes nobody.",
+  "We ate in the saddle today. We eat in the saddle every day.",
+  "Walls are for people who have given up riding.",
+  "The Khan asks for news. Do you have any?",
+  "You have good boots. Hold on to them.",
+  "Fermented milk? It is better than it smells."
+ ],
+ "hostile": [
+  "Ride them down!",
+  "The Khan will have your city!",
+  "Arrows first, questions never!",
+  "No wall will save you!"
+ ]
+}

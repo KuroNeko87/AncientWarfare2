@@ -12,6 +12,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.entity.EntityAttachments;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -109,10 +111,14 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 		}
 	}
 
+	/** How deep they sit, for the usual height: as players do. Without it they float above the saddle. */
+	private static final double SEAT = 0.6D;
+
 	@Override
 	protected EntityDimensions getDefaultDimensions(Pose pose) {
 		float height = height();
-		return EntityDimensions.scalable((float) (height / BASE_HEIGHT * 0.6D * thinness()), height).withEyeHeight(height * 0.9F);
+		return EntityDimensions.scalable((float) (height / BASE_HEIGHT * 0.6D * thinness()), height).withEyeHeight(height * 0.9F)
+				.withAttachments(EntityAttachments.builder().attach(EntityAttachment.VEHICLE, 0.0F, (float) (SEAT * height / BASE_HEIGHT), 0.0F));
 	}
 
 	@Override

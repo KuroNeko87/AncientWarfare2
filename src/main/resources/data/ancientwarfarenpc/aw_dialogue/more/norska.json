@@ -1,0 +1,22 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "norska",
+ "friendly": [
+  "The ice is thick this year. Good for walking, bad for fishing.",
+  "My axe has a name. You have to earn hearing it.",
+  "If your beard freezes, you are standing still too long.",
+  "We sing louder than the storm. That is how it knows to pass.",
+  "One winter here and you will never complain of rain again.",
+  "The sea takes, the sea gives. Mostly it takes.",
+  "Warm hall, cold mead. What more could anybody want?",
+  "My sister can throw an axe further than any man in this village.",
+  "Stamp the snow off your boots before you come in!",
+  "The dead walk at night. We walk better."
+ ],
+ "hostile": [
+  "Your skull will hold my mead!",
+  "Shields up!",
+  "The crows will eat well tonight!",
+  "Run! It makes better sport!"
+ ]
+}

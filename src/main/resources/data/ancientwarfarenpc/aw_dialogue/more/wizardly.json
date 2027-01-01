@@ -1,0 +1,17 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "wizardly",
+ "friendly": [
+  "It was a door this morning. Now it is a theory.",
+  "Please do not feed the familiar.",
+  "Third floor is missing today. Take the stairs twice.",
+  "I had a beard before the experiment.",
+  "Time is a circle. Lunch, sadly, is not.",
+  "The explosion was intended. Write that down."
+ ],
+ "hostile": [
+  "I have been waiting to try this spell!",
+  "Turn back, or turn into something!",
+  "You have interrupted my concentration!"
+ ]
+}

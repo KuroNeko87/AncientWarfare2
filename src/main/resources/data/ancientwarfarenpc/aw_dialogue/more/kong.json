@@ -1,0 +1,17 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "kong",
+ "friendly": [
+  "Oogah? Oogah!",
+  "*Thumps his chest and grins*",
+  "Mata bo! Mata bo!",
+  "*Offers you half a banana, then takes it back*",
+  "Hubba lo?",
+  "*Sniffs you thoroughly and nods*"
+ ],
+ "hostile": [
+  "GRAAAH!",
+  "Ruk ruk RUK!",
+  "*Beats the ground with both fists*"
+ ]
+}

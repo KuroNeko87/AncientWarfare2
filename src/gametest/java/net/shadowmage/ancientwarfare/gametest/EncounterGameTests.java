@@ -740,6 +740,59 @@ public class EncounterGameTests {
 	}
 
 	/** Somebody behind a raised shield who looks at the attacker takes nothing, and has time to strike back. */
+	/** People who live in a building are there before the player sees them; ambushes of enemies and what comes again and again keep their range. */
+	@GameTest(batch = "residents", template = EMPTY)
+	public static void residentsAreThereInTime(GameTestHelper h) {
+		ServerPlayer player = player(h, new BlockPos(4, 1, 4));
+		player.teleportTo(player.getX() + 24.0D, player.getY(), player.getZ());
+		check(!net.shadowmage.ancientwarfare.npc.faction.Standings.of(h.getLevel().getServer()).hostile(player.getUUID(), "empire") && net.shadowmage.ancientwarfare.npc.faction.Standings.of(h.getLevel().getServer()).hostile(player.getUUID(), "orc"), "the empire is neutral and the orcs are not");
+		try {
+			Settings.set(AWStructureConfig.RESIDENTS_RANGE, 40);
+			check(resident(h, 4, "empire", 1) == 1, "a citizen appears only when somebody is near");
+			check(resident(h, 10, "orc", 1) == 1, "a guard of enemies appears only when somebody is near");
+			check(resident(h, 4, "orc", 1) == 0, "an ambush is no surprise any more");
+			check(resident(h, 4, "empire", -1) == 0, "what comes again and again comes from far away");
+			Settings.set(AWStructureConfig.RESIDENTS_RANGE, 0);
+			check(resident(h, 4, "empire", 1) == 0, "switched off, but he is there");
+		}
+		finally {
+			Settings.set(AWStructureConfig.RESIDENTS_RANGE, 0);
+			leave(player);
+		}
+		h.succeed();
+	}
+
+	private static int resident(GameTestHelper h, int range, String faction, int total) {
+		BlockPos at = new BlockPos(4, 1, 4);
+		AdvancedSpawnerBlockEntity be = spawner(h, at, settings("ancientwarfarenpc:faction.soldier", 1, 1, total, "", "factionName:\"" + faction + "\"").replace("playerRange:4", "playerRange:" + range));
+		int n = be.activate(h.getLevel(), h.getLevel().getGameTime());
+		h.setBlock(at, net.minecraft.world.level.block.Blocks.AIR);
+		mobs(h, FactionNpc.class).forEach(net.minecraft.world.entity.Entity::discard);
+		return n;
+	}
+
+	/** As deep in the saddle as a player; people differ a little in height. */
+	@GameTest(template = EMPTY)
+	public static void ridersSitInTheSaddle(GameTestHelper h) {
+		var horse = h.spawn(net.minecraft.world.entity.EntityType.HORSE, new BlockPos(4, 1, 4));
+		horse.setNoAi(true);
+		FactionNpc npc = npc(h, NpcRole.SOLDIER, "norska", new BlockPos(4, 1, 6));
+		ServerPlayer player = player(h, new BlockPos(6, 1, 6));
+		check(npc.startRiding(horse, true), "he does not mount");
+		horse.positionRider(npc);
+		double his = npc.getY() - horse.getY();
+		npc.stopRiding();
+		check(player.startRiding(horse, true), "the player does not mount");
+		horse.positionRider(player);
+		double players = player.getY() - horse.getY();
+		player.stopRiding();
+		npc.discard();
+		horse.discard();
+		leave(player);
+		check(Math.abs(his - players) < 0.1D, "he sits at " + his + ", a player at " + players);
+		h.succeed();
+	}
+
 	/** Somebody told to fight a neutral player goes on, and the enemy may be gone in any moment while the shield is up. */
 	@GameTest(batch = "shieldWithoutEnemy", template = EMPTY, timeoutTicks = 400)
 	public static void shieldWithoutEnemy(GameTestHelper h) {

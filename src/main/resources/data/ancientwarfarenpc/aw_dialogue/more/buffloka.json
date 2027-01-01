@@ -1,0 +1,20 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "buffloka",
+ "friendly": [
+  "The herd moves at sunrise. So do we.",
+  "Listen. The ground tells you when riders are near.",
+  "Take what you need, and thank it.",
+  "The wind turned in the night. There will be visitors, I thought. And here you are.",
+  "My son rode before he could walk.",
+  "A tent can be moved. That is why it is still standing.",
+  "Sit. The story is long and the fire is warm.",
+  "We do not own the plains. We only know them well."
+ ],
+ "hostile": [
+  "Leave the plains!",
+  "You have frightened the herd for the last time!",
+  "The spirits see what you do!",
+  "Ride! Ride!"
+ ]
+}

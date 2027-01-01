@@ -123,11 +123,13 @@ public class StandingGameTests {
 	public static void everyFactionHasSomethingToSay(GameTestHelper h) {
 		for (String faction : Factions.all().keySet()) {
 			for (boolean hostile : new boolean[] {true, false}) {
-				check(Dialogue.line(faction, hostile, UUID.randomUUID()) != null, faction + " says nothing to " + (hostile ? "enemies" : "friends"));
+				check(Dialogue.line(faction, hostile, UUID.randomUUID(), 0) != null, faction + " says nothing to " + (hostile ? "enemies" : "friends"));
 			}
 		}
 		UUID one = UUID.randomUUID();
-		check(Dialogue.line("empire", false, one).equals(Dialogue.line("empire", false, one)) && Dialogue.line("nobody", false, one) == null, "somebody contradicts himself, or a faction that does not exist speaks");
+		check(Dialogue.line("empire", false, one, 3).equals(Dialogue.line("empire", false, one, 3)) && Dialogue.line("nobody", false, one, 0) == null, "somebody contradicts himself, or a faction that does not exist speaks");
+		check(java.util.stream.IntStream.range(0, 20).mapToObj(i -> Dialogue.line("norska", false, one, i)).distinct().count() == 20, "he repeats himself within twenty sentences");
+		check(java.util.stream.IntStream.range(0, 4).mapToObj(i -> Dialogue.line("norska", true, one, i)).distinct().count() == 4, "enemies hear the same");
 		List<String> errors = new ArrayList<>();
 		var read = Dialogue.parse(files("a:empire", "{\"faction\":\"empire\",\"friendly\":[\"Hail\"],\"hostile\":[\"Die\"]}", "b:more", "{\"faction\":\"empire\",\"friendly\":[{\"text\":\"Ave\",\"bold\":true}]}",
 				"c:off", "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}],\"faction\":\"orc\",\"friendly\":[\"Waagh\"]}", "d:wrong", "{\"faction\":\"orc\",\"frendly\":[]}"), ICondition.IContext.EMPTY, errors);

@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "vampire",
+ "friendly": [
+  "Come in, come in. Of your own free vill.",
+  "Ze mirrors? Oh, ve are redecorating.",
+  "Three hundred years, and ze curtains are still not dark enough.",
+  "No garlic in ze kitchen, I hope?",
+  "You have such a healthy color. For now."
+ ],
+ "hostile": [
+  "Your neck, if you please!",
+  "Ze night belongs to us!",
+  "Such a vaste of good blood!"
+ ]
+}

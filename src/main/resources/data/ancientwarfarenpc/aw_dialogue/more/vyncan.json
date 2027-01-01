@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "vyncan",
+ "friendly": [
+  "The steps are steep so that we remember how high the sun is.",
+  "Gold is only the color of the sun. Why do strangers want so much of it?",
+  "The jungle grows back in one season if you turn away.",
+  "Do not drink from the still water.",
+  "The calendar says today is a good day. It says so rarely.",
+  "Our stones fit so well that no knife goes between them."
+ ],
+ "hostile": [
+  "The sun sees you!",
+  "You will not climb these steps!",
+  "Drive them into the jungle!",
+  "No farther, thief!"
+ ]
+}

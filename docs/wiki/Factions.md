@@ -1,6 +1,6 @@
 # Factions: talk, stealth, rivals
 
-**Talk.** Click people of a faction and they say something. Everybody has one sentence for friends and one for enemies. With a weapon or shield in your hand an enemy is not spoken to, so that you can use it. Traders open their window instead. A datapack can [add, change and remove](../datapack-reference.md#datanamespaceaw_dialoguenamejson) what they say.
+**Talk.** Click people of a faction and they say something. Every click brings another sentence, and friends hear others than enemies do. With `standing.dialogue_goes_on = false` everybody keeps one sentence for life, as in 1.12.2. With a weapon or shield in your hand an enemy is not spoken to, so that you can use it. Traders open their window instead. A datapack can [add, change and remove](../datapack-reference.md#datanamespaceaw_dialoguenamejson) what they say.
 
 **Stealth.** People of factions, and hired people as well, notice you up to their range, which is 35 blocks for most.
 

@@ -1,0 +1,17 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "good",
+ "friendly": [
+  "The gate is open to those who mean well.",
+  "We light a lamp every night for travelers.",
+  "Rest here. You look as if the road was long.",
+  "Kindness is heavy armor. You get used to the weight.",
+  "The sick are fed first, then the rest of us.",
+  "May your sword stay in its sheath today."
+ ],
+ "hostile": [
+  "In the name of the light!",
+  "Your evil ends here!",
+  "Stand fast, brothers and sisters!"
+ ]
+}

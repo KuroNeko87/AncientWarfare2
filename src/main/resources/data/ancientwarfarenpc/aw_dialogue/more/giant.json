@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "giant",
+ "friendly": [
+  "Watch your step. No, watch MY step.",
+  "I sat on a house once. It was an accident.",
+  "The clouds taste of nothing. I checked.",
+  "You are very quiet down there.",
+  "I need new shoes. It takes forty cows."
+ ],
+ "hostile": [
+  "SQUASH!",
+  "I GRIND YOUR BONES!",
+  "HOLD STILL!"
+ ]
+}

@@ -34,3 +34,7 @@ Old worlds get buildings too, but only in chunks nobody has been to. Who wants n
 [`aw_towns`](../datapack-reference.md#datanamespaceaw_townsnamejson) describes a kind of town; `examples/aw_towns` adds two, and takes one away. Town files of 1.12.2 (`.awt`) are converted together with templates, see [Building authoring](../building-authoring.md).
 
 [`worldgen` in the file of a building](../datapack-reference.md#worldgen-in-a-building) and [`aw_territories`](../datapack-reference.md#datanamespaceaw_territoriesnamejson), [`aw_biome_blocks`](../datapack-reference.md#datanamespaceaw_biome_blocksnamejson). The structure scanner writes the first for you: **In the world...** The block tags `ancientwarfarestructure:worldgen_soil` (what a building may stand on) and `worldgen_cover` (what does not count as ground, such as trees) can be added to. Biomes of 1.12.2 are the biome tags `ancientwarfare:legacy/<mod>/<biome>`.
+
+## When the people come
+
+The people of a building come into the world when a player is 40 blocks away (`spawners.residents_range`). 1.12.2 waited until he was at 16 in most buildings; set it to 0 for that. Ambushes stay ambushes: enemies whose spawner waits for somebody within less than 8 blocks still do. Creative players wake nobody.

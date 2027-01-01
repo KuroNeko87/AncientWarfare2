@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "klown",
+ "friendly": [
+  "*Pulls a very long handkerchief out of its sleeve*",
+  "Honk? Honk. HONK!",
+  "*Offers you a flower. It is dripping*",
+  "*Laughs at something behind you*",
+  "*Squeaks with every step*"
+ ],
+ "hostile": [
+  "HONK HONK HONK!",
+  "*The smile gets wider*",
+  "*Throws a pie. There is something in it*"
+ ]
+}

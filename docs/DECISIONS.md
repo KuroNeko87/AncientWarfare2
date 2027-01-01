@@ -134,6 +134,9 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 179 | An enchantment 1.12.2 only had as a number of another mod goes, the item stays | Which it was is written nowhere. Minecraft makes `null` of it and then drops the whole item | Dropping the item | Port |
 | 180 | When the server stops, the chunks asked for by world generation are given back first, and what was begun with them ends | Otherwise it can hang (BUG-M6A-01). One access transformer, to see whether work on a chunk has ended | Changing how Minecraft unloads chunks, with a mixin | Port |
 | 181 | Decision 170 holds for those who were enemies of the faction. Whom a soldier was told to fight by a command or another mod he keeps fighting | He let go of them after a second | As in 12.2 | Port |
+| 182 | People of a building who come once are there when a player is 40 blocks away, `spawners.residents_range`. Spawners with a larger range keep it. Ambushes by enemies with a range below 8 stay ambushes | Most of the 27,800 spawners of this kind in the old buildings have a range of 16, so people appeared before the player's eyes. Reported from play. With 0 it is as in 1.12.2 | Changing the numbers in the buildings: 1,471 files would differ from the original | Owner's finding, port |
+| 183 | People of factions say something else with each click, `standing.dialogue_goes_on`, and have 409 more sentences, written for this port, in the files `aw_dialogue/more` | In 1.12.2 everybody had one sentence for life out of a few. Reported from play. Off, and with a datapack that empties the new files, it is as in 1.12.2 | Only more sentences: each person would still repeat one | Owner's finding, port |
+| 184 | The "aegean archipelago" of old buildings is beach and stony shore, no longer ocean | In 1.12.2 it was islands of another mod, and our stand-in put Minossian temples into the sea | Leaving the buildings out | Port |
 
 ## Missing content
 

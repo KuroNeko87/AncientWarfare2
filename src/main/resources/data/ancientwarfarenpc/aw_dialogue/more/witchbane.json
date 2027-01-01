@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "witchbane",
+ "friendly": [
+  "Show me your hands. Good. No ink, no ash.",
+  "Salt on the doorstep. Every night.",
+  "We burned three books today. I read one before. It was about cheese.",
+  "If the cat talks, do not answer.",
+  "Silver is expensive. Regret is more expensive."
+ ],
+ "hostile": [
+  "Witch! Witch!",
+  "Silver and fire!",
+  "Your spells end here!"
+ ]
+}

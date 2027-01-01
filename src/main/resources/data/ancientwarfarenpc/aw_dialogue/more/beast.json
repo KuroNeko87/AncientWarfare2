@@ -1,0 +1,15 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "beast",
+ "friendly": [
+  "*Wags its tail carefully*",
+  "*Rolls over and waits*",
+  "*Yawns very widely*",
+  "*Nudges your hand*"
+ ],
+ "hostile": [
+  "*Growls deep in its throat*",
+  "*The fur stands on end*",
+  "*Snaps at you*"
+ ]
+}

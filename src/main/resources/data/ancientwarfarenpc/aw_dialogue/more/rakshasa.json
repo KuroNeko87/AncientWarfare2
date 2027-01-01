@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "rakshasa",
+ "friendly": [
+  "Silk, incense, obedience. Is that so much to ask?",
+  "You may look at the palace. From here.",
+  "The Great Tiger dreams. Do not be what wakes him.",
+  "I have worn a hundred faces. Yours would not suit me.",
+  "Your purse or your stories. I collect both."
+ ],
+ "hostile": [
+  "Claws out!",
+  "The Great Tiger hunts!",
+  "You dare!"
+ ]
+}

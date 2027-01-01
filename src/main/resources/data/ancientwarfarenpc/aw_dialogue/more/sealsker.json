@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "sealsker",
+ "friendly": [
+  "The seals came back. It will be a good year.",
+  "Whale oil burns long. So do the stories.",
+  "Cut two holes in the ice. One for fishing, one for luck.",
+  "If the ice sings, walk. If it is silent, run.",
+  "Here, dried fish. It is always dried fish."
+ ],
+ "hostile": [
+  "Push them under the ice!",
+  "Harpoons!",
+  "The cold will finish you!"
+ ]
+}

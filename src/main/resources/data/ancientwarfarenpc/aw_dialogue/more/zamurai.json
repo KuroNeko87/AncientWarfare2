@@ -1,0 +1,19 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "zamurai",
+ "friendly": [
+  "A dull blade is an insult to its owner.",
+  "Breathe. Then decide.",
+  "The blossoms fall whether we win or lose.",
+  "Please take off your shoes.",
+  "Tea first. Everything else can wait.",
+  "A master sweeps his own floor.",
+  "I have been standing here since dawn. It is good practice."
+ ],
+ "hostile": [
+  "Draw!",
+  "You have no honor to lose!",
+  "One cut will do!",
+  "Your stance is poor!"
+ ]
+}

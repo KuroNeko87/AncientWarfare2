@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "ishtari",
+ "friendly": [
+  "The seal is unbroken. Keep it that way.",
+  "I counted the stones again. There are still as many.",
+  "Dust is only time that has stopped moving.",
+  "You cast a shadow. I had forgotten how that looks.",
+  "Every thief thinks he is the first."
+ ],
+ "hostile": [
+  "The tomb awakens!",
+  "You will be buried here, unnamed!",
+  "The curse is yours!"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "xoltec",
+ "friendly": [
+  "The jaguar watches. Be polite.",
+  "The altar has been cleaned. Please keep your distance.",
+  "The moon will be red soon. We have been looking forward to it.",
+  "You walk loudly for somebody so small.",
+  "Feathers are earned here, not bought.",
+  "The pyramid has many stairs. Most visitors only use them once."
+ ],
+ "hostile": [
+  "The gods are hungry!",
+  "Your heart is loud! We will quiet it!",
+  "The jaguar leaps!",
+  "To the altar with this one!"
+ ]
+}

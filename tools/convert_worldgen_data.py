@@ -36,7 +36,7 @@ mutated_roofed_forest=dark_forest;mutated_swampland=swamp mangrove_swamp;mutated
 roofed_forest=dark_forest;savanna=savanna;savanna_rock=savanna_plateau;stone_beach=stony_shore;swampland=swamp;taiga=taiga;taiga_cold=snowy_taiga grove;taiga_cold_hills=snowy_taiga grove;taiga_hills=taiga;hell=nether_wastes soul_sand_valley crimson_forest warped_forest basalt_deltas""".split("\n"):
     for pair in line.split(";"): k, v = pair.split("="); OWN[k] = v
 # The first that fits counts.
-WORDS = [("kelp|coral|coastal_waters|archipelago", "ocean lukewarm_ocean warm_ocean"), ("mangrove", "mangrove_swamp"), ("swamp|bayou|marsh|bog|wetland|(^|_)fen$|sludge|quagmire|silkglades", "swamp"),
+WORDS = [("kelp|coral|coastal_waters", "ocean lukewarm_ocean warm_ocean"), ("archipelago", "beach stony_shore"), ("mangrove", "mangrove_swamp"), ("swamp|bayou|marsh|bog|wetland|(^|_)fen$|sludge|quagmire|silkglades", "swamp"),
          ("cold_beach|snowy_beach", "snowy_beach"), ("tropical_desert", "desert"), ("snow_dune", "snowy_plains"), ("(cold|snow|frost|white|icy).*(taiga|forest|conifer|pine|rain|evergeen)", "snowy_taiga grove"), ("(gravel|iron|black|olivine)_beach", "stony_shore"), ("beach|dune", "beach"), ("tropical_island|forested_island", "jungle beach"),
          ("bamboo", "bamboo_jungle"), ("fungal|mushroom|glowshroom", "mushroom_fields"), ("mini_jungle|monsoon", "sparse_jungle"), ("temperate_rainforest|redwood", "old_growth_pine_taiga old_growth_spruce_taiga"), ("jungle|rainforest|tropical", "jungle"),
          ("cherry|blossom", "cherry_grove"), ("ice_wasteland|glacier_spikes", "ice_spikes"), ("glacier|alps|alpine|icy_hills|snowdonia", "snowy_slopes jagged_peaks frozen_peaks"),

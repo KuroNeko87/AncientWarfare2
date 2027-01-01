@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "ent",
+ "friendly": [
+  "*Creaks slowly*",
+  "*Something like a hum goes through the bark*",
+  "Hoooom...",
+  "*A leaf falls on your head*",
+  "Slowly... slowly..."
+ ],
+ "hostile": [
+  "*Roots tear out of the ground*",
+  "*The branches come down*",
+  "HROOOM!"
+ ]
+}

@@ -46,12 +46,12 @@ public class Dialogue extends SimpleJsonResourceReloadListener {
 		all = Map.of();
 	}
 
-	/** Everybody has one sentence for friends and one for enemies, and stays with them. Null: nothing to say. */
+	/** Everybody begins with a sentence of his own and goes on through the others. Null: nothing to say. @param turn how often he has spoken */
 	@Nullable
-	public static Component line(String faction, boolean hostile, UUID speaker) {
+	public static Component line(String faction, boolean hostile, UUID speaker, int turn) {
 		Lines lines = all.get(faction);
 		List<Component> choice = lines == null ? List.of() : hostile ? lines.hostile : lines.friendly;
-		return choice.isEmpty() ? null : choice.get(Math.floorMod(speaker.hashCode(), choice.size()));
+		return choice.isEmpty() ? null : choice.get(Math.floorMod(speaker.hashCode() + (long) turn, choice.size()));
 	}
 
 	@Override

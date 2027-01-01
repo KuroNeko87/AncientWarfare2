@@ -259,4 +259,25 @@ public class WorldgenGameTests {
 			}
 		});
 	}
+
+	/** Islands of other mods are land: nobody builds his temple into the open sea because of them. */
+	@GameTest(template = EMPTY)
+	public static void noTemplesInTheSea(GameTestHelper h) {
+		var biomes = h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+		var sea = biomes.getHolderOrThrow(net.minecraft.world.level.biome.Biomes.OCEAN);
+		var beach = biomes.getHolderOrThrow(net.minecraft.world.level.biome.Biomes.BEACH);
+		java.util.List<String> there = new java.util.ArrayList<>();
+		net.shadowmage.ancientwarfare.structure.building.Buildings.all().values().forEach(b -> {
+			WorldgenSettings s = WorldgenSettings.parse(b.worldgen(), "", 0);
+			if (s.enabled() && s.terrain() == WorldgenSettings.Terrain.GROUND && s.fits(sea)) {
+				there.add(b.id().getPath());
+			}
+			if (b.id().getPath().endsWith("/minossian_temple")) {
+				check(s.fits(beach), "the temple does not even come to the beach");
+			}
+		});
+		net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.info("On the ground of the sea: {}", there);
+		check(there.stream().noneMatch(id -> id.contains("minossian")), "in the sea: " + there);
+		h.succeed();
+	}
 }

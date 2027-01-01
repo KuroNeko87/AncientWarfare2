@@ -1,0 +1,22 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "nogg",
+ "friendly": [
+  "Mind the seedlings, please!",
+  "Rain by evening, I can feel it in my knee.",
+  "The pigs got out again. All of them. Again.",
+  "My wife bakes the best bread for three valleys. Do not tell her I said only three.",
+  "A good fence makes a good neighbor. A good pie makes a better one.",
+  "If you see a brown cow with one horn, she is mine.",
+  "Up before the sun, asleep before the stars.",
+  "We had a soldier stay here once. He left with a hoe.",
+  "You can sleep in the barn if you do not mind the chickens.",
+  "Plant straight, harvest straight. That is all the wisdom I have."
+ ],
+ "hostile": [
+  "Get off my field!",
+  "I have a pitchfork and I know how to use it!",
+  "Not today, bandit!",
+  "Ring the bell! Ring the bell!"
+ ]
+}

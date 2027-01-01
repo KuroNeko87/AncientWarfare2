@@ -220,6 +220,12 @@ public record Encounter(List<Pool> pools, @Nullable Budget budget, Activation ac
 		return budget == null && pools.size() == 1 && pools.get(0).entries.size() == 1 && pools.get(0).entries.get(0).total == 1;
 	}
 
+	/** People of a faction who come once and live there, and not what comes again and again. */
+	public boolean residents() {
+		List<Entry> all = entries();
+		return budget == null && !all.isEmpty() && all.stream().allMatch(e -> e.total > 0 && !e.faction.isEmpty());
+	}
+
 	public List<Entry> entries() {
 		return pools.stream().flatMap(p -> p.entries.stream()).toList();
 	}

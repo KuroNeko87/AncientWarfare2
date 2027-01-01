@@ -1,8 +1,7 @@
 {
  "values": [
-  "minecraft:ocean",
-  "minecraft:lukewarm_ocean",
-  "minecraft:warm_ocean",
+  "minecraft:beach",
+  "minecraft:stony_shore",
   {
    "id": "nt:aegean_archipelago",
    "required": false

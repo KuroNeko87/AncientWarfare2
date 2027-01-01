@@ -19,6 +19,7 @@ public final class AWNpcConfig {
 	public static final ModConfigSpec.IntValue HOME_RANGE;
 	public static final ModConfigSpec.IntValue REVENGE_SECONDS;
 	public static final ModConfigSpec.BooleanValue TALK;
+	public static final ModConfigSpec.BooleanValue TALK_ON;
 	public static final ModConfigSpec.BooleanValue RIVALS;
 	public static final ModConfigSpec.IntValue RIVAL_CHANGE;
 	public static final ModConfigSpec.BooleanValue TELL_EACH;
@@ -118,6 +119,7 @@ public final class AWNpcConfig {
 		b.pop();
 		b.push("standing");
 		TALK = b.comment("People of factions say something when you click them. What, is in the files aw_dialogue.").define("dialogue", true);
+		TALK_ON = b.comment("Everybody says something else with each click. Off: everybody has one sentence for life, as in 1.12.2.").define("dialogue_goes_on", true);
 		RIVALS = b.comment("Killing somebody pleases the rivals of his faction, as its file says.").define("rivals", true);
 		RIVAL_CHANGE = b.comment("By how much. Below 0 they resent it.").defineInRange("rival_change", 1, -1000, 1000);
 		TELL_EACH = b.comment("Tell the player each time.").define("tell_rival_changes", false);

@@ -43,6 +43,8 @@ import java.util.UUID;
 public class AdvancedSpawnerBlockEntity extends BlockEntity {
 	/** Retry after this long when a creature is not available, for example an NPC type this version does not have. */
 	private static final int UNAVAILABLE_DELAY = 1200;
+	/** People of a faction who wait for somebody this close mean to surprise him, if they are enemies. */
+	private static final int AMBUSH = 8;
 
 	/** Settings of a 1.12.2 spawner, untouched. Used when no encounter id is set. */
 	private CompoundTag legacy = new CompoundTag();
@@ -181,7 +183,14 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 
 	public int range() {
 		Encounter e = encounter();
-		return e == null ? 0 : e.activation().playerRange();
+		return e == null ? 0 : e.residents() ? Math.max(e.activation().playerRange(), AWStructureConfig.RESIDENTS_RANGE.get()) : e.activation().playerRange();
+	}
+
+	/** Where this player wakes it. */
+	private double range(ServerPlayer player, Encounter e) {
+		int own = e.activation().playerRange();
+		boolean ambush = own < AMBUSH && e.entries().stream().anyMatch(entry -> EncounterMobs.hostile(player, entry.faction()));
+		return ambush ? own : range();
 	}
 
 	/** Cheap check before anything is searched. */
@@ -258,11 +267,11 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity {
 
 	/** Players that count for this encounter: near, playing for real, and not friends of the only faction in it. */
 	private int players(ServerLevel level, Encounter e) {
-		AABB box = new AABB(worldPosition).inflate(e.activation().playerRange());
+		AABB here = new AABB(worldPosition);
 		String faction = e.single() || !e.activation().ignoreFriends() ? "" : onlyFaction(e);
 		int n = 0;
 		for (ServerPlayer player : level.players()) {
-			if (player.isAlive() && player.getBoundingBox().intersects(box) && (e.activation().creativeCounts() || !player.isCreative() && !player.isSpectator())
+			if (player.isAlive() && player.getBoundingBox().intersects(here.inflate(range(player, e))) && (e.activation().creativeCounts() || !player.isCreative() && !player.isSpectator())
 					&& (faction.isEmpty() || EncounterMobs.hostile(player, faction)) && (!e.activation().lineOfSight() || sees(level, player))) {
 				n++;
 			}

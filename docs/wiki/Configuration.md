@@ -64,6 +64,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `spawners.extra_count_per_player` | `0.0` | Share of extra creatures per additional player nearby. 0.5 means half as many again. Single guards and bosses stay single. Range: 0.0 ~ 10.0. |
 | `spawners.extra_health_per_player` | `0.0` | Share of extra health per additional player nearby. Range: 0.0 ~ 10.0. |
 | `spawners.excluded_entities` | `[]` | Creatures that no spawner or trap may bring, and that the settings windows do not offer. Their spawners stay as they are. Ids, or patterns with *. To put another creature in their place use a replacement rule with "when_present". |
+| `spawners.residents_range` | `40` | People who belong to a building, and come once, are there when a player is at least this near, in blocks, so that nobody sees them appear. Spawners with a larger range keep it. An ambush by enemies, with a range below 8, stays one. 0: as the buildings say, as in 1.12.2. Range: 0 ~ 128. |
 | `spawners.difficulty.easy_health` | `1.0` |  Range: 0.1 ~ 100.0. |
 | `spawners.difficulty.easy_damage` | `1.0` |  Range: 0.0 ~ 100.0. |
 | `spawners.difficulty.normal_health` | `1.0` |  Range: 0.1 ~ 100.0. |
@@ -151,6 +152,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `standing.rival_change` | `1` | By how much. Below 0 they resent it. Range: -1000 ~ 1000. |
 | `standing.tell_rival_changes` | `false` | Tell the player each time. |
 | `standing.tell_rival_peace` | `true` | Tell the player when a hostile faction becomes peaceful by it. |
+| `standing.dialogue_goes_on` | `true` | Everybody says something else with each click. Off: everybody has one sentence for life, as in 1.12.2. |
 | **`[stealth]`** | | How far off people of factions and of players notice somebody, as a part of their usual range. What applies is multiplied. Also counts for who sees a thief. |
 | `stealth.sneaking` | `0.5` | Who sneaks. Minecraft itself never lets it be more than 0.8. Range: 0.0 ~ 1.0. |
 | `stealth.invisible` | `0.1` | Who is invisible. Minecraft itself makes it less still for those without armor. Range: 0.0 ~ 1.0. |

@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "evil",
+ "friendly": [
+  "The throne room is being cleaned. Blood is stubborn.",
+  "We lost another apprentice. Do you know anybody?",
+  "Dark? This is nothing. Wait until we put out the last candle.",
+  "The master is brooding. Please use the side door.",
+  "Skulls are so hard to dust."
+ ],
+ "hostile": [
+  "Kneel!",
+  "Darkness take you!",
+  "No one will find you here!"
+ ]
+}

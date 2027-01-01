@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "shakayana",
+ "friendly": [
+  "The mountain has no opinion of you. Learn from it.",
+  "The bells ring for everybody who passes.",
+  "Turn the wheel once. It costs nothing.",
+  "The pass closes when the snow comes. The snow is coming.",
+  "Our tea has butter in it. You will get used to it.",
+  "Quiet, please. Somebody is thinking up there.",
+  "Travelers bring news. Good travelers bring salt."
+ ],
+ "hostile": [
+  "You have broken the silence!",
+  "The mountain will not miss you!",
+  "Turn back, or fall!"
+ ]
+}

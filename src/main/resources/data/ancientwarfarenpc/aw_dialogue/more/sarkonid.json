@@ -1,0 +1,21 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "sarkonid",
+ "friendly": [
+  "Water first, then trade, then talk. That is the custom.",
+  "The stars are easier to read than most people.",
+  "Every dune looks the same until you have a name for it.",
+  "Please wash your hands before you touch the scrolls.",
+  "I have a question for you, but it is a long one.",
+  "The caravan is late. The caravan is always late.",
+  "Shade is the greatest treasure of the desert.",
+  "Somebody returned a book after forty years. We held a feast.",
+  "A camel never forgets. Neither does a librarian."
+ ],
+ "hostile": [
+  "Defend the library!",
+  "The desert will keep your bones!",
+  "You will learn respect!",
+  "You have drunk your last water!"
+ ]
+}

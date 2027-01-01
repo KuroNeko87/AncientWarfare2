@@ -1,0 +1,18 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "reiksgard",
+ "friendly": [
+  "Ze cannon is not a toy. Do not lean on it.",
+  "Vee march at six. Not at five past six.",
+  "Your coat has a button missing. Zis is how it begins.",
+  "Gunpowder, discipline, sausages. In zis order.",
+  "Ze sketches are ready. Ze machine is not.",
+  "Precision, my friend! Precision!",
+  "Do not touch ze lever. Any lever."
+ ],
+ "hostile": [
+  "Fire at vill!",
+  "Achtung!",
+  "Zis is against regulations, und so are you!"
+ ]
+}

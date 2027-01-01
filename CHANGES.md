@@ -191,6 +191,13 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - A fire pit stays when the block below cannot hold it, so chimneys with hoppers survive; it only needs a floor when placed by hand.
 - Scanners that builders forgot inside templates are left out.
 
+### Different between alpha 13 and alpha 13.1
+
+- People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.
+- Minossian buildings no longer come in the ocean. Their "aegean archipelago" is beach and stony shore now. What already stands in a world stays.
+- People of buildings are there when a player is 40 blocks away, and no longer appear in front of him. 1.12.2 used the range of each spawner, mostly 16. `spawners.residents_range = 0` brings that back.
+- People of factions say something else with each click, and have 409 more sentences, written for this port (`<placeholder>`). In 1.12.2 each had one for life. `standing.dialogue_goes_on = false` brings that back; the new sentences are in files of their own, `aw_dialogue/more`, so a datapack can take them out.
+
 ### Different between alpha 8 and alpha 9
 
 - All weapons reach exactly as far as in 1.12.2, with Better Combat too. Alphas 2 to 8 took half a block off there.

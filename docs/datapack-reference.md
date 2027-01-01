@@ -331,7 +331,7 @@ What people of a faction say when they are clicked.
 }
 ```
 
-Sentences are text or text components. **To add some,** write a file of your own; all files about one faction count together. **To change or remove the built-in ones,** put a file at `data/ancientwarfarenpc/aw_dialogue/empire.json`, with other content or with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`.
+Sentences are text or text components. **To add some,** write a file of your own; all files about one faction count together. **To change or remove the built-in ones,** put a file at `data/ancientwarfarenpc/aw_dialogue/empire.json`, with other content or with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`. That file holds the sentences of 1.12.2; those written for this port are in `aw_dialogue/more/empire.json` and are changed or removed the same way.
 
 ## `data/<namespace>/aw_research/<name>.json`
 

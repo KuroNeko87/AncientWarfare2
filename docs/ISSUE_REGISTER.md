@@ -49,6 +49,8 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M3B-02 | low | open | Now and then an NPC hesitates once, 4 to 10 ticks, between his first blows. He never strikes too fast. Seen in 2 of about 10 runs on a finished server, never in development; the cause is not known | after alpha 9 | `blowsKeepTheirPace` allows it once |
 | BUG-M6A-01 | critical | fixed | A world or server that is closed while buildings of new land are pending can hang for ever ("Saving world"), and is not saved to the end. Minecraft waits for a chunk that is being loaded on the thread that would load it; our requests for chunks made it likely | after alpha 12, also in 12.1 and 12.2; found on 2026-12-31 | T-75: 3 of 6 stops hung before, 0 of 10 after |
 | BUG-M6A-02 | critical | fixed | The server stops when a soldier has his shield up and his enemy is gone in the same moment. Made likely by decision 170: soldiers looked for peace just before. They also let go of somebody they had only been told to fight | 12.2 only; found on 2027-01-01 by the client scripts | `shieldWithoutEnemy` crashes without the change |
+| BUG-M6A-03 | medium | fixed | People float above the animals they ride. The port gave them a size without saying how they sit | all alphas; found by the owner in alpha 13 | `ridersSitInTheSaddle`; picture `44_riders` of the client script `town` |
+| BUG-M6A-04 | medium | fixed | Minossian temples stand in the ocean: a stand-in for the islands of another mod was too wide | alpha 13, found by the owner | `noTemplesInTheSea` |
 
 ## Environment, not this mod
 

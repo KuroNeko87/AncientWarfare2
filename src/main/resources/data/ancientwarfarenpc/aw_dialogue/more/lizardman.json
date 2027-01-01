@@ -1,0 +1,16 @@
+{
+ "comment": "Written for this port. What 1.12.2 had is in the file of the same name one folder up; both count together",
+ "faction": "lizardman",
+ "friendly": [
+  "The sssun is warm. Move. You are in it.",
+  "The eggsss are not to be touched. Not even looked at.",
+  "Your blood is hot. How uncomfortable that mussst be.",
+  "Mud isss good for the ssskin.",
+  "We were here when the sssea wasss higher."
+ ],
+ "hostile": [
+  "Sssink into the ssswamp!",
+  "Protect the eggsss!",
+  "Warm meat!"
+ ]
+}
