@@ -9,3 +9,4 @@ bin/
 out/
 libs/
 verification/
+__pycache__/
