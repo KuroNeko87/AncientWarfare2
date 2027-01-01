@@ -25,10 +25,10 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `integrations.open_claims` | `"AUTO"` | Claims of Open Parties and Claims, like FTB Chunks. OFF while the mod is installed: people and machines touch no block at all, because nobody can say whose land it is. One of: AUTO, ON, OFF. |
 | `integrations.better_combat` | `"AUTO"` | NPCs swing weapons with its animations, reach and pace. One of: AUTO, ON, OFF. |
 | `integrations.irons_spells` | `"AUTO"` | Creatures and NPCs with spells cast them. One of: AUTO, ON, OFF. |
+| `integrations.spell_engine` | `"AUTO"` | The same for the spells of Spell Engine and the mods built on it. Used where Iron's Spells has none. One of: AUTO, ON, OFF. |
 | `integrations.lootr` | `"AUTO"` | Loot chests of buildings are handed to Lootr, and per-player loot follows it. One of: AUTO, ON, OFF. |
 | `integrations.dynamic_trees` | `"AUTO"` | Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit. Off: they leave them alone. One of: AUTO, ON, OFF. |
 | `integrations.serene_seasons` | `"AUTO"` | Work sites plant and fertilize only what grows in the season. One of: AUTO, ON, OFF. |
-| `integrations.spell_engine` | `"AUTO"` | The same for the spells of Spell Engine and the mods built on it. Used where Iron's Spells has none. One of: AUTO, ON, OFF. |
 
 ## Buildings (server)
 
@@ -59,12 +59,12 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | **`[spawners]`** | | Advanced spawners. The defaults repeat 1.12.2. |
 | `spawners.search_interval` | `5` | Ticks between searches for spawners near players. Range: 1 ~ 100. |
 | `spawners.checks_per_tick` | `32` | Most spawners worked on per tick, per dimension. The rest wait for the next tick. Range: 1 ~ 10000. |
+| `spawners.residents_range` | `40` | People who belong to a building, and come once, are there when a player is at least this near, in blocks, so that nobody sees them appear. Spawners with a larger range keep it. An ambush by enemies, with a range below 8, stays one. 0: as the buildings say, as in 1.12.2. Range: 0 ~ 128. |
 | `spawners.spawns_per_tick` | `24` | Most creatures spawned per tick, per dimension. A single wave may go over it. Range: 1 ~ 10000. |
 | `spawners.rearm_old_spawners` | `0` | Ticks until a used-up spawner of an old building starts again, except single guards. 0: never, as in 1.12.2. 24000 is one day. Spawners with an encounter file use the setting in that file. Range: > 0. |
 | `spawners.extra_count_per_player` | `0.0` | Share of extra creatures per additional player nearby. 0.5 means half as many again. Single guards and bosses stay single. Range: 0.0 ~ 10.0. |
 | `spawners.extra_health_per_player` | `0.0` | Share of extra health per additional player nearby. Range: 0.0 ~ 10.0. |
 | `spawners.excluded_entities` | `[]` | Creatures that no spawner or trap may bring, and that the settings windows do not offer. Their spawners stay as they are. Ids, or patterns with *. To put another creature in their place use a replacement rule with "when_present". |
-| `spawners.residents_range` | `40` | People who belong to a building, and come once, are there when a player is at least this near, in blocks, so that nobody sees them appear. Spawners with a larger range keep it. An ambush by enemies, with a range below 8, stays one. 0: as the buildings say, as in 1.12.2. Range: 0 ~ 128. |
 | `spawners.difficulty.easy_health` | `1.0` |  Range: 0.1 ~ 100.0. |
 | `spawners.difficulty.easy_damage` | `1.0` |  Range: 0.0 ~ 100.0. |
 | `spawners.difficulty.normal_health` | `1.0` |  Range: 0.1 ~ 100.0. |
@@ -92,13 +92,13 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `worldgen.buildings` | `true` | Single buildings. |
 | `worldgen.generation_chance` | `0.075` | The chance that a building is tried in a new chunk. Most tries fail, because the ground does not suit it or its territory has enough already. Range: 0.0 ~ 1.0. |
 | `worldgen.chunk_cluster_value` | `1.0` | How much a territory may build for each of its chunks. Every building has its price, the cluster_value in its file. Files of territories multiply this. Range: 0.0 ~ 1000.0. |
-| `worldgen.spawn_protection_radius` | `400` | No buildings this near to where the world begins, in blocks. Range: 0 ~ 1000000. |
-| `worldgen.mod_distance_from_spawn` | `["iceandfire=1000", "ebwizardry=500"]` | How far from the beginning of the world buildings come that were made with things of a certain mod, as "mod=blocks". |
-| `worldgen.disabled_territories` | `[]` | Territories that never come, with all their buildings. /aw worldgen list names them. |
 | `worldgen.towns` | `true` | Whole towns, with walls, streets and houses. What they are made of is in data/&lt;namespace>/aw_towns. |
 | `worldgen.town_chance` | `0.125` | The chance that a town is tried in a new chunk. Few places are flat and wide enough, and town_distance keeps them apart, so far fewer come. Range: 0.0 ~ 1.0. |
 | `worldgen.town_distance` | `1440` | From the middle of one town to the next, in blocks. Range: 0 ~ 1000000. |
 | `worldgen.disabled_towns` | `[]` | Kinds of towns that never come. /aw worldgen towns names them. Ids, or patterns with *. |
+| `worldgen.spawn_protection_radius` | `400` | No buildings this near to where the world begins, in blocks. Range: 0 ~ 1000000. |
+| `worldgen.mod_distance_from_spawn` | `["iceandfire=1000", "ebwizardry=500"]` | How far from the beginning of the world buildings come that were made with things of a certain mod, as "mod=blocks". |
+| `worldgen.disabled_territories` | `[]` | Territories that never come, with all their buildings. /aw worldgen list names them. |
 
 ## People (server)
 
@@ -106,6 +106,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 
 | Setting | Default | |
 |---|---|---|
+| `npcs.dimensions_by_the_clock` | `["twilightforest:twilight_forest"]` | Dimensions where the sun stands still, but people go to bed by the clock of the overworld, as in 1.12.2 for the Twilight Forest. In all others without day and night, people work without sleep, in day and night shifts alike. |
 | `npcs.vanilla_equipment_drop_chance` | `true` | NPCs drop what they carry as rarely as zombies do. Off: always. |
 | `npcs.home_range` | `30` | How far NPCs go from the place where they came into the world. Range: 4 ~ 256. |
 | `npcs.fight_creatures` | `true` | NPCs attack the creatures their faction dislikes (its "targets" tag), not only players and other factions. |
@@ -117,21 +118,20 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `npcs.better_combat_blocked_pause` | `10` | With Better Combat, an NPC whose blow is stopped by a shield needs this many ticks more before the next one. Better Combat keeps your shield down for most of the time after your own swing, so without this pause you could either block or strike, but not both. Range: 0 ~ 200. |
 | `npcs.better_combat_min_windup` | `8` | With Better Combat, a blow of an NPC lands at least this many ticks after it starts. A shield needs 5 ticks to work, so with 8 you can still raise it when you see the blow coming. Range: 1 ~ 100. |
 | `npcs.melee_reach_modifier` | `0.0` | Added to the reach of NPCs in hand-to-hand combat, in blocks. Range: -10.0 ~ 10.0. |
-| `npcs.creatures_attack_npcs` | `true` | Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players. |
-| `npcs.use_shields` | `true` | NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away. |
-| `npcs.dimensions_by_the_clock` | `["twilightforest:twilight_forest"]` | Dimensions where the sun stands still, but people go to bed by the clock of the overworld, as in 1.12.2 for the Twilight Forest. In all others without day and night, people work without sleep, in day and night shifts alike. |
 | `npcs.archer_range` | `60.0` | From how far archers shoot, in blocks, also those of players. They have to notice somebody first, most of them at 35. Range: 4.0 ~ 128.0. |
 | `npcs.mounted_archer_range` | `60.0` | The same for archers on horses. Range: 4.0 ~ 128.0. |
 | `npcs.archer_spread` | `1.0` | How far the arrows of factions go astray. 0: every arrow flies as aimed, 1: as in 1.12.2, 6: like those of a skeleton in normal difficulty. Hired archers get better with their level. Range: 0.0 ~ 30.0. |
+| `npcs.creatures_attack_npcs` | `true` | Creatures that attack players on sight also attack NPCs who would fight them, and workers and priests of players. |
+| `npcs.use_shields` | `true` | NPCs with a shield raise it for a second when somebody strikes at them or aims a bow, and not again for two seconds. An axe knocks it away. |
 | **`[experience]`** | | NPCs get better with experience: general levels give health, levels in a trade such as archer give damage. For NPCs of players and of factions. |
 | `experience.combat_max_level` | `10` |  Range: 0 ~ 1000. |
 | `experience.worker_max_level` | `10` | Everybody who does not fight. Range: 0 ~ 1000. |
 | `experience.xp_per_attack` | `1` | For each blow that hits. Range: 0 ~ 10000. |
 | `experience.xp_per_kill` | `5` |  Range: 0 ~ 10000. |
 | `experience.xp_per_trade` | `1` | For a trader, each time somebody buys. Range: 0 ~ 10000. |
-| `experience.damage_per_level` | `0.05` | Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10. Range: 0.0 ~ 10.0. |
 | `experience.xp_per_work` | `1` | For a worker, each time energy is handed over to a work site. Range: 0 ~ 10000. |
 | `experience.xp_per_item_moved` | `1` | For a courier, for each stack moved. Range: 0 ~ 10000. |
+| `experience.damage_per_level` | `0.05` | Damage added for each level, as a part of the damage without levels. 0.05: half as much again at level 10. Range: 0.0 ~ 10.0. |
 | **`[hired]`** | | Soldiers, workers and priests of players. Who may command them is decided by teams, see [integrations] in ancientwarfare-core-server.toml. |
 | `hired.attack_strangers` | `true` | Soldiers attack players who are neither on their owner's team nor allies, and the people of such players, on sight. Never where fights between players are not allowed. Off: only when these started it or the owner orders it. |
 | `hired.combat_npcs_require_food` | `true` | Soldiers need food like everybody else. |
@@ -139,24 +139,24 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `hired.food_multiplier` | `350` | How many ticks one point of nourishment feeds an NPC. Range: 0 ~ 1000000. |
 | `hired.food_values` | `["minecraft:apple=3000", "minecraft:mushroom_stew=4500", "minecraft:rotten_flesh ...` | How many ticks an item feeds an NPC, for items where the rule above does not fit. 0: not eaten. |
 | `hired.action_range` | `3` | How near, in blocks, an NPC has to be to take food or lie down. Range: 2 ~ 16. |
+| `hired.work_ticks` | `50` | How long a worker takes to hand over energy to a work site once, in ticks. More: slower. Range: 1 ~ 12000. |
+| `hired.outside_task_range` | `24` | Soldiers whom another mod has told to follow somebody or to stay at a post leave enemies alone who are farther from there than this, in blocks. 0: no limit. Does not count for orders to attack, for the baton, or without such a mod. Range: 0 ~ 128. |
 | `hired.keep_equipment` | `false` | Who dies near a town hall keeps the equipment for the day a priest brings them back. Off: it drops. |
 | `hired.keep_orders` | `true` | The same for written orders. |
 | `hired.pack_up_creative_only` | `false` | Only players in creative mode can put an NPC back into its contract. |
 | `hired.town_hall_max_range` | `100` | The farthest a town hall can be set to look for NPCs, in blocks. Range: 8 ~ 256. |
 | `hired.town_hall_ticks` | `100` | How often it looks, in ticks. Range: 20 ~ 12000. |
-| `hired.work_ticks` | `50` | How long a worker takes to hand over energy to a work site once, in ticks. More: slower. Range: 1 ~ 12000. |
-| `hired.outside_task_range` | `24` | Soldiers whom another mod has told to follow somebody or to stay at a post leave enemies alone who are farther from there than this, in blocks. 0: no limit. Does not count for orders to attack, for the baton, or without such a mod. Range: 0 ~ 128. |
-| `standing.change_factor` | `1.0` | Multiplies every change of standing. 0: opinions never change. Range: 0.0 ~ 100.0. |
-| `standing.dialogue` | `true` | People of factions say something when you click them. What, is in the files aw_dialogue. |
-| `standing.rivals` | `true` | Killing somebody pleases the rivals of his faction, as its file says. |
-| `standing.rival_change` | `1` | By how much. Below 0 they resent it. Range: -1000 ~ 1000. |
-| `standing.tell_rival_changes` | `false` | Tell the player each time. |
-| `standing.tell_rival_peace` | `true` | Tell the player when a hostile faction becomes peaceful by it. |
-| `standing.dialogue_goes_on` | `true` | Everybody says something else with each click. Off: everybody has one sentence for life, as in 1.12.2. |
 | **`[stealth]`** | | How far off people of factions and of players notice somebody, as a part of their usual range. What applies is multiplied. Also counts for who sees a thief. |
 | `stealth.sneaking` | `0.5` | Who sneaks. Minecraft itself never lets it be more than 0.8. Range: 0.0 ~ 1.0. |
 | `stealth.invisible` | `0.1` | Who is invisible. Minecraft itself makes it less still for those without armor. Range: 0.0 ~ 1.0. |
 | `stealth.behind_cover` | `0.75` | Who is behind something, for instance when he shoots at them from there. Range: 0.0 ~ 1.0. |
+| `standing.dialogue` | `true` | People of factions say something when you click them. What, is in the files aw_dialogue. |
+| `standing.dialogue_goes_on` | `true` | Everybody says something else with each click. Off: everybody has one sentence for life, as in 1.12.2. |
+| `standing.rivals` | `true` | Killing somebody pleases the rivals of his faction, as its file says. |
+| `standing.rival_change` | `1` | By how much. Below 0 they resent it. Range: -1000 ~ 1000. |
+| `standing.tell_rival_changes` | `false` | Tell the player each time. |
+| `standing.tell_rival_peace` | `true` | Tell the player when a hostile faction becomes peaceful by it. |
+| `standing.change_factor` | `1.0` | Multiplies every change of standing. 0: opinions never change. Range: 0.0 ~ 100.0. |
 | `money.provider` | `"ANCIENT_WARFARE"` | Whose coins the traders of factions take and give, and lie in loot. NUMISMATIC_OVERHAUL: bronze, silver, gold and the purse of that mod, worked out by the values below; coins of Ancient Warfare are still taken, and a click with them puts their value into the purse. Without that mod the coins of Ancient Warfare are used. Offers are saved in coins of Ancient Warfare either way, so this can be changed at any time. Traders of players ask what their owners wrote down. One of: ANCIENT_WARFARE, NUMISMATIC_OVERHAUL. |
 | **`[money.values]`** | | What one coin of Ancient Warfare is worth in bronze coins of Numismatic Overhaul, of which 100 are a silver and 10000 a gold one. In the original 9 copper make a silver and 9 silver a gold coin. 0: this metal is no money there and stays as it is. |
 | `money.values.copper` | `2` |  Range: 0 ~ 1000000. |
@@ -185,8 +185,11 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | Setting | Default | |
 |---|---|---|
 | `fire_block_break_events` | `true` | Tell other mods each time a work site breaks a block, in the name of its owner, and leave the block if one of them objects; the same when it milks or shears an animal, and they may change what a quarry digs up. Claims of FTB Chunks and Open Parties and Claims are asked in any case. |
-| `animal_farm_pickups` | `["minecraft:leather", "minecraft:beef", "minecraft:cooked_beef", "minecraft:chic ...` | What animal farms pick up from the ground of their area, items or #tags. What comes from an animal that the farm itself milks, shears or culls goes into its storage in any case. |
 | `chunk_loading` | `true` | Let chunk loaders, and the chunk loader upgrades of work sites, keep chunks loaded while nobody is near. Switched off, all of them let go within a second; switched on again, they go on. |
+| `animal_farm_pickups` | `["minecraft:leather", "minecraft:beef", "minecraft:cooked_beef", "minecraft:chic ...` | What animal farms pick up from the ground of their area, items or #tags. What comes from an animal that the farm itself milks, shears or culls goes into its storage in any case. |
+| **`[dynamic_trees]`** | | Tree farms with Dynamic Trees. |
+| `dynamic_trees.fell_from_logs` | `0` | Fell a tree already when it holds this many logs. 0: when it has stopped growing, which takes hours with the settings of that mod. An oak then holds two to five. Range: 0 ~ 1000. |
+| `dynamic_trees.spacing` | `4` | How many blocks a new seed keeps away from other trees and saplings. Its trees need room for their branches. Range: 1 ~ 16. |
 | **`[energy]`** | | What work costs. A work site pays base * (1 - efficiency) * multiplier for each thing it does; the base follows from energy_per_work_unit in ancientwarfare-core-server.toml. Changes count at once. |
 | `energy.consumption_multiplier` | `1.0` | Multiplies what all work sites pay. 2: everything takes twice the work. Not more than 3, because a site stores no more energy than that needs. Range: 0.01 ~ 3.0. |
 | `energy.max_efficiency` | `0.35` | The largest saving of all upgrades together, as a part of the cost. 0.35: the best tools and the best enchantment. Raise this too if you raise the values below. Range: 0.0 ~ 0.95. |
@@ -197,9 +200,11 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `energy.efficiency.tool_quality_1` | `0.05` |  Range: 0.0 ~ 0.95. |
 | `energy.efficiency.tool_quality_2` | `0.15` |  Range: 0.0 ~ 0.95. |
 | `energy.efficiency.tool_quality_3` | `0.25` |  Range: 0.0 ~ 0.95. |
-| **`[dynamic_trees]`** | | Tree farms with Dynamic Trees. |
-| `dynamic_trees.fell_from_logs` | `0` | Fell a tree already when it holds this many logs. 0: when it has stopped growing, which takes hours with the settings of that mod. An oak then holds two to five. Range: 0 ~ 1000. |
-| `dynamic_trees.spacing` | `4` | How many blocks a new seed keeps away from other trees and saplings. Its trees need room for their branches. Range: 1 ~ 16. |
+| **`[create]`** | | Only with the mod Create. |
+| `create.stress_per_torque` | `256.0` | Stress units for one unit of torque a tick, from Create to machines of this mod. 256: a small water wheel of Create is worth one of ours. Range: 1.0 ~ 1000000.0. |
+| **`[mail]`** | | How long mail is under way, in ticks. |
+| `mail.travel_time_per_block` | `10` | For each block between the two mailboxes. Range: 0 ~ 72000. |
+| `mail.travel_time_per_dimension` | `100` | From one dimension to another, however far. Range: 0 ~ 1728000. |
 | **`[torque]`** | | Shafts, junctions, distributors, flywheels and what drives them. |
 | `torque.forge_energy_per_torque` | `10.0` | Forge Energy for one unit of torque, both ways. 0: machines of this mod and Forge Energy have nothing to do with each other. Range: 0.0 ~ 10000.0. |
 | `torque.send_updates` | `true` | Tell clients how fast machines turn. Switched off, they stand still for everybody and work all the same. |
@@ -221,11 +226,6 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `torque.generators.waterwheel_generator` | `1.0` | While it turns. It passes on 4 at most. Range: 0.0 ~ 1000000.0. |
 | `torque.generators.windmill_generator` | `1.0` | For each block the sails are high. Range: 0.0 ~ 1000000.0. |
 | `torque.generators.hand_cranked_generator` | `1.0` | Multiplies what people bring to a hand cranked generator. Range: 0.0 ~ 1000000.0. |
-| **`[mail]`** | | How long mail is under way, in ticks. |
-| `mail.travel_time_per_block` | `10` | For each block between the two mailboxes. Range: 0 ~ 72000. |
-| `mail.travel_time_per_dimension` | `100` | From one dimension to another, however far. Range: 0 ~ 1728000. |
-| **`[create]`** | | Only with the mod Create. |
-| `create.stress_per_torque` | `256.0` | Stress units for one unit of torque a tick, from Create to machines of this mod. 256: a small water wheel of Create is worth one of ours. Range: 1.0 ~ 1000000.0. |
 
 ## Work sites (client)
 
@@ -248,7 +248,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `replacements.valuable_blocks` | `true` | Allow ore, gold piles and similar valuable blocks as replacements. |
 | `replacements.disabled_mods` | `[]` | Mod ids whose blocks, items and creatures are never used as replacements. Example: ["iceandfire"] |
 | `replacements.overrides` | `[]` | Replacements that beat every datapack rule, as "type original=replacement". Example: ["block ebwizardry:crystal_flower=minecraft:blue_orchid"] |
-| `replacements.weights` | `["primitivemobs:haunted_tool>legendary_monsters:haunted_guard=10", "primitivemob ...` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. Example: ["ebwizardry:crystal_flower>iceandfire:fire_lily=0"] |
+| `replacements.weights` | `[]` | How often a replacement is chosen, as "replacement=weight" for every rule or "original>replacement=weight" for one. 0 means never. Example: ["ebwizardry:crystal_flower>iceandfire:fire_lily=0"] |
 
 ## Building packs (common)
 
