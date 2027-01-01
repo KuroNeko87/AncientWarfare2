@@ -200,7 +200,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 
 ### Different between alpha 13.1 and alpha 13.2
 
-All in `<placeholder>`.
+All in `fd6616fb0`.
 
 - Old buildings have more fitting creatures where today's mods are installed: Dungeons2, Dungeon Denizens, Grimoire of Gaia, Iron's Spells, Mob Classes, Alex's Mobs, Bones Uprising, Vampirism and Ice and Fire. Each one is in [docs/entity-replacements.csv](docs/entity-replacements.csv) with its strength.
 - Without Vampirism, vampires are people of Ancient Warfare's vampire faction instead of zombies.
