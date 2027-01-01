@@ -196,7 +196,7 @@ The columns say whether the change is in this port yet. Its own release notes fo
 - People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.
 - Minossian buildings no longer come in the ocean. Their "aegean archipelago" is beach and stony shore now. What already stands in a world stays.
 - People of buildings are there when a player is 40 blocks away, and no longer appear in front of him. 1.12.2 used the range of each spawner, mostly 16. `spawners.residents_range = 0` brings that back.
-- People of factions say something else with each click, and have 409 more sentences, written for this port (`<placeholder>`). In 1.12.2 each had one for life. `standing.dialogue_goes_on = false` brings that back; the new sentences are in files of their own, `aw_dialogue/more`, so a datapack can take them out.
+- People of factions say something else with each click, and have 409 more sentences, written for this port (`aaf89fcd6`). In 1.12.2 each had one for life. `standing.dialogue_goes_on = false` brings that back; the new sentences are in files of their own, `aw_dialogue/more`, so a datapack can take them out.
 
 ### Different between alpha 8 and alpha 9
 
