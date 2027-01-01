@@ -221,10 +221,19 @@ public class EncounterGameTests {
 			check(mobs(h, Mob.class).isEmpty(), "spawned without a player: " + mobs(h, Mob.class) + h.getLevel().players().stream().map(p -> h.relativePos(p.blockPosition()).toShortString()).toList());
 			h.assertBlockPresent(AWStructureRegistries.ADVANCED_SPAWNER.get(), MID);
 			ServerPlayer player = player(h, MID.offset(2, 0, 0));
+			Mob[] came = new Mob[1]; // soldiers of a neighbouring test may shoot at a zombie; they shall not have this one
+			for (int i = 1; i < 60; i++) {
+				h.runAfterDelay(i, () -> {
+					if (came[0] == null && !mobs(h, Mob.class).isEmpty()) {
+						came[0] = mobs(h, Mob.class).get(0);
+						came[0].setInvulnerable(true);
+					}
+				});
+			}
 			h.runAfterDelay(60, () -> {
 				List<Mob> mobs = mobs(h, Mob.class);
 				leave(player);
-				check(mobs.size() == 1, "expected one guard, got " + mobs.size() + why(h, player, MID));
+				check(mobs.size() == 1, "expected one guard, got " + mobs.size() + ", came: " + came[0] + (came[0] == null ? "" : " " + came[0].getRemovalReason()) + why(h, player, MID));
 				Mob mob = mobs.get(0);
 				check(mob.getCustomName() != null && mob.getCustomName().getString().equals("Bob") && mob.getMainHandItem().is(Items.STONE_AXE), "recorded name or weapon missing");
 				check(!mob.getUUID().equals(new UUID(0x100000002L, 0x300000004L)), "recorded UUID used again");
