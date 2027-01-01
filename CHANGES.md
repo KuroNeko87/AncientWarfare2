@@ -203,7 +203,7 @@ All in `d3ffdbc93`.
 
 ### After alpha 13.3
 
-- Where several recipes fit the same things, arrows beside the result choose one: at the engineering bench, the warehouse crafting station and the auto crafting table, as in 1.12.2. The port made the first one it found (`<placeholder>`).
+- Where several recipes fit the same things, arrows beside the result choose one: at the engineering bench, the warehouse crafting station and the auto crafting table, as in 1.12.2. The port made the first one it found (`155b47b2c`).
 - Rice and the cultivator of Growthcraft have stand-ins, and thick fur of ZAWA is leather, not a bone.
 
 ### Different between alpha 13 and alpha 13.1
