@@ -1,0 +1,11 @@
+{
+ "weight": 30,
+ "damage": 30,
+ "shape": "ball",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/ammo_stone_shot.png",
+ "size": 0.8,
+ "breaks": [
+  8.6,
+  23.0
+ ]
+}

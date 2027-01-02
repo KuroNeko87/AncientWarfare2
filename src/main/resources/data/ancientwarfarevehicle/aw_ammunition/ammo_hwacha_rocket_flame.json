@@ -1,0 +1,11 @@
+{
+ "weight": 1.1,
+ "damage": 5,
+ "shape": "rocket",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/arrow_wood.png",
+ "size": 0.2,
+ "burning": true,
+ "stays": true,
+ "ignites": 2,
+ "fires": 1
+}

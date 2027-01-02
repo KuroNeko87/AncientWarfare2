@@ -7,11 +7,11 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 | Last verified | **M6b**, alpha 14.1, on Linux and Windows, 2027-01-01: the pack's creatures, goods and money, recipes, manual, keys, Jade, KubeJS. [Review](docs/audits/M6b_AUDIT.md) |
 | Active | **M7**: siege engines and boats. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
-| Does not exist yet | Siege engines drive but do not shoot, and nobody but players uses them. [Plan](docs/plans/M7.md) |
+| Does not exist yet | Nobody but players uses siege engines. [Plan](docs/plans/M7.md) |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Since then | M7-1: all vehicles can be made, placed, driven, filled and packed up |
+| Since then | M7-1 to M7-3: all vehicles can be made, placed, driven, filled, aimed, fired and packed up |
 | Waiting for the owner | The license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
-| Next step | M7-2: loading, aiming and firing |
+| Next step | M7-4: engineers, and the vehicles of buildings |
 
 ## Commands
 

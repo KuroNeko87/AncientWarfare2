@@ -1,0 +1,10 @@
+{
+ "weight": 15,
+ "shape": "ball",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/ammo_stone_shot.png",
+ "size": 0.5,
+ "explosion": {
+  "ground": 1.167,
+  "creature": 1.167
+ }
+}

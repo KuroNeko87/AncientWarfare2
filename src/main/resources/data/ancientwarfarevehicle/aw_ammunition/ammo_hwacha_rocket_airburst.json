@@ -1,0 +1,15 @@
+{
+ "weight": 1.4,
+ "shape": "rocket",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/arrow_wood.png",
+ "size": 0.2,
+ "goes_off_near": {
+  "ground": 12,
+  "creature": 10
+ },
+ "burst": {
+  "into": "ancientwarfarevehicle:ammo_ball_shot",
+  "count": 4,
+  "speed": 10
+ }
+}

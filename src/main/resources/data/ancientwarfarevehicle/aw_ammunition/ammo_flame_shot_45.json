@@ -1,0 +1,11 @@
+{
+ "weight": 45,
+ "damage": 8,
+ "shape": "ball",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/ammo_stone_shot.png",
+ "size": 1.0,
+ "burning": true,
+ "ignites": 3,
+ "fires": 21,
+ "also_under_creatures": true
+}

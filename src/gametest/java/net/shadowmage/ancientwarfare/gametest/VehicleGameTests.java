@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.AfterBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -26,10 +27,13 @@ import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Verdict;
 import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
 import net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle;
+import net.shadowmage.ancientwarfare.vehicle.config.AWVehicleConfig;
+import net.shadowmage.ancientwarfare.vehicle.data.Ballistics;
 import net.shadowmage.ancientwarfare.vehicle.data.Stats;
 import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles.Bay;
+import net.shadowmage.ancientwarfare.vehicle.entity.Missile;
 import net.shadowmage.ancientwarfare.vehicle.entity.Vehicle;
 import net.shadowmage.ancientwarfare.vehicle.menu.VehicleMenu;
 
@@ -75,6 +79,12 @@ public class VehicleGameTests {
 		}
 	}
 
+	/** Nothing may lie about for the next test. */
+	private static void done(GameTestHelper h) {
+		h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, h.getBounds().inflate(8), e -> e instanceof ItemEntity || e instanceof Vehicle || e instanceof Missile).forEach(net.minecraft.world.entity.Entity::discard);
+		h.succeed();
+	}
+
 	private static int lying(GameTestHelper h, Item item) {
 		return h.getLevel().getEntitiesOfClass(ItemEntity.class, h.getBounds().inflate(2)).stream().map(ItemEntity::getItem).filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
@@ -83,7 +93,7 @@ public class VehicleGameTests {
 	@GameTest(template = WIDE)
 	public static void allOfOldVehiclesAreThere(GameTestHelper h) {
 		List<String> wrong = new ArrayList<>();
-		check(Vehicles.KINDS.all().size() == 21 && Vehicles.UPGRADES.all().size() == 10 && Vehicles.MATERIALS.all().size() == 2, Vehicles.KINDS.all().keySet() + " " + Vehicles.UPGRADES.all().keySet());
+		check(Vehicles.AMMUNITION.all().size() == 51 && Vehicles.KINDS.all().size() == 21 && Vehicles.UPGRADES.all().size() == 10 && Vehicles.MATERIALS.all().size() == 2, Vehicles.KINDS.all().keySet() + " " + Vehicles.UPGRADES.all().keySet());
 		Vehicles.KINDS.all().forEach((id, kind) -> {
 			if (kind.levels() != 5) {
 				wrong.add(id + " has " + kind.levels() + " materials");
@@ -118,7 +128,7 @@ public class VehicleGameTests {
 		long made = recipes.stream().map(r -> r.value().getResultItem(h.getLevel().registryAccess()).get(AncientWarfareVehicle.DATA.get())).filter(d -> d != null && Vehicles.KINDS.get(d.kind()) != null).distinct().count();
 		check(made == 105, made + " vehicles can be made");
 		check(wrong.isEmpty(), wrong.toString());
-		h.succeed();
+		done(h);
 	}
 
 	/** After enough time each is as fast as its file says, and never faster. */
@@ -144,7 +154,7 @@ public class VehicleGameTests {
 		Stats plain = Stats.of(kind, 1, List.of());
 		Stats more = Stats.of(kind, 1, List.of(Vehicles.UPGRADES.get(AncientWarfareVehicle.id("armor_iron")), Vehicles.UPGRADES.get(AncientWarfareVehicle.id("vehicle_upgrade_speed"))));
 		check(plain.drag() == 1 && more.drag() < 1 && more.speed() > plain.speed() && more.general() == 7 && more.explosion() == 2.5F && plain.general() == 0, more.toString());
-		h.succeed();
+		done(h);
 	}
 
 	@GameTest(template = WIDE, batch = "vehicles_drive", timeoutTicks = 260)
@@ -167,8 +177,8 @@ public class VehicleGameTests {
 			check(!v.isSettingUp() && player.getVehicle() == v && v.driver() == player && v.getControllingPassenger() == null, "nobody sits on it");
 			v.interact(other, InteractionHand.MAIN_HAND);
 			check(!other.isPassenger(), "two on one seat");
-			v.steer(other, -1, 0);
-			v.steer(player, 1, 0);
+			v.steer(other, -1, 0, 0, 0);
+			v.steer(player, 1, 0, 0, 0);
 		});
 		double[] from = {0};
 		h.runAtTickTime(112, () -> from[0] = v.getZ());
@@ -178,13 +188,13 @@ public class VehicleGameTests {
 			check(Math.abs(player.getZ() - v.getZ()) < 2 && player.getY() > v.getY(), "the driver stays behind");
 			h.assertBlockPresent(Blocks.DIRT, new BlockPos(3, 1, 5));
 			check(!h.getBlockState(new BlockPos(3, 2, 6)).is(Blocks.SHORT_GRASS), "grass still stands");
-			v.steer(player, 0, 1);
+			v.steer(player, 0, 1, 0, 0);
 		});
 		h.runAtTickTime(220, () -> {
 			check(v.getYRot() > 10 && !player.getAbilities().mayfly, "turned to " + v.getYRot());
 			player.stopRiding();
 			check(h.getLevel().noCollision(player) && !v.getBoundingBox().intersects(player.getBoundingBox()), "gets off into something");
-			h.succeed();
+			done(h);
 		});
 	}
 
@@ -204,11 +214,11 @@ public class VehicleGameTests {
 		h.runAtTickTime(60, () -> {
 			check(boat.getY() < water && boat.getBoundingBox().maxY > water, "floats at " + (boat.getY() - water));
 			player.startRiding(boat);
-			boat.steer(player, 1, 0);
+			boat.steer(player, 1, 0, 0, 0);
 		});
 		h.runAtTickTime(115, () -> {
 			check(boat.getZ() > h.absoluteVec(new Vec3(0, 0, 6)).z && boat.getY() < water && boat.getBoundingBox().maxY > water, "sailed to " + (boat.getZ() - h.absoluteVec(Vec3.ZERO).z));
-			h.succeed();
+			done(h);
 		});
 	}
 
@@ -240,7 +250,7 @@ public class VehicleGameTests {
 		check(lying(h, things[0]) == 5 && lying(h, things[2]) == armor, "lost something: " + lying(h, things[0]) + " " + lying(h, things[2]));
 		ItemStack packed = h.getLevel().getEntitiesOfClass(ItemEntity.class, h.getBounds().inflate(2)).stream().map(ItemEntity::getItem).filter(s -> s.is(AncientWarfareVehicle.SPAWNER.get())).findFirst().orElse(ItemStack.EMPTY);
 		check(new VehicleData(AncientWarfareVehicle.id("catapult_stand"), 1, Optional.of(left)).equals(packed.get(AncientWarfareVehicle.DATA.get())), "packed up as " + packed.getComponents());
-		h.succeed();
+		done(h);
 	}
 
 	/** The cart holds a lot; what it holds lies there when it breaks, and it stays even if its file is gone. */
@@ -271,7 +281,7 @@ public class VehicleGameTests {
 		check(orphan.kind().bay(Bay.STORAGE) == size && orphan.stats().speed() > 0, "its file is back, but not for it");
 		cart.hurt(h.getLevel().damageSources().explosion(null, null), 100_000);
 		check(cart.isRemoved() && lying(h, Items.EMERALD) == 2 * size && lying(h, AncientWarfareVehicle.SPAWNER.get()) == 0, lying(h, Items.EMERALD) + " of " + 2 * size);
-		h.succeed();
+		done(h);
 	}
 
 	@GameTest(template = WIDE, batch = "vehicles_claims")
@@ -294,7 +304,7 @@ public class VehicleGameTests {
 		}
 		v.interact(player, InteractionHand.MAIN_HAND);
 		check(player.getVehicle() == v, "not even at home");
-		h.succeed();
+		done(h);
 	}
 
 	@GameTest(template = WIDE, batch = "vehicles_alone")
@@ -316,7 +326,199 @@ public class VehicleGameTests {
 		finally {
 			Vehicles.KINDS.load(before, new ArrayList<>());
 		}
-		h.succeed();
+		done(h);
+	}
+
+	// ---- weapons
+
+	private static Vehicle loaded(GameTestHelper h, String kind, String ammunition, int count, double x, double y, double z, float yaw) {
+		Vehicle v = put(h, kind, x, y, z, yaw);
+		v.bay(Bay.AMMUNITION).setStackInSlot(0, new ItemStack(item(ammunition), count));
+		return v;
+	}
+
+	/** The speeds that the search of 1.12.2 finds, the ones that really get there, and a shot that comes down where it should. */
+	@GameTest(template = WIDE, batch = "vehicles_range", timeoutTicks = 200)
+	public static void shotsFlyAsFarAsOnceUponATime(GameTestHelper h) {
+		float[][] old = {{20, 0, 20, 15.057F}, {40, 0, 70, 15.918F}, {60, 5, 70, 28.403F}, {80, -6, 20, 31.506F}, {25, 3, 45, 15.943F}};
+		for (float[] o : old) {
+			float once = Ballistics.legacySpeed(o[0], o[1], o[2], 100);
+			float now = Ballistics.speed(o[0], o[1], o[2], false, 100);
+			double far = Ballistics.reach(now, o[1], o[2], false, 999);
+			check(Math.abs(once - o[3]) < 0.01F && Math.abs(far - o[0]) < 0.1, "at " + o[0] + " and " + o[1] + " under " + o[2] + ": " + once + ", and " + now + " reaches " + far);
+		}
+		check(Ballistics.speed(200, 0, 20, false, 30) < 0, "reaches everything");
+		for (float speed : new float[] {20, 42}) {
+			float[] angles = Ballistics.angles(15, 1, speed);
+			check(angles[0] < angles[1] && Math.abs(Ballistics.reach(speed, 1, angles[1], false, 99) - 15) < 0.7, "angles " + angles[0] + " " + angles[1]);
+		}
+		floor(h);
+		Vec3 from = h.absoluteVec(new Vec3(2.5, 2.5, 8.5));
+		// 90 degrees is west for a yaw that grows clockwise from south, so -90 is east
+		Missile m = Missile.shoot(h.getLevel(), AncientWarfareVehicle.id("ammo_ballista_bolt"), from, -90, 60, 10, null, null);
+		double far = Ballistics.reach(10, -0.5, 60, false, 99);
+		h.runAtTickTime(80, () -> {
+			check(m.stuck() && Math.abs(m.getX() - from.x - far) < 0.3 && Math.abs(m.getZ() - from.z) < 0.01, "came down " + (m.getX() - from.x) + " away, not " + far);
+			h.getLevel().setBlockAndUpdate(m.blockPosition().below(), Blocks.AIR.defaultBlockState());
+		});
+		h.runAtTickTime(100, () -> {
+			check(m.getY() < from.y - 1, "hangs in the air: " + (m.getY() - from.y) + " " + m.stuck() + " " + m.getDeltaMovement() + " in " + h.getLevel().getBlockState(m.blockPosition().below()));
+			CompoundTag saved = new CompoundTag();
+			m.save(saved);
+			check(((Missile) EntityType.create(saved, h.getLevel()).orElseThrow()).kind() == m.kind(), "forgets what it is");
+			done(h);
+		});
+	}
+
+	@GameTest(template = WIDE, batch = "vehicles_ballista", timeoutTicks = 300)
+	public static void ballistaHitsWhatItAimsAt(GameTestHelper h) {
+		floor(h);
+		Settings.set(AWVehicleConfig.ACCURACY, false);
+		Vehicle v = loaded(h, "ballista_stand_turret", "ammo_ballista_bolt", 2, 2.5, 2, 8.5, -90);
+		v.bay(Bay.AMMUNITION).setStackInSlot(3, new ItemStack(item("ammo_ballista_bolt_iron"), 1));
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 13));
+		player.startRiding(v);
+		var golem = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(12, 2, 11));
+		float[] health = {golem.getHealth()};
+		check(v.armament.ready() && v.ammunitionCount() == 2, "not loaded: " + v.armament.selected());
+		check(v.armament.aimAt(golem.getEyePosition().subtract(0, 0.8, 0)), "cannot reach it");
+		h.runAtTickTime(40, () -> {
+			check(v.armament.settled() && v.turret() > 10 && v.armament.fire() && !v.armament.fire(), "turned " + v.turret());
+		});
+		h.runAtTickTime(60, () -> {
+			check(golem.getHealth() == health[0] - 18 && v.ammunitionCount() == 1 && golem.getLastHurtByMob() == player, "health " + golem.getHealth() + ", left " + v.ammunitionCount());
+			check(!v.armament.ready(), "needs no time");
+			v.armament.choose(1);
+			check(v.armament.selected().getPath().equals("ammo_ballista_bolt_iron") && v.ammunitionCount() == 1, "chose " + v.armament.selected());
+			health[0] = golem.getHealth();
+		});
+		h.runAtTickTime(70 + v.stats().reload(), () -> check(v.armament.ready() && v.armament.fire(), "does not load again"));
+		h.runAtTickTime(95 + v.stats().reload(), () -> {
+			check(golem.getHealth() == health[0] - 30 && v.ammunitionCount() == 0 && !v.armament.ready(), "iron: " + golem.getHealth());
+			CompoundTag saved = new CompoundTag();
+			player.stopRiding();
+			v.save(saved);
+			Vehicle again = (Vehicle) EntityType.create(saved, h.getLevel()).orElseThrow();
+			check(Math.abs(again.turret() - v.turret()) < 0.01F && Math.abs(again.pitch() - v.pitch()) < 0.01F, "forgets its aim");
+			done(h);
+		});
+	}
+
+	@AfterBatch(batch = "vehicles_ballista")
+	public static void straysAgain(net.minecraft.server.level.ServerLevel level) {
+		Settings.set(AWVehicleConfig.ACCURACY, true);
+	}
+
+	/** Each kind does what it did, and nothing at all where its shooter may not. */
+	@GameTest(template = WIDE, batch = "vehicles_impact", timeoutTicks = 400)
+	public static void shotsDoWhatTheyDidWhereTheyMay(GameTestHelper h) {
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 1));
+		String[] kinds = {"ammo_stone_shot_45", "ammo_explosive_shot_45", "ammo_flame_shot_45", "ammo_napalm_shot_45", "ammo_iron_shot_25"};
+		Runnable wall = () -> {
+			floor(h);
+			for (int x = 0; x < 16; x++) {
+				for (int z = 0; z < 16; z++) {
+					for (int y = 2; y < 8; y++) {
+						h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+					}
+				}
+			}
+		};
+		for (int i = 0; i < kinds.length; i++) {
+			String kind = kinds[i];
+			h.runAtTickTime(5 + i * 60, () -> {
+				wall.run();
+				Access.register("tests", (Access.Claims) (l, pos, owner, action) -> Verdict.DENY);
+				Missile.shoot(h.getLevel(), AncientWarfareVehicle.id(kind), h.absoluteVec(new Vec3(8.5, 6, 8.5)), 0, -90, 20, player, null);
+			});
+			h.runAtTickTime(30 + i * 60, () -> {
+				Access.register("tests", (Access.Claims) null);
+				check(changed(h) == 0, kind + " changed " + changed(h) + " blocks in the land of others");
+				Missile.shoot(h.getLevel(), AncientWarfareVehicle.id(kind), h.absoluteVec(new Vec3(8.5, 6, 8.5)), 0, -90, 20, player, null);
+			});
+			h.runAtTickTime(55 + i * 60, () -> check(changed(h) > 0, kind + " does nothing"));
+		}
+		h.runAtTickTime(5 + kinds.length * 60, () -> {
+			wall.run();
+			done(h);
+		});
+	}
+
+	private static int changed(GameTestHelper h) {
+		int n = 0;
+		for (int x = 0; x < 16; x++) {
+			for (int z = 0; z < 16; z++) {
+				n += h.getBlockState(new BlockPos(x, 1, z)).is(Blocks.GRASS_BLOCK) || h.getBlockState(new BlockPos(x, 1, z)).is(Blocks.DIRT) ? 0 : 1;
+				n += h.getBlockState(new BlockPos(x, 2, z)).isAir() ? 0 : 1;
+			}
+		}
+		return n;
+	}
+
+	/** Shots that become many, rockets that fly by themselves, and the giant that throws three at once. */
+	@GameTest(template = WIDE, batch = "vehicles_many", timeoutTicks = 420)
+	public static void someShotsAreMany(GameTestHelper h) {
+		floor(h);
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 1));
+		Vehicle catapult = loaded(h, "catapult_stand", "ammo_pebble_shot_10", 3, 3, 2, 8, 0);
+		Vehicle giant = loaded(h, "trebuchet_giant", "ammo_stone_shot_10", 5, 9, 2, 8, 0);
+		Vehicle hwacha = loaded(h, "hwacha", "ammo_hwacha_rocket", 40, 14, 2, 3, 0);
+		int[] most = new int[3];
+		for (Vehicle v : List.of(catapult, giant, hwacha)) {
+			check(v.armament.fire(), v.id() + " does not fire");
+		}
+		h.onEachTick(() -> {
+			List<Missile> all = h.getLevel().getEntitiesOfClass(Missile.class, h.getBounds().inflate(120));
+			most[0] = Math.max(most[0], (int) all.stream().filter(m -> m.kind().damage() == 5).count());
+			most[1] = Math.max(most[1], (int) all.stream().filter(m -> m.kind().weight() == 10).count());
+			most[2] = Math.max(most[2], (int) all.stream().filter(m -> m.kind().rocket()).count());
+		});
+		h.runAtTickTime(260, () -> {
+			check(most[0] == 10 && most[1] == 3 && most[2] == 36, most[0] + " pebbles, " + most[1] + " stones, " + most[2] + " rockets");
+			check(catapult.ammunitionCount() == 2 && giant.ammunitionCount() == 2 && hwacha.ammunitionCount() == 4, "left: " + catapult.ammunitionCount() + " " + giant.ammunitionCount() + " " + hwacha.ammunitionCount());
+			h.getLevel().getEntitiesOfClass(Missile.class, h.getBounds().inflate(200)).forEach(Missile::discard);
+			Missile.shoot(h.getLevel(), AncientWarfareVehicle.id("ammo_cluster_shot_15"), h.absoluteVec(new Vec3(8.5, 6, 13.5)), 0, -90, 20, player, null);
+		});
+		h.runAtTickTime(264, () -> {
+			int pieces = h.getLevel().getEntitiesOfClass(Missile.class, h.getBounds().inflate(20)).size();
+			check(pieces == 15, pieces + " pieces of a cluster");
+			done(h);
+		});
+	}
+
+	@GameTest(template = WIDE, batch = "vehicles_ram", timeoutTicks = 600)
+	public static void ramsBreakDoors(GameTestHelper h) {
+		floor(h);
+		Settings.set(AWVehicleConfig.RAM_CHANCE, 100);
+		Vehicle ram = put(h, "battering_ram", 8, 2, 5, 0);
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 1));
+		player.startRiding(ram);
+		List<BlockPos> front = ram.armament.rammed();
+		front.forEach(p -> h.getLevel().setBlockAndUpdate(p, Blocks.OAK_PLANKS.defaultBlockState()));
+		h.getLevel().setBlockAndUpdate(front.getFirst(), Blocks.BEDROCK.defaultBlockState());
+		var cow = EntityType.COW.create(h.getLevel());
+		cow.setNoAi(true);
+		cow.setNoGravity(true);
+		cow.noPhysics = true;
+		cow.moveTo(front.get(6).getBottomCenter());
+		h.getLevel().addFreshEntity(cow);
+		float health = cow.getHealth();
+		Access.register("tests", (Access.Claims) (l, pos, owner, action) -> Verdict.DENY);
+		check(ram.armament.fire(), "does not ram");
+		h.runAtTickTime(70, () -> {
+			Access.register("tests", (Access.Claims) null);
+			check(h.getLevel().getBlockState(front.get(1)).is(Blocks.OAK_PLANKS) && cow.getHealth() < health, "rammed the house of others; cow " + cow.getHealth());
+		});
+		h.runAtTickTime(75 + ram.stats().reload(), () -> check(ram.armament.fire(), "rams only once"));
+		h.runAtTickTime(140 + ram.stats().reload(), () -> {
+			check(front.stream().skip(1).allMatch(p -> h.getLevel().getBlockState(p).isAir()) && h.getLevel().getBlockState(front.getFirst()).is(Blocks.BEDROCK), "did not break the door");
+			done(h);
+		});
+	}
+
+	@AfterBatch(batch = "vehicles_ram")
+	public static void ramsAreWeakAgain(net.minecraft.server.level.ServerLevel level) {
+		Settings.set(AWVehicleConfig.RAM_CHANCE, 20);
 	}
 
 	private VehicleGameTests() {}

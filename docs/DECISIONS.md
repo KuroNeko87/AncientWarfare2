@@ -163,6 +163,11 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 208 | The server moves vehicles; the client of the driver only says which keys are down | In 1.12.2 a client could steer, fire or pack up any vehicle whose number it knew | Trusting the client, as boats of Minecraft do | Port |
 | 209 | Nobody can fly because of a vehicle. Who stands on one is not thrown out for flying either | 1.12.2 let everybody fly who had ever stood on a vehicle, to keep the server from throwing them out | As it was | Port, by decision 92 |
 | 210 | The upgrade for accuracy adds 3 in 100 | It added 3.0 to a number between 0 and 1: any catapult became perfect. Its text and its setting say percent | As it was; `"accuracy": 100` in `vehicle_upgrade_aim.json` brings it back | Port, by decision 92 |
+| 211 | What ammunition does is a datapack file called like its item, `aw_ammunition` | So any item of any mod can become ammunition | Code for each kind | Port |
+| 212 | Everything that vehicles change in the world goes through `Shooter`: claims are asked for each block, also by explosions, fire and lava. Engineers act for their owner, those of a faction for somebody no claim knows, and both heed the game rule `mobGriefing` | 1.12.2 asked nobody | A switch that leaves it out: never, by the owner's rule | Port |
+| 213 | Catapults and trebuchets find the power that reaches what one aims at. `exact_aim = false` calculates as in 1.12.2 | Its search took the wrong point for the one where the shot comes down; for 40 blocks it chose a power that reaches 17 | As it was | Port, by decision 92 |
+| 214 | Rams break blocks, 20 in 100. `battering_ram_breaks_blocks = false` is what 1.12.2 did | The chance was divided as whole numbers and was always 0, though there are two settings for it | Leaving them harmless | Owner, 2027-01-02, with decision 92 |
+| 215 | Holding a key keeps turning the weapon | In 1.12.2 each step of one degree was a key press | As it was | Port |
 
 ## Missing content
 

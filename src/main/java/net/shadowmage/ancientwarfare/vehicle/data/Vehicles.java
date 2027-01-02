@@ -20,7 +20,9 @@ public final class Vehicles {
 	public static final DataFolder<Kind> KINDS = new DataFolder<>("aw_vehicles", Vehicles::kind);
 	public static final DataFolder<Material> MATERIALS = new DataFolder<>("aw_vehicle_materials", Vehicles::material);
 	public static final DataFolder<Upgrade> UPGRADES = new DataFolder<>("aw_vehicle_upgrades", Vehicles::upgrade);
-	public static final List<DataFolder<?>> FOLDERS = List.of(MATERIALS, UPGRADES, KINDS);
+	/** By the item. */
+	public static final DataFolder<Ammunition> AMMUNITION = new DataFolder<>("aw_ammunition", Ammunition::read);
+	public static final List<DataFolder<?>> FOLDERS = List.of(MATERIALS, UPGRADES, AMMUNITION, KINDS);
 
 	private Vehicles() {}
 
@@ -47,8 +49,8 @@ public final class Vehicles {
 
 	public record Sound(ResourceLocation sound, float volume) {}
 
-	/** @param turret how far it turns to each side, 0 if it does not @param pivot where it turns @param muzzle where the missile leaves it, seen from there */
-	public record Weapon(Mechanism mechanism, float pitchMin, float pitchMax, Aims aims, float turret, float launchSpeed, float accuracy, float mostWeight, int reload, Spot pivot, Spot muzzle, @Nullable Sound fire, @Nullable Sound reloading) {}
+	/** @param damage of the blow of a ram @param turret how far it turns to each side, 0 if it does not @param pivot where it turns @param muzzle where the missile leaves it, seen from there */
+	public record Weapon(Mechanism mechanism, float pitchMin, float pitchMax, Aims aims, float turret, float launchSpeed, float accuracy, float mostWeight, float damage, int reload, Spot pivot, Spot muzzle, @Nullable Sound fire, @Nullable Sound reloading) {}
 
 	public record Engineers(boolean mayUse, float nearestTarget, List<ResourceLocation> ammunition) {}
 
@@ -113,13 +115,13 @@ public final class Vehicles {
 	}
 
 	private static Weapon weapon(JsonObject o) {
-		ReplacementRule.unknownKeys(o, Set.of("mechanism", "pitch", "aims", "turret", "launch_speed", "accuracy", "most_weight", "reload_ticks", "pivot", "muzzle", "fire", "reload"), "weapon");
+		ReplacementRule.unknownKeys(o, Set.of("mechanism", "pitch", "aims", "turret", "launch_speed", "accuracy", "most_weight", "damage", "reload_ticks", "pivot", "muzzle", "fire", "reload"), "weapon");
 		JsonArray pitch = GsonHelper.getAsJsonArray(o, "pitch");
 		if (pitch.size() != 2 || pitch.get(0).getAsFloat() > pitch.get(1).getAsFloat() || Math.abs(pitch.get(0).getAsFloat()) > 90 || Math.abs(pitch.get(1).getAsFloat()) > 90) {
 			throw new JsonParseException("pitch must be [lowest, highest], from -90 to 90");
 		}
 		return new Weapon(one(Mechanism.class, GsonHelper.getAsString(o, "mechanism"), "mechanism"), pitch.get(0).getAsFloat(), pitch.get(1).getAsFloat(), one(Aims.class, GsonHelper.getAsString(o, "aims", "nothing"), "aims"), in(o, "turret", 0, 0, 180),
-				in(o, "launch_speed", 0, 0, 200), in(o, "accuracy", 1, 0, 1), in(o, "most_weight", 10, 0, 1000), (int) in(o, "reload_ticks", 100, 1, 72000), place(o, "pivot"), place(o, "muzzle"), sound(o, "fire"), sound(o, "reload"));
+				in(o, "launch_speed", 0, 0, 200), in(o, "accuracy", 1, 0, 1), in(o, "most_weight", 10, 0, 1000), in(o, "damage", 0, 0, 1.0E6F), (int) in(o, "reload_ticks", 100, 1, 72000), place(o, "pivot"), place(o, "muzzle"), sound(o, "fire"), sound(o, "reload"));
 	}
 
 	private static Material material(ResourceLocation id, JsonObject o) {

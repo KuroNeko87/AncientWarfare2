@@ -17,6 +17,9 @@ public final class TestConfigs {
 	public static void started(ServerStartedEvent event) {
 		// Players of the neighbouring tests would wake everybody; EncounterGameTests looks at it alone.
 		Settings.set(net.shadowmage.ancientwarfare.structure.config.AWStructureConfig.RESIDENTS_RANGE, 0);
+		// Hired people sleep at night, and with enough tests it became night while they worked.
+		event.getServer().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(false, event.getServer());
+		event.getServer().overworld().setDayTime(1000L);
 		net.neoforged.fml.config.ModConfigs.getFileMap().values().forEach(config -> {
 			if (config.getFileName().startsWith("ancientwarfare") && config.getLoadedConfig() != null) {
 				FileWatcher.defaultInstance().removeWatch(config.getFullPath());

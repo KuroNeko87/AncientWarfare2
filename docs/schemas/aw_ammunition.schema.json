@@ -1,0 +1,220 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_ammunition.schema.json",
+ "title": "Ancient Warfare 2: Ammunition, called like its item",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "weight": {
+   "type": "number",
+   "minimum": 0.01,
+   "maximum": 1000,
+   "description": "In kg"
+  },
+  "damage": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1000000,
+   "description": "To a creature or vehicle it hits"
+  },
+  "shape": {
+   "enum": [
+    "ball",
+    "bolt",
+    "rocket"
+   ]
+  },
+  "texture": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+  },
+  "size": {
+   "type": "number",
+   "minimum": 0.01,
+   "maximum": 10
+  },
+  "burning": {
+   "type": "boolean",
+   "description": "Looks like it, and hurts as fire does"
+  },
+  "stays": {
+   "type": "boolean",
+   "description": "Sticks in the ground"
+  },
+  "scatters": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "into",
+    "count"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "into": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+     "description": "A file of aw_ammunition"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 256
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 200,
+     "description": "Blocks a second, and half of it at least. Only for burst"
+    },
+    "steepness": {
+     "type": "number",
+     "minimum": -90,
+     "maximum": 90,
+     "description": "The flattest they fly, in degrees. Only for burst"
+    }
+   },
+   "description": "So many of these fly instead of it"
+  },
+  "goes_off_near": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "ground": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "creature": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 64
+    }
+   },
+   "description": "Bursts in the air, on its way down"
+  },
+  "ignites": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 600,
+   "description": "Seconds that a creature burns"
+  },
+  "explosion": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "ground": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 32
+    },
+    "creature": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 32
+    }
+   },
+   "description": "Power; TNT has 4"
+  },
+  "burst": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "into",
+    "count"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "into": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+     "description": "A file of aw_ammunition"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 256
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 200,
+     "description": "Blocks a second, and half of it at least. Only for burst"
+    },
+    "steepness": {
+     "type": "number",
+     "minimum": -90,
+     "maximum": 90,
+     "description": "The flattest they fly, in degrees. Only for burst"
+    }
+   },
+   "description": "Becomes so many of these where it hits"
+  },
+  "breaks": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1000000
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "[least, most] hardness of blocks it breaks; 15 less for each block from the middle"
+  },
+  "fires": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 21,
+   "description": "Blocks that burn"
+  },
+  "lava": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 5,
+   "description": "Blocks that become lava"
+  },
+  "also_under_creatures": {
+   "type": "boolean",
+   "description": "Fire and lava also where it hits a creature"
+  },
+  "sounds": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "ground": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    "creature": {
+     "type": "string",
+     "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    }
+   }
+  }
+ }
+}

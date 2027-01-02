@@ -224,6 +224,10 @@ All in `d3ffdbc93`.
 - In claimed land nobody uses or puts down a vehicle without the right to. 1.12.2 asked nobody.
 - Only the driver steers. In 1.12.2 a client could steer, fire and pack up any vehicle on the server.
 - Nobody can fly after standing on a vehicle, as everybody could in 1.12.2.
+- They shoot: 51 kinds of ammunition, aimed by looking or with the keys, with the way of the shot on the screen. What each kind does is a datapack file.
+- Shots, fire, lava, explosions and rams change only what whoever shoots may change. 1.12.2 asked nobody.
+- Catapults and trebuchets reach what one aims at. In 1.12.2 they fell short, often by half; `exact_aim = false` brings that back.
+- Battering rams break blocks, as their settings always said. `battering_ram_breaks_blocks = false` is what 1.12.2 did.
 - The upgrade for accuracy adds 3 in 100. In 1.12.2 it added 3 to a number between 0 and 1, so one of them made every shot perfect.
 - The keys for driving are also those of chat, offhand and so on. While somebody drives, they only drive.
 
@@ -284,7 +288,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Siege engines do not shoot yet, and nobody but players uses them. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Nobody but players uses siege engines yet. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -296,6 +300,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2027-01-02 | `PENDING`, after alpha 14.1 | M7-2 and M7-3: siege engines are loaded, aimed and fired, by looking or with the keys of 1.12.2; rams ram |
 | 2027-01-02 | `f401df7a8`, after alpha 14.1 | M7-1: all vehicles can be made, placed, driven, filled and packed up. Recipes may take several things from one place of the grid |
 | 2027-01-01 | `2a17113da`, alpha 13 | Soldiers with a raised shield no longer stop the server when their enemy is suddenly gone; that could happen in alpha 12.2. They keep fighting whom they were told to fight |
 | 2026-12-31 | `46bdb86a1`, alpha 13 | A world can be closed while buildings of new land are pending; since alpha 12.1 that could hang. Looking for a place for a town has a thread of its own. Pictures of a town in the client script |

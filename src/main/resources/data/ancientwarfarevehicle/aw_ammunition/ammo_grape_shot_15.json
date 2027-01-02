@@ -1,0 +1,10 @@
+{
+ "weight": 15,
+ "shape": "ball",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/ammo_stone_shot.png",
+ "size": 0.5,
+ "scatters": {
+  "into": "ancientwarfarevehicle:ammo_iron_ball_shot",
+  "count": 15
+ }
+}

@@ -64,11 +64,20 @@ public class Vehicle extends Entity {
 	private static final EntityDataAccessor<Float> MOTION = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
 	/** Positions are sent in whole degrees and a half, which shakes whoever sits on it. */
 	private static final EntityDataAccessor<Float> HEADING = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+	/** To the right of ahead. */
+	private static final EntityDataAccessor<Float> TURRET = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> PITCH = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Float> POWER = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<String> AMMUNITION = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.STRING);
+	private static final EntityDataAccessor<Integer> COUNT = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> SHOTS = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> RELOAD = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT);
 	private static final byte HURT = 60;
 	private static final float GRAVITY = 9.81F * 0.05F * 0.05F;
 	private static final int STEPS = 3;
 
 	private final Map<Bay, ItemStackHandler> bays = new EnumMap<>(Bay.class);
+	public final Armament armament = new Armament(this);
 	@Nullable
 	private Stats stats;
 	private Kind statsOf;
@@ -83,6 +92,10 @@ public class Vehicle extends Entity {
 	private int hurtTicks;
 	private float wheels;
 	private float wheelsBefore;
+	private float turretBefore;
+	private float pitchBefore;
+	private float turretNow;
+	private float pitchNow;
 	private int steps;
 	private Vec3 to = Vec3.ZERO;
 
@@ -101,6 +114,7 @@ public class Vehicle extends Entity {
 		v.entityData.set(LEVEL, data.level());
 		v.fitBays();
 		v.setHealth(data.health().orElse(v.stats().health()));
+		v.armament.fresh();
 		return v;
 	}
 
@@ -198,21 +212,84 @@ public class Vehicle extends Entity {
 		return Mth.lerp(partial, wheelsBefore, wheels);
 	}
 
+	public float turret() {
+		return entityData.get(TURRET);
+	}
+
+	void turret(float yaw) {
+		entityData.set(TURRET, yaw);
+	}
+
+	public float pitch() {
+		return entityData.get(PITCH);
+	}
+
+	void pitch(float pitch) {
+		entityData.set(PITCH, pitch);
+	}
+
+	float turretBefore() {
+		return turretBefore;
+	}
+
+	float turretNow() {
+		return turretNow;
+	}
+
+	float pitchNow() {
+		return pitchNow;
+	}
+
+	float pitchBefore() {
+		return pitchBefore;
+	}
+
+	/** Of a weapon that always throws at the same angle: how hard. */
+	public float power() {
+		return entityData.get(POWER);
+	}
+
+	void power(float speed) {
+		entityData.set(POWER, speed);
+	}
+
+	/** Empty if nothing was ever loaded. */
+	String ammunition() {
+		return entityData.get(AMMUNITION);
+	}
+
+	public int ammunitionCount() {
+		return entityData.get(COUNT);
+	}
+
+	void ammunition(String kind, int count) {
+		entityData.set(AMMUNITION, kind);
+		entityData.set(COUNT, count);
+	}
+
+	void shot() {
+		entityData.set(SHOTS, entityData.get(SHOTS) + 1);
+	}
+
+	/** Of the last shot. */
+	int reloading() {
+		return entityData.get(RELOAD);
+	}
+
+	void reloading(int ticks) {
+		entityData.set(RELOAD, ticks);
+	}
+
+	/** Whether it throws such things. */
+	public boolean takes(ResourceLocation item) {
+		return kind().ammunition().contains(item) || AWVehicleConfig.OVERSIZED.get() && kind().oversized().contains(item);
+	}
+
 	/** How its parts stand, in degrees. @param arm of a catapult or trebuchet, half a bow, or the ropes of a ram @param turret to the right of ahead */
 	public record Moving(float turret, float pitch, float arm, float string, float crank, float trigger) {}
 
 	public Moving moving(float partial) {
-		Vehicles.Weapon weapon = kind().weapon();
-		float pitch = weapon == null ? 0 : weapon.pitchMin();
-		return weapon == null ? new Moving(0, 0, 0, 0, 0, 0) : switch (weapon.mechanism()) {
-			case BALLISTA -> new Moving(0, pitch, 67.5F, bowString(67.5F), 0, 0);
-			case TREBUCHET -> new Moving(0, pitch, -27, -64, 0, 0);
-			default -> new Moving(0, pitch, 0, 0, 0, 0);
-		};
-	}
-
-	private static float bowString(float bow) {
-		return -30 - (bow - 30) / 37.5F * 1.305F * bow;
+		return armament.moving(partial);
 	}
 
 	public float hurtTime() {
@@ -249,6 +326,8 @@ public class Vehicle extends Entity {
 			}
 			refreshDimensions();
 			level().increaseMaxEntityRadius(kind().width() / 2.0D + 1.0D);
+		} else if (SHOTS.equals(key) && level().isClientSide && tickCount > 0) {
+			armament.begin();
 		}
 	}
 
@@ -261,22 +340,18 @@ public class Vehicle extends Entity {
 	}
 
 	/** From its driver's client. */
-	public void steer(Entity by, int ahead, int aside) {
+	public void steer(Entity by, int ahead, int aside, int raise, int turn) {
 		if (by == driver() && !isSettingUp()) {
 			this.ahead = Integer.signum(ahead);
 			this.aside = Integer.signum(aside);
+			armament.raise = Integer.signum(raise);
+			armament.turn = Integer.signum(turn);
 		}
-	}
-
-	/** Who it acts for, as far as land is concerned. */
-	@Nullable
-	private static Owner actsFor(@Nullable Entity who) {
-		return who instanceof Player player ? Owner.of(player) : null;
 	}
 
 	/** In claimed land one needs the right to use things there. */
 	public boolean mayUse(Player player) {
-		return level() instanceof ServerLevel server && Access.allows(server, blockPosition(), actsFor(player), Access.Action.USE);
+		return level() instanceof ServerLevel server && Access.allows(server, blockPosition(), Owner.of(player), Access.Action.USE);
 	}
 
 	@Override
@@ -311,10 +386,14 @@ public class Vehicle extends Entity {
 			return;
 		}
 		Vehicles.Spot seat = kind().rider();
-		Vec3 at = position().add(turned(seat, getYRot())).subtract(0, 0.35D, 0); // a player's feet were that much below the seat
+		Vec3 at = position().add(turned(seat, getYRot() + (kind().turnsWithTurret() ? turret() : 0))).subtract(0, 0.35D, 0); // a player's feet were that much below the seat
 		move.accept(passenger, at.x, at.y, at.z);
 		float by = Mth.wrapDegrees(getYRot() - yRotO);
-		if (by != 0) {
+		if (!(passenger instanceof Player)) { // engineers look where they shoot
+			passenger.setYRot(getYRot() + turret());
+			passenger.setYHeadRot(getYRot() + turret());
+			passenger.setYBodyRot(getYRot() + turret());
+		} else if (by != 0) {
 			passenger.setYRot(passenger.getYRot() + by);
 			passenger.setYHeadRot(passenger.getYHeadRot() + by);
 		}
@@ -332,6 +411,8 @@ public class Vehicle extends Entity {
 		super.removePassenger(passenger);
 		ahead = 0;
 		aside = 0;
+		armament.raise = 0;
+		armament.turn = 0;
 	}
 
 	@Override
@@ -364,6 +445,11 @@ public class Vehicle extends Entity {
 		super.tick();
 		hurtTicks = Math.max(0, hurtTicks - 1);
 		hurtPause = Math.max(0, hurtPause - 1);
+		turretBefore = turretNow;
+		pitchBefore = pitchNow;
+		armament.tick();
+		turretNow = turret();
+		pitchNow = pitch();
 		if (level() instanceof ServerLevel level) {
 			if (setup > 0 && --setup == 0) {
 				entityData.set(SETUP, false);
@@ -481,8 +567,7 @@ public class Vehicle extends Entity {
 	}
 
 	private boolean mayChange(ServerLevel level, BlockPos pos) {
-		LivingEntity driver = driver();
-		return driver != null && !(driver instanceof Player player && !level.mayInteract(player, pos)) && Access.allows(level, pos, actsFor(driver), Access.Action.CHANGE);
+		return Shooter.of(level, driver()).mayChange(pos);
 	}
 
 	@Override
@@ -606,6 +691,13 @@ public class Vehicle extends Entity {
 		data.define(SETUP, false);
 		data.define(MOTION, 0.0F);
 		data.define(HEADING, 0.0F);
+		data.define(TURRET, 0.0F);
+		data.define(PITCH, 0.0F);
+		data.define(POWER, 0.0F);
+		data.define(AMMUNITION, "");
+		data.define(COUNT, 0);
+		data.define(SHOTS, 0);
+		data.define(RELOAD, 100);
 	}
 
 	@Override
@@ -624,6 +716,7 @@ public class Vehicle extends Entity {
 		setUp(tag.getInt("setup"));
 		motion = tag.getFloat("motion");
 		entityData.set(HEADING, getYRot());
+		armament.load(tag.getCompound("weapon"));
 	}
 
 	@Override
@@ -643,6 +736,9 @@ public class Vehicle extends Entity {
 		if (motion != 0) {
 			tag.putFloat("motion", motion);
 		}
+		CompoundTag weapon = new CompoundTag();
+		armament.save(weapon);
+		tag.put("weapon", weapon);
 	}
 
 	private final class BayHandler extends ItemStackHandler {
@@ -688,7 +784,7 @@ public class Vehicle extends Entity {
 			ResourceLocation item = BuiltInRegistries.ITEM.getKey(stack.getItem());
 			return switch (bay) {
 				case STORAGE -> stack.getItem().canFitInsideContainerItems();
-				case AMMUNITION -> kind().ammunition().contains(item) || kind().oversized().contains(item);
+				case AMMUNITION -> takes(item);
 				case UPGRADE, ARMOR -> kind().upgrades().contains(item) && Vehicles.UPGRADES.get(item) instanceof Upgrade u && u.bay() == bay;
 			};
 		}
@@ -701,6 +797,9 @@ public class Vehicle extends Entity {
 		@Override
 		protected void onContentsChanged(int slot) {
 			stats = null;
+			if (bay == Bay.AMMUNITION) {
+				armament.recount(null);
+			}
 			if (!level().isClientSide && health() > stats().health()) {
 				setHealth(stats().health());
 			}

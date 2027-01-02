@@ -5,8 +5,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
@@ -29,6 +31,7 @@ import net.shadowmage.ancientwarfare.vehicle.config.AWVehicleConfig;
 import net.shadowmage.ancientwarfare.vehicle.data.DataFolder;
 import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
+import net.shadowmage.ancientwarfare.vehicle.entity.Missile;
 import net.shadowmage.ancientwarfare.vehicle.entity.Vehicle;
 import net.shadowmage.ancientwarfare.vehicle.item.PartItem;
 import net.shadowmage.ancientwarfare.vehicle.item.VehicleItem;
@@ -58,6 +61,12 @@ public class AncientWarfareVehicle {
 
 	public static final DeferredHolder<EntityType<?>, EntityType<Vehicle>> VEHICLE = ENTITIES.register("vehicle", () -> EntityType.Builder.<Vehicle>of(Vehicle::new, MobCategory.MISC).sized(2.0F, 2.0F)
 			.clientTrackingRange(8).updateInterval(1).setShouldReceiveVelocityUpdates(false).build("vehicle"));
+	public static final DeferredHolder<EntityType<?>, EntityType<Missile>> MISSILE = ENTITIES.register("missile", () -> EntityType.Builder.<Missile>of(Missile::new, MobCategory.MISC).sized(0.4F, 0.4F)
+			.clientTrackingRange(8).updateInterval(20).build("missile"));
+	public static final ResourceKey<DamageType> SHOT = ResourceKey.create(Registries.DAMAGE_TYPE, id("missile"));
+	public static final ResourceKey<DamageType> BURNING = ResourceKey.create(Registries.DAMAGE_TYPE, id("burning_missile"));
+	public static final ResourceKey<DamageType> EXPLODING = ResourceKey.create(Registries.DAMAGE_TYPE, id("explosive_missile"));
+	public static final ResourceKey<DamageType> BATTERING = ResourceKey.create(Registries.DAMAGE_TYPE, id("battering_ram"));
 	public static final DeferredHolder<MenuType<?>, MenuType<VehicleMenu>> VEHICLE_MENU = MENUS.register("vehicle", () -> IMenuTypeExtension.create(VehicleMenu::new));
 
 	public static final DeferredHolder<Item, Item> SPAWNER = ITEMS.register("spawner", () -> new VehicleItem(new Item.Properties().stacksTo(1)));
@@ -131,6 +140,10 @@ public class AncientWarfareVehicle {
 		ItemStack stack = new ItemStack(SPAWNER.get());
 		stack.set(DATA.get(), data);
 		return stack;
+	}
+
+	public static SoundEvent sound(String name) {
+		return BuiltInRegistries.SOUND_EVENT.getOptional(id(name)).orElseThrow();
 	}
 
 	/** One from a datapack that brings no translation is called after its file. */

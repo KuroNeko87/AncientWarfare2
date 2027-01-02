@@ -25,6 +25,7 @@
   "launch_speed": 0,
   "accuracy": 0.99,
   "most_weight": 10,
+  "damage": 5,
   "pivot": {
    "forward": 2.6,
    "side": -0.3,

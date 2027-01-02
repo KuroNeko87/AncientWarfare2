@@ -1,0 +1,12 @@
+{
+ "weight": 2,
+ "damage": 18,
+ "shape": "bolt",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/arrow_wood.png",
+ "size": 0.3,
+ "stays": true,
+ "sounds": {
+  "ground": "ancientwarfarevehicle:ballista_bolt_hit_ground",
+  "creature": "ancientwarfarevehicle:ballista_bolt_hit_entity"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "weight": 45,
+ "shape": "ball",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/ammo_stone_shot.png",
+ "size": 1.0,
+ "burst": {
+  "into": "ancientwarfarevehicle:ammo_ball_shot",
+  "count": 45,
+  "speed": 10,
+  "steepness": 35
+ }
+}

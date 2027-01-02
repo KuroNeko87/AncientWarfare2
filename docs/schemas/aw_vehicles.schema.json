@@ -189,6 +189,12 @@
      "maximum": 1000,
      "description": "Of a shot, in kg"
     },
+    "damage": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000,
+     "description": "Of the blow of a ram; its material adds 0 to 4"
+    },
     "reload_ticks": {
      "type": "integer",
      "minimum": 1,

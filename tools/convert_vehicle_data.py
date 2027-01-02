@@ -39,6 +39,7 @@ def own_name(path): return re.search(r'super\("(\w+)"\)', java(path))[1]
 UPGRADES = {f: f"{NS}:{own_name('vehicle/upgrades/' + c)}" for f, c in re.findall(r"(\w+Upgrade) = registerUpgrade\(new (\w+)\(\)", java("vehicle/registry/UpgradeRegistry"))}
 ARMOR = {f: f"{NS}:{own_name('vehicle/armors/' + c)}" for f, c in re.findall(r"(armor\w+) = registerArmorType\(new (\w+)\(\)", java("vehicle/registry/ArmorRegistry"))}
 if len(UPGRADES) != 7 or len(ARMOR) != 3: raise SystemExit(f"{UPGRADES} {ARMOR}")
+RAM = re.search(r"batteringRamBaseDamage = (\d+);", java("core/config/AWCoreStatics"))[1]
 TWEAK = dict(re.findall(r"public static (?:int|float) (vehicle(?:Upgrade|Armor)\w+) = ([\d.f]+);", java("core/config/AWCoreStatics")))
 tweak = lambda n: number(TWEAK[f"vehicle{n}"])
 # Accuracy counted from 0 to 1 and the upgrade added 3, which is perfect whatever it was before. Its text says 3 percent, so that is what it does here.
@@ -48,6 +49,44 @@ for n, e in EFFECTS.items(): write(data / f"aw_vehicle_upgrades/vehicle_upgrade_
 weight = number(re.search(r"float weight = ([\d.]+f)", java("vehicle/armors/VehicleArmorBase"))[1])
 for n in ("Iron", "Stone", "Obsidian"):
     write(data / f"aw_vehicle_upgrades/armor_{n.lower()}.json", {"bay": "armor", "protection": {k: tweak(f"Armor{n}{w}Defense") for k, w in (("general", "General"), ("fire", "Fire"), ("explosion", "Explosive"))}, "weight": weight})
+
+# ---- what ammunition does
+TAGS = {}
+STATS = dict(re.findall(r"public int (ammo\w+) = (\d+);", java("vehicle/config/AWVehicleStatics")))
+# What the methods onImpactWorld and onImpactEntity of each class do. The numbers that depend on the weight are functions of it.
+DOES = {
+    "AmmoArrow": {}, "AmmoBallShot": {}, "AmmoIronBallShot": {}, "AmmoHwachaRocket": {}, "AmmoGrapeShot": {}, "AmmoPebbleShot": {},
+    "AmmoBallistaBolt": {"sounds": {"ground": f"{NS}:ballista_bolt_hit_ground", "creature": f"{NS}:ballista_bolt_hit_entity"}}, "AmmoBallistaBoltIron": {"sounds": {"creature": f"{NS}:ballista_bolt_hit_entity"}},
+    "AmmoBallistaBoltExplosive": {"ignites": 3, "explosion": {"ground": 0.8, "creature": 1.2}}, "AmmoBallistaBoltFlame": {"ignites": 4, "fires": 1, "sounds": {"creature": f"{NS}:ballista_bolt_hit_entity"}},
+    "AmmoHwachaRocketExplosive": {"ignites": 3, "explosion": {"ground": 0.6, "creature": 0.8}}, "AmmoHwachaRocketFlame": {"ignites": 2, "fires": 1}, "AmmoHwachaRocketAirburst": {"burst": {"into": f"{NS}:ammo_ball_shot", "count": 4, "speed": 10}},
+    "AmmoCanisterShot": {"burst": lambda w: {"into": f"{NS}:ammo_iron_ball_shot", "count": w, "speed": 10, "steepness": 35}}, "AmmoClusterShot": {"burst": lambda w: {"into": f"{NS}:ammo_ball_shot", "count": w, "speed": 10, "steepness": 35}},
+    "AmmoExplosiveShot": {"explosion": lambda w, big: dict.fromkeys(("ground", "creature"), round((7 if big else 3.5) * w / 45, 3))},
+    "AmmoFlameShot": {"ignites": 3, "fires": lambda w: 1 if w < 15 else 5 if w < 30 else 13 if w < 45 else 21, "also_under_creatures": True}, "AmmoNapalmShot": {"ignites": 3, "lava": lambda w: 1 if w < 15 else 2 if w < 30 else 3 if w < 45 else 5, "also_under_creatures": True},
+    "AmmoIronShot": {"breaks": lambda w: [round(5 + w * 0.2, 2), 5 + w]}, "AmmoStoneShot": {"breaks": lambda w: [round(5 + w * 0.2 * 0.6, 2), round(5 + w * 0.6, 2)]}}
+NO_BLOW = {"AmmoCanisterShot", "AmmoClusterShot", "AmmoExplosiveShot", "AmmoHwachaRocketAirburst", "AmmoGrapeShot", "AmmoPebbleShot"}  # these have a damage that is never dealt
+for field, cls, args in re.findall(r"(ammo\w+) = registerAmmoType\(new (Ammo\w+)\(([^)]*)\)", java("vehicle/registry/AmmoRegistry")):
+    src, args = java(f"vehicle/missiles/{cls}"), [a.strip() for a in args.split(",") if a.strip()]
+    w = int(args[0]) if args else None
+    of = {k: v for k, v in re.findall(r"^\t\t(?:this\.)?(\w+) = ([^;]+);", src, re.M)}
+    def value(k, otherwise=0):
+        x = of.get(k, str(otherwise))
+        if x == "damage": x = args[1]
+        if "vehicleStats." in x: x = STATS[x.split(".")[-1]]
+        return w if x == "weight" else number(x)
+    weight, big = value("ammoWeight", 10), "true" in args
+    o = {"weight": weight, **({"damage": value("entityDamage")} if cls not in NO_BLOW else {}), "shape": "rocket" if of.get("isRocket") == "true" else "bolt" if of.get("isArrow") == "true" else "ball",
+         "texture": f"{NS}:textures/entity/ammo/" + re.search(r"vehicle/ammo/(\w+\.png)", src)[1], "size": round(2 * w / (w + 45), 3) if w else value("renderScale"), **({"burning": True} if of.get("isFlaming") == "true" else {}),
+         **({"stays": True} if of.get("isPersistent") == "true" else {})}
+    if "hasSecondaryAmmo" in src: o["scatters"] = {"into": AMMO[re.search(r"return AmmoRegistry\.(\w+);", src)[1]], "count": w}
+    if of.get("isProximityAmmo") == "true": o["goes_off_near"] = {"ground": value("groundProximity"), "creature": value("entityProximity")}
+    for k, v in DOES[cls].items(): o[k] = (v(w, big) if cls == "AmmoExplosiveShot" else v(w)) if callable(v) else v
+    write(data / f"aw_ammunition/{AMMO[field].split(':')[1]}.json", o)
+
+# ---- damage
+for kind, tags in {"missile": ("is_projectile",), "burning_missile": ("is_projectile", "is_fire"), "explosive_missile": ("is_projectile", "is_explosion"), "battering_ram": ()}.items():
+    write(data / f"damage_type/{kind}.json", {"message_id": f"{NS}.{kind}", "scaling": "when_caused_by_living_non_player", "exhaustion": 0.1, **({"effects": "burning"} if kind == "burning_missile" else {})})
+    for t in tags: TAGS.setdefault(t, []).append(f"{NS}:{kind}")
+for t, all in TAGS.items(): write(data.parent / f"minecraft/tags/damage_type/{t}.json", {"values": all})
 
 # ---- materials
 for name in ("Wood", "Iron"):
@@ -98,7 +137,7 @@ for _, cls, num in fields:
          "bays": {k: n(w) for k, w in (("ammunition", "ammoBaySize"), ("upgrade", "upgradeBaySize"), ("armor", "armorBaySize"), ("storage", "storageBaySize")) if n(w)}}
     if yes("combatEngine"):
         o["weapon"] = {"mechanism": mechanism, "pitch": [n("basePitchMin"), n("basePitchMax")], **({"aims": "pitch"} if yes("pitchAdjustable") else {"aims": "power"} if yes("powerAdjustable") else {}),
-                       **({"turret": min(180, n("turretRotationMax"))} if yes("yawAdjustable") else {}), "launch_speed": n("baseMissileVelocityMax"), "accuracy": n("accuracy"), "most_weight": n("maxMissileWeight"),
+                       **({"turret": min(180, n("turretRotationMax"))} if yes("yawAdjustable") else {}), "launch_speed": n("baseMissileVelocityMax"), "accuracy": n("accuracy"), "most_weight": n("maxMissileWeight"), **({"damage": int(RAM)} if mechanism == "ram" else {}),
                        "pivot": offset("turret"), **({"muzzle": offset("missile")} if offset("missile") else {}), **sounds}
         if lists["validAmmoTypes"]: o["ammunition"] = lists["validAmmoTypes"]
         if lists["oversized"]: o["oversized_ammunition"] = lists["oversized"]

@@ -18,6 +18,7 @@ import net.shadowmage.ancientwarfare.vehicle.client.VehicleLooks;
 import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles.Bay;
+import net.shadowmage.ancientwarfare.vehicle.entity.Missile;
 import net.shadowmage.ancientwarfare.vehicle.entity.Vehicle;
 import net.shadowmage.ancientwarfare.vehicle.menu.VehicleMenu;
 
@@ -61,6 +62,14 @@ final class VehicleSmoke {
 		if (down) {
 			KeyMapping.click(key.getKey());
 		}
+	}
+
+	private static void golem(Minecraft mc, java.util.function.Consumer<net.minecraft.world.entity.animal.IronGolem> what) {
+		what.accept(mc.level.getEntitiesOfClass(net.minecraft.world.entity.animal.IronGolem.class, new AABB(home).inflate(40)).getFirst());
+	}
+
+	private static ItemStack thing(String name, int count) {
+		return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(AncientWarfareVehicle.id(name)), count);
 	}
 
 	private static void button(Minecraft mc, int which) {
@@ -191,7 +200,66 @@ final class VehicleSmoke {
 					p.serverLevel().getEntitiesOfClass(Vehicle.class, new AABB(home).inflate(60)).forEach(Vehicle::discard);
 				});
 			}
-			case 330 -> {
+			case 335 -> ClientSmoke.server(mc, p -> {
+				look(p, 2, 0, 2, -60, 5);
+				p.setGameMode(GameType.SURVIVAL);
+				Vehicle v = put(p.serverLevel(), "ballista_stand_turret", 2, 2, 4, -40);
+				v.bay(Bay.AMMUNITION).setStackInSlot(0, thing("ammo_ballista_bolt", 12));
+				v.bay(Bay.AMMUNITION).setStackInSlot(1, thing("ammo_ballista_bolt_flame", 5));
+				var golem = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(p.serverLevel());
+				golem.setNoAi(true);
+				golem.moveTo(home.getX() + 19, home.getY(), home.getZ() + 14, 120, 0);
+				p.serverLevel().addFreshEntity(golem);
+			});
+			case 340 -> ClientSmoke.server(mc, p -> p.startRiding(p.serverLevel().getEntitiesOfClass(Vehicle.class, new AABB(home).inflate(20)).getFirst()));
+			case 345 -> golem(mc, g -> mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, g.getBoundingBox().getCenter()));
+			case 385 -> {
+				check(mine(mc) != null && Math.abs(mine(mc).turret()) > 5 && mine(mc).ammunitionCount() == 12, "the weapon follows the look: " + (mine(mc) == null ? null : mine(mc).turret()));
+				shot(mc, "211_aiming");
+				press(mc, "fire", true);
+				press(mc, "fire", false);
+			}
+			case 388 -> shot(mc, "212_shot");
+			case 410 -> {
+				golem(mc, g -> check(g.getHealth() < 100, "and hits: " + g.getHealth()));
+				check(mine(mc).ammunitionCount() == 11, "one bolt less");
+				press(mc, "ammo_next", true);
+				press(mc, "ammo_next", false);
+			}
+			case 415 -> {
+				check(mine(mc).armament.selected().getPath().equals("ammo_ballista_bolt_flame") && mine(mc).ammunitionCount() == 5, "G takes the next kind: " + mine(mc).armament.selected());
+				check(mc.screen == null, "and T and F do not open anything");
+				press(mc, "ammo_select", true);
+				press(mc, "ammo_select", false);
+			}
+			case 425 -> {
+				check(mc.screen != null && mc.screen.children().size() == 2, "V shows what is loaded: " + mc.screen);
+				shot(mc, "213_choose");
+				button(mc, 0);
+			}
+			case 430 -> {
+				check(mc.screen == null && mine(mc).armament.selected().getPath().equals("ammo_ballista_bolt"), "a click chooses");
+				ClientSmoke.server(mc, p -> {
+					p.stopRiding();
+					p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(home).inflate(60), e -> e instanceof Vehicle || e instanceof Missile || e instanceof net.minecraft.world.entity.animal.IronGolem).forEach(net.minecraft.world.entity.Entity::discard);
+					p.setGameMode(GameType.CREATIVE);
+					p.getAbilities().flying = true;
+					p.onUpdateAbilities();
+					look(p, -6, 5, 8, -90, 15);
+					String[][] all = {{"catapult_stand", "ammo_cluster_shot_10"}, {"trebuchet_stand", "ammo_flame_shot_10"}, {"cannon_stand", "ammo_grape_shot_10"}, {"hwacha", "ammo_hwacha_rocket"}, {"trebuchet_giant", "ammo_explosive_shot_30"}};
+					for (int i = 0; i < all.length; i++) {
+						Vehicle v = put(p.serverLevel(), all[i][0], 1, i * 6, i == 4 ? 2 : 4, 0);
+						v.bay(Bay.AMMUNITION).setStackInSlot(0, thing(all[i][1], 64));
+					}
+				});
+			}
+			case 440 -> ClientSmoke.server(mc, p -> p.serverLevel().getEntitiesOfClass(Vehicle.class, new AABB(home).inflate(60)).forEach(v -> check(v.armament.fire(), v.id().getPath() + " shoots")));
+			case 452 -> shot(mc, "214_swinging");
+			case 466 -> shot(mc, "215_flying");
+			case 490 -> shot(mc, "216_landing");
+			case 520 -> shot(mc, "217_after");
+			case 521 -> ClientSmoke.server(mc, p -> p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(home).inflate(200), e -> e instanceof Vehicle || e instanceof Missile).forEach(net.minecraft.world.entity.Entity::discard));
+			case 525 -> {
 				return true;
 			}
 			default -> {}

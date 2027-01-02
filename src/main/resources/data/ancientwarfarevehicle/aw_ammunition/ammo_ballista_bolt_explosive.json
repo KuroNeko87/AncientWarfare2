@@ -1,0 +1,12 @@
+{
+ "weight": 2.6,
+ "damage": 15,
+ "shape": "bolt",
+ "texture": "ancientwarfarevehicle:textures/entity/ammo/arrow_wood.png",
+ "size": 0.3,
+ "ignites": 3,
+ "explosion": {
+  "ground": 0.8,
+  "creature": 1.2
+ }
+}
