@@ -53,6 +53,7 @@ Defects, not missing features (those are in [BACKLOG.md](BACKLOG.md)). IDs carry
 | BUG-M6A-04 | medium | fixed | Minossian temples stand in the ocean: a stand-in for the islands of another mod was too wide | alpha 13, found by the owner | `noTemplesInTheSea` |
 | BUG-M6B-01 | medium | fixed | Without Rustic all its goods became apples. Sixteen of its logs, as a price, were sixteen apples, and one trader bought for 126 copper what another sells for 2 | since alpha 4, found 2027-01-01 | `bottlesHoldWhatTheyHeld`, `tools/trade_loops.py --check` |
 | BUG-M6B-02 | low | fixed | Rice and leek of Explorercraft in loot became emeralds | since alpha 4, found 2027-01-01 | the table of replacements |
+| BUG-M7-01 | medium | fixed | Archers of factions noticed an enemy at 35 blocks, not at 60 and 80 as their files say. Minecraft remembers how far somebody sees when his goals are made, and ours learn it later | alpha 2 to 14.1, found 2027-01-02 when siege engineers did not see 120 blocks | `aLargeBattle` |
 | BUG-M6B-03 | high | fixed | A player is disconnected, and single player stops, when his research changes in the moment in which the last change is written to the network. The packet held the entry itself, and NeoForge writes packets in another thread. All other packets were read for the same mistake; they carry copies | alpha 9 to 14, seen once, in V4-client on Windows | `researchIsSentAsItWas` |
 
 ## Environment, not this mod

@@ -8,7 +8,7 @@ A worker brings energy to a [work site](Work-Sites.md), and the site does the wo
 | Axe | Lumberjack | Tree farm |
 | Quill | Researcher | Research station with a research book in it |
 | Pickaxe | Miner | Quarry |
-| Hammer | Craftsman | Automatic crafting (not there yet) |
+| Hammer | Craftsman | Automatic crafting |
 
 ## The first worker
 

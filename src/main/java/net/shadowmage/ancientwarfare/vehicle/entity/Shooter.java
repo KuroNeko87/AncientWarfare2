@@ -81,7 +81,7 @@ public record Shooter(ServerLevel level, @Nullable Entity who, @Nullable Owner o
 	}
 
 	/** Shots of engineers pass their own people without harm. */
-	boolean spares(Entity target) {
+	public boolean spares(Entity target) {
 		return !AWVehicleConfig.FRIENDLY_FIRE.get() && who instanceof LivingEntity shooter && !(who instanceof Player) && (shooter.isAlliedTo(target) || target instanceof Vehicle v && v.driver() != null && shooter.isAlliedTo(v.driver()));
 	}
 }

@@ -168,6 +168,10 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 213 | Catapults and trebuchets find the power that reaches what one aims at. `exact_aim = false` calculates as in 1.12.2 | Its search took the wrong point for the one where the shot comes down; for 40 blocks it chose a power that reaches 17 | As it was | Port, by decision 92 |
 | 214 | Rams break blocks, 20 in 100. `battering_ram_breaks_blocks = false` is what 1.12.2 did | The chance was divided as whole numbers and was always 0, though there are two settings for it | Leaving them harmless | Owner, 2027-01-02, with decision 92 |
 | 215 | Holding a key keeps turning the weapon | In 1.12.2 each step of one degree was a key press | As it was | Port |
+| 216 | Siege engineers do nothing but man siege engines, as in 1.12.2. Since alpha 2 those of the factions had fought with their hands, for want of engines | The original first | Letting them fight when no engine is near | Port |
+| 217 | The vehicles of old buildings are converted when a building is placed, from what 1.12.2 recorded: kind, material, health, where it looks and aims, what it holds, who sits on it | The 1,471 converted buildings stay as they are, also those somebody has converted himself | Converting the library once more | Port |
+| 218 | Files of ammunition and upgrades can name vehicles that take them | So a pack can add a shot without replacing 21 files | Item tags for each vehicle | Port |
+| 219 | JEI counts items that are many things, such as vehicles, contracts and research notes, one by one | It took all vehicles for the same and would have shown one | | Port |
 
 ## Missing content
 

@@ -61,7 +61,6 @@
  ],
  "engineers": {
   "may_use": true,
-  "nearest_target": 5,
   "ammunition": [
    "ancientwarfarevehicle:ammo_iron_shot_5",
    "ancientwarfarevehicle:ammo_iron_shot_5",

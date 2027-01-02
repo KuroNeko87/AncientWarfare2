@@ -215,6 +215,14 @@
      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
     }
    }
+  },
+  "vehicles": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Vehicles that take it, beside those whose own file names it"
   }
  }
 }

@@ -228,6 +228,9 @@ All in `d3ffdbc93`.
 - Shots, fire, lava, explosions and rams change only what whoever shoots may change. 1.12.2 asked nobody.
 - Catapults and trebuchets reach what one aims at. In 1.12.2 they fell short, often by half; `exact_aim = false` brings that back.
 - Battering rams break blocks, as their settings always said. `battering_ram_breaks_blocks = false` is what 1.12.2 did.
+- Siege engineers man them, hired ones and those of 26 peoples. The 438 engines of the old buildings stand where they stood.
+- Archers of factions notice enemies at 60 and 80 blocks, as in 1.12.2. In all alphas it was 35.
+- JEI shows each vehicle, contract, upgrade and research note by itself.
 - The upgrade for accuracy adds 3 in 100. In 1.12.2 it added 3 to a number between 0 and 1, so one of them made every shot perfect.
 - The keys for driving are also those of chat, offhand and so on. While somebody drives, they only drive.
 
@@ -288,7 +291,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Nobody but players uses siege engines yet. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Nothing that we know of. The parity review (R0) compares once more. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -300,6 +303,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2027-01-02 | `PENDING`, alpha 15 | M7-4 to M7-6: siege engineers, engines in old buildings, files that make any item ammunition, a battle of 20 engines and 60 people measured |
 | 2027-01-02 | `5c6f8b61f`, after alpha 14.1 | M7-2 and M7-3: siege engines are loaded, aimed and fired, by looking or with the keys of 1.12.2; rams ram |
 | 2027-01-02 | `f401df7a8`, after alpha 14.1 | M7-1: all vehicles can be made, placed, driven, filled and packed up. Recipes may take several things from one place of the grid |
 | 2027-01-01 | `2a17113da`, alpha 13 | Soldiers with a raised shield no longer stop the server when their enemy is suddenly gone; that could happen in alpha 12.2. They keep fighting whom they were told to fight |

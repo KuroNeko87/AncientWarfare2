@@ -5,6 +5,10 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle;
+import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
+import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
+import net.shadowmage.ancientwarfare.vehicle.entity.Vehicle;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.core.registries.Registries;
@@ -130,6 +134,12 @@ public class DatapackGameTests {
 		all.put("factions", Factions.all().size() + " " + Factions.all().containsKey("beekeepers") + Factions.all().containsKey("klown") + Factions.get("hobbit").startStanding());
 		ResourceLocation meeting = aw("town_unique_norska/norska_town_gen_thing_meeting_place");
 		all.put("buildings", Buildings.find(server, meeting).map(b -> b.title()).orElse("none") + " " + Buildings.find(server, mine("igloo")).isPresent() + Buildings.find(server, aw("mod_rats_lairs/empire_plague_infested_village")).isPresent());
+		all.put("vehicles", Vehicles.KINDS.all().size() + " " + Vehicles.KINDS.all().containsKey(mine("race_cart")) + Vehicles.KINDS.all().containsKey(AncientWarfareVehicle.id("hwacha")) + Vehicles.KINDS.all().containsKey(mine("drill")));
+		all.put("materials", Vehicles.MATERIALS.all().size() + "");
+		all.put("ammunition", Vehicles.AMMUNITION.all().size() + " " + Vehicles.AMMUNITION.get(AncientWarfareVehicle.id("ammo_ballista_bolt_iron")).damage() + (Vehicles.AMMUNITION.get(AncientWarfareVehicle.id("ammo_arrow")) == null));
+		all.put("upgrades", Vehicles.UPGRADES.all().size() + " " + (Vehicles.UPGRADES.get(AncientWarfareVehicle.id("armor_stone")) == null));
+		Vehicle catapult = Vehicle.create(server.overworld(), new VehicleData(AncientWarfareVehicle.id("catapult_stand"), 0, java.util.Optional.empty()));
+		all.put("what catapults take", catapult.bay(Vehicles.Bay.AMMUNITION).isItemValid(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FIRE_CHARGE)) + "");
 		all.put("towns", TownTypes.usable().size() + " " + TownTypes.all().containsKey(mine("igloos")));
 		return all;
 	}

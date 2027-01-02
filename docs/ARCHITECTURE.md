@@ -1,6 +1,6 @@
 # Architecture
 
-One jar with several mod IDs, as in 1.12.2: `ancientwarfare` (core), `ancientwarfarestructure`, `ancientwarfarenpc`. `ancientwarfareautomation` and `ancientwarfarevehicle` are registered once they have content. The IDs of blocks and items are those of 1.12.2, because old templates name them; the test `stableIds` guards them.
+One jar with several mod IDs, as in 1.12.2: `ancientwarfare` (core), `ancientwarfarestructure`, `ancientwarfarenpc`. `ancientwarfareautomation` and `ancientwarfarevehicle` came with their milestones. The IDs of blocks and items are those of 1.12.2, because old templates name them; the test `stableIds` guards them.
 
 ## Where things are
 

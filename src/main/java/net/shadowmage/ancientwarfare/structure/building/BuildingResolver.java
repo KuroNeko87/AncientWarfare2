@@ -37,6 +37,8 @@ import net.shadowmage.ancientwarfare.structure.block.StatueBlockEntity;
 import net.shadowmage.ancientwarfare.structure.init.AWStructureRegistries;
 
 import javax.annotation.Nullable;
+import net.shadowmage.ancientwarfare.structure.legacy.OldVehicles;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -529,7 +531,9 @@ public final class BuildingResolver {
 			return null;
 		}
 		CompoundTag out;
-		if (r.status() == Status.KEPT || r.id().equals(id) && !nbt.getBoolean(LEGACY)) {
+		if (r.id().equals(id) && OldVehicles.is(nbt)) {
+			out = OldVehicles.convert(nbt);
+		} else if (r.status() == Status.KEPT || r.id().equals(id) && !nbt.getBoolean(LEGACY)) {
 			out = nbt.copy();
 			out.remove(LEGACY);
 		} else {

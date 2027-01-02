@@ -26,6 +26,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Verdict;
 import net.shadowmage.ancientwarfare.core.crafting.ResearchRecipe;
+import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.core.replace.ReplacementContext;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.HiredKind;
+import net.shadowmage.ancientwarfare.npc.entity.HiredNpc;
+import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
+import net.shadowmage.ancientwarfare.npc.item.CommandBatonItem;
+import net.shadowmage.ancientwarfare.structure.building.BuildingDefinition;
+import net.shadowmage.ancientwarfare.structure.building.BuildingPlacer;
+import net.shadowmage.ancientwarfare.structure.building.BuildingResolver;
+import net.shadowmage.ancientwarfare.structure.building.Buildings;
+import net.shadowmage.ancientwarfare.structure.legacy.OldVehicles;
 import net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle;
 import net.shadowmage.ancientwarfare.vehicle.config.AWVehicleConfig;
 import net.shadowmage.ancientwarfare.vehicle.data.Ballistics;
@@ -34,6 +47,7 @@ import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles.Bay;
 import net.shadowmage.ancientwarfare.vehicle.entity.Missile;
+import net.shadowmage.ancientwarfare.vehicle.entity.Shooter;
 import net.shadowmage.ancientwarfare.vehicle.entity.Vehicle;
 import net.shadowmage.ancientwarfare.vehicle.menu.VehicleMenu;
 
@@ -455,6 +469,44 @@ public class VehicleGameTests {
 		return n;
 	}
 
+	/** All 51, once on the ground and once on a creature. Those with a blow deal it. */
+	@GameTest(template = WIDE, batch = "vehicles_all", timeoutTicks = 1200)
+	public static void everyKindLands(GameTestHelper h) {
+		List<ResourceLocation> kinds = List.copyOf(Vehicles.AMMUNITION.all().keySet());
+		Settings.set(AWVehicleConfig.BREAK_BLOCKS, false);
+		Settings.set(AWVehicleConfig.FIRES, false);
+		List<String> wrong = new ArrayList<>();
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 1));
+		for (int i = 0; i < kinds.size(); i++) {
+			ResourceLocation id = kinds.get(i);
+			Missile[] shot = new Missile[2];
+			net.minecraft.world.entity.animal.IronGolem[] golem = new net.minecraft.world.entity.animal.IronGolem[1];
+			h.runAtTickTime(2 + i * 20, () -> {
+				floor(h);
+				golem[0] = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 2, 4));
+				shot[0] = Missile.shoot(h.getLevel(), id, h.absoluteVec(new Vec3(4.5, 7.5, 4.5)), 0, -90, 20, player, null);
+				shot[1] = Missile.shoot(h.getLevel(), id, h.absoluteVec(new Vec3(12.5, 7.5, 12.5)), 0, -90, 20, player, null);
+			});
+			h.runAtTickTime(20 + i * 20, () -> {
+				boolean rocket = shot[0].kind().rocket();
+				if (!rocket && (!shot[0].isRemoved() || shot[1].isRemoved() == shot[1].kind().stays())) {
+					wrong.add(id + " is still in the air");
+				}
+				float hurt = golem[0].getMaxHealth() - golem[0].getHealth();
+				if (!rocket && hurt < shot[1].kind().damage() - 0.01F) {
+					wrong.add(id + " took " + hurt);
+				}
+				h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, h.getBounds().inflate(8), e -> e instanceof Missile || e instanceof ItemEntity || e == golem[0]).forEach(net.minecraft.world.entity.Entity::discard);
+			});
+		}
+		h.runAtTickTime(10 + kinds.size() * 20, () -> {
+			Settings.set(AWVehicleConfig.BREAK_BLOCKS, true);
+			Settings.set(AWVehicleConfig.FIRES, true);
+			check(kinds.size() == 51 && wrong.isEmpty(), wrong.toString());
+			done(h);
+		});
+	}
+
 	/** Shots that become many, rockets that fly by themselves, and the giant that throws three at once. */
 	@GameTest(template = WIDE, batch = "vehicles_many", timeoutTicks = 420)
 	public static void someShotsAreMany(GameTestHelper h) {
@@ -519,6 +571,169 @@ public class VehicleGameTests {
 	@AfterBatch(batch = "vehicles_ram")
 	public static void ramsAreWeakAgain(net.minecraft.server.level.ServerLevel level) {
 		Settings.set(AWVehicleConfig.RAM_CHANCE, 20);
+	}
+
+	// ---- engineers
+
+	/** One of the empire, on a turret nobody has loaded: he finds it, sits down, turns and hits, and spares his own. */
+	@GameTest(template = WIDE, batch = "vehicles_crew", timeoutTicks = 700)
+	public static void engineersOfFactionsManTheirEngines(GameTestHelper h) {
+		floor(h);
+		Vehicle v = put(h, "ballista_stand_turret", 3, 2, 3, 180); // looks away
+		FactionNpc engineer = h.spawn(AncientWarfareNpc.PEOPLE.get(NpcRole.SIEGE_ENGINEER).get(), new BlockPos(9, 2, 3));
+		engineer.join("empire");
+		FactionNpc comrade = h.spawn(AncientWarfareNpc.PEOPLE.get(NpcRole.SOLDIER).get(), new BlockPos(3, 2, 12));
+		comrade.join("empire");
+		comrade.setNoAi(true);
+		var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, 2, 13));
+		zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+		zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(300);
+		zombie.setHealth(300);
+		h.runAtTickTime(200, () -> check(engineer.getVehicle() == v && v.driver() == engineer, "sits on " + engineer.getVehicle()));
+		h.runAtTickTime(650, () -> {
+			check(zombie.getHealth() < 290 && v.ammunitionCount() == 0, "the zombie has " + zombie.getHealth() + ", turned to " + v.getYRot() + " and " + v.turret());
+			check(comrade.getHealth() == comrade.getMaxHealth(), "shot a comrade");
+			check(Shooter.of(h.getLevel(), engineer).spares(comrade) && !Shooter.of(h.getLevel(), engineer).spares(zombie), "friend and foe");
+			zombie.discard();
+			done(h);
+		});
+	}
+
+	/** A hired one shoots where the baton points, uses up what is loaded, gets off when he is sent away, and comes back. */
+	@GameTest(template = WIDE, batch = HiredGameTests.BATCH, timeoutTicks = 900)
+	public static void hiredEngineersObey(GameTestHelper h) {
+		floor(h);
+		ServerPlayer player = EncounterGameTests.player(h, new BlockPos(1, 2, 1));
+		Vehicle v = loaded(h, "ballista_stand_turret", "ammo_ballista_bolt", 3, 4, 2, 4, 0);
+		HiredNpc npc = HiredGameTests.hire(h, HiredKind.SIEGE_ENGINEER, Owner.of(player), new BlockPos(6, 2, 2));
+		npc.setFood(100_000);
+		h.setBlock(new BlockPos(7, 2, 13), Blocks.STONE);
+		h.runAtTickTime(100, () -> {
+			check(npc.getVehicle() == v, "does not sit down");
+			npc.obey(CommandBatonItem.Mode.ATTACK, h.absolutePos(new BlockPos(7, 2, 13)), null);
+		});
+		h.runAtTickTime(480, () -> {
+			check(v.ammunitionCount() < 3 && npc.getVehicle() == v, v.ammunitionCount() + " bolts left");
+			npc.obey(CommandBatonItem.Mode.CLEAR, null, null);
+			npc.obey(CommandBatonItem.Mode.MOVE, h.absolutePos(new BlockPos(12, 2, 4)), null);
+		});
+		h.runAtTickTime(600, () -> {
+			check(npc.position().distanceTo(h.absoluteVec(new Vec3(12.5, 2, 4.5))) < 4 || npc.getVehicle() == null, "stays where he sits");
+			npc.obey(CommandBatonItem.Mode.CLEAR, null, null);
+		});
+		h.runAtTickTime(800, () -> {
+			check(npc.getVehicle() == v, "does not come back");
+			npc.setFood(0);
+		});
+		h.runAtTickTime(820, () -> {
+			check(npc.getVehicle() == null, "works hungry");
+			npc.discard();
+			done(h);
+		});
+	}
+
+	/** The 438 of the old buildings: each says which it is, and looks where it looked. */
+	@GameTest(template = WIDE, batch = "vehicles_buildings", timeoutTicks = 200)
+	public static void enginesOfOldBuildingsAreKnown(GameTestHelper h) throws java.io.IOException {
+		var server = h.getLevel().getServer();
+		int[] n = new int[3];
+		Map<String, Integer> kinds = new java.util.TreeMap<>();
+		BuildingDefinition tower = null;
+		for (BuildingDefinition b : Buildings.all().values()) {
+			if (!b.id().getNamespace().equals("ancientwarfare")) {
+				continue;
+			}
+			int before = n[0];
+			for (int i = 0; i < Buildings.pieceCount(b); i++) {
+				for (var t : Buildings.piece(server, b, i).raw().getList("entities", 10)) {
+					CompoundTag nbt = ((CompoundTag) t).getCompound("nbt");
+					if (!nbt.getString("id").equals(OldVehicles.ID)) {
+						continue;
+					}
+					n[0]++;
+					check(OldVehicles.is(nbt), "not as recorded in " + b.id());
+					CompoundTag now = OldVehicles.convert(nbt);
+					n[1] += now.getList("Passengers", 10).size();
+					kinds.merge(now.getString("kind"), 1, Integer::sum);
+					Vehicle v = (Vehicle) EntityType.create(now, h.getLevel()).orElseThrow();
+					check(Vehicles.KINDS.get(v.id()) != null && v.health() > 0 && v.materialLevel() < 5, v.id() + " in " + b.id());
+					for (Bay bay : Bay.values()) {
+						for (int s = 0; s < v.bay(bay).getSlots(); s++) {
+							n[2] += v.bay(bay).getStackInSlot(s).isEmpty() ? 0 : 1;
+						}
+					}
+				}
+			}
+			net.minecraft.core.Vec3i size = b.tiles() == null ? null : b.tiles().size();
+			if (n[0] - before == 1 && Buildings.pieceCount(b) == 1 && (tower == null || size.getX() * size.getZ() < tower.tiles().size().getX() * tower.tiles().size().getZ())) {
+				tower = b;
+			}
+		}
+		check(n[0] == 438 && n[1] == 11 && n[2] > 0 && kinds.get("ancientwarfarevehicle:ballista_stand_turret") == 204, n[0] + " vehicles, " + n[1] + " on them, " + n[2] + " piles, " + kinds);
+		check(tower != null, "no small one");
+		// One of them for real, turned by a quarter.
+		BlockPos at = h.absolutePos(new BlockPos(8, 1, 8)).offset(0, 0, 30_000); // where nobody builds
+		EncounterGameTests.wake(h, at, 48);
+		float[] yaw = new float[2];
+		for (int i = 0; i < 2; i++) {
+			var r = BuildingResolver.resolve(tower, Buildings.piece(server, tower, 0).raw(), ReplacementContext.NONE);
+			BuildingPlacer.place(h.getLevel(), r, new BuildingPlacer.Spot(at, i == 0 ? net.minecraft.world.level.block.Rotation.NONE : net.minecraft.world.level.block.Rotation.CLOCKWISE_90, net.minecraft.world.level.block.Mirror.NONE), null);
+			List<Vehicle> there = h.getLevel().getEntitiesOfClass(Vehicle.class, new net.minecraft.world.phys.AABB(at).inflate(40));
+			check(there.size() == 1, there.size() + " stand in " + tower.id());
+			yaw[i] = there.getFirst().getYRot();
+			there.getFirst().discard();
+		}
+		check(Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw[1] - yaw[0] - 90)) < 0.1F, "turned from " + yaw[0] + " to " + yaw[1]);
+		done(h);
+	}
+
+	/** 20 engines with their engineers and 40 soldiers, half against half, far from everything: what it costs is written into the log. */
+	@GameTest(template = WIDE, batch = "vehicles_battle", timeoutTicks = 900)
+	public static void aLargeBattle(GameTestHelper h) {
+		BlockPos middle = h.absolutePos(new BlockPos(8, 1, 8)).offset(0, 0, 40_000);
+		EncounterGameTests.wake(h, middle, 64);
+		var level = h.getLevel();
+		BlockPos ground = new BlockPos(middle.getX(), level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, middle.getX(), middle.getZ()), middle.getZ());
+		String[] engines = {"ballista_stand_turret", "cannon_stand_turret", "catapult_mobile_turret", "ballista_mobile", "trebuchet_stand"};
+		List<net.minecraft.world.entity.Entity> all = new ArrayList<>();
+		for (int side = -1; side <= 1; side += 2) {
+			String faction = side < 0 ? "elf" : "orc";
+			for (int i = 0; i < 10; i++) {
+				Vehicle v = Vehicle.create(level, data(engines[i % 5], 2));
+				v.moveTo(ground.getX() + i * 6 - 27, ground.getY(), ground.getZ() + side * 35, side < 0 ? 0 : 180, 0);
+				level.addFreshEntity(v);
+				all.add(v);
+				for (int k = 0; k < 3; k++) {
+					FactionNpc npc = AncientWarfareNpc.PEOPLE.get(k == 0 ? NpcRole.SIEGE_ENGINEER : NpcRole.SOLDIER).get().create(level);
+					npc.join(faction);
+					npc.moveTo(v.getX() + k, ground.getY(), v.getZ() - side * (k == 0 ? 0 : 5 + k));
+					npc.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE).setBaseValue(120);
+					level.addFreshEntity(npc);
+					all.add(npc);
+					if (k == 0) {
+						npc.startRiding(v);
+					}
+				}
+			}
+		}
+		int[] shots = new int[1];
+		long[] time = new long[3];
+		h.onEachTick(() -> {
+			shots[0] = Math.max(shots[0], level.getEntitiesOfClass(Missile.class, new net.minecraft.world.phys.AABB(ground).inflate(100)).size());
+			long took = level.getServer().getTickTimesNanos()[(int) ((level.getServer().getTickCount() + 99) % 100)];
+			time[0] += took;
+			time[1]++;
+			time[2] = Math.max(time[2], took);
+		});
+		h.runAtTickTime(800, () -> {
+			long alive = all.stream().filter(e -> e instanceof FactionNpc && e.isAlive()).count();
+			net.shadowmage.ancientwarfare.core.AncientWarfareCore.LOG.info("AW BATTLE {} of 60 people and {} of 20 engines left, {} shots in the air at most, {} ms a tick, {} at most", alive, all.stream().filter(e -> e instanceof Vehicle && e.isAlive()).count(),
+					shots[0], time[0] / time[1] / 10_000 / 100.0, time[2] / 10_000 / 100.0);
+			check(shots[0] > 0 && alive < 60, "nobody fights: " + alive);
+			level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(ground).inflate(200), e -> !(e instanceof Player)).forEach(net.minecraft.world.entity.Entity::discard);
+			check(time[0] / time[1] < 50_000_000L, "too slow");
+			done(h);
+		});
 	}
 
 	private VehicleGameTests() {}

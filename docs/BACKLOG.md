@@ -63,8 +63,8 @@ IDs are never reused. State: open, active, done, dropped.
 | W-074 | M6b | done | Audit of the pack's own recipes and data; currency loops; 36 compatibility loot tables |
 | W-075 | M6b | done | Translations of 1.12.2, where the English text is the same. Everything new is English only |
 | W-076 | M6b | done | Keys for the hammer mode and other items |
-| W-080 | M7 | open | Vehicles, ammunition, upgrades, armor, crews, missiles in flight ([plan](plans/M7.md)) |
-| W-081 | M7 | open | Siege engineers of the factions |
+| W-080 | M7 | done | Vehicles, ammunition, upgrades, armor, crews, missiles in flight ([plan](plans/M7.md)) |
+| W-081 | M7 | done | Siege engineers of the factions |
 | W-090 | R0 | open | Final review of parity, licenses and issues |
 | W-091 | R1 | open | Full pack: 470 jars have never run with this port |
 | W-092 | R1 | open | Two independent clients; long play; normal terrain; chunk unloading |
@@ -78,7 +78,7 @@ IDs are never reused. State: open, active, done, dropped.
 | W-115 | R0 | open | Parity gate: every feature and setting of 1.12.2 with its evidence, in `docs/audits/PARITY_GATE.md`, accepted by the owner |
 | W-116 | R0 | open | 1.20.1: blank enchanted books in old loot (BUG-N0-01), with the next fix of that version, if there is one |
 | W-120 | M6b | done | Construction tool and lake builder of creative mode, with the keys (W-076). Missing since the beginning without a note; found by comparing all names of items and blocks of 1.12.2 with the port on 2027-01-01. Of the rest only siege engines and names without code behind them are missing |
-| W-121 | M7 | open | The chapter about siege engines names items that come with them; the siege engineer is in the chapter about people |
+| W-121 | M7 | done | The chapter about siege engines names items that come with them; the siege engineer is in the chapter about people |
 | W-119 | M6a | done | Friend and foe for other mods |
 | W-118 | M6a | done | The structure library in the mod: packs, categories, exclusions, frequencies, packs of others |
 | W-117 | R1 | open | Performance on 1.21.1. The [baseline](performance-baseline.md) is from 1.20.1, alpha 2 |

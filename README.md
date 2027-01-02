@@ -1,6 +1,6 @@
 # Ancient Warfare 2 for Minecraft 1.21.1
 
-A NeoForge port of Ancient Warfare 2: Tweaked, the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction, faction NPCs, trade, hired people with teams and claims, work sites, warehouses, machines, couriers and world generation with territories and towns work. Vehicles do not exist yet. The version for Minecraft 1.20.1 and Forge is on the branch `port/1.20.1` and has the same content up to alpha 8. See [PORT_STATUS.md](PORT_STATUS.md) for progress, [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) for the plan and [docs/INDEX.md](docs/INDEX.md) for everything else.
+A NeoForge port of Ancient Warfare 2: Tweaked, the friendlier-NPC fork of Ancient Warfare 2. **Early development:** research, buildings, encounters, loot, gates, survival construction, faction NPCs, trade, hired people with teams and claims, work sites, warehouses, machines, couriers, siege engines and world generation with territories and towns work. What is left of 1.12.2 is looked for once more before a beta. The version for Minecraft 1.20.1 and Forge is on the branch `port/1.20.1` and has the same content up to alpha 8. See [PORT_STATUS.md](PORT_STATUS.md) for progress, [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) for the plan and [docs/INDEX.md](docs/INDEX.md) for everything else.
 
 **Forking or comparing?** [CHANGES.md](CHANGES.md) lists what differs from the original and from Tweaked, [docs/DECISIONS.md](docs/DECISIONS.md) says why, and [docs/remaster-comparison.md](docs/remaster-comparison.md) covers another port, to 1.20.1.
 
@@ -22,7 +22,7 @@ Install Java 21, then run `gradlew build`. The jar is written to `build/libs`.
 }
 ```
 
-Gated recipes use the vanilla format with type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless`, plus a `"research"` field. `/reload` applies changes. If a file has an error, it is logged and the previous goals stay active.
+Gated recipes use the vanilla format with type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless`, or `ancientwarfare:research_counted` for several things from one place, plus a `"research"` field. `/reload` applies changes. If a file has an error, it is logged and the previous goals stay active.
 
 ## Making buildings
 

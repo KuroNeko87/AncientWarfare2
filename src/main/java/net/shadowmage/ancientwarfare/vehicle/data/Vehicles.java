@@ -52,7 +52,7 @@ public final class Vehicles {
 	/** @param damage of the blow of a ram @param turret how far it turns to each side, 0 if it does not @param pivot where it turns @param muzzle where the missile leaves it, seen from there */
 	public record Weapon(Mechanism mechanism, float pitchMin, float pitchMax, Aims aims, float turret, float launchSpeed, float accuracy, float mostWeight, float damage, int reload, Spot pivot, Spot muzzle, @Nullable Sound fire, @Nullable Sound reloading) {}
 
-	public record Engineers(boolean mayUse, float nearestTarget, List<ResourceLocation> ammunition) {}
+	public record Engineers(boolean mayUse, List<ResourceLocation> ammunition) {}
 
 	/** @param looks whose model and pictures it has */
 	public record Kind(ResourceLocation id, ResourceLocation looks, ResourceLocation material, boolean boat, float width, float height, float health, float weight, float speed, float turning, Spot rider, boolean stands, boolean turnsWithTurret,
@@ -79,12 +79,12 @@ public final class Vehicles {
 
 	public record Material(List<Level> levels) {}
 
-	/** @param speed blocks a second @param accuracy percent @param reload percent of the time @param protection percent, for general, fire and explosion */
-	public record Upgrade(Bay bay, float speed, float turning, float accuracy, float reload, float launchSpeed, float pitch, float pitchRange, float weight, float[] protection) {}
+	/** @param vehicles that take it, beside those whose own file names it @param speed blocks a second @param accuracy percent @param reload percent of the time @param protection percent, for general, fire and explosion */
+	public record Upgrade(Bay bay, float speed, float turning, float accuracy, float reload, float launchSpeed, float pitch, float pitchRange, float weight, float[] protection, List<ResourceLocation> vehicles) {}
 
 	/** For things whose file was taken away: they keep what they hold, but do nothing. */
 	public static Kind unknown(ResourceLocation id) {
-		return new Kind(id, id, AncientWarfareVehicle.id("wood"), false, 2, 2, 100, 1000, 0, 0, Spot.ZERO, false, false, new int[4], null, List.of(), List.of(), List.of(), new Engineers(false, 5, List.of()), List.of());
+		return new Kind(id, id, AncientWarfareVehicle.id("wood"), false, 2, 2, 100, 1000, 0, 0, Spot.ZERO, false, false, new int[4], null, List.of(), List.of(), List.of(), new Engineers(false, List.of()), List.of());
 	}
 
 	// ---- reading
@@ -101,7 +101,7 @@ public final class Vehicles {
 			bays[bay.ordinal()] = (int) in(b, bay.key(), 0, 0, bay == Bay.STORAGE ? 540 : 6);
 		}
 		JsonObject e = part(o, "engineers");
-		ReplacementRule.unknownKeys(e, Set.of("may_use", "nearest_target", "ammunition"), "engineers");
+		ReplacementRule.unknownKeys(e, Set.of("may_use", "ammunition"), "engineers");
 		String on = GsonHelper.getAsString(o, "moves_on", "land");
 		if (!on.equals("land") && !on.equals("water")) {
 			throw new JsonParseException("moves_on is land or water, not " + on);
@@ -111,7 +111,7 @@ public final class Vehicles {
 		GsonHelper.getAsJsonArray(o, "traits", new JsonArray()).forEach(t -> traits.add(t.getAsString()));
 		return new Kind(id, o.has("looks_like") ? id(o, "looks_like") : id, id(o, "material"), on.equals("water"), in(o, "width", 2, 0.5F, 8), in(o, "height", 2, 0.5F, 8), in(o, "health", 100, 1, 1.0E6F),
 				in(o, "weight", 1000, 1, 1.0E6F), in(o, "speed", 0, 0, 40), in(o, "turning", 0, 0, 360), spot(rider), GsonHelper.getAsBoolean(rider, "stands", false), GsonHelper.getAsBoolean(rider, "turns_with_turret", false), bays, weapon,
-				ids(o, "ammunition"), ids(o, "oversized_ammunition"), ids(o, "upgrades"), new Engineers(GsonHelper.getAsBoolean(e, "may_use", weapon != null), in(e, "nearest_target", 5, 0, 128), ids(e, "ammunition")), List.copyOf(traits));
+				ids(o, "ammunition"), ids(o, "oversized_ammunition"), ids(o, "upgrades"), new Engineers(GsonHelper.getAsBoolean(e, "may_use", weapon != null), ids(e, "ammunition")), List.copyOf(traits));
 	}
 
 	private static Weapon weapon(JsonObject o) {
@@ -139,7 +139,7 @@ public final class Vehicles {
 	}
 
 	private static Upgrade upgrade(ResourceLocation id, JsonObject o) {
-		ReplacementRule.unknownKeys(o, Set.of(DataFiles.CONDITIONS, "comment", "bay", "speed", "turning", "accuracy", "reload", "launch_speed", "pitch", "pitch_range", "weight", "protection"), "upgrade");
+		ReplacementRule.unknownKeys(o, Set.of(DataFiles.CONDITIONS, "comment", "bay", "speed", "turning", "accuracy", "reload", "launch_speed", "pitch", "pitch_range", "weight", "protection", "vehicles"), "upgrade");
 		Bay bay = one(Bay.class, GsonHelper.getAsString(o, "bay"), "bay");
 		if (bay != Bay.UPGRADE && bay != Bay.ARMOR) {
 			throw new JsonParseException("bay is upgrade or armor");
@@ -147,7 +147,7 @@ public final class Vehicles {
 		JsonObject p = part(o, "protection");
 		ReplacementRule.unknownKeys(p, Set.of("general", "fire", "explosion"), "protection");
 		return new Upgrade(bay, in(o, "speed", 0, -40, 40), in(o, "turning", 0, -360, 360), in(o, "accuracy", 0, -100, 100), in(o, "reload", 0, -99, 1000), in(o, "launch_speed", 0, -200, 200), in(o, "pitch", 0, -90, 90),
-				in(o, "pitch_range", 0, -90, 90), in(o, "weight", 0, 0, 1.0E6F), new float[] {in(p, "general", 0, -1000, 100), in(p, "fire", 0, -1000, 100), in(p, "explosion", 0, -1000, 100)});
+				in(o, "pitch_range", 0, -90, 90), in(o, "weight", 0, 0, 1.0E6F), new float[] {in(p, "general", 0, -1000, 100), in(p, "fire", 0, -1000, 100), in(p, "explosion", 0, -1000, 100)}, ids(o, "vehicles"));
 	}
 
 	static JsonObject part(JsonObject o, String key) {

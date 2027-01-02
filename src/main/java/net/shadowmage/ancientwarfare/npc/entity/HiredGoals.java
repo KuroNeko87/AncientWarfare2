@@ -144,6 +144,9 @@ final class HiredGoals {
 		@Override
 		public boolean canUse() {
 			NpcCommand c = npc.command();
+			if (c != null && c.type() == NpcCommand.Type.ATTACK_AREA && npc.kind() == HiredKind.SIEGE_ENGINEER) {
+				return false; // he shoots there
+			}
 			return c != null && (c.type() == NpcCommand.Type.MOVE || npc.getTarget() == null);
 		}
 

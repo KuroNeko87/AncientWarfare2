@@ -142,7 +142,7 @@ for _, cls, num in fields:
         if lists["validAmmoTypes"]: o["ammunition"] = lists["validAmmoTypes"]
         if lists["oversized"]: o["oversized_ammunition"] = lists["oversized"]
     o["upgrades"] = list(dict.fromkeys(lists["validUpgrades"] + lists["validArmors"]))
-    o["engineers"] = {"may_use": yes("pilotableBySoldiers") and yes("combatEngine"), **({"nearest_target": n("minAttackDistance")} if yes("combatEngine") else {}), **({"ammunition": [v[f"rank{r}"] for r in range(3)]} if "rank0" in v else {})}
+    o["engineers"] = {"may_use": yes("pilotableBySoldiers") and yes("combatEngine"), **({"ammunition": [v[f"rank{r}"] for r in range(3)]} if "rank0" in v else {})}
     o["traits"] = lists["displayTooltip"]
     write(data / f"aw_vehicles/{name}.json", o)
     looks[name] = (cls.removeprefix("VehicleType"), texture, int(num))

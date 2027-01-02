@@ -27,7 +27,7 @@ One jar held five mods that each needed Core. The port registers a mod ID only w
 | Adjacent inventory option | Ported, tested | `benchPullsFromAdjacentChestOnlyWhenAllowed` | |
 | Research Book | Ported, tested | `gatedRecipeNeedsResearch`, client run `books` | |
 | Engineering Bench | Ported, tested | 8 tests, client run | |
-| Gated recipes | 94 of 281 | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes` | The other 187 are those of the siege engines. Where several recipes fit, one is chosen with arrows: `recipeCanBeChosen`, `automaticCraftingMakesWhatWasChosen`. No recipe asks for more than one thing in a place |
+| Gated recipes | Ported, tested | `gatedRecipeNeedsResearch`, `vanillaTableNeverSeesGatedRecipes`, `placesMayPaySeveral` | All 281. Where several recipes fit, one is chosen with arrows: `recipeCanBeChosen`, `automaticCraftingMakesWhatWasChosen` |
 | JEI pages and transfer | Ported, tested | `recipeTransferIsCheckedByServer`, `failedTransferChangesNothing`, client run with and without JEI | Uses JEI 15.74.0.232 |
 | Hammers and quills | Ported, tested | `toolsWork`, `keysDoWhatTheThingInTheHandDoes` | See changes below |
 | `/awresearch` | Ported, tested | Server run | Added `list` |
@@ -131,6 +131,22 @@ Compared with the 26 blocks and the items of 1.12.2 on 2027-01-01. Details of ea
 | Redstone Flux | Ported, tested | `forgeEnergyIsNeverFree` | As Forge Energy |
 | Chunk loaders | Ported, tested | `chunksAreKeptAndLetGo` | |
 
+## Vehicles
+
+| Feature | State | Tests | Notes |
+|---|---|---|---|
+| 21 vehicles in five materials | Ported, tested | `allOfOldVehiclesAreThere`, client run `vehicles` | Datapack files, models in resource packs |
+| Driving on land and water, tearing up grass | Ported, tested | `speedsAreThoseOfOld`, `playersDrive`, `boatsFloat` | The server moves; 1.12.2 let any client steer |
+| Window, bays, storage, packing up, setting up | Ported, tested | `bayTakesWhatBelongsThere`, `nothingIsLost` | Storage in pages instead of a scroll bar |
+| 51 kinds of ammunition | Ported, tested | `shotsDoWhatTheyDidWhereTheyMay`, `someShotsAreMany` | Datapack files; any item can be one |
+| Aiming by look and keys, overlay, choosing ammunition | Ported, tested | `shotsFlyAsFarAsOnceUponATime`, `ballistaHitsWhatItAimsAt`, client run `vehicles` | |
+| Upgrades and armor | Ported, tested | `bayTakesWhatBelongsThere`, `speedsAreThoseOfOld` | Accuracy adds 3 in 100, see decision 210 |
+| Battering ram | Ported, tested | `ramsBreakDoors` | Breaks blocks now, decision 214 |
+| Siege engineers, hired and of factions | Ported, tested | `engineersOfFactionsManTheirEngines`, `hiredEngineersObey` | |
+| Vehicles in old buildings | Ported, tested | `enginesOfOldBuildingsAreKnown` | All 438 |
+| Parts and recipes | Ported, tested | `placesMayPaySeveral` | 186 at the bench, 4 in the furnace, 1 for the engineer |
+| Path finder for vehicles | Replaced | | Nothing in 1.12.2 used it, and nothing does here |
+
 ## Behaviour this fork added (since upstream `446b7db2c`)
 
 1,590 files changed: 55 Java files (2 new), and 1,494 template files, nearly all renames. These must survive the port:
@@ -146,7 +162,7 @@ Compared with the 26 blocks and the items of 1.12.2 on 2027-01-01. Details of ea
 | `mob_replacement` for missing creatures | `AWCoreStatics`, `SpawnerSettings` | Replaced by the datapack rules |
 | Claiming structures with few defenders left | `ConquerHelper` | Ported, tested |
 | Faction blacklist for generation | `TerritoryManager` | Ported: `worldgen.disabled_territories` |
-| Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Not started |
+| Configurable vehicle upgrades and armor | `UpgradeRegistry`, `ArmorRegistry` | Replaced by datapack files: `aw_vehicle_upgrades` |
 | NPCs keep equipment; combat NPCs without food | `NpcPlayerOwned`, `NpcCombat` | Ported, tested: `nothingIsLostOrDoubledInDeath` |
 | Move orders come first | `NpcPlayerOwned` | Ported, tested: `moveOrdersComeFirst` |
 | Demons immune to fire | `NpcFaction` | Ported (M2d) |

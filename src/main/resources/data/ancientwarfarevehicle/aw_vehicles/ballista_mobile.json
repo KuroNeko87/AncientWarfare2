@@ -59,7 +59,6 @@
  ],
  "engineers": {
   "may_use": true,
-  "nearest_target": 5,
   "ammunition": [
    "ancientwarfarevehicle:ammo_ballista_bolt",
    "ancientwarfarevehicle:ammo_ballista_bolt",

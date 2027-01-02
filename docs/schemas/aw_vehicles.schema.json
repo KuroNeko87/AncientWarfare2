@@ -330,11 +330,6 @@
     "may_use": {
      "type": "boolean"
     },
-    "nearest_target": {
-     "type": "number",
-     "minimum": 0,
-     "maximum": 128
-    },
     "ammunition": {
      "type": "array",
      "items": {

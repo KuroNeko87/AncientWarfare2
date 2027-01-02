@@ -1,0 +1,13 @@
+{
+  "comment": "An item of the game as ammunition, for two vehicles",
+  "weight": 5,
+  "damage": 4,
+  "size": 0.25,
+  "burning": true,
+  "ignites": 5,
+  "fires": 5,
+  "vehicles": [
+    "ancientwarfarevehicle:catapult_stand",
+    "ancientwarfarevehicle:catapult_mobile"
+  ]
+}

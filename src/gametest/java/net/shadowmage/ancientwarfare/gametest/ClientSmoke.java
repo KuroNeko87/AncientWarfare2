@@ -61,8 +61,6 @@ public class ClientSmoke {
 	private static int drivenAt;
 	private static boolean fought;
 	private static int foughtAt;
-	private static boolean rode;
-	private static int rodeAt;
 
 	@SubscribeEvent
 	public static void clientTick(ClientTickEvent.Post event) {
@@ -325,6 +323,7 @@ public class ClientSmoke {
 			}
 			case 445 -> {
 				if (jei) {
+					check(JeiSmoke.vehicles() == 105, "JEI lists 105 vehicles: " + JeiSmoke.vehicles());
 					JeiSmoke.show();
 				}
 			}
@@ -358,10 +357,7 @@ public class ClientSmoke {
 				} else if (t > 480 && !fought) {
 					fought = CombatSmoke.step(mc, t - drivenAt);
 					foughtAt = t;
-				} else if (t > 480 && !rode) {
-					rode = VehicleSmoke.step(mc, t - foughtAt);
-					rodeAt = t;
-				} else if (t > 480 && TownSmoke.step(mc, t - rodeAt)) {
+				} else if (t > 480 && TownSmoke.step(mc, t - foughtAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

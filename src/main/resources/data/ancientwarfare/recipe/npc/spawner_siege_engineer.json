@@ -1,0 +1,25 @@
+{
+ "type": "ancientwarfare:research_shaped",
+ "research": "ancientwarfare:siege_warfare",
+ "pattern": [
+  "GF",
+  "GT"
+ ],
+ "key": {
+  "T": {
+   "item": "ancientwarfarevehicle:torsion_unit"
+  },
+  "F": {
+   "item": "ancientwarfarenpc:food_bundle"
+  },
+  "G": {
+   "tag": "c:ingots/gold"
+  }
+ },
+ "result": {
+  "id": "ancientwarfarenpc:npc_spawner",
+  "components": {
+   "ancientwarfarenpc:npc_kind": "siege_engineer"
+  }
+ }
+}

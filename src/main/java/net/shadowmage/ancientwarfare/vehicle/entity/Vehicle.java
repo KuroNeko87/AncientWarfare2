@@ -37,6 +37,7 @@ import net.shadowmage.ancientwarfare.core.access.Access;
 import net.shadowmage.ancientwarfare.core.access.Owner;
 import net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle;
 import net.shadowmage.ancientwarfare.vehicle.config.AWVehicleConfig;
+import net.shadowmage.ancientwarfare.vehicle.data.Ammunition;
 import net.shadowmage.ancientwarfare.vehicle.data.Stats;
 import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
 import net.shadowmage.ancientwarfare.vehicle.data.Vehicles;
@@ -282,7 +283,8 @@ public class Vehicle extends Entity {
 
 	/** Whether it throws such things. */
 	public boolean takes(ResourceLocation item) {
-		return kind().ammunition().contains(item) || AWVehicleConfig.OVERSIZED.get() && kind().oversized().contains(item);
+		Ammunition what = Vehicles.AMMUNITION.get(item);
+		return kind().weapon() != null && what != null && (kind().ammunition().contains(item) || what.vehicles().contains(kind().id()) || AWVehicleConfig.OVERSIZED.get() && kind().oversized().contains(item));
 	}
 
 	/** How its parts stand, in degrees. @param arm of a catapult or trebuchet, half a bow, or the ropes of a ram @param turret to the right of ahead */
@@ -347,6 +349,12 @@ public class Vehicle extends Entity {
 			armament.raise = Integer.signum(raise);
 			armament.turn = Integer.signum(turn);
 		}
+	}
+
+	/** For engineers, who take the last bit at once. */
+	void face(float yaw) {
+		setYRot(yaw);
+		turn = 0;
 	}
 
 	/** In claimed land one needs the right to use things there. */
@@ -785,7 +793,7 @@ public class Vehicle extends Entity {
 			return switch (bay) {
 				case STORAGE -> stack.getItem().canFitInsideContainerItems();
 				case AMMUNITION -> takes(item);
-				case UPGRADE, ARMOR -> kind().upgrades().contains(item) && Vehicles.UPGRADES.get(item) instanceof Upgrade u && u.bay() == bay;
+				case UPGRADE, ARMOR -> Vehicles.UPGRADES.get(item) instanceof Upgrade u && u.bay() == bay && (kind().upgrades().contains(item) || u.vehicles().contains(kind().id()));
 			};
 		}
 

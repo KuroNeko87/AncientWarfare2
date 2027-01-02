@@ -54,7 +54,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownPotion;
@@ -152,6 +151,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader, Gla
 					goalSelector.addGoal(3, new SingGoal(this, () -> songs));
 				}
 			}
+			case SIEGE -> SIEGE_DUTIES.forEach(duty -> goalSelector.addGoal(3, duty.apply(this)));
 			case MELEE -> {
 				goalSelector.addGoal(2, new ShieldGoal(this));
 				goalSelector.addGoal(3, new Melee(this));
@@ -174,7 +174,7 @@ public class FactionNpc extends Npc implements EncounterMobs.Member, Trader, Gla
 					return !(target instanceof FactionNpc other && other.faction().equals(faction())) && super.canAttack(target, how);
 				}
 			});
-			targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, e -> isEnemy(e) && notices(e)));
+			targetSelector.addGoal(2, new FindEnemy(this, e -> isEnemy(e) && notices(e)));
 		}
 	}
 

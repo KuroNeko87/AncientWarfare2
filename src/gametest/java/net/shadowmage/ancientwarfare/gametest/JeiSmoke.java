@@ -25,6 +25,11 @@ public class JeiSmoke implements IModPlugin {
 
 	private static RecipeType<RecipeHolder<ResearchRecipe>> type() {return RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath("ancientwarfare", "research_crafting"));}
 
+	/** Each vehicle by itself, not one for all. */
+	static long vehicles() {
+		return runtime.getIngredientManager().getAllItemStacks().stream().filter(s -> s.is(net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle.SPAWNER.get())).count();
+	}
+
 	static void show() {runtime.getRecipesGui().showTypes(List.of(type()));}
 
 	/** Same path as pressing JEI's "+" button. True if JEI reported no problem. */

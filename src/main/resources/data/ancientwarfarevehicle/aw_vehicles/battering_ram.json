@@ -44,8 +44,7 @@
   "ancientwarfarevehicle:armor_obsidian"
  ],
  "engineers": {
-  "may_use": true,
-  "nearest_target": 1
+  "may_use": true
  },
  "traits": [
   "weight",

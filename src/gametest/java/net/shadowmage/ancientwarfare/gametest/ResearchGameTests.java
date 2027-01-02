@@ -127,7 +127,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 280 + (net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation.CREATE ? 1 : 0), "expected 280, or 281 with Create, gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 281 + (net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation.CREATE ? 1 : 0), "expected 281, or 282 with Create, gated recipes, got " + recipes.size());
 		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
 			ResearchRecipe recipe = holder.value();
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());

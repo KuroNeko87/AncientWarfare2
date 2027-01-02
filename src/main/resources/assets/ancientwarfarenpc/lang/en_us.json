@@ -380,6 +380,7 @@
   "message.ancientwarfarenpc.rival_peace": "%s: they are pleased with what you did to their enemies, and will welcome you",
   "message.ancientwarfarenpc.rival_change": "%1$s standing: %2$s",
   "entity.ancientwarfarenpc.bard": "Bard",
+  "entity.ancientwarfarenpc.siege_engineer": "Siege Engineer",
   "item.ancientwarfarenpc.bard_instrument_lute": "Lute",
   "item.ancientwarfarenpc.bard_instrument_flute": "Flute",
   "item.ancientwarfarenpc.bard_instrument_harp": "Harp",

@@ -1,0 +1,11 @@
+{
+  "comment": "A shield as armor",
+  "bay": "armor",
+  "protection": {
+    "general": 4
+  },
+  "weight": 20,
+  "vehicles": [
+    "ancientwarfarevehicle:ballista_mobile"
+  ]
+}

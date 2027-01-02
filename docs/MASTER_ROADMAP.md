@@ -21,18 +21,17 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 
 | Module | Ported | Partly | Not started | Rows |
 |---|---|---|---|---|
-| Core | 17 | 2 | 0 | 19 |
+| Core | 18 | 1 | 0 | 19 |
 | Structures | 18 | 0 | 0 | 18 |
 | NPCs | 17 | 0 | 2 | 19 |
 | Automation | 12 | 0 | 0 | 12 |
-| Tweaked's own changes | 13 | 1 | 1 | 15 |
-| Vehicles | 0 | 0 | all | not listed one by one yet |
+| Vehicles | 11 | 0 | 0 | 11 |
+| Tweaked's own changes | 14 | 1 | 0 | 15 |
 
-**Settings of 1.12.2:** 111 of 163 settled (98 ported, 8 replaced by datapack features, 5 were already switched off in the old code), 52 open. Every open one has its milestone:
+**Settings of 1.12.2:** 163 of 163 settled (111 ported, 47 replaced by datapack features, 5 were already switched off in the old code), 0 open. Every open one has its milestone:
 
 | Milestone | Open settings |
 |---|---|
-| M7 | 52 |
 
 **Compatibility:** 425 jars in [compat-matrix.csv](compat-matrix.csv): those of the 1.21.1 pack on 2027-01-01. The 1.20.1 pack is in [a file of its own](compat-matrix-1.20.1.csv).
 
@@ -42,7 +41,7 @@ States: planned, active, blocked, in review, verified, deferred. *Verified* mean
 | Tests ran together | 71 |
 | Started together | 15 |
 
-**Work items:** 61 done, 14 open. **Defects:** 37 fixed, 5 open. **Automated game tests:** 311.
+**Work items:** 64 done, 11 open. **Defects:** 38 fixed, 5 open. **Automated game tests:** 316.
 
 <!-- stats:end -->
 
@@ -65,17 +64,17 @@ These were built before this roadmap existed. Their records were written afterwa
 | M4 | store, craft and drive machines, send couriers and mail, keep a trader | verified by tests on Linux and Windows | [Audit](audits/M4_AUDIT.md) |
 | M5 | talk, sneak, make enemies of enemies, hire a bard, meet archers and casters | verified by tests on Linux and Windows | [Audit](audits/M5_AUDIT.md) |
 | M6a | discover living settlements: buildings, territories and towns that come with the world | verified by tests on Linux | [Audit](audits/M6a_AUDIT.md) |
-| M6b | use it with the mods of the pack: creatures, goods, money, recipes, manual, keys, Jade, KubeJS | verified by tests on Linux | [Audit](audits/M6b_AUDIT.md) |
+| M6b | use it with the mods of the pack: creatures, goods, money, recipes, manual, keys, Jade, KubeJS | verified by tests on Linux and Windows | [Audit](audits/M6b_AUDIT.md) |
+| M7 | build, drive, load, aim and man siege engines and boats, and storm buildings that shoot back | verified by tests on Linux | [Audit](audits/M7_AUDIT.md) |
 
-## Active: M7, siege engines and boats
+## Active: R0, the parity review
 
-**A player can** build, crew and drive the siege engines and boats of 1.12.2. [Plan](plans/M7.md).
+**Nothing new to play.** Everything of 1.12.2 is compared with the port once more, with licenses and open issues, before the parity gate.
 
 ## Upcoming
 
 | ID | A player can | Needs | Accepted when |
 |---|---|---|---|
-| M7 | drive siege engines and boats | M3a | Crew, movement, damage, protected targets, saving; a large battle measured |
 | R0 | - | M2 to M7 | Parity, licenses and issues reviewed; every open point accepted or fixed; the parity gate accepted by the owner |
 | R1 | - | R0 | The full pack, two independent clients, long play, performance |
 | R2 | - | R1 | Clean checkout builds the candidate; that exact jar is tested; documents ready. [Checklist](release/RELEASE_CHECKLIST.md) |

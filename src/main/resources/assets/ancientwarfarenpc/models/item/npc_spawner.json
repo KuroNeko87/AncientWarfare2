@@ -41,6 +41,12 @@
     "ancientwarfarenpc:kind": 0.6
    },
    "model": "ancientwarfarenpc:item/npc_spawner_bard"
+  },
+  {
+   "predicate": {
+    "ancientwarfarenpc:kind": 0.7
+   },
+   "model": "ancientwarfarenpc:item/npc_spawner_siege_engineer"
   }
  ]
 }

@@ -1,6 +1,12 @@
 package net.shadowmage.ancientwarfare.npc.entity;
 
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
+import java.util.function.Function;
+import java.util.List;
+import java.util.ArrayList;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -47,6 +53,8 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	private static final double BASE_HEIGHT = 1.8D;
 
 	private final MeleeAction melee = new MeleeAction(this);
+	/** What siege engineers do all day; the part of the mod that has siege engines says it. */
+	public static final List<Function<Npc, Goal>> SIEGE_DUTIES = new ArrayList<>();
 	private final NpcLevels levels = new NpcLevels();
 	private int shieldless;
 
@@ -249,6 +257,19 @@ public abstract class Npc extends PathfinderMob implements RangedAttackMob {
 	}
 
 	/** Walks up to the enemy and stops where the weapon reaches him. {@link MeleeAction} does the hitting. */
+	/** Minecraft remembers how far somebody saw when this was made, and ours learn that later: archers and siege engineers see farther than others. */
+	protected static final class FindEnemy extends NearestAttackableTargetGoal<LivingEntity> {
+		protected FindEnemy(Npc npc, Predicate<LivingEntity> which) {
+			super(npc, LivingEntity.class, 10, true, false, which);
+		}
+
+		@Override
+		protected void findTarget() {
+			targetConditions.range(getFollowDistance());
+			super.findTarget();
+		}
+	}
+
 	protected static class Melee extends MeleeAttackGoal {
 		private final Npc npc;
 		private final MeleeAction action;

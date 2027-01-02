@@ -50,7 +50,6 @@ import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -143,7 +142,10 @@ public class HiredNpc extends Npc implements Glance {
 		goalSelector.addGoal(0, new OpenDoorGoal(this, true));
 		goalSelector.addGoal(1, new HiredGoals.Obey(this)); // before fighting: who is told to go goes, as in the Tweaked fork
 		boolean fights = kind == HiredKind.COMBAT;
-		if (!fights) {
+		if (kind == HiredKind.SIEGE_ENGINEER) {
+			goalSelector.addGoal(2, new HiredGoals.Follow(this));
+			SIEGE_DUTIES.forEach(duty -> goalSelector.addGoal(7, duty.apply(this)));
+		} else if (!fights) {
 			goalSelector.addGoal(2, new HiredGoals.Follow(this));
 			goalSelector.addGoal(3, new HiredGoals.Flee(this));
 			goalSelector.addGoal(4, new HiredGoals.Shelter(this));
@@ -181,10 +183,10 @@ public class HiredNpc extends Npc implements Glance {
 		goalSelector.addGoal(20, new LookAtPlayerGoal(this, Player.class, 3.0F));
 		goalSelector.addGoal(21, new WaterAvoidingRandomStrollGoal(this, 0.6D, 0.002F));
 		goalSelector.addGoal(22, new RandomLookAroundGoal(this));
-		if (fights) {
+		if (fights || kind == HiredKind.SIEGE_ENGINEER) {
 			targetSelector.addGoal(1, new HiredGoals.HelpOwner(this));
 			targetSelector.addGoal(2, new HurtByTargetGoal(this));
-			targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, e -> isEnemy(e) && notices(e)));
+			targetSelector.addGoal(3, new FindEnemy(this, e -> isEnemy(e) && notices(e)));
 		}
 	}
 
@@ -245,6 +247,9 @@ public class HiredNpc extends Npc implements Glance {
 	/** Damage depends on the experience in the present trade. */
 	private void applyLevels() {
 		base(Attributes.MAX_HEALTH, kind.health + levels().level());
+		if (kind == HiredKind.SIEGE_ENGINEER) {
+			base(Attributes.FOLLOW_RANGE, 120.0D);
+		}
 		base(Attributes.ATTACK_DAMAGE, 1.0D + levels().level(trade()) * AWNpcConfig.LEVEL_DAMAGE.get());
 	}
 
@@ -426,7 +431,7 @@ public class HiredNpc extends Npc implements Glance {
 				if (target == null) {
 					outside.drop();
 					command = pos == null ? null : new NpcCommand(NpcCommand.Type.ATTACK_AREA, pos, null);
-				} else if (kind == HiredKind.COMBAT && mayHarm(target)) {
+				} else if ((kind == HiredKind.COMBAT || kind == HiredKind.SIEGE_ENGINEER) && mayHarm(target)) {
 					outside.drop();
 					command = null;
 					setTarget(target);

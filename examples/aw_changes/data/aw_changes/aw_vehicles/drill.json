@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "looks_like": "ancientwarfarevehicle:battering_ram",
+  "material": "ancientwarfarevehicle:iron",
+  "weapon": {
+    "mechanism": "ram",
+    "pitch": [
+      0,
+      0
+    ],
+    "damage": 9,
+    "pivot": {
+      "forward": 2.6,
+      "up": 1.8
+    }
+  }
+}

@@ -16,6 +16,7 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `research.use_research_resources` | `true` | If false, starting research consumes no items. Takes effect immediately. Default: true |
 | `research.energy_per_research_unit` | `1.0` | Energy (torque units) spent per tick of research progress. Default: 1.0 Range: 0.0 ~ 1600.0. |
 | `research.research_per_tick` | `1.0` | Energy a Research Bench gains each tick for every player who has it open. 0 means only quills, workers and torque power it. Default: 1.0 Range: 0.0 ~ 100.0. |
+| `manual.give_manual` | `true` | Who makes something of Ancient Warfare for the first time gets the manual, once. Default: true |
 | `work.energy_per_work_unit` | `50.0` | Energy a work site gains from one use of a quill or hammer. Default: 50.0 Range: 0.0 ~ 1600.0. |
 | **`[integrations]`** | | What this mod uses of others. AUTO: if it is installed. ON: the same, and a missing mod is reported as an error. OFF: never. /aw compat integrations shows what works and why not. Takes effect immediately. |
 | `integrations.scoreboard_teams` | `"AUTO"` | Teams of the /team command count as teams. One of: AUTO, ON, OFF. |
@@ -29,7 +30,6 @@ A value that is out of range is put back to its default by NeoForge, with a line
 | `integrations.lootr` | `"AUTO"` | Loot chests of buildings are handed to Lootr, and per-player loot follows it. One of: AUTO, ON, OFF. |
 | `integrations.dynamic_trees` | `"AUTO"` | Tree farms fell its trees as a whole and plant its seeds, fruit farms pick its fruit. Off: they leave them alone. One of: AUTO, ON, OFF. |
 | `integrations.serene_seasons` | `"AUTO"` | Work sites plant and fertilize only what grows in the season. One of: AUTO, ON, OFF. |
-| `manual.give_manual` | `true` | Who makes something of Ancient Warfare for the first time gets the manual, once. Default: true |
 
 ## Buildings (server)
 
@@ -236,6 +236,39 @@ A value that is out of range is put back to its default by NeoForge, with a line
 |---|---|---|
 | `render_work_bounds` | `true` | Show the area of work sites while you hold a hammer, an upgrade or a work order. |
 | `torque_animations` | `true` | Let torque machines turn. Switched off, they work all the same; for slow computers. |
+
+## Siege engines (server)
+
+`ancientwarfare-vehicle-server.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `vehicles_tear_up_grass` | `true` | Vehicles that drive turn grass into dirt and break plants in their way, where their driver may change blocks. |
+| `use_vehicle_setup_time` | `true` | A vehicle that was just put down has to be set up before anybody can use it. |
+| `setup_ticks` | `100` | How long that takes. Range: 1 ~ 72000. |
+| `oversize_ammo_enabled` | `true` | Catapults and trebuchets may be loaded with shots that are heavier than they were built for. They fly less far. |
+| `adjust_missiles_for_accuracy` | `true` | Shots stray, the less accurate the vehicle the more. Switched off, all of them go where one aims. |
+| `exact_aim` | `true` | Catapults and trebuchets find the power that reaches what one aims at. Switched off, they calculate as in 1.12.2, and mostly fall short. |
+| `owned_soldiers_use_ammo` | `true` | Hired siege engineers shoot what is loaded. Switched off, they never run out. Those of factions never do. |
+| `shots_destroys_blocks` | `true` | Shots break blocks, where whoever shoots may do so. |
+| `block_fires` | `true` | Shots may leave fire and lava, where whoever shoots may change blocks. |
+| `fire_block_break_events` | `true` | Tell other mods about each block that a shot or a ram breaks, and leave it if one of them objects. Claims of FTB Chunks and Open Parties and Claims are asked in any case. |
+| `allow_friendly_fire` | `false` | What siege engineers shoot hurts their own people too. Explosions always do, and shots of players. |
+| `battering_ram_breaks_blocks` | `true` | Battering rams break blocks. In 1.12.2 they never did, by a mistake in the calculation. |
+| `battering_ram_block_break_percentage_chance` | `20` | How likely each of the seven blocks in front of it breaks with a blow, in percent. Range: 1 ~ 100. |
+
+## Siege engines (client)
+
+`ancientwarfare-vehicle-client.toml`
+
+| Setting | Default | |
+|---|---|---|
+| `mouse_aim` | `true` | The weapon follows your look. A key switches this too. |
+| `render_overlay` | `true` | Show aim, ammunition and speed while you drive. |
+| `render_adv_overlay` | `true` | Show where the shot will fly, and a few more numbers. |
+| `render_vehicles_in_first_person` | `true` | Draw the vehicle you sit on fully while you look through your own eyes. Switched off, it is nearly transparent. |
+| `render_vehicle_nameplates` | `true` | Names above vehicles. |
+| `render_vehicle_nameplate_health` | `true` | And their health beside it. |
 
 ## Stand-ins for missing mods (server)
 

@@ -420,6 +420,14 @@ def changes():
     put("ancientwarfare", "aw_library/mod_lairs/mod_rats_lairs.json", {**off, "buildings": {}})
     put(mine, "aw_towns/igloos.json", {"weight": 5, "cluster_value": 10, "min_size": 5, "max_size": 6, "biomes": ["minecraft:snowy_plains"], "houses": {"aw_changes:igloo": 1}})
     put("ancientwarfare", "aw_towns/undead_unwalled_graveyard.json", {"enabled": False})
+    siege = "ancientwarfarevehicle"
+    put(mine, "aw_vehicles/race_cart.json", {"comment": "Looks like the chest cart, holds little and is fast", "looks_like": f"{siege}:chest_cart", "material": f"{mine}:birch", "width": 2, "height": 2, "health": 40, "weight": 400, "speed": 9, "turning": 60,
+        "rider": {"forward": 0.8, "up": 0.65}, "bays": {"storage": 9, "upgrade": 1}, "upgrades": [f"{siege}:vehicle_upgrade_speed"], "traits": ["mobile"]})
+    put(mine, "aw_vehicles/drill.json", only("create", {"looks_like": f"{siege}:battering_ram", "material": f"{siege}:iron", "weapon": {"mechanism": "ram", "pitch": [0, 0], "damage": 9, "pivot": {"forward": 2.6, "up": 1.8}}}))
+    put(mine, "aw_vehicle_materials/birch.json", {"levels": [{"health": 0.5}, {"speed": 1.2}]}); put(siege, "aw_vehicles/hwacha.json", off)
+    put(mine, "aw_ammunition/nothing.json", only("create", {"weight": 1})); put("minecraft", "aw_ammunition/fire_charge.json", {"comment": "An item of the game as ammunition, for two vehicles", "weight": 5, "damage": 4, "size": 0.25, "burning": True, "ignites": 5, "fires": 5, "vehicles": [f"{siege}:catapult_stand", f"{siege}:catapult_mobile"]})
+    put(siege, "aw_ammunition/ammo_ballista_bolt_iron.json", {"weight": 2, "damage": 60, "shape": "bolt", "texture": f"{siege}:textures/entity/ammo/arrow_iron.png", "size": 0.3, "stays": True}); put(siege, "aw_ammunition/ammo_arrow.json", off)
+    put("minecraft", "aw_vehicle_upgrades/shield.json", {"comment": "A shield as armor", "bay": "armor", "protection": {"general": 4}, "weight": 20, "vehicles": [f"{siege}:ballista_mobile"]}); put(siege, "aw_vehicle_upgrades/armor_stone.json", off)
 
 
 watchtower(); farm(); settlement(); hamlet(); towns(); changes()

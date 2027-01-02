@@ -13,6 +13,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
+import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
+import net.shadowmage.ancientwarfare.npc.entity.FactionNpc;
+import net.shadowmage.ancientwarfare.npc.entity.NpcRole;
 import net.shadowmage.ancientwarfare.vehicle.AncientWarfareVehicle;
 import net.shadowmage.ancientwarfare.vehicle.client.VehicleLooks;
 import net.shadowmage.ancientwarfare.vehicle.data.VehicleData;
@@ -259,7 +262,24 @@ final class VehicleSmoke {
 			case 490 -> shot(mc, "216_landing");
 			case 520 -> shot(mc, "217_after");
 			case 521 -> ClientSmoke.server(mc, p -> p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(home).inflate(200), e -> e instanceof Vehicle || e instanceof Missile).forEach(net.minecraft.world.entity.Entity::discard));
-			case 525 -> {
+			case 525 -> ClientSmoke.server(mc, p -> {
+				look(p, -4, 3, 0, -45, 15);
+				Object[][] crews = {{"ballista_stand_turret", 0, "empire"}, {"cannon_stand_turret", 4, "orc"}, {"catapult_mobile_turret", 8, "xoltec"}, {"trebuchet_stand", 13, "dwarf"}};
+				for (Object[] crew : crews) {
+					Vehicle v = put(p.serverLevel(), (String) crew[0], 1, (int) crew[1], 6, 0);
+					FactionNpc npc = (FactionNpc) AncientWarfareNpc.PEOPLE.get(NpcRole.SIEGE_ENGINEER).get().create(p.serverLevel());
+					npc.join((String) crew[2]);
+					npc.moveTo(v.position());
+					p.serverLevel().addFreshEntity(npc);
+					npc.startRiding(v);
+				}
+			});
+			case 560 -> {
+				check(mc.level.getEntitiesOfClass(FactionNpc.class, new AABB(home).inflate(40)).stream().filter(n -> n.getVehicle() instanceof Vehicle).count() == 4, "engineers sit on their engines");
+				shot(mc, "218_engineers");
+				ClientSmoke.server(mc, p -> p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(home).inflate(60), e -> e instanceof Vehicle || e instanceof FactionNpc).forEach(net.minecraft.world.entity.Entity::discard));
+			}
+			case 565 -> {
 				return true;
 			}
 			default -> {}

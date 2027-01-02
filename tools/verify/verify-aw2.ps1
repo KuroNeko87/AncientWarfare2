@@ -19,6 +19,7 @@
     V4-people  scripted client: hired people, their window, the baton, orders, town hall
     V4-create  scripted client with Create: machines, warehouse, mail, backpacks, orders, a trader and his customer
     V4-books   scripted client: manual, research book, choosing between recipes, keys, construction and info tool, skins
+    V4-siege   scripted client: all siege engines, their windows, driving, aiming, firing, engineers
     V5-combat  scripted client with Better Combat: stances, and a duel with sword and shield
 
   V3 needs -AcceptMinecraftEula: it writes eula=true for the test server, which accepts https://aka.ms/MinecraftEULA.
@@ -53,7 +54,7 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 $results = New-Object System.Collections.Generic.List[object]
 $facts = [ordered]@{}
 $script:running = $null
-$parts = 'V2-tests', 'V2-create', 'V2-spells', 'V2-combat', 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart', 'V4-client', 'V4-people', 'V4-create', 'V4-books', 'V5-combat'
+$parts = 'V2-tests', 'V2-create', 'V2-spells', 'V2-combat', 'V3-server', 'V3-tests', 'V3-claims', 'V3-restart', 'V4-client', 'V4-people', 'V4-create', 'V4-books', 'V4-siege', 'V5-combat'
 $chosen = @($Only -split '[,; ]+' | Where-Object { $_ })
 foreach ($c in $chosen) { if ($parts -notcontains $c) { Write-Host "no part is called $c. There are: $($parts -join ', ')" -ForegroundColor Red; exit 2 } }
 function Test-Wanted([string] $id) { return -not $chosen.Count -or $chosen -contains $id }
@@ -286,6 +287,7 @@ try {
     if (Test-Wanted 'V4-people') { Add-Client 'V4-people' 'V4-people.log' '-Psmoke=people' 'hired people and the town hall' }
     if (Test-Wanted 'V4-create') { Add-Client 'V4-create' 'V4-create.log' '-PwithCreate -Psmoke=machines' 'machines, storage and traders, with Create' }
     if (Test-Wanted 'V4-books') { Add-Client 'V4-books' 'V4-books.log' '-Psmoke=books' 'manual, research book, choosing recipes, keys, tools of creative mode' }
+    if (Test-Wanted 'V4-siege') { Add-Client 'V4-siege' 'V4-siege.log' '-Psmoke=vehicles' 'siege engines: windows, driving, aiming, firing, engineers' }
     if (Test-Wanted 'V5-combat') { Add-Client 'V5-combat' 'V5-combat.log' '-PwithBetterCombat -Psmoke=combat' 'fighting with Better Combat' }
   }
 } catch {

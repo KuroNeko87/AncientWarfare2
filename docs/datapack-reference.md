@@ -359,7 +359,7 @@ Its name is the translation `research.<namespace>.<name>`, from a resource pack.
 
 **To add one,** write such a file. **To change one,** put a whole file with the same namespace and name into your datapack. **To switch one off,** put one there that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`. If other goals depend on it, change their `dependencies` too: a goal whose dependency is missing is an error, and after `/reload` the previous set stays in use.
 
-**What a goal unlocks** is said by the recipes, not by the goal. A recipe of the type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless` names it in `research`:
+**What a goal unlocks** is said by the recipes, not by the goal. A recipe of the type `ancientwarfare:research_shaped` or `ancientwarfare:research_shapeless` names it in `research`, and so does `ancientwarfare:research_counted`, where `ingredients` may have a `count`: `{"tag": "c:strings", "count": 4}` is four strings in one place of the grid:
 
 ```json
 {
@@ -406,14 +406,82 @@ Items go through the replacement rules. An offer with an item nothing stands in 
 
 A trader gets a list with `trades`: `/summon ancientwarfarenpc:faction.trader ~ ~ ~ {factionName:"empire",trades:"ancientwarfarenpc:simple_grocer"}`. The same key works in the `nbt` of an encounter. In creative mode the window of a trader has an Edit button to change offers, load lists and save them to `aw_exports/trade_lists`.
 
+## Siege engines
+
+Four kinds of files. Each is read on the server and sent to the clients. **To change one,** put a whole file of the same namespace and name into your datapack; **to switch one off,** one that holds only `{"neoforge:conditions": [{"type": "neoforge:false"}]}`. A vehicle whose file is gone keeps what it holds, but does nothing. The [example datapack](../examples/aw_changes) has one of each.
+
+### `data/<namespace>/aw_vehicles/<name>.json`
+
+```json
+{
+  "looks_like": "ancientwarfarevehicle:chest_cart", "material": "ancientwarfarevehicle:wood", "moves_on": "land",
+  "width": 2, "height": 2, "health": 40, "weight": 400, "speed": 9, "turning": 60,
+  "rider": {"forward": 0.8, "up": 0.65},
+  "bays": {"storage": 9, "upgrade": 1}, "upgrades": ["ancientwarfarevehicle:vehicle_upgrade_speed"]
+}
+```
+
+| Key | |
+|---|---|
+| `looks_like` | Whose model, pictures and icon it has. Without it, those of its own name from a resource pack |
+| `material` | A file of `aw_vehicle_materials`, which says in how many qualities it exists and what they change |
+| `speed`, `turning` | Blocks and degrees a second. 0 for a stand |
+| `weight` | Armor makes it heavier than that, and then slower |
+| `rider` | Where the driver sits, seen from the middle of the ground; `stands`, `turns_with_turret` |
+| `bays` | How many places for `ammunition`, `upgrade` and `armor` (6 at most) and `storage` (540 at most) |
+| `weapon` | See below. Without it, a cart or a boat |
+| `ammunition`, `oversized_ammunition`, `upgrades` | Items it takes. Files of ammunition and upgrades can name vehicles too |
+| `engineers` | `may_use`, and the `ammunition` of those of the factions, by rank |
+| `traits` | Lines in its description: `torsion`, `gunpowder`, `weight`, `mobile`, `fixed`, `fullturret`, `midturret`, `noturret`, `storage`, `ram`, `barrage`, `large`, `noweapon`, `boat` |
+
+`weapon` has a `mechanism` (`ballista`, `catapult`, `trebuchet`, `cannon`, `rockets`, `ram`), which decides how its parts move and how many shots leave it; `pitch` [lowest, highest]; `aims`: `pitch`, or `power` if it always throws at the same angle; `turret`, degrees to each side; `launch_speed`; `accuracy` from 0 to 1; `most_weight` of a shot in kg, above which it flies slower; `reload_ticks`; `pivot` and `muzzle`, where the shot leaves it; `fire` and `reload`, a `sound` and its `volume`; `damage`, for a ram.
+
+An item of it: `/give @s ancientwarfarevehicle:spawner[ancientwarfarevehicle:vehicle={kind:"mypack:race_cart",level:0}]`.
+
+### `data/<namespace>/aw_vehicle_materials/<name>.json`
+
+`{"levels": [{"health": 0.75, "speed": 0.85, "turning": 0.85, "weight": 1.25, "accuracy": 0.85}, ...]}`, factors from the worst to the best quality. The pictures and icons of ours are for five.
+
+### `data/<item's namespace>/aw_ammunition/<item>.json`
+
+Called like the item. So any item can be thrown:
+
+```json
+{ "weight": 5, "damage": 4, "size": 0.25, "burning": true, "ignites": 5, "fires": 5, "vehicles": ["ancientwarfarevehicle:catapult_stand"] }
+```
+
+| Key | |
+|---|---|
+| `weight` | In kg |
+| `damage` | To what it hits. `burning` makes it damage by fire |
+| `shape`, `texture`, `size` | `ball`, `bolt`, or `rocket`, which drives itself |
+| `stays` | Sticks in the ground |
+| `ignites`, `fires`, `lava` | Seconds a creature burns; blocks that burn (21 at most) or become lava (5 at most). `also_under_creatures`: these also where it hits a creature |
+| `explosion` | `ground` and `creature`: power. TNT has 4 |
+| `breaks` | [least, most] hardness of the blocks it breaks; 15 less for each block from the middle |
+| `scatters` | `into`, `count`: so many of another kind fly instead of it |
+| `burst` | The same where it hits, with `speed` and `steepness` |
+| `goes_off_near` | `ground`, `creature`: bursts so many blocks before, on its way down |
+| `sounds` | `ground`, `creature` |
+| `vehicles` | Which take it, beside those whose own file names it |
+
+### `data/<item's namespace>/aw_vehicle_upgrades/<item>.json`
+
+`{"bay": "armor", "protection": {"general": 4, "fire": 0, "explosion": 0}, "weight": 20, "vehicles": [...]}`. `bay` is `upgrade` or `armor`. Besides `protection` in percent there are `speed` and `turning` (more a second), `accuracy` and `reload` (percent), `launch_speed`, `pitch`, `pitch_range` and `weight`.
+
+### Resource packs
+
+`assets/<namespace>/vehicle_looks.json` names for each vehicle a `model`, one picture for each quality in `textures`, and a `scale`. `assets/<namespace>/vehicle_models/<name>.json` has the boxes: `texture` [width, height] and `parts`, each with `uv`, `pivot`, `turned` in degrees, `box` [x, y, z, width, height, depth] and `children`. Parts with the names that ours have move like ours. Names: `vehicle.<namespace>.<name>` in a language file, or what the file is called.
+
 ## KubeJS
 
-Scripts can use the two gated recipe types, with the research as the last value:
+Scripts can use the three gated recipe types, with the research as the last value:
 
 ```js
 ServerEvents.recipes(event => {
   event.recipes.ancientwarfare.research_shaped('4x minecraft:torch', ['C', 'S'], { C: '#minecraft:coals', S: 'minecraft:stick' }, 'ancientwarfare:engineering')
   event.recipes.ancientwarfare.research_shapeless('minecraft:emerald', ['minecraft:dirt', 'minecraft:gravel'], 'ancientwarfare:invention')
+  event.recipes.ancientwarfare.research_counted('ancientwarfarevehicle:torsion_unit', ['2x minecraft:iron_ingot', '4x minecraft:string'], 'ancientwarfare:the_wheel') // several from one place
   event.remove({ id: 'ancientwarfare:core/iron_hammer' })
 })
 ```
