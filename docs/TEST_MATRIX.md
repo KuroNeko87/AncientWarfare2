@@ -86,6 +86,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-94 | M7-2 and M7-3: range, hits, damage, each kind of effect with and without permission, scattering, rockets, rams; aiming by looking, keys, choosing ammunition | Linux, dev server and client | `runGameTestServer`, `runClient -Psmoke=vehicles` | 311 of 311; 23 client checks and a look at the pictures. Not run: Windows, a person, a dedicated server | `5c6f8b61f`, after alpha 14.1 |
 | T-95 | M7-4 to M7-6: engineers of factions and hired ones, the 438 engines of old buildings, all 51 kinds of ammunition on ground and creature, a battle of 20 engines and 60 people, the example datapack with four more kinds of files | Linux, dev server and client | `runGameTestServer`, `runClient -Psmoke=vehicles` | 316 of 316; 24 client checks and a look at the pictures; 2.3 to 2.8 ms a tick in the battle | `ded893a57`, alpha 15 |
 | T-96 | A KubeJS script that adds a recipe with several things in one place, and makes snowballs ammunition (KubeJS 2101.7.2) | Linux, finished jar on a dedicated server | a script on the server | 1 recipe added, 0 failed; 52 files of ammunition instead of 51. Nobody has made the recipe by hand | `27f5af53c`, alpha 15 |
+| T-97 | The checkpoint of M7: everything | Linux; Windows follows | `tools\verify\verify-aw2.ps1` | All 16 parts passed: 316 of 316 game tests in development, with Create, Spell Engine, Better Combat and with the finished jar; server, claims, restart; 122, 41, 19, 11, 24 and 6 client checks | `54cecdd34`, alpha 15 |
 
 ## Automated, 1.20.1
 

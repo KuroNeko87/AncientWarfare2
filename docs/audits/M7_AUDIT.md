@@ -2,7 +2,7 @@
 
 Checked against [the plan](../plans/M7.md) on 2027-01-02. Build 3.0.0-alpha.15.
 
-**Result: tested piece by piece on Linux; the whole verify script follows.**
+**Result: verified by automated tests on Linux, all 16 parts of the verify script (T-97). Windows follows at the checkpoint. Not yet played by a person.**
 
 ## What a player can do now
 

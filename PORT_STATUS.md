@@ -4,13 +4,13 @@ Minecraft 1.21.1, NeoForge 21.1.269, Java 21, official mappings. Branch `port/1.
 
 | | |
 |---|---|
-| Last verified | **M6b**, alpha 14.1, on Linux and Windows, 2027-01-01: the pack's creatures, goods and money, recipes, manual, keys, Jade, KubeJS. [Review](docs/audits/M6b_AUDIT.md) |
-| Active | **M7**, siege engines and boats: alpha 15 is built, the checkpoint follows. [Review](docs/audits/M7_AUDIT.md) |
+| Last verified | **M7**, alpha 15: siege engines, carts, boats, ammunition and engineers, by tests on Linux. M6b, alpha 14.1: Linux and Windows. [Review](docs/audits/M7_AUDIT.md) |
+| Active | **R0**, the parity review. [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) |
 | Open defects | 5, all low. [docs/ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) |
 | Does not exist yet | Nothing of 1.12.2 that we know of. R0 compares once more |
 | Tests | [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md). All at once: `tools/verify/verify-aw2.ps1` |
-| Since then | M7: siege engines, carts, boats, their ammunition and engineers |
-| Waiting for the owner | The license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
+| Since then | Nothing |
+| Waiting for the owner | `verify-aw2.ps1` on Windows and a look at siege engines in alpha 15; the license review W-111 before a release (Better Combat's author was asked on 2026-12-30) |
 | Next step | R0: the parity review |
 
 ## Commands
