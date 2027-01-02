@@ -127,7 +127,7 @@ public class ResearchGameTests {
 	public static void allLegacyDataLoads(GameTestHelper helper) {
 		check(helper, ResearchGoals.all().size() == 30, "expected 30 goals, got " + ResearchGoals.all().size());
 		var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get());
-		check(helper, recipes.size() == 94 + (net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation.CREATE ? 1 : 0), "expected 94, or 95 with Create, gated recipes, got " + recipes.size());
+		check(helper, recipes.size() == 280 + (net.shadowmage.ancientwarfare.automation.AncientWarfareAutomation.CREATE ? 1 : 0), "expected 280, or 281 with Create, gated recipes, got " + recipes.size());
 		for (net.minecraft.world.item.crafting.RecipeHolder<ResearchRecipe> holder : recipes) {
 			ResearchRecipe recipe = holder.value();
 			check(helper, ResearchGoals.all().containsKey(recipe.research()), holder.id() + " needs unknown research " + recipe.research());
@@ -194,6 +194,33 @@ public class ResearchGameTests {
 		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.QUICK_MOVE, player);
 		check(helper, player.getInventory().countItem(hammer()) == 1, "expected exactly one hammer, got " + player.getInventory().countItem(hammer()));
 		check(helper, result(menu).isEmpty(), "grid items were not used up");
+		helper.succeed();
+	}
+
+	/** Recipes of siege engines take several from one place, as at the 1.12.2 bench. */
+	@GameTest(template = ARENA)
+	public static void placesMayPaySeveral(GameTestHelper helper) {
+		FakePlayer player = player(helper);
+		ResearchData.get(player.server).complete(player.server, player.getUUID(), id("the_wheel"));
+		EngineeringStationMenu menu = openBench(helper, player, true);
+		Item unit = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("ancientwarfarevehicle:torsion_unit"));
+		// one ingot, two sticks, four strings, in any order
+		menu.station.matrix.setStackInSlot(8, new ItemStack(Items.IRON_INGOT, 2));
+		menu.station.matrix.setStackInSlot(0, new ItemStack(Items.STRING, 3));
+		menu.station.matrix.setStackInSlot(4, new ItemStack(Items.STICK, 4));
+		menu.broadcastChanges();
+		check(helper, result(menu).isEmpty(), "three strings are enough: " + result(menu));
+		menu.station.matrix.setStackInSlot(0, new ItemStack(Items.STRING, 8));
+		menu.station.storage.setStackInSlot(0, new ItemStack(Items.STRING, 5));
+		menu.broadcastChanges();
+		check(helper, result(menu).is(unit), "no result: " + result(menu));
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		check(helper, menu.getCarried().is(unit) && menu.station.storage.getStackInSlot(0).getCount() == 1 && menu.station.matrix.getStackInSlot(0).getCount() == 8 && menu.station.matrix.getStackInSlot(4).getCount() == 2
+				&& menu.station.matrix.getStackInSlot(8).getCount() == 1, "paid: " + menu.station.storage.getStackInSlot(0) + " " + menu.station.matrix.getStackInSlot(0) + " " + menu.station.matrix.getStackInSlot(4));
+		menu.setCarried(ItemStack.EMPTY);
+		menu.clicked(EngineeringStationMenu.RESULT, 0, ClickType.PICKUP, player);
+		check(helper, menu.getCarried().is(unit) && menu.station.matrix.getStackInSlot(0).getCount() + menu.station.storage.getStackInSlot(0).getCount() == 5 && menu.station.matrix.getStackInSlot(8).isEmpty() && result(menu).isEmpty(),
+				"second time: " + menu.station.matrix.getStackInSlot(0) + " " + menu.station.storage.getStackInSlot(0));
 		helper.succeed();
 	}
 

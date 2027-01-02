@@ -61,6 +61,8 @@ public class ClientSmoke {
 	private static int drivenAt;
 	private static boolean fought;
 	private static int foughtAt;
+	private static boolean rode;
+	private static int rodeAt;
 
 	@SubscribeEvent
 	public static void clientTick(ClientTickEvent.Post event) {
@@ -229,6 +231,13 @@ public class ClientSmoke {
 			}
 			return;
 		}
+		if ("vehicles".equals(System.getProperty("aw.smoke"))) { // -Psmoke=vehicles: only siege engines
+			if (t > 100 && VehicleSmoke.step(mc, t - 100)) {
+				LOG.info("AW SMOKE DONE");
+				mc.stop();
+			}
+			return;
+		}
 		if ("machines".equals(System.getProperty("aw.smoke"))) { // -Psmoke=machines: only torque and storage
 			if (t > 100 && MachineSmoke.step(mc, t - 100)) {
 				LOG.info("AW SMOKE DONE");
@@ -349,7 +358,10 @@ public class ClientSmoke {
 				} else if (t > 480 && !fought) {
 					fought = CombatSmoke.step(mc, t - drivenAt);
 					foughtAt = t;
-				} else if (t > 480 && TownSmoke.step(mc, t - foughtAt)) {
+				} else if (t > 480 && !rode) {
+					rode = VehicleSmoke.step(mc, t - foughtAt);
+					rodeAt = t;
+				} else if (t > 480 && TownSmoke.step(mc, t - rodeAt)) {
 					LOG.info("AW SMOKE DONE");
 					mc.stop();
 				}

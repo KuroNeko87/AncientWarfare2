@@ -1,0 +1,17 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:ballistics",
+ "ingredients": [
+  {
+   "item": "minecraft:paper",
+   "count": 3
+  },
+  {
+   "tag": "minecraft:planks"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:vehicle_upgrade_aim",
+  "count": 1
+ }
+}

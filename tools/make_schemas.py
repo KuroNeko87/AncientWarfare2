@@ -148,7 +148,24 @@ library = closed(["buildings"], **conditions, comment=comment, buildings=table({
 
 swaps = closed(["biomes", "blocks"], **conditions, comment=comment, biomes={"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Ids or #tags"}, blocks={"type": "object", "additionalProperties": {"type": "string"}, "description": "What stands there instead, by block"})
 
-SCHEMAS = {"aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_towns": ("Town", town), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
+def num(low, high, text=None): return {"type": "number", "minimum": low, "maximum": high, **({"description": text} if text else {})}
+spot = dict(forward=num(-32, 32), side=num(-32, 32, "To the right"), up=num(-32, 32))
+sound = closed(["sound"], sound=ID, volume=num(0, 16))
+vehicle = closed(["material"], **conditions, comment=comment, looks_like=d(ID, "Whose model, pictures and icon it has. Default: its own"), material=d(ID, "A file of aw_vehicle_materials"), moves_on=one("land", "water"),
+    width=num(0.5, 8), height=num(0.5, 8), health=num(1, 1_000_000), weight=num(1, 1_000_000, "Armor makes it heavier, and slower"), speed=num(0, 40, "Blocks a second"), turning=num(0, 360, "Degrees a second"),
+    rider=closed(**spot, stands=BOOL, turns_with_turret=BOOL), bays=closed(ammunition=whole(0, 6), upgrade=whole(0, 6), armor=whole(0, 6), storage=whole(0, 540)),
+    weapon=closed(["mechanism", "pitch"], mechanism=one("ballista", "catapult", "trebuchet", "cannon", "rockets", "ram"), pitch=d(many(num(-90, 90), minItems=2, maxItems=2), "[lowest, highest], in degrees"), aims=one("nothing", "pitch", "power"),
+        turret=num(0, 180, "How far it turns to each side"), launch_speed=num(0, 200, "Blocks a second"), accuracy=num(0, 1), most_weight=num(0, 1000, "Of a shot, in kg"), reload_ticks=whole(1, 72000, "Default 100"),
+        pivot=d(closed(**spot), "Where it turns"), muzzle=d(closed(**spot), "Where the shot leaves it, seen from the pivot"), fire=sound, reload=sound),
+    ammunition=many(ID), oversized_ammunition=d(many(ID), "Only if the server allows it"), upgrades=d(many(ID), "Upgrades and armor it takes"),
+    engineers=closed(may_use=BOOL, nearest_target=num(0, 128), ammunition=d(many(ID), "What engineers of factions shoot, by rank")), traits=d(words, "Lines in its description"))
+vehicle_material = closed(["levels"], **conditions, comment=comment, levels={"type": "array", "minItems": 1, "maxItems": 128, "description": "Factors, from the worst to the best",
+    "items": closed(health=num(0.01, 1000), speed=num(0, 100), turning=num(0, 100), weight=num(0.01, 1000), accuracy=num(0, 100))})
+vehicle_upgrade = closed(["bay"], **conditions, comment=comment, bay=one("upgrade", "armor"), speed=num(-40, 40, "Blocks a second more"), turning=num(-360, 360, "Degrees a second more"), accuracy=num(-100, 100, "Percent more"),
+    reload=num(-99, 1000, "Percent longer; less than 0 is faster"), launch_speed=num(-200, 200, "Blocks a second more"), pitch=num(-90, 90, "Degrees higher"), pitch_range=num(-90, 90, "Degrees more, up and down"), weight=num(0, 1_000_000),
+    protection=closed(**{k: num(-1000, 100, "Percent less damage") for k in ("general", "fire", "explosion")}))
+
+SCHEMAS = {"aw_vehicles": ("Vehicle", vehicle), "aw_vehicle_materials": ("Material of vehicles", vehicle_material), "aw_vehicle_upgrades": ("Upgrade or armor of a vehicle", vehicle_upgrade), "aw_biome_blocks": ("Blocks of a biome", swaps), "aw_library": ("Library of buildings", library), "aw_farming": ("What crop farms know", farming), "aw_buildings": ("Building", building), "aw_replacements": ("Replacement rules", replacements), "aw_territories": ("Territory", territory), "aw_towns": ("Town", town), "aw_encounters": ("Encounter of an advanced spawner", encounter), "aw_loot": ("Loot plan", loot),
            "aw_factions": ("Faction", faction), "aw_dialogue": ("What people say", dialogue), "aw_trades": ("Trade list", trades), "aw_research": ("Research goal", research)}
 out, wrong = root / "docs/schemas", []
 # A file with nothing but conditions switches off the one of the same name below it.

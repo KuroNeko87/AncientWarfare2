@@ -1,0 +1,14 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:machinery",
+ "ingredients": [
+  {
+   "tag": "c:ingots/iron",
+   "count": 8
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:rough_iron",
+  "count": 8
+ }
+}

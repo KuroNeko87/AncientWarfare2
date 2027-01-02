@@ -1,0 +1,35 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:naval_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:rough_wood",
+   "count": 5
+  },
+  {
+   "item": "ancientwarfarevehicle:torsion_unit",
+   "count": 3
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  },
+  {
+   "item": "ancientwarfarevehicle:mobility_unit",
+   "count": 2
+  },
+  {
+   "item": "minecraft:cactus",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:boat_catapult",
+    "level": 0
+   }
+  }
+ }
+}

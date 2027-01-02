@@ -1,0 +1,76 @@
+{
+ "material": "ancientwarfarevehicle:iron",
+ "moves_on": "land",
+ "width": 1.9,
+ "height": 1.5,
+ "health": 100,
+ "weight": 1000,
+ "speed": 3.5,
+ "turning": 30,
+ "rider": {
+  "forward": -2.45,
+  "up": 0.35,
+  "stands": true
+ },
+ "bays": {
+  "ammunition": 6,
+  "upgrade": 3,
+  "armor": 3
+ },
+ "weapon": {
+  "mechanism": "cannon",
+  "pitch": [
+   -15,
+   15
+  ],
+  "aims": "pitch",
+  "launch_speed": 38,
+  "accuracy": 0.98,
+  "most_weight": 10,
+  "pivot": {
+   "up": 0.90625
+  }
+ },
+ "ammunition": [
+  "ancientwarfarevehicle:ammo_iron_shot_5",
+  "ancientwarfarevehicle:ammo_iron_shot_10",
+  "ancientwarfarevehicle:ammo_grape_shot_5",
+  "ancientwarfarevehicle:ammo_grape_shot_10",
+  "ancientwarfarevehicle:ammo_canister_shot_5",
+  "ancientwarfarevehicle:ammo_canister_shot_10"
+ ],
+ "oversized_ammunition": [
+  "ancientwarfarevehicle:ammo_iron_shot_15",
+  "ancientwarfarevehicle:ammo_iron_shot_25",
+  "ancientwarfarevehicle:ammo_grape_shot_15",
+  "ancientwarfarevehicle:ammo_grape_shot_25",
+  "ancientwarfarevehicle:ammo_canister_shot_15",
+  "ancientwarfarevehicle:ammo_canister_shot_25"
+ ],
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_down",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_up",
+  "ancientwarfarevehicle:vehicle_upgrade_turret_pitch",
+  "ancientwarfarevehicle:vehicle_upgrade_power",
+  "ancientwarfarevehicle:vehicle_upgrade_reload",
+  "ancientwarfarevehicle:vehicle_upgrade_aim",
+  "ancientwarfarevehicle:vehicle_upgrade_speed",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_iron",
+  "ancientwarfarevehicle:armor_obsidian"
+ ],
+ "engineers": {
+  "may_use": true,
+  "nearest_target": 5,
+  "ammunition": [
+   "ancientwarfarevehicle:ammo_iron_shot_5",
+   "ancientwarfarevehicle:ammo_iron_shot_5",
+   "ancientwarfarevehicle:ammo_iron_shot_5"
+  ]
+ },
+ "traits": [
+  "gunpowder",
+  "mobile",
+  "noturret"
+ ]
+}

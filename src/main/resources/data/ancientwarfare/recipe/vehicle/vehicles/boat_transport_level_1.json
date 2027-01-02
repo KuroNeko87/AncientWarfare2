@@ -1,0 +1,31 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:seafaring",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:treated_wood",
+   "count": 5
+  },
+  {
+   "tag": "c:chests/wooden",
+   "count": 8
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  },
+  {
+   "item": "minecraft:cactus",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:boat_transport",
+    "level": 1
+   }
+  }
+ }
+}

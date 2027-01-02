@@ -1,0 +1,34 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:siege_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:treated_wood",
+   "count": 5
+  },
+  {
+   "tag": "c:strings",
+   "count": 8
+  },
+  {
+   "item": "ancientwarfarevehicle:torsion_unit",
+   "count": 2
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  },
+  {
+   "item": "ancientwarfarevehicle:turret_components"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:ballista_stand_turret",
+    "level": 1
+   }
+  }
+ }
+}

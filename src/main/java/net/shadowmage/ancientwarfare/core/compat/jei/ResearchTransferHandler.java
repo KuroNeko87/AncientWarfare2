@@ -62,14 +62,22 @@ public class ResearchTransferHandler implements IRecipeTransferHandler<Engineeri
 		var grid = recipe.grid();
 		for (int i = 0; i < grid.size(); i++) {
 			Ingredient ingredient = grid.get(i);
+			int count = recipe.count(i);
 			if (ingredient.isEmpty()) {
 				continue;
 			}
-			ItemStack match = have.stream().filter(ingredient).findFirst().orElse(ItemStack.EMPTY);
+			ItemStack match = have.stream().filter(ingredient).filter(s -> have.stream().filter(o -> ItemStack.isSameItemSameComponents(o, s)).mapToInt(ItemStack::getCount).sum() >= count).findFirst().map(ItemStack::copy).orElse(ItemStack.EMPTY);
 			if (match.isEmpty()) {
 				missing.add(inputs.get(i));
-			} else {
-				match.shrink(1);
+				continue;
+			}
+			int left = count;
+			for (ItemStack stack : have) {
+				if (left > 0 && ItemStack.isSameItemSameComponents(stack, match)) {
+					int n = Math.min(left, stack.getCount());
+					left -= n;
+					stack.shrink(n);
+				}
 			}
 		}
 		if (!missing.isEmpty()) {

@@ -157,6 +157,12 @@ Why this port is the way it is. New entries go at the end and keep their number.
 | 202 | Each client looks up the skin of a player by itself, as for the heads of players | The server of 1.12.2 asked and told everybody | | Port |
 | 203 | Translations are taken from 1.12.2 by script where the English text did not change. Nothing is machine-translated | They are the work of people who knew the language | | Port |
 | 204 | More kinds of markers, and our services for what vanilla places, wait until after parity (X-06, X-07) | 1.12.2 had neither, and nothing in the mod needs them | Building them in M6b as planned | Port |
+| 205 | What a vehicle is, its materials and its upgrades are datapack files: `aw_vehicles`, `aw_vehicle_materials`, `aw_vehicle_upgrades`. The settings of 1.12.2 for health, armor and upgrades are numbers in them | One place for a number instead of two; a pack can change one vehicle, switch it off or add one that looks like another | Settings beside the files | Port |
+| 206 | How vehicles look is in resource packs: `vehicle_looks.json` and `vehicle_models`, written by script from the classes of 1.12.2 | 20 classes of boxes were data already | Porting them as code | Port |
+| 207 | Recipes that take several things from one place are a type of their own, `ancientwarfare:research_counted` | The recipes of siege engines need up to 9 kinds of things, many of some; Minecraft's recipes take one from each place | Rewriting 186 recipes | Port |
+| 208 | The server moves vehicles; the client of the driver only says which keys are down | In 1.12.2 a client could steer, fire or pack up any vehicle whose number it knew | Trusting the client, as boats of Minecraft do | Port |
+| 209 | Nobody can fly because of a vehicle. Who stands on one is not thrown out for flying either | 1.12.2 let everybody fly who had ever stood on a vehicle, to keep the server from throwing them out | As it was | Port, by decision 92 |
+| 210 | The upgrade for accuracy adds 3 in 100 | It added 3.0 to a number between 0 and 1: any catapult became perfect. Its text and its setting say percent | As it was; `"accuracy": 100` in `vehicle_upgrade_aim.json` brings it back | Port, by decision 92 |
 
 ## Missing content
 

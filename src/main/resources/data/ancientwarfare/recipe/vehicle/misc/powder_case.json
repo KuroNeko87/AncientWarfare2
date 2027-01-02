@@ -1,0 +1,18 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:explosives",
+ "ingredients": [
+  {
+   "tag": "c:ingots/iron",
+   "count": 4
+  },
+  {
+   "tag": "minecraft:wool",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:powder_case",
+  "count": 1
+ }
+}

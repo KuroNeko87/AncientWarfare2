@@ -152,6 +152,7 @@ def convert_nbt(item, nbt, notes):
         if "npcType" in nbt: out["ancientwarfarenpc:npc_kind"] = nbt.pop("npcType")
         if "npcStoredData" in nbt: notes.append(f"{item}: a packed-up person cannot be converted here; pack one up in 1.21.1"); nbt.pop("npcStoredData")
     if item == "ancientwarfareautomation:worksite_upgrade" and "upgrade" in nbt: out["ancientwarfareautomation:site_upgrade"] = nbt.pop("upgrade")
+    if item == "ancientwarfarevehicle:spawner" and "vehicle" in nbt: out["ancientwarfarevehicle:vehicle"] = {k: num(v) for k, v in nbt.pop("vehicle").items()}
     if item in ("ancientwarfarestructure:structure_builder", "ancientwarfarestructure:construction_plan") and "building" in nbt: out["ancientwarfarestructure:building"] = nbt.pop("building")
     if nbt:
         out["minecraft:custom_data"] = snbt(nbt)

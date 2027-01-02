@@ -24,7 +24,7 @@ public class UngatedResearchRecipe extends CustomRecipe {
 
 	private static Optional<ResearchRecipe> find(CraftingInput input, Level level) {
 		return AWCoreConfig.researchEnabled() ? Optional.empty()
-				: level.getRecipeManager().getRecipeFor(AWCoreRegistries.RESEARCH_CRAFTING.get(), input, level).map(RecipeHolder::value);
+				: level.getRecipeManager().getRecipesFor(AWCoreRegistries.RESEARCH_CRAFTING.get(), input, level).stream().map(RecipeHolder::value).filter(r -> r.counted() == null).findFirst(); // a table takes one from each place
 	}
 
 	private static Optional<ResearchRecipe> findOnServer(CraftingInput input) {

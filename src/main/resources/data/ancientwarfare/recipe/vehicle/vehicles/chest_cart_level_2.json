@@ -1,0 +1,27 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:trade",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:ironshod_wood",
+   "count": 3
+  },
+  {
+   "tag": "c:chests/wooden",
+   "count": 8
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:chest_cart",
+    "level": 2
+   }
+  }
+ }
+}

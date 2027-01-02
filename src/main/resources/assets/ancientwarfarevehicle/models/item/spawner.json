@@ -1,0 +1,635 @@
+{
+ "parent": "ancientwarfarevehicle:item/vehicle/catapult_stand_0",
+ "overrides": [
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 0
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 1
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 2
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 3
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 4
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 5
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 6
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 7
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 8
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 9
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_stand_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 10
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 11
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 12
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 13
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 14
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 15
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 16
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 17
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 18
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 19
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/catapult_mobile_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 20
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 21
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 22
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 23
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 24
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 25
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 26
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 27
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 28
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 29
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_stand_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 30
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 31
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 32
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 33
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 34
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 35
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 36
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 37
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 38
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 39
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/ballista_mobile_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 40
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/battering_ram_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 41
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/battering_ram_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 42
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/battering_ram_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 43
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/battering_ram_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 44
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/battering_ram_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 45
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 46
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 47
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 48
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 49
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 50
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 51
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 52
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 53
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 54
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_stand_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 55
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_mobile_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 56
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_mobile_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 57
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_mobile_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 58
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_mobile_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 59
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/cannon_mobile_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 60
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/hwacha_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 61
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/hwacha_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 62
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/hwacha_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 63
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/hwacha_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 64
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/hwacha_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 65
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 66
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 67
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 68
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 69
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 70
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_turret_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 71
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_turret_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 72
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_turret_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 73
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_turret_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 74
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_stand_turret_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 75
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_mobile_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 76
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_mobile_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 77
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_mobile_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 78
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_mobile_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 79
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_mobile_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 80
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_giant_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 81
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_giant_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 82
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_giant_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 83
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_giant_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 84
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/trebuchet_giant_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 85
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/chest_cart_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 86
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/chest_cart_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 87
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/chest_cart_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 88
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/chest_cart_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 89
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/chest_cart_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 90
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_ballista_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 91
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_ballista_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 92
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_ballista_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 93
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_ballista_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 94
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_ballista_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 95
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_catapult_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 96
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_catapult_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 97
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_catapult_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 98
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_catapult_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 99
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_catapult_4"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 100
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_transport_0"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 101
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_transport_1"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 102
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_transport_2"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 103
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_transport_3"
+  },
+  {
+   "predicate": {
+    "ancientwarfarevehicle:vehicle": 104
+   },
+   "model": "ancientwarfarevehicle:item/vehicle/boat_transport_4"
+  }
+ ]
+}

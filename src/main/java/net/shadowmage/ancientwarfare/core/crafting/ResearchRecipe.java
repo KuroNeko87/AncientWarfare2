@@ -1,5 +1,8 @@
 package net.shadowmage.ancientwarfare.core.crafting;
 
+import javax.annotation.Nullable;
+import java.util.Arrays;
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
@@ -31,6 +34,20 @@ public class ResearchRecipe implements Recipe<CraftingInput> {
 	}
 
 	public ResourceLocation research() {return research;}
+
+	/** Not null if places of the grid may have to hold several of a thing. */
+	@Nullable
+	public CountedRecipe counted() {return inner instanceof CountedRecipe c ? c : null;}
+
+	/** How many of {@link #grid} each place wants. */
+	public int count(int place) {
+		return inner instanceof CountedRecipe c && place < c.needed().size() ? c.needed().get(place).count() : 1;
+	}
+
+	/** What may lie in a place, in the right number, to show it. */
+	public List<ItemStack> shown(int place) {
+		return Arrays.stream(grid().get(place).getItems()).map(s -> s.copyWithCount(count(place))).toList();
+	}
 
 	public boolean isShaped() {return inner instanceof ShapedRecipe;}
 

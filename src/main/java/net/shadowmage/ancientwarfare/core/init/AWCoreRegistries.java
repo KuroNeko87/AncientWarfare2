@@ -106,6 +106,7 @@ public final class AWCoreRegistries {
 			() -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MOD_ID, "research_crafting")));
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> RESEARCH_SHAPED = SERIALIZERS.register("research_shaped", () -> new ResearchRecipe.Serializer<>(RecipeSerializer.SHAPED_RECIPE));
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> RESEARCH_SHAPELESS = SERIALIZERS.register("research_shapeless", () -> new ResearchRecipe.Serializer<>(RecipeSerializer.SHAPELESS_RECIPE));
+	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> RESEARCH_COUNTED = SERIALIZERS.register("research_counted", () -> new ResearchRecipe.Serializer<>(new net.shadowmage.ancientwarfare.core.crafting.CountedRecipe.Serializer()));
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> UNGATED_RESEARCH = SERIALIZERS.register("ungated_research", () -> new SimpleCraftingRecipeSerializer<>(UngatedResearchRecipe::new));
 
 	public static final DeferredHolder<LootPoolEntryType, LootPoolEntryType> REPLACED_ITEM_ENTRY = LOOT_ENTRIES.register("item", () -> new LootPoolEntryType(ReplacedItemEntry.CODEC));

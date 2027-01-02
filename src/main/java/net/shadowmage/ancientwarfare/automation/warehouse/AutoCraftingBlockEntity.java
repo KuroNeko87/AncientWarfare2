@@ -1,5 +1,6 @@
 package net.shadowmage.ancientwarfare.automation.warehouse;
 
+import net.shadowmage.ancientwarfare.core.crafting.CountedRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -171,9 +172,16 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 		}
 		NonNullList<ItemStack> shown = NonNullList.withSize(9, ItemStack.EMPTY);
 		for (int i = 0; i < 9; i++) {
-			shown.set(i, matrix.getStackInSlot(i).copyWithCount(1));
+			shown.set(i, matrix.getStackInSlot(i).copy());
 		}
 		CraftingInput.Positioned as = CraftingInput.ofPositioned(3, 3, shown);
+		int[] cost = CountedRecipe.cost(recipe, as.input());
+		for (int i = 0; i < 9; i++) {
+			if (!shown.get(i).isEmpty()) {
+				shown.get(i).setCount(cost[(i / 3 - as.top()) * as.input().width() + i % 3 - as.left()]);
+			}
+		}
+		as = CraftingInput.ofPositioned(3, 3, shown);
 		ItemStack wanted = recipe.assemble(as.input(), level.registryAccess());
 		if (wanted.isEmpty() || !wanted.isItemEnabled(level.enabledFeatures())) {
 			return null;
@@ -186,25 +194,21 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 			if (like.isEmpty()) {
 				continue;
 			}
-			int at = -1;
-			for (int k = 0; k < from.getSlots() && at < 0; k++) {
-				at = ItemStack.isSameItemSameComponents(from.getStackInSlot(k), like) ? k : -1;
-			}
+			boolean found = take(from, like);
 			int place = (i / 3 - as.top()) * as.input().width() + i % 3 - as.left();
-			if (at < 0 && ItemStack.matches(back.get(place), like)) {
+			if (!found && ItemStack.matches(back.get(place), like)) {
 				shownIsUsed[i] = true;
 				continue;
 			}
-			for (int k = 0; k < from.getSlots() && at < 0; k++) {
+			for (int k = 0; k < from.getSlots() && !found; k++) {
 				if (!from.getStackInSlot(k).isEmpty()) {
-					shown.set(i, from.getStackInSlot(k).copyWithCount(1));
-					at = recipe.matches(CraftingInput.of(3, 3, shown), level) ? k : -1;
+					shown.set(i, from.getStackInSlot(k).copyWithCount(like.getCount()));
+					found = recipe.matches(CraftingInput.of(3, 3, shown), level) && take(from, shown.get(i));
 				}
 			}
-			if (at < 0) {
+			if (!found) {
 				return null;
 			}
-			from.extractItem(at, 1, false);
 		}
 		as = CraftingInput.ofPositioned(3, 3, shown);
 		if (!recipe.matches(as.input(), level)) {
@@ -236,6 +240,21 @@ public class AutoCraftingBlockEntity extends WorkSiteBlockEntity {
 			}
 		}
 		return new Plan(from, to);
+	}
+
+	/** All of it, from several places if need be, or nothing. */
+	private static boolean take(ItemStackHandler from, ItemStack what) {
+		int there = 0;
+		for (int k = 0; k < from.getSlots(); k++) {
+			there += ItemStack.isSameItemSameComponents(from.getStackInSlot(k), what) ? from.getStackInSlot(k).getCount() : 0;
+		}
+		int left = there < what.getCount() ? 0 : what.getCount();
+		for (int k = 0; k < from.getSlots() && left > 0; k++) {
+			if (ItemStack.isSameItemSameComponents(from.getStackInSlot(k), what)) {
+				left -= from.extractItem(k, left, false).getCount();
+			}
+		}
+		return there >= what.getCount();
 	}
 
 	private static ItemStackHandler copy(ItemStackHandler of) {

@@ -1,5 +1,9 @@
 package net.shadowmage.ancientwarfare.core.menu;
 
+import java.util.function.Function;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
+import net.shadowmage.ancientwarfare.core.crafting.CountedRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -185,10 +189,14 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 			remaining.set((input.top() + i / input.input().width()) * 3 + input.left() + i % input.input().width(), leftovers.get(i));
 		}
 		CommonHooks.setCraftingPlayer(null);
+		int[] cost = CountedRecipe.cost(recipe, input.input());
 		for (int i = 0; i < 9; i++) {
-			ItemStack inGrid = grid.getStackInSlot(i);
-			if (!inGrid.isEmpty() && !takeFromStorage(inGrid)) {
-				grid.extractItem(i, 1, false);
+			int place = (i / 3 - input.top()) * input.input().width() + i % 3 - input.left();
+			ItemStack inGrid = grid.getStackInSlot(i).copy();
+			for (int n = 0; !inGrid.isEmpty() && n < cost[place]; n++) {
+				if (!takeFromStorage(inGrid)) {
+					grid.extractItem(i, 1, false);
+				}
 			}
 			ItemStack left = remaining.get(i);
 			if (!left.isEmpty()) {
@@ -288,12 +296,10 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 			inventory.setStackInSlot(i, player.getInventory().getItem(i).copy());
 		}
 		List<ItemStack> now = new ArrayList<>(9);
-		for (Ingredient ingredient : wanted) {
+		for (int i = 0; i < wanted.size(); i++) {
 			ItemStack found = ItemStack.EMPTY;
-			if (!ingredient.isEmpty()) {
-				found = takeOne(old, ingredient);
-				found = found.isEmpty() ? storage.takeOne(ingredient) : found;
-				found = found.isEmpty() ? takeOne(inventory, ingredient) : found;
+			if (!wanted.get(i).isEmpty()) {
+				found = take(List.of(w -> takeOne(old, w), storage::takeOne, w -> takeOne(inventory, w)), wanted.get(i), recipe instanceof ResearchRecipe gated ? gated.count(i) : 1, old);
 				if (found.isEmpty()) {
 					return TransferResult.MISSING_ITEMS;
 				}
@@ -315,6 +321,45 @@ public abstract class CraftingMenu<T extends StationBlockEntity> extends Station
 		}
 		broadcastChanges();
 		return TransferResult.DONE;
+	}
+
+	/** Several of one kind, whichever there is enough of. */
+	private static ItemStack take(List<Function<Ingredient, ItemStack>> sources, Ingredient wanted, int count, ItemStackHandler old) {
+		List<ItemStack> tooFew = new ArrayList<>();
+		ItemStack out = ItemStack.EMPTY;
+		for (Ingredient now = wanted; out.isEmpty(); ) {
+			ItemStack first = one(sources, now);
+			if (first.isEmpty()) {
+				break;
+			}
+			Ingredient same = DataComponentIngredient.of(true, first);
+			ItemStack pile = first.copyWithCount(1);
+			while (pile.getCount() < count && !one(sources, same).isEmpty()) {
+				pile.grow(1);
+			}
+			if (pile.getCount() == count) {
+				out = pile;
+			} else {
+				tooFew.add(pile);
+				now = DifferenceIngredient.of(now, same);
+			}
+		}
+		for (ItemStack back : tooFew) { // another ingredient may want them; the old grid is put away in the end
+			if (!ItemHandlerHelper.insertItemStacked(old, back, false).isEmpty()) {
+				return ItemStack.EMPTY;
+			}
+		}
+		return out;
+	}
+
+	private static ItemStack one(List<Function<Ingredient, ItemStack>> sources, Ingredient wanted) {
+		for (Function<Ingredient, ItemStack> source : sources) {
+			ItemStack found = source.apply(wanted);
+			if (!found.isEmpty()) {
+				return found;
+			}
+		}
+		return ItemStack.EMPTY;
 	}
 
 	private static ItemStack takeOne(ItemStackHandler source, Ingredient ingredient) {

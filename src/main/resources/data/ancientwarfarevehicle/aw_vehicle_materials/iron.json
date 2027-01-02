@@ -1,0 +1,39 @@
+{
+ "levels": [
+  {
+   "health": 0.75,
+   "speed": 0.85,
+   "turning": 0.85,
+   "weight": 1.25,
+   "accuracy": 0.85
+  },
+  {
+   "health": 1,
+   "speed": 1,
+   "turning": 1,
+   "weight": 1,
+   "accuracy": 0.9
+  },
+  {
+   "health": 1.2,
+   "speed": 1.15,
+   "turning": 1.15,
+   "weight": 1.1,
+   "accuracy": 0.93
+  },
+  {
+   "health": 1.4,
+   "speed": 1.05,
+   "turning": 1.05,
+   "weight": 1.3,
+   "accuracy": 0.96
+  },
+  {
+   "health": 2,
+   "speed": 0.95,
+   "turning": 0.95,
+   "weight": 1.7,
+   "accuracy": 1
+  }
+ ]
+}

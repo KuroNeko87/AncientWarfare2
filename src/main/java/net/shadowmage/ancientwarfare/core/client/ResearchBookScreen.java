@@ -175,7 +175,7 @@ public class ResearchBookScreen extends BookScreen {
 		if (open) { // who has not researched it sees only what it is
 			var grid = recipe.grid();
 			for (int i = 0; i < 9; i++) {
-				item(graphics, shown(grid.get(i)), BOX_X + i % 3 * 18, LIST_Y + i / 3 * 18, mouseX, mouseY);
+				item(graphics, shown(grid.get(i)).copyWithCount(recipe.count(i)), BOX_X + i % 3 * 18, LIST_Y + i / 3 * 18, mouseX, mouseY);
 			}
 			graphics.drawString(font, "\u2192", BOX_X + 64, LIST_Y + 23, TEXT, false);
 		}

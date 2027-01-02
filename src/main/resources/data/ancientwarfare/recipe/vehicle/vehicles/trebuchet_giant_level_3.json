@@ -1,0 +1,34 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:siege_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:iron_core_wood",
+   "count": 20
+  },
+  {
+   "tag": "c:strings",
+   "count": 24
+  },
+  {
+   "tag": "c:leathers",
+   "count": 12
+  },
+  {
+   "item": "ancientwarfarevehicle:counter_weight_unit"
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:trebuchet_giant",
+    "level": 3
+   }
+  }
+ }
+}

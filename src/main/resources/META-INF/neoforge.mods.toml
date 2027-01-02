@@ -72,3 +72,17 @@ type="required"
 versionRange="[${mod_version}]"
 ordering="AFTER"
 side="BOTH"
+
+[[mods]]
+modId="ancientwarfarevehicle"
+version="${mod_version}"
+displayName="Ancient Warfare 2: Vehicles"
+authors="Shadowmage, P3pp3rF1y, blahthebiste and the Ancient Warfare 2 contributors; 1.21.1 port by KuroNeko87"
+description='''Siege engines, carts and boats. Part of Ancient Warfare 2.'''
+
+[[dependencies.ancientwarfarevehicle]]
+modId="ancientwarfarenpc"
+type="required"
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"

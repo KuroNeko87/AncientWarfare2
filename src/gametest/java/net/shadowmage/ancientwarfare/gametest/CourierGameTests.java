@@ -279,7 +279,7 @@ public class CourierGameTests {
 			int sent = count(mail.outgoing, Items.WHEAT);
 			int all = there + sent + count(npc.container(source.getBlockPos(), Direction.UP), Items.WHEAT) + (npc.getMainHandItem().isEmpty() ? 0 : count(npc.getMainHandItem(), Items.WHEAT));
 			check(all == 300 && strange.outgoing.getStackInSlot(0).getCount() == 30 && count(strange.outgoing, Items.WHEAT) == 0, "there are " + all + " wheat now");
-			h.assertTrue(there == 150 && sent == 150, "so far " + there + " and " + sent);
+			h.assertTrue(there == 150 && sent == 150, "at " + h.getLevel().getDayTime() + " so far " + there + " and " + sent);
 			check(npc.levels().progress(npc.trade()) > 0 || npc.levels().level() > 0, "learned nothing");
 			ItemStack contract = npc.packUp();
 			check(!contract.isEmpty(), "packing up");
@@ -371,7 +371,7 @@ public class CourierGameTests {
 			IItemHandler left = npc.container(purse.getBlockPos(), Direction.UP);
 			IItemHandler got = npc.container(goods.getBlockPos(), Direction.UP);
 			check(count(pack, Items.EMERALD) + count(left, Items.EMERALD) == 30 && count(pack, Items.BREAD) + count(got, Items.BREAD) == 131, "something is gone, or there twice");
-			h.assertTrue(!npc.hungry() && count(left, Items.EMERALD) == 25 && count(pack, Items.BREAD) == 70, "so far " + count(left, Items.EMERALD) + " and " + count(pack, Items.BREAD));
+			h.assertTrue(!npc.hungry() && count(left, Items.EMERALD) == 25 && count(pack, Items.BREAD) == 70, "at " + h.getLevel().getDayTime() + " so far " + count(left, Items.EMERALD) + " and " + count(pack, Items.BREAD));
 			h.assertTrue(npc.position().distanceTo(stop.east(6).above().getBottomCenter()) < 3.5D, "not at the next stop yet");
 		});
 	}

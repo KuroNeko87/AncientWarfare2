@@ -51,7 +51,7 @@ public class ResearchRecipeCategory implements IRecipeCategory<RecipeHolder<Rese
 		ResearchRecipe recipe = holder.value();
 		NonNullList<Ingredient> grid = recipe.grid();
 		for (int i = 0; i < 9; i++) {
-			builder.addSlot(RecipeIngredientRole.INPUT, 1 + i % 3 * 18, 1 + i / 3 * 18).setBackground(slot, -1, -1).addIngredients(grid.get(i));
+			builder.addSlot(RecipeIngredientRole.INPUT, 1 + i % 3 * 18, 1 + i / 3 * 18).setBackground(slot, -1, -1).addItemStacks(grid.get(i).isEmpty() ? java.util.List.of() : recipe.shown(i));
 		}
 		builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 19).setBackground(slot, -1, -1)
 				.addItemStack(recipe.getResultItem(Minecraft.getInstance().level.registryAccess()));

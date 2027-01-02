@@ -1,0 +1,75 @@
+{
+ "material": "ancientwarfarevehicle:wood",
+ "moves_on": "water",
+ "width": 2.7,
+ "height": 1.4,
+ "health": 100,
+ "weight": 1000,
+ "speed": 6.2,
+ "turning": 40,
+ "rider": {
+  "forward": -1,
+  "up": 0.55
+ },
+ "bays": {
+  "ammunition": 6,
+  "upgrade": 3,
+  "armor": 3
+ },
+ "weapon": {
+  "mechanism": "ballista",
+  "pitch": [
+   -15,
+   15
+  ],
+  "aims": "pitch",
+  "turret": 180,
+  "launch_speed": 42,
+  "accuracy": 0.98,
+  "most_weight": 2,
+  "pivot": {
+   "forward": 1.4375,
+   "up": 1.325
+  },
+  "reload": {
+   "sound": "ancientwarfarevehicle:ballista_reload",
+   "volume": 1
+  },
+  "fire": {
+   "sound": "ancientwarfarevehicle:ballista_launch",
+   "volume": 6
+  }
+ },
+ "ammunition": [
+  "ancientwarfarevehicle:ammo_ballista_bolt",
+  "ancientwarfarevehicle:ammo_ballista_bolt_flame",
+  "ancientwarfarevehicle:ammo_ballista_bolt_explosive",
+  "ancientwarfarevehicle:ammo_ballista_bolt_iron"
+ ],
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_speed",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_down",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_up",
+  "ancientwarfarevehicle:vehicle_upgrade_turret_pitch",
+  "ancientwarfarevehicle:vehicle_upgrade_power",
+  "ancientwarfarevehicle:vehicle_upgrade_reload",
+  "ancientwarfarevehicle:vehicle_upgrade_aim",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_obsidian",
+  "ancientwarfarevehicle:armor_iron"
+ ],
+ "engineers": {
+  "may_use": true,
+  "nearest_target": 5,
+  "ammunition": [
+   "ancientwarfarevehicle:ammo_ballista_bolt",
+   "ancientwarfarevehicle:ammo_ballista_bolt",
+   "ancientwarfarevehicle:ammo_ballista_bolt_flame"
+  ]
+ },
+ "traits": [
+  "torsion",
+  "boat",
+  "fullturret"
+ ]
+}

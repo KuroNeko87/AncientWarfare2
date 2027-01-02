@@ -128,7 +128,7 @@ public class WorldgenGameTests {
 
 	/** Beyond the walls of the tests, where nobody has built. */
 	private static BlockPos wild(GameTestHelper h, int which) {
-		BlockPos at = h.absolutePos(BlockPos.ZERO).offset(0, 0, 4000 + which * 400);
+		BlockPos at = h.absolutePos(BlockPos.ZERO).offset(0, 0, 4000 + which * 4000);
 		EncounterGameTests.wake(h, at, 64);
 		return new BlockPos(at.getX(), Ground.top(h.getLevel(), at.getX(), at.getZ(), false), at.getZ());
 	}
@@ -199,7 +199,8 @@ public class WorldgenGameTests {
 			}
 		});
 		check(force(h, strict, flat, Rotation.NONE) == Site.Refusal.SURROUNDINGS, "a slope too steep was taken");
-		check(force(h, house, flat, Rotation.CLOCKWISE_90) == null, "the slope was refused");
+		Site.Refusal why = force(h, house, flat, Rotation.CLOCKWISE_90);
+		check(why == null, "the slope was refused: " + why);
 		h.succeedWhen(() -> {
 			StructureRecords.Entry entry = stands(h, house, flat);
 			check(entry != null, "not built yet");

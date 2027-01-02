@@ -81,7 +81,8 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | T-89 | Keys, construction tool, lake builder, info tool, skins of players | Linux, dev server, client | `runGameTestServer`, `-Psmoke=books` | 295 of 295; 11 of 11 checks with real key presses, pictures looked at. The skin is that of the player himself; one from Mojang was not fetched | `3500e6cd0` |
 | T-90 | The example datapack that changes one entry of every kind, switched on and off in a running world | Linux, dev server | `runGameTestServer` | 296 of 296: everything counts, what needs another mod waits, the defaults come back | `9b3cb8037`, alpha 14 |
 | T-91 | The checkpoint of M6b: everything | Linux and Windows | `tools\verify\verify-aw2.ps1` | All 15 parts passed: 296 of 296 game tests in development, with Create, Spell Engine, Better Combat and with the finished jar; server, claims, restart; 121, 41, 19, 11 and 6 client checks. Windows (`e6848eb78`): 14 of 15 passed; V4-client was thrown out of its world after 2 checks, BUG-M6B-03, and waited 20 minutes | `3f64f50b5`, alpha 14 |
-| T-92 | The correction of BUG-M6B-03: everything again | Linux; V4-client follows on Windows | `tools\verify\verify-aw2.ps1`, there with `-Only V4-client` | All 15 parts passed: 297 of 297 game tests four times in development and with the finished jar; 121, 41, 19, 11 and 6 client checks. A client thrown out on purpose ends its test after a minute and says why | `a047316d5`, alpha 14.1 |
+| T-92 | The correction of BUG-M6B-03: everything again | Linux; V4-client on Windows | `tools\verify\verify-aw2.ps1`, there with `-Only V4-client` | All 15 parts passed: 297 of 297 game tests four times in development and with the finished jar; 121, 41, 19, 11 and 6 client checks. A client thrown out on purpose ends its test after a minute and says why. Windows, 2027-01-01 (`9d8b217e0`): V4-client passed with 121 checks in 8 minutes, so the checkpoint of M6b is complete | `a047316d5`, alpha 14.1 |
+| T-93 | M7-1: 21 vehicles in five materials, saving, driving, floating, bays, packing up, claims, broken files, recipes that take several from one place | Linux, dev server and client | `runGameTestServer`, `runClient -Psmoke=vehicles` | 306 of 306 three times; 11 client checks and a look at the pictures. Not run: Windows, a person, a dedicated server | after alpha 14.1 |
 
 ## Automated, 1.20.1
 
@@ -119,6 +120,7 @@ NeoForge 21.1.269, Java 21. Everything further below was run on 1.20.1 and says 
 | P-02 | Owner, alpha 2, with Better Combat: watchtower in survival | No errors; two findings, BUG-M2C-03, -04 |
 | P-03 | Owner, alpha 5, Windows, own test instance: undo with a chest in the way, trading, a guarded chest | "All seems good". No findings |
 | P-04 | Owner, alpha 7, Windows, own test instance: posing a statue, spawner and loot chest through their windows | "All good on my end". No findings |
+| P-05 | Owner, alpha 14.1, Windows, 2027-01-02: the checkpoint of M6b | "All clear". No findings |
 
 ## Never run
 

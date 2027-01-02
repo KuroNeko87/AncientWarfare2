@@ -1,0 +1,55 @@
+{
+ "material": "ancientwarfarevehicle:wood",
+ "moves_on": "land",
+ "width": 2.7,
+ "height": 2.1,
+ "health": 100,
+ "weight": 1000,
+ "speed": 4.5,
+ "turning": 20,
+ "rider": {
+  "side": 0.325,
+  "up": 0.65
+ },
+ "bays": {
+  "ammunition": 6,
+  "upgrade": 3,
+  "armor": 6
+ },
+ "weapon": {
+  "mechanism": "ram",
+  "pitch": [
+   0,
+   0
+  ],
+  "launch_speed": 0,
+  "accuracy": 0.99,
+  "most_weight": 10,
+  "pivot": {
+   "forward": 2.6,
+   "side": -0.3,
+   "up": 1.8
+  },
+  "fire": {
+   "sound": "ancientwarfarevehicle:battering_ram_launch",
+   "volume": 2
+  }
+ },
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_speed",
+  "ancientwarfarevehicle:vehicle_upgrade_reload",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_iron",
+  "ancientwarfarevehicle:armor_obsidian"
+ ],
+ "engineers": {
+  "may_use": true,
+  "nearest_target": 1
+ },
+ "traits": [
+  "weight",
+  "mobile",
+  "noturret",
+  "ram"
+ ]
+}

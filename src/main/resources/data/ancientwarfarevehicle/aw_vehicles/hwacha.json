@@ -1,0 +1,69 @@
+{
+ "material": "ancientwarfarevehicle:wood",
+ "moves_on": "land",
+ "width": 2,
+ "height": 2,
+ "health": 100,
+ "weight": 1000,
+ "speed": 3.5,
+ "turning": 20,
+ "rider": {
+  "forward": -1.4,
+  "up": 0.35,
+  "stands": true
+ },
+ "bays": {
+  "ammunition": 6,
+  "upgrade": 3,
+  "armor": 3
+ },
+ "weapon": {
+  "mechanism": "rockets",
+  "pitch": [
+   39,
+   39
+  ],
+  "aims": "power",
+  "launch_speed": 42,
+  "accuracy": 0.75,
+  "most_weight": 1,
+  "pivot": {
+   "up": 0.5
+  },
+  "muzzle": {
+   "forward": -1
+  }
+ },
+ "ammunition": [
+  "ancientwarfarevehicle:ammo_hwacha_rocket",
+  "ancientwarfarevehicle:ammo_hwacha_rocket_flame",
+  "ancientwarfarevehicle:ammo_hwacha_rocket_explosive",
+  "ancientwarfarevehicle:ammo_hwacha_rocket_airburst"
+ ],
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_aim",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_down",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_up",
+  "ancientwarfarevehicle:vehicle_upgrade_power",
+  "ancientwarfarevehicle:vehicle_upgrade_reload",
+  "ancientwarfarevehicle:vehicle_upgrade_speed",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_iron",
+  "ancientwarfarevehicle:armor_obsidian"
+ ],
+ "engineers": {
+  "may_use": true,
+  "nearest_target": 5,
+  "ammunition": [
+   "ancientwarfarevehicle:ammo_hwacha_rocket",
+   "ancientwarfarevehicle:ammo_hwacha_rocket",
+   "ancientwarfarevehicle:ammo_hwacha_rocket"
+  ]
+ },
+ "traits": [
+  "gunpowder",
+  "mobile",
+  "noturret",
+  "barrage"
+ ]
+}

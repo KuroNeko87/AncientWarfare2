@@ -1,0 +1,361 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://raw.githubusercontent.com/KuroNeko87/AncientWarfare2/port/1.21.1/docs/schemas/aw_vehicles.schema.json",
+ "title": "Ancient Warfare 2: Vehicle",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "neoforge:conditions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "NeoForge conditions: the file is used only if all are true"
+  },
+  "comment": {
+   "description": "For people. Ignored"
+  },
+  "looks_like": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "Whose model, pictures and icon it has. Default: its own"
+  },
+  "material": {
+   "type": "string",
+   "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$",
+   "description": "A file of aw_vehicle_materials"
+  },
+  "moves_on": {
+   "enum": [
+    "land",
+    "water"
+   ]
+  },
+  "width": {
+   "type": "number",
+   "minimum": 0.5,
+   "maximum": 8
+  },
+  "height": {
+   "type": "number",
+   "minimum": 0.5,
+   "maximum": 8
+  },
+  "health": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 1000000
+  },
+  "weight": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 1000000,
+   "description": "Armor makes it heavier, and slower"
+  },
+  "speed": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 40,
+   "description": "Blocks a second"
+  },
+  "turning": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 360,
+   "description": "Degrees a second"
+  },
+  "rider": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "forward": {
+     "type": "number",
+     "minimum": -32,
+     "maximum": 32
+    },
+    "side": {
+     "type": "number",
+     "minimum": -32,
+     "maximum": 32,
+     "description": "To the right"
+    },
+    "up": {
+     "type": "number",
+     "minimum": -32,
+     "maximum": 32
+    },
+    "stands": {
+     "type": "boolean"
+    },
+    "turns_with_turret": {
+     "type": "boolean"
+    }
+   }
+  },
+  "bays": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "ammunition": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "upgrade": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "armor": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "storage": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 540
+    }
+   }
+  },
+  "weapon": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mechanism",
+    "pitch"
+   ],
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "mechanism": {
+     "enum": [
+      "ballista",
+      "catapult",
+      "trebuchet",
+      "cannon",
+      "rockets",
+      "ram"
+     ]
+    },
+    "pitch": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[lowest, highest], in degrees"
+    },
+    "aims": {
+     "enum": [
+      "nothing",
+      "pitch",
+      "power"
+     ]
+    },
+    "turret": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 180,
+     "description": "How far it turns to each side"
+    },
+    "launch_speed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 200,
+     "description": "Blocks a second"
+    },
+    "accuracy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "most_weight": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000,
+     "description": "Of a shot, in kg"
+    },
+    "reload_ticks": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 72000,
+     "description": "Default 100"
+    },
+    "pivot": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "forward": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32
+      },
+      "side": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32,
+       "description": "To the right"
+      },
+      "up": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32
+      }
+     },
+     "description": "Where it turns"
+    },
+    "muzzle": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "forward": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32
+      },
+      "side": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32,
+       "description": "To the right"
+      },
+      "up": {
+       "type": "number",
+       "minimum": -32,
+       "maximum": 32
+      }
+     },
+     "description": "Where the shot leaves it, seen from the pivot"
+    },
+    "fire": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sound"
+     ],
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "sound": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "volume": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 16
+      }
+     }
+    },
+    "reload": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sound"
+     ],
+     "properties": {
+      "$schema": {
+       "type": "string"
+      },
+      "sound": {
+       "type": "string",
+       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+      },
+      "volume": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 16
+      }
+     }
+    }
+   }
+  },
+  "ammunition": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   }
+  },
+  "oversized_ammunition": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Only if the server allows it"
+  },
+  "upgrades": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+   },
+   "description": "Upgrades and armor it takes"
+  },
+  "engineers": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "$schema": {
+     "type": "string"
+    },
+    "may_use": {
+     "type": "boolean"
+    },
+    "nearest_target": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "ammunition": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+     },
+     "description": "What engineers of factions shoot, by rank"
+    }
+   }
+  },
+  "traits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Lines in its description"
+  }
+ },
+ "if": {
+  "required": [
+   "neoforge:conditions"
+  ],
+  "maxProperties": 1
+ },
+ "else": {
+  "required": [
+   "material"
+  ]
+ }
+}

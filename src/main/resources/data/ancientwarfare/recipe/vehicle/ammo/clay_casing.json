@@ -1,0 +1,17 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:ballistics",
+ "ingredients": [
+  {
+   "item": "minecraft:clay",
+   "count": 4
+  },
+  {
+   "tag": "minecraft:wool"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:clay_casing",
+  "count": 8
+ }
+}

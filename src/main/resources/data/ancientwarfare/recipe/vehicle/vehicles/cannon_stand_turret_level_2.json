@@ -1,0 +1,30 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:advanced_siege_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:tempered_iron",
+   "count": 5
+  },
+  {
+   "item": "ancientwarfarevehicle:powder_case",
+   "count": 2
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  },
+  {
+   "item": "ancientwarfarevehicle:turret_components"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:cannon_stand_turret",
+    "level": 2
+   }
+  }
+ }
+}

@@ -217,6 +217,16 @@ All in `d3ffdbc93`.
 
 - A player could be thrown out of the world with "Failed to encode packet" when his research changed, for example while choosing goals at the bench. Rare, and since the first version for NeoForge, alpha 9 (`a047316d5`).
 
+### Different between alpha 14.1 and alpha 15
+
+- The siege engines, carts and boats of 1.12.2 are there: 21 kinds in five materials, with their parts, upgrades, armor, ammunition and 186 recipes. They can be made, put down, driven on land and water, filled, and packed up with what is left of their health.
+- What a vehicle is, its materials and its upgrades are datapack files; how it looks is in resource packs.
+- In claimed land nobody uses or puts down a vehicle without the right to. 1.12.2 asked nobody.
+- Only the driver steers. In 1.12.2 a client could steer, fire and pack up any vehicle on the server.
+- Nobody can fly after standing on a vehicle, as everybody could in 1.12.2.
+- The upgrade for accuracy adds 3 in 100. In 1.12.2 it added 3 to a number between 0 and 1, so one of them made every shot perfect.
+- The keys for driving are also those of chat, offhand and so on. While somebody drives, they only drive.
+
 ### Different between alpha 13 and alpha 13.1
 
 - People sit in the saddle as deep as players do, as in 1.12.2. They floated above horses, polar bears and pigs in all alphas.
@@ -274,7 +284,7 @@ Nothing below was edited by hand. Scripts in `tools/` read the 1.12.2 files and 
 
 ### Not in this port yet
 
-Siege engines, vehicles, and all translations but English. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
+Siege engines do not shoot yet, and nobody but players uses them. [docs/parity.md](docs/parity.md) compares feature by feature and [docs/BACKLOG.md](docs/BACKLOG.md) gives the order.
 
 ### Settings
 
@@ -286,6 +296,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2027-01-02 | `PENDING`, after alpha 14.1 | M7-1: all vehicles can be made, placed, driven, filled and packed up. Recipes may take several things from one place of the grid |
 | 2027-01-01 | `2a17113da`, alpha 13 | Soldiers with a raised shield no longer stop the server when their enemy is suddenly gone; that could happen in alpha 12.2. They keep fighting whom they were told to fight |
 | 2026-12-31 | `46bdb86a1`, alpha 13 | A world can be closed while buildings of new land are pending; since alpha 12.1 that could hang. Looking for a place for a town has a thread of its own. Pictures of a town in the client script |
 | 2026-12-31 | `986bae93d`, after alpha 12.2 | M6a-4: towns. Empire, Norska, Nogg, Sarkonid and the undead, walled and open, with streets, halls, houses, lamps and outskirts; kinds of towns are data files, and `.awt` files of 1.12.2 can be converted. `/aw worldgen towns` and `town`. Items in buildings are no longer lost for an enchantment nobody can name. Buildings of new land no longer wait a minute for each other: two of them, or two steps of one, dropped the chunk they shared |

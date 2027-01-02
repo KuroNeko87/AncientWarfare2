@@ -1,0 +1,9 @@
+{
+ "bay": "armor",
+ "protection": {
+  "general": 2.5,
+  "fire": 2.5,
+  "explosion": 7
+ },
+ "weight": 50
+}

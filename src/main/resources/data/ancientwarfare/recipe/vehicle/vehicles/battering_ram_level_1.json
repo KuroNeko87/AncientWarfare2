@@ -1,0 +1,32 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:siege_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:treated_wood"
+  },
+  {
+   "item": "ancientwarfarevehicle:mobility_unit"
+  },
+  {
+   "tag": "c:strings",
+   "count": 8
+  },
+  {
+   "item": "ancientwarfarevehicle:counter_weight_unit"
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:battering_ram",
+    "level": 1
+   }
+  }
+ }
+}

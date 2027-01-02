@@ -1,0 +1,35 @@
+{
+ "material": "ancientwarfarevehicle:wood",
+ "moves_on": "land",
+ "width": 2.7,
+ "height": 1.8,
+ "health": 100,
+ "weight": 1000,
+ "speed": 3.7,
+ "turning": 35,
+ "rider": {
+  "forward": 2.85,
+  "up": 0.35,
+  "stands": true
+ },
+ "bays": {
+  "upgrade": 6,
+  "armor": 6,
+  "storage": 216
+ },
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_speed",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_obsidian",
+  "ancientwarfarevehicle:armor_iron"
+ ],
+ "engineers": {
+  "may_use": false
+ },
+ "traits": [
+  "noweapon",
+  "mobile",
+  "noturret",
+  "storage"
+ ]
+}

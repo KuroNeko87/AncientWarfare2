@@ -1,0 +1,20 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:explosives",
+ "ingredients": [
+  {
+   "tag": "c:gunpowders",
+   "count": 2
+  },
+  {
+   "item": "minecraft:coal"
+  },
+  {
+   "tag": "c:strings"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:explosive_charge",
+  "count": 8
+ }
+}

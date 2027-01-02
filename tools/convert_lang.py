@@ -38,7 +38,7 @@ for f in sorted(old.glob("*.lang")):
     if language == "en_us":
         continue
     words = read(f)
-    for mod in ("ancientwarfarestructure", "ancientwarfarenpc", "ancientwarfareautomation"):
+    for mod in ("ancientwarfarestructure", "ancientwarfarenpc", "ancientwarfareautomation", "ancientwarfarevehicle"):
         path = port / mod / "lang" / f"{language}.json"
         there = json.loads(path.read_text("utf-8")) if path.exists() else {}
         ours = json.loads((port / mod / "lang/en_us.json").read_text("utf-8"))

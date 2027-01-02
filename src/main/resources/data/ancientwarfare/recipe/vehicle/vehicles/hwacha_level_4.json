@@ -1,0 +1,26 @@
+{
+ "type": "ancientwarfare:research_counted",
+ "research": "ancientwarfare:advanced_siege_warfare",
+ "ingredients": [
+  {
+   "item": "ancientwarfarevehicle:rough_iron",
+   "count": 4
+  },
+  {
+   "item": "ancientwarfarevehicle:powder_case"
+  },
+  {
+   "item": "ancientwarfarevehicle:equipment_bay"
+  }
+ ],
+ "result": {
+  "id": "ancientwarfarevehicle:spawner",
+  "count": 1,
+  "components": {
+   "ancientwarfarevehicle:vehicle": {
+    "kind": "ancientwarfarevehicle:hwacha",
+    "level": 4
+   }
+  }
+ }
+}

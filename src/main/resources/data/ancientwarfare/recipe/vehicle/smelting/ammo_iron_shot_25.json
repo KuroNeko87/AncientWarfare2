@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "ancientwarfarevehicle:ammo_iron_shot_25"
+ },
+ "result": {
+  "id": "minecraft:iron_nugget",
+  "count": 19
+ },
+ "experience": 0.1,
+ "cookingtime": 200
+}

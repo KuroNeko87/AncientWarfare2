@@ -1,0 +1,97 @@
+{
+ "material": "ancientwarfarevehicle:wood",
+ "moves_on": "land",
+ "width": 2.7,
+ "height": 2.7,
+ "health": 100,
+ "weight": 1000,
+ "speed": 0,
+ "turning": 10,
+ "rider": {
+  "forward": 1.275,
+  "up": 0.55,
+  "turns_with_turret": true
+ },
+ "bays": {
+  "ammunition": 6,
+  "upgrade": 3,
+  "armor": 3
+ },
+ "weapon": {
+  "mechanism": "trebuchet",
+  "pitch": [
+   70,
+   70
+  ],
+  "aims": "power",
+  "turret": 45,
+  "launch_speed": 40,
+  "accuracy": 0.85,
+  "most_weight": 10,
+  "pivot": {
+   "up": 8.4375
+  },
+  "fire": {
+   "sound": "ancientwarfarevehicle:trebuchet_launch",
+   "volume": 6
+  },
+  "reload": {
+   "sound": "ancientwarfarevehicle:trebuchet_reload",
+   "volume": 2
+  }
+ },
+ "ammunition": [
+  "ancientwarfarevehicle:ammo_stone_shot_10",
+  "ancientwarfarevehicle:ammo_stone_shot_15",
+  "ancientwarfarevehicle:ammo_flame_shot_10",
+  "ancientwarfarevehicle:ammo_flame_shot_15",
+  "ancientwarfarevehicle:ammo_pebble_shot_10",
+  "ancientwarfarevehicle:ammo_pebble_shot_15",
+  "ancientwarfarevehicle:ammo_cluster_shot_10",
+  "ancientwarfarevehicle:ammo_cluster_shot_15",
+  "ancientwarfarevehicle:ammo_explosive_shot_10",
+  "ancientwarfarevehicle:ammo_explosive_shot_15",
+  "ancientwarfarevehicle:ammo_explosive_shot_10_big",
+  "ancientwarfarevehicle:ammo_explosive_shot_15_big",
+  "ancientwarfarevehicle:ammo_napalm_shot_10",
+  "ancientwarfarevehicle:ammo_napalm_shot_15"
+ ],
+ "oversized_ammunition": [
+  "ancientwarfarevehicle:ammo_stone_shot_30",
+  "ancientwarfarevehicle:ammo_stone_shot_45",
+  "ancientwarfarevehicle:ammo_flame_shot_30",
+  "ancientwarfarevehicle:ammo_flame_shot_45",
+  "ancientwarfarevehicle:ammo_pebble_shot_30",
+  "ancientwarfarevehicle:ammo_pebble_shot_45",
+  "ancientwarfarevehicle:ammo_cluster_shot_30",
+  "ancientwarfarevehicle:ammo_cluster_shot_45",
+  "ancientwarfarevehicle:ammo_explosive_shot_30",
+  "ancientwarfarevehicle:ammo_explosive_shot_45",
+  "ancientwarfarevehicle:ammo_explosive_shot_30_big",
+  "ancientwarfarevehicle:ammo_explosive_shot_45_big"
+ ],
+ "upgrades": [
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_down",
+  "ancientwarfarevehicle:vehicle_upgrade_pitch_up",
+  "ancientwarfarevehicle:vehicle_upgrade_power",
+  "ancientwarfarevehicle:vehicle_upgrade_reload",
+  "ancientwarfarevehicle:vehicle_upgrade_aim",
+  "ancientwarfarevehicle:armor_stone",
+  "ancientwarfarevehicle:armor_iron",
+  "ancientwarfarevehicle:armor_obsidian"
+ ],
+ "engineers": {
+  "may_use": true,
+  "nearest_target": 5,
+  "ammunition": [
+   "ancientwarfarevehicle:ammo_stone_shot_10",
+   "ancientwarfarevehicle:ammo_stone_shot_10",
+   "ancientwarfarevehicle:ammo_stone_shot_10"
+  ]
+ },
+ "traits": [
+  "weight",
+  "fixed",
+  "midturret"
+ ]
+}
