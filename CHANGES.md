@@ -300,7 +300,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
-| 2027-01-02 | `PENDING`, after alpha 14.1 | M7-2 and M7-3: siege engines are loaded, aimed and fired, by looking or with the keys of 1.12.2; rams ram |
+| 2027-01-02 | `5c6f8b61f`, after alpha 14.1 | M7-2 and M7-3: siege engines are loaded, aimed and fired, by looking or with the keys of 1.12.2; rams ram |
 | 2027-01-02 | `f401df7a8`, after alpha 14.1 | M7-1: all vehicles can be made, placed, driven, filled and packed up. Recipes may take several things from one place of the grid |
 | 2027-01-01 | `2a17113da`, alpha 13 | Soldiers with a raised shield no longer stop the server when their enemy is suddenly gone; that could happen in alpha 12.2. They keep fighting whom they were told to fight |
 | 2026-12-31 | `46bdb86a1`, alpha 13 | A world can be closed while buildings of new land are pending; since alpha 12.1 that could hang. Looking for a place for a town has a thread of its own. Pictures of a town in the client script |
