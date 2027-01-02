@@ -622,6 +622,13 @@ public class VehicleGameTests {
 			npc.obey(CommandBatonItem.Mode.CLEAR, null, null);
 		});
 		h.runAtTickTime(800, () -> {
+			ServerPlayer stranger = EncounterGameTests.player(h, new BlockPos(13, 2, 1));
+			stranger.setInvulnerable(false);
+			boolean before = h.getLevel().getServer().isPvpAllowed();
+			h.getLevel().getServer().setPvpAllowed(false);
+			boolean spared = Shooter.of(h.getLevel(), npc).spares(stranger);
+			h.getLevel().getServer().setPvpAllowed(before);
+			check(spared, "hurts players where players may not fight");
 			check(npc.getVehicle() == v, "does not come back");
 			npc.setFood(0);
 		});

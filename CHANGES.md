@@ -303,6 +303,7 @@ Newest first. One entry per pushed milestone.
 
 | Date | Commit | What |
 |---|---|---|
+| 2027-01-02 | `PENDING`, alpha 15 | Hired siege engineers hurt other players only where players may fight; shots of players in adventure mode change nothing |
 | 2027-01-02 | `ded893a57`, alpha 15 | M7-4 to M7-6: siege engineers, engines in old buildings, files that make any item ammunition, a battle of 20 engines and 60 people measured |
 | 2027-01-02 | `5c6f8b61f`, after alpha 14.1 | M7-2 and M7-3: siege engines are loaded, aimed and fired, by looking or with the keys of 1.12.2; rams ram |
 | 2027-01-02 | `f401df7a8`, after alpha 14.1 | M7-1: all vehicles can be made, placed, driven, filled and packed up. Recipes may take several things from one place of the grid |

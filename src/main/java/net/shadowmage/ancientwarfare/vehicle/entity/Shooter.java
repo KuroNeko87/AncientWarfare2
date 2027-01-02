@@ -34,7 +34,7 @@ public record Shooter(ServerLevel level, @Nullable Entity who, @Nullable Owner o
 	}
 
 	public boolean mayChange(BlockPos pos) {
-		if (owner == null || who instanceof ServerPlayer player && (player.isSpectator() || !level.mayInteract(player, pos)) || !(who instanceof Player) && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+		if (owner == null || who instanceof ServerPlayer player && (player.isSpectator() || !player.getAbilities().mayBuild || !level.mayInteract(player, pos)) || !(who instanceof Player) && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
 			return false;
 		}
 		return Access.allows(level, pos, owner, Access.Action.CHANGE);
@@ -80,8 +80,19 @@ public record Shooter(ServerLevel level, @Nullable Entity who, @Nullable Owner o
 		}
 	}
 
+	/** Hired people hurt players and their people only where fights between players are allowed, whether they aimed at them or not. */
+	private boolean forbidden(Entity target) {
+		return who instanceof HiredNpc npc && (target instanceof Player || target instanceof HiredNpc) && !npc.isFriend((LivingEntity) target) && !npc.canAttack((LivingEntity) target);
+	}
+
 	/** Shots of engineers pass their own people without harm. */
 	public boolean spares(Entity target) {
-		return !AWVehicleConfig.FRIENDLY_FIRE.get() && who instanceof LivingEntity shooter && !(who instanceof Player) && (shooter.isAlliedTo(target) || target instanceof Vehicle v && v.driver() != null && shooter.isAlliedTo(v.driver()));
+		return forbidden(target) || !AWVehicleConfig.FRIENDLY_FIRE.get() && who instanceof LivingEntity shooter && !(who instanceof Player)
+				&& (shooter.isAlliedTo(target) || target instanceof Vehicle v && v.driver() != null && shooter.isAlliedTo(v.driver()));
+	}
+
+	/** Explosions hurt everybody, except where players may not fight. */
+	boolean explodes(Entity target) {
+		return !forbidden(target);
 	}
 }

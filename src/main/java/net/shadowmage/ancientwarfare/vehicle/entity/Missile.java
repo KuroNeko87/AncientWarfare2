@@ -309,6 +309,11 @@ public class Missile extends Projectile {
 			public boolean shouldBlockExplode(Explosion explosion, BlockGetter reader, BlockPos pos, BlockState state, float left) {
 				return asked.computeIfAbsent(pos.immutable(), shooter::mayChange);
 			}
+
+			@Override
+			public boolean shouldDamageEntity(Explosion explosion, Entity target) {
+				return shooter.explodes(target) && super.shouldDamageEntity(explosion, target);
+			}
 		}, at.x, at.y, at.z, power, fire, breaks ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
 	}
 

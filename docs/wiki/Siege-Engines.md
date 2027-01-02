@@ -51,7 +51,7 @@ Those of the factions never run out, and their shots pass their own people witho
 
 ## On a server
 
-Shots, rams, fire, lava and wheels change only blocks that whoever drives may change. Claims of FTB Chunks and Open Parties and Claims, spawn protection and, for people who are no players, the game rule `mobGriefing` are asked each time. An engineer counts as his owner.
+Shots, rams, fire, lava and wheels change only blocks that whoever drives may change. Claims of FTB Chunks and Open Parties and Claims, spawn protection and, for people who are no players, the game rule `mobGriefing` are asked each time. An engineer counts as his owner, and hurts other players and their people only where players may fight.
 
 `ancientwarfare-vehicle-server.toml` has the rest, see [Configuration](Configuration.md): whether shots break blocks or leave fire at all, whether rams break blocks, how long setting up takes, and whether catapults calculate as in 1.12.2, where they mostly fell short.
 
